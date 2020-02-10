@@ -14,6 +14,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         const val TRACE_ID = "X-Red-TraceId"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
         const val MAX_TIME_BLOCKING = 3000
+
     }
 
     var shouldReturnResponse = false
@@ -28,10 +29,11 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     }
 
     var isRefreshing = false
+
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
-        if (!tokenProvider.isNeedToken()) {
+        if (!tokenProvider.isUserConnected() || !baseRequest.isTokenRequired()) {
             return chain.proceed(addHeaders(baseRequest, null))
         }
 
@@ -109,8 +111,16 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         var onEndRefresh: (() -> Unit)? = null
         abstract fun refreshToken(forceRefresh: Boolean, traceId: String? = null)
         abstract fun getAccessToken(): String?
-        abstract fun isNeedToken(): Boolean
+        abstract fun isUserConnected(): Boolean
     }
 }
 
 
+
+val PATHS_REQUIRED_TOKE = listOf("animations-commerciales","bonachat","cartefidelite","codereduction","commandes","consommateur","data-layer","gestiondecompte","produits/v2/consommateurs","relation-client/v1/client","tunnelachat","panier","prochains-creneaux","byKeywordAndCategory")
+
+fun Request.isTokenRequired():Boolean{
+    return PATHS_REQUIRED_TOKE.any {
+        this.url().toString().contains(it)
+    }
+}

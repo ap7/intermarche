@@ -1,31 +1,18 @@
 package com.intermarche.moninter.data.network
 
-import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.ItmInterceptor.Config
-import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.argThat
-import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.once
-import com.intermarche.moninter.utils.twice
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNull
-import okhttp3.Interceptor.Chain
 import okhttp3.OkHttpClient
-import okhttp3.Protocol.HTTP_2
 import okhttp3.Request
-import okhttp3.Response
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.`when`
-import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 
@@ -38,7 +25,8 @@ class ItmInterceptorTest {
     private lateinit var platformId: String
 
     private lateinit var itmInterceptor: ItmInterceptor
-    @Mock private lateinit var tokenProvider: ItmInterceptor.TokenProvider
+    @Mock
+    private lateinit var tokenProvider: ItmInterceptor.TokenProvider
 
 
     @Before
@@ -47,7 +35,7 @@ class ItmInterceptorTest {
         appVersion = "v1"
         platformId = "platformId"
         itmInterceptor = ItmInterceptor(tokenProvider, Config(platformId, appVersion))
-        given(tokenProvider.isNeedToken()).willAnswer{true}
+        given(tokenProvider.isUserConnected()).willAnswer { true }
         okHttpClient = OkHttpClient()
                 .newBuilder()
                 .addInterceptor(itmInterceptor)
@@ -81,10 +69,11 @@ class ItmInterceptorTest {
     fun should_add_header_authorization_to_request() {
         given(tokenProvider.getAccessToken()).willAnswer { "fakeAccessToken" }
         val mockAuthProfile = AuthProfile("fakeAccessToken", "fakeAccountId")
-
-        okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
+        val baseRequest = Request.Builder().url(mockServer.baseUrl).build()
+         okHttpClient.newCall(baseRequest).execute()
 
         val request = mockServer.takeRequest()
+        
         assertEquals("Bearer ${mockAuthProfile.accessToken}", request.getHeader("Authorization"))
     }
 
@@ -96,7 +85,7 @@ class ItmInterceptorTest {
         val request = mockServer.takeRequest()
         assertNull(request.getHeader("Authorization"))
     }
-    
+
 
 }
 

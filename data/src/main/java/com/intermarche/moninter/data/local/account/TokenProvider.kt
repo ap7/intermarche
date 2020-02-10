@@ -8,7 +8,7 @@ import timber.log.Timber
 
 
 class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: ((String?) -> Unit)) : TokenProvider(needReLoggingListener) {
-    override fun isNeedToken(): Boolean {
+    override fun isUserConnected(): Boolean {
         return authStateManager.containsState()
     }
 

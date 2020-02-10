@@ -10,6 +10,7 @@ import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.MenuItemCompat
 import com.google.android.material.navigation.NavigationView
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
@@ -39,7 +40,6 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     }
 
     private fun initializeDebugDrawer(nestedView: View?) = injectDebugDrawerInViewHierarchy(nestedView)
-
     private fun injectDebugDrawerInViewHierarchy(nestedView: View?): View {
         val debugContainerView = inflate(R.layout.debug_drawer_layout, null, false)
         val debugContentView = debugContainerView.findViewById<FrameLayout>(R.id.debug_content_view)
@@ -57,12 +57,16 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             val menuItem = debugNavigationView.menu.getItem(i)
 
             if (menuItem.groupId == R.id.technicals_feature_flipping_group) {
+                val menuItemSwitchView = Switch(this)
 
                 // Add a toggle button to each feature menu item
+                if (BuildConfig.BUILD_TYPE=="rc"){
+                    menuItem?.isVisible=false
+                }else{
+                    menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
+                    MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
 
-                val menuItemSwitchView = Switch(this)
-                menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
-                MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
+                }
 
                 // Display toggled features as checked in the menu
                 menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
@@ -74,13 +78,18 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
                 // Display selected environment
                 menuItemSwitchView.isChecked = LocalEnvironmentSwitch.selectedEnvironment() == menuItem.itemId.environment()
-            } else if (menuItem.groupId == R.id.features_flipping_group){
+            } else if (menuItem.groupId == R.id.features_flipping_group) {
                 val menuItemSwitchView = Switch(this)
-                menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
-                MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
+                if (BuildConfig.BUILD_TYPE=="rc"){
+                    menuItem?.isVisible=false
+                }else{
+                    menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
+                    MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
 
-                // Display toggled features as checked in the menu
+                    // Display toggled features as checked in the menu
+                }
                 menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
+
             }
             i++
         }

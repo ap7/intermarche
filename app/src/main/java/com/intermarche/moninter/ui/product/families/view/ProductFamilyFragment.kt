@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
@@ -19,6 +20,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
@@ -28,10 +30,12 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -55,9 +59,11 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                 putParcelable(ARG_UNIVERSE_CATEGORY, universe)
             }
         }
+
     }
 
-    @Inject lateinit var viewModel: ProductListViewModel
+    @Inject
+    lateinit var viewModel: ProductListViewModel
     private val disposables = CompositeDisposable()
 
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -72,8 +78,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
 
-    val activity: Activity
-        get() = requireActivity()
+
 
 
     /* ***************** */
@@ -87,14 +92,14 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
             shelf = getParcelable(ARG_SHELF_CATEGORY)
             universe = getParcelable(ARG_UNIVERSE_CATEGORY)
         }
-        sharedViewModel = getActivity()?.run {
+        sharedViewModel = activity?.run {
             ViewModelProviders.of(this).get(ButterflyViewModel::class.java)
         } ?: throw Exception("Invalid Activity")
     }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
-        activity.injector.appComponent().inject(this)
+        activity?.injector?.appComponent()?.inject(this)
         delegate = activity as Delegate
 
     }
@@ -112,12 +117,12 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
         productListViewManager = ProductListViewManager(recyclerView,
-                                                        view.findViewById(R.id.product_list_emptyview),
-                                                        view.findViewById(R.id.product_list_header),
-                                                        view.findViewById(R.id.product_list_progressbar),
-                                                        this,
-                                                        isUserConnected = viewModel.userSession.isSignedIn(),
-                                                        tagContext = tagContext).apply { onLoading() }
+                view.findViewById(R.id.product_list_emptyview),
+                view.findViewById(R.id.product_list_header),
+                view.findViewById(R.id.product_list_progressbar),
+                this,
+                isUserConnected = viewModel.userSession.isSignedIn(),
+                tagContext = tagContext).apply { onLoading() }
 
         sharedViewModel.butterFly.observe(this, Observer {
             productListViewManager.addCriteoButterFly(it)
@@ -130,33 +135,33 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
-                               filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
-                               when {
-                                   state.success -> state.asSuccess().data.let { productList ->
-                                       val selectedFilters = productList.filters.toSelectedFilters()
-                                       tagSelectedFilters(selectedFilters)
-                                       productListViewManager.setData(totalItemCount = productList.totalProductCount,
-                                                                      filterCount = productList.filters.size,
-                                                                      selectedFilters = selectedFilters,
-                                                                      items = productList.products)
-                                   }
-                                   state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
-                               }
-                           }, {
-                               Timber.e(it.toString())
-                           })
+                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                    when {
+                        state.success -> state.asSuccess().data.let { productList ->
+                            val selectedFilters = productList.filters.toSelectedFilters()
+                            tagSelectedFilters(selectedFilters)
+                            productListViewManager.setData(totalItemCount = productList.totalProductCount,
+                                    filterCount = productList.filters.size,
+                                    selectedFilters = selectedFilters,
+                                    items = productList.products)
+                        }
+                        state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                    }
+                }, {
+                    Timber.e(it.toString())
+                })
         viewModel.setCategory(family.id)
 
         disposables += viewModel.loadLuckyCartBanner(shelf.id.toString()).subscribe({ banner ->
-                                                                                        productListViewManager.setLuckyCartBanner(banner, 5)
-                                                                                        activity.let { context ->
-                                                                                            if (context is NavigableActivity) {
-                                                                                                context.addLuckyCartClick(banner)
-                                                                                            }
-                                                                                        }
-                                                                                    }, {
-                                                                                        Timber.e(it)
-                                                                                    })
+            productListViewManager.setLuckyCartBanner(banner, 5)
+            activity?.let { context ->
+                if (context is NavigableActivity) {
+                    context.addLuckyCartClick(banner)
+                }
+            }
+        }, {
+            Timber.e(it)
+        })
     }
 
     override fun onPause() {
@@ -176,9 +181,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
         tagManager.sendAddToCartFromUniverses(product = model.product,
-                                              familyName = family.name,
-                                              shelfName = shelf.name,
-                                              universeName = universe.name
+                familyName = family.name,
+                shelfName = shelf.name,
+                universeName = universe.name
         )
         tagManager.sendAdjustAddToCartEvent()
     }
@@ -187,9 +192,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         delegate!!.showQuantityPicker(model.product, model.offerId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromUniverses(product = model.product,
-                                              familyName = family.name,
-                                              shelfName = shelf.name,
-                                              universeName = universe.name
+                familyName = family.name,
+                shelfName = shelf.name,
+                universeName = universe.name
         )
     }
 
@@ -207,11 +212,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     }
 
     override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        urlRedirect?.let {
-            activity.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                data = Uri.parse(it)
-            })
-        }
+        activity?.openRedirectCriteo(urlRedirect)
     }
 
     override fun onSortClick() {
@@ -263,7 +264,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
      * *********************************************/
 
     fun applySort(sort: Sort) {
-        productListViewManager.currentSort=sort
+        productListViewManager.currentSort = sort
         productListViewManager.onLoading()
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)
@@ -279,5 +280,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         fun showSort()
         fun onShowDetails(product: Product, view: ProductCellLayout)
     }
+
 
 }

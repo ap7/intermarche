@@ -62,16 +62,8 @@ import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerMana
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.addView
-import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.inputMethodManager
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.rootView
-import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.parcel.Parcelize
@@ -115,8 +107,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Parcelize
     data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
 
-    @Inject lateinit var viewModel: SearchViewModel
-    @Inject lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
+    @Inject
+    lateinit var viewModel: SearchViewModel
+    @Inject
+    lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
     private lateinit var autocompleteViewModel: ProductSearchAutocompleteViewModel
     private val bindings by bind<SearchActivityBinding>(R.id.search_activity)
 
@@ -131,7 +125,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
-    @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
+    @Inject
+    lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
     lateinit var butterFlyViewModel: ButterflyViewModel
     lateinit var eventTechnicalName: String
     /* ***************** */
@@ -141,9 +136,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply {
-            showLogoutTab()
-        } }
+        signOutViewModel = getViewModel {
+            signOutViewModelFactory.supply {
+                showLogoutTab()
+            }
+        }
 
         butterFlyViewModel = getViewModel {
             butterflyViewModelFactory.supply()
@@ -217,9 +214,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         })
 
         searchViewManager.setFilterDrawer(FilterDrawerManager(drawerLayout,
-                                                              navigationDrawerContentView,
-                                                              onFiltersSelectionUpdate = { viewModel.setFilters(it) },
-                                                              onFilterClosed = ::onFilterClosed))
+                navigationDrawerContentView,
+                onFiltersSelectionUpdate = { viewModel.setFilters(it) },
+                onFilterClosed = ::onFilterClosed))
 
         setUpDisplayMode(savedInstanceState)
 
@@ -274,64 +271,64 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             disposables += viewModel.observeFiltersForQuery(options.keyword, options.filters)
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ filters ->
-                                   setResultsMode(options.keyword, filters)
-                               },
-                               { startActivity(intentFor<SplashScreenActivity>()) })
+                        setResultsMode(options.keyword, filters)
+                    },
+                            { startActivity(intentFor<SplashScreenActivity>()) })
         }
     }
 
     override fun onResume() {
         super.onResume()
         disposables += autocompleteViewModel.onClickLastQueryBehaviorSubject.subscribe({
-                                                                                           search_last_layout.go(true)
-                                                                                           scan.go(true)
-                                                                                           scan_divider.go(true)
-                                                                                           setResultsMode(it)
+            search_last_layout.go(true)
+            scan.go(true)
+            scan_divider.go(true)
+            setResultsMode(it)
 
-                                                                                       },
-                                                                                       {
-                                                                                           search_last_layout.go(true)
-                                                                                           Timber.e(it.toString())
-                                                                                       })
+        },
+                {
+                    search_last_layout.go(true)
+                    Timber.e(it.toString())
+                })
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe({
-                               snackbars += displaySnackbar(view = contentView,
-                                                            messageResId = R.string.search_snackbar_no_network,
-                                                            actionResId = R.string.search_snackbar_cta_ok,
-                                                            duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
-                                   snackbar.dismiss()
-                               })
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
-                           })
+                    snackbars += displaySnackbar(view = contentView,
+                            messageResId = R.string.search_snackbar_no_network,
+                            actionResId = R.string.search_snackbar_cta_ok,
+                            duration = Snackbar.LENGTH_INDEFINITE, action = { snackbar ->
+                        snackbar.dismiss()
+                    })
+                }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
+                })
         if (!blockReload) {
             disposables += viewModel.searchResults
 
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ state ->
-                                   snackbars.forEach { it.dismiss() }
-                                   searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                        snackbars.forEach { it.dismiss() }
+                        searchViewManager.publishFilter(state.map { products -> Pair(products.filters, products.totalProductCount) })
 
-                                   when {
-                                       state.success -> state.asSuccess().data.let { productList ->
-                                           val selectedFilters = productList.filters.toSelectedFilters()
-                                           tagFilters(selectedFilters)
-                                           searchViewManager.setData(totalItemCount = productList.totalProductCount,
-                                                                     filterCount = productList.filters.size,
-                                                                     selectedFilters = selectedFilters,
-                                                                     items = productList.products)
-                                           tagManager.sendFinishDisplayProductsBySearch()
+                        when {
+                            state.success -> state.asSuccess().data.let { productList ->
+                                val selectedFilters = productList.filters.toSelectedFilters()
+                                tagFilters(selectedFilters)
+                                searchViewManager.setData(totalItemCount = productList.totalProductCount,
+                                        filterCount = productList.filters.size,
+                                        selectedFilters = selectedFilters,
+                                        items = productList.products)
+                                tagManager.sendFinishDisplayProductsBySearch()
 
-                                       }
-                                       state.error -> handleError(state.asError())
-                                       state.loading -> searchViewManager.onLoading()
-                                   }
-                               }, {
-                                   Timber.e(it)
-                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
-                               })
+                            }
+                            state.error -> handleError(state.asError())
+                            state.loading -> searchViewManager.onLoading()
+                        }
+                    }, {
+                        Timber.e(it)
+                        CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
+                    })
         } else {
             blockReload = false
         }
@@ -507,11 +504,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        urlRedirect?.let {
-            startActivity(Intent(Intent.ACTION_VIEW).apply {
-                data = Uri.parse(it)
-            })
-        }
+        openRedirectCriteo(urlRedirect)
     }
 
     override fun onShoppingCartClick(model: CellProductModel) {

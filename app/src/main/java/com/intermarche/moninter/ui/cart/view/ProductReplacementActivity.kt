@@ -30,10 +30,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewM
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.synthetic.main.product_replacement_activity.*
@@ -167,11 +164,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     }
 
     override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        urlRedirect?.let {
-            startActivity(Intent(Intent.ACTION_VIEW).apply {
-                data = Uri.parse(it)
-            })
-        }
+        openRedirectCriteo(urlRedirect)
     }
 
     /* *********************************************

@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.apptentive.android.sdk.model.EventPayload.EventLabel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -192,7 +191,11 @@ internal fun processList(shoppingCart: UiCart,
 
         // Substitution
         if (typeCart == ITM) {
-            shoppingCart.uiSubstitution?.let { result.add(it) }
+            shoppingCart.uiSubstitution?.let {
+                if (it.containsAvailableItems) {
+                    result.add(it)
+                }
+            }
         }
 
         // Products per universe
@@ -276,12 +279,12 @@ class SubstitutionView(override val view: View,
     private val updateButton = view.findViewById<Button>(R.id.shopping_cart_list_substitution_update_button)
 
     override fun bindItem(item: UiSubstitution) {
-        if (!item.isAvailable) {
+        if (!item.hasASubstitutableItem) {
             updateButton.hide()
             labelView.text = view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
         } else {
-            if (item.isAccepted) {
-                labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.substitutableCount)
+            if (item.isAvailable) {
+                labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.numberOfChosenItems)
             } else {
                 labelView.text = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
             }

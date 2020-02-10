@@ -1,9 +1,7 @@
 package com.intermarche.moninter.data.network
 
-import okhttp3.Interceptor
+import okhttp3.*
 import okhttp3.Interceptor.Chain
-import okhttp3.Request
-import okhttp3.Response
 import timber.log.Timber
 
 
@@ -13,8 +11,10 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     companion object {
         const val PLATFORM_HEADER = "X-Red-Device"
         const val VERSION_HEADER = "X-Red-Version"
+        const val TRACE_ID = "X-Red-TraceId"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
         const val MAX_TIME_BLOCKING = 3000
+
     }
 
     var shouldReturnResponse = false
@@ -29,13 +29,29 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     }
 
     var isRefreshing = false
+
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
+        if (!tokenProvider.isUserConnected() || !baseRequest.isTokenRequired()) {
+            return chain.proceed(addHeaders(baseRequest, null))
+        }
+
         var firstToken = tokenProvider.getAccessToken()
 
         if (tokenProvider.needRefresh) {
             firstToken = blockRefresh(false)
+            if (firstToken == null) {
+                Timber.e("Fake Response")
+                return Response.Builder()
+                        .addHeader("content-type", "text")
+                        .body(ResponseBody.create(MediaType.parse("text"), "test"))
+                        .message("")
+                        .code(500)
+                        .protocol(Protocol.HTTP_1_0)
+                        .request(chain.request())
+                        .build()
+            }
         }
 
         val ongoingRequest = addHeaders(baseRequest, firstToken)
@@ -46,7 +62,8 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
             shouldReturnResponse = false
             return firstResponse
         }
-        val newToken = blockRefreshAfterUnauthorizedError(firstToken = firstToken)
+        val traceId = firstResponse.header(TRACE_ID)
+        val newToken = blockRefreshAfterUnauthorizedError(firstToken = firstToken, traceId = traceId)
         return newToken?.let {
             val newRequest = addHeaders(baseRequest, newToken)
             chain.proceed(newRequest)
@@ -54,19 +71,19 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     }
 
     @Synchronized
-    private fun blockRefreshAfterUnauthorizedError(firstToken: String?): String? {
+    private fun blockRefreshAfterUnauthorizedError(firstToken: String?, traceId: String? = null): String? {
         val currentToken = tokenProvider.getAccessToken()
         return if (currentToken != null && firstToken == currentToken) {
             //refresh Token
-            blockRefresh(true)
+            blockRefresh(true, traceId)
         } else currentToken
     }
 
     @Synchronized
-    private fun blockRefresh(forceRefresh: Boolean): String? {
+    private fun blockRefresh(forceRefresh: Boolean, traceId: String? = null): String? {
         if (!isRefreshing) {
             isRefreshing = true
-            tokenProvider.refreshToken(forceRefresh = forceRefresh)
+            tokenProvider.refreshToken(forceRefresh = forceRefresh, traceId = traceId)
         }
         val startTime = System.currentTimeMillis()
         var diffTime = System.currentTimeMillis() - startTime
@@ -88,13 +105,22 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
     data class Config(val platformId: String, val appVersion: String)
 
-    abstract class TokenProvider(val needReLoggingListener: (() -> Unit)?) {
-        val numberRetryFail = 3
+    abstract class TokenProvider(val needReLoggingListener: ((String?) -> Unit)?) {
+        val numberRetryFail = 2
         var needRefresh: Boolean = false
         var onEndRefresh: (() -> Unit)? = null
-        abstract fun refreshToken(forceRefresh: Boolean)
+        abstract fun refreshToken(forceRefresh: Boolean, traceId: String? = null)
         abstract fun getAccessToken(): String?
+        abstract fun isUserConnected(): Boolean
     }
 }
 
 
+
+val PATHS_REQUIRED_TOKE = listOf("animations-commerciales","bonachat","cartefidelite","codereduction","commandes","consommateur","data-layer","gestiondecompte","produits/v2/consommateurs","relation-client/v1/client","tunnelachat","panier","prochains-creneaux","byKeywordAndCategory")
+
+fun Request.isTokenRequired():Boolean{
+    return PATHS_REQUIRED_TOKE.any {
+        this.url().toString().contains(it)
+    }
+}

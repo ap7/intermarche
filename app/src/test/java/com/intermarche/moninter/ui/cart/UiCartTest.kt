@@ -56,7 +56,7 @@ class UiCartTest {
                 price = "8,34 €",
                 itemCount = "3 produits",
                 items = mock(),
-                uiSubstitution = UiSubstitution(true, 2)
+                uiSubstitution = UiSubstitution(true, 2, true)
         )
 
         val shoppingCart = mock<ShoppingCart>()
@@ -105,7 +105,7 @@ class UiCartTest {
                 price = "8,34 €",
                 itemCount = "3 produits",
                 items = mock(),
-                uiSubstitution = UiSubstitution(false, 2)
+                uiSubstitution = UiSubstitution(true, 0, true)
         )
         //when
         val uiCart = shoppingCart.getItems().toUiCart(locale = locale,

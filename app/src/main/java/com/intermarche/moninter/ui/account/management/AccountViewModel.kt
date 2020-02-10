@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
@@ -23,12 +24,12 @@ class AccountViewModel(val userSession: UserSession,
                        private val syncAccountInteractor: SyncAccountInteractor,
                        appAuthConfiguration: AppAuthConfiguration,
                        favouriteListsRepository: FavouriteListsRepository,
-                       adsFactory: AdsFactory) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory) {
+                       adsFactory: AdsFactory,
+                       onlinePreferences: OnlinePreferences) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences) {
 
     val isConnected: Boolean
         get() = userSession.isSignedIn()
 
-    private val compositeDisposable = CompositeDisposable()
 
     fun onResume() {
         compositeDisposable += syncAccountInteractor.doSync()

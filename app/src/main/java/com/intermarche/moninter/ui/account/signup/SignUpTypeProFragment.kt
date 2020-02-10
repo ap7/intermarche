@@ -43,6 +43,7 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
     private lateinit var binding: SignupIdentityFormProFragmentBinding
 
     @Inject lateinit var viewModel: SignUpViewModel
+    private var isDisplayed : Boolean = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.signup_identity_form_pro_fragment, container, false)
@@ -58,7 +59,17 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (isDisplayed){
+            viewModel.form.validator.setFormRootView(view as ViewGroup)
+        }
+    }
 
+    override fun setUserVisibleHint(isVisibleToUser: Boolean) {
+        super.setUserVisibleHint(isVisibleToUser)
+        isDisplayed = isVisibleToUser
+        view?.let {
+            viewModel.form.validator.setFormRootView(view as ViewGroup)
+        }
     }
 
     override fun onAccountCreated() {

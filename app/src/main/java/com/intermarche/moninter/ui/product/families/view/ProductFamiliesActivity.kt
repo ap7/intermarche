@@ -113,11 +113,9 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = shelf.name
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
-        signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply{
             showLogoutTab()
-        }
-
+        } }
         tagManager.sendShelfVisited(shelf.name)
         tagContext.updateListName(shelf.name)
     }

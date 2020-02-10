@@ -172,10 +172,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel.onClearListener = this
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
-        signOutViewModel.setShouldLoggoutBehaviorSubscriber() {
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply{
             showLogoutTab()
-        }
+        } }
         initToolbar()
         displayUpAsBack(true)
         intent?.getBooleanExtra(CAME_FROM_DOUBLE_CART, false)?.let {

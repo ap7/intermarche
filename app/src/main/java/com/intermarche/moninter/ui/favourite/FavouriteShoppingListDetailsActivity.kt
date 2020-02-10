@@ -29,7 +29,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
-import com.intermarche.moninter.ui.showAddProductLimitationDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.PriceFormatter
@@ -73,9 +72,10 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
-        signOutViewModel.setShouldLoggoutBehaviorSubscriber {
-            showLogoutTab()
+        signOutViewModel = getViewModel {
+            signOutViewModelFactory.supply {
+                showLogoutTab()
+            }
         }
         viewModel.listId = intent.extras?.getInt(SELECTED_LIST_ID_KEY) ?: 0
         viewModel.isFavouriteListDetails = true
@@ -141,10 +141,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onAddAllItems() {
         val availableProducts = viewModel.availableShoppingListProducts
-        if (viewModel.isProductAdditionLimitExceededForProducts(availableProducts)) {
-            showAddProductLimitationDialog(this)
-            return
-        }
         val totalAmount = availableProducts.map { it.price }.sum()
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
@@ -157,12 +153,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
                 }
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
-        }
-    }
-
-    override fun needReLogging() {
-        signOutViewModel.signOut { ->
-            showLogoutTab()
         }
     }
 

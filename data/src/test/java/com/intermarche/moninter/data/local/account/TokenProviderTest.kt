@@ -10,7 +10,7 @@ import com.intermarche.moninter.utils.same
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationService
-import org.junit.Assert.assertNull
+import org.junit.Assert.*
 import org.junit.Assume.assumeNoException
 import org.junit.Before
 import org.junit.Test
@@ -54,7 +54,7 @@ class TokenProviderTest {
     fun should_return_no_token() {
         given(authStateManager.containsState()).willReturn(false)
 
-        assertNull(tokenProvider.getAccessToken())
+        assertFalse(tokenProvider.isUserConnected())
     }
 
     @Test

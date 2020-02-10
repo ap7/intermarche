@@ -130,11 +130,6 @@ android {
         ext.betaDistributionGroupAliases = "RED"
 
         multiDexEnabled true
-
-        firebaseAppDistribution {
-            serviceCredentialsFile = "$projectDir/api-project-551131903209-0c1258721643.json"
-            groups = "stime"
-        }
     }
 
     signingConfigs {
@@ -180,6 +175,11 @@ android {
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_dev_site_key}\""
+
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                groups = "team-mobile"
+            }
         }
 
         auto {
@@ -198,6 +198,11 @@ android {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("RC", releaseCandidate)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                groups = "team-mobile, homologateurs-tnr"
+            }
         }
 
 
@@ -222,6 +227,11 @@ android {
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_live_site_key}\""
+
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/api-project-551131903209-0c1258721643.json"
+                groups = "team-mobile"
+            }
         }
     }
 

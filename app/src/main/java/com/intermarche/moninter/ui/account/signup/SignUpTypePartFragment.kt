@@ -72,6 +72,7 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
 
     private lateinit var binding: FullFormLayoutBinding
     private var alertDialog: AlertDialog? = null
+    private var isDisplayed : Boolean = false
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -84,6 +85,17 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val termsOfServiceView = view.findViewById<TextView>(R.id.full_form_part_terms_of_service)
         termsOfServiceView.setTextUrlSpan(R.string.signup_terms_of_service)
+        if (isDisplayed){
+            viewModel.form.validator.setFormRootView(view as ViewGroup)
+        }
+    }
+
+    override fun setUserVisibleHint(isVisibleToUser: Boolean) {
+        super.setUserVisibleHint(isVisibleToUser)
+        isDisplayed = isVisibleToUser
+        view?.let {
+            viewModel.form.validator.setFormRootView(view as ViewGroup)
+        }
     }
 
     override fun onAttach(context: Context?) {

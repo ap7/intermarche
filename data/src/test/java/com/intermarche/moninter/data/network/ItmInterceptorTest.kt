@@ -69,7 +69,7 @@ class ItmInterceptorTest {
     fun should_add_header_authorization_to_request() {
         given(tokenProvider.getAccessToken()).willAnswer { "fakeAccessToken" }
         val mockAuthProfile = AuthProfile("fakeAccessToken", "fakeAccountId")
-        val baseRequest = Request.Builder().url(mockServer.baseUrl).build()
+        val baseRequest = Request.Builder().url("${mockServer.baseUrl}/bonachat").build()
          okHttpClient.newCall(baseRequest).execute()
 
         val request = mockServer.takeRequest()

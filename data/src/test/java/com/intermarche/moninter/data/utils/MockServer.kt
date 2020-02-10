@@ -13,7 +13,7 @@ class MockServer : ExternalResource() {
     }
 
     val baseUrl: String
-        get() = server.url("animations-commerciales").toString()
+        get() = server.url("/").toString()
 
     val appversioningBaseUrl: String
         get() = server.url("/mobileversions/develop/").toString()

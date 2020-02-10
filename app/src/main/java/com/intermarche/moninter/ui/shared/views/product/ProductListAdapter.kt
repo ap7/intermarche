@@ -282,31 +282,34 @@ class ProductListAdapter(private val context: Context,
                         itemClickListener?.openRedirectButterFly(stoOptionMap.second)
                     }
                 }
-                safeButterFlyModel.buttonsButterfly.forEachIndexed { index, buttonButterFly: ButtonButterFlyModel ->
-                    val currentButton: Button? = if (index > 3) null else buttonsViews[index]
-                    if (buttonButterFly.product != null) {
-                        currentButton?.show()
-                    }
+                if (safeButterFlyModel.buttonsButterfly.size ==  1) {
+                    currentButtonButterFly = safeButterFlyModel.buttonsButterfly[0]
+                } else {
+                    safeButterFlyModel.buttonsButterfly.forEachIndexed { index, buttonButterFly: ButtonButterFlyModel ->
+                        val currentButton: Button? = if (index > 3) null else buttonsViews[index]
+                        if (buttonButterFly.product != null) {
+                            currentButton?.show()
+                        }
 
-                    currentButton?.text = buttonButterFly.label
-                    if (currentPostionButterFlyModel == -1) {
-                        currentButtonButterFly = buttonButterFly
-                        currentPostionButterFlyModel = 0
-                    } else if (index == currentPostionButterFlyModel) {
-                        currentButtonButterFly = buttonButterFly
-                    }
-                    currentButton?.select(stoButterfly = safeButterFlyModel.stoButterfly, isSelected = index == currentPostionButterFlyModel)
-                    currentButton?.setOnClickListener { _ ->
-                        currentPostionButterFlyModel = index
-                        currentButtonButterFly = buttonButterFly
-                        buttonsViews.forEach {
-                            if (it.value.visibility == View.VISIBLE) {
-                                it.value.select(safeButterFlyModel.stoButterfly, it.key == currentPostionButterFlyModel)
+                        currentButton?.text = buttonButterFly.label
+                        if (currentPostionButterFlyModel == -1) {
+                            currentButtonButterFly = buttonButterFly
+                            currentPostionButterFlyModel = 0
+                        } else if (index == currentPostionButterFlyModel) {
+                            currentButtonButterFly = buttonButterFly
+                        }
+                        currentButton?.select(stoButterfly = safeButterFlyModel.stoButterfly, isSelected = index == currentPostionButterFlyModel)
+                        currentButton?.setOnClickListener { _ ->
+                            currentPostionButterFlyModel = index
+                            currentButtonButterFly = buttonButterFly
+                            buttonsViews.forEach {
+                                if (it.value.visibility == View.VISIBLE) {
+                                    it.value.select(safeButterFlyModel.stoButterfly, it.key == currentPostionButterFlyModel)
+                                }
                             }
                         }
                     }
                 }
-                view.logo_butterfly
             } ?: view.go()
 
         }

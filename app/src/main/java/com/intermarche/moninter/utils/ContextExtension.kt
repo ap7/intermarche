@@ -184,22 +184,22 @@ fun Context.toast(messageRes: Int, duration: Int = Toast.LENGTH_LONG) = Toast.ma
 fun Context.addEventToCalendar(title: String, startDate: ZonedDateTime, endDate: ZonedDateTime, availability: Int = CalendarContract.Events.AVAILABILITY_BUSY,
                                location: String? = null) {
     startActivity(Intent(Intent.ACTION_INSERT)
-            .setData(CalendarContract.Events.CONTENT_URI)
-            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startDate.toEpochMilli())
-            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endDate.toEpochMilli())
-            .putExtra(CalendarContract.Events.TITLE, title)
-            .putExtra(CalendarContract.Events.EVENT_LOCATION, location)
-            .putExtra(CalendarContract.Events.AVAILABILITY, availability))
+                          .setData(CalendarContract.Events.CONTENT_URI)
+                          .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startDate.toEpochMilli())
+                          .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endDate.toEpochMilli())
+                          .putExtra(CalendarContract.Events.TITLE, title)
+                          .putExtra(CalendarContract.Events.EVENT_LOCATION, location)
+                          .putExtra(CalendarContract.Events.AVAILABILITY, availability))
 }
 
 fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListener, birthDate: LocalDate? = null): DatePickerDialog {
     return (birthDate ?: hintSubscriptionBirthDate).let { date ->
         DatePickerDialog(this,
-                R.style.custom_datepicker_spinner_style,
-                listener,
-                date.year,
-                date.monthValue.minus(1),
-                date.dayOfMonth).apply {
+                         R.style.custom_datepicker_spinner_style,
+                         listener,
+                         date.year,
+                         date.monthValue.minus(1),
+                         date.dayOfMonth).apply {
             setTitle(R.string.full_form_field_birthdate)
             datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
             show()

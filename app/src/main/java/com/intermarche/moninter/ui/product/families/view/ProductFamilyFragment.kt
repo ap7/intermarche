@@ -62,8 +62,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     }
 
-    @Inject
-    lateinit var viewModel: ProductListViewModel
+    @Inject lateinit var viewModel: ProductListViewModel
     private val disposables = CompositeDisposable()
 
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
@@ -77,8 +76,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     private lateinit var sharedViewModel: ButterflyViewModel
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
-
-
 
 
     /* ***************** */
@@ -117,12 +114,12 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         recyclerView = view.findViewById(R.id.product_list_recyclerview)
         productListViewManager = ProductListViewManager(recyclerView,
-                view.findViewById(R.id.product_list_emptyview),
-                view.findViewById(R.id.product_list_header),
-                view.findViewById(R.id.product_list_progressbar),
-                this,
-                isUserConnected = viewModel.userSession.isSignedIn(),
-                tagContext = tagContext).apply { onLoading() }
+                                                        view.findViewById(R.id.product_list_emptyview),
+                                                        view.findViewById(R.id.product_list_header),
+                                                        view.findViewById(R.id.product_list_progressbar),
+                                                        this,
+                                                        isUserConnected = viewModel.userSession.isSignedIn(),
+                                                        tagContext = tagContext).apply { onLoading() }
 
         sharedViewModel.butterFly.observe(this, Observer {
             productListViewManager.addCriteoButterFly(it)
@@ -135,33 +132,33 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
-                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
-                    when {
-                        state.success -> state.asSuccess().data.let { productList ->
-                            val selectedFilters = productList.filters.toSelectedFilters()
-                            tagSelectedFilters(selectedFilters)
-                            productListViewManager.setData(totalItemCount = productList.totalProductCount,
-                                    filterCount = productList.filters.size,
-                                    selectedFilters = selectedFilters,
-                                    items = productList.products)
-                        }
-                        state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
-                    }
-                }, {
-                    Timber.e(it.toString())
-                })
+                               filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                               when {
+                                   state.success -> state.asSuccess().data.let { productList ->
+                                       val selectedFilters = productList.filters.toSelectedFilters()
+                                       tagSelectedFilters(selectedFilters)
+                                       productListViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                                      filterCount = productList.filters.size,
+                                                                      selectedFilters = selectedFilters,
+                                                                      items = productList.products)
+                                   }
+                                   state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                               }
+                           }, {
+                               Timber.e(it.toString())
+                           })
         viewModel.setCategory(family.id)
 
         disposables += viewModel.loadLuckyCartBanner(shelf.id.toString()).subscribe({ banner ->
-            productListViewManager.setLuckyCartBanner(banner, 5)
-            activity?.let { context ->
-                if (context is NavigableActivity) {
-                    context.addLuckyCartClick(banner)
-                }
-            }
-        }, {
-            Timber.e(it)
-        })
+                                                                                        productListViewManager.setLuckyCartBanner(banner, 5)
+                                                                                        activity?.let { context ->
+                                                                                            if (context is NavigableActivity) {
+                                                                                                context.addLuckyCartClick(banner)
+                                                                                            }
+                                                                                        }
+                                                                                    }, {
+                                                                                        Timber.e(it)
+                                                                                    })
     }
 
     override fun onPause() {
@@ -181,9 +178,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
         tagManager.sendAddToCartFromUniverses(product = model.product,
-                familyName = family.name,
-                shelfName = shelf.name,
-                universeName = universe.name
+                                              familyName = family.name,
+                                              shelfName = shelf.name,
+                                              universeName = universe.name
         )
         tagManager.sendAdjustAddToCartEvent()
     }
@@ -192,9 +189,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         delegate!!.showQuantityPicker(model.product, model.offerId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromUniverses(product = model.product,
-                familyName = family.name,
-                shelfName = shelf.name,
-                universeName = universe.name
+                                              familyName = family.name,
+                                              shelfName = shelf.name,
+                                              universeName = universe.name
         )
     }
 

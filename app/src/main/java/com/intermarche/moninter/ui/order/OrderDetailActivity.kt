@@ -13,6 +13,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.showAddProductLimitationDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -154,7 +155,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             if (availableProductNumber == 0) {
                 showUnavailableProductsDialog()
             } else {
-                showRelaunchOrderDialog(availableProductNumber, productsTotalPrice)
+                if (viewModel.isProductAdditionLimitExceededForProducts(order.items.mapNotNull { it.product })) {
+                    showAddProductLimitationDialog(this)
+                } else {
+                    showRelaunchOrderDialog(availableProductNumber, productsTotalPrice)
+                }
             }
         }).subscribe({}, {
             Timber.e(it)

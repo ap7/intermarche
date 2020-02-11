@@ -137,6 +137,7 @@ class ProductDetailsActivity : BaseActivity(
             showLogoutTab()
         }
         }
+        window.sharedElementEnterTransition.addListener(viewModel)
         if (isProductDetailsV3Enabled()) {
             bindingsV3.model = viewModel
 

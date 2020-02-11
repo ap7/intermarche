@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.text.Spannable
 import android.text.Spanned
+import android.transition.Transition.TransitionListener
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -108,8 +109,48 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               userSession: UserSession,
                               var tagManager: TagManager,
                               private val resources: AndroidResources,
-                              productDetails: ProductDetails?,
-                              tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
+                              private val productDetails: ProductDetails?,
+                              tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
+    override fun onTransitionEnd(transition: android.transition.Transition?) {
+        bindBenefit(product)
+        updateMarketPlaceDelivery(product.marketPlace?.delivery)
+        countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
+            onFinishedFlashSaleCountDown()
+        })
+        compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
+                .subscribe({ cart ->
+                               val myProductInCart = cart.firstOrNull {
+                                   return@firstOrNull if (isMarketPlace) {
+                                       it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+                                   } else {
+                                       it.product.idProduit == this.product.idProduit
+                                   }
+                               }
+                               updateQuantity(myProductInCart)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
+                           })
+
+        if (productDetails != null) {
+            setDetails(productDetails, false)
+        } else {
+            loadDetails()
+        }
+    }
+
+    override fun onTransitionResume(transition: android.transition.Transition?) {
+    }
+
+    override fun onTransitionPause(transition: android.transition.Transition?) {
+    }
+
+    override fun onTransitionCancel(transition: android.transition.Transition?) {
+    }
+
+    override fun onTransitionStart(transition: android.transition.Transition?) {
+    }
+
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
@@ -311,10 +352,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         similarOffers.forEach { similarOffer ->
             if (similarOffer != null) {
                 similarOfferViewModels.add(SimilarOffersItemViewModel(androidResources = resources,
-                        similarOffer = similarOffer,
-                        onSimilarOfferClicked = {
-                            onSimilarOfferClicked(it)
-                        }))
+                                                                      similarOffer = similarOffer,
+                                                                      onSimilarOfferClicked = {
+                                                                          onSimilarOfferClicked(it)
+                                                                      }))
             }
         }
     }
@@ -409,33 +450,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                 })
     }
 
-    init {
-        bindBenefit(product)
-        updateMarketPlaceDelivery(product.marketPlace?.delivery)
-        countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
-            onFinishedFlashSaleCountDown()
-        })
-        compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
-                .subscribe({ cart ->
-                    val myProductInCart = cart.firstOrNull {
-                        return@firstOrNull if (isMarketPlace) {
-                            it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
-                        } else {
-                            it.product.idProduit == this.product.idProduit
-                        }
-                    }
-                    updateQuantity(myProductInCart)
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
-                })
-
-        if (productDetails != null) {
-            setDetails(productDetails, false)
-        } else {
-            loadDetails()
-        }
-    }
 
     private fun bindBenefit(product: Product) {
         benefit = product.benefit
@@ -453,16 +467,16 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                         isLoading.set(true)
                     }
                 }.subscribe({
-                    handler.post {
-                        setDetails(it, forceBenefit)
-                        isLoading.set(false)
-                    }
-                }, { error ->
-                    handler.post {
-                        Timber.w(error)
-                        isLoading.set(false)
-                    }
-                })
+                                handler.post {
+                                    setDetails(it, forceBenefit)
+                                    isLoading.set(false)
+                                }
+                            }, { error ->
+                                handler.post {
+                                    Timber.w(error)
+                                    isLoading.set(false)
+                                }
+                            })
     }
 
     private fun onFinishedFlashSaleCountDown() {
@@ -485,15 +499,15 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
         productDetails.productHeterogeneous.map {
             FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
-                    resources = resources,
-                    isEditable = false,
-                    isProductHeterogeneous = true,
-                    expandedViews = mutableSetOf(),
-                    listener = object : FavouriteProductsViewModel.BaseProductsListListener {
-                        override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
-                            listener?.onGoToProductHeterogeneous(product)
-                        }
-                    })
+                                           resources = resources,
+                                           isEditable = false,
+                                           isProductHeterogeneous = true,
+                                           expandedViews = mutableSetOf(),
+                                           listener = object : FavouriteProductsViewModel.BaseProductsListListener {
+                                               override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+                                                   listener?.onGoToProductHeterogeneous(product)
+                                               }
+                                           })
         }.map {
             it.isAddToListVisible = false
             productHeterogeneousViewModels.add(it)
@@ -638,27 +652,27 @@ class DeliveryModeSeparatorItemView(override val layout: Int = R.layout.delivery
 fun Benefit?.getCountDownTimerFlashSale(flashSaleViewModel: FlashSaleViewModel, onFinished: () -> Unit, resources: AndroidResources, product: Product): CountDownTimer? {
     return this?.flashSale?.let {
         bindFlashSale(hide =
-        {
-            flashSaleViewModel.isFlashSale.set(false)
-            flashSaleViewModel.flashSaleStockText.set("")
-        },
-                show = {
-                    flashSaleViewModel.isFlashSale.set(true)
-                    flashSaleViewModel.flashSaleStockText.set(resources.getString(R.string.flash_sale_stock, product.stock))
-                },
-                update = { remainingTime, needDay ->
-                    if (needDay) {
-                        flashSaleViewModel.flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withDay, remainingTime[DAYS] as Long, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
-                    } else {
-                        flashSaleViewModel.flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
-                    }
-                },
-                exprationDate = expirationDate,
-                flashSale = it,
-                onFinished = {
-                    flashSaleViewModel.isFlashSale.set(false)
-                    onFinished.invoke()
+                      {
+                          flashSaleViewModel.isFlashSale.set(false)
+                          flashSaleViewModel.flashSaleStockText.set("")
+                      },
+                      show = {
+                          flashSaleViewModel.isFlashSale.set(true)
+                          flashSaleViewModel.flashSaleStockText.set(resources.getString(R.string.flash_sale_stock, product.stock))
+                      },
+                      update = { remainingTime, needDay ->
+                          if (needDay) {
+                              flashSaleViewModel.flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withDay, remainingTime[DAYS] as Long, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                          } else {
+                              flashSaleViewModel.flashSaleChronoText.set(resources.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS] as Long, remainingTime[MINUTES] as Long, remainingTime[SECONDS] as Long))
+                          }
+                      },
+                      exprationDate = expirationDate,
+                      flashSale = it,
+                      onFinished = {
+                          flashSaleViewModel.isFlashSale.set(false)
+                          onFinished.invoke()
 
-                })
+                      })
     }
 }

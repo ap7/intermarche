@@ -34,13 +34,13 @@ class UrlEnvConfig private constructor(
 
     companion object {
         val QA = wsConfig(baseUrl = "https://qa-api-red.mousquetaires.com",
-                          newsletterEnv = "/gestiondecompte/ReferentielClient/env/10/v1/",
+                          newsletterEnv = "/gestiondecompte/ReferentielClient/env/14/v1/",
                           appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/mobileversions/develop/",
                           appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                           itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                           loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                           termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                          loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/8/v1/",
+                          loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/10/v1/",
                           catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
                           catalinaKey = "1320686422602744",
                           mkpStep1Cart = "https://uat-mkt.mousquetaires.com/op/order/delivery?connect=true",
@@ -64,7 +64,7 @@ class UrlEnvConfig private constructor(
                              luckyCartUrl = "https://promomatching.luckycart.coluckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
 
         val PREPROD = wsConfig(baseUrl = "https://pp-api-red.mousquetaires.com",
-                               newsletterEnv = "/gestiondecompte/ReferentielClient/env/postprod/v1/",
+                               newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
                                appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
                                appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile-postprod/.well-known/openid-configuration",

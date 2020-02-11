@@ -114,12 +114,10 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
 
     @SuppressLint("CheckResult")
     fun setStore() {
-        Timber.e("setStore called")
-        userStoresManager.observeStoreStatus()
+         userStoresManager.observeStoreStatus()
                 .onErrorResumeNext { t: Throwable ->
                     Timber.e("setStore ${t.toString()}")
-                    return@onErrorResumeNext Observable.empty<StoreStatus>()
-
+                    Observable.empty<StoreStatus>()
                 }
                 .subscribeOn(ItmSchedulers.io())
                 .filter {

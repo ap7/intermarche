@@ -67,7 +67,7 @@
     <string name="account_menu_personal_data">Données personnelles</string>
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">Conditions d\'utilisation</string>
-    <string name="account_signout">Me déconnecter</string>
+    <string name="account_signout">Déconnexion</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
@@ -1558,9 +1558,9 @@
     <string name="feature_too_good_to_go">Too good to go</string>
 
 
-	<string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
-	<string name="too_good_to_go_btn">Découvrir</string>
-	<string name="too_good_to_go_title">Intermarché s\'engage</string>
+    <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
+    <string name="too_good_to_go_btn">Découvrir</string>
+    <string name="too_good_to_go_title">Intermarché s\'engage</string>
 
     <string name="criteo_sdk">Criteo</string>
     <string name="card_loyalty_canceled_title_dialog">Votre carte de fidélité est résiliée</string>

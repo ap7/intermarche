@@ -112,6 +112,22 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               private val productDetails: ProductDetails?,
                               tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
     override fun onTransitionEnd(transition: android.transition.Transition?) {
+        initViewModel()
+    }
+
+    override fun onTransitionResume(transition: android.transition.Transition?) {
+    }
+
+    override fun onTransitionPause(transition: android.transition.Transition?) {
+    }
+
+    override fun onTransitionCancel(transition: android.transition.Transition?) {
+    }
+
+    override fun onTransitionStart(transition: android.transition.Transition?) {
+    }
+
+    fun initViewModel() {
         bindBenefit(product)
         updateMarketPlaceDelivery(product.marketPlace?.delivery)
         countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
@@ -137,18 +153,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         } else {
             loadDetails()
         }
-    }
-
-    override fun onTransitionResume(transition: android.transition.Transition?) {
-    }
-
-    override fun onTransitionPause(transition: android.transition.Transition?) {
-    }
-
-    override fun onTransitionCancel(transition: android.transition.Transition?) {
-    }
-
-    override fun onTransitionStart(transition: android.transition.Transition?) {
     }
 
 

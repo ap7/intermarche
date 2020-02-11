@@ -23,12 +23,20 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import timber.log.Timber
+import java.util.Optional
 
 class CriteoSdkManager(val userStoresManager: UserStoresManager, val applicationContext: Context, val stoRetrieverInterface: StoRetrieverInterface, val tagContext: TagContext) {
 
@@ -39,6 +47,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val RETAIL_NAME_VALUE = "intermarche_app_dev"
         const val STORE_ID_KEY = "store_id"
     }
+
     val stoTracker = StoTracker.getInstance(applicationContext)
 
     init {
@@ -103,9 +112,21 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         }
     }
 
+    @SuppressLint("CheckResult")
     fun setStore() {
-        userStoresManager.getStoreOrError()
+         userStoresManager.observeStoreStatus()
+                .onErrorResumeNext { t: Throwable ->
+                    Timber.e("setStore ${t.toString()}")
+                    Observable.empty<StoreStatus>()
+                }
                 .subscribeOn(ItmSchedulers.io())
+                .filter {
+                    it is StorePresent
+                }
+                .cast(StorePresent::class.java)
+                .map {
+                    it.toStoreOrException()
+                }
                 .map {
                     val map: MutableMap<String, String> = mutableMapOf()
                     if (it.address.townLabel.isNullOrEmpty()) throw Throwable("Town Label null ")
@@ -116,26 +137,27 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
                     return@map map
                 }
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               Timber.e("set store")
-                               stoTracker.initialize(RETAIL_NAME_VALUE,
-                                                                                     it[STORE_ID_KEY],
-                                                                                     it[CITY_KEY],
-                                                                                     it[LAT_KEY],
-                                                                                     it[LON_KEY])
-                               if (BuildConfig.DEBUG) {
-                                   stoTracker.enableLogs()
-                               } else {
-                                   stoTracker.disableLogs()
-                               }
-                               stoTracker.setApplicationVersion(BuildConfig.HEADER_VERSION)
-                               isCriteoEnabled=true
+                .subscribe(
+                        {
+                            Timber.e("set store")
+                            stoTracker.initialize(RETAIL_NAME_VALUE,
+                                                  it[STORE_ID_KEY],
+                                                  it[CITY_KEY],
+                                                  it[LAT_KEY],
+                                                  it[LON_KEY])
+                            if (BuildConfig.DEBUG) {
+                                stoTracker.enableLogs()
+                            } else {
+                                stoTracker.disableLogs()
+                            }
+                            stoTracker.setApplicationVersion(BuildConfig.HEADER_VERSION)
+                            isCriteoEnabled = true
 
-                           },
-                           {
-                               Timber.e(it.toString())
-                               isCriteoEnabled=false
-                           })
+                        },
+                        {
+                            Timber.e(it.toString())
+                            isCriteoEnabled = false
+                        })
 
     }
 

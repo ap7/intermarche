@@ -14,8 +14,11 @@ import androidx.recyclerview.widget.DiffUtil.DiffResult
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.bumptech.glide.Glide
+import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue.AbkBtn
+import com.criteo.storetailsdk.tracker.StoTracker
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoButterfly
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.Banner
@@ -104,32 +107,32 @@ class ProductListAdapter(private val context: Context,
                     model.product.benefits.firstOrNull()?.let { benefit ->
                         benefit.flashSale?.let {
                             holder.countDownTimer = bindFlashSale(hide =
-                            {
-                                flashSaleContainer.go()
-                                flashSaleContainer.flash_sale_number.text = ""
-                            },
-                                    onFinished = {
-                                        models.removeAt(position)
-                                        notifyDataSetChanged()
-                                        itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
-                                    },
-                                    flashSale = it,
-                                    show = {
-                                        flashSaleContainer.show(true)
-                                        flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
-                                                ?: ""
-                                    },
-                                    exprationDate = benefit.expirationDate,
-                                    update = { remainingTime, needDay ->
-                                        if (needDay) {
-                                            flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                    ?: ""
-                                        } else {
-                                            flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                    ?: ""
-                                        }
+                                                                  {
+                                                                      flashSaleContainer.go()
+                                                                      flashSaleContainer.flash_sale_number.text = ""
+                                                                  },
+                                                                  onFinished = {
+                                                                      models.removeAt(position)
+                                                                      notifyDataSetChanged()
+                                                                      itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
+                                                                  },
+                                                                  flashSale = it,
+                                                                  show = {
+                                                                      flashSaleContainer.show(true)
+                                                                      flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
+                                                                              ?: ""
+                                                                  },
+                                                                  exprationDate = benefit.expirationDate,
+                                                                  update = { remainingTime, needDay ->
+                                                                      if (needDay) {
+                                                                          flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                                  ?: ""
+                                                                      } else {
+                                                                          flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                                  ?: ""
+                                                                      }
 
-                                    })
+                                                                  })
                                     ?.apply {
                                         countDownTimers.add(this)
                                     }
@@ -256,7 +259,7 @@ class ProductListAdapter(private val context: Context,
                 value?.product?.toCellModel(value.itemShoppingCart, Locale.FRANCE, AndroidResources(view.context))?.let { cellModel ->
                     productCellLayout.show()
                     productCellLayout.bind(model = cellModel, isProductReplace = false, isUserConnected = isUserConnected)
-                    productCellLayout.setOnProductClickListener(addOnProductClickListener(itemClickListener, productCellLayout, position = this.adapterPosition))
+                    productCellLayout.setOnProductClickListener(addOnProductClickListener(itemClickListener, productCellLayout, position = this.adapterPosition,stoFormat = butterFlyModel?.stoButterfly,context = context))
                 } ?: kotlin.run {
                     productCellLayout.go()
                 }
@@ -270,7 +273,7 @@ class ProductListAdapter(private val context: Context,
                 val backgroundBorder = GradientDrawable().apply {
                     shape = GradientDrawable.RECTANGLE
                     setStroke(view.context?.convertDpToPixel(2)
-                            ?: 2, safeButterFlyModel.stoButterfly.borderColor)
+                                      ?: 2, safeButterFlyModel.stoButterfly.borderColor)
                     setColor(Color.WHITE)
                 }
                 view.background = backgroundBorder
@@ -282,7 +285,7 @@ class ProductListAdapter(private val context: Context,
                         itemClickListener?.openRedirectButterFly(stoOptionMap.second)
                     }
                 }
-                if (safeButterFlyModel.buttonsButterfly.size ==  1) {
+                if (safeButterFlyModel.buttonsButterfly.size == 1) {
                     currentButtonButterFly = safeButterFlyModel.buttonsButterfly[0]
                 } else {
                     safeButterFlyModel.buttonsButterfly.forEachIndexed { index, buttonButterFly: ButtonButterFlyModel ->
@@ -352,22 +355,37 @@ class ProductListAdapter(private val context: Context,
 
     companion object {
         const val CRITEO_BANNER_POSITION = 3
-        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, productCellLayout: ProductCellLayout, position: Int): ProductClickListener {
+        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, productCellLayout: ProductCellLayout, position: Int, stoFormat: StoFormat? = null, context: Context?=null): ProductClickListener {
             return object : ProductClickListener {
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel) {
                     itemClickListener?.onShoppingCartQuantityClick(model)
+
                 }
 
                 override fun onShoppingCartClick(view: ProductCellLayout, model: CellProductModel) {
                     itemClickListener?.onShoppingCartClick(model)
+                    if (stoFormat != null) {
+                        context?.let {
+                            StoTracker.getInstance(it).basket(stoFormat, model.product.idProduit, AbkBtn)
+                        }
+                    }
                 }
 
                 override fun onShowDetails(product: Product) {
                     itemClickListener?.onShowDetails(product, productCellLayout, position)
+                    if (stoFormat != null) {
+                        context?.let {
+                            StoTracker.getInstance(it).openProductPage(stoFormat, product.idProduit)
+                        }
+                    }
                 }
 
                 override fun onAddToShoppingListClick(product: Product) {
                     itemClickListener?.onAddToShoppingListClick(product)
+                    context?.let {
+                        StoTracker.getInstance(it).addToList(stoFormat,product.idProduit)
+                    }
+
                 }
             }
         }

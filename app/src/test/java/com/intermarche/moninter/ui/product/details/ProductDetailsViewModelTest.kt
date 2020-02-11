@@ -74,7 +74,7 @@ class ProductDetailsViewModelTest {
     fun should_get_shopping_cart_when_observed() {
         // Given
         val viewModel = viewModel()
-
+        viewModel.initViewModel()
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
 
         // When
@@ -89,6 +89,8 @@ class ProductDetailsViewModelTest {
     fun should_invoke_cart_listener_when_click_and_shopping_cart_is_ecommerce() {
         // Given
         val viewModel = viewModel()
+        viewModel.initViewModel()
+
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE))))))
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(shoppingCart()))
         val listener = mock<Listener>()
@@ -106,6 +108,8 @@ class ProductDetailsViewModelTest {
     fun should_not_invoke_cart_listener_when_click_and_shopping_cart_is_not_ecommerce() {
         // Given
         val viewModel = viewModel()
+        viewModel.initViewModel()
+
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -122,6 +126,7 @@ class ProductDetailsViewModelTest {
     fun should_get_base_attributes_when_product_has_attributes() {
         // Given : Product instanced at test toplevel
         val viewModel = viewModel()
+        viewModel.initViewModel()
 
         // When : Object is initialized
 
@@ -136,6 +141,8 @@ class ProductDetailsViewModelTest {
     fun should_set_product_to_1_unit_when_add_to_cart() {
         // Given
         val viewModel = viewModel()
+        viewModel.initViewModel()
+
         viewModel.listener = mock()
 
         // When
@@ -149,6 +156,8 @@ class ProductDetailsViewModelTest {
     fun should_item_be_in_cart_when_it_was_added() {
         // Given
         val viewModel = viewModel()
+        viewModel.initViewModel()
+
         val newCart = shoppingCart(items = listOf(ShoppingCart.Item(product, 1, product.isSubstitutable, true, comment = "")))
 
         // When
@@ -181,6 +190,7 @@ class ProductDetailsViewModelTest {
         // Given
         given(productDetailsInteractor.get(eq(product))).willReturn(Single.error(RuntimeException("Test error")))
         val viewModel = viewModel()
+        viewModel.initViewModel()
 
         // When
         val nutritionFacts = viewModel.nutritionFacts.get()
@@ -199,7 +209,9 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(),tagContext = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock())
+        viewModel.initViewModel()
+
         //Then
         assertThat(viewModel.importantPictoViewModel).isNotNull()
     }
@@ -209,7 +221,9 @@ class ProductDetailsViewModelTest {
         //given
         LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(),tagContext = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock())
+        viewModel.initViewModel()
+
         //Then
         assertThat(viewModel.importantPictoViewModel).isNull()
     }

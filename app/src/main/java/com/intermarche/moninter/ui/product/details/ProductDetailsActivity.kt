@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -80,7 +81,7 @@ class ProductDetailsActivity : BaseActivity(
                 context.intentFor<ProductDetailsActivity>()
                         .putExtra(EXTRA_PRODUCTDETAILS, productDetails)
                         .putExtra(EXTRA_PRODUCT, productDetails.product)
-                        .putExtra(OPENED_FROM, FROM_SEARCH)
+                        .putExtra(OPENED_FROM, FROM_SCAN_DEEPLINK)
 
 
         fun makeTransitionAnimations(activity: Activity, view: ProductCellLayout, toolbar: Toolbar): ActivityOptions {
@@ -133,9 +134,16 @@ class ProductDetailsActivity : BaseActivity(
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply { ->
-            showLogoutTab()
+        signOutViewModel = getViewModel {
+            signOutViewModelFactory.supply { ->
+                showLogoutTab()
+            }
         }
+        val transition = window.sharedElementEnterTransition
+        if (transition != null && openedFrom != FROM_SCAN_DEEPLINK) {
+            transition.addListener(viewModel)
+        } else {
+            viewModel.initViewModel()
         }
         if (isProductDetailsV3Enabled()) {
             bindingsV3.model = viewModel
@@ -279,12 +287,13 @@ enum class OpenedFrom {
     FROM_SHOP,
     FROM_PROMOTION,
     FROM_FAVOURITE,
+    FROM_SCAN_DEEPLINK
 }
 
 class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {
 
     val images = imageUrls?.let {
-        it.map { imageUrl -> ProductDetailsImageFragmentViewModel(imageUrl ) }
+        it.map { imageUrl -> ProductDetailsImageFragmentViewModel(imageUrl) }
     } ?: listOf(ProductDetailsImageFragmentViewModel(""))
 
     override fun getItem(position: Int): Fragment = ProductDetailsImageFragment.newInstance(images[position])

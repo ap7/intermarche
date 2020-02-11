@@ -40,7 +40,7 @@ class UrlEnvConfig private constructor(
                           itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                           loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                           termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                          loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/8/v1/",
+                          loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/10/v1/",
                           catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
                           catalinaKey = "1320686422602744",
                           mkpStep1Cart = "https://uat-mkt.mousquetaires.com/op/order/delivery?connect=true",

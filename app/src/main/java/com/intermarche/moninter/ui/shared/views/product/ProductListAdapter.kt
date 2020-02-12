@@ -67,7 +67,7 @@ class ProductListAdapter(private val context: Context,
 
     fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position
-        bannerRepeatAfterPosition = repeatAfter
+        bannerRepeatAfterPosition = repeatAfter + 1
         luckyCartBanner = banner
         notifyDataSetChanged()
     }

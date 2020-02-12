@@ -253,7 +253,6 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     fun applySort(sort: Sort) {
-        productListViewManager.currentSort=sort
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)
     }

@@ -48,7 +48,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     val shouldResetRecyclerPosition = ObservableBoolean(false)
-    var currentSort: Sort = Sort.DEFAULT
 
 
     private val headerViewManager by unsafeLazy {
@@ -67,9 +66,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {
-        if (currentSort == Sort.DEFAULT) {
-            productsAdapter.setButterFly(butterFlyModel)
-        }
+        productsAdapter.setButterFly(butterFlyModel)
     }
 
     init {
@@ -100,7 +97,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                     } ?: false
 
                 } else items
-        val attachCriteo = selectedFilters.isEmpty() && currentSort == Sort.DEFAULT
+        val attachCriteo = selectedFilters.isEmpty()
         productsAdapter.updateData(filteredItems, if (attachCriteo) DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems().filterIsInstance(CellProductModel::class.java), items)) else null, attachCriteo)
         if (shouldResetRecyclerPosition.get()) {
             recyclerView.scrollToPosition(0)

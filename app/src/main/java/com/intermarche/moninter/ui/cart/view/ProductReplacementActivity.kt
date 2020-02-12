@@ -236,7 +236,6 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
      * *********************************************/
 
     private fun applySort(sort: Sort) {
-        productListViewManager.currentSort = sort
         productListViewManager.onLoading()
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)

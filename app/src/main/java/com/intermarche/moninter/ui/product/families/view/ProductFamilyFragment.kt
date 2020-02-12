@@ -261,7 +261,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
      * *********************************************/
 
     fun applySort(sort: Sort) {
-        productListViewManager.currentSort = sort
         productListViewManager.onLoading()
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)

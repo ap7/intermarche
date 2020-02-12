@@ -12,7 +12,6 @@ import androidx.databinding.ViewDataBinding
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.HORIZONTAL
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener
@@ -21,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import timber.log.Timber
+
 
 /**
  * Extensions for RecyclerView DataBinding
@@ -40,14 +40,15 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
     }
 }
 
-@BindingAdapter("autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", requireAll = false)
+@BindingAdapter("autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", requireAll = false)
 fun autobind(recycler: RecyclerView,
              autobindedViewModels: List<AutobindedViewModel>?,
              layoutManager: LayoutManager?,
              firstPosition: Int?,
              lastPosition: Int?,
              firstPositionChangedEvent: InverseBindingListener?,
-             lastPositionChangedEvent: InverseBindingListener?) {
+             lastPositionChangedEvent: InverseBindingListener?,
+             lastPositionReachedEvent: InverseBindingListener?) {
     recycler.layoutManager = layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
@@ -61,7 +62,8 @@ fun autobind(recycler: RecyclerView,
             firstPosition = firstPosition,
             lastPosition = lastPosition,
             firstPositionChangedEvent = firstPositionChangedEvent,
-            lastPositionChangedEvent = lastPositionChangedEvent
+            lastPositionChangedEvent = lastPositionChangedEvent,
+            lastPositionReached = lastPositionReachedEvent
     )
 }
 
@@ -71,13 +73,20 @@ fun setItemDecoration(recycler: RecyclerView, oldItemsDecoration: Collection<Ite
     itemsDecoration?.forEach { recycler.addItemDecoration(it) }
 }
 
-private fun onScroll(recycler: RecyclerView, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?) {
-    if (recycler.getTag(R.id.binding_init_was_done) as? Boolean != true && (firstPositionChangedEvent != null || lastPositionChangedEvent != null)) {
+private fun onScroll(recycler: RecyclerView, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?, lastPositionReached: InverseBindingListener?) {
+    if (recycler.getTag(R.id.binding_init_was_done) as? Boolean != true && (firstPositionChangedEvent != null || lastPositionChangedEvent != null || lastPositionReached != null)) {
         recycler.addOnScrollListener(object : OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
                 firstPositionChangedEvent?.onChange()
                 lastPositionChangedEvent?.onChange()
+            }
+
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView, newState)
+                if (!recyclerView.canScrollVertically(1) && newState == RecyclerView.SCROLL_STATE_IDLE) {
+                    lastPositionReached?.onChange()
+                }
             }
         })
         recycler.setTag(R.id.binding_init_was_done, true)
@@ -200,5 +209,5 @@ class GenericAutobindedViewHolder(private val binding: ViewDataBinding) : ViewHo
 interface AutobindedViewModel {
     val layout: Int
     val variable: Int
-    fun onCleared () {}
+    fun onCleared() {}
 }

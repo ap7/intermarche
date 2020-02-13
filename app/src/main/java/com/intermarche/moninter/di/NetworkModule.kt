@@ -115,6 +115,13 @@ class NetworkModule {
                     level = if (isFeatureActivated(OKHTTP_LOGS)) BODY else NONE
                 })
                 .addInterceptor(itmInterceptor)
+                .addNetworkInterceptor {
+                    it.proceed(
+                            it.request()
+                                    .newBuilder()
+                                    .header("User-Agent", BuildConfig.VERSION_NAME)
+                                    .build())
+                }
                 .cache(cache)
 
         if (isDataDomeEnabled()) {

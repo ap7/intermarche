@@ -2,7 +2,7 @@ package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.annotations.SerializedName
 
-data class LoyaltyResponseJson(@SerializedName("num") val loyaltyNumber: String,
+data class LoyaltyResponseJson(@SerializedName(value = "num", alternate =["numFid"]) val loyaltyNumber: String,
                                @SerializedName("nbVisitesEnCours") val visitsInProgress: Int,
                                @SerializedName("nbVisitesPourBonus") val minVisitsForBonus: Int,
                                @SerializedName("tauxBonusEnCours") val currentBonusRate: Int,
@@ -26,8 +26,18 @@ data class LoyaltyResponseJson(@SerializedName("num") val loyaltyNumber: String,
                                /**
                                 * Sentence that announces what's up with the current bonus
                                 */
-                               @SerializedName("wordingAvtSocle") val bonusSentence: String?
+                               @SerializedName("wordingAvtSocle") val bonusSentence: String?,
+
+                               @SerializedName("statut") val cardStatus : String?
 ) {
     data class ErrorJson(@SerializedName("code") val code: Int,
                          @SerializedName("msg") val message: String)
+
+    companion object {
+        // status enumeration
+        //case ls card
+        val STATUS_CARD_LS = "ENC"
+        //case fid card or already activated ls card
+        val STATUS_CARD_OPERATIONAL = "OPE"
+    }
 }

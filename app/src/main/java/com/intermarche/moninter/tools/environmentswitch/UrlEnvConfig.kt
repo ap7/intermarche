@@ -2,6 +2,7 @@ package com.intermarche.moninter.tools.environmentswitch
 
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureLsCardEnabled
 
 class UrlEnvConfig private constructor(
         val signInApiBaseUrl: String,
@@ -40,7 +41,7 @@ class UrlEnvConfig private constructor(
                           itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                           loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                           termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                          loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/10/v1/",
+                          loyaltyBasePath = if (isFeatureLsCardEnabled()) "/cartefidelite/v1/loyalty_card/" else "/cartefidelite/ReferentielMetaService/card/env/10/v1/",
                           catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
                           catalinaKey = "1320686422602744",
                           mkpStep1Cart = "https://uat-mkt.mousquetaires.com/op/order/delivery?connect=true",
@@ -55,7 +56,7 @@ class UrlEnvConfig private constructor(
                              itmConnectDiscoveryUrl = "https://int2-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                              loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                              termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                             loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/7/v1/",
+                             loyaltyBasePath = if (isFeatureLsCardEnabled())"/cartefidelite/v1/loyalty_card/" else "/cartefidelite/ReferentielMetaService/card/env/7/v1/",
                              catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
                              catalinaKey = "1320686422602744",
                              mkpStep1Cart = "https://int-mkt.mousquetaires.com/op/order/delivery?connect=true",
@@ -70,7 +71,7 @@ class UrlEnvConfig private constructor(
                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile-postprod/.well-known/openid-configuration",
                                loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                                termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                               loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/",
+                               loyaltyBasePath = if (isFeatureLsCardEnabled()) "/cartefidelite/v1/loyalty_card/" else "/cartefidelite/ReferentielMetaService/card/v1/",
                                catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
                                catalinaKey = "1320686422602744",
                                mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
@@ -85,7 +86,7 @@ class UrlEnvConfig private constructor(
                             itmConnectDiscoveryUrl = "https://itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                            loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/",
+                            loyaltyBasePath = if (isFeatureLsCardEnabled()) "/cartefidelite/v1/loyalty_card/" else "/cartefidelite/ReferentielMetaService/card/v1/" ,
                             catalinaUrl = "https://www.bons.intermarche.com",
                             catalinaKey = "1320686422602744",
                             mkpStep1Cart = "https://www.intermarche-shopping.fr/op/order/delivery?connect=true",

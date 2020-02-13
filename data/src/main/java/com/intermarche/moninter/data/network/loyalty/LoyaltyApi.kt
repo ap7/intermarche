@@ -1,14 +1,16 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyRequestJson
 import io.reactivex.Single
 import retrofit2.http.Body
 import retrofit2.http.POST
+import retrofit2.http.Path
 import retrofit2.Response as HttpResponse
 
 
 interface LoyaltyApi {
 
-    @POST("cardbonusinfo2")
-    fun getLoyaltyInfos(@Body query: LoyaltyRequestJson): Single<HttpResponse<LoyaltyResponseJson>>
+    @POST("{info_endpoint}")
+    fun getLoyaltyInfos(@Path("info_endpoint") info_endpoint: String, @Body query: LoyaltyRequestJson): Single<HttpResponse<LoyaltyResponseJson>>
 
 }

@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseJson.Companion.STATUS_CARD_OPERATIONAL
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.*
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -10,15 +12,26 @@ import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
 
-internal fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime): LoyaltyRequestJson {
+internal fun createLoyaltyQuery(isFeatureLsCardEnabled: Boolean, loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime): LoyaltyRequestJson {
     val parisDateTime = dateTime.withZoneSameInstant(ZONE_ID_PARIS)
-    return LoyaltyRequestJson(LoyaltyRequestJson.HeaderJson(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
-                                                            requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
-                                                            loyaltyCode = "IF",
-                                                            channel = "WEB",
-                                                            lang = "FR",
-                                                            processType = "3"),
-                              LoyaltyRequestJson.ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate?.toJson()))
+    return LoyaltyRequestJson(
+            if (isFeatureLsCardEnabled) HeaderJsonMainstream(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
+                    requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
+                    loyaltyCode = "IF",
+                    channel = "WEB",
+                    lang = "FR",
+                    processType = "3")
+            else HeaderJsonLegacy(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
+                    requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
+                    loyaltyCode = "IF",
+                    channel = "WEB",
+                    lang = "FR",
+                    processType = "3"),
+            if (isFeatureLsCardEnabled)
+                ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate?.toJson(), "FR", "IM")
+            else ClientIdentificationJsonLegacy(loyaltyNumber, lastName, firstName, birthDate?.toJson())
+    )
+
 }
 
 internal fun LocalDate.toJson(): String = format(BIRTH_DATE_FORMATTER)
@@ -32,7 +45,8 @@ internal fun LoyaltyResponseJson.toLoyaltyState(): LoyaltyState = LoyaltyState(
                                    storeId = storeId,
                                    dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                                    bonusSentence = bonusSentence,
-                                   balanceReset = getBalanceReset()),
+                                   balanceReset = getBalanceReset(),
+                                   operational = cardStatus == STATUS_CARD_OPERATIONAL),
         status = LoyaltyState.Status.OK
 )
 

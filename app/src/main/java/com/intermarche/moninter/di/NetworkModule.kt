@@ -46,6 +46,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.OKHTTP_LOGS
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDataDomeForced
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureActivated
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureLsCardEnabled
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService

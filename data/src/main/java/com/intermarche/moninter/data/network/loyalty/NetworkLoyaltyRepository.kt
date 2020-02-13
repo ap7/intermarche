@@ -19,7 +19,13 @@ import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                                private val gson: Gson,
                                private val accountService: AccountService,
-                               private val cache: Cache<LoyaltyState>) : LoyaltyRepository {
+                               private val cache: Cache<LoyaltyState>,
+                               private val isFeatureLsCardEnabled: Boolean) : LoyaltyRepository {
+
+    companion object {
+        private val LOYALTY_INFO_ENDPOINT_LEGACY = "cardbonusinfo2"
+        private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "infos"
+    }
 
     override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, dateTime: ZonedDateTime, forceLoad: Boolean): Single<LoyaltyState> {
         return getLoyaltyInfos(loyaltyNumber, firstName, lastName, null, dateTime, forceLoad)
@@ -50,8 +56,11 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
             }
         }
 
-        return Single.fromCallable { createLoyaltyQuery(loyaltyNumber, firstName, lastName, birthDate, dateTime) }
-                .flatMap(loyaltyApi::getLoyaltyInfos)
+        return Single.fromCallable { createLoyaltyQuery(isFeatureLsCardEnabled, loyaltyNumber, firstName, lastName, birthDate, dateTime) }
+                .flatMap { request ->
+                    if (isFeatureLsCardEnabled) loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
+                    else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_LEGACY, request)
+                }
                 .map { response ->
                     when {
                         response.isSuccessful -> response.body()!!.toLoyaltyState()

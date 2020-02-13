@@ -349,14 +349,13 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                 imageRes = R.drawable.img_loyalty,
                 actions = listOf(
                         ActionViewModel(
-                                actionRes = R.string.loyalty_setup_linking_cta,
-                                isPrimary = true,
-                                onClick = { listener?.onLinkLoyalty() }),
-                        ActionViewModel(
                                 actionRes = R.string.loyalty_cta_create_card,
+                                isPrimary = true,
+                                onClick = { listener?.onCreateLoyalty() }),
+                        ActionViewModel(
+                                actionRes = R.string.loyalty_setup_linking_cta,
                                 isPrimary = false,
-                                actionDescriptionRes = R.string.loyalty_no_card_question,
-                                onClick = { listener?.onCreateLoyalty() }
+                                onClick = { listener?.onLinkLoyalty() }
                         )
                 )
         ))

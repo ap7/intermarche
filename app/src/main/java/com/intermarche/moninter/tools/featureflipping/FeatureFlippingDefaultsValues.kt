@@ -21,4 +21,5 @@ object FeatureFlippingDefaultsValues {
     const val TOO_GOOD_TO_GO_DEFAULT_VALUE = true
     const val DIDOMI_DEFAULT_VALUE = false
     const val CRITEO_DEFAULT_VALUE=true
+    const val LS_CARD_DEFAULT_VALUE = false
 }

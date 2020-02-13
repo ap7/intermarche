@@ -88,6 +88,11 @@
 		<item
 			android:id="@+id/feature_criteo_sdk"
 			android:checkable="true"
-			android:title="@string/criteo_sdk" />
+			android:title="@string/criteo_sdk"/>
+
+        <item
+            android:id="@+id/feature_ls_card"
+            android:checkable="true"
+            android:title="@string/feature_ls_card" />
 	</group>
 </menu>

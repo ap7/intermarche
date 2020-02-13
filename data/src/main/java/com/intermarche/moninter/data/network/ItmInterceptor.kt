@@ -117,7 +117,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
 
 
-val PATHS_REQUIRED_TOKE = listOf("animations-commerciales","bonachat","cartefidelite","codereduction","commandes","consommateur","data-layer","gestiondecompte","produits/v2/consommateurs","relation-client/v1/client","tunnelachat","panier","prochains-creneaux","byKeywordAndCategory")
+val PATHS_REQUIRED_TOKE = listOf("animations-commerciales","bonachat","cartefidelite","codereduction","commandes","consommateur","data-layer","gestiondecompte","produits/v2/consommateurs","relation-client/v1/client","tunnelachat","panier","prochains-creneaux","byKeywordAndCategory", "loyalty_card/info")
 
 fun Request.isTokenRequired():Boolean{
     return PATHS_REQUIRED_TOKE.any {

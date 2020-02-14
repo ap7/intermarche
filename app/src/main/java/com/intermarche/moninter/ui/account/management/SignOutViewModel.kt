@@ -1,6 +1,10 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.annotation.SuppressLint
+import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
+import androidx.lifecycle.Lifecycle.Event.ON_RESUME
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.app.NeedReLoggingManager
@@ -18,7 +22,7 @@ import io.reactivex.rxkotlin.plusAssign
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
-open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, private val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences, private var showLogoutTabListener: (() -> Unit)? = null) : ViewModel() {
+open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, private val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences, private var showLogoutTabListener: (() -> Unit)? = null) : ViewModel(), LifecycleObserver {
     val endSessionUrl
         get() = itmConnectProvider.authStateManager.getEndSessionUrl()
 
@@ -32,21 +36,21 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
 
     val compositeDisposable = CompositeDisposable()
 
-    init {
-
+    @OnLifecycleEvent(ON_RESUME)
+    fun setNeedReloggingObservable() {
         compositeDisposable += NeedReLoggingManager.needReLoggingBehaviorSubject
                 .subscribe({
-                    if (it.first && userSession.isSignedIn()) {
-                        doSignOut()
-                        val rcId = onlinePreferences.getAuthProfile()?.accountId
-                        //Set Dynatrace user id
-                        Dynatrace.identifyUser(rcId)
-                        CrashlyticsExceptionReporter.reportNotFatalException(Throwable(), "Session expirée rcId : $rcId traceId : ${it.second}")
-                        NeedReLoggingManager.needReLoggingBehaviorSubject.onNext(Pair(false, null))
-                    }
-                }, {
-                    Timber.e(it)
-                })
+                               if (it.first && userSession.isSignedIn()) {
+                                   doSignOut()
+                                   val rcId = onlinePreferences.getAuthProfile()?.accountId
+                                   //Set Dynatrace user id
+                                   Dynatrace.identifyUser(rcId)
+                                   CrashlyticsExceptionReporter.reportNotFatalException(Throwable(), "Session expirée rcId : $rcId traceId : ${it.second}")
+                                   NeedReLoggingManager.needReLoggingBehaviorSubject.onNext(Pair(false, null))
+                               }
+                           }, {
+                               Timber.e(it)
+                           })
 
     }
 
@@ -56,19 +60,23 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
         signOutObsevable().subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    showLogoutTabListener?.invoke()
-                }, { error ->
-                    showLogoutTabListener?.invoke()
-                    Timber.w(error)
-                })
+                               showLogoutTabListener?.invoke()
+                           }, { error ->
+                               showLogoutTabListener?.invoke()
+                               Timber.w(error)
+                           })
     }
 
-
+    @OnLifecycleEvent(ON_PAUSE)
+    fun clearNeedReloggingObservable() {
+        compositeDisposable.dispose()
+    }
     override fun onCleared() {
         super.onCleared()
         showLogoutTabListener = null
-        compositeDisposable.dispose()
-    }
+     }
+
+
 
 }
 

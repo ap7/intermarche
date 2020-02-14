@@ -167,9 +167,6 @@
             android:name=".ui.account.signup.SignUpTypeActivity"
             android:label="@string/signup_type_title"/>
         <activity
-            android:name=".ui.account.signup.SignUpTypeProActivity"
-            android:label="@string/signup_pro_title"/>
-        <activity
             android:name=".ui.cart.view.ShoppingCartActivity"
             android:label="@string/shopping_cart_title"
             android:launchMode="singleTask"
@@ -203,9 +200,7 @@
         <activity
             android:name=".ui.checkout.signup.CheckoutSignUpTypeActivity"
             android:label="@string/signup_type_title"/>
-        <activity
-            android:name=".ui.checkout.signup.CheckoutSignUpTypeProActivity"
-            android:label="@string/signup_pro_title"/>
+
         <activity
             android:name=".ui.checkout.DeliveryMethodsActivity"
             android:label="@string/checkout_delivery_methods_title"/>
@@ -234,11 +229,7 @@
             android:name=".ui.home.v2.HomeActivity"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.NavigableActivity.Home"/>
-        <activity
 
-            android:name=".ui.home.HomeActivityLegacy"
-            android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity.Home"/>
         <activity
             android:name=".ui.order.OrderBarcodeActivity"
             android:screenOrientation="sensorLandscape"

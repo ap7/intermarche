@@ -113,8 +113,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     @Inject lateinit var locale: Locale
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
-    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    lateinit var signOutViewModel: SignOutViewModel
 
     private lateinit var androidResources: AndroidResources
     private lateinit var menu: Menu
@@ -172,9 +170,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel.onClearListener = this
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply{
-            showLogoutTab()
-        } }
         initToolbar()
         displayUpAsBack(true)
         intent?.getBooleanExtra(CAME_FROM_DOUBLE_CART, false)?.let {

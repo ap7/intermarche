@@ -131,11 +131,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private var dialog: AlertDialog? = null
     private var isCommingFromHome = false
     private var blockReload = false
-    @Inject
-    lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    lateinit var signOutViewModel: SignOutViewModel
-    @Inject
-    lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
+    @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
     lateinit var butterFlyViewModel: ButterflyViewModel
     lateinit var eventTechnicalName: String
     /* ***************** */
@@ -145,12 +141,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        signOutViewModel = getViewModel {
-            signOutViewModelFactory.supply {
-                showLogoutTab()
-            }
-        }
-
         butterFlyViewModel = getViewModel {
             butterflyViewModelFactory.supply()
         }

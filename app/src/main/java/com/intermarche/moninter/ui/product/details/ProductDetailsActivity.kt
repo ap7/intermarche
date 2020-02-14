@@ -109,8 +109,6 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
-    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    lateinit var signOutViewModel: SignOutViewModel
     private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
     private val bindingsV3 by bind<com.intermarche.moninter.databinding.ProductDetailsActivityV3Binding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
@@ -134,11 +132,6 @@ class ProductDetailsActivity : BaseActivity(
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
-        signOutViewModel = getViewModel {
-            signOutViewModelFactory.supply { ->
-                showLogoutTab()
-            }
-        }
         val transition = window.sharedElementEnterTransition
         if (transition != null && openedFrom != FROM_SCAN_DEEPLINK) {
             transition.addListener(viewModel)

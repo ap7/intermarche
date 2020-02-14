@@ -103,6 +103,7 @@
                     itemDecoration="@{model.itemDecoration}"
                     lastPositionReached="@{() -> model.onLastPositionReached()}"
                     visible="@{model.listDetailsVisibility}"
+					adaptPagingUpdate="@{true}"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:clipChildren="false"

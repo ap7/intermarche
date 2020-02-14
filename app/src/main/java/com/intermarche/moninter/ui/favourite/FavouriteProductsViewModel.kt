@@ -401,8 +401,10 @@ class FavouriteProductsViewModel(
     private fun updateContent(pair: Pair<List<CellProductModel>, List<ProductCategory>>, pageIndex: Int = 1) {
         if (pageIndex > 1) {
             nbrProducts = pair.first.size
-            headerListViewModel.set(UsualProductHeaderViewModel(nbrProducts, true, headerListener, isFavouriteListDetails, listName, checkedStateObserver))
             productsViewModel.addAll(computeItemList(pair.first, pair.second))
+            if (headerListViewModel.get()?.isEditMode?.get() == true) {
+                headerListener.onEditClicked()
+            }
             return
         }
         if (pair.first.isEmpty()) {

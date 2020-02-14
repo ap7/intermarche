@@ -24,10 +24,14 @@ import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.management.SignOutViewModel
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import io.didomi.sdk.Didomi
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
@@ -36,12 +40,12 @@ import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
-    @Inject
-    lateinit var appVersionManager: AppVersionManager
-    @Inject
-    lateinit var tagManager: TagManager
-    @Inject
-    lateinit var tagContext: TagContext
+    @Inject lateinit var appVersionManager: AppVersionManager
+    @Inject lateinit var tagManager: TagManager
+    @Inject lateinit var tagContext: TagContext
+    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
+    lateinit var signOutViewModel: SignOutViewModel
+
     var screenName: String = javaClass.simpleName
     var dialogLoyaltyCanceled: AlertDialog? = null
 
@@ -61,6 +65,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
         if (shouldShowDidomi && LocalFeatureFlipping.isDidomiEnabled()) {
@@ -98,11 +104,23 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        if (!::signOutViewModel.isInitialized) {
+            signOutViewModel = getViewModel {
+                signOutViewModelFactory.supply {
+                    showLogoutTab()
+                }
+            }
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
         sendScreenTag()
         tagManager.setBatchDoNotDisturbMode(false)
+
     }
 
     open fun sendScreenTag() {
@@ -183,10 +201,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                            appVersionInfo.lastAppUrl,
-                                            appAvailableAction)
+                                                                                                          appVersionInfo.lastAppUrl,
+                                                                                                          appAvailableAction)
                                     AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                            appVersionInfo.lastAppUrl)
+                                                                                                            appVersionInfo.lastAppUrl)
                                     else -> appAvailableAction.invoke()
                                 }
                             },

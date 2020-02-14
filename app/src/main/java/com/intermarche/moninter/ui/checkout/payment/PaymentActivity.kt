@@ -68,8 +68,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     lateinit var viewManager: PaymentViewManager
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
-    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    lateinit var signOutViewModel: SignOutViewModel
 
     /* ******************* */
     /*      Lifecycle      */
@@ -77,10 +75,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply {
-            showLogoutTab()
-        } }
-
         initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
                            isDisplayingCartSummary = false) { validate() }
 

@@ -49,10 +49,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     @Inject
     lateinit var vmFactory: FavouriteProductsViewModelFactory
 
-    @Inject
-    lateinit var signOutViewModelFactory: SignOutViewModelFactory
-
-    lateinit var signOutViewModel: SignOutViewModel
 
     lateinit var viewModel: FavouriteProductsViewModel
 
@@ -73,11 +69,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
-        signOutViewModel = getViewModel {
-            signOutViewModelFactory.supply {
-                showLogoutTab()
-            }
-        }
         viewModel.listId = intent.extras?.getInt(SELECTED_LIST_ID_KEY) ?: 0
         viewModel.isFavouriteListDetails = true
         val listName = intent.extras?.getString(SELECTED_LIST_NAME_KEY)
@@ -150,7 +141,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         dialog = showAlertDialog {
             setTitle(R.string.add_all_items_popup_title)
             setMessage(if (availableProducts.isEmpty()) getString(R.string.add_all_items_popup_value_only_unavailable_products)
-            else getString(if (availableProducts.size == viewModel.allShoppingListProducts.size) R.string.add_all_items_popup_value_only_available_products else R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
+                       else getString(if (availableProducts.size == viewModel.allShoppingListProducts.size) R.string.add_all_items_popup_value_only_available_products else R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
             setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                 dialog.dismiss()
                 viewModel.allShoppingListProducts.map {
@@ -195,7 +186,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
 
     override fun onDeleteProductsError() {
         displaySnackbar(R.string.ws_error_delete_usual_product,
-                R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
+                        R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
     }
 
     override fun onQuickViewOpen(product: Product) {

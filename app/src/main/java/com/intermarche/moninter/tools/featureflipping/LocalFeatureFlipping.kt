@@ -3,7 +3,10 @@ package com.intermarche.moninter.tools.featureflipping
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CRITEO
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CUSTOMISATION_HOME
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DATA_DOME
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DATA_DOME_USER_AGENT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DIDOMI
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DOUBLE_PANIER
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FAVOURITE_PRODUCTS_LIST
@@ -11,11 +14,12 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FAVOURITE_PROD
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FID_ORDER_DATE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FLASH_SALE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.GOOGLE_ANALYTICS
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ITM_CONNECT_MIGRATION
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TOO_GOOD_TO_GO
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.*
 
 object LocalFeatureFlipping : FeatureFlipping {
 
@@ -46,6 +50,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isDataDomeEnabled() = isFeatureActivated(DATA_DOME)
     fun isDataDomeForced() = isFeatureActivated(DATA_DOME_USER_AGENT)
     fun isFeatureCriteoEnabled() = isFeatureActivated(CRITEO)
+    fun isFeatureItmConnectMigrationEnabled() = isFeatureActivated(ITM_CONNECT_MIGRATION)
 
 }
 

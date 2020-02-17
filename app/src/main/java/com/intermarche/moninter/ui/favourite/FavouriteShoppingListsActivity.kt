@@ -67,6 +67,11 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
         itemTouchHelper.attachToRecyclerView(bindings.shoppingListRecycler)
     }
 
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendShoppingListViewDisplayTag()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         favouriteListsViewModel.callback = null

@@ -21,8 +21,8 @@ import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
-import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
+import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -565,7 +565,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender) = BatchTagManager(tagSender)
+    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender, tagContext)
 
 
     @Provides
@@ -624,7 +624,7 @@ class DataModule {
     fun provideFireBaseAnalytics(application: Context): FirebaseAnalytics {
         return FirebaseAnalytics.getInstance(application)
     }
-    
+
     @Provides
     @Singleton
     fun provideAssetsManager(context: Context): AssetManager = context.assets
@@ -635,5 +635,5 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences)
+    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences): LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences)
 }

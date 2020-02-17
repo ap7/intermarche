@@ -1,12 +1,4 @@
-<code_scheme name="Intermarche Android" version="173">
-    <option name="AUTODETECT_INDENTS" value="false" />
-    <option name="OTHER_INDENT_OPTIONS">
-        <value>
-            <option name="CONTINUATION_INDENT_SIZE" value="4" />
-        </value>
-    </option>
-    <option name="LINE_SEPARATOR" value="&#xA;" />
-    <option name="FORMATTER_TAGS_ENABLED" value="true" />
+<code_scheme name="Intermarche Android copy1" version="173">
     <AndroidXmlCodeStyleSettings>
         <option name="USE_CUSTOM_SETTINGS" value="true" />
         <option name="LAYOUT_SETTINGS">
@@ -67,31 +59,31 @@
         </option>
         <option name="IMPORT_LAYOUT_TABLE">
             <value>
-                <package name="android" withSubpackages="true" static="false" />
                 <emptyLine />
-                <package name="com" withSubpackages="true" static="false" />
                 <emptyLine />
-                <package name="junit" withSubpackages="true" static="false" />
                 <emptyLine />
-                <package name="net" withSubpackages="true" static="false" />
                 <emptyLine />
-                <package name="org" withSubpackages="true" static="false" />
                 <emptyLine />
-                <package name="java" withSubpackages="true" static="false" />
                 <emptyLine />
-                <package name="javax" withSubpackages="true" static="false" />
                 <emptyLine />
-                <package name="" withSubpackages="true" static="false" />
                 <emptyLine />
-                <package name="" withSubpackages="true" static="true" />
                 <emptyLine />
+                <package name="android" static="false" withSubpackages="true" />
+                <package name="com" static="false" withSubpackages="true" />
+                <package name="junit" static="false" withSubpackages="true" />
+                <package name="net" static="false" withSubpackages="true" />
+                <package name="org" static="false" withSubpackages="true" />
+                <package name="java" static="false" withSubpackages="true" />
+                <package name="javax" static="false" withSubpackages="true" />
+                <package name="" static="false" withSubpackages="true" />
+                <package name="" static="true" withSubpackages="true" />
             </value>
         </option>
     </JavaCodeStyleSettings>
     <JetCodeStyleSettings>
         <option name="PACKAGES_TO_USE_STAR_IMPORTS">
             <value>
-                <package name="kotlinx.android.synthetic" withSubpackages="true" static="false" />
+                <package name="kotlinx.android.synthetic" static="false" withSubpackages="true" />
             </value>
         </option>
         <option name="NAME_COUNT_TO_USE_STAR_IMPORT" value="2147483647" />
@@ -101,71 +93,15 @@
     <MarkdownNavigatorCodeStyleSettings>
         <option name="RIGHT_MARGIN" value="72" />
     </MarkdownNavigatorCodeStyleSettings>
-    <Objective-C-extensions>
-        <file>
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Import" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Macro" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Typedef" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Enum" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Constant" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Global" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Struct" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="FunctionPredecl" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Function" />
-        </file>
-        <class>
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Property" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="Synthesize" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="InitMethod" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="StaticMethod" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="InstanceMethod" />
-            <option name="com.jetbrains.cidr.lang.util.OCDeclarationKind" value="DeallocMethod" />
-        </class>
-        <extensions>
-            <pair source="cpp" header="h" fileNamingConvention="NONE" />
-            <pair source="c" header="h" fileNamingConvention="NONE" />
-        </extensions>
-    </Objective-C-extensions>
-    <DBN-PSQL>
-        <case-options enabled="false">
-            <option name="KEYWORD_CASE" value="lower" />
-            <option name="FUNCTION_CASE" value="lower" />
-            <option name="PARAMETER_CASE" value="lower" />
-            <option name="DATATYPE_CASE" value="lower" />
-            <option name="OBJECT_CASE" value="preserve" />
-        </case-options>
-        <formatting-settings enabled="false" />
-    </DBN-PSQL>
-    <DBN-SQL>
-        <case-options enabled="false">
-            <option name="KEYWORD_CASE" value="lower" />
-            <option name="FUNCTION_CASE" value="lower" />
-            <option name="PARAMETER_CASE" value="lower" />
-            <option name="DATATYPE_CASE" value="lower" />
-            <option name="OBJECT_CASE" value="preserve" />
-        </case-options>
-        <formatting-settings enabled="false">
-            <option name="STATEMENT_SPACING" value="one_line" />
-            <option name="CLAUSE_CHOP_DOWN" value="chop_down_if_statement_long" />
-            <option name="ITERATION_ELEMENTS_WRAPPING" value="chop_down_if_not_single" />
-        </formatting-settings>
-    </DBN-SQL>
     <XML>
         <option name="XML_ATTRIBUTE_WRAP" value="4" />
         <option name="XML_LEGACY_SETTINGS_IMPORTED" value="true" />
     </XML>
-    <editorconfig>
-        <option name="ENABLED" value="false" />
-    </editorconfig>
     <codeStyleSettings language="JAVA">
         <option name="ALIGN_MULTILINE_CHAINED_METHODS" value="true" />
         <option name="METHOD_CALL_CHAIN_WRAP" value="5" />
     </codeStyleSettings>
     <codeStyleSettings language="XML">
-        <option name="FORCE_REARRANGE_MODE" value="1" />
-        <indentOptions>
-            <option name="CONTINUATION_INDENT_SIZE" value="4" />
-        </indentOptions>
         <arrangement>
             <rules>
                 <section>
@@ -194,7 +130,8 @@
                         <match>
                             <AND>
                                 <NAME>.*:id</NAME>
-                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android</XML_NAMESPACE>
+                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android
+                                </XML_NAMESPACE>
                             </AND>
                         </match>
                     </rule>
@@ -204,7 +141,8 @@
                         <match>
                             <AND>
                                 <NAME>.*:name</NAME>
-                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android</XML_NAMESPACE>
+                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android
+                                </XML_NAMESPACE>
                             </AND>
                         </match>
                     </rule>
@@ -245,7 +183,8 @@
                         <match>
                             <AND>
                                 <NAME>.*:layout_width</NAME>
-                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android</XML_NAMESPACE>
+                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android
+                                </XML_NAMESPACE>
                             </AND>
                         </match>
                     </rule>
@@ -255,7 +194,8 @@
                         <match>
                             <AND>
                                 <NAME>.*:layout_height</NAME>
-                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android</XML_NAMESPACE>
+                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android
+                                </XML_NAMESPACE>
                             </AND>
                         </match>
                     </rule>
@@ -265,7 +205,8 @@
                         <match>
                             <AND>
                                 <NAME>.*:layout_.*</NAME>
-                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android</XML_NAMESPACE>
+                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android
+                                </XML_NAMESPACE>
                             </AND>
                         </match>
                         <order>BY_NAME</order>
@@ -276,7 +217,8 @@
                         <match>
                             <AND>
                                 <NAME>.*:width</NAME>
-                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android</XML_NAMESPACE>
+                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android
+                                </XML_NAMESPACE>
                             </AND>
                         </match>
                         <order>BY_NAME</order>
@@ -287,7 +229,8 @@
                         <match>
                             <AND>
                                 <NAME>.*:height</NAME>
-                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android</XML_NAMESPACE>
+                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android
+                                </XML_NAMESPACE>
                             </AND>
                         </match>
                         <order>BY_NAME</order>
@@ -298,7 +241,8 @@
                         <match>
                             <AND>
                                 <NAME>.*</NAME>
-                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android</XML_NAMESPACE>
+                                <XML_NAMESPACE>http://schemas.android.com/apk/res/android
+                                </XML_NAMESPACE>
                             </AND>
                         </match>
                         <order>BY_NAME</order>
@@ -317,9 +261,24 @@
                 </section>
             </rules>
         </arrangement>
+        <indentOptions>
+            <option name="CONTINUATION_INDENT_SIZE" value="4" />
+        </indentOptions>
+        <option name="FORCE_REARRANGE_MODE" value="1" />
     </codeStyleSettings>
     <codeStyleSettings language="kotlin">
         <option name="ALIGN_MULTILINE_PARAMETERS_IN_CALLS" value="true" />
         <option name="FIELD_ANNOTATION_WRAP" value="1" />
     </codeStyleSettings>
+    <editorconfig>
+        <option name="ENABLED" value="false" />
+    </editorconfig>
+    <option name="AUTODETECT_INDENTS" value="false" />
+    <option name="OTHER_INDENT_OPTIONS">
+        <value>
+            <option name="CONTINUATION_INDENT_SIZE" value="4" />
+        </value>
+    </option>
+    <option name="LINE_SEPARATOR" value="&#xA;" />
+    <option name="FORMATTER_TAGS_ENABLED" value="true" />
 </code_scheme>

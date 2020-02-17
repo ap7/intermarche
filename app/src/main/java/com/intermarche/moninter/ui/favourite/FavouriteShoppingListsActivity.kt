@@ -85,7 +85,7 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
     }
 
     override fun onListItemClick(shoppingListItem: ShoppingListItem) {
-        goTo(FavouriteShoppingListDetailsActivity.createIntent(this, shoppingListItem.listId, shoppingListItem.libelle))
+        goTo(FavouriteShoppingListDetailsActivity.createIntent(this, shoppingListItem.listId, shoppingListItem.libelle, shoppingListItem.nbProduct))
     }
 
     override fun onCreateListClick() {

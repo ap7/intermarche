@@ -13,4 +13,7 @@ interface LoyaltyApi {
     @POST("{info_endpoint}")
     fun getLoyaltyInfos(@Path("info_endpoint") info_endpoint: String, @Body query: LoyaltyRequestJson): Single<HttpResponse<LoyaltyResponseJson>>
 
+    @POST("activate_card/account/{accountNumber}")
+    fun activateLoyaltyCard(@Path("accountNumber") accountNumber: Int)
+
 }

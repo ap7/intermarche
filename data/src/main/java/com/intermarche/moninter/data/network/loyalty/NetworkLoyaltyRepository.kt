@@ -24,7 +24,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
 
     companion object {
         private val LOYALTY_INFO_ENDPOINT_LEGACY = "cardbonusinfo2"
-        private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "infos"
+        private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "loyalty_card/infos"
     }
 
     override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, dateTime: ZonedDateTime, forceLoad: Boolean): Single<LoyaltyState> {

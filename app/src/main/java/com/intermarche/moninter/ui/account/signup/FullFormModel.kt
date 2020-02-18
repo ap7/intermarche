@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
+import com.intermarche.moninter.ui.shared.views.form.Field.CompanyNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
@@ -36,6 +37,7 @@ class FullFormModel(defaultCountry: Country?,
 
     @get:Bindable
     var companyName: String? by bindable(null, BR.companyName)
+    val companyValidator = CompanyNameField
 
     @get:Bindable
     var siren: String? by bindable(null, BR.siren)
@@ -123,5 +125,6 @@ class FullFormModel(defaultCountry: Country?,
 
     @get:Bindable
     var loyaltyCardNumber: String? by bindable(null, BR.loyaltyCardNumber)
+
 
 }

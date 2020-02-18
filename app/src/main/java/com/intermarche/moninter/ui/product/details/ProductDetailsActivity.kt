@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
@@ -133,10 +134,10 @@ class ProductDetailsActivity : BaseActivity(
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
         val transition = window.sharedElementEnterTransition
-        if (transition != null && openedFrom != FROM_SCAN_DEEPLINK) {
-            transition.addListener(viewModel)
-        } else {
+        if (openedFrom == FROM_CART || openedFrom == FROM_SCAN_DEEPLINK) {
             viewModel.initViewModel()
+        } else {
+            transition.addListener(viewModel)
         }
         if (isProductDetailsV3Enabled()) {
             bindingsV3.model = viewModel
@@ -280,7 +281,8 @@ enum class OpenedFrom {
     FROM_SHOP,
     FROM_PROMOTION,
     FROM_FAVOURITE,
-    FROM_SCAN_DEEPLINK
+    FROM_SCAN_DEEPLINK,
+    FROM_CART
 }
 
 class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {

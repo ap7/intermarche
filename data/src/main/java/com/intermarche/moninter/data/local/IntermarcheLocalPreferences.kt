@@ -15,6 +15,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val START_TIME_TUNNEL = "start_time_tunnel"
         private const val VERSION_HOME_CUSTOMISATION_KEY = "is_home_customisation_init"
         private const val VERSION_HOME_CUSTOMISATION = 1
+        private const val LS_CARD_ACTIVATION_DATE_KEY = "ls_card_activation_date_key"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -124,4 +125,23 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
             preferencesStorage.save(it.name, 1)
         }
     }
+
+    override fun saveLSCardActivationDate(timeStamp: Long) {
+        synchronized(this) {
+            preferencesStorage.save(LS_CARD_ACTIVATION_DATE_KEY, timeStamp)
+        }
+    }
+
+    override fun getLSCardActivationDate(): Long {
+        synchronized(this) {
+            return preferencesStorage.getLong(LS_CARD_ACTIVATION_DATE_KEY)
+        }
+    }
+
+    override fun removeLSCardActivationDate() {
+        synchronized(this) {
+            preferencesStorage.remove(LS_CARD_ACTIVATION_DATE_KEY)
+        }
+    }
+
 }

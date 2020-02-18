@@ -328,8 +328,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences)
     }
 
     @Provides
@@ -774,8 +774,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences): SignOutViewModelFactory {
-        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences)
+    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences): SignOutViewModelFactory {
+        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences)
     }
 
     @Provides

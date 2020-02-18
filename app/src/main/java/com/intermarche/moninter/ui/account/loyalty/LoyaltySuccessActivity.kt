@@ -41,6 +41,10 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
                 titleText = getString(R.string.loyalty_success_linking_title)
                 msgText = getString(R.string.loyalty_success_linking_msg)
             }
+            FlowType.ACTIVATION -> {
+                titleText = getString(R.string.loyalty_success_card_activation_title)
+                msgText = getString(R.string.loyalty_success_card_activation_message)
+            }
         }
         title.text = titleText
         msg.text = msgText

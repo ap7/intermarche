@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -25,7 +26,8 @@ class AccountViewModel(val userSession: UserSession,
                        appAuthConfiguration: AppAuthConfiguration,
                        favouriteListsRepository: FavouriteListsRepository,
                        adsFactory: AdsFactory,
-                       onlinePreferences: OnlinePreferences) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences) {
+                       onlinePreferences: OnlinePreferences,
+                       localPreferences: LocalPreferences) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences) {
 
     val isConnected: Boolean
         get() = userSession.isSignedIn()

@@ -430,6 +430,8 @@
     <string name="loyalty_success_linking_msg">Retrouvez dès à présent votre solde et vos avantages dans la rubrique Fidélité.</string>
     <string name="loyalty_success_linking_title">Votre carte est associée\u00a0!</string>
     <string name="loyalty_success_title">Félicitations</string>
+    <string name="loyalty_success_card_activation_title">Félicitations</string>
+    <string name="loyalty_success_card_activation_message">Votre carte de fidélité a bien été activée.\nL\'association de votre carte de fidélité à votre compte digital peut prendre quelques minutes. Rendez-vous dans votre espace fidélité pour plus d\'informations. </string>
     <string name="loyalty_title">Ma carte fidélité</string>
     <string name="loyalty_tos_accept_button">J\'accepte</string>
     <string name="loyalty_tos_msg">En cliquant sur ce bouton, j\'accepte les CGU et je crée ma carte</string>

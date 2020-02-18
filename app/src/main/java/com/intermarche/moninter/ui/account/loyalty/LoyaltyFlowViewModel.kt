@@ -1,19 +1,25 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
+import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.Quadruplet
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import io.reactivex.Completable
 import io.reactivex.Single
+import java.lang.Exception
 
 class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
@@ -22,11 +28,13 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                            val urlEnvConfig: UrlEnvConfig,
                            val form: FullFormModel,
                            val storesManager: UserStoresManager,
-                           var shouldResetLoyaltyFlow: Boolean) {
+                           var shouldResetLoyaltyFlow: Boolean,
+                           private val loyaltyRepository: LoyaltyRepository) {
 
     enum class FlowType {
         CREATION,
-        LINKING
+        LINKING,
+        ACTIVATION
     }
 
     var flowType: FlowType = FlowType.CREATION
@@ -105,7 +113,25 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
     }
 
-    fun verifyLoyaltyCard(): Completable {
+    fun activateLsCard(): Completable {
+        return userProfile.getAuthProfile()?.let {
+            val userAccount = userProfile.getAccount()
+            loyaltyRepository.activateLoyaltyCard(it.accountId, true, true, LoyaltyActivationOptin(
+                    form.optinMail ?: userAccount?.optins?.mail,
+                    form.optinSms ?: userAccount?.optins?.mail,
+                    form.optinEmail ?: userAccount?.optins?.mail,
+                    form.optinEmail ?: userAccount?.optins?.mail,
+                    form.optinEmail ?: userAccount?.optins?.mail)
+                    , userAccount?.birthDate, userAccount?.firstName, userAccount?.lastName, userAccount?.storeId, form.loyaltyCardNumber)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+        } ?: Completable.error(Exception("User not connected."))
+    }
+
+    /**
+     * @return whether the verified card is operational.
+     */
+    fun verifyLoyaltyCard(): Single<Boolean> {
         return verifyLoyaltyCardUseCase.execute(quadruplet(form))
     }
 

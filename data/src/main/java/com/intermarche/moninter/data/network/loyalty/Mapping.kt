@@ -2,6 +2,8 @@ package com.intermarche.moninter.data.network.loyalty
 
 import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseJson.Companion.STATUS_CARD_OPERATIONAL
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.*
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -71,4 +73,18 @@ internal fun LoyaltyResponseJson.ErrorJson.toException() = when (code) {
     4 -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
     else -> Exception()
 }
+
+internal fun createLoyaltyActivationRequest(attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?): LoyaltyActivationRequest {
+    return LoyaltyActivationRequest(attachCard, activeCard, optins?.toOptinsJson(), birthDate?.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")), firstName, lastName, pdvId, fidNumber)
+}
+
+internal fun LoyaltyActivationOptin.toOptinsJson(): List<LoyaltyActivationRequest.OptinJson> = mutableListOf<LoyaltyActivationRequest.OptinJson>().apply {
+    mail?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_MAIL, it)) }
+    email?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_EMAIL, it)) }
+    sms?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_SMS, it)) }
+    groupement?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_GROUPEMENT, it)) }
+    shareDetails?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_SHARE, it)) }
+    phone?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_PHONE, it)) }
+}
+
 

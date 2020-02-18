@@ -19,4 +19,8 @@ interface LocalPreferences {
     fun initHomeCustomisationPreferences()
     fun reorderHomeCustomisationreferences()
     fun rearrangeHomeCustomisationPreferences(keys:List<KeyHomeItems>)
+
+    fun saveLSCardActivationDate(timeStamp: Long)
+    fun getLSCardActivationDate(): Long
+    fun removeLSCardActivationDate()
 }

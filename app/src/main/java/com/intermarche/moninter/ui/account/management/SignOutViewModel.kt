@@ -69,7 +69,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
 
     @OnLifecycleEvent(ON_PAUSE)
     fun clearNeedReloggingObservable() {
-        compositeDisposable.dispose()
+        compositeDisposable.clear()
     }
     override fun onCleared() {
         super.onCleared()

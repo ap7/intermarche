@@ -259,7 +259,7 @@ class ProductListAdapter(private val context: Context,
                 value?.product?.toCellModel(value.itemShoppingCart, Locale.FRANCE, AndroidResources(view.context))?.let { cellModel ->
                     productCellLayout.show()
                     productCellLayout.bind(model = cellModel, isProductReplace = false, isUserConnected = isUserConnected)
-                    productCellLayout.setOnProductClickListener(addOnProductClickListener(itemClickListener, productCellLayout, position = this.adapterPosition,stoFormat = butterFlyModel?.stoButterfly,context = context))
+                    productCellLayout.setOnProductClickListener(addOnProductClickListener(itemClickListener, productCellLayout, position = this.adapterPosition, stoFormat = butterFlyModel?.stoButterfly, context = context))
                 } ?: kotlin.run {
                     productCellLayout.go()
                 }
@@ -288,12 +288,9 @@ class ProductListAdapter(private val context: Context,
                 if (safeButterFlyModel.buttonsButterfly.size == 1) {
                     currentButtonButterFly = safeButterFlyModel.buttonsButterfly[0]
                 } else {
-                    safeButterFlyModel.buttonsButterfly.forEachIndexed { index, buttonButterFly: ButtonButterFlyModel ->
+                    safeButterFlyModel.buttonsButterfly.filter { it.product != null }.forEachIndexed { index, buttonButterFly: ButtonButterFlyModel ->
                         val currentButton: Button? = if (index > 3) null else buttonsViews[index]
-                        if (buttonButterFly.product != null) {
-                            currentButton?.show()
-                        }
-
+                        currentButton?.show()
                         currentButton?.text = buttonButterFly.label
                         if (currentPostionButterFlyModel == -1) {
                             currentButtonButterFly = buttonButterFly
@@ -355,7 +352,7 @@ class ProductListAdapter(private val context: Context,
 
     companion object {
         const val CRITEO_BANNER_POSITION = 3
-        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, productCellLayout: ProductCellLayout, position: Int, stoFormat: StoFormat? = null, context: Context?=null): ProductClickListener {
+        private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, productCellLayout: ProductCellLayout, position: Int, stoFormat: StoFormat? = null, context: Context? = null): ProductClickListener {
             return object : ProductClickListener {
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel) {
                     itemClickListener?.onShoppingCartQuantityClick(model)
@@ -383,7 +380,7 @@ class ProductListAdapter(private val context: Context,
                 override fun onAddToShoppingListClick(product: Product) {
                     itemClickListener?.onAddToShoppingListClick(product)
                     context?.let {
-                        StoTracker.getInstance(it).addToList(stoFormat,product.idProduit)
+                        StoTracker.getInstance(it).addToList(stoFormat, product.idProduit)
                     }
 
                 }

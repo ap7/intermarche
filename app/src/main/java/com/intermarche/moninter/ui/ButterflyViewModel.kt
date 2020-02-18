@@ -99,6 +99,8 @@ class ButterflyViewModel(private val shoppingCart: ShoppingCart,
                                                                        }) {
                                                                    newButtons.sortBy { it.position }
                                                                    butterFly.value = ButterFlyModel(butterflyFormat, newButtons.toList())
+                                                               } else {
+                                                                   butterFly.value = null
                                                                }
                                                            }
                                                        })

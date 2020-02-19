@@ -737,6 +737,7 @@
     <string name="signup_success_loyalty_message">Bien entendu, une fois votre compte activé, vous pourrez associer ou créer une carte de fidélité.</string>
     <string name="signup_success_header">On y est presque !</string>
     <string name="signup_success_title">Félicitations\u00a0!</string>
+    <string name="selected_store_information">Vous êtes maintenant sur le magasin %s.</string>
 
     <string name="signup_type_title">Mon identité</string>
 

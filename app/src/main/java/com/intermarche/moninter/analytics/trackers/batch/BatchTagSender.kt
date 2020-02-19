@@ -1,7 +1,6 @@
 package com.intermarche.moninter.analytics.trackers.batch
 
 import com.batch.android.Batch
-import com.batch.android.json.JSONObject
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -55,19 +54,14 @@ class BatchTagSender(private val locationSource: LocationSource) {
     /**
      * Log an event
      */
-    fun logEvent(id: String, tagLabel: String? = null, params: Map<String, String> = emptyMap()) {
-        val data = params.entries
-                .fold(JSONObject()) { acc, (key, value) ->
-                    acc.put(key, value)
-                }
-
+    fun logEvent(id: String, tagLabel: String? = null) {
         val label = tagLabel?.toSlugify()
 
         if (BuildConfig.DEBUG) {
-            Timber.d("Logging Batch event [$id] with label='$label' and data=${data?.toString(1)}")
+            Timber.d("Logging Batch event [$id] with label= $label}")
         }
 
-        Batch.User.trackEvent(id, label, data)
+        Batch.User.trackEvent(id, label)
     }
 
     fun tagGeolocation() {

@@ -1556,11 +1556,12 @@
     <string name="feature_data_dome">Datadome</string>
     <string name="feature_data_dome_user_agent">Datadome user agent</string>
     <string name="feature_too_good_to_go">Too good to go</string>
+    <string name="feature_itm_connect_migration">Itm Connect migration</string>
 
 
-	<string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
-	<string name="too_good_to_go_btn">Découvrir</string>
-	<string name="too_good_to_go_title">Intermarché s\'engage</string>
+    <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
+    <string name="too_good_to_go_btn">Découvrir</string>
+    <string name="too_good_to_go_title">Intermarché s\'engage</string>
 
     <string name="criteo_sdk">Criteo</string>
     <string name="card_loyalty_canceled_title_dialog">Votre carte de fidélité est résiliée</string>

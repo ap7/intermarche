@@ -30,6 +30,16 @@ class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private
         }
     }
 
+    fun saveStoreLocally(store: Store): Completable {
+        if (store.isPrivate && !userProfile.hasAccessToStore(store.id)) {
+            return Completable.error(PrivateStoreException())
+        }
+
+        return storesManager.saveStoreToLocalStorage(store).doOnComplete {
+            cartSyncer.notifyChange()
+        }
+    }
+
     fun execute(storeId: String): Completable = storeRepository.getStoreDetails(storeId)
             .flatMapCompletable { execute(it) }
 }

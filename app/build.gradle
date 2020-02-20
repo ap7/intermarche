@@ -175,6 +175,7 @@ android {
             buildConfigField "Integer", "AT_SITE_ID", "591721"
             buildConfigField "String", "AT_LOG", "\"logc187\""
             buildConfigField "String", "AT_SECURED_LOG", "\"logs1187\""
+            buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app_dev\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
@@ -217,6 +218,7 @@ android {
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "String", "DATA_DOME_API_KEY", "\"${data_dome_prod_api_key}\""
             buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
+            buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher"]

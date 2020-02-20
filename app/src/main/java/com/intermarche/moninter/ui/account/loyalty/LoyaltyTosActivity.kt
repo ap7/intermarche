@@ -1,7 +1,11 @@
 package com.intermarche.moninter.ui.account.loyalty
 
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.View
 import android.webkit.WebResourceRequest
@@ -19,6 +23,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.loyalty.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
@@ -117,6 +122,12 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         errorLayout.setOnClickListener { loadTermsOfUse() }
     }
 
+    private fun startActivationAlarm() {
+        val alarmManager: AlarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val pendingIntent: PendingIntent = PendingIntent.getBroadcast(this, 100, Intent().apply { action = ACTION_ACTIVATION_COLLAPSED }, 0)
+        alarmManager.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + 1000 * 60 * 2, pendingIntent)
+    }
+
     private fun activateCard() {
         compositeDisposable += viewModel.activateLsCard()
                 .doOnSubscribe { button.startAnimation() }
@@ -124,6 +135,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                 .subscribe({
                     tagManager.sendLoyaltyTermsConfirmed(viewModel.flowType == CREATION)
                     goTo(LoyaltySuccessActivity.createIntent(this))
+                    startActivationAlarm()
                 }, { t ->
                     Timber.e(t)
                     alertDialog = showAlertDialog {

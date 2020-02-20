@@ -425,12 +425,13 @@
     <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de fidélité.</string>
     <string name="loyalty_store_title">Mon magasin fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
+    <string name="loyalty_ls_success_button">Continuer mes courses</string>
     <string name="loyalty_success_creation_msg">Vous recevrez un email de confirmation à l\'adresse %1$s dès qu\'elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>
     <string name="loyalty_success_linking_msg">Retrouvez dès à présent votre solde et vos avantages dans la rubrique Fidélité.</string>
     <string name="loyalty_success_linking_title">Votre carte est associée\u00a0!</string>
     <string name="loyalty_success_title">Félicitations</string>
-    <string name="loyalty_success_card_activation_title">Félicitations</string>
+    <string name="loyalty_success_card_activation_title">C’est tout bon !</string>
     <string name="loyalty_success_card_activation_message">Votre carte de fidélité a bien été activée.\nL\'association de votre carte de fidélité à votre compte digital peut prendre quelques minutes. Rendez-vous dans votre espace fidélité pour plus d\'informations. </string>
     <string name="loyalty_title">Ma carte fidélité</string>
     <string name="loyalty_tos_accept_button">J\'accepte</string>
@@ -441,6 +442,9 @@
     <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
     <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
     <string name="loyalty_rotate_phone_description"><![CDATA[<font face="Open Sans"><b>Astuce :</b> Pour afficher votre carte fidélité, basculez votre mobile ou cliquez sur l’image.</font>]]></string>
+
+    <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>
+    <string name="loyalty_state_waiting_association_message"></string>
 
     <string name="menu_action_sopping_cart">Panier</string>
 

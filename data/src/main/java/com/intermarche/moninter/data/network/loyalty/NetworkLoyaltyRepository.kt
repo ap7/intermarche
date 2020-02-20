@@ -13,6 +13,7 @@ import io.reactivex.Single
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import retrofit2.Response
+import java.lang.Exception
 import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 
 class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
@@ -42,7 +43,13 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
 
     override fun verifyLoyaltyCard(quadruplet: Quadruplet, dateTime: ZonedDateTime): Single<Boolean> {
         return getLoyaltyInfos(quadruplet.cardNumber, quadruplet.firstName, quadruplet.lastName, quadruplet.birthDate, dateTime, true).map {
-            it.infos?.operational ?: false
+            if (isFeatureLsCardEnabled) {
+                it.infos?.operational?.let {ope ->
+                    ope
+                } ?: error("loyalty state not resolved.")
+            } else {
+                true
+            }
         }
     }
 
@@ -85,7 +92,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     override fun activateLoyaltyCard(accountNumber: String, attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?): Completable {
         return loyaltyApi.activateLoyaltyCard(accountNumber, createLoyaltyActivationRequest(attachCard, activeCard, optins, birthDate, firstName, lastName, pdvId, fidNumber)).map {
             if (it.isSuccessful) {
-                localPreferences.saveLSCardActivationDate(System.currentTimeMillis())
+                localPreferences.requestLSCardUpdate()
             } else {
                 error(it.message())
             }

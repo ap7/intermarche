@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.os.Bundle
@@ -26,11 +27,8 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.isLandscape
 import javax.inject.Inject
 
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true), Listener {
@@ -108,9 +106,21 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     override fun onStart() {
         super.onStart()
         viewModel.listener = this
+
+
+        viewModel.loyaltyActivationReceiverRegistration {
+            viewModel.refreshData(true)
+        }?.let {
+            registerReceiver(it, IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED))
+        }
     }
 
     override fun onStop() {
+
+        viewModel.loyaltyActivationReceiverUnRegistration()?.let {
+            unregisterReceiver(it)
+        }
+
         super.onStop()
         viewModel.listener = null
     }

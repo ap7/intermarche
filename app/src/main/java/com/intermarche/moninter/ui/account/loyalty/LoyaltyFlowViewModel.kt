@@ -17,6 +17,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel
+import com.intermarche.moninter.utils.LoyaltyCardActivationReceiver
 import io.reactivex.Completable
 import io.reactivex.Single
 import java.lang.Exception
@@ -29,7 +30,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                            val form: FullFormModel,
                            val storesManager: UserStoresManager,
                            var shouldResetLoyaltyFlow: Boolean,
-                           private val loyaltyRepository: LoyaltyRepository) {
+                           private val loyaltyRepository: LoyaltyRepository,
+                           private val localPreferences: LocalPreferences) {
 
     enum class FlowType {
         CREATION,
@@ -38,6 +40,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     }
 
     var flowType: FlowType = FlowType.CREATION
+
+    var loyaltyCardActivationReceiver: LoyaltyCardActivationReceiver ? = null
 
     init {
         userProfile.getAccount()?.let { account ->
@@ -127,6 +131,18 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                     .observeOn(ItmSchedulers.mainThread())
         } ?: Completable.error(Exception("User not connected."))
     }
+
+    fun loyaltyActivationReceiverRegistration(activationAction: () -> Unit): LoyaltyCardActivationReceiver? {
+        if (localPreferences.isLSUpdateRequested()) {
+            return LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, activationAction).also {
+                loyaltyCardActivationReceiver = it
+            }
+        }
+
+        return null
+    }
+
+    fun loyaltyActivationReceiverUnRegistration(): LoyaltyCardActivationReceiver? = loyaltyCardActivationReceiver
 
     /**
      * @return whether the verified card is operational.

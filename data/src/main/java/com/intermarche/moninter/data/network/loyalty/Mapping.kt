@@ -30,14 +30,15 @@ internal fun createLoyaltyQuery(isFeatureLsCardEnabled: Boolean, loyaltyNumber: 
                     lang = "FR",
                     processType = "3"),
             if (isFeatureLsCardEnabled)
-                ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate?.toJson(), "FR", "IM")
-            else ClientIdentificationJsonLegacy(loyaltyNumber, lastName, firstName, birthDate?.toJson())
+                ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate?.toJson(true /*it should be false but service sees the old format here ..*/), "FR", "IM")
+            else ClientIdentificationJsonLegacy(loyaltyNumber, lastName, firstName, birthDate?.toJson(true))
     )
 
 }
 
-internal fun LocalDate.toJson(): String = format(BIRTH_DATE_FORMATTER)
-private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+internal fun LocalDate.toJson(legacy: Boolean): String = format(if (legacy) BIRTH_DATE_FORMATTER_LEGACY else BIRTH_DATE_FORMATTER)
+private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+private val BIRTH_DATE_FORMATTER_LEGACY = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
 internal fun LoyaltyResponseJson.toLoyaltyState(): LoyaltyState = LoyaltyState(
         infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
@@ -75,7 +76,7 @@ internal fun LoyaltyResponseJson.ErrorJson.toException() = when (code) {
 }
 
 internal fun createLoyaltyActivationRequest(attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?): LoyaltyActivationRequest {
-    return LoyaltyActivationRequest(attachCard, activeCard, optins?.toOptinsJson(), birthDate?.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")), firstName, lastName, pdvId, fidNumber)
+    return LoyaltyActivationRequest(attachCard, activeCard, optins?.toOptinsJson(), birthDate?.toJson(false), firstName, lastName, pdvId, fidNumber)
 }
 
 internal fun LoyaltyActivationOptin.toOptinsJson(): List<LoyaltyActivationRequest.OptinJson> = mutableListOf<LoyaltyActivationRequest.OptinJson>().apply {

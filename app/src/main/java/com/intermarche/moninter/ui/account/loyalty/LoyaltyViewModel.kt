@@ -10,6 +10,7 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
@@ -34,6 +35,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.LoyaltyCardActivationReceiver
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -49,8 +51,9 @@ class LoyaltyViewModelFactory(private val loyaltyRepository: LoyaltyRepository,
                               private val userProfile: UserProfile,
                               private val accountService: AccountService,
                               private val storeRepository: StoreRepository,
-                              private val getUserVouchersInteractor: GetUserVouchersInteractor) {
-    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor)
+                              private val getUserVouchersInteractor: GetUserVouchersInteractor,
+                              private val localPreferences: LocalPreferences) {
+    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences)
 }
 
 
@@ -58,7 +61,10 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                        private val userProfile: UserProfile,
                        private val accountService: AccountService,
                        private val storeRepository: StoreRepository,
-                       getUserVouchersInteractor: GetUserVouchersInteractor) : ViewModel(), LifecycleObserver {
+                       getUserVouchersInteractor: GetUserVouchersInteractor,
+                       private val localPreferences: LocalPreferences) : ViewModel(), LifecycleObserver {
+
+    private var loyaltyCardActivationReceiver: LoyaltyCardActivationReceiver? = null
 
     /* *********************************************
      * Exposed
@@ -139,6 +145,12 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     fun refresh() = refreshData(force = true)
 
     fun refreshData(force: Boolean) {
+
+        if (localPreferences.isLSUpdateRequested()){
+            setWaitingActivation()
+            return
+        }
+
         val localAccount = userProfile.getAccount()
         val accountId = userProfile.getAuthProfile()?.accountId
         if (localAccount == null || accountId == null) {
@@ -390,6 +402,29 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         ))
         isLoading.set(false)
         hasData.set(false)
+    }
+
+    /* *********************************************
+    * LS card activation
+    * *********************************************/
+    fun loyaltyActivationReceiverRegistration(action: () -> Unit): LoyaltyCardActivationReceiver? {
+        if (localPreferences.isLSUpdateRequested()) {
+            return LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, action).also {
+                loyaltyCardActivationReceiver = it
+            }
+        }
+        return null
+    }
+
+    fun loyaltyActivationReceiverUnRegistration(): LoyaltyCardActivationReceiver? = loyaltyCardActivationReceiver
+
+
+    fun setWaitingActivation() {
+        emptyState.set(EmptyStateViewModel(titleRes = R.string.loyalty_state_waiting_association_title,
+                imageRes = R.drawable.img_loyalty,
+                infoRes = R.string.loyalty_state_waiting_association_message))
+        hasData.set(false)
+        isLoading.set(false)
     }
 
 }

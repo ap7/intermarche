@@ -126,19 +126,21 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         }
     }
 
-    override fun saveLSCardActivationDate(timeStamp: Long) {
+    override fun requestLSCardUpdate() {
         synchronized(this) {
-            preferencesStorage.save(LS_CARD_ACTIVATION_DATE_KEY, timeStamp)
+            preferencesStorage.save(LS_CARD_ACTIVATION_DATE_KEY, System.currentTimeMillis())
         }
     }
 
-    override fun getLSCardActivationDate(): Long {
+    override fun isLSUpdateRequested(): Boolean {
         synchronized(this) {
-            return preferencesStorage.getLong(LS_CARD_ACTIVATION_DATE_KEY)
+            return preferencesStorage.getLong(LS_CARD_ACTIVATION_DATE_KEY).let {
+                (System.currentTimeMillis() - it) < 1000 * 60 * 2 // 2 min
+            }
         }
     }
 
-    override fun removeLSCardActivationDate() {
+    override fun removeLsUpdateRequest() {
         synchronized(this) {
             preferencesStorage.remove(LS_CARD_ACTIVATION_DATE_KEY)
         }

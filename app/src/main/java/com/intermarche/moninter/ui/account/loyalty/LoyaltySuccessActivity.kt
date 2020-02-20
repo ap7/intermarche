@@ -1,15 +1,15 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
+import android.content.IntentFilter
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.*
+import timber.log.Timber
 import javax.inject.Inject
 
 class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_activity) {
@@ -19,6 +19,7 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
     private val title by bindView<TextView>(R.id.loyalty_success_title)
     private val msg by bindView<TextView>(R.id.loyalty_success_msg)
     private val button by bindView<Button>(R.id.loyalty_success_button)
+    private val image by bindView<ImageView>(R.id.activity_success_image)
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<LoyaltySuccessActivity>()
@@ -30,29 +31,50 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         supportActionBar?.setDisplayHomeAsUpEnabled(false)
         val titleText: String
         val msgText: String
+        val btnText: String
         val email = viewModel.getUserEmail()
         when (viewModel.flowType) {
 
             FlowType.CREATION -> {
                 titleText = getString(R.string.loyalty_success_creation_title)
                 msgText = getString(R.string.loyalty_success_creation_msg, email)
+                btnText = getString(R.string.loyalty_success_button)
             }
             FlowType.LINKING -> {
                 titleText = getString(R.string.loyalty_success_linking_title)
                 msgText = getString(R.string.loyalty_success_linking_msg)
+                btnText = getString(R.string.loyalty_success_button)
             }
             FlowType.ACTIVATION -> {
                 titleText = getString(R.string.loyalty_success_card_activation_title)
                 msgText = getString(R.string.loyalty_success_card_activation_message)
+                btnText = getString(R.string.loyalty_ls_success_button)
+                image.setImageResource(R.drawable.ic_ls_waiting_association)
             }
         }
         title.text = titleText
         msg.text = msgText
+        button.setText(btnText)
 
         button.setOnClickListener {
             leaveFlow()
         }
+
+        viewModel.loyaltyActivationReceiverRegistration {
+            Timber.d("Loyalty card activated, profile updated")
+            onBackPressed()
+        }?.let {
+            registerReceiver(it, IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED))
+        }
+
+
     }
+
+    override fun onDestroy() {
+        viewModel.loyaltyActivationReceiverUnRegistration()?.let { unregisterReceiver(it) }
+        super.onDestroy()
+    }
+
 
     private fun leaveFlow() {
         injector.releaseSignUpComponent()

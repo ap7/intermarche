@@ -28,7 +28,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
             syncAccountInteractor.reinitCache()
             favouriteListsRepository.dropFavouriteShoppingListsCache()
             adsFactory.clear(AdPartner.LUCKY_CART)
-            localPreferences.removeLSCardActivationDate()
+            localPreferences.removeLsUpdateRequest()
         }
     }
 

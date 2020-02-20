@@ -44,7 +44,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val CITY_KEY = "city"
         const val LAT_KEY = "lat"
         const val LON_KEY = "lon"
-        val STORE_ID_KEY = "store_id"
+        const val STORE_ID_KEY = "store_id"
     }
 
     val stoTracker = StoTracker.getInstance(applicationContext)

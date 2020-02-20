@@ -61,9 +61,11 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     companion object {
         const val SELECTED_LIST_ID_KEY = "SELECTED_LIST_ID_KEY"
         const val SELECTED_LIST_NAME_KEY = "SELECTED_LIST_NAME_KEY"
-        fun createIntent(source: Context, selectedListId: Int, selectedListName: String) = source.intentFor<FavouriteShoppingListDetailsActivity>().apply {
+        const val SELECTED_LIST_SIZE_KEY = "SELECTED_LIST_SIZE_KEY"
+        fun createIntent(source: Context, selectedListId: Int, selectedListName: String, listSize: Int) = source.intentFor<FavouriteShoppingListDetailsActivity>().apply {
             this.putExtra(SELECTED_LIST_ID_KEY, selectedListId)
             this.putExtra(SELECTED_LIST_NAME_KEY, selectedListName)
+            this.putExtra(SELECTED_LIST_SIZE_KEY, listSize)
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
     }
@@ -78,6 +80,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
             }
         }
         viewModel.listId = intent.extras?.getInt(SELECTED_LIST_ID_KEY) ?: 0
+        viewModel.listMaximumSize = intent.extras?.getInt(SELECTED_LIST_SIZE_KEY) ?: 0
         viewModel.isFavouriteListDetails = true
         val listName = intent.extras?.getString(SELECTED_LIST_NAME_KEY)
         bindings.model = viewModel
@@ -120,7 +123,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     override fun onShoppingCartClick(model: CellProductModel) {
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
-
+            tagManager.sendAddToCartFromShoppingList(model.product)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
     }
 

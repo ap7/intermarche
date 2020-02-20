@@ -256,6 +256,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
                 initDynatrace()
                 tagTasks.init()
+                tagManager.initDataLayer()
                 cartSyncer.initialize()
                 isInitialized = true
             }

@@ -71,6 +71,10 @@ class TagManager(private val tagLooper: TagLooper,
         tagContext.updateUserPropertiesListener = this
     }
 
+    fun initDataLayer(){
+        tagContext.getDataLayer()
+    }
+
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }

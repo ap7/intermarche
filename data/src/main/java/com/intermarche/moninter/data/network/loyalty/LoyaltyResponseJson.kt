@@ -30,7 +30,11 @@ data class LoyaltyResponseJson(@SerializedName(value = "num", alternate =["numFi
 
                                @SerializedName("statut") val cardStatus : String?
 ) {
-    data class ErrorJson(@SerializedName("code") val code: Int,
+    data class ErrorJsonLegacy(@SerializedName("code") val code: Int,
+                         @SerializedName("msg") val message: String)
+
+
+    data class ErrorJson(@SerializedName("code") val code: String,
                          @SerializedName("msg") val message: String)
 
     companion object {

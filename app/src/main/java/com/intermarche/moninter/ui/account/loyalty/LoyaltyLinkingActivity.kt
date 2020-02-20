@@ -230,6 +230,7 @@ fun LoyaltyException.toMessageRes():Int{
         LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
         LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
         LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
+        LoyaltyException.Type.CARD_OUTDATED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
     }
 
 }

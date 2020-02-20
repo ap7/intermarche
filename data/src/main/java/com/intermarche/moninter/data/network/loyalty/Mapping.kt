@@ -68,10 +68,18 @@ internal fun LoyaltyResponseJson.getBalanceReset(): LoyaltyState.BalanceReset? {
     }
 }
 
-internal fun LoyaltyResponseJson.ErrorJson.toException() = when (code) {
+internal fun LoyaltyResponseJson.ErrorJsonLegacy.toException() = when (code) {
     1, 5, 9 -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
     3 -> LoyaltyException(LoyaltyException.Type.CANCELED)
     4 -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
+    else -> Exception()
+}
+
+internal fun LoyaltyResponseJson.ErrorJson.toException() = when (code) {
+    "CARD_INVALID" -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
+    "CARD_OUTDATED" -> LoyaltyException(LoyaltyException.Type.CARD_OUTDATED)
+    "CARD_RESILATED" -> LoyaltyException(LoyaltyException.Type.CANCELED)
+    "INVALID-USER-DATA" -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
     else -> Exception()
 }
 

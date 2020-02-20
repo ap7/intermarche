@@ -15,5 +15,5 @@ class VerifyLoyaltyCardUseCase(private val repository: LoyaltyRepository,
 }
 
 data class LoyaltyException(val type: Type) : Exception() {
-    enum class Type { CANCELED, BAD_MATCHING, UNKNOWN_CARD }
+    enum class Type { CANCELED, BAD_MATCHING, UNKNOWN_CARD, CARD_OUTDATED }
 }

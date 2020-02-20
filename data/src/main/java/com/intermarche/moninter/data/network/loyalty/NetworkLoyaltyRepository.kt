@@ -74,7 +74,13 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                     when {
                         response.isSuccessful -> response.body()!!.toLoyaltyState()
                         response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
-                        else -> throw response.parseError(gson).toException()
+                        else -> {
+                            if (isFeatureLsCardEnabled){
+                                throw response.parseError(gson).toException()
+                            } else {
+                                throw response.parseErrorLegacy(gson).toException()
+                            }
+                        }
                     }
                 }.onErrorResumeNext {
                     if (it is LoyaltyException) {
@@ -100,4 +106,5 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     }
 }
 
-internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJson::class.java)
+internal fun Response<*>.parseErrorLegacy(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJson::class.java)
+internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJsonLegacy::class.java)

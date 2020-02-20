@@ -44,7 +44,6 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val CITY_KEY = "city"
         const val LAT_KEY = "lat"
         const val LON_KEY = "lon"
-        const val RETAIL_NAME_VALUE = "intermarche_app_dev"
         const val STORE_ID_KEY = "store_id"
     }
 
@@ -114,7 +113,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
 
     @SuppressLint("CheckResult")
     fun setStore() {
-         userStoresManager.observeStoreStatus()
+        userStoresManager.observeStoreStatus()
                 .onErrorResumeNext { t: Throwable ->
                     Timber.e("setStore ${t.toString()}")
                     Observable.empty<StoreStatus>()
@@ -140,7 +139,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
                 .subscribe(
                         {
                             Timber.e("set store")
-                            stoTracker.initialize(RETAIL_NAME_VALUE,
+                            stoTracker.initialize(BuildConfig.RETAIL_NAME_CRITEO,
                                                   it[STORE_ID_KEY],
                                                   it[CITY_KEY],
                                                   it[LAT_KEY],

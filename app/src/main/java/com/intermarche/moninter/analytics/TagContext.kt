@@ -48,7 +48,6 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     init {
         observeChangePdv()
         observeCategories()
-        getDataLayer()
     }
 
     var updateUserPropertiesListener: UpdateUserPropertiesListener? = null

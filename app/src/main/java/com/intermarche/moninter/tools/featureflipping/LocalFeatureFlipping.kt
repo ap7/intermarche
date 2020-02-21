@@ -21,6 +21,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TOO_GOOD_TO_GO
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LS_CARD
 
 object LocalFeatureFlipping : FeatureFlipping {
 
@@ -52,6 +53,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isDataDomeForced() = isFeatureActivated(DATA_DOME_USER_AGENT)
     fun isFeatureCriteoButterFlyEnabled() = isFeatureActivated(CRITEO_BUTTER_FLY)
     fun isFeatureCriteoFlagShipEnabled() = isFeatureActivated(CRITEO_FLAGSHIP)
+    fun isFeatureLsCardEnabled() = isFeatureActivated(LS_CARD)
     fun isFeatureItmConnectMigrationEnabled() = isFeatureActivated(ITM_CONNECT_MIGRATION)
 
 }

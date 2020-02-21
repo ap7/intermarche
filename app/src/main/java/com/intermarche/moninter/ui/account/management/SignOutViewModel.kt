@@ -6,6 +6,7 @@ import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.advertisement.AdPartner
 import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -18,7 +19,7 @@ import io.reactivex.rxkotlin.plusAssign
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
-open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, private val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences, private var showLogoutTabListener: (() -> Unit)? = null) : ViewModel() {
+open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, private val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences, val localPreferences: LocalPreferences, private var showLogoutTabListener: (() -> Unit)? = null) : ViewModel() {
     val endSessionUrl
         get() = itmConnectProvider.authStateManager.getEndSessionUrl()
 
@@ -27,6 +28,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
             syncAccountInteractor.reinitCache()
             favouriteListsRepository.dropFavouriteShoppingListsCache()
             adsFactory.clear(AdPartner.LUCKY_CART)
+            localPreferences.removeLsUpdateRequest()
         }
     }
 
@@ -72,7 +74,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
 
 }
 
-class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, private val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences) {
-    fun supply(showLogoutTabListener: (() -> Unit)?): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, syncAccountInteractor, authConfig = authConfig, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, showLogoutTabListener = showLogoutTabListener)
+class SignOutViewModelFactory(private val itmConnectProvider: ItmConnectProvider, private val userSession: UserSession, private val syncAccountInteractor: SyncAccountInteractor, private val authConfig: AppAuthConfiguration, var favouriteListsRepository: FavouriteListsRepository, val adsFactory: AdsFactory, val onlinePreferences: OnlinePreferences, val localPreferences: LocalPreferences) {
+    fun supply(showLogoutTabListener: (() -> Unit)?): SignOutViewModel = SignOutViewModel(itmConnectProvider, userSession, syncAccountInteractor, authConfig = authConfig, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences, showLogoutTabListener = showLogoutTabListener)
 }
 

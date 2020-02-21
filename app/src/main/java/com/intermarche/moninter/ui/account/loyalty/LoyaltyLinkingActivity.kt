@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.ACTIVATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
@@ -130,12 +131,13 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                     .doOnSubscribe { button.post { button.startAnimation() } }
                     .doFinally { button.post { button.revertAnimation() } }
                     .subscribe(
-                            {
+                            { isOperational ->
+                                viewModel.flowType = if (isOperational) LINKING else ACTIVATION
                                 tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_succes))
                                 if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
                                 } else {
-                                    goTo(LoyaltyTosActivity.createIntent(this, true))
+                                    goTo(LoyaltyTosActivity.createIntent(this, isOperational, true))
                                 }
                             },
                             { error ->
@@ -228,6 +230,7 @@ fun LoyaltyException.toMessageRes():Int{
         LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
         LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
         LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
+        LoyaltyException.Type.CARD_OUTDATED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
     }
 
 }

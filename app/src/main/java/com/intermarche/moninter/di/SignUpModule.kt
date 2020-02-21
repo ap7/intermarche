@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
@@ -10,6 +11,7 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -46,9 +48,11 @@ class SignUpModule {
                                 countries: List<Country>,
                                 storesManager: UserStoresManager,
                                 genders: List<Gender>,
-                                tagManager: TagManager): LoyaltyFlowViewModel {
+                                tagManager: TagManager,
+                                loyaltyRepository: LoyaltyRepository,
+                                localPreferences: LocalPreferences): LoyaltyFlowViewModel {
         val form = FullFormModel(defaultCountry = france, countries = countries, genders = genders)
-        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, storesManager, true)
+        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, storesManager, true, loyaltyRepository, localPreferences)
     }
 
 

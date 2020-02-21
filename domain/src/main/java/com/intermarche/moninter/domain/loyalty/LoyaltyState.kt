@@ -13,7 +13,8 @@ data class LoyaltyState(val infos: Infos?,
                      val storeId: String,
                      val dateTime: ZonedDateTime,
                      val bonusSentence: String? = null,
-                     val balanceReset: BalanceReset? = null)
+                     val balanceReset: BalanceReset? = null,
+                     val operational: Boolean)
 
     /**
      * Information about balance reset. A balance reset is when the fidelized user loses what he had gained.

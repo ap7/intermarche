@@ -139,8 +139,8 @@ class HomeViewModelTest {
                 .assertNoErrors()
                 .assertNotComplete()
                 .assertValueCount(2)
-                .assertValueAt(0) { value -> value.loading == true }
-                .assertValueAt(1) { value -> value.error == true }
+                .assertValueAt(0) { value -> value.loading }
+                .assertValueAt(1) { value -> value.error }
     }
 
     @Test

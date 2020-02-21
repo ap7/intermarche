@@ -1,9 +1,11 @@
 package com.intermarche.moninter.ui.account.management
 
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
@@ -13,28 +15,35 @@ import net.openid.appauth.AuthorizationService
 import org.junit.Assume
 import org.junit.Before
 import org.junit.Test
-import org.mockito.Mock
+import org.junit.runner.RunWith
 import org.mockito.Mockito.verify
-import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class ItmConnectProviderTest {
 
-    @Mock private lateinit var authStateManager: AuthStateManager
-    @Mock private lateinit var authorizationService: AuthorizationService
-    @Mock private lateinit var syncAccountService: SyncAccountService
-    @Mock private lateinit var cartSyncer: ShoppingCartSyncer
+    private lateinit var authStateManager: AuthStateManager
+    private lateinit var authorizationService: AuthorizationService
+    private lateinit var syncAccountService: SyncAccountService
+    private lateinit var cartSyncer: ShoppingCartSyncer
 
     private lateinit var itmConnectProvider: ItmConnectProvider
 
     @Before
     fun before() {
+        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         try {
             mock<AuthorizationService>()
         } catch (e: Exception) {
             Assume.assumeNoException("AuthorizationService is not mockable with this JDK version", e)
         }
-
-        MockitoAnnotations.initMocks(this)
+        authStateManager = mock()
+        authorizationService = mock()
+        syncAccountService = mock()
+        cartSyncer = mock()
         itmConnectProvider = ItmConnectProvider(authStateManager,
                                                 authorizationService,
                                                 syncAccountService,

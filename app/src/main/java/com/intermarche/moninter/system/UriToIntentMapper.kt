@@ -6,7 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import com.adjust.sdk.Adjust
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
@@ -23,10 +23,10 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -72,7 +72,8 @@ class UriToIntentMapper(private val activity: Activity,
                         private val productCategoryRepository: ProductCategoryRepository,
                         private val favouriteListsRepository: FavouriteListsRepository,
                         private val userProfile: UserProfile,
-                        private val notificationsManager: MobileNotificationsManager) {
+                        private val notificationsManager: MobileNotificationsManager,
+                        private val tagManager: TagManager) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -189,7 +190,7 @@ class UriToIntentMapper(private val activity: Activity,
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
                             .subscribe({ listItem ->
-                                           emitter.onSuccess(FavouriteShoppingListDetailsActivity.createIntent(source = activity, selectedListId = listId, selectedListName = listItem.libelle))
+                                           emitter.onSuccess(FavouriteShoppingListDetailsActivity.createIntent(source = activity, selectedListId = listId, selectedListName = listItem.libelle, listSize = listItem.nbProduct))
                                        }, { throwable ->
                                            Timber.e(throwable)
                                            emitter.onSuccess(FavouriteActivity.createIntent(activity))
@@ -332,6 +333,7 @@ class UriToIntentMapper(private val activity: Activity,
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doFinally {
+                    tagManager.sendSuccessMarketPlaceRecapDisplayTag()
                     emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
                 }
                 .subscribe({}, {

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.loyalty
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
@@ -53,6 +54,7 @@ class LoyaltyViewModelTest {
     @Mock lateinit var accountService: AccountService
     @Mock lateinit var storeRepository: StoreRepository
     @Mock lateinit var getUserVouchersInteractor: GetUserVouchersInteractor
+    @Mock lateinit var localPreferences: LocalPreferences
     lateinit var viewModel: LoyaltyViewModel
 
     @Before
@@ -64,7 +66,9 @@ class LoyaltyViewModelTest {
         given(storeRepository.getStoreDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
         given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
 
-        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor)
+        given(localPreferences.isLSUpdateRequested()).willReturn(false)
+
+        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences)
     }
 
     @Test
@@ -194,13 +198,13 @@ class LoyaltyViewModelTest {
         assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_setup_text)
         assertThat(emptyState.actions).hasSize(2)
 
-        verify(listener, never()).onLinkLoyalty()
-        emptyState.actions[0].onClick()
-        verify(listener, once()).onLinkLoyalty()
-
         verify(listener, never()).onCreateLoyalty()
-        emptyState.actions[1].onClick()
+        emptyState.actions[0].onClick()
         verify(listener, once()).onCreateLoyalty()
+
+        verify(listener, never()).onLinkLoyalty()
+        emptyState.actions[1].onClick()
+        verify(listener, once()).onLinkLoyalty()
 
         verifyNoMoreInteractions(listener)
     }
@@ -377,7 +381,7 @@ class LoyaltyViewModelTest {
         given(userProfile.getAccount()).willReturn(account)
         given(userProfile.getLoyaltyStore()).willReturn(null)
         val loyaltyState = LoyaltyState(
-                LoyaltyState.Infos("12345", 2, 4, 1200, "storeId", now()),
+                LoyaltyState.Infos("12345", 2, 4, 1200, "storeId", now(), null, null,true),
                 Status.OK
         )
         given(loyaltyRepository.getLoyaltyInfos(eq("12345"), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
@@ -460,7 +464,8 @@ class LoyaltyViewModelTest {
                                                        storeId = storeId,
                                                        dateTime = dateTime,
                                                        bonusSentence = "Encore 2 visites !!!",
-                                                       balanceReset = reset),
+                                                       balanceReset = reset,
+                                                       operational = true),
                             status = LoyaltyState.Status.OK)
     }
 }

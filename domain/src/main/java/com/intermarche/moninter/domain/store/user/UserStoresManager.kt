@@ -18,7 +18,6 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
-import io.reactivex.rxkotlin.toSingle
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
@@ -64,6 +63,14 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
                         }
                     }
 
+    fun saveStoreToLocalStorage(store: Store): Completable {
+        return Completable.fromCallable {
+            if (saveToLocalStorageIfNecessary(store)) {
+                onNewLocalStorage.onNext(Unit)
+            }
+        }
+    }
+
 /* ****************************************
  * Internal implementation
  * ****************************************/
@@ -82,7 +89,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
                 Single.just(StorePresent(localStore,
                                          checkLoyaltyStatus(account)))
             }
-            localStore == null -> manageGetAccountStore(accountStoreId,checkLoyaltyStatus(account))
+            localStore == null -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account))
             else -> {
                 manageLocalStoreAndAccountStore(accountStoreId, localStore, checkLoyaltyStatus(account))
             }
@@ -115,10 +122,10 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         else Single.just(UserShouldChoose)
     }
 
-    private fun manageGetAccountStore(storeId: String,loyaltyException: LoyaltyException?): Single<StoreStatus> {
+    private fun manageGetAccountStore(storeId: String, loyaltyException: LoyaltyException?): Single<StoreStatus> {
         return getStore(storeId).flatMap { store ->
             saveToLocalStorageIfNecessary(store = store)
-            Single.just(StorePresent(store,loyaltyException))
+            Single.just(StorePresent(store, loyaltyException))
         }
     }
 

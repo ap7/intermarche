@@ -194,10 +194,10 @@ private const val STATUS_CARD_OK = 2
 private const val STATUS_CARD_ASKED = 3
 private const val STATUS_CARD_FAILED = 10
 
-private const val OPTIN_EMAIL = "optIn1"
-private const val OPTIN_MAIL = "courrier"
-private const val OPTIN_SMS = "mobile"
-private const val OPTIN_GROUPEMENT = "optIn2"
-private const val OPTIN_SHARE = "partenaires"
-private const val OPTIN_PHONE = "fixe"
+const val OPTIN_EMAIL = "optIn1"
+const val OPTIN_MAIL = "courrier"
+const val OPTIN_SMS = "mobile"
+const val OPTIN_GROUPEMENT = "optIn2"
+const val OPTIN_SHARE = "partenaires"
+const val OPTIN_PHONE = "fixe"
 

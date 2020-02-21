@@ -10,12 +10,11 @@ import android.view.View.VISIBLE
 import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
-import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
-import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
+import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
@@ -135,7 +134,7 @@ class ProductDetailsActivity : BaseActivity(
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
         val transition = window.sharedElementEnterTransition
         if (openedFrom == FROM_CART || openedFrom == FROM_SCAN_DEEPLINK) {
-            viewModel.initViewModel()
+                viewModel.initViewModel()
         } else {
             transition.addListener(viewModel)
         }
@@ -204,6 +203,7 @@ class ProductDetailsActivity : BaseActivity(
         addToShoppingCart(product, tagManager = tagManager, action = {
             viewModel.updateItemQuantity(product, it, offerId = offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(product)))
+        tagManager.sendAddToCartFromProductDetails(product)
     }
 
     override fun onGotoShoppingCart() {

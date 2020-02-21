@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import com.google.android.gms.vision.barcode.Barcode
 import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
@@ -10,11 +11,13 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
@@ -38,11 +41,14 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnit
-import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.junit.MockitoRule
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDate
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class LoyaltyFlowViewModelTest {
 
     private val mockedAccountService = mock<AccountService>()
@@ -54,8 +60,6 @@ class LoyaltyFlowViewModelTest {
     private lateinit var onlinePreferences: OnlinePreferences
     @Mock
     private lateinit var termsOfServiceApi: TermsOfServiceApi
-    @Mock
-    private lateinit var urlEnvConfig: UrlEnvConfig
     @Mock
     private lateinit var storesManager: UserStoresManager
     private lateinit var userProfile: UserProfile
@@ -69,25 +73,29 @@ class LoyaltyFlowViewModelTest {
     private lateinit var barcodeViewModel: BarCodeViewModeSearch
     private lateinit var verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase
     private lateinit var form: FullFormModel
+    private lateinit var loyaltyRepository: LoyaltyRepository
 
     private val account = onlineAccount
 
     @Before
     fun before() {
         ItmSchedulers.initForTests()
+        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         barcodeViewModel = BarCodeViewModeSearch(barcodeEmitter, mock())
         verifyLoyaltyCardUseCase = mock()
         form = FullFormModel(null, listOf(), listOf())
+        loyaltyRepository = mock()
         given(userProfile.getAccount()).willReturn(account)
         viewModel = LoyaltyFlowViewModel(mockedAccountService,
                                          verifyLoyaltyCardUseCase,
                                          userProfile,
-                                         termsOfServiceApi,
-                                         urlEnvConfig,
+                                         termsOfServiceApi, UrlEnvConfig.QA,
                                          form = form,
                                          storesManager = storesManager,
-                                         shouldResetLoyaltyFlow = true)
+                                         shouldResetLoyaltyFlow = true,
+                                         loyaltyRepository = loyaltyRepository,
+                                         localPreferences = localPreferences)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
 
@@ -118,7 +126,7 @@ class LoyaltyFlowViewModelTest {
 
         // When
         val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
-                                             urlEnvConfig, formModel, storesManager, false)
+                                             UrlEnvConfig.QA, formModel, storesManager, false, loyaltyRepository, localPreferences)
 
         // Then
         assertThat(formModel.lastName, equalTo(onlineAccount.lastName))
@@ -146,7 +154,7 @@ class LoyaltyFlowViewModelTest {
     @Test
     fun should_obtain_new_barcode_when_changed() {
         // Given
-        val observer = barcodeViewModel .observeBarcode().test()
+        val observer = barcodeViewModel.observeBarcode().test()
         val barcode = Barcode()
 
         // When
@@ -173,7 +181,7 @@ class LoyaltyFlowViewModelTest {
 
     fun should_verify_loyalty_card() {
         // Given
-        given(verifyLoyaltyCardUseCase.execute(any())).willReturn(Completable.complete())
+        given(verifyLoyaltyCardUseCase.execute(any())).willReturn(Single.just(true))
         form.configure()
         // Then
         viewModel.verifyLoyaltyCard()

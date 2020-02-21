@@ -112,9 +112,6 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                                        },
                                        {
                                            Timber.e(it.toString())
-                                       },
-                                       {
-
                                        })
                 }
 

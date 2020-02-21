@@ -106,5 +106,5 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     }
 }
 
-internal fun Response<*>.parseErrorLegacy(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJson::class.java)
-internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJsonLegacy::class.java)
+internal fun Response<*>.parseErrorLegacy(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJsonLegacy::class.java)
+internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJson::class.java)

@@ -28,7 +28,7 @@ class MappingTest {
 
     @Test
     fun should_map_birth_date() {
-        Truth.assertThat(LocalDate.of(2012, 6, 12).toJson()).isEqualTo("2012-06-12")
+        Truth.assertThat(LocalDate.of(2012, 6, 12).toJson(true)).isEqualTo("2012-06-12")
     }
 }
 
@@ -44,4 +44,5 @@ private val loyaltyResponse = LoyaltyResponseJson(loyaltyNumber = "number",
                                                   resetBalance = 6,
                                                   resetBalanceMeasuredDate = "",
                                                   resetEndDate = "",
-                                                  bonusSentence = null)
+                                                  bonusSentence = null,
+                                                  cardStatus = null)

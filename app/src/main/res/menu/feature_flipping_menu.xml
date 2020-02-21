@@ -81,12 +81,18 @@
             android:checkable="true"
             android:title="@string/feature_too_good_to_go" />
 
-        <item android:id="@+id/feature_criteo_sdk"
-            android:checkable="true"
-            android:title="@string/criteo_sdk" />
+		<item
+			android:id="@+id/feature_criteo_sdk"
+			android:checkable="true"
+			android:title="@string/criteo_sdk"/>
 
-        <item android:id="@+id/feature_itm_migration"
+        <item
+            android:id="@+id/feature_ls_card"
             android:checkable="true"
-            android:title="@string/feature_itm_connect_migration" />
-    </group>
+            android:title="@string/feature_ls_card" />
+
+		<item android:id="@+id/feature_itm_migration"
+			android:checkable="true"
+			android:title="@string/feature_itm_connect_migration" />
+	</group>
 </menu>

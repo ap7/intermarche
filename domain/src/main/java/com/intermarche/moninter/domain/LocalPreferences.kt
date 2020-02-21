@@ -19,4 +19,8 @@ interface LocalPreferences {
     fun initHomeCustomisationPreferences()
     fun reorderHomeCustomisationreferences()
     fun rearrangeHomeCustomisationPreferences(keys:List<KeyHomeItems>)
+
+    fun requestLSCardUpdate()
+    fun isLSUpdateRequested(): Boolean
+    fun removeLsUpdateRequest()
 }

@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -72,6 +73,7 @@ class LoyaltyFlowViewModelTest {
     private lateinit var barcodeViewModel: BarCodeViewModeSearch
     private lateinit var verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase
     private lateinit var form: FullFormModel
+    private lateinit var loyaltyRepository: LoyaltyRepository
 
     private val account = onlineAccount
 
@@ -83,6 +85,7 @@ class LoyaltyFlowViewModelTest {
         barcodeViewModel = BarCodeViewModeSearch(barcodeEmitter, mock())
         verifyLoyaltyCardUseCase = mock()
         form = FullFormModel(null, listOf(), listOf())
+        loyaltyRepository = mock()
         given(userProfile.getAccount()).willReturn(account)
         viewModel = LoyaltyFlowViewModel(mockedAccountService,
                                          verifyLoyaltyCardUseCase,
@@ -90,7 +93,9 @@ class LoyaltyFlowViewModelTest {
                                          termsOfServiceApi, UrlEnvConfig.QA,
                                          form = form,
                                          storesManager = storesManager,
-                                         shouldResetLoyaltyFlow = true)
+                                         shouldResetLoyaltyFlow = true,
+                                         loyaltyRepository = loyaltyRepository,
+                                         localPreferences = localPreferences)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
 
@@ -121,7 +126,7 @@ class LoyaltyFlowViewModelTest {
 
         // When
         val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
-                                             UrlEnvConfig.QA, formModel, storesManager, false)
+                                             UrlEnvConfig.QA, formModel, storesManager, false, loyaltyRepository, localPreferences)
 
         // Then
         assertThat(formModel.lastName, equalTo(onlineAccount.lastName))
@@ -176,7 +181,7 @@ class LoyaltyFlowViewModelTest {
 
     fun should_verify_loyalty_card() {
         // Given
-        given(verifyLoyaltyCardUseCase.execute(any())).willReturn(Completable.complete())
+        given(verifyLoyaltyCardUseCase.execute(any())).willReturn(Single.just(true))
         form.configure()
         // Then
         viewModel.verifyLoyaltyCard()

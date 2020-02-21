@@ -93,6 +93,7 @@ import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
@@ -143,6 +144,7 @@ import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -446,8 +448,9 @@ class DataModule {
     fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi,
                                  gson: Gson,
                                  accountService: AccountService,
-                                 cache: Cache<LoyaltyState>): LoyaltyRepository {
-        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, cache)
+                                 cache: Cache<LoyaltyState>,
+                                 localPreferences: LocalPreferences): LoyaltyRepository {
+        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, cache, LocalFeatureFlipping.isFeatureLsCardEnabled(), localPreferences)
     }
 
     @Provides

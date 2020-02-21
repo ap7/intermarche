@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.utils.TestNow
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
+import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.LocalDate
@@ -26,10 +27,10 @@ class VerifyLoyaltyCardUseCaseTest {
     @Test
     fun should_execute() {
         // Given
-        val completable = Completable.complete()
+        val single = Single.just(true)
         val quadruplet = Quadruplet("card number", "first name", "last name", LocalDate.now())
-        given(repository.verifyLoyaltyCard(quadruplet, now.zonedDateTime())).willReturn(completable)
+        given(repository.verifyLoyaltyCard(quadruplet, now.zonedDateTime())).willReturn(single)
         // Then
-        Truth.assertThat(useCase.execute(quadruplet)).isEqualTo(completable)
+        Truth.assertThat(useCase.execute(quadruplet)).isEqualTo(single)
     }
 }

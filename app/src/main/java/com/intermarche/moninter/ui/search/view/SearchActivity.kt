@@ -13,10 +13,8 @@ import androidx.recyclerview.widget.DefaultItemAnimator
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.core.product.ProductListResult
-import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
@@ -31,7 +29,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.ButterflyViewModel
-import com.intermarche.moninter.ui.ButterflyViewModelFactory
+import com.intermarche.moninter.ui.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
@@ -131,7 +129,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Inject
     lateinit var signOutViewModelFactory: SignOutViewModelFactory
     lateinit var signOutViewModel: SignOutViewModel
-    @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
+    @Inject lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     lateinit var butterFlyViewModel: ButterflyViewModel
     lateinit var eventTechnicalName: String
     /* ***************** */
@@ -146,9 +144,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         } }
 
         butterFlyViewModel = getViewModel {
-            butterflyViewModelFactory.supply()
+            stoFormatViewModelFactory.supply()
         }
-        butterFlyViewModel.butterFly.observe(this, Observer<ButterFlyModel?> {
+        butterFlyViewModel.stoFormat.observe(this, Observer<ButterFlyModel?> {
             searchViewManager.productListViewManager.addCriteoButterFly(it)
         })
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -456,7 +454,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private fun setResultsMode(currentTerms: String,
                                filters: List<Query.Filter> = emptyList(),
                                forceReload: Boolean = true) {
-        butterFlyViewModel.clearButterfly()
+        butterFlyViewModel.clearFormat()
         tagContext.updateQuerySearch(currentTerms)
         tagManager.trackScreenCriteo(StoSearchPage)
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {

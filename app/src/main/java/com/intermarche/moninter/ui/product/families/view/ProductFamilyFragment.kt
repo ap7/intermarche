@@ -22,7 +22,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
-import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -119,7 +118,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext).apply { onLoading() }
 
-        sharedViewModel.butterFly.observe(this, Observer {
+        sharedViewModel.stoFormat.observe(this, Observer {
             productListViewManager.addCriteoButterFly(it)
         })
 

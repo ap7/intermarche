@@ -81,9 +81,12 @@
             android:checkable="true"
             android:title="@string/feature_too_good_to_go" />
 
-        <item android:id="@+id/feature_criteo_sdk"
+        <item android:id="@+id/feature_criteo_butterfly"
             android:checkable="true"
-            android:title="@string/criteo_sdk" />
+            android:title="@string/criteo_butterfly" />
+        <item android:id="@+id/feature_criteo_flagShip"
+            android:checkable="true"
+            android:title="@string/criteo_flagship" />
 
         <item android:id="@+id/feature_itm_migration"
             android:checkable="true"

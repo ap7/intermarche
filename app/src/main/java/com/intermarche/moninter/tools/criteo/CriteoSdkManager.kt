@@ -48,7 +48,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
     var isCriteoEnabled = false
 
     fun initCriteo() {
-        if (LocalFeatureFlipping.isFeatureCriteoEnabled()) {
+        if (LocalFeatureFlipping.isFeatureCriteoButterFlyEnabled()) {
             enableSdk()
             setStore()
         }

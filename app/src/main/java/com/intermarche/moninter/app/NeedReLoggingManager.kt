@@ -4,7 +4,7 @@ import io.reactivex.subjects.BehaviorSubject
 
 object NeedReLoggingManager {
     val needReLoggingExceptionListener: ((String?) -> Unit) = {
-        needReLoggingBehaviorSubject.onNext(Pair(true, it))
+        needReLoggingBehaviorSubject.onNext(Pair(false, it))
     }
     val needReLoggingBehaviorSubject = BehaviorSubject.createDefault<Pair<Boolean, String?>>(Pair(false, null))
 }

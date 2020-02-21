@@ -1564,7 +1564,8 @@
     <string name="too_good_to_go_btn">Découvrir</string>
     <string name="too_good_to_go_title">Intermarché s\'engage</string>
 
-    <string name="criteo_sdk">Criteo</string>
+    <string name="criteo_butterfly">Criteo Butterfly</string>
+    <string name="criteo_flagship">Criteo Flagship</string>
     <string name="card_loyalty_canceled_title_dialog">Votre carte de fidélité est résiliée</string>
     <string name="card_loyalty_canceled_message_dialog">Créez ou associez une nouvelle carte à votre compte pour continuer à profiter des avantages carte sur des centaines de produits. N\'hésitez pas à contacter notre Service Client pour en savoir plus.</string>
     <string name="card_loyalty_canceled_button_positive_dialog">Créer ou associer une carte</string>

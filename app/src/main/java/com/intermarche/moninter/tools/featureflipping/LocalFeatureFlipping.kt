@@ -3,7 +3,8 @@ package com.intermarche.moninter.tools.featureflipping
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CRITEO
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CRITEO_BUTTER_FLY
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CRITEO_FLAGSHIP
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CUSTOMISATION_HOME
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DATA_DOME
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DATA_DOME_USER_AGENT
@@ -49,7 +50,8 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isDidomiEnabled() = isFeatureActivated(DIDOMI)
     fun isDataDomeEnabled() = isFeatureActivated(DATA_DOME)
     fun isDataDomeForced() = isFeatureActivated(DATA_DOME_USER_AGENT)
-    fun isFeatureCriteoEnabled() = isFeatureActivated(CRITEO)
+    fun isFeatureCriteoButterFlyEnabled() = isFeatureActivated(CRITEO_BUTTER_FLY)
+    fun isFeatureCriteoFlagShipEnabled() = isFeatureActivated(CRITEO_FLAGSHIP)
     fun isFeatureItmConnectMigrationEnabled() = isFeatureActivated(ITM_CONNECT_MIGRATION)
 
 }

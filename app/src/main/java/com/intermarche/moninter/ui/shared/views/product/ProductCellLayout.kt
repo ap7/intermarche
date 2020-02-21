@@ -19,7 +19,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
-import com.intermarche.moninter.ui.ButtonButterFlyModel
+import com.intermarche.moninter.ui.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
@@ -285,7 +285,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 }
 
 sealed class ItemListModels
-data class ButterFlyModel(val stoButterfly: StoButterfly, val buttonsButterfly: List<ButtonButterFlyModel>) : ItemListModels()
+data class ButterFlyModel(val stoButterfly: StoButterfly, val buttonsButterfly: List<StoButtonContentModel>) : ItemListModels()
 
 data class CellProductModel(val product: Product,
                             val quantity: Int,

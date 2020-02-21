@@ -2,9 +2,7 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
-import android.os.Build
 import android.os.CountDownTimer
 import android.view.View
 import android.view.ViewGroup
@@ -16,7 +14,6 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.bumptech.glide.Glide
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoButterfly
-import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
@@ -24,7 +21,7 @@ import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
-import com.intermarche.moninter.ui.ButtonButterFlyModel
+import com.intermarche.moninter.ui.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
 import com.intermarche.moninter.utils.*
 import kotlinx.android.synthetic.main.binded_flash_sale.view.*
@@ -251,7 +248,7 @@ class ProductListAdapter(private val context: Context,
 
     inner class ButterFlyViewHolder(val view: View, val isUserConnected: Boolean, private val itemClickListener: ItemCallBacks?) : ViewHolder(view) {
         private val productCellLayout: ProductCellLayout = view.product_list_item as ProductCellLayout
-        private var currentButtonButterFly: ButtonButterFlyModel? = null
+        private var currentStoButtonContent: StoButtonContentModel? = null
             set(value) {
                 value?.product?.toCellModel(value.itemShoppingCart, Locale.FRANCE, AndroidResources(view.context))?.let { cellModel ->
                     productCellLayout.show()
@@ -283,25 +280,25 @@ class ProductListAdapter(private val context: Context,
                     }
                 }
                 if (safeButterFlyModel.buttonsButterfly.size ==  1) {
-                    currentButtonButterFly = safeButterFlyModel.buttonsButterfly[0]
+                    currentStoButtonContent = safeButterFlyModel.buttonsButterfly[0]
                 } else {
-                    safeButterFlyModel.buttonsButterfly.forEachIndexed { index, buttonButterFly: ButtonButterFlyModel ->
+                    safeButterFlyModel.buttonsButterfly.forEachIndexed { index, stoButtonContent: StoButtonContentModel ->
                         val currentButton: Button? = if (index > 3) null else buttonsViews[index]
-                        if (buttonButterFly.product != null) {
+                        if (stoButtonContent.product != null) {
                             currentButton?.show()
                         }
 
-                        currentButton?.text = buttonButterFly.label
+                        currentButton?.text = stoButtonContent.label
                         if (currentPostionButterFlyModel == -1) {
-                            currentButtonButterFly = buttonButterFly
+                            currentStoButtonContent = stoButtonContent
                             currentPostionButterFlyModel = 0
                         } else if (index == currentPostionButterFlyModel) {
-                            currentButtonButterFly = buttonButterFly
+                            currentStoButtonContent = stoButtonContent
                         }
                         currentButton?.select(stoButterfly = safeButterFlyModel.stoButterfly, isSelected = index == currentPostionButterFlyModel)
                         currentButton?.setOnClickListener { _ ->
                             currentPostionButterFlyModel = index
-                            currentButtonButterFly = buttonButterFly
+                            currentStoButtonContent = stoButtonContent
                             buttonsViews.forEach {
                                 if (it.value.visibility == View.VISIBLE) {
                                     it.value.select(safeButterFlyModel.stoButterfly, it.key == currentPostionButterFlyModel)

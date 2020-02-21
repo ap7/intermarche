@@ -1,5 +1,11 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import com.intermarche.moninter.data.network.account.management.OPTIN_EMAIL
+import com.intermarche.moninter.data.network.account.management.OPTIN_GROUPEMENT
+import com.intermarche.moninter.data.network.account.management.OPTIN_MAIL
+import com.intermarche.moninter.data.network.account.management.OPTIN_PHONE
+import com.intermarche.moninter.data.network.account.management.OPTIN_SHARE
+import com.intermarche.moninter.data.network.account.management.OPTIN_SMS
 import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseJson.Companion.STATUS_CARD_OPERATIONAL
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.*
 import com.intermarche.moninter.domain.account.Account
@@ -88,12 +94,12 @@ internal fun createLoyaltyActivationRequest(attachCard: Boolean, activeCard: Boo
 }
 
 internal fun LoyaltyActivationOptin.toOptinsJson(): List<LoyaltyActivationRequest.OptinJson> = mutableListOf<LoyaltyActivationRequest.OptinJson>().apply {
-    mail?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_MAIL, it)) }
-    email?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_EMAIL, it)) }
-    sms?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_SMS, it)) }
-    groupement?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_GROUPEMENT, it)) }
-    shareDetails?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_SHARE, it)) }
-    phone?.let { add(LoyaltyActivationRequest.OptinJson(LoyaltyActivationRequest.OPTIN_PHONE, it)) }
+    mail?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_MAIL, it)) }
+    email?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_EMAIL, it)) }
+    sms?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_SMS, it)) }
+    groupement?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_GROUPEMENT, it)) }
+    shareDetails?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_SHARE, it)) }
+    phone?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_PHONE, it)) }
 }
 
 

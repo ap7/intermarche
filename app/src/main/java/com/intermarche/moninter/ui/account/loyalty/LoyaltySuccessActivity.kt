@@ -21,6 +21,8 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
     private val button by bindView<Button>(R.id.loyalty_success_button)
     private val image by bindView<ImageView>(R.id.activity_success_image)
 
+    private var loyaltyReceiver : LoyaltyCardActivationReceiver? = null
+
     companion object {
         fun createIntent(source: Activity) = source.intentFor<LoyaltySuccessActivity>()
     }
@@ -60,19 +62,24 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
             leaveFlow()
         }
 
-        viewModel.loyaltyActivationReceiverRegistration {
-            Timber.d("Loyalty card activated, profile updated")
-            onBackPressed()
-        }?.let {
-            registerReceiver(it, IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED))
-        }
-
-
     }
 
-    override fun onDestroy() {
-        viewModel.loyaltyActivationReceiverUnRegistration()?.let { unregisterReceiver(it) }
-        super.onDestroy()
+    override fun onStart() {
+        super.onStart()
+        loyaltyReceiver = viewModel.loyaltyActivationReceiverRegistration {
+            Timber.d("Loyalty card activated, profile updated")
+            leaveFlow()
+        }?.also {
+            registerReceiver(it, IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED))
+        }
+    }
+
+    override fun onStop() {
+        loyaltyReceiver?.let {
+            unregisterReceiver(it)
+            loyaltyReceiver = null
+        }
+        super.onStop()
     }
 
 
@@ -84,6 +91,5 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
 
     override fun onBackPressed() {
         leaveFlow()
-        super.onBackPressed()
     }
 }

@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account.loyalty
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
@@ -17,7 +16,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel
-import com.intermarche.moninter.utils.LoyaltyCardActivationReceiver
 import io.reactivex.Completable
 import io.reactivex.Single
 import java.lang.Exception
@@ -40,8 +38,6 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     }
 
     var flowType: FlowType = FlowType.CREATION
-
-    var loyaltyCardActivationReceiver: LoyaltyCardActivationReceiver ? = null
 
     init {
         userProfile.getAccount()?.let { account ->
@@ -134,15 +130,11 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
 
     fun loyaltyActivationReceiverRegistration(activationAction: () -> Unit): LoyaltyCardActivationReceiver? {
         if (localPreferences.isLSUpdateRequested()) {
-            return LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, activationAction).also {
-                loyaltyCardActivationReceiver = it
-            }
+            return LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, activationAction)
         }
 
         return null
     }
-
-    fun loyaltyActivationReceiverUnRegistration(): LoyaltyCardActivationReceiver? = loyaltyCardActivationReceiver
 
     /**
      * @return whether the verified card is operational.

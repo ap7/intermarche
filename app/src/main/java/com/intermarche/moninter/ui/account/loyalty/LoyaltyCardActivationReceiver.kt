@@ -1,4 +1,4 @@
-package com.intermarche.moninter.utils
+package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -26,6 +26,7 @@ class LoyaltyCardActivationReceiver(val localPreferences: LocalPreferences, val 
         userProfile.getAuthProfile()?.let {
             accountService.fetchAccount(it.accountId)
                     .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
                     .subscribe({
                         localPreferences.removeLsUpdateRequest()
                         activationAction()

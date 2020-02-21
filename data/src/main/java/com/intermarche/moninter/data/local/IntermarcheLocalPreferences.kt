@@ -16,6 +16,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val VERSION_HOME_CUSTOMISATION_KEY = "is_home_customisation_init"
         private const val VERSION_HOME_CUSTOMISATION = 1
         private const val LS_CARD_ACTIVATION_DATE_KEY = "ls_card_activation_date_key"
+        const val LS_ATTACHMENT_DELAY = 1000 * 60 * 2 // 2 min
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -135,7 +136,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     override fun isLSUpdateRequested(): Boolean {
         synchronized(this) {
             return preferencesStorage.getLong(LS_CARD_ACTIVATION_DATE_KEY).let {
-                (System.currentTimeMillis() - it) < 1000 * 60 * 2 // 2 min
+                (System.currentTimeMillis() - it) < LS_ATTACHMENT_DELAY
             }
         }
     }

@@ -16,9 +16,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
-import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.BAD_MATCHING
 import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CANCELED
-import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.UNKNOWN_CARD
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
@@ -35,7 +33,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.DateFormatter
-import com.intermarche.moninter.utils.LoyaltyCardActivationReceiver
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -63,8 +60,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                        private val storeRepository: StoreRepository,
                        getUserVouchersInteractor: GetUserVouchersInteractor,
                        private val localPreferences: LocalPreferences) : ViewModel(), LifecycleObserver {
-
-    private var loyaltyCardActivationReceiver: LoyaltyCardActivationReceiver? = null
 
     /* *********************************************
      * Exposed
@@ -409,15 +404,10 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     * *********************************************/
     fun loyaltyActivationReceiverRegistration(action: () -> Unit): LoyaltyCardActivationReceiver? {
         if (localPreferences.isLSUpdateRequested()) {
-            return LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, action).also {
-                loyaltyCardActivationReceiver = it
-            }
+            return LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, action)
         }
         return null
     }
-
-    fun loyaltyActivationReceiverUnRegistration(): LoyaltyCardActivationReceiver? = loyaltyCardActivationReceiver
-
 
     fun setWaitingActivation() {
         emptyState.set(EmptyStateViewModel(titleRes = R.string.loyalty_state_waiting_association_title,

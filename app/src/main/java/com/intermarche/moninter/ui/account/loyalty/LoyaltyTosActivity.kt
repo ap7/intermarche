@@ -16,6 +16,7 @@ import android.widget.ProgressBar
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -23,7 +24,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.loyalty.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
@@ -41,9 +42,9 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     companion object {
         const val IS_LINKING_OPERATION = "is_linking_operation"
         const val IS_CARD_OPERATIONAL = "is_card_operational"
-        fun createIntent(source: Context, isLsCard: Boolean = false, isLinking: Boolean = false) = source.intentFor<LoyaltyTosActivity>().apply {
+        fun createIntent(source: Context, isCardOperational: Boolean = false, isLinking: Boolean = false) = source.intentFor<LoyaltyTosActivity>().apply {
             putExtra(IS_LINKING_OPERATION, isLinking)
-            putExtra(IS_CARD_OPERATIONAL, isLsCard)
+            putExtra(IS_CARD_OPERATIONAL, isCardOperational)
         }
     }
 
@@ -125,7 +126,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     private fun startActivationAlarm() {
         val alarmManager: AlarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pendingIntent: PendingIntent = PendingIntent.getBroadcast(this, 100, Intent().apply { action = ACTION_ACTIVATION_COLLAPSED }, 0)
-        alarmManager.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + 1000 * 60 * 2, pendingIntent)
+        alarmManager.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + IntermarcheLocalPreferences.LS_ATTACHMENT_DELAY, pendingIntent)
     }
 
     private fun activateCard() {

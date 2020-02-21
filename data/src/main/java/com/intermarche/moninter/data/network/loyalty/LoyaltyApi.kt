@@ -11,8 +11,8 @@ import retrofit2.Response as HttpResponse
 
 interface LoyaltyApi {
 
-    @POST("{info_endpoint}")
-    fun getLoyaltyInfos(@Path("info_endpoint", encoded = true) info_endpoint: String, @Body query: LoyaltyRequestJson): Single<HttpResponse<LoyaltyResponseJson>>
+    @POST("{infoEndpoint}")
+    fun getLoyaltyInfos(@Path("infoEndpoint", encoded = true) info_endpoint: String, @Body query: LoyaltyRequestJson): Single<HttpResponse<LoyaltyResponseJson>>
 
     @POST("activate_card/account/{accountNumber}")
     fun activateLoyaltyCard(@Path("accountNumber") accountNumber: String, @Body query: LoyaltyActivationRequest): Single<HttpResponse<LoyaltyActivationResponse>>

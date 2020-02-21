@@ -146,6 +146,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (viewModel.hasData.get()) {
             menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
             menuInflater.inflate(R.menu.loyalty_conditions_menu, menu)
+            menuInflater.inflate(R.menu.loyalty_add_new_card, menu)
+
         }
         return true
     }
@@ -158,6 +160,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             }
             R.id.loyalty_menu_conditions -> {
                 openCustomTab(BuildConfig.LOYALTY_TOS_URL)
+                true
+            }
+            R.id.loyalty_activate_new_card -> {
+                startActivity(LoyaltyLinkingActivity.createIntent(this))
                 true
             }
             else -> super.onOptionsItemSelected(item)

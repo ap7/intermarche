@@ -82,10 +82,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
 
-        if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
-            injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this))
-        }
+
         viewModel.shouldResetLoyaltyFlow = false
         viewModel.flowType = LINKING
         super.onCreate(savedInstanceState)
@@ -137,7 +134,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                 if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
                                 } else {
-                                    goTo(LoyaltyTosActivity.createIntent(this, isOperational, true))
+                                    goTo(LoyaltyTosActivity.createIntent(source = this))
                                 }
                             },
                             { error ->
@@ -145,7 +142,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                 Timber.e(error)
                                 alertDialog = showAlertDialog {
                                     setTitle(R.string.loyalty_form_error_dialog_unkown_title)
-                                    setMessage(error.toMessage(this@LoyaltyLinkingActivity))
+                                    setMessage(if (error is LoyaltyException) this@LoyaltyLinkingActivity.getString(error.toMessageRes()) else error.toMessage(this@LoyaltyLinkingActivity))
                                     setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                                 }
                             }
@@ -225,8 +222,8 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
 }
 
-fun LoyaltyException.toMessageRes():Int{
-    return when(type){
+fun LoyaltyException.toMessageRes(): Int {
+    return when (type) {
         LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
         LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
         LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number

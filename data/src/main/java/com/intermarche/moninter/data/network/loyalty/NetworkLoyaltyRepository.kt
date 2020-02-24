@@ -44,7 +44,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     override fun verifyLoyaltyCard(quadruplet: Quadruplet, dateTime: ZonedDateTime): Single<Boolean> {
         return getLoyaltyInfos(quadruplet.cardNumber, quadruplet.firstName, quadruplet.lastName, quadruplet.birthDate, dateTime, true).map {
             if (isFeatureLsCardEnabled) {
-                it.infos?.operational?.let {ope ->
+                it.infos?.operational?.let { ope ->
                     ope
                 } ?: error("loyalty state not resolved.")
             } else {
@@ -75,7 +75,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                         response.isSuccessful -> response.body()!!.toLoyaltyState()
                         response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
                         else -> {
-                            if (isFeatureLsCardEnabled){
+                            if (isFeatureLsCardEnabled) {
                                 throw response.parseError(gson).toException()
                             } else {
                                 throw response.parseErrorLegacy(gson).toException()
@@ -85,11 +85,12 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                 }.onErrorResumeNext {
                     if (it is LoyaltyException) {
                         Single.error<LoyaltyState>(it)
-                    }else{
-                    cache.get(cacheKey)?.let {
+                    } else {
+                        cache.get(cacheKey)?.let {
                             Single.just(it)
                         } ?: Single.error(it)
-                    }}
+                    }
+                }
                 .doOnSuccess {
                     cache.put(cacheKey, it)
                 }
@@ -98,7 +99,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     override fun activateLoyaltyCard(accountNumber: String, attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?): Completable {
         return loyaltyApi.activateLoyaltyCard(accountNumber, createLoyaltyActivationRequest(attachCard, activeCard, optins, birthDate, firstName, lastName, pdvId, fidNumber)).map {
             if (it.isSuccessful) {
-                localPreferences.requestLSCardUpdate()
+                if (attachCard) localPreferences.requestLSCardUpdate()
             } else {
                 error(it.message())
             }

@@ -55,6 +55,7 @@ class SignUpViewModel(private val accountService: AccountService,
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
                 .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ listener?.onAccountCreated() }, { listener?.onError(it) })
     }
 

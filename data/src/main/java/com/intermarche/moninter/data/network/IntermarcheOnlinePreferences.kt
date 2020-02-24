@@ -24,8 +24,6 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         private const val ANIMATION_CONSENT_KEY_DELIMITER = "."
     }
 
-    var traceId: String? = null
-
     override fun getAuthProfile(): AuthProfile? {
         synchronized(this) {
             return try {

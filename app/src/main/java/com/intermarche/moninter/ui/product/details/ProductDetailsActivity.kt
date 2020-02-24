@@ -32,8 +32,10 @@ import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -79,7 +81,7 @@ class ProductDetailsActivity : BaseActivity(
                 context.intentFor<ProductDetailsActivity>()
                         .putExtra(EXTRA_PRODUCTDETAILS, productDetails)
                         .putExtra(EXTRA_PRODUCT, productDetails.product)
-                        .putExtra(OPENED_FROM, FROM_SEARCH)
+                        .putExtra(OPENED_FROM, FROM_SCAN_DEEPLINK)
 
 
         fun makeTransitionAnimations(activity: Activity, view: ProductCellLayout, toolbar: Toolbar): ActivityOptions {
@@ -107,8 +109,6 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
-    @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    lateinit var signOutViewModel: SignOutViewModel
     private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
     private val bindingsV3 by bind<com.intermarche.moninter.databinding.ProductDetailsActivityV3Binding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
@@ -132,10 +132,11 @@ class ProductDetailsActivity : BaseActivity(
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
-        signOutViewModel = getViewModel {
-            signOutViewModelFactory.supply { ->
-                showLogoutTab()
-            }
+        val transition = window.sharedElementEnterTransition
+        if (openedFrom == FROM_CART || openedFrom == FROM_SCAN_DEEPLINK) {
+                viewModel.initViewModel()
+        } else {
+            transition.addListener(viewModel)
         }
         if (isProductDetailsV3Enabled()) {
             bindingsV3.model = viewModel
@@ -280,6 +281,8 @@ enum class OpenedFrom {
     FROM_SHOP,
     FROM_PROMOTION,
     FROM_FAVOURITE,
+    FROM_SCAN_DEEPLINK,
+    FROM_CART
 }
 
 class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {

@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "intermarche-production",
+  "private_key_id": "b34b724821e8ea17d4bf9a9f1b3acb2103c3ff35",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCy3CbnrmjHQmj1\nno+UfXobM1RSBQFK3E6OrTpPKW+VB/BuLY1qHd01mDQxLzqCTVT3ucqxrSM6RnlI\nz3wN5hw0r881kzT2gV9U74NfIQDqKN/4SaN2C+DbFmzI7p/TbATzcNAFr4X+RrOE\nJ/sP1HbbZrNvc27aX4soevw+Kd+mtUtIBV80mXSgujulJ35dPFTCBGpTKMTVifED\nq4m6ctcuVdFH794DUOYkc6PmhBmJU53/0oUS8/VbkpmhlEkQc1/9q+IxyV1noH3Q\n+KcmN2iXd5SXzPrUVX01L+tcl4o1LMS0Y8GU1Zj7yjVD0ejPoDWGSJfzna91C9pq\nkigy503RAgMBAAECggEAPceXVJ1EqdcBhB2RwJuayrxvGqmJ6b6xD807/83zMcn9\nPUFUwFuyZem91WNX1Vw6xhqRrc99BIsFJ6YrVm2uPnCfpQTE3YSQVjko6nnu4/Lc\ncdmVsZemwmY7iygJYrDEAQZthBk9sjffl/1rVetwZpZR0mRP3PP1kDTy3dH+44jV\nOs6iSvLRmcGRJJdtpjo6XyBfUNenU4Ue1Q6vGQ45V3iZkg9jYj4/ugtUhl0Ui8fM\nvQFXDyZuU5vM8GqNVZ/F1aCMHQLCFr5aIjgBjGKybKq4ucE8cLhnwUwPNe/qI5k0\nzV0jDtYEoCZd9SNJGVBBPenWWNCFxQLiDM7/EKCuJQKBgQDn9Q421Chna1m1tAVx\nJbm4J+Wa0l8ZrwHzSvOzYzxqmp5VEMJavket62kZj4YapxxAZyo23lnfweJ2Hzqm\nwPIluZEw1rjKE5Z4D4tcSokKC+mhFptLstI9dpt0b/rJ9N875StYbWVGyA85YwaT\nXSBs6RD5JlZaXLwY/CJwqojlYwKBgQDFZitnX0Oj3AMXDmH6bODdYwa0zN/gmxZS\nOEP8qII+9dVllxm6e+ZU+mOdQ1phFKClUdcRMDVfgPFUFBrwsNEbzny4sFuqZI52\nbmJKncAu2e9ZuHj2RpuRsTcDYY5xwAtlM9kJsh6B1VW+yBfEoTk+XztwlhTPESJi\nLgr6fz7QOwKBgDzsKzCRZo9LLcPApZFDRFUu/Wo9iMbZJVz+OaXLEao6NA3JmhJ1\nWaQ/aVpSTPmhHJV5wyeoHNjdNpqptyDnGnJ4G79FFkHVBTdBdevmk7m0yUcLBfzK\n2ddU2J2rb6Ytj5hOp6TRDsGZeA4tiSOZWRPh3xhhTlrrcmfpiS4oTE5bAoGAF2Ec\nbufXiQa7zvVDIXfXwiDCYJOLSHzVzfMgCkKi+nX/SkL1JyMZiqMFPVEG2UyqIipp\nQH3nNGJ/MqgW8L7gZVy1ZOJuWOYEAX7dYV0BsArb0FKK8RA3yK+mhl39kvdd4iSb\n5gwUlOgBedEVD5LQxtRco98Co+uxmNM/NZ/wfpUCgYABEmk/Abu54RvNs6Umd8oT\nYvdXY7lfWwAt4F5I0A8OgxMfaIjzkPmw0cfSOhqti64TqN5Wive96xu5/xsaUjDm\no0vfj7uMGs+K2X9zRFQM3w0+eX3vcyx/Hc0fqBCloPHyQ8K4zIYopbbVEJ7JsRAj\nej2CSDkbfNBRSCKdxL5Pcw==\n-----END PRIVATE KEY-----\n",
+  "client_email": "app-distribution@intermarche-production.iam.gserviceaccount.com",
+  "client_id": "101593802562578888670",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/app-distribution%40intermarche-production.iam.gserviceaccount.com"
+}

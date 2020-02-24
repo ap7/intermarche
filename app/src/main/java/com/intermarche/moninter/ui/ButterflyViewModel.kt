@@ -93,6 +93,8 @@ class ButterflyViewModel(shoppingCart: ShoppingCart,
                                                                        }) {
                                                                    newButtons.sortBy { it.position }
                                                                    stoFormat.value = ButterFlyModel(butterflyFormat, newButtons.toList())
+                                                               } else {
+                                                                   stoFormat.value = null
                                                                }
                                                            }
                                                        })

@@ -35,10 +35,10 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
     }
 
     private fun signOut(traceId: String?) {
+        numberOfFail = 0
         authStateManager.currentState.needsTokenRefresh = false
         authStateManager.removeAuthState()
         needReLoggingListener?.invoke(traceId)
-        numberOfFail = 0
     }
 
     @Synchronized

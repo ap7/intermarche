@@ -12,6 +12,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.criteo.storetailsdk.view.models.StoButterfly
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
@@ -237,7 +238,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private fun transitionName(model: CellProductModel, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
 
 
-    private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean) {
+    private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean,stoFormat: StoFormat?=null) {
         if (isAvailable) {
             unavailableProductTextView.visibility = View.GONE
             priceTextView.visibility = View.VISIBLE

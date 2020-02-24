@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -137,7 +138,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
      */
     private fun preFillDefaultAmount() {
         if (!isCashbackActive.get()) {
-            usedAmount.set(Math.min(balance, maxPrefilledValue).toString())
+            usedAmount.set(Math.min(balance, maxPrefilledValue).round().toString())
         }
     }
 

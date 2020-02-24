@@ -70,6 +70,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.openRedirectCriteo
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
@@ -81,7 +82,7 @@ import javax.inject.Inject
 
 
 class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
-        useNavigableCoordinatorLayout = false),
+                                         useNavigableCoordinatorLayout = false),
         ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
@@ -115,8 +116,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Parcelize
     data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
 
-    @Inject lateinit var viewModel: SearchViewModel
-    @Inject lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
+    @Inject
+    lateinit var viewModel: SearchViewModel
+    @Inject
+    lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
     private lateinit var autocompleteViewModel: ProductSearchAutocompleteViewModel
     private val bindings by bind<SearchActivityBinding>(R.id.search_activity)
 
@@ -128,9 +131,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private var dialog: AlertDialog? = null
     private var isCommingFromHome = false
     private var blockReload = false
-    @Inject
-    lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    lateinit var signOutViewModel: SignOutViewModel
     @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
     lateinit var butterFlyViewModel: ButterflyViewModel
     lateinit var eventTechnicalName: String
@@ -141,10 +141,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply {
-            showLogoutTab()
-        } }
-
         butterFlyViewModel = getViewModel {
             butterflyViewModelFactory.supply()
         }
@@ -210,7 +206,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         navigationDrawerContentView.addView(R.layout.search_sort)
         searchViewManager.setSortOrderDrawer(SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
-                searchViewManager.productListViewManager.currentSort = it
                 searchViewManager.productListViewManager.shouldResetRecyclerPosition.set(true)
                 viewModel.setSort(it)
             }
@@ -507,11 +502,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        urlRedirect?.let {
-            startActivity(Intent(Intent.ACTION_VIEW).apply {
-                data = Uri.parse(it)
-            })
-        }
+        openRedirectCriteo(urlRedirect)
     }
 
     override fun onShoppingCartClick(model: CellProductModel) {

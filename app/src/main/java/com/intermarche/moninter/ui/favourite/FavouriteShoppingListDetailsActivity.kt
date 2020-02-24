@@ -48,10 +48,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     @Inject
     lateinit var vmFactory: FavouriteProductsViewModelFactory
 
-    @Inject
-    lateinit var signOutViewModelFactory: SignOutViewModelFactory
-
-    lateinit var signOutViewModel: SignOutViewModel
 
     lateinit var viewModel: FavouriteProductsViewModel
 
@@ -74,11 +70,6 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
-        signOutViewModel = getViewModel {
-            signOutViewModelFactory.supply {
-                showLogoutTab()
-            }
-        }
         viewModel.listId = intent.extras?.getInt(SELECTED_LIST_ID_KEY) ?: 0
         viewModel.listMaximumSize = intent.extras?.getInt(SELECTED_LIST_SIZE_KEY) ?: 0
         viewModel.isFavouriteListDetails = true

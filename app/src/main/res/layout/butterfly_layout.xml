@@ -1,103 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	xmlns:tools="http://schemas.android.com/tools"
-	android:layout_width="match_parent"
-	android:layout_height="wrap_content"
-	android:orientation="vertical">
+                                                   xmlns:app="http://schemas.android.com/apk/res-auto"
+                                                   xmlns:tools="http://schemas.android.com/tools"
+                                                   android:layout_width="match_parent"
+                                                   android:layout_height="wrap_content"
+                                                   android:orientation="vertical">
 
-	<ImageView
-		android:id="@+id/banner"
-		android:layout_width="0dp"
-		android:layout_height="@dimen/height_criteo_butterfly"
-		android:layout_marginStart="@dimen/value_8dp"
-		android:layout_marginTop="@dimen/value_8dp"
-		android:layout_marginEnd="@dimen/value_8dp"
-		android:adjustViewBounds="true"
-		android:scaleType="fitXY"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintHorizontal_bias="0.0"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toTopOf="parent"
-		tools:src="@drawable/bg_shop_promotion" />
+    <ImageView
+        android:id="@+id/banner"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/height_criteo_butterfly"
+        android:adjustViewBounds="true"
+        android:scaleType="fitXY"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:src="@drawable/bg_shop_promotion"/>
 
-	<ImageView
-		android:id="@+id/logo_butterfly"
-		android:layout_width="0dp"
-		android:layout_height="0dp"
-		android:layout_margin="@dimen/value_8dp"
-		app:layout_constraintBottom_toBottomOf="@id/banner"
-		app:layout_constraintEnd_toStartOf="@+id/buttons_container"
-		app:layout_constraintStart_toStartOf="@id/banner"
-		app:layout_constraintTop_toTopOf="@id/banner"
-		tools:src="@drawable/ic_marrianne" />
+    <ImageView
+        android:id="@+id/logo_butterfly"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="@dimen/value_8dp"
+        app:layout_constraintBottom_toBottomOf="@id/banner"
+        app:layout_constraintEnd_toStartOf="@+id/buttons_container"
+        app:layout_constraintStart_toStartOf="@id/banner"
+        app:layout_constraintTop_toTopOf="@id/banner"
+        tools:src="@drawable/ic_marrianne"/>
 
-	<androidx.constraintlayout.widget.ConstraintLayout
-		android:id="@+id/buttons_container"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		app:layout_constraintBottom_toBottomOf="@id/banner"
-		app:layout_constraintEnd_toEndOf="@id/banner"
-		app:layout_constraintTop_toTopOf="parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/buttons_container"
+        android:layout_width="wrap_content"
+        android:layout_marginEnd="@dimen/value_8dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@id/banner"
+        app:layout_constraintEnd_toEndOf="@id/banner"
+        app:layout_constraintTop_toTopOf="parent">
 
-		<Button
-			android:id="@+id/button_top_end"
-			style="@style/butterfly_button_style"
-			android:layout_marginTop="@dimen/value_8dp"
-			android:layout_marginEnd="@dimen/value_8dp"
-			android:visibility="gone"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			tools:text="button_2"
-			tools:visibility="visible" />
+        <Button
+            android:id="@+id/button_top_end"
+            style="@style/butterfly_button_style"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="button_2"
+            tools:visibility="visible"/>
 
-		<Button
-			android:id="@+id/button_top_start"
-			style="@style/butterfly_button_style"
-			android:layout_marginTop="@dimen/value_8dp"
-			android:layout_marginEnd="@dimen/value_8dp"
-			android:textColor="@color/black"
-			android:visibility="gone"
-			app:layout_constraintEnd_toStartOf="@id/button_top_end"
-			app:layout_constraintTop_toTopOf="parent"
-			tools:text="button_1"
-			tools:visibility="visible" />
+        <Button
+            android:id="@+id/button_top_start"
+            style="@style/butterfly_button_style"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:textColor="@color/black"
+            android:visibility="gone"
+            app:layout_constraintEnd_toStartOf="@id/button_top_end"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="button_1"
+            tools:visibility="visible"/>
 
-		<Button
-			android:id="@+id/button_bottom_start"
-			style="@style/butterfly_button_style"
-			android:layout_marginTop="@dimen/value_8dp"
-			android:layout_marginBottom="@dimen/value_8dp"
-			android:visibility="gone"
-			app:layout_constraintBottom_toBottomOf="parent"
-			app:layout_constraintEnd_toEndOf="@+id/button_top_start"
-			app:layout_constraintStart_toStartOf="@+id/button_top_start"
-			app:layout_constraintTop_toBottomOf="@+id/button_top_start"
-			tools:text="button_3"
-			tools:visibility="visible" />
+        <Button
+            android:id="@+id/button_bottom_start"
+            style="@style/butterfly_button_style"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginBottom="@dimen/value_8dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/button_top_start"
+            app:layout_constraintStart_toStartOf="@+id/button_top_start"
+            app:layout_constraintTop_toBottomOf="@+id/button_top_start"
+            tools:text="button_3"
+            tools:visibility="visible"/>
 
-		<Button
-			android:id="@+id/button_bottom_end"
-			style="@style/butterfly_button_style"
-			android:layout_marginBottom="@dimen/value_8dp"
-			android:visibility="gone"
-			app:layout_constraintBottom_toBottomOf="parent"
-			app:layout_constraintEnd_toEndOf="@+id/button_top_end"
-			app:layout_constraintStart_toStartOf="@+id/button_top_end"
-			app:layout_constraintTop_toTopOf="@+id/button_bottom_start"
-			tools:text="button_4"
-			tools:visibility="visible" />
-	</androidx.constraintlayout.widget.ConstraintLayout>
+        <Button
+            android:id="@+id/button_bottom_end"
+            style="@style/butterfly_button_style"
+            android:layout_marginBottom="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/button_top_end"
+            app:layout_constraintTop_toTopOf="@+id/button_bottom_start"
+            tools:text="button_4"
+            tools:visibility="visible"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-	<include
-		android:id="@+id/product_list_item"
-		layout="@layout/product_list_item"
-		android:layout_width="0dp"
-		android:layout_height="wrap_content"
-		android:visibility="gone"
-		app:layout_constraintEnd_toEndOf="parent"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintTop_toBottomOf="@+id/banner"
-		tools:visibility="visible" />
+    <include
+        android:id="@+id/product_list_item"
+        layout="@layout/product_list_item"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/banner"
+        tools:visibility="visible"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

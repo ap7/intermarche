@@ -13,7 +13,8 @@
         android:layout_width="0dp"
         android:layout_height="@dimen/value_40dp"
         android:contentDescription="@string/product_details_picto_image_content_description"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:transitionName="@string/shared_elt_important_picto">
 
     </ImageView>
 </layout>

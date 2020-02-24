@@ -59,11 +59,8 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     @Inject
     lateinit var vmFactory: FavouriteProductsViewModelFactory
 
-    @Inject
-    lateinit var signOutViewModelFactory: SignOutViewModelFactory
 
     lateinit var viewModel: FavouriteProductsViewModel
-    lateinit var signOutViewModel: SignOutViewModel
     private val bindings by bind<FavouriteProductsActivityBinding>(R.id.usual_products)
 
     private var dialog: AlertDialog? = null
@@ -78,9 +75,6 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply {
-            showLogoutTab()
-        } }
         bindings.model = viewModel
     }
 

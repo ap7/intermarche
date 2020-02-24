@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.openRedirectCriteo
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
@@ -133,7 +134,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         disposables.clear()
         dialog?.dismiss()
         dialog = null
-        if (isFinishing){
+        if (isFinishing) {
             productListViewManager.clearTimersFlashSale()
         }
         super.onPause()
@@ -167,11 +168,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     }
 
     override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        urlRedirect?.let {
-            startActivity(Intent(Intent.ACTION_VIEW).apply {
-                data = Uri.parse(it)
-            })
-        }
+        openRedirectCriteo(urlRedirect)
     }
 
     /* *********************************************
@@ -239,7 +236,6 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
      * *********************************************/
 
     private fun applySort(sort: Sort) {
-        productListViewManager.currentSort=sort
         productListViewManager.onLoading()
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)

@@ -106,6 +106,7 @@
             android:layout_marginTop="@dimen/form_field_vertical_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             android:paddingEnd="@dimen/form_horizontal_margin"
+            fieldValidator="@{model.form.companyValidator}"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
@@ -116,6 +117,7 @@
                 android:imeOptions="actionNext"
                 android:inputType="textPersonName"
 				android:autofillHints="companyName"
+                android:text="@={model.form.companyName}"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1" />
 

@@ -35,7 +35,7 @@ class UrlEnvConfig private constructor(
 
     companion object {
         val QA = wsConfig(baseUrl = "https://qa-api-red.mousquetaires.com",
-                          newsletterEnv = "/gestiondecompte/ReferentielClient/env/10/v1/",
+                          newsletterEnv = "/gestiondecompte/ReferentielClient/env/14/v1/",
                           appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/mobileversions/develop/",
                           appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                           itmConnectDiscoveryUrl = if (LocalFeatureFlipping.isFeatureItmConnectMigrationEnabled()) "https://uat-itmconnect.intermarche.com/auth/realms/red-mobile/.well-known/openid-configuration" else "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
@@ -65,7 +65,7 @@ class UrlEnvConfig private constructor(
                              luckyCartUrl = "https://promomatching.luckycart.coluckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
 
         val PREPROD = wsConfig(baseUrl = "https://pp-api-red.mousquetaires.com",
-                               newsletterEnv = "/gestiondecompte/ReferentielClient/env/postprod/v1/",
+                               newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
                                appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
                                appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                                itmConnectDiscoveryUrl = if (LocalFeatureFlipping.isFeatureItmConnectMigrationEnabled()) "https://ppr-itmconnect.intermarche.com/auth/realms/red-mobile-postprod/.well-known/openid-configuration" else "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile-postprod/.well-known/openid-configuration",

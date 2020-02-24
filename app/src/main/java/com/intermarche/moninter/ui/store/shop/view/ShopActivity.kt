@@ -98,9 +98,9 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
-                navigationDrawerContentView,
-                onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) },
-                onFilterClosed = ::onFilterClosed)
+                            navigationDrawerContentView,
+                            onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) },
+                            onFilterClosed = ::onFilterClosed)
     }
 
     private val sortDrawerManager by unsafeLazy {
@@ -112,9 +112,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     private val disposables = CompositeDisposable()
     private lateinit var shopId: String
     private var shopImageUrl: String? = null
-    @Inject
-    lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    lateinit var signOutViewModel: SignOutViewModel
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -144,11 +141,6 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         noEcommerceView.go()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         observeShop()
-        signOutViewModel = getViewModel {
-            signOutViewModelFactory.supply {
-                showLogoutTab()
-            }
-        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -161,17 +153,17 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
         disposables += viewModel.isEcommerceAvailable()
                 .subscribe({
-                    if (isEcomAvailable == false && it) {
-                        binding.isEcommerceAvailable = true
-                        isEcomAvailable = it
-                        observeShop()
-                    } else {
-                        isEcomAvailable = it
-                    }
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.isEcommerceAvailable()")
-                })
+                               if (isEcomAvailable == false && it) {
+                                   binding.isEcommerceAvailable = true
+                                   isEcomAvailable = it
+                                   observeShop()
+                               } else {
+                                   isEcomAvailable = it
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.isEcommerceAvailable()")
+                           })
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
@@ -195,65 +187,65 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
-                    when {
-                        state.success -> state.asSuccess().data.let { shop ->
-                            title = shop.title
-                            tagContext.updatePageShopName(shop.title)
-                            binding.isGlobalLoading = false
-                            if (shop.defaultCategoryProducts.isNullOrEmpty()) {
-                                shopImageView.go()
-                                binding.emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
-                                        titleRes = R.string.shop_no_product)
-                            } else {
-                                viewManager.setShop(shop)
-                                binding.emptyStateViewModel = null
-                            }
+                               when {
+                                   state.success -> state.asSuccess().data.let { shop ->
+                                       title = shop.title
+                                       tagContext.updatePageShopName(shop.title)
+                                       binding.isGlobalLoading = false
+                                       if (shop.defaultCategoryProducts.isNullOrEmpty()) {
+                                           shopImageView.go()
+                                           binding.emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
+                                                                                             titleRes = R.string.shop_no_product)
+                                       } else {
+                                           viewManager.setShop(shop)
+                                           binding.emptyStateViewModel = null
+                                       }
 
-                            shop.images.headerImageUrl?.let {
-                                shopImageView.loadUrl(it)
-                                shopImageView.show()
-                            } ?: shopImageView.go()
+                                       shop.images.headerImageUrl?.let {
+                                           shopImageView.loadUrl(it)
+                                           shopImageView.show()
+                                       } ?: shopImageView.go()
 
-                        }
-                        state.error -> {
-                            val error = state.asError()
-                            shopImageView.go()
-                            if (!isEcomAvailable) {
-                                binding.isEcommerceAvailable = false
-                            } else {
-                                val emptyStateViewModel =
-                                        if (error.throwable is ServiceNotFoundException) {
-                                            EmptyStateViewModel(imageRes = R.drawable.img_no_product,
-                                                    titleRes = R.string.shop_no_product)
-                                        } else {
-                                            EmptyStateViewModel(
-                                                    titleRes = error.throwable.toCommonErrorStringRes(),
-                                                    actions = listOf(
-                                                            ActionViewModel(
-                                                                    actionRes = R.string.retry,
-                                                                    onClick = { viewModel.retry() }
-                                                            )
-                                                    )
-                                            )
-                                        }
-                                binding.emptyStateViewModel = emptyStateViewModel
-                            }
-                            binding.isGlobalLoading = false
-                        }
-                        else -> {
-                            if (!isEcomAvailable) {
-                                binding.isEcommerceAvailable = false
-                            } else {
-                                binding.emptyStateViewModel = null
-                                binding.isGlobalLoading = true
-                            }
-                        }
+                                   }
+                                   state.error -> {
+                                       val error = state.asError()
+                                       shopImageView.go()
+                                       if (!isEcomAvailable) {
+                                           binding.isEcommerceAvailable = false
+                                       } else {
+                                           val emptyStateViewModel =
+                                                   if (error.throwable is ServiceNotFoundException) {
+                                                       EmptyStateViewModel(imageRes = R.drawable.img_no_product,
+                                                                           titleRes = R.string.shop_no_product)
+                                                   } else {
+                                                       EmptyStateViewModel(
+                                                               titleRes = error.throwable.toCommonErrorStringRes(),
+                                                               actions = listOf(
+                                                                       ActionViewModel(
+                                                                               actionRes = R.string.retry,
+                                                                               onClick = { viewModel.retry() }
+                                                                       )
+                                                               )
+                                                       )
+                                                   }
+                                           binding.emptyStateViewModel = emptyStateViewModel
+                                       }
+                                       binding.isGlobalLoading = false
+                                   }
+                                   else -> {
+                                       if (!isEcomAvailable) {
+                                           binding.isEcommerceAvailable = false
+                                       } else {
+                                           binding.emptyStateViewModel = null
+                                           binding.isGlobalLoading = true
+                                       }
+                                   }
 
-                    }
-                }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShop()")
-                })
+                               }
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShop()")
+                           })
     }
 
     override fun onPause() {

@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
@@ -19,6 +20,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
@@ -28,10 +30,12 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -55,6 +59,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                 putParcelable(ARG_UNIVERSE_CATEGORY, universe)
             }
         }
+
     }
 
     @Inject lateinit var viewModel: ProductListViewModel
@@ -72,9 +77,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
 
-    val activity: Activity
-        get() = requireActivity()
-
 
     /* ***************** */
     /*     Life cycle    */
@@ -87,14 +89,14 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
             shelf = getParcelable(ARG_SHELF_CATEGORY)
             universe = getParcelable(ARG_UNIVERSE_CATEGORY)
         }
-        sharedViewModel = getActivity()?.run {
+        sharedViewModel = activity?.run {
             ViewModelProviders.of(this).get(ButterflyViewModel::class.java)
         } ?: throw Exception("Invalid Activity")
     }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
-        activity.injector.appComponent().inject(this)
+        activity?.injector?.appComponent()?.inject(this)
         delegate = activity as Delegate
 
     }
@@ -207,11 +209,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     }
 
     override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        urlRedirect?.let {
-            activity.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                data = Uri.parse(it)
-            })
-        }
+        activity?.openRedirectCriteo(urlRedirect)
     }
 
     override fun onSortClick() {
@@ -263,7 +261,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
      * *********************************************/
 
     fun applySort(sort: Sort) {
-        productListViewManager.currentSort=sort
         productListViewManager.onLoading()
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)
@@ -279,5 +276,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         fun showSort()
         fun onShowDetails(product: Product, view: ProductCellLayout)
     }
+
 
 }

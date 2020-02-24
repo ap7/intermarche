@@ -66,11 +66,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     }
 
     @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
-    @Inject
-    lateinit var viewModel: ProductFamiliesViewModel
-    @Inject
-    lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    lateinit var signOutViewModel: SignOutViewModel
+    @Inject lateinit var viewModel: ProductFamiliesViewModel
+
     private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe, tagContext) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
@@ -113,9 +110,6 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = shelf.name
-        signOutViewModel = getViewModel { signOutViewModelFactory.supply{
-            showLogoutTab()
-        } }
         tagManager.sendShelfVisited(shelf.name)
         tagContext.updateListName(shelf.name)
     }

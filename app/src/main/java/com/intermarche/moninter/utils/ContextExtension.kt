@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.net.ConnectivityManager
+import android.net.Uri
 import android.provider.CalendarContract
 import android.util.DisplayMetrics
 import android.view.LayoutInflater
@@ -20,14 +21,17 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.NetworkInfo
+import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.splash.view.SignInDialog
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
@@ -197,7 +201,7 @@ fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListene
                          date.monthValue.minus(1),
                          date.dayOfMonth).apply {
             setTitle(R.string.full_form_field_birthdate)
-             datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
+            datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
             show()
         }
     }
@@ -236,5 +240,21 @@ fun Context.shareText(text: String, shareTitle: String) {
             }.run {
                 startActivity(Intent.createChooser(this, shareTitle))
             }
+
+}
+
+fun FragmentActivity.openRedirectCriteo(urlRedirect: String?) {
+    urlRedirect?.let {
+        val uri = Uri.parse(it)
+        if ((uri.encodedPath ?: "").matches(SHOPS_PATH_PATTERN.toRegex())) {
+            uri.lastPathSegment?.let {
+                startActivity(ShopActivity.createIntent(this, uri.lastPathSegment ?: ""))
+            }
+        } else {
+            this.startActivity(Intent(Intent.ACTION_VIEW).apply {
+                data = uri
+            })
+        }
+    }
 
 }

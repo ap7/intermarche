@@ -160,6 +160,7 @@ class AccountConnectedFragment : BaseFragment() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
+            R.id.account_menu_signout -> showSignOutDialog()
             R.id.account_menu_delete -> context?.let { startActivityForResult(AccountDeletionActivity.createIntent(it), ACCOUNT_DELETION_REQUEST_CODE) }
         }
         return super.onOptionsItemSelected(item)

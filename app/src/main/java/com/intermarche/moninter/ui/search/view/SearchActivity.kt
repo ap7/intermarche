@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.search.view
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
@@ -10,13 +9,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DefaultItemAnimator
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.core.product.ProductListResult
-import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
@@ -31,11 +29,9 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.ButterflyViewModel
-import com.intermarche.moninter.ui.ButterflyViewModelFactory
+import com.intermarche.moninter.ui.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -131,7 +127,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private var dialog: AlertDialog? = null
     private var isCommingFromHome = false
     private var blockReload = false
-    @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
+    @Inject lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     lateinit var butterFlyViewModel: ButterflyViewModel
     lateinit var eventTechnicalName: String
     /* ***************** */
@@ -142,9 +138,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         butterFlyViewModel = getViewModel {
-            butterflyViewModelFactory.supply()
+            stoFormatViewModelFactory.supply()
         }
-        butterFlyViewModel.butterFly.observe(this, Observer<ButterFlyModel?> {
+        butterFlyViewModel.stoFormat.observe(this, Observer<ButterFlyModel?> {
             searchViewManager.productListViewManager.addCriteoButterFly(it)
         })
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -451,7 +447,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private fun setResultsMode(currentTerms: String,
                                filters: List<Query.Filter> = emptyList(),
                                forceReload: Boolean = true) {
-        butterFlyViewModel.clearButterfly()
+        butterFlyViewModel.clearFormat()
         tagContext.updateQuerySearch(currentTerms)
         tagManager.trackScreenCriteo(StoSearchPage)
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
@@ -501,8 +497,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
-    override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        openRedirectCriteo(urlRedirect)
+    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
+        openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
 
     override fun onShoppingCartClick(model: CellProductModel) {

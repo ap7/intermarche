@@ -53,6 +53,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.BaseProd
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavoriteCheckListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsHeaderListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -102,11 +103,9 @@ class FavouriteProductsViewModel(
     // Listener
     //================================================
 
-    interface FavouriteProductsListener : BaseProductsListListener {
+    interface FavouriteProductsListener : ProductRegularListener {
         fun onQuickViewOpen(product: Product)
         fun onQuickViewClose(productId: String)
-        fun onShoppingCartClick(model: CellProductModel)
-        fun onShoppingCartQuantityClick(model: CellProductModel)
         fun onSignInClick()
         fun onSignUpClick()
         fun onStartShoppingClick()
@@ -118,12 +117,18 @@ class FavouriteProductsViewModel(
         fun onAddToFavouriteListClick(product: Product)
     }
 
+    interface ProductRegularListener : BaseProductsListListener {
+        fun onShoppingCartClick(model: CellProductModel)
+        fun onShoppingCartQuantityClick(model: CellProductModel)
+    }
+
     interface FavoriteCheckListener {
         fun onCheckStateChanged()
     }
 
     interface BaseProductsListListener {
         fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
+
 
     }
 
@@ -784,13 +789,13 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
     val hasImportantPicto = cellModel.importantPictoViewModel != null
 
     fun onShoppingCartQuantityClick(view: View? = null) {
-        if (listener is FavouriteProductsListener) {
+        if (listener is ProductRegularListener) {
             listener.onShoppingCartQuantityClick(cellModel)
         }
     }
 
     fun onShoppingCartClick(view: View? = null) {
-        if (listener is FavouriteProductsListener) {
+        if (listener is ProductRegularListener) {
             listener.onShoppingCartClick(cellModel)
         }
     }

@@ -188,11 +188,20 @@ android {
             versionNameSuffix = checkVersionNumber("", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                groups = "team-mobile"
+            }
         }
         sprint {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("SP", sprintNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                groups = "team-mobile"
+            }
         }
 
         rc {

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.os.Bundle
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -10,6 +11,9 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -87,7 +91,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         private val usualProductsRepository: ProductSearchRepository,
                         deliveryMethodsRepository: DeliveryMethodsRepository,
                         val onlinePreferences: OnlinePreferences,
-                        tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext) {
+                        tagContext: TagContext,
+                        val adsFactory: AdsFactory) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)
@@ -468,6 +473,18 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun removeStartTime() {
         userProfile.removeTimeStartTunnel()
+    }
+
+    fun getLuckyCartGame(): Single<Banner> {
+        orderRecap?.orderId?.let { orderId ->
+            return adsFactory.loadBanner(LUCKY_CART, Bundle().apply {
+                putString(AdsFactory.LUCKY_GAME_ORDER_ID, orderId)
+            })
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+        }
+
+        return Single.error(Exception("Order id not available."))
     }
 
 }

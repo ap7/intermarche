@@ -8,6 +8,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
+import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
@@ -371,5 +372,12 @@ class NetworkModule {
     fun provideLuckyCartApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): LuckyCartApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartBaseUrl, gsonConverterFactory)
                 .create(LuckyCartApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideLuckyCartGameApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): LuckyCartGameApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartGameUrl, gsonConverterFactory)
+                .create(LuckyCartGameApi::class.java)
     }
 }

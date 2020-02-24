@@ -134,7 +134,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                 if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
                                 } else {
-                                    goTo(LoyaltyTosActivity.createIntent(source = this, isCardOperational = isOperational, isLinking = true, cardConflict = viewModel.userHasCardNumber()))
+                                    goTo(LoyaltyTosActivity.createIntent(source = this))
                                 }
                             },
                             { error ->

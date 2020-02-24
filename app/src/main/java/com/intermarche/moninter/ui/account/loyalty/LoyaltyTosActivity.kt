@@ -40,14 +40,8 @@ import javax.inject.Inject
 class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), OnScrollListener {
 
     companion object {
-        const val IS_LINKING_OPERATION = "is_linking_operation"
-        const val CARD_CONFLICT = "card_conflict"
-        const val IS_CARD_OPERATIONAL = "is_card_operational"
-        fun createIntent(source: Context, isCardOperational: Boolean = false, isLinking: Boolean = false, cardConflict: Boolean = false) = source.intentFor<LoyaltyTosActivity>().apply {
-            putExtra(IS_LINKING_OPERATION, isLinking)
-            putExtra(IS_CARD_OPERATIONAL, isCardOperational)
-            putExtra(CARD_CONFLICT, cardConflict)
-        }
+
+        fun createIntent(source: Context) = source.intentFor<LoyaltyTosActivity>()
     }
 
     //================================================
@@ -74,9 +68,9 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
-        isLinkingOperation = intent?.getBooleanExtra(IS_LINKING_OPERATION, false) ?: false
-        isCardOperational = intent?.getBooleanExtra(IS_CARD_OPERATIONAL, false) ?: false
-        cardConflict = intent?.getBooleanExtra(CARD_CONFLICT, false) ?: false
+        isLinkingOperation = viewModel.flowType != CREATION
+        isCardOperational = viewModel.flowType == LINKING
+        cardConflict = viewModel.userHasCardNumber()
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 view.loadUrl(request.url.toString())
@@ -117,13 +111,14 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     private fun initViews() {
         button.setOnClickListener {
-            if (cardConflict) {
+            if (viewModel.userHasCardNumber()) {
                 showConflictLoyatyDialog()
             } else {
-                if (isCardOperational) {
-                    updateAccount()
-                } else {
+                if (viewModel.flowType == ACTIVATION) {
                     activateCard()
+                } else {
+                    updateAccount()
+
                 }
             }
         }

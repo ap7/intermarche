@@ -118,13 +118,12 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     fun activateLsCard(attach: Boolean = true): Completable {
         return userProfile.getAuthProfile()?.let {
             val userAccount = userProfile.getAccount()
-            loyaltyRepository.activateLoyaltyCard(it.accountId, attach, true, LoyaltyActivationOptin(
-                    form.optinMail ?: userAccount?.optins?.mail,
-                    form.optinSms ?: userAccount?.optins?.mail,
-                    form.optinEmail ?: userAccount?.optins?.mail,
-                    form.optinEmail ?: userAccount?.optins?.mail,
-                    form.optinEmail ?: userAccount?.optins?.mail)
-                                                  , userAccount?.birthDate, userAccount?.firstName, userAccount?.lastName, userAccount?.storeId, form.loyaltyCardNumber)
+            loyaltyRepository.activateLoyaltyCard(it.accountId, attach, true, LoyaltyActivationOptin(form.optinMail ?: userAccount?.optins?.mail,
+                                                                                                     form.optinSms ?: userAccount?.optins?.mail,
+                                                                                                     form.optinEmail ?: userAccount?.optins?.mail,
+                                                                                                     form.optinEmail ?: userAccount?.optins?.mail,
+                                                                                                     form.optinEmail ?: userAccount?.optins?.mail),
+                                                  userAccount?.birthDate, userAccount?.firstName, userAccount?.lastName, userAccount?.storeId, form.loyaltyCardNumber)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
         } ?: Completable.error(UserNotConnectedException())

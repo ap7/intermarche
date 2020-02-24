@@ -220,7 +220,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     private fun leaveFlow() {
         injector.releaseSignUpComponent()
-        compositeDisposable.dispose()
+        compositeDisposable.clear()
         goTo(LoyaltyActivity.createIntent(this))
         finish()
     }

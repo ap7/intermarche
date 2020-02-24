@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
@@ -89,7 +90,6 @@ class ProductDetailsActivity : BaseActivity(
 
                 val transitions = listOf(
                         view.descriptionTextView into getString(R.string.shared_elt_description),
-                        view.benefitView into getString(R.string.shared_elt_benefit),
                         view.imageView into getString(R.string.shared_elt_product_image),
                         view.priceTextView into getString(R.string.shared_elt_price),
                         view.originPriceTextView into getString(R.string.shared_elt_origin_price),
@@ -133,8 +133,8 @@ class ProductDetailsActivity : BaseActivity(
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
         val transition = window.sharedElementEnterTransition
-        if (openedFrom == FROM_CART || openedFrom == FROM_SCAN_DEEPLINK) {
-                viewModel.initViewModel()
+        if (openedFrom?.hasTransition == false) {
+            viewModel.initViewModel()
         } else {
             transition.addListener(viewModel)
         }
@@ -275,14 +275,15 @@ class ProductDetailsActivity : BaseActivity(
 }
 
 
-enum class OpenedFrom {
-    FROM_SEARCH,
-    FROM_PRODUCT_FAMILY,
-    FROM_SHOP,
-    FROM_PROMOTION,
-    FROM_FAVOURITE,
-    FROM_SCAN_DEEPLINK,
-    FROM_CART
+enum class OpenedFrom(val hasTransition: Boolean) {
+    FROM_SEARCH(true),
+    FROM_PRODUCT_FAMILY(true),
+    FROM_SHOP(true),
+    FROM_PROMOTION(true),
+    FROM_FAVOURITE(true),
+    FROM_SCAN_DEEPLINK(false),
+    FROM_CART(false),
+    FROM_FLAGSHIP(false)
 }
 
 class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {

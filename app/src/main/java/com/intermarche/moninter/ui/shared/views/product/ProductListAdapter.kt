@@ -238,7 +238,7 @@ class ProductListAdapter(private val context: Context,
         fun onShowDetails(product: Product, view: ProductCellLayout, position: Int)
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
-        fun openRedirectButterFly(urlRedirect: String?)
+        fun openRedirectButterFly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType)
     }
 
 
@@ -278,9 +278,10 @@ class ProductListAdapter(private val context: Context,
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.getBackgroundImageURL(false)).into(view.banner)
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.logoImageURL).into(view.logo_butterfly)
                 view.logo_butterfly.setOnClickListener {
-                    val stoOptionMap = butterFlyModel.stoButterfly.option to butterFlyModel.stoButterfly.optionValue
-                    if (stoOptionMap.first == StoFormatOptionType.REDIRECTION && stoOptionMap.second != null) {
-                        itemClickListener?.openRedirectButterFly(stoOptionMap.second)
+                    val stoFormatOptionType = butterFlyModel.stoButterfly.option
+                    val stoFormatOptionValue = butterFlyModel.stoButterfly.optionValue
+                    if (stoFormatOptionType != null && stoFormatOptionValue != null) {
+                        itemClickListener?.openRedirectButterFly(stoFormatOptionValue,stoFormatOptionType)
                     }
                 }
                 if (safeButterFlyModel.buttonsButterfly.size == 1) {

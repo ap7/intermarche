@@ -10,6 +10,7 @@ import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.criteo.storetailsdk.extras.StoEventCommunicator
 import com.criteo.storetailsdk.extras.StoFormatsListener
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BuildConfig
@@ -49,6 +50,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isLuc
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.FlagShipBannerClickListener
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -70,6 +72,7 @@ import com.intermarche.moninter.ui.home.view.PendingOrderViewManager
 import com.intermarche.moninter.ui.home.view.ProspectusesViewManager
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
@@ -90,6 +93,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
@@ -100,6 +104,7 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
+import com.intermarche.moninter.utils.openRedirectCriteo
 import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -111,7 +116,11 @@ import java.util.Calendar
 import javax.inject.Inject
 
 
-class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener, QuantityPickerDialog.OnDialogInteractionListener {
+class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener, QuantityPickerDialog.OnDialogInteractionListener, FlagShipBannerClickListener {
+    override fun onFlagShipBannerClick(optionValue: String, stoFormatOptionType: StoFormatOptionType) {
+        openRedirectCriteo(optionValue, stoFormatOptionType)
+    }
+
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
 
@@ -211,9 +220,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     }
 
                     override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
-                        goTo(ProductDetailsActivity.createIntent(this@HomeActivity, product, null))
+                        goTo(ProductDetailsActivity.createIntent(this@HomeActivity, product, FROM_FLAGSHIP))
                     }
-                }, resources = AndroidResources(this))
+                }, resources = AndroidResources(this), bannerClickListener = this)
             }
         } else {
             null

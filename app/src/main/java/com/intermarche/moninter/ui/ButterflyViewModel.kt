@@ -12,7 +12,6 @@ import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.models.StoButterfly
 import com.criteo.storetailsdk.view.models.StoButtonContent
 import com.criteo.storetailsdk.view.models.StoFormat
-import com.criteo.storetailsdk.view.models.StoFormatCustom
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -38,8 +37,8 @@ class StoFormatViewModelFactory(
         return ButterflyViewModel(shoppingCart, storesManager, productSearchRepository)
     }
 
-    fun supplyFlagship(flagShipProductListener: ProductRegularListener, resources: AndroidResources): FlagshipViewModel {
-        return FlagshipViewModel(shoppingCart, storesManager, productSearchRepository, resources, flagShipProductListener)
+    fun supplyFlagship(flagShipProductListener: ProductRegularListener, resources: AndroidResources, bannerClickListener: FlagShipBannerClickListener?): FlagshipViewModel {
+        return FlagshipViewModel(shoppingCart, storesManager, productSearchRepository, resources, flagShipProductListener, bannerClickListener)
     }
 }
 
@@ -50,7 +49,7 @@ class ButterflyViewModel(shoppingCart: ShoppingCart,
     val stoFormat = MutableLiveData<ButterFlyModel>()
 
 
-    override fun handelStoFormatsRecived(formats: MutableList<StoFormat>?) {
+    override fun handleSotFormatsReceived(formats: MutableList<StoFormat>?) {
         formats?.filterIsInstance<StoButterfly>()?.firstOrNull()?.let {
             setButterflyButtons(it)
         } ?: kotlin.run {
@@ -152,7 +151,7 @@ abstract class StoFormatViewModel(
                                 productSearchRepository.getProductsByIdsNtf(storeId = store.id, productsIds = button.productIds)
                                         .map {
                                             val productButton = it.firstOrNull { product -> product.isAvailable }
-                                            return@map StoButtonContentModel(label = button.buttonName, product = productButton, position = button.position, itemShoppingCart = if (productButton != null) shoppingCart[productButton.idProduit] else null, isMandatory = button.isMandatory)
+                                            StoButtonContentModel(label = button.buttonName, product = productButton, position = button.position, itemShoppingCart = if (productButton != null) shoppingCart[productButton.idProduit] else null, isMandatory = button.isMandatory)
 
                                         }
                             }
@@ -160,9 +159,9 @@ abstract class StoFormatViewModel(
                 .observeOn(AndroidSchedulers.mainThread())
     }
 
-    abstract fun handelStoFormatsRecived(formats: MutableList<StoFormat>?)
+    abstract fun handleSotFormatsReceived(formats: MutableList<StoFormat>?)
     override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
-        handelStoFormatsRecived(formats)
+        handleSotFormatsReceived(formats)
     }
 
 

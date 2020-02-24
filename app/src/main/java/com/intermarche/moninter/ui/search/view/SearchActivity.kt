@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.search.view
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
@@ -10,6 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DefaultItemAnimator
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
@@ -32,8 +32,6 @@ import com.intermarche.moninter.ui.ButterflyViewModel
 import com.intermarche.moninter.ui.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -499,8 +497,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
-    override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        openRedirectCriteo(urlRedirect)
+    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
+        openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
 
     override fun onShoppingCartClick(model: CellProductModel) {

@@ -23,6 +23,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
             android:layout_marginEnd="@dimen/value_8dp"
+            android:onClick="@{() -> model.onBannerClick()}"
             tools:background="@color/red" />
 
         <androidx.recyclerview.widget.RecyclerView autobind="@{model.productsViewModelList}"

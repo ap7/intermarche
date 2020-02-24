@@ -38,6 +38,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import org.threeten.bp.LocalDate
@@ -277,21 +278,19 @@ fun FragmentActivity.openRedirectCriteo(stoFormatOptionValue: String, stoFormatO
                     startActivity(ShopActivity.createIntent(this, uri.lastPathSegment ?: ""))
                 }
             } else {
-                this.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                    data = uri
-                })
+                openCustomTab(uri)
             }
         }
-        VIDEO -> {
+        VIDEO,LEGAL -> {
+            val uri = Uri.parse(stoFormatOptionValue)
+            openCustomTab(uri)
 
         }
         PDF -> {
             val uri = Uri.parse(stoFormatOptionValue)
             this.openPdvFile(uri)
         }
-        LEGAL -> {
-
-        }
+        
     }
 
 }

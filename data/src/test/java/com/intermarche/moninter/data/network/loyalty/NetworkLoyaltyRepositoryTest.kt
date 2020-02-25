@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
-import com.intermarche.moninter.domain.loyalty.Quadruplet
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -362,39 +361,6 @@ class NetworkLoyaltyRepositoryTest {
         loyaltyRepository.deleteLoyaltyCard("", "", "", "").test()
         // Then
         then(accountService).should(once()).updateAccount(any(), any())
-    }
-
-
-    @Test
-    fun should_parse_verify_loyalty_card_body() {
-        mockServer.setDispatcher {
-            MockResponse().setResponseCode(200).setBody(
-                    """{
-                            "num" : "1234567890123456789",
-                            "nbVisitesEnCours" : "2",
-                            "tauxBonusEnCours" : "2500",
-                            "bonusEnCours" : "420",
-                            "bonusObtenuPrecedent" : "0",
-                            "tauxBonusPrecedent" : "3200",
-                            "solde" : "374",
-                            "numPdv" : "12345",
-                            "dateHeure" : "2017-01-01T11:59:59+01:00",
-                            "soldeRaz" : "825",
-                            "nbVisitesPourBonus" : "4",
-                            "statut" : "OPE",
-                            "flagRAZ": "false",
-                            "nbVisitesPrecedent" : "3"
-                    }"""
-            )
-        }
-
-
-        val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, cache, false, localPreferences)
-
-        loyaltyRepository.verifyLoyaltyCard(Quadruplet("", "", "", LocalDate.now()), ZonedDateTime.now())
-                .test()
-                .assertComplete()
-                .assertNoErrors()
     }
 
     @Test

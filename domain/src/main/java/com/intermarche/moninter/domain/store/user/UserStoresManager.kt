@@ -155,7 +155,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         } ?: Completable.error(IllegalStateException("Auth should be present"))
     }
 
-    private fun getStore(storeId: String): Single<Store> {
+    fun getStore(storeId: String): Single<Store> {
         userLocalStoreRepository.getLocalStore()?.let { if (it.id == storeId) return Single.just(it) }
         return storeRepository.getStoreDetails(storeId)
     }

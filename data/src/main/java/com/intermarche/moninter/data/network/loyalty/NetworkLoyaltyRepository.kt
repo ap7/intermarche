@@ -4,16 +4,18 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.loyalty.*
+import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.Quadruplet
 import io.reactivex.Completable
 import io.reactivex.Single
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import retrofit2.Response
-import java.lang.Exception
 import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 
 class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
@@ -41,18 +43,6 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                 }
     }
 
-    override fun verifyLoyaltyCard(quadruplet: Quadruplet, dateTime: ZonedDateTime): Single<Boolean> {
-        return getLoyaltyInfos(quadruplet.cardNumber, quadruplet.firstName, quadruplet.lastName, quadruplet.birthDate, dateTime, true).map {
-            if (isFeatureLsCardEnabled) {
-                it.infos?.operational?.let { ope ->
-                    ope
-                } ?: error("loyalty state not resolved.")
-            } else {
-                true
-            }
-        }
-    }
-
     private fun buildCacheKey(firstName: String?, lastName: String?, cardNumber: String?): String {
         return "$cardNumber:$firstName:$lastName"
     }
@@ -72,7 +62,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                 }
                 .map { response ->
                     when {
-                        response.isSuccessful -> response.body()!!.toLoyaltyState()
+                        response.isSuccessful -> response.body()!!.toLoyaltyState(isFeatureLsCardEnabled)
                         response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
                         else -> {
                             if (isFeatureLsCardEnabled) {

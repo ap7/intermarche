@@ -6,7 +6,6 @@ import android.app.DatePickerDialog.OnDateSetListener
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
@@ -14,6 +13,7 @@ import android.view.View.OnTouchListener
 import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
@@ -128,11 +128,15 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                     .doOnSubscribe { button.post { button.startAnimation() } }
                     .doFinally { button.post { button.revertAnimation() } }
                     .subscribe(
-                            { isOperational ->
-                                viewModel.flowType = if (isOperational) LINKING else ACTIVATION
+                            {
+                                val isCardOperational = it.infos?.operational ?: false
+                                viewModel.flowType = if (isCardOperational) LINKING else ACTIVATION
                                 tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_succes))
                                 if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
+                                } else if (viewModel.flowType == ACTIVATION) {
+                                    viewModel.lsCardPdvId = it.infos?.storeId
+                                    goTo(LoyaltyStoreActivity.createIntent(this))
                                 } else {
                                     goTo(LoyaltyTosActivity.createIntent(source = this))
                                 }

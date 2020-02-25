@@ -1,20 +1,27 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
+import android.app.Dialog
 import android.os.Bundle
+import android.view.Gravity
 import android.view.MenuItem
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.ACTIVATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
@@ -23,6 +30,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.tint
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -32,6 +40,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         fun createIntent(source: Activity) = source.intentFor<LoyaltyStoreActivity>()
     }
 
+    private var lsStore: Store? = null
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
 
     private lateinit var storeInfoViewManager: StoreInfoViewManager
@@ -42,12 +51,8 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
-        if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
-            injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this))
-        }
         viewModel.shouldResetLoyaltyFlow = false
-        viewModel.flowType = CREATION
+        viewModel.flowType = viewModel.lsCardPdvId?.let { ACTIVATION } ?: CREATION
         super.onCreate(savedInstanceState)
 
         storeChange.apply {
@@ -56,7 +61,33 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         }
 
         storeInfoViewManager = StoreInfoViewManager(rootView)
-        nextButton.setOnClickListener { goTo(LoyaltyFormActivity.createIntent(this)) }
+        nextButton.setOnClickListener {
+            if (viewModel.flowType == CREATION) goTo(LoyaltyFormActivity.createIntent(this)) else {
+                lsStore?.let {
+                    showKeepOrChangeLoyaltyPdvDialog()
+                } ?: goTo(LoyaltyTosActivity.createIntent(this))
+            }
+        }
+    }
+
+    private fun showKeepOrChangeLoyaltyPdvDialog() {
+        Dialog(this).apply {
+            setContentView(R.layout.ls_card_loyalty_store_change_dialog_layout)
+            findViewById<TextView>(R.id.ls_dialog_body).text = getString(R.string.loyalty_store_change_dialog_body, lsStore?.fullStoreName).toHtmlSpanned()
+            findViewById<Button>(R.id.keep_ls_loyalty_pdv_Button).setOnClickListener {
+                goTo(LoyaltyTosActivity.createIntent(this@LoyaltyStoreActivity))
+                dismiss()
+            }
+            findViewById<Button>(R.id.change_ls_loyalty_pdv_Button).setOnClickListener {
+                goTo(StoreLocatorActivity.createIntent(this@LoyaltyStoreActivity, StoreType.LOYALTY))
+                dismiss()
+            }
+            window?.apply {
+                setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                setGravity(Gravity.CENTER)
+            }
+            show()
+        }
     }
 
     private fun storeObtained(store: Store) {
@@ -74,10 +105,26 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         return super.onOptionsItemSelected(item)
     }
 
-    override fun onStart() {
-        super.onStart()
+    override fun onResume() {
+        super.onResume()
         disposable = CompositeDisposable()
         disposable += viewModel.observeLoyaltyStore()
+                .flatMap { localStore ->
+                    if (viewModel.flowType == ACTIVATION) {
+                        viewModel.lsCardPdvId?.let { lsCardId ->
+                            if (localStore.id != lsCardId) {
+                                return@flatMap viewModel.getStoreInfos(storeId = lsCardId)
+                                        .doOnSuccess {
+                                            lsStore = it
+                                        }
+                                        .doOnError {
+                                            goTo(LoyaltyTosActivity.createIntent(this))
+                                            finish()
+                                        }
+                            } else Single.just(localStore)
+                        } ?: Single.just(localStore)
+                    } else Single.just(localStore)
+                }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(this::storeObtained, this::handleStoreError)
@@ -89,7 +136,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     }
 
     override fun onStop() {
-        disposable.dispose()
+        disposable.clear()
         super.onStop()
     }
 }

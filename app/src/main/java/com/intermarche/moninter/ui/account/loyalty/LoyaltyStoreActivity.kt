@@ -14,13 +14,13 @@ import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.ACTIVATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -51,6 +51,10 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
+        if (!LocalFeatureFlipping.isFeatureLsCardEnabled() && (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending())) {
+            injector.releaseSignUpComponent()
+            goTo(LoyaltyActivity.createIntent(this))
+        }
         viewModel.shouldResetLoyaltyFlow = false
         viewModel.flowType = viewModel.lsCardPdvId?.let { ACTIVATION } ?: CREATION
         super.onCreate(savedInstanceState)

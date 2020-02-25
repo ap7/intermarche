@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.advertisement
 
 import android.os.Bundle
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.domain.advertisement.AdsRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import io.reactivex.Single
@@ -38,7 +39,7 @@ class AdsFactory {
     fun addPartner(adPartner: AdPartner, adsRepository: AdsRepository) {
 
         when (adPartner) {
-            LUCKY_CART -> if (adsRepository is LuckyCartRepository) {
+            LUCKY_CART, LUCKY_CART_GAME -> if (adsRepository is LuckyCartRepository) {
 
                 partnersMap[adPartner] = LuckyCartAdapter(adsRepository)
 

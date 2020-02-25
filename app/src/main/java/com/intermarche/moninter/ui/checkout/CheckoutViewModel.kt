@@ -12,6 +12,7 @@ import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.network.BusinessException
@@ -477,7 +478,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun getLuckyCartGame(): Single<Banner> {
         orderRecap?.orderId?.let { orderId ->
-            return adsFactory.loadBanner(LUCKY_CART, Bundle().apply {
+            return adsFactory.loadBanner(LUCKY_CART_GAME, Bundle().apply {
                 putString(AdsFactory.LUCKY_GAME_ORDER_ID, orderId)
             })
                     .subscribeOn(ItmSchedulers.io())

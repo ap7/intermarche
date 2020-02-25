@@ -21,6 +21,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAIL
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TOO_GOOD_TO_GO
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LS_CARD
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART_GAME
 
 object LocalFeatureFlipping : FeatureFlipping {
 
@@ -46,6 +47,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isGoogleAnalyticsEnabled() = isFeatureActivated(GOOGLE_ANALYTICS)
     fun isFlashSaleEnabled() = isFeatureActivated(FLASH_SALE)
     fun isLuckyCartEnabled() = isFeatureActivated(LUCKY_CART)
+    fun isLuckyCartGameEnabled() = isFeatureActivated(LUCKY_CART_GAME)
     fun isTooGoodToGoEnabled() = isFeatureActivated(TOO_GOOD_TO_GO)
     fun isDidomiEnabled() = isFeatureActivated(DIDOMI)
     fun isDataDomeEnabled() = isFeatureActivated(DATA_DOME)

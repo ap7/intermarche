@@ -122,8 +122,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
                                             lsStore = it
                                         }
                                         .doOnError {
-                                            goTo(LoyaltyTosActivity.createIntent(this))
-                                            finish()
+                                            throw ShouldPassToTosActivityException()
                                         }
                             } else Single.just(localStore)
                         } ?: Single.just(localStore)
@@ -136,6 +135,11 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     private fun handleStoreError(throwable: Throwable) {
         // TODO handle properly : ask user to choose a store
+        if (throwable is ShouldPassToTosActivityException) {
+            goTo(LoyaltyTosActivity.createIntent(this))
+            finish()
+            return
+        }
         displaySnackbar(throwable.toCommonErrorStringRes(), Snackbar.LENGTH_LONG)
     }
 
@@ -143,4 +147,6 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         disposable.clear()
         super.onStop()
     }
+
+    class ShouldPassToTosActivityException : Exception()
 }

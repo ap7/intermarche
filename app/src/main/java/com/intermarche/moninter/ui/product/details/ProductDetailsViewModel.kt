@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.details
 
-import android.content.IntentSender
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
@@ -10,8 +9,6 @@ import android.transition.Transition.TransitionListener
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
-import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
@@ -42,7 +39,6 @@ import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.isNull
-import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -230,7 +226,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private var benefit = product.benefit
-    var hasBenefit: ObservableBoolean = ObservableBoolean(product.hasBenefit)
+    var hasBenefit: ObservableBoolean = ObservableBoolean(false)
     val benefitUi: ObservableField<UiBenefit> = ObservableField()
     val benefitCondition: ObservableField<String> = ObservableField()
     fun getBenefitUi() = benefit?.toUiBenefit(resources, Locale.getDefault(), currency)
@@ -459,6 +455,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         benefit = product.benefit
         price.set(product.decoratePrice(resources, Locale.getDefault()))
         benefitUi.set(getBenefitUi())
+        hasBenefit.set(benefit != null)
         benefitCondition.set(getBenefitConditions())
     }
 

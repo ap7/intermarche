@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home
 import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserProfile
@@ -96,6 +97,7 @@ class HomeViewModelTest {
     @Mock private lateinit var currentTime: Calendar
     @Mock private lateinit var adsFactory: AdsFactory
     @Mock private lateinit var tgtgRepository: TGTGRepository
+    @Mock private lateinit var tagContext: TagContext
 
     @Before
     fun before() {
@@ -123,7 +125,8 @@ class HomeViewModelTest {
                                   androidResources = AndroidResources(RuntimeEnvironment.application),
                                   userLocalStoreRepository = userLocalStoreRepository,
                                   tgtgRepository = tgtgRepository,
-                                  adsFactory = adsFactory)
+                                  adsFactory = adsFactory,
+                                  tagContext = tagContext)
     }
 
     @Test

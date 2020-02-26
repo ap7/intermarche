@@ -71,7 +71,7 @@ class NetworkModule {
         const val READ_TIMEOUT = 7L
         const val DATADOME_USER_AGENT = "BLOCKUA"
         const val USER_AGENT_HEADER = "User-Agent"
-        const val USER_AGENT_HEADER_FALLBACK = "Android"
+        const val USER_AGENT_ITM = "itm-android"
     }
 
     @Provides
@@ -119,9 +119,7 @@ class NetworkModule {
                 .addInterceptor(itmInterceptor)
                 .addNetworkInterceptor { chain ->
                     val request = chain.request()
-                    val userAgent = request.header(USER_AGENT_HEADER)
-                            ?: USER_AGENT_HEADER_FALLBACK
-                    chain.proceed(request.newBuilder().header(USER_AGENT_HEADER, "$userAgent-v${BuildConfig.VERSION_NAME}").build())
+                    chain.proceed(request.newBuilder().header(USER_AGENT_HEADER, "$USER_AGENT_ITM-v${BuildConfig.VERSION_NAME}").build())
                 }
                 .cache(cache)
 

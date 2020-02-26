@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.details
 
 import android.app.Activity
 import android.app.ActivityOptions
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -23,6 +24,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
@@ -245,9 +247,15 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onDetailSellerClick(url: String?) {
-        if (url != null) {
-            openCustomTab(url)
+        try {
+            if (url != null) {
+                openCustomTab(url)
+            }
+        }catch (e:ActivityNotFoundException){
+            Timber.e(e.toString())
+            CrashlyticsExceptionReporter.reportNotFatalException(e,"ProductDetailsActivity onDetailSellerClick")
         }
+
     }
 
     /* ****************************************

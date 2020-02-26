@@ -91,7 +91,7 @@ ext {
     contentsquare_version = '2.2.1'
     lottie_version = '3.0.1'
     google_tag_manager_version='17.0.0'
-    didomi_version='1.9.0'
+    didomi_version='1.10.11'
     data_dome_version='1.5.2'
     detekt_version = "1.0.1"
 }

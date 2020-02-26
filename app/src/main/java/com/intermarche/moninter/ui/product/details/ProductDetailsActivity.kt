@@ -58,6 +58,7 @@ import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 import timber.log.Timber
+import java.lang.Exception
 import javax.inject.Inject
 
 
@@ -251,7 +252,7 @@ class ProductDetailsActivity : BaseActivity(
             if (url != null) {
                 openCustomTab(url)
             }
-        }catch (e:ActivityNotFoundException){
+        }catch (e:Exception){
             Timber.e(e.toString())
             CrashlyticsExceptionReporter.reportNotFatalException(e,"ProductDetailsActivity onDetailSellerClick")
         }

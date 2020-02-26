@@ -12,14 +12,15 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.Quadruplet
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
 import io.reactivex.Completable
+import io.reactivex.Observable
 import io.reactivex.Single
 
 class LoyaltyFlowViewModel(private val accountService: AccountService,
@@ -77,6 +78,15 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         return termsOfServiceApi.getTermsOfService(urlEnvConfig.termsOfServiceUrl).map { it.termsOfService.termsOfServiceRaw }
     }
 
+    fun observeStore(): Observable<Store> {
+        return storesManager.observeStoreStatus().flatMapSingle {
+            when (it) {
+                is StorePresent -> Single.just(it.store)
+                else -> Single.error(StoreStatusException(it))
+            }
+        }
+    }
+
     fun updateAccountWithLoyaltyInfo(): Completable {
         val userAccount = userProfile.getAccount()
         val account = AccountRequestBuilder.createAccount {
@@ -125,7 +135,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                                                                                                      form.optinEmail ?: userAccount?.optins?.mail,
                                                                                                      form.optinEmail ?: userAccount?.optins?.mail,
                                                                                                      form.optinEmail ?: userAccount?.optins?.mail),
-                                                  userAccount?.birthDate, userAccount?.firstName, userAccount?.lastName, form.loyaltyStoreId ?: userAccount?.storeId, form.loyaltyCardNumber)
+                                                  userAccount?.birthDate, userAccount?.firstName, userAccount?.lastName, form.loyaltyStoreId ?: lsCardPdvId ?: userAccount?.storeId, form.loyaltyCardNumber)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
         } ?: Completable.error(UserNotConnectedException())
@@ -174,7 +184,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 return loyaltyRepository.deleteLoyaltyCard(accountId = accountId, firstName = account.firstName, lastName = account.lastName, oldCartNumber = account.loyaltyCard?.cardNumber)
 
             }
-        }?: Completable.error(UserNotConnectedException())
+        } ?: Completable.error(UserNotConnectedException())
 
     }
 
@@ -202,4 +212,4 @@ internal fun formToQuadruplet(form: FullFormModel) = Quadruplet(form.loyaltyCard
                                                                 form.birthDate!!)
 
 
-class UserNotConnectedException():Throwable("User not connected.")
+class UserNotConnectedException() : Throwable("User not connected.")

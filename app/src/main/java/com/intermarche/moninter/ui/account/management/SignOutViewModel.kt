@@ -45,8 +45,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
                                    val rcId = onlinePreferences.getAuthProfile()?.accountId
                                    //Set Dynatrace user id
                                    Dynatrace.identifyUser(rcId)
-                                   CrashlyticsExceptionReporter.reportNotFatalException(it.third
-                                                                                                ?: Throwable(), "Session expirée rcId : $rcId traceId : ${it.second}")
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it.third ?: Throwable(), "Session expirée rcId : $rcId traceId : ${it.second}")
                                    NeedReLoggingManager.reset()
                                }
                            }, {

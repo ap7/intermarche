@@ -47,7 +47,3 @@
 -keep class com.contentsquare.** { *; }
 -dontwarn com.contentsquare.**
 -dontwarn edu.umd.cs.findbugs.annotations.**
-
-
-######### Didomi #########
--keep class io.didomi.sdk.apiEvents.** { *; }

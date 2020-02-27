@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -181,7 +183,7 @@ class LoyaltyFlowViewModelTest {
 
     fun should_verify_loyalty_card() {
         // Given
-        given(verifyLoyaltyCardUseCase.execute(any())).willReturn(Single.just(true))
+        given(verifyLoyaltyCardUseCase.execute(any())).willReturn(Single.just(LoyaltyState(null, OK)))
         form.configure()
         // Then
         viewModel.verifyLoyaltyCard()
@@ -195,7 +197,7 @@ class LoyaltyFlowViewModelTest {
         // Given
         form.configure(loyaltyCardNumber = null)
         // Then
-        Truth.assertThat(quadruplet(viewModel.form))
+        Truth.assertThat(formToQuadruplet(viewModel.form))
     }
 
     @Test(expected = Exception::class)
@@ -203,7 +205,7 @@ class LoyaltyFlowViewModelTest {
         // Given
         form.configure(firstName = null)
         // Then
-        Truth.assertThat(quadruplet(viewModel.form))
+        Truth.assertThat(formToQuadruplet(viewModel.form))
     }
 
     @Test(expected = Exception::class)
@@ -211,7 +213,7 @@ class LoyaltyFlowViewModelTest {
         // Given
         form.configure(lastName = null)
         // Then
-        Truth.assertThat(quadruplet(viewModel.form))
+        Truth.assertThat(formToQuadruplet(viewModel.form))
     }
 
     @Test(expected = Exception::class)
@@ -219,7 +221,7 @@ class LoyaltyFlowViewModelTest {
         // Given
         form.configure(birthDate = null)
         // Then
-        Truth.assertThat(quadruplet(viewModel.form))
+        Truth.assertThat(formToQuadruplet(viewModel.form))
     }
 
     @Test

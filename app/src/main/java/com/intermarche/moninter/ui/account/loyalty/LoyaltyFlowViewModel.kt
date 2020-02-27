@@ -8,19 +8,20 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.Quadruplet
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
 import io.reactivex.Completable
+import io.reactivex.Observable
 import io.reactivex.Single
-import java.lang.Exception
 
 class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
@@ -38,6 +39,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         LINKING,
         ACTIVATION
     }
+
+    var lsCardPdvId: String? = null
 
     var flowType: FlowType = FlowType.CREATION
 
@@ -73,6 +76,15 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
 
     fun observeTermsOfService(): Single<String> {
         return termsOfServiceApi.getTermsOfService(urlEnvConfig.termsOfServiceUrl).map { it.termsOfService.termsOfServiceRaw }
+    }
+
+    fun observeStore(): Observable<Store> {
+        return storesManager.observeStoreStatus().flatMapSingle {
+            when (it) {
+                is StorePresent -> Single.just(it.store)
+                else -> Single.error(StoreStatusException(it))
+            }
+        }
     }
 
     fun updateAccountWithLoyaltyInfo(): Completable {
@@ -123,7 +135,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                                                                                                      form.optinEmail ?: userAccount?.optins?.mail,
                                                                                                      form.optinEmail ?: userAccount?.optins?.mail,
                                                                                                      form.optinEmail ?: userAccount?.optins?.mail),
-                                                  userAccount?.birthDate, userAccount?.firstName, userAccount?.lastName, userAccount?.storeId, form.loyaltyCardNumber)
+                                                  userAccount?.birthDate, userAccount?.firstName, userAccount?.lastName, form.loyaltyStoreId ?: lsCardPdvId ?: userAccount?.storeId, form.loyaltyCardNumber)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
         } ?: Completable.error(UserNotConnectedException())
@@ -137,11 +149,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         return null
     }
 
-    /**
-     * @return whether the verified card is operational.
-     */
-    fun verifyLoyaltyCard(): Single<Boolean> {
-        return verifyLoyaltyCardUseCase.execute(quadruplet(form))
+    fun verifyLoyaltyCard(): Single<LoyaltyState> {
+        return verifyLoyaltyCardUseCase.execute(formToQuadruplet(form))
     }
 
     fun userHasCardNumber(): Boolean {
@@ -161,6 +170,10 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 ?: storesManager.getStoreOrError().doOnSuccess { userProfile.saveLoyaltyStore(it) }
     }
 
+    fun getStoreInfos(storeId: String): Single<Store> {
+        return storesManager.getStore(storeId)
+    }
+
     fun getUserEmail(): String {
         return userProfile.getAccount()!!.email!!
     }
@@ -171,7 +184,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 return loyaltyRepository.deleteLoyaltyCard(accountId = accountId, firstName = account.firstName, lastName = account.lastName, oldCartNumber = account.loyaltyCard?.cardNumber)
 
             }
-        }?: Completable.error(UserNotConnectedException())
+        } ?: Completable.error(UserNotConnectedException())
 
     }
 
@@ -193,10 +206,10 @@ private infix fun <T> T?.orAccountValue(accountCurrentValue: T?): T? = when {
 }
 
 
-internal fun quadruplet(form: FullFormModel) = Quadruplet(form.loyaltyCardNumber!!,
-                                                          form.firstName!!,
-                                                          form.lastName!!,
-                                                          form.birthDate!!)
+internal fun formToQuadruplet(form: FullFormModel) = Quadruplet(form.loyaltyCardNumber!!,
+                                                                form.firstName!!,
+                                                                form.lastName!!,
+                                                                form.birthDate!!)
 
 
-class UserNotConnectedException():Throwable("User not connected.")
+class UserNotConnectedException() : Throwable("User not connected.")

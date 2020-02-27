@@ -45,8 +45,9 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
                                    val rcId = onlinePreferences.getAuthProfile()?.accountId
                                    //Set Dynatrace user id
                                    Dynatrace.identifyUser(rcId)
-                                   CrashlyticsExceptionReporter.reportNotFatalException(Throwable(), "Session expirée rcId : $rcId traceId : ${it.second}")
-                                   NeedReLoggingManager.needReLoggingBehaviorSubject.onNext(Pair(false, null))
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it.third
+                                                                                                ?: Throwable(), "Session expirée rcId : $rcId traceId : ${it.second}")
+                                   NeedReLoggingManager.reset()
                                }
                            }, {
                                Timber.e(it)
@@ -71,11 +72,11 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
     fun clearNeedReloggingObservable() {
         compositeDisposable.clear()
     }
+
     override fun onCleared() {
         super.onCleared()
         showLogoutTabListener = null
-     }
-
+    }
 
 
 }

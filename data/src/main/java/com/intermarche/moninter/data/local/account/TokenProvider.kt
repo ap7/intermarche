@@ -7,7 +7,7 @@ import net.openid.appauth.AuthorizationService
 import timber.log.Timber
 
 
-class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: ((String?) -> Unit)) : TokenProvider(needReLoggingListener) {
+class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: (String?, Exception?) -> Unit) : TokenProvider(needReLoggingListener) {
     override fun isUserConnected(): Boolean {
         return authStateManager.containsState()
     }
@@ -34,11 +34,11 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
         const val NETWORK_ERROR_CODE = 3
     }
 
-    private fun signOut(traceId: String?) {
+    private fun signOut(traceId: String?, e: Exception? = null) {
         numberOfFail = 0
         authStateManager.currentState.needsTokenRefresh = false
         authStateManager.removeAuthState()
-        needReLoggingListener?.invoke(traceId)
+        needReLoggingListener?.invoke(traceId, e)
     }
 
     @Synchronized
@@ -61,7 +61,7 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
                             Timber.e("numberOfFail $numberOfFail")
                             Timber.e("error Refresh Token $authException")
                             if (numberOfFail >= numberRetryFail) {
-                                signOut(traceId)
+                                signOut(traceId, authException)
                                 return@performActionWithFreshTokens
                             } else {
                                 refreshTokenIfNeeded(traceId)

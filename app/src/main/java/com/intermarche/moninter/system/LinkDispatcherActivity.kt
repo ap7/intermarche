@@ -56,8 +56,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
                                           productCategoryRepository,
                                           favouriteListsRepository,
                                           userProfile,
-                                          notificationsManager,
-                                          tagManager)
+                                          notificationsManager)
         try {
             uriMapper.dispatchIntent(intent)
         } catch (e: IllegalArgumentException) {

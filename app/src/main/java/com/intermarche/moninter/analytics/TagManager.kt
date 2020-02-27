@@ -11,6 +11,7 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
@@ -24,7 +25,6 @@ import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ValueJson
 import com.intermarche.moninter.data.util.parsePDM
 import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.data.util.toSlugify
-import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
@@ -48,6 +48,7 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Observable
 import org.json.JSONObject
@@ -254,14 +255,6 @@ class TagManager(private val tagLooper: TagLooper,
         withBatch { quickViewVisited(product.label, product.brand) }
     }
 
-    fun sendShoppingCartDisplay(cartType: CartType) {
-        withBatch { tagShoppingCartView(cartType) }
-    }
-
-    fun sendAddToCartFromProductDetails(product: Product) {
-        withBatch { addToCartFromProductDetails(product) }
-    }
-
     /**
      * default values used to send one time the event.
      */
@@ -278,44 +271,19 @@ class TagManager(private val tagLooper: TagLooper,
                                    shelfName: String,
                                    familyName: String) {
         withBatch {
-            addToCartFromUniverse(universeName, shelfName, familyName, product)
+            addToCartFromUniverse(universeName, shelfName, familyName, product.label, product.brand)
         }
     }
 
     fun sendAddToCartFromSearch(product: Product) {
         withBatch {
-            addToCartFromSearch(product)
+            addToCartFromSearch(product.label, product.brand)
         }
     }
 
     fun sendAddToCartFromShop(product: Product) {
         withBatch {
-            addToCartFromShop(product)
-        }
-    }
-
-
-    fun sendAddToCartFromShoppingList(product: Product) {
-        withBatch {
-            addToCartFromShoppingList(product.label, product.brand)
-        }
-    }
-
-    fun sendShoppingListViewDisplayTag() {
-        withBatch {
-            tagShoppingListView()
-        }
-    }
-
-    fun sendMarkerPlaceTunnelDisplayTag() {
-        withBatch {
-            marketPlaceTunnelView()
-        }
-    }
-
-    fun sendSuccessMarketPlaceRecapDisplayTag() {
-        withBatch {
-            recapMkpView()
+            addToCartFromShop(product.label, product.brand)
         }
     }
 
@@ -389,7 +357,7 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendSignupSuccessFromCheckout() = withBatch { signupSuccessFromCheckout() }
 
     fun sendAddToCartFromFavourites(product: Product) {
-        withBatch { addToCartFromFavourites(product) }
+        withBatch { addToCartFromFavourites(product.label) }
     }
 
     fun sendFilterTypesUsage(usedTypes: Set<Filter>) {
@@ -1012,12 +980,12 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendAlertTag(alertName: String) {
-        val eventTag = getEventTag(INTERACTION_ALERT, alertName)
+    fun sendAlertTag(alertName:String){
+        val eventTag = getEventTag(INTERACTION_ALERT,alertName)
         eventTag?.let {
             fireBaseTagManager.sendEventTag(eventTag)
         }
-    }
+     }
 
     fun sendOrderRecapECom(orderTag: OrderTag) {
         val orderBundle = orderTag.toBundle()
@@ -1077,8 +1045,8 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
         const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
         const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
-        const val ALERT_CARD_CANCELED = "card_canceled"
-        const val INTERACTION_ALERT = "interaction_alert"
+        const val ALERT_CARD_CANCELED="card_canceled"
+        const val INTERACTION_ALERT="interaction_alert"
         const val EVENT_LABEL_KEY = "event_label"
         const val EVENT_SCREEN_KEY = "event_screen"
         const val ECOM_BUNDLE_KEY = "ecommerceBundle"

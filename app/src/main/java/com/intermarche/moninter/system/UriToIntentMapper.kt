@@ -7,6 +7,7 @@ import android.net.Uri
 import com.adjust.sdk.Adjust
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
@@ -72,7 +73,8 @@ class UriToIntentMapper(private val activity: Activity,
                         private val productCategoryRepository: ProductCategoryRepository,
                         private val favouriteListsRepository: FavouriteListsRepository,
                         private val userProfile: UserProfile,
-                        private val notificationsManager: MobileNotificationsManager) {
+                        private val notificationsManager: MobileNotificationsManager,
+                        private val tagManager: TagManager) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -332,6 +334,7 @@ class UriToIntentMapper(private val activity: Activity,
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doFinally {
+                    tagManager.sendSuccessMarketPlaceRecapDisplayTag()
                     emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
                 }
                 .subscribe({}, {

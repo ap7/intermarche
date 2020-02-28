@@ -10,7 +10,7 @@ apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 5
 ext.versionMinor = 5
-ext.versionPatch = 1
+ext.versionPatch = 2
 ext.versionClassifier = ""
 
 

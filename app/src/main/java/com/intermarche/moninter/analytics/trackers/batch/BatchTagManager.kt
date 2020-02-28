@@ -1,16 +1,16 @@
 package com.intermarche.moninter.analytics.trackers.batch
 
-import com.intermarche.moninter.analytics.TagContext
 import com.batch.android.Batch
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
-import timber.log.Timber
 
 class BatchTagManager(private val sender: BatchTagSender) {
 
 
     fun appLaunch() {
     }
+
+    private fun otherPageView(pageName: String) = sender.logEvent(id = "visited_page", tagLabel = pageName)
 
     /* *********************************************
      * Shopping
@@ -83,7 +83,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
      * *********************************************/
 
     fun orderRecap(nextDeliveryDate: LocalDate, nextDeliveryTime: LocalTime) {
-
+        otherPageView("page_confirmation_commande")
     }
 
     /* *********************************************
@@ -115,7 +115,6 @@ class BatchTagManager(private val sender: BatchTagSender) {
 
     fun userChoseAStore() {
     }
-
 
 
     fun logout() {

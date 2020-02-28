@@ -236,7 +236,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                 .observeOn(ItmSchedulers.mainThread())
     }
 
-    fun observeTgt(pdv: String): Single<TGTGLink> {
+    fun observeTgt(pdv: String): Observable<TGTGLink> {
         return tgtgRepository.getTGTGLinks(pdv)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

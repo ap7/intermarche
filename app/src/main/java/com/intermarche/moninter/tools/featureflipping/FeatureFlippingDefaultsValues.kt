@@ -24,5 +24,5 @@ object FeatureFlippingDefaultsValues {
     const val CRITEO_BUTTERFLY_DEFAULT_VALUE = true
     const val ITM_MIGRATION_DEFAULT_VALUE = false
     const val CRITEO_FLAGSHIP_DEFAULT_VALUE = false
-
+    const val TGTG_REMOTE_DEFAULT_VALUE = false
 }

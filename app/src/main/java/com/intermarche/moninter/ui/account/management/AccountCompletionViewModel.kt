@@ -39,7 +39,7 @@ class AccountCompletionViewModel(private val accountService: AccountService,
     }
 
     fun updateAccount(): Completable {
-        val account = AccountRequestBuilder.createAccount {
+        val account = AccountRequestBuilder.createAccountRequest {
 
             loyaltyCardNumber = form.loyaltyCardNumber
             loyaltyStoreId = form.loyaltyStoreId

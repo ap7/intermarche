@@ -24,7 +24,7 @@ class SignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes = R.str
 
     companion object {
         fun createIntent(source: Activity, email: String): Intent {
-            return source.intentFor<SignUpSuccessActivity>().putExtra("email", email)
+            return source.intentFor<SignUpSuccessActivity>().putExtra("newEmail", email)
         }
     }
 

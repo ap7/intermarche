@@ -15,7 +15,7 @@ import com.intermarche.moninter.utils.intentFor
 class AccountCredentialsSuccessActivity : BaseActivity(R.layout.account_credentials_success_activity) {
 
     companion object {
-        private const val EMAIL_EXTRA = "email"
+        private const val EMAIL_EXTRA = "newEmail"
         fun createIntent(source: Activity, email: String): Intent = source.intentFor<AccountCredentialsSuccessActivity>().putExtra(EMAIL_EXTRA, email)
     }
 

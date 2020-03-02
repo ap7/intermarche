@@ -20,10 +20,9 @@ import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.ACTIVATION
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.*
 import com.intermarche.moninter.ui.account.loyalty.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -34,6 +33,7 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
+import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
@@ -70,8 +70,8 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
-        isLinkingOperation = viewModel.flowType != CREATION
-        isCardOperational = viewModel.flowType == LINKING
+        isLinkingOperation = viewModel.flowType !is CREATION
+        isCardOperational = viewModel.flowType is LINKING
         cardConflict = viewModel.userHasCardNumber()
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -116,12 +116,22 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             if (viewModel.userHasCardNumber()) {
                 showConflictLoyatyDialog()
             } else {
-                if (viewModel.flowType == ACTIVATION) {
-                    activateCard()
-                } else {
-                    updateAccount()
-
+                when (val localFlowType = viewModel.flowType) {
+                    is CREATION -> {
+                        updateAccount()
+                    }
+                    is LINKING -> {
+                        updateAccount()
+                    }
+                    is ACTIVATION -> {
+                        if (localFlowType.withAccountCreation) {
+                            updateAccount()
+                        } else {
+                            activateCard(attach = true)
+                        }
+                    }
                 }
+
             }
         }
 
@@ -173,7 +183,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                 .doFinally { button.revertAnimation() }
                 .subscribe(
                         {
-                            tagManager.sendLoyaltyTermsConfirmed(viewModel.flowType == CREATION)
+                            tagManager.sendLoyaltyTermsConfirmed(viewModel.flowType is CREATION)
                             if (viewModel.userHasCardNumber())
                                 goTo(LoyaltySuccessActivity.createIntent(this))
                             else {
@@ -223,8 +233,13 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     private fun leaveFlow() {
         injector.releaseSignUpComponent()
         compositeDisposable.clear()
-        goTo(LoyaltyActivity.createIntent(this))
-        finish()
+        if (viewModel.flowType.withAccountCreation) {
+            goTo(EmailActivationActivity.createFirstStepIntent(this, viewModel.getUserEmail()))
+            finishAffinity()
+        } else {
+            goTo(LoyaltyActivity.createIntent(this))
+            finish()
+        }
     }
 
 

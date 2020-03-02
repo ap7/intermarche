@@ -15,7 +15,7 @@ class AccountRequestTest {
     fun test_account_request_builder() {
 
         // Given
-        val account = AccountRequestBuilder.createAccount {
+        val account = AccountRequestBuilder.createAccountRequest {
             lastName = "RED"
             firstName = "ALAIN"
             birthDate = LocalDate.of(1970, 1, 1)
@@ -78,4 +78,6 @@ private val expectedAccountRequest = AccountRequest(isPro = true,
                                                     loyaltyStoreId = "012345",
                                                     loyaltyCardStatus = 1,
                                                     isCreatingLoyaltyCard = false,
-                                                    oldPassword = null)
+                                                    oldPassword = null,
+                                                    activeCard = null,
+                                                    attachLSCard = null)

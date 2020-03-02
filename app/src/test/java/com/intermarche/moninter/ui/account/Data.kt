@@ -19,8 +19,8 @@ import org.threeten.bp.LocalDate
 object Data {
     val baseAccount = Account(
             isPro = false,
-            email = "email@email.ml",
-            password = "password",
+            email = "newEmail@newEmail.ml",
+            password = "newPassword",
             gender = Gender(1, "Male"),
             firstName = "firstName",
             lastName = "lastName",
@@ -57,8 +57,8 @@ object Data {
 
     val onlineAccount = Account(
             isPro = false,
-            email = "email",
-            password = "password",
+            email = "newEmail",
+            password = "newPassword",
             gender = gender,
             firstName = "firstName",
             lastName = "lastName",

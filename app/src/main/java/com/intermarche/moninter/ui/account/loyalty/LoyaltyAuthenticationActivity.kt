@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
@@ -25,7 +26,12 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
     //================================================
 
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<LoyaltyAuthenticationActivity>()
+        const val USER_WANTS_NEW_CARD = "user_wants_new_card"
+        const val USER_SINGIN_SUCCESS_CODE = 6
+        const val CREDENTIAL_REQUEST_CODE = 5
+        fun createIntent(source: Activity, userWantsNewCard: Boolean = false) = source.intentFor<LoyaltyAuthenticationActivity>().apply {
+            putExtra(USER_WANTS_NEW_CARD, userWantsNewCard)
+        }
     }
 
     //================================================
@@ -38,6 +44,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
     private val signUpDescText by bindView<TextView>(R.id.sign_up_description)
     private val signInDescText by bindView<TextView>(R.id.sign_in_description)
 
+    private var userWantsNewCard: Boolean = false
     //================================================
     // Lifecycle
     //================================================
@@ -47,6 +54,8 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
 
         injector.appComponent().inject(this)
 
+
+        userWantsNewCard = intent?.getBooleanExtra(USER_WANTS_NEW_CARD, false) ?: false
         initViews()
     }
 
@@ -62,13 +71,19 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
             launchSignInFragment()
         }
         registerButton.setOnClickListener {
-            goTo(SignUpCredentialsActivity.createIntent(this))
-            finish()
+            startActivityForResult(SignUpCredentialsActivity.createIntent(this, isFromLoyalty = true), CREDENTIAL_REQUEST_CODE)
         }
     }
 
-    private fun notifySuccessfulSignInAndFinish() {
-        goTo(LoyaltyActivity.createIntent(this))
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == CREDENTIAL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            returnToLoyaltyActivity(data ?: Intent())
+        }
+    }
+
+    private fun returnToLoyaltyActivity(intent: Intent = Intent(), code: Int = Activity.RESULT_OK) {
+        setResult(code, intent)
         finish()
     }
 
@@ -79,7 +94,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
     override fun onSignInSuccess() {
         reloadDataLayer()
         tagManager.sendSignInSuccess()
-        notifySuccessfulSignInAndFinish()
+        returnToLoyaltyActivity(code = USER_SINGIN_SUCCESS_CODE)
     }
 
     override fun onSignInFailure() {

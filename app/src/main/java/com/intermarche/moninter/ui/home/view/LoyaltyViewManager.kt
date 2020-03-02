@@ -47,7 +47,7 @@ class LoyaltyViewManager(private val loyaltyView: View,
         loyaltyView.show(false)
         noLoyaltyView.go(false)
 
-        val visitsInProgress = loyaltyState.infos!!.visitsInProgress
+        val visitsInProgress = loyaltyState.infos?.visitsInProgress
         if (shouldShowName && firstName != null) {
             loyaltyTitleView.text = context.getString(R.string.home_loyltiy_title)
             when (visitsInProgress) {

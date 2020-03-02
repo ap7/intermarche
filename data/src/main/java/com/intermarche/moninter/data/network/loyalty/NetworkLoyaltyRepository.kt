@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.loyalty
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.data.network.UnexpectedException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
@@ -10,7 +11,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.domain.loyalty.Quadruplet
 import io.reactivex.Completable
 import io.reactivex.Single
 import org.threeten.bp.LocalDate
@@ -30,13 +30,13 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
         private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "loyalty_card/infos"
     }
 
-    override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, dateTime: ZonedDateTime, forceLoad: Boolean): Single<LoyaltyState> {
-        return getLoyaltyInfos(loyaltyNumber, firstName, lastName, null, dateTime, forceLoad)
+    override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, dateTime: ZonedDateTime, forceLoad: Boolean, verifyCardStatus: Boolean): Single<LoyaltyState> {
+        return getLoyaltyInfos(loyaltyNumber, firstName, lastName, null, dateTime, forceLoad, verifyCardStatus)
     }
 
     override fun deleteLoyaltyCard(accountId: String, firstName: String?, lastName: String?, oldCartNumber: String?): Completable {
         return accountService
-                .updateAccount(accountId, AccountRequestBuilder.createAccount { loyaltyCardNumber = "" })
+                .updateAccount(accountId, AccountRequestBuilder.createAccountRequest { loyaltyCardNumber = "" })
                 .doOnComplete {
                     val cacheKey = buildCacheKey(firstName, lastName, oldCartNumber)
                     cache.drop(cacheKey)
@@ -47,9 +47,9 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
         return "$cardNumber:$firstName:$lastName"
     }
 
-    private fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime, forceLoad: Boolean): Single<LoyaltyState> {
+    private fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime, forceLoad: Boolean, verifyCardStatus: Boolean): Single<LoyaltyState> {
         val cacheKey = buildCacheKey(firstName, lastName, cardNumber = loyaltyNumber)
-        if (!forceLoad) {
+        if (!forceLoad && !verifyCardStatus) {
             cache.get(cacheKey)?.let {
                 return Single.just(it)
             }
@@ -57,12 +57,14 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
 
         return Single.fromCallable { createLoyaltyQuery(isFeatureLsCardEnabled, loyaltyNumber, firstName, lastName, birthDate, dateTime) }
                 .flatMap { request ->
-                    if (isFeatureLsCardEnabled) loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
+                    if (isFeatureLsCardEnabled) if (verifyCardStatus) loyaltyApi.checkCardStatus(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request) else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
                     else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_LEGACY, request)
                 }
                 .map { response ->
                     when {
-                        response.isSuccessful -> response.body()!!.toLoyaltyState(isFeatureLsCardEnabled)
+                        response.isSuccessful -> {
+                            response.body()?.toLoyaltyState(isFeatureLsCardEnabled) ?:throw UnexpectedException("Body null")
+                        }
                         response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
                         else -> {
                             if (isFeatureLsCardEnabled) {
@@ -97,5 +99,5 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     }
 }
 
-internal fun Response<*>.parseErrorLegacy(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJsonLegacy::class.java)
-internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJson::class.java)
+internal fun Response<*>.parseErrorLegacy(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseExtendedJson.ErrorJsonLegacy::class.java)
+internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseExtendedJson.ErrorJson::class.java)

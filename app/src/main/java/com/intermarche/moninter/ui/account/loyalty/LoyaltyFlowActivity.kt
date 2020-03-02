@@ -6,7 +6,10 @@ import com.intermarche.moninter.di.DaggerInjectionException
 import com.intermarche.moninter.utils.goTo
 
 abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
+    companion object{
+        const val IS_FLOW_ACCOUNT_CREATION = "is_flow_account_creation"
 
+    }
     abstract var viewModel: LoyaltyFlowViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -1410,7 +1410,7 @@
     <string name="go_to_rayon">Voir le rayon</string>
     <string name="delete_all">Tout supprimer</string>
 
-    <!--email-activation-->
+    <!--newEmail-activation-->
     <string name="email_activation_activity_lablel_step_1">Félicitation !</string>
     <string name="email_activation_activity_lablel_step_2">C’est tout bon !</string>
     <string name="email_activation_activity_lablel_error">Erreur d’activation</string>

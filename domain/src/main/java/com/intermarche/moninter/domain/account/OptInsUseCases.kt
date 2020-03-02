@@ -63,7 +63,7 @@ class UpdateOptInsUseCase(private val accountService: AccountService,
             val authProfile = onlinePreferences.getAuthProfile()
                     ?: return Completable.error(IllegalStateException("Auth Profile should exist at that point !"))
 
-            accountService.updateAccount(authProfile.accountId, AccountRequestBuilder.createAccount {
+            accountService.updateAccount(authProfile.accountId, AccountRequestBuilder.createAccountRequest {
                 optins {
                     email = status.accountOptins.email
                     mail = status.accountOptins.mail

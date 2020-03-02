@@ -89,6 +89,11 @@
 			android:checkable="true"
 			android:title="@string/feature_criteo_flagship"/>
 
+		<item
+			android:id="@+id/feature_tgtg_remote"
+			android:checkable="true"
+			android:title="@string/feature_tgtg_remote"/>
+
         <item
             android:id="@+id/feature_ls_card"
             android:checkable="true"

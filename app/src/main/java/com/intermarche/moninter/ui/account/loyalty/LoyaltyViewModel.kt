@@ -97,8 +97,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private var fullScreenWasShown = false
 
-    var userSayHasCard = false
-    var userNotContectedWantsNewCard = false
+    var userSayHasCard: Boolean? = null
+    var userNotContectedWantsNewCard: Boolean? = null
     var autoRefresh = true
     fun onShowAdvantages() {
         listener?.onShowAdvantages()
@@ -171,6 +171,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
             return
         }
 
+
         val localAccount = userProfile.getAccount()
         val accountId = userProfile.getAuthProfile()?.accountId
         if (localAccount == null || accountId == null) {
@@ -193,7 +194,17 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                    account.isPro -> managePro()
                                    account.isLoyaltyPending -> manageLoyaltyPending(account)
                                    loyaltyCard == null -> {
-                                       manageNoLoyalty()
+                                       when {
+                                           userNotContectedWantsNewCard == true -> {
+                                               listener?.onCreateLoyalty()
+                                               userNotContectedWantsNewCard=null
+                                           }
+                                           userSayHasCard==true -> {
+                                               listener?.onLinkLoyalty()
+                                               userSayHasCard=null
+                                           }
+                                           else -> manageNoLoyalty()
+                                       }
                                    }
                                    else -> manageLoyalty(account, loyaltyCard, force)
                                }

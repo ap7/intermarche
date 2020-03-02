@@ -68,11 +68,11 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                     Activity.RESULT_OK -> {
                         data?.let {
                             if (it.extras != null) {
-                                if (viewModel.userNotContectedWantsNewCard) {
+                                if (viewModel.userNotContectedWantsNewCard == true) {
                                     onCreateLoyalty(data.extras, true)
                                     return
                                 }
-                                if (viewModel.userSayHasCard) {
+                                if (viewModel.userSayHasCard == true) {
                                     onLinkLoyalty(true, data.extras)
                                 }
                             } else {
@@ -83,11 +83,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                         }
                     }
                     USER_SINGIN_SUCCESS_CODE -> {
-                        if (viewModel.userNotContectedWantsNewCard) {
-                            onCreateLoyalty()
-                        } else {
-                            onLinkLoyalty()
-                        }
+                        viewModel.autoRefresh = true
                     }
                     Activity.RESULT_CANCELED -> {
                         viewModel.autoRefresh = true
@@ -126,11 +122,13 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             tagManager.sendLoyaltyHomeScreenWhenUserIsPro()
         }
     }
+
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         forkWhenNotAuthenticated()
 
     }
+
     override fun onStart() {
         super.onStart()
         viewModel.listener = this
@@ -223,7 +221,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
     override fun showAuthenticateOrSigintUp() {
-        startActivityForResult(LoyaltyAuthenticationActivity.createIntent(this, viewModel.userNotContectedWantsNewCard), REQUEST_SIGN_IN)
+        startActivityForResult(LoyaltyAuthenticationActivity.createIntent(this, viewModel.userNotContectedWantsNewCard?:false), REQUEST_SIGN_IN)
     }
 
     override fun showCreationLoyaltyFlow() {

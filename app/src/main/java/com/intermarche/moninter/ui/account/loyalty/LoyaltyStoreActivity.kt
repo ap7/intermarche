@@ -104,12 +104,16 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
                         .subscribe({ localStore ->
                                        if (localStore.id != lsStore?.id) {
                                            showKeepOrChangeLoyaltyPdvDialog()
-                                       } else goTo(LoyaltyTosActivity.createIntent(this))
+                                       } else {
+                                           nextStep()
+                                       }
                                    }, {
                                        Timber.e(it)
                                        if (it is StoreStatusException) {
                                            handleStoreStatus(it.storeStatus)
-                                       } else goTo(LoyaltyTosActivity.createIntent(this))
+                                       } else {
+                                           nextStep()
+                                       }
                                    })
             }
         }
@@ -124,12 +128,20 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
             findViewById<TextView>(R.id.ls_dialog_body).text = getString(R.string.loyalty_store_change_dialog_body, lsStore?.fullStoreName).toHtmlSpanned()
             findViewById<Button>(R.id.keep_ls_loyalty_pdv_Button).setOnClickListener {
                 this.dismiss()
-                goTo(LoyaltyTosActivity.createIntent(this@LoyaltyStoreActivity))
+                nextStep()
             }
             findViewById<Button>(R.id.change_ls_loyalty_pdv_Button).setOnClickListener {
                 this.dismiss()
                 goTo(StoreLocatorActivity.createIntent(this@LoyaltyStoreActivity, StoreType.LOYALTY), STORE_REQUEST_CODE)
             }
+        }
+    }
+
+    private fun nextStep() {
+        if (viewModel.flowType.withAccountCreation) {
+            goTo(LoyaltyFormActivity.createIntent(this))
+        } else {
+            goTo(LoyaltyTosActivity.createIntent(this))
         }
     }
 
@@ -188,9 +200,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     private fun handleStoreError(throwable: Throwable) {
         // TODO handle properly : ask user to choose a store
         if (throwable is ShouldPassToTosActivityException) {
-            goTo(LoyaltyTosActivity.createIntent(this))
-            finish()
-            return
+            nextStep()
         }
         displaySnackbar(throwable.toCommonErrorStringRes(), Snackbar.LENGTH_LONG)
     }

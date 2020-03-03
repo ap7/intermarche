@@ -154,15 +154,12 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                     viewModel.flowType = ACTIVATION(flowAccountCreation)
                                     viewModel.lsCardPdvId = it.infos?.storeId
                                 }
-                                if (viewModel.flowType.withAccountCreation) {
+                                if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
                                 } else {
-                                    if (viewModel.isAccountMinimal()) {
-                                        goTo(LoyaltyFormActivity.createIntent(this))
-                                    }else{
-                                        goTo(LoyaltyStoreActivity.createIntent(this))
-                                    }
+                                    goTo(LoyaltyStoreActivity.createIntent(this))
                                 }
+
 
                             },
                             { error ->

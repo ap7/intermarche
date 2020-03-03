@@ -27,7 +27,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
- import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
@@ -113,7 +113,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         try {
             activity?.let {
                 sharedViewModel = ViewModelProviders.of(it).get(ButterflyViewModel::class.java)
-                sharedViewModel.butterFly.observe(this, Observer { butterFlyModel->
+                sharedViewModel.stoFormat.observe(it, Observer { butterFlyModel ->
                     productListViewManager.addCriteoButterFly(butterFlyModel)
                 })
 
@@ -136,9 +136,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext).apply { onLoading() }
 
-        sharedViewModel.stoFormat.observe(this, Observer {
-            productListViewManager.addCriteoButterFly(it)
-        })
 
     }
 
@@ -223,7 +220,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         )
     }
 
-    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType:StoFormatOptionType) {
+    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
         activity?.openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
 

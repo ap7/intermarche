@@ -26,12 +26,12 @@
     <LinearLayout android:id="@+id/loyalty_tos_error_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="?selectableItemBackground"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:background="?selectableItemBackground">
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
 
         <ImageView android:id="@+id/loyalty_tos_webview_error_image"
             android:layout_width="@dimen/value_40dp"
@@ -64,8 +64,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="@dimen/value_16dp"
+        android:alpha="0.5"
+        android:enabled="false"
         android:text="@string/loyalty_tos_accept_button"
-        android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"

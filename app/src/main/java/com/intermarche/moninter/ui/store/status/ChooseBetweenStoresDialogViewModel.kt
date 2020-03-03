@@ -1,11 +1,10 @@
 package com.intermarche.moninter.ui.store.status
 
-import androidx.lifecycle.ViewModel
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.Store
@@ -24,12 +23,47 @@ class ChooseBetweenStoresDialogViewModelFactory(private val saveDriveStoreIntera
     fun supply(stores: Array<Store>) = ChooseBetweenStoresDialogViewModel(saveDriveStoreInteractor, stores, userProfile, usualProductsRepository)
 }
 
-class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor, stores: Array<Store>, private val userProfile: UserProfile, private val usualProductsRepository: ProductSearchRepository) : ViewModel() {
+class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: SaveUserDriveStoreInteractor, val stores: Array<Store>, private val userProfile: UserProfile, private val usualProductsRepository: ProductSearchRepository) : ViewModel() {
     val candidates = stores.map { CandidateStoreViewModel(it) }
 
     val isValid = ObservableBoolean(false)
 
     val isLoading = ObservableBoolean(false)
+
+    val isCancelProcessLoading = ObservableBoolean(false)
+
+    val isCancelProcessVisible = ObservableBoolean(false)
+
+    //Chose remote pdv account.
+    fun onCancelClick() {
+        val currentAccountStore = stores.firstOrNull { it.id == userProfile.getAccount()?.storeId }
+        val oldStore = stores.firstOrNull { it.id != currentAccountStore?.id }
+        currentAccountStore?.let {
+            val otherStores = oldStore?.let {
+                listOf(it)
+            } ?: emptyList()
+            saveRemoteAccount(it, otherStores)
+        }
+    }
+
+    private fun saveRemoteAccount(remoteStore: Store, otherStores: List<Store>) {
+        compositeDisposable += saveDriveStoreInteractor.saveStoreLocally(remoteStore)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {
+                    error.set(0)
+                }
+                .doFinally { isLoading.set(false) }
+                .subscribe({
+                               inValidateCacheAfterChangeStore(otherStores)
+                               listener?.onStoreChosen(remoteStore)
+                           },
+                           {
+                               isCancelProcessVisible.set(true)
+                               error.set(it.toCommonErrorStringRes(true))
+                           })
+
+    }
 
     val error = ObservableInt(0)
 
@@ -51,6 +85,7 @@ class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: S
                     .subscribeOn(ItmSchedulers.io())
                     .doOnSubscribe {
                         isLoading.set(true)
+                        isCancelProcessVisible.set(false)
                         error.set(0)
                     }
                     .doFinally { isLoading.set(false) }
@@ -58,7 +93,10 @@ class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: S
                                    inValidateCacheAfterChangeStore(oldStore)
                                    listener?.onStoreChosen()
                                },
-                               { error.set(it.toCommonErrorStringRes(true)) })
+                               {
+                                   isCancelProcessVisible.set(true)
+                                   error.set(it.toCommonErrorStringRes(true))
+                               })
         }
     }
 
@@ -79,7 +117,7 @@ class ChooseBetweenStoresDialogViewModel(private val saveDriveStoreInteractor: S
     }
 
     interface Listener {
-        fun onStoreChosen()
+        fun onStoreChosen(remoteStore: Store? = null)
     }
 
     var listener: Listener? = null

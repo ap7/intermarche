@@ -9,10 +9,10 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.InverseBindingAdapter
 import androidx.databinding.InverseBindingListener
 import androidx.databinding.ViewDataBinding
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.HORIZONTAL
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener
@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import timber.log.Timber
+
 
 /**
  * Extensions for RecyclerView DataBinding
@@ -40,28 +41,32 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
     }
 }
 
-@BindingAdapter("autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", requireAll = false)
+@BindingAdapter("autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", requireAll = false)
 fun autobind(recycler: RecyclerView,
              autobindedViewModels: List<AutobindedViewModel>?,
              layoutManager: LayoutManager?,
              firstPosition: Int?,
              lastPosition: Int?,
              firstPositionChangedEvent: InverseBindingListener?,
-             lastPositionChangedEvent: InverseBindingListener?) {
-    recycler.layoutManager = layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
+             lastPositionChangedEvent: InverseBindingListener?,
+             lastPositionReachedEvent: InverseBindingListener?,
+             adaptPagingUpdate: Boolean?) {
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
+        recycler.layoutManager = layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }
     (recycler.adapter!! as AutobindedViewModelAdapter).apply {
-        replaceData(autobindedViewModels.orEmpty())
+        replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate, this)
     }
+
     onScroll(
             recycler = recycler,
             firstPosition = firstPosition,
             lastPosition = lastPosition,
             firstPositionChangedEvent = firstPositionChangedEvent,
-            lastPositionChangedEvent = lastPositionChangedEvent
+            lastPositionChangedEvent = lastPositionChangedEvent,
+            lastPositionReached = lastPositionReachedEvent
     )
 }
 
@@ -71,13 +76,20 @@ fun setItemDecoration(recycler: RecyclerView, oldItemsDecoration: Collection<Ite
     itemsDecoration?.forEach { recycler.addItemDecoration(it) }
 }
 
-private fun onScroll(recycler: RecyclerView, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?) {
-    if (recycler.getTag(R.id.binding_init_was_done) as? Boolean != true && (firstPositionChangedEvent != null || lastPositionChangedEvent != null)) {
+private fun onScroll(recycler: RecyclerView, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?, lastPositionReached: InverseBindingListener?) {
+    if (recycler.getTag(R.id.binding_init_was_done) as? Boolean != true && (firstPositionChangedEvent != null || lastPositionChangedEvent != null || lastPositionReached != null)) {
         recycler.addOnScrollListener(object : OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
                 firstPositionChangedEvent?.onChange()
                 lastPositionChangedEvent?.onChange()
+            }
+
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView, newState)
+                if (!recyclerView.canScrollVertically(1) && newState == RecyclerView.SCROLL_STATE_IDLE) {
+                    lastPositionReached?.onChange()
+                }
             }
         })
         recycler.setTag(R.id.binding_init_was_done, true)
@@ -171,13 +183,24 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
         holder.data = viewModels[position]
     }
 
-    fun replaceData(contentModels: List<AutobindedViewModel>) {
+    fun replaceData(contentModels: List<AutobindedViewModel>, adaptPagingUpdate: Boolean?, autobindedViewModelAdapter: AutobindedViewModelAdapter) {
         viewModels.forEach {
             it.onCleared()
         }
+        val initiaList = mutableListOf<AutobindedViewModel>()
+        initiaList.clear()
+        initiaList.addAll(viewModels)
         viewModels.clear()
         viewModels.addAll(contentModels)
-        notifyDataSetChanged()
+        //Useful for paging when updating list, recycler will not scroll to top
+        adaptPagingUpdate?.let {
+            if (!it) {
+                notifyDataSetChanged()
+                return
+            }
+            val diff = DiffUtil.calculateDiff(DiffUtilAutoBindedItemsCallback(initiaList, viewModels))
+            diff.dispatchUpdatesTo(autobindedViewModelAdapter)
+        } ?: notifyDataSetChanged()
     }
 
     override fun getItemId(position: Int): Long {
@@ -200,5 +223,27 @@ class GenericAutobindedViewHolder(private val binding: ViewDataBinding) : ViewHo
 interface AutobindedViewModel {
     val layout: Int
     val variable: Int
-    fun onCleared () {}
+    fun onCleared() {}
+}
+
+class DiffUtilAutoBindedItemsCallback(private val oldItems: List<AutobindedViewModel>,
+                                      private val newItems: List<AutobindedViewModel>) : DiffUtil.Callback() {
+
+    override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+        val oldItem = oldItems[oldItemPosition]
+        val newItem = newItems[newItemPosition]
+
+        return when {
+            oldItem == newItem -> true
+            else -> false
+        }
+    }
+
+    override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int) = oldItems[oldItemPosition] == newItems[newItemPosition]
+
+    override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int) = newItems[newItemPosition]
+
+    override fun getOldListSize() = oldItems.size
+
+    override fun getNewListSize() = newItems.size
 }

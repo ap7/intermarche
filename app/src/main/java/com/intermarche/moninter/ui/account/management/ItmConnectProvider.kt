@@ -4,7 +4,6 @@ import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.SyncAccountService
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import io.reactivex.Completable
@@ -45,18 +44,18 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
     private fun observeInitAuthService(): Completable {
         return Completable.create { emitter ->
             AuthorizationServiceConfiguration.fetchFromUrl(
-                    Uri.parse(urlEnvConfig.itmConnectDiscoveryUrl),
-                    { serviceConfiguration, authorizationException ->
-                        if ((authorizationException == null)) {
-                            authServiceConfig = serviceConfiguration!!
-                            val endSessionUrl = authServiceConfig.discoveryDoc!!.docJson["end_session_endpoint"].toString()
-                            authStateManager.saveEndSessionUrl(endSessionUrl)
-                            authStateManager.replace(AuthState(authServiceConfig))
-                            emitter.onComplete()
-                        } else {
-                            emitter.onError(Exception("failed to fetch auth configuration"))
-                        }
-                    })
+                    Uri.parse(urlEnvConfig.itmConnectDiscoveryUrl)
+            ) { serviceConfiguration, authorizationException ->
+                if ((authorizationException == null)) {
+                    authServiceConfig = serviceConfiguration!!
+                    val endSessionUrl = authServiceConfig.discoveryDoc!!.docJson["end_session_endpoint"].toString()
+                    authStateManager.saveEndSessionUrl(endSessionUrl)
+                    authStateManager.replace(AuthState(authServiceConfig))
+                    emitter.onComplete()
+                } else {
+                    emitter.onError(Exception("failed to fetch auth configuration"))
+                }
+            }
         }
     }
 

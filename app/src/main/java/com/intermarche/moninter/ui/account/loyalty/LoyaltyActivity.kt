@@ -3,17 +3,15 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.Store
@@ -23,14 +21,10 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.isLandscape
 import javax.inject.Inject
 
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true), Listener {
@@ -48,6 +42,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     // Fields
     //================================================
 
+    private var loyaltyReceiver: LoyaltyCardActivationReceiver? = null
     @Inject lateinit var viewModelFactory: LoyaltyViewModelFactory
     @Inject lateinit var userSession: UserSession
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
@@ -108,9 +103,22 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     override fun onStart() {
         super.onStart()
         viewModel.listener = this
+
+
+        loyaltyReceiver = viewModel.loyaltyActivationReceiverRegistration {
+            viewModel.refreshData(true)
+        }?.also {
+            registerReceiver(it, IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED))
+        }
     }
 
     override fun onStop() {
+
+        loyaltyReceiver?.let {
+            unregisterReceiver(it)
+            loyaltyReceiver = null
+        }
+
         super.onStop()
         viewModel.listener = null
     }
@@ -138,6 +146,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (viewModel.hasData.get()) {
             menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
             menuInflater.inflate(R.menu.loyalty_conditions_menu, menu)
+            menuInflater.inflate(R.menu.loyalty_add_new_card, menu)
+
         }
         return true
     }
@@ -150,6 +160,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             }
             R.id.loyalty_menu_conditions -> {
                 openCustomTab(BuildConfig.LOYALTY_TOS_URL)
+                true
+            }
+            R.id.loyalty_activate_new_card -> {
+                startActivity(LoyaltyLinkingActivity.createIntent(this))
                 true
             }
             else -> super.onOptionsItemSelected(item)

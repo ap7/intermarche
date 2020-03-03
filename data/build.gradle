@@ -120,4 +120,6 @@ dependencies {
     implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
 
     implementation "com.github.bumptech.glide:glide:$glide_version"
+    implementation "com.google.firebase:firebase-config:$firebase_config_version"
+
 }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home
 import android.content.Context
 import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
@@ -46,6 +47,7 @@ import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
@@ -58,7 +60,7 @@ import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 
-class HomeViewModel(private val shoppingCart: ShoppingCart,
+class HomeViewModel(shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
                     private val storesManager: UserStoresManager,
                     private val prospectusRepository: ProspectusRepository,
@@ -68,12 +70,13 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                     private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
                     private val getUserVoucherInteractor: GetUserVouchersInteractor,
-                    private val userSession: UserSession,
+                    userSession: UserSession,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources,
                     private val userLocalStoreRepository: UserLocalStoreRepository,
                     private val tgtgRepository: TGTGRepository,
-                    val adsFactory: AdsFactory) {
+                    val adsFactory: AdsFactory,
+                    tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -233,7 +236,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 .observeOn(ItmSchedulers.mainThread())
     }
 
-    fun observeTgt(pdv: String): Single<TGTGLink> {
+    fun observeTgt(pdv: String): Observable<TGTGLink> {
         return tgtgRepository.getTGTGLinks(pdv)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

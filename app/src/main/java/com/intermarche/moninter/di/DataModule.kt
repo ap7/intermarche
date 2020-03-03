@@ -21,8 +21,8 @@ import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
-import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
+import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
@@ -63,6 +63,7 @@ import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeReposit
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
 import com.intermarche.moninter.data.network.home.TGTGRepositoryImpl
+import com.intermarche.moninter.data.network.home.TGTGRepositoryImplLegacy
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
@@ -80,6 +81,7 @@ import com.intermarche.moninter.data.network.product.search.NetworkProductSearch
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
+import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
@@ -93,6 +95,7 @@ import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
@@ -143,6 +146,8 @@ import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureTgtgRemoteEnabled
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -446,8 +451,9 @@ class DataModule {
     fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi,
                                  gson: Gson,
                                  accountService: AccountService,
-                                 cache: Cache<LoyaltyState>): LoyaltyRepository {
-        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, cache)
+                                 cache: Cache<LoyaltyState>,
+                                 localPreferences: LocalPreferences): LoyaltyRepository {
+        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, cache, LocalFeatureFlipping.isFeatureLsCardEnabled(), localPreferences)
     }
 
     @Provides
@@ -565,7 +571,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender) = BatchTagManager(tagSender)
+    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender, tagContext)
 
 
     @Provides
@@ -624,16 +630,16 @@ class DataModule {
     fun provideFireBaseAnalytics(application: Context): FirebaseAnalytics {
         return FirebaseAnalytics.getInstance(application)
     }
-    
+
     @Provides
     @Singleton
     fun provideAssetsManager(context: Context): AssetManager = context.assets
 
     @Provides
     @Singleton
-    fun provideTgtRepository(assetsManager: AssetManager): TGTGRepository = TGTGRepositoryImpl(assetsManager)
+    fun provideTgtgRepository(assetsManager: AssetManager, remoteConfigApi: RemoteConfigApi): TGTGRepository = if (isFeatureTgtgRemoteEnabled()) TGTGRepositoryImpl(remoteConfigApi) else TGTGRepositoryImplLegacy(assetsManager)
 
     @Provides
     @Singleton
-    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences) : LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences)
+    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences): LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences)
 }

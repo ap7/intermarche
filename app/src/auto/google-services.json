@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "961318148718",
+    "firebase_url": "https://intermarche-development.firebaseio.com",
+    "project_id": "intermarche-development",
+    "storage_bucket": "intermarche-development.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:961318148718:android:86893a39c4a793e462247f",
+        "android_client_info": {
+          "package_name": "fr.stime.mcommerce.debug"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "961318148718-lba9fsb85brffm3oko712gifejo4lgvj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJLOMm0pzJtaKRI7-xo_P_Inh_uiGz-Xo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "961318148718-lba9fsb85brffm3oko712gifejo4lgvj.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "961318148718-hgbdu53kns4iun55ulvfhvv0rl8uqhf3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mousquetaires.ITMRed-dev"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

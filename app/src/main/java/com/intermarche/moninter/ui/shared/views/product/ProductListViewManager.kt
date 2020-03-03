@@ -11,9 +11,9 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
@@ -182,8 +182,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onFlashSaleFinished(productId)
     }
 
-    override fun openRedirectButterFly(urlRedirect: String?) {
-        callbacks?.openRedirectCriteoButterfly(urlRedirect)
+    override fun openRedirectButterFly(stoFormatOptionValue: String, stoFormatOptionType:StoFormatOptionType) {
+        callbacks?.openRedirectCriteoButterfly(stoFormatOptionValue, stoFormatOptionType)
     }
 
     /* ***************** */
@@ -202,7 +202,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onQuickViewOpened(product: Product)
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
-        fun openRedirectCriteoButterfly(urlRedirect: String?)
+        fun openRedirectCriteoButterfly(stoFormatOptionValue: String,stoFormatOptionType: StoFormatOptionType)
     }
 
 

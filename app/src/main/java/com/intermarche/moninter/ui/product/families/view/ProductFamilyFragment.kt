@@ -1,17 +1,14 @@
 package com.intermarche.moninter.ui.product.families.view
 
-import android.app.Activity
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
-import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -25,14 +22,12 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
-import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
@@ -141,6 +136,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext).apply { onLoading() }
 
+        sharedViewModel.stoFormat.observe(this, Observer {
+            productListViewManager.addCriteoButterFly(it)
+        })
 
     }
 
@@ -225,8 +223,8 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         )
     }
 
-    override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        activity?.openRedirectCriteo(urlRedirect)
+    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType:StoFormatOptionType) {
+        activity?.openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
 
     override fun onSortClick() {

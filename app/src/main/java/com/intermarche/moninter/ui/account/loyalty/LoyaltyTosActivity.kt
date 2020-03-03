@@ -94,7 +94,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     //================================================
 
     override fun onBottomReached() {
-        if (button.visibility != View.VISIBLE) button.show()
+        enableButton()
+    }
+    private fun enableButton() {
+        button.isEnabled = true
+        button.alpha = 1F
     }
 
     //================================================

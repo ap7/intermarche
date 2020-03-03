@@ -1159,6 +1159,11 @@
     <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
     <string name="close_dialog_content_desc">Touchez pour fermer cet écran.</string>
 
+    <string name="loyalty_store_change_dialog_title">Votre magasin fidélité</string>
+    <string name="loyalty_store_change_dialog_body"><![CDATA[<font face="Open Sans">Le magasin sur lequel vous allez activer votre carte est différent du magasin associé à votre compte digital.<br/><br/>Il deviendra votre magasin fidélité et sera le seul magasin dans lequel vous pourrez utiliser les euros cumulés sur votre carte (vous pourrez cependant les cumuler dans n\'importe quel magasin Intermarché).<br/><br/>Souhaitez-vous conserver le magasin <b>%s</b> comme magasin fidélité ou souhaitez-vous en changer ?</font>]]></string>
+    <string name="loyalty_store_change_dialog_keep_button">Conserver</string>
+    <string name="loyalty_store_change_dialog_change_button">Changer de magasin fidelité</string>
+
 
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
@@ -1565,13 +1570,15 @@
     <string name="feature_too_good_to_go">Too good to go</string>
     <string name="feature_ls_card">LS Card</string>
     <string name="feature_itm_connect_migration">Itm Connect migration</string>
-
-
+    <string name="feature_criteo_butterfly">Criteo Butterfly</string>
+    <string name="feature_criteo_flagship">Criteo Flagship</string>
+    <string name="feature_tgtg_remote">TGTG Remote</string>
+    
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
     <string name="too_good_to_go_btn">Découvrir</string>
     <string name="too_good_to_go_title">Intermarché s\'engage</string>
 
-    <string name="criteo_sdk">Criteo</string>
+
     <string name="card_loyalty_canceled_title_dialog">Votre carte de fidélité est résiliée</string>
     <string name="card_loyalty_canceled_message_dialog">Créez ou associez une nouvelle carte à votre compte pour continuer à profiter des avantages carte sur des centaines de produits. N\'hésitez pas à contacter notre Service Client pour en savoir plus.</string>
     <string name="card_loyalty_canceled_button_positive_dialog">Créer ou associer une carte</string>

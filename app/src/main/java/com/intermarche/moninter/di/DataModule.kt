@@ -64,6 +64,7 @@ import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeReposit
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
 import com.intermarche.moninter.data.network.home.TGTGRepositoryImpl
+import com.intermarche.moninter.data.network.home.TGTGRepositoryImplLegacy
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
@@ -81,6 +82,7 @@ import com.intermarche.moninter.data.network.product.search.NetworkProductSearch
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
+import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
@@ -146,6 +148,7 @@ import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureTgtgRemoteEnabled
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -635,7 +638,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideTgtRepository(assetsManager: AssetManager): TGTGRepository = TGTGRepositoryImpl(assetsManager)
+    fun provideTgtgRepository(assetsManager: AssetManager, remoteConfigApi: RemoteConfigApi): TGTGRepository = if (isFeatureTgtgRemoteEnabled()) TGTGRepositoryImpl(remoteConfigApi) else TGTGRepositoryImplLegacy(assetsManager)
 
     @Provides
     @Singleton

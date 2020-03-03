@@ -24,6 +24,8 @@
         <variable name="productUniversesViewModel"
             type="com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel" />
 
+        <variable name="flagshipViewModel" type="com.intermarche.moninter.ui.FlagshipViewModel" />
+
     </data>
 
     <RelativeLayout android:id="@+id/cl_root_content"
@@ -117,8 +119,8 @@
                             <ImageView android:id="@+id/btnConfigureHome"
                                 android:layout_width="@dimen/value_24dp"
                                 android:layout_height="@dimen/value_24dp"
-                                android:layout_alignParentEnd="true"
                                 android:layout_alignTop="@+id/txtUserName"
+                                android:layout_alignParentEnd="true"
                                 android:layout_marginEnd="@dimen/value_8dp"
                                 android:src="@drawable/ic_settings_home" />
 
@@ -141,8 +143,8 @@
                                         android:focusable="true"
                                         android:gravity="center_vertical"
                                         android:orientation="horizontal"
-                                        android:paddingEnd="@dimen/value_16dp"
-                                        android:paddingStart="@dimen/value_16dp">
+                                        android:paddingStart="@dimen/value_16dp"
+                                        android:paddingEnd="@dimen/value_16dp">
 
                                         <ImageView android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
@@ -210,8 +212,8 @@
                             android:layout_height="wrap_content"
                             android:clipToPadding="false"
                             android:orientation="vertical"
-                            android:paddingBottom="@dimen/value_4dp"
-                            android:paddingTop="@dimen/value_4dp">
+                            android:paddingTop="@dimen/value_4dp"
+                            android:paddingBottom="@dimen/value_4dp">
 
                             <androidx.cardview.widget.CardView android:id="@+id/home_loyalty"
                                 style="@style/AppTheme.CardView.LoyalityCard"
@@ -238,29 +240,33 @@
                         <include android:id="@+id/home_prospectuses"
                             layout="@layout/home_prospectus" />
 
+                        <include android:id="@+id/flagship"
+                            layout="@layout/flagship_layout"
+                            bind:model="@{flagshipViewModel}" />
+
                         <LinearLayout android:id="@+id/products_categories"
                             visible="@{!productUniversesViewModel.homeUniverseItemViewModels.isEmpty()}"
                             whenNotVisible='@{"gone"}'
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:paddingBottom="@dimen/value_16dp"
                             android:paddingTop="@dimen/value_16dp"
+                            android:paddingBottom="@dimen/value_16dp"
                             android:visibility="gone"
                             tools:visibility="visible">
 
                             <TextView style="@style/AppTheme.TextAppearance.Title.H3"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginEnd="@dimen/value_8dp"
                                 android:layout_marginStart="@dimen/value_8dp"
+                                android:layout_marginEnd="@dimen/value_8dp"
                                 android:gravity="start"
                                 android:text="@string/home_univers_title" />
 
                             <HorizontalScrollView android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginEnd="@dimen/value_4dp"
                                 android:layout_marginStart="@dimen/value_4dp"
+                                android:layout_marginEnd="@dimen/value_4dp"
                                 android:scrollbars="none">
 
                                 <LinearLayout android:id="@+id/list_univers"
@@ -273,9 +279,23 @@
                             </HorizontalScrollView>
                         </LinearLayout>
 
+
                         <include android:id="@+id/home_galleries"
                             layout="@layout/home_galleries"
                             bind:model="@{homeGalleriesViewModel}" />
+
+
+                        <androidx.recyclerview.widget.RecyclerView android:id="@+id/shop_animations"
+                            autobind="@{shopAnimationsViewModel.animations}"
+                            layoutManager="@{shopAnimationsViewModel.getAvailableLayoutManager(context)}"
+                            visible="@{shopAnimationsViewModel != null}"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/value_16dp"
+                            android:layout_marginBottom="@dimen/value_16dp"
+                            android:contentDescription="@string/home_animations_content_desc"
+                            android:paddingStart="@dimen/value_4dp"
+                            android:paddingEnd="@dimen/value_4dp" />
 
                         <FrameLayout android:id="@+id/luckyCartBanner"
                             android:layout_width="match_parent"
@@ -286,36 +306,22 @@
                             android:paddingBottom="@dimen/value_4dp"
                             android:visibility="gone" />
 
-                        <androidx.recyclerview.widget.RecyclerView android:id="@+id/shop_animations"
-                            autobind="@{shopAnimationsViewModel.animations}"
-                            layoutManager="@{shopAnimationsViewModel.getAvailableLayoutManager(context)}"
-                            visible="@{shopAnimationsViewModel != null}"
-                            android:layout_width="wrap_content"
+                        <include android:id="@+id/home_tgtg"
+                            layout="@layout/tgtg_layout"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/value_16dp"
-                            android:layout_marginTop="@dimen/value_16dp"
-                            android:contentDescription="@string/home_animations_content_desc"
-                            android:paddingEnd="@dimen/value_4dp"
-                            android:paddingStart="@dimen/value_4dp" />
-
-
-						<include
-							android:id="@+id/home_tgtg"
-							layout="@layout/tgtg_layout"
-							android:layout_width="match_parent"
-							android:layout_height="wrap_content"
-							android:layout_marginBottom="@dimen/value_24dp"
-							android:layout_marginStart="@dimen/value_8dp"
-							android:layout_marginEnd="@dimen/value_8dp"
-							android:visibility="gone" />
+                            android:layout_marginStart="@dimen/value_8dp"
+                            android:layout_marginEnd="@dimen/value_8dp"
+                            android:layout_marginBottom="@dimen/value_24dp"
+                            android:visibility="gone" />
 
 
                         <include layout="@layout/alcohol_law_layout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/value_8dp"
+                            android:layout_marginStart="@dimen/value_8dp"
                             android:layout_marginEnd="@dimen/value_8dp"
-                            android:layout_marginStart="@dimen/value_8dp" />
+                            android:layout_marginBottom="@dimen/value_8dp" />
 
                     </LinearLayout>
                 </androidx.core.widget.NestedScrollView>

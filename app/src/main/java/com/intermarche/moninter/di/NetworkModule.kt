@@ -32,6 +32,7 @@ import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
+import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
@@ -72,7 +73,7 @@ class NetworkModule {
         const val READ_TIMEOUT = 7L
         const val DATADOME_USER_AGENT = "BLOCKUA"
         const val USER_AGENT_HEADER = "User-Agent"
-        const val USER_AGENT_HEADER_FALLBACK = "Android"
+        const val USER_AGENT_ITM = "itm-android"
     }
 
     @Provides
@@ -120,9 +121,7 @@ class NetworkModule {
                 .addInterceptor(itmInterceptor)
                 .addNetworkInterceptor { chain ->
                     val request = chain.request()
-                    val userAgent = request.header(USER_AGENT_HEADER)
-                            ?: USER_AGENT_HEADER_FALLBACK
-                    chain.proceed(request.newBuilder().header(USER_AGENT_HEADER, "$userAgent-v${BuildConfig.VERSION_NAME}").build())
+                    chain.proceed(request.newBuilder().header(USER_AGENT_HEADER, "$USER_AGENT_ITM-v${BuildConfig.VERSION_NAME}").build())
                 }
                 .cache(cache)
 
@@ -380,4 +379,8 @@ class NetworkModule {
         return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartGameUrl, gsonConverterFactory)
                 .create(LuckyCartGameApi::class.java)
     }
+
+    @Provides
+    @Singleton
+    fun provideRemoteConfigApi() = RemoteConfigApi(if (BuildConfig.DEBUG) 0 else 60 * 60 * 12) // 0 seconds for debug and for users the refresh will be every 12 hours.
 }

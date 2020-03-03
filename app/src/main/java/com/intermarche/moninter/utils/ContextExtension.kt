@@ -2,6 +2,7 @@ package com.intermarche.moninter.utils
 
 import android.app.Activity
 import android.app.DatePickerDialog
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -22,18 +23,27 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
+import com.criteo.storetailsdk.view.StoFormatOptionType
+import com.criteo.storetailsdk.view.StoFormatOptionType.LEGAL
+import com.criteo.storetailsdk.view.StoFormatOptionType.NONE
+import com.criteo.storetailsdk.view.StoFormatOptionType.PDF
+import com.criteo.storetailsdk.view.StoFormatOptionType.REDIRECTION
+import com.criteo.storetailsdk.view.StoFormatOptionType.VIDEO
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
+import java.lang.Exception
 
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
@@ -70,7 +80,8 @@ val Context.inputMethodManager: InputMethodManager
 
 val Context.networkInfo: NetworkInfo
     get() {
-        val isConnected = connectivityManager.activeNetworkInfo?.run { isConnectedOrConnecting } ?: false
+        val isConnected = connectivityManager.activeNetworkInfo?.run { isConnectedOrConnecting }
+                ?: false
         return NetworkInfo(isConnected)
     }
 
@@ -243,18 +254,43 @@ fun Context.shareText(text: String, shareTitle: String) {
 
 }
 
-fun FragmentActivity.openRedirectCriteo(urlRedirect: String?) {
-    urlRedirect?.let {
-        val uri = Uri.parse(it)
-        if ((uri.encodedPath ?: "").matches(SHOPS_PATH_PATTERN.toRegex())) {
-            uri.lastPathSegment?.let {
-                startActivity(ShopActivity.createIntent(this, uri.lastPathSegment ?: ""))
-            }
-        } else {
-            this.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                data = uri
-            })
+fun Context.openPdvFile(uri: Uri) {
+    try {
+        val intent = Intent(Intent.ACTION_VIEW)
+        intent.setDataAndType(uri, "application/pdf")
+        intent.flags = Intent.FLAG_ACTIVITY_NO_HISTORY
+        this.startActivity(intent)
+    } catch (e: ActivityNotFoundException) {
+        CrashlyticsExceptionReporter.reportNotFatalException(e, "open Pdv file")
+    }
+
+}
+
+fun FragmentActivity.openRedirectCriteo(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
+    when (stoFormatOptionType) {
+        NONE -> {
+
         }
+        REDIRECTION -> {
+            val uri = Uri.parse(stoFormatOptionValue)
+            if ((uri.encodedPath ?: "").matches(SHOPS_PATH_PATTERN.toRegex())) {
+                uri.lastPathSegment?.let {
+                    startActivity(ShopActivity.createIntent(this, uri.lastPathSegment ?: ""))
+                }
+            } else {
+                openCustomTab(uri)
+            }
+        }
+        VIDEO,LEGAL -> {
+            val uri = Uri.parse(stoFormatOptionValue)
+            openCustomTab(uri)
+
+        }
+        PDF -> {
+            val uri = Uri.parse(stoFormatOptionValue)
+            this.openPdvFile(uri)
+        }
+        
     }
 
 }

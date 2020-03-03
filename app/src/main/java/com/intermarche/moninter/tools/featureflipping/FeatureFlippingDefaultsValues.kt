@@ -22,6 +22,8 @@ object FeatureFlippingDefaultsValues {
     const val TOO_GOOD_TO_GO_DEFAULT_VALUE = true
     const val DIDOMI_DEFAULT_VALUE = false
     const val LS_CARD_DEFAULT_VALUE = false
-    const val CRITEO_DEFAULT_VALUE = true
+    const val CRITEO_BUTTERFLY_DEFAULT_VALUE = true
     const val ITM_MIGRATION_DEFAULT_VALUE = false
+    const val CRITEO_FLAGSHIP_DEFAULT_VALUE = false
+    const val TGTG_REMOTE_DEFAULT_VALUE = false
 }

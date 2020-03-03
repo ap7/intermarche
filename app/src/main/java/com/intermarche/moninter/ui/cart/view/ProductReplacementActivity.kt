@@ -2,10 +2,10 @@ package com.intermarche.moninter.ui.cart.view
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -134,7 +134,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         disposables.clear()
         dialog?.dismiss()
         dialog = null
-        if (isFinishing) {
+        if (isFinishing && ::productListViewManager.isInitialized) {
             productListViewManager.clearTimersFlashSale()
         }
         super.onPause()
@@ -167,9 +167,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
-    override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        openRedirectCriteo(urlRedirect)
+    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
+        openRedirectCriteo(stoFormatOptionValue,stoFormatOptionType)
     }
+
 
     /* *********************************************
          * Quantity picker callbacks

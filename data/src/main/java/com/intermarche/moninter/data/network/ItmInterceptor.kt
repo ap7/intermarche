@@ -105,7 +105,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
     data class Config(val platformId: String, val appVersion: String)
 
-    abstract class TokenProvider(val needReLoggingListener: ((String?) -> Unit)?) {
+    abstract class TokenProvider(val needReLoggingListener: ((String?, Exception?) -> Unit)?) {
         val numberRetryFail = 2
         var needRefresh: Boolean = false
         var onEndRefresh: (() -> Unit)? = null
@@ -117,9 +117,9 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
 
 
-val PATHS_REQUIRED_TOKE = listOf("animations-commerciales","bonachat","cartefidelite","codereduction","commandes","consommateur","data-layer","gestiondecompte","produits/v2/consommateurs","relation-client/v1/client","tunnelachat","panier","prochains-creneaux","byKeywordAndCategory", "loyalty_card/info")
+val PATHS_REQUIRED_TOKE = listOf("animations-commerciales","bonachat","cartefidelite","codereduction","commandes","consommateur","data-layer","gestiondecompte","produits/v2/consommateurs","relation-client/v1/client","tunnelachat","panier","prochains-creneaux","byKeywordAndCategory")
 
-fun Request.isTokenRequired():Boolean{
+fun Request.isTokenRequired(): Boolean {
     return PATHS_REQUIRED_TOKE.any {
         this.url().toString().contains(it)
     }

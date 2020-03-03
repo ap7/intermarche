@@ -130,6 +130,11 @@ android {
         ext.betaDistributionGroupAliases = "RED"
 
         multiDexEnabled true
+
+        firebaseAppDistribution {
+            serviceCredentialsFile = "$projectDir/api-project-551131903209-0c1258721643.json"
+            groups = "stime"
+        }
     }
 
     signingConfigs {

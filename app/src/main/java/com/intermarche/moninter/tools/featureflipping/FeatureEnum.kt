@@ -2,7 +2,8 @@ package com.intermarche.moninter.tools.featureflipping
 
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.CRITEO_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.CRITEO_BUTTERFLY_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.CRITEO_FLAGSHIP_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DATA_DOME_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DATA_DOME_USER_AGENT_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.DIDOMI_DEFAULT_VALUE
@@ -14,6 +15,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsVal
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.ITM_MIGRATION_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LUCKY_CART_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LUCKY_CART_GAME_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.TGTG_REMOTE_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.TOO_GOOD_TO_GO_DEFAULT_VALUE
 
 /**
@@ -42,9 +44,11 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     TOO_GOOD_TO_GO(R.id.feature_too_good_to_go, isActivatedByDefault = TOO_GOOD_TO_GO_DEFAULT_VALUE),
     DIDOMI(R.id.feature_didomi, isActivatedByDefault = DIDOMI_DEFAULT_VALUE),
     DATA_DOME_USER_AGENT(R.id.feature_data_dome_user_agent, isActivatedByDefault = DATA_DOME_USER_AGENT_DEFAULT_VALUE),
-    CRITEO(R.id.feature_criteo_sdk,isActivatedByDefault = CRITEO_DEFAULT_VALUE),
+    CRITEO_BUTTER_FLY(R.id.feature_criteo_butterfly,isActivatedByDefault = CRITEO_BUTTERFLY_DEFAULT_VALUE),
+    CRITEO_FLAGSHIP(R.id.feature_criteo_flagShip, isActivatedByDefault = CRITEO_FLAGSHIP_DEFAULT_VALUE),
     LS_CARD(R.id.feature_ls_card,isActivatedByDefault = LS_CARD_DEFAULT_VALUE),
-    ITM_CONNECT_MIGRATION(R.id.feature_itm_migration, isActivatedByDefault = ITM_MIGRATION_DEFAULT_VALUE);
+    ITM_CONNECT_MIGRATION(R.id.feature_itm_migration, isActivatedByDefault = ITM_MIGRATION_DEFAULT_VALUE),
+    TGTG_REMOTE(R.id.feature_tgtg_remote,isActivatedByDefault = TGTG_REMOTE_DEFAULT_VALUE);
 
 
     companion object {

@@ -85,9 +85,17 @@
             android:title="@string/feature_too_good_to_go" />
 
 		<item
-			android:id="@+id/feature_criteo_sdk"
+			android:id="@+id/feature_criteo_butterfly"
+            android:checkable="true"
+            android:title="@string/feature_criteo_butterfly" />
+        <item android:id="@+id/feature_criteo_flagShip"
 			android:checkable="true"
-			android:title="@string/criteo_sdk"/>
+			android:title="@string/feature_criteo_flagship"/>
+
+		<item
+			android:id="@+id/feature_tgtg_remote"
+			android:checkable="true"
+			android:title="@string/feature_tgtg_remote"/>
 
         <item
             android:id="@+id/feature_ls_card"

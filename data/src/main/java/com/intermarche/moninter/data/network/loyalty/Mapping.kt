@@ -7,8 +7,11 @@ import com.intermarche.moninter.data.network.account.management.OPTIN_PHONE
 import com.intermarche.moninter.data.network.account.management.OPTIN_SHARE
 import com.intermarche.moninter.data.network.account.management.OPTIN_SMS
 import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseJson.Companion.STATUS_CARD_OPERATIONAL
-import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.*
-import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ClientIdentificationJson
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ClientIdentificationJsonLegacy
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.HeaderJsonLegacy
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.HeaderJsonMainstream
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyRequestJson
 import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -24,17 +27,17 @@ internal fun createLoyaltyQuery(isFeatureLsCardEnabled: Boolean, loyaltyNumber: 
     val parisDateTime = dateTime.withZoneSameInstant(ZONE_ID_PARIS)
     return LoyaltyRequestJson(
             if (isFeatureLsCardEnabled) HeaderJsonMainstream(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
-                    requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
-                    loyaltyCode = "IF",
-                    channel = "WEB",
-                    lang = "FR",
-                    processType = "3")
+                                                             requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
+                                                             loyaltyCode = "IF",
+                                                             channel = "WEB",
+                                                             lang = "FR",
+                                                             processType = "3")
             else HeaderJsonLegacy(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
-                    requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
-                    loyaltyCode = "IF",
-                    channel = "WEB",
-                    lang = "FR",
-                    processType = "3"),
+                                  requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
+                                  loyaltyCode = "IF",
+                                  channel = "WEB",
+                                  lang = "FR",
+                                  processType = "3"),
             if (isFeatureLsCardEnabled)
                 ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate?.toJson(true /*it should be false but service sees the old format here ..*/), "FR", "IM")
             else ClientIdentificationJsonLegacy(loyaltyNumber, lastName, firstName, birthDate?.toJson(true))
@@ -46,7 +49,7 @@ internal fun LocalDate.toJson(legacy: Boolean): String = format(if (legacy) BIRT
 private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 private val BIRTH_DATE_FORMATTER_LEGACY = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
-internal fun LoyaltyResponseJson.toLoyaltyState(): LoyaltyState = LoyaltyState(
+internal fun LoyaltyResponseJson.toLoyaltyState(featureLsCardEnabled: Boolean): LoyaltyState = LoyaltyState(
         infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
                                    visitsInProgress = visitsInProgress,
                                    minVisitsForBonus = 4, // Don't trust the service !
@@ -55,7 +58,7 @@ internal fun LoyaltyResponseJson.toLoyaltyState(): LoyaltyState = LoyaltyState(
                                    dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                                    bonusSentence = bonusSentence,
                                    balanceReset = getBalanceReset(),
-                                   operational = cardStatus == STATUS_CARD_OPERATIONAL),
+                                   operational = if (featureLsCardEnabled) cardStatus == STATUS_CARD_OPERATIONAL else true),
         status = LoyaltyState.Status.OK
 )
 

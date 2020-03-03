@@ -1,13 +1,12 @@
 package com.intermarche.moninter.ui.store.shop.view
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
@@ -93,7 +92,9 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onDetach() {
         delegate = null
-        productListViewManager.clearTimersFlashSale()
+        if (::productListViewManager.isInitialized) {
+            productListViewManager.clearTimersFlashSale()
+        }
         super.onDetach()
     }
 
@@ -207,9 +208,10 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }
 
-    override fun openRedirectCriteoButterfly(urlRedirect: String?) {
-        activity?.openRedirectCriteo(urlRedirect)
+    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
+        activity?.openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
+
 
     override fun onAddToShoppingListClick(product: Product) {
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)

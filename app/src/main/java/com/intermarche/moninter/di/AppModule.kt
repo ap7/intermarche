@@ -15,6 +15,7 @@ import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
@@ -766,6 +767,10 @@ class AppModule(private val application: Application) {
         return AdsFactory().apply {
             if (LocalFeatureFlipping.isLuckyCartEnabled()) {
                 addPartner(LUCKY_CART, luckyCartRepository)
+            }
+
+            if (LocalFeatureFlipping.isLuckyCartGameEnabled()){
+                addPartner(LUCKY_CART_GAME, luckyCartRepository)
             }
         }
     }

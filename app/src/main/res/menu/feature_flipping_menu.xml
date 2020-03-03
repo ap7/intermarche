@@ -68,6 +68,9 @@
         <item android:id="@+id/feature_lucky_cart"
             android:checkable="true"
             android:title="@string/feature_lucky_cart" />
+        <item android:id="@+id/feature_lucky_cart_game"
+            android:checkable="true"
+            android:title="@string/feature_lucky_cart_game" />
         <item android:id="@+id/feature_flash_sale"
             android:checkable="true"
             android:title="@string/feature_flash_sale" />

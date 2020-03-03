@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.home_remote_config_layout.view.*
 
-class HomeRemoteController: RelativeLayout {
+class HomeRemoteContainer: RelativeLayout {
     constructor(context: Context) : this(context, null)
     constructor(context: Context, attrs: AttributeSet?) : this(context, attrs, 0)
     constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {}
@@ -46,10 +46,14 @@ internal fun HomeRemoteRowModel.toView(homeActivity: HomeActivity): View {
     fun loadRemoteConfigImage(ref: String, imageView: ImageView) {
         if (ref.isNotEmpty()) {
             FirebaseStorage.getInstance().reference.child(ref).downloadUrl.addOnSuccessListener {
-                imageView.show()
-                Glide.with(homeActivity).load(it).into(imageView)
+                if (!homeActivity.isFinishing && !homeActivity.isDestroyed) {
+                    imageView.show()
+                    Glide.with(homeActivity).load(it).into(imageView)
+                }
             }.addOnFailureListener {
-                imageView.go()
+                if (!homeActivity.isFinishing && !homeActivity.isDestroyed) {
+                    imageView.go()
+                }
             }
         } else {
             imageView.go()

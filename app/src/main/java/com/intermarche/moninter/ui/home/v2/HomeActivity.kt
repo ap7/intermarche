@@ -535,7 +535,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         root_scroll?.let { root ->
             var index = 0
             while (index < root.childCount) {
-                if (root.getChildAt(index) is HomeRemoteController) {
+                if (root.getChildAt(index) is HomeRemoteContainer) {
                     root.removeViewAt(index)
                 } else {
                     index++

@@ -508,19 +508,23 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         if (isFeatureHomeEditoEnabled()) {
             homeRowList.filter {
                 it.position.from == Position.FROM_TOP
-            }.sortedBy { it.position.index }.let {
-                for (remoteRow in it) {
-                    root_scroll?.addView(remoteRow.toView(this), remoteRow.position.index)
+            }.sortedBy { it.position.index }.let { list ->
+                root_scroll?.let { root ->
+                    for (remoteRow in list) {
+                        val index = if (remoteRow.position.index < root.childCount) remoteRow.position.index else root.childCount - 1
+                        root.addView(remoteRow.toView(this), index)
+                    }
                 }
             }
 
             homeRowList.filter {
                 it.position.from == Position.FROM_BOTTOM
-            }.sortedBy { it.position.index }.reversed().let {
-                for (remoteRow in it) {
-                    val position = root_scroll.childCount - remoteRow.position.index
-                    if (position > 0) {
-                        root_scroll?.addView(remoteRow.toView(this), root_scroll.childCount - remoteRow.position.index)
+            }.sortedBy { it.position.index }.reversed().let { list ->
+                root_scroll?.let { root ->
+                    for (remoteRow in list) {
+                        var index = root.childCount - remoteRow.position.index
+                        if (index < 0) index = 0
+                        root.addView(remoteRow.toView(this), index)
                     }
                 }
             }
@@ -528,12 +532,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun removeRemoteViews() {
-        var index = 0
-        while (index < root_scroll.childCount) {
-            if (root_scroll.getChildAt(index) is HomeRemoteController) {
-                root_scroll.removeViewAt(index)
-            } else {
-                index++
+        root_scroll?.let { root ->
+            var index = 0
+            while (index < root.childCount) {
+                if (root.getChildAt(index) is HomeRemoteController) {
+                    root.removeViewAt(index)
+                } else {
+                    index++
+                }
             }
         }
     }

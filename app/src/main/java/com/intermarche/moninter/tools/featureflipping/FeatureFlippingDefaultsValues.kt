@@ -25,4 +25,5 @@ object FeatureFlippingDefaultsValues {
     const val ITM_MIGRATION_DEFAULT_VALUE = false
     const val CRITEO_FLAGSHIP_DEFAULT_VALUE = false
     const val TGTG_REMOTE_DEFAULT_VALUE = false
+    const val HOME_EDITO_REMOTE_DEFAULT_VALUE = false
 }

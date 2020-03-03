@@ -23,6 +23,8 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
+import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
+import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -42,7 +44,6 @@ import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
@@ -76,7 +77,8 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                     private val userLocalStoreRepository: UserLocalStoreRepository,
                     private val tgtgRepository: TGTGRepository,
                     val adsFactory: AdsFactory,
-                    tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+                    tagContext: TagContext,
+                    val remoteHomeRowRepo: RemoteHomeRowRepo) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -240,6 +242,10 @@ class HomeViewModel(shoppingCart: ShoppingCart,
         return tgtgRepository.getTGTGLinks(pdv)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
+    }
+
+    fun loadHomeRemoteItems(): Observable<List<HomeRemoteRowModel>> {
+        return remoteHomeRowRepo.fetchRemoteHomeRowModel()
     }
 
 }

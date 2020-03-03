@@ -1572,7 +1572,8 @@
     <string name="feature_criteo_butterfly">Criteo Butterfly</string>
     <string name="feature_criteo_flagship">Criteo Flagship</string>
     <string name="feature_tgtg_remote">TGTG Remote</string>
-    
+    <string name="feature_home_edito_remote">EDITO Remote</string>
+
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
     <string name="too_good_to_go_btn">Découvrir</string>
     <string name="too_good_to_go_title">Intermarché s\'engage</string>

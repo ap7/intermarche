@@ -92,7 +92,9 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onDetach() {
         delegate = null
-        productListViewManager.clearTimersFlashSale()
+        if (::productListViewManager.isInitialized) {
+            productListViewManager.clearTimersFlashSale()
+        }
         super.onDetach()
     }
 

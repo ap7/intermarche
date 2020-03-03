@@ -134,7 +134,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         disposables.clear()
         dialog?.dismiss()
         dialog = null
-        if (isFinishing) {
+        if (isFinishing && ::productListViewManager.isInitialized) {
             productListViewManager.clearTimersFlashSale()
         }
         super.onPause()

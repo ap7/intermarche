@@ -17,6 +17,8 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
@@ -25,7 +27,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
- import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
@@ -83,9 +85,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
             shelf = getParcelable(ARG_SHELF_CATEGORY)
             universe = getParcelable(ARG_UNIVERSE_CATEGORY)
         }
-        sharedViewModel = activity?.run {
-            ViewModelProviders.of(this).get(ButterflyViewModel::class.java)
-        } ?: throw Exception("Invalid Activity")
+
     }
 
     override fun onAttach(context: Context?) {
@@ -97,12 +97,33 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onDetach() {
         delegate = null
-        productListViewManager.clearTimersFlashSale()
+        if (::productListViewManager.isInitialized) {
+            productListViewManager.clearTimersFlashSale()
+
+        }
         super.onDetach()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.product_families_fragment, container, false)
+    }
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
+        try {
+            activity?.let {
+                sharedViewModel = ViewModelProviders.of(it).get(ButterflyViewModel::class.java)
+                sharedViewModel.stoFormat.observe(it, Observer { butterFlyModel ->
+                    productListViewManager.addCriteoButterFly(butterFlyModel)
+                })
+
+
+            }
+
+        } catch (e: Exception) {
+            Timber.e(e)
+            CrashlyticsExceptionReporter.reportNotFatalException(e, "ProductFamilyFragment init criteo")
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -115,9 +136,6 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext).apply { onLoading() }
 
-        sharedViewModel.stoFormat.observe(this, Observer {
-            productListViewManager.addCriteoButterFly(it)
-        })
 
     }
 
@@ -202,7 +220,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         )
     }
 
-    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType:StoFormatOptionType) {
+    override fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
         activity?.openRedirectCriteo(stoFormatOptionValue, stoFormatOptionType)
     }
 

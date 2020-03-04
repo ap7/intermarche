@@ -553,6 +553,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                                                           cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
                             },
                             { throwable ->
+                                Timber.e(throwable.toString())
                                 retryStepOne = false
                                 handleError(throwable)
                             }

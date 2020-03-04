@@ -702,6 +702,7 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
                                      val isEditable: Boolean = false,
                                      val isProductHeterogeneous: Boolean = false,
                                      val checkedStateListener: FavoriteCheckListener? = null,
+                                     val isMatchParent: Boolean = false,
                                      override val layout: Int = R.layout.binded_product_list_item,
                                      override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
 

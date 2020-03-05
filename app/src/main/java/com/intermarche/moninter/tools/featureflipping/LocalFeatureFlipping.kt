@@ -16,6 +16,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FID_ORDER_DATE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FLASH_SALE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.GOOGLE_ANALYTICS
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_EDITO_REMOTE
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_HEADER_REMOTE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ITM_CONNECT_MIGRATION
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART
@@ -61,6 +62,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeatureItmConnectMigrationEnabled() = isFeatureActivated(ITM_CONNECT_MIGRATION)
     fun isFeatureTgtgRemoteEnabled() = isFeatureActivated(TGTG_REMOTE)
     fun isFeatureHomeEditoEnabled() = isFeatureActivated(HOME_EDITO_REMOTE)
+    fun isFeatureHomeHeaderRemoteEnabled() = isFeatureActivated(HOME_HEADER_REMOTE)
 
 }
 

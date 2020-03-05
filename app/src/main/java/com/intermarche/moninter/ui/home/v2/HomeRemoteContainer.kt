@@ -1,79 +1,76 @@
 package com.intermarche.moninter.ui.home.v2
 
-import android.content.Context
+import android.annotation.SuppressLint
 import android.graphics.Color
-import android.util.AttributeSet
-import android.view.View
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
-import com.google.firebase.storage.FirebaseStorage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
+import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.home_remote_config_layout.view.*
 
-class HomeRemoteContainer: RelativeLayout {
-    constructor(context: Context) : this(context, null)
-    constructor(context: Context, attrs: AttributeSet?) : this(context, attrs, 0)
-    constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {}
-}
+@SuppressLint("ViewConstructor")
+class HomeRemoteContainer(val homeActivity: HomeActivity, val remoteRowModel: HomeRemoteRowModel) : RelativeLayout(homeActivity) {
 
-internal fun HomeRemoteRowModel.toView(homeActivity: HomeActivity): View {
+    init {
+        inflate(homeActivity, R.layout.home_remote_config_layout, this)
+        val textColor = remoteRowModel.textColor?.let { Color.parseColor("#$it") }
+                ?: ContextCompat.getColor(homeActivity, R.color.black)
+        setText(rc_config_title, remoteRowModel.title, textColor)
+        setText(rc_config_message, remoteRowModel.message, textColor)
 
-    val remoteLayoutTemplate = homeActivity.layoutInflater.inflate(R.layout.home_remote_config_layout, homeActivity.rootView, false)
 
-    fun setText(view: TextView, chars: String?) {
+        findViewById<TextView>(R.id.rc_config_button).apply {
+            text = remoteRowModel.cta
+            setOnClickListener { remoteRowModel.link?.let { homeActivity.openCustomTab(it) } }
+        }
+
+        remoteRowModel.image?.let {
+            loadRemoteConfigImage(it, rc_config_image)
+        }
+
+        remoteRowModel.backgroundImage?.let {
+            loadRemoteConfigImage(it, rc_config_background)
+        }
+
+        remoteRowModel.backgroundColor?.let {
+            if (it.isNotEmpty()) {
+                setBackgroundColor(Color.parseColor("#$it"))
+            }
+        }
+
+    }
+
+
+    fun setText(view: TextView, chars: String?, color: Int) {
         chars?.let { view.text = it } ?: kotlin.run { view.text = "" }
+        view.setTextColor(color)
 
-        textColor?.let { view.setTextColor(Color.parseColor("#$it")) }
+        remoteRowModel.textColor?.let { view.setTextColor(Color.parseColor("#$it")) }
                 ?: view.setTextColor(ContextCompat.getColor(homeActivity, R.color.black))
     }
 
-    setText(remoteLayoutTemplate.rc_config_title, title)
-    setText(remoteLayoutTemplate.rc_config_message, message)
 
-    remoteLayoutTemplate.findViewById<TextView>(R.id.rc_config_button).apply {
-        text = cta
-        setOnClickListener { link?.let { homeActivity.openCustomTab(it) } }
-    }
-
-    fun loadRemoteConfigImage(ref: String, imageView: ImageView) {
-        if (ref.isNotEmpty()) {
-            FirebaseStorage.getInstance().reference.child(ref).downloadUrl.addOnSuccessListener {
-                if (!homeActivity.isFinishing && !homeActivity.isDestroyed) {
-                    imageView.show()
-                    Glide.with(homeActivity).load(it).into(imageView)
-                }
-            }.addOnFailureListener {
-                if (!homeActivity.isFinishing && !homeActivity.isDestroyed) {
-                    imageView.go()
-                }
-            }
+    fun loadRemoteConfigImage(path: String, imageView: ImageView) {
+        if (path.isNotEmpty()) {
+            homeActivity.disposables += homeActivity.viewModel.loadRemoteAsset(path)
+                    .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                                   imageView.show()
+                                   Glide.with(homeActivity).load(it).into(imageView)
+                               }, {
+                                   imageView.go()
+                               })
         } else {
             imageView.go()
         }
     }
-
-    image?.let {
-        loadRemoteConfigImage(it, remoteLayoutTemplate.rc_config_image)
-    }
-
-    backgroundImage?.let {
-        loadRemoteConfigImage(it, remoteLayoutTemplate.rc_config_background)
-    }
-
-    backgroundColor?.let {
-        if (it.isNotEmpty()) {
-            remoteLayoutTemplate.setBackgroundColor(Color.parseColor("#$it"))
-        }
-    }
-
-    return remoteLayoutTemplate
 
 }

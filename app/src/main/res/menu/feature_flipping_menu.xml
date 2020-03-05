@@ -109,5 +109,9 @@
 		<item android:id="@+id/feature_home_edito"
 			android:checkable="true"
 			android:title="@string/feature_home_edito_remote" />
+
+		<item android:id="@+id/feature_home_header_remote"
+			android:checkable="true"
+			android:title="@string/feature_home_header_remote" />
 	</group>
 </menu>

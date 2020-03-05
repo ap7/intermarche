@@ -32,6 +32,7 @@
                 android:layout_height="match_parent"
                 android:onClick="@{() -> model.onBannerClick()}"
                 android:scaleType="fitXY"
+                android:adjustViewBounds="true"
                 tools:src="@color/red" />
         </androidx.cardview.widget.CardView>
 

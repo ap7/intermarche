@@ -55,7 +55,7 @@ class MappingTest {
                                             amount = 7.43,
                                             animations = emptyList(),
                                             collectors = emptyList(),
-                                            invalid = mock())
+                                            conflict = mock())
         val expected = LastSynchronizedShoppingCartJson(dateTime, listOf(expectedItem))
         // Then
         Truth.assertThat(items.toJson()).isEqualTo(expected)
@@ -96,7 +96,7 @@ class MappingTest {
                                                acceptsSubstitution = true,
                                                amount = 7.43,
                                                animations = emptyList(),
-                                               invalid = CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()))
+                                               conflict = CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()))
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then
@@ -182,7 +182,7 @@ class MappingTest {
                                                acceptsSubstitution = true,
                                                amount = 7.43,
                                                animations = null,
-                                               invalid = CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()))
+                                               conflict = CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()))
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then

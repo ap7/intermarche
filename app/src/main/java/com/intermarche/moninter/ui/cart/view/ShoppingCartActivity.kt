@@ -16,7 +16,7 @@ import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.CheckoutConflictFoundException
+import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -35,8 +35,6 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.cart.ClearCartListener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
@@ -546,7 +544,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     .observeOn(ItmSchedulers.mainThread())
                     .flatMap {
                         if (viewModel.shouldShowCheckoutConflictScreen()) {
-                            return@flatMap Single.error<DeliveryMethods>(CheckoutConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
+                            return@flatMap Single.error<DeliveryMethods>(ShoppingCartConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
                         } else {
                             return@flatMap Single.just(it)
                         }
@@ -609,7 +607,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 }
                 showBusinessExceptionDialog(message)
             }
-            is CheckoutConflictFoundException -> {
+            is ShoppingCartConflictFoundException -> {
                 goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.synchronizedItems), COMPLETE_CONFLICT_DELETION_CODE)
             }
 

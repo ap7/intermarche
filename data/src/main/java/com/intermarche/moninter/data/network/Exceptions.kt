@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 
 class NetworkUnavailableException : Exception {
     constructor(t: Throwable) : super(t)
@@ -34,10 +35,12 @@ class BadRequestException(errorBody: String?, throwable: Throwable, message: Str
 
 class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
-class CheckoutConflictFoundException(val synchronizedItems: FilledSynchronizedItems, errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+class ShoppingCartConflictFoundException(val synchronizedItems: FilledSynchronizedItems, errorBody: String?, throwable: Throwable, message: String = "") : CommonConflictFoundException(errorBody, throwable, message)
+class ValidationShoppingCartConflictFoundException(val deliveryMethods: DeliveryMethods, errorBody: String?, throwable: Throwable, message: String = "") : CommonConflictFoundException(errorBody, throwable, message)
 
-class ConflictFoundException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+open class CommonConflictFoundException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
 class NotModifiedException : Exception()
 
 class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") : Exception(message, throwable)
+

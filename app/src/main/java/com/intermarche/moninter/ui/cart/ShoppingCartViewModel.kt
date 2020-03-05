@@ -163,7 +163,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         }.map {
             amount += it.price
         }
-        return FilledSynchronizedItems(lastSynchronizedDateTime = now(), acceptsSubstitution = true, amount = amount, animations = null, invalid = checkoutConflicts, items = shoppingCart.getItems(ITM).filter {
+        return FilledSynchronizedItems(lastSynchronizedDateTime = now(), acceptsSubstitution = true, amount = amount, animations = null, conflict = checkoutConflicts, items = shoppingCart.getItems(ITM).filter {
             !it.product.isAvailable
         }.toJavaArrayList(), totalDiscount = null, totalLoyaltyCardBenefit = null)
     }

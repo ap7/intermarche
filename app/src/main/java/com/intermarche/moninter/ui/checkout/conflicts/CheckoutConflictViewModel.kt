@@ -69,10 +69,10 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         unavailableProductsList.value?.clear()
         val productsList = ArrayList<UiConflictCartHeaderItem>()
 
-        if (!filledSynchronizedItems.invalid.invalidAdvantagesProducts.isNullOrEmpty()) {
+        if (!filledSynchronizedItems.conflict?.invalidAdvantagesProducts.isNullOrEmpty()) {
             productsList.add(UiConflictCartHeaderItem(ConflictItemType.INVALID_ADVANTAGE, true))
-            filledSynchronizedItems.invalid.invalidAdvantagesProducts.forEach {
-                shoppingCart.get(it)?.let {
+            filledSynchronizedItems.conflict?.invalidAdvantagesProducts?.forEach { ean13 ->
+                shoppingCart[ean13]?.let {
                     productsList.add(it.toUiConflictCartItem(ConflictItemType.INVALID_ADVANTAGE, false, locale, currency, androidResources))
                 }
             }
@@ -81,28 +81,26 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         /*
           Add section header if list of NO_STOCK or UNAVAILABLE not emty
          */
-        if (!filledSynchronizedItems.invalid.noStockProducts.isNullOrEmpty() ||
-                !filledSynchronizedItems.invalid.unavailableProducts.isNullOrEmpty()) {
+        if (!filledSynchronizedItems.conflict?.noStockProducts.isNullOrEmpty() ||
+                !filledSynchronizedItems.conflict?.unavailableProducts.isNullOrEmpty()) {
             productsList.add(UiConflictCartHeaderItem(ConflictItemType.NO_STOCK, true))
         }
 
 
-        filledSynchronizedItems.invalid.noStockProducts.forEach {
-            shoppingCart.get(it)?.let {
+        filledSynchronizedItems.conflict?.noStockProducts?.forEach {
+            shoppingCart[it]?.let {
                 productsList.add(it.toUiConflictCartItem(ConflictItemType.NO_STOCK, false, locale, currency, androidResources))
             }
         }
-        filledSynchronizedItems.invalid.unavailableProducts.forEach {
-            shoppingCart.get(it)?.let {
+        filledSynchronizedItems.conflict?.unavailableProducts?.forEach { ean13 ->
+            shoppingCart[ean13]?.let {
                 productsList.add(it.toUiConflictCartItem(ConflictItemType.UNAVAILABLE, false, locale, currency, androidResources))
             }
         }
         if (productsList.none { it is UiConflictCartItem }) {
             shouldFinishActivityListener?.onShouldFinishActivity()
         } else {
-            unavailableProductsList.let {
-                it.value = productsList
-            }
+            unavailableProductsList.value = productsList
             val shoppingCartSummary = ShoppingCartSummary(filledSynchronizedItems.amount, shoppingCart.countUniqueItm)
             val uiCartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
             val totalPriceFormatted = PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm, round = true)
@@ -126,7 +124,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         return undoRemove
     }
 
-    fun deleteListItems(items: List<ShoppingCart.Item>) {
+    private fun deleteListItems(items: List<Item>) {
         shoppingCart.delete(items)
     }
 

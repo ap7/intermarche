@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.bumptech.glide.Glide
 import com.criteo.storetailsdk.extras.StoEventCommunicator
 import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.StoFormatOptionType
@@ -47,6 +48,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureCriteoFlagShipEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -175,7 +177,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                            { goTo(LoyaltyActivity.createIntent(this@HomeActivity)) })
     }
 
-    private val disposables = CompositeDisposable()
+    val disposables = CompositeDisposable()
     private val luckyCartDisposable = CompositeDisposable()
     @Inject
     lateinit var viewModel: HomeViewModel
@@ -325,6 +327,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         updateItemsPositions()
         loadEditoRemoteConfig()
 
+        loadHeaderRemoteImage()
+
         StoEventCommunicator.addStoFormatsListener(this)
         tagManager.trackScreenCriteo(StoHomePage)
         disposables += viewModel.requestAccountSync()
@@ -447,15 +451,37 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         binding.txtUserName.text = welcomeMsg
     }
 
+    private fun loadHeaderRemoteImage() {
+        if (isFeatureHomeHeaderRemoteEnabled()) {
+            disposables += viewModel.loadHomeHeaderImage()
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                                   if (isFeatureHomeHeaderRemoteEnabled()) {
+                                       Glide.with(this@HomeActivity).load(it).into(placeholderParallax)
+                                   }
+                               }, {
+                                   if (isFeatureHomeHeaderRemoteEnabled()) {
+                                       Timber.e(it)
+                                   }
+                               })
+        } else {
+            placeholderParallax.setImageResource(R.drawable.shape_bg_home_toolbar)
+        }
+    }
+
     private fun loadEditoRemoteConfig() {
         if (isFeatureHomeEditoEnabled()) {
             disposables += viewModel.loadHomeRemoteItems()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({
-                                   updateItemsPositions(it)
+                                   if (isFeatureHomeEditoEnabled()) {
+                                       updateItemsPositions(it)
+                                   }
                                }, {
-                                   Timber.e(it, "Could not reach home remote items")
+                                   if (isFeatureHomeEditoEnabled()) {
+                                       Timber.e(it, "Could not reach home remote items")
+                                   }
                                })
         }
     }
@@ -512,7 +538,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 root_scroll?.let { root ->
                     for (remoteRow in list) {
                         val index = if (remoteRow.position.index < root.childCount) remoteRow.position.index else root.childCount - 1
-                        root.addView(remoteRow.toView(this), index)
+                        root.addView(HomeRemoteContainer(this, remoteRow), index)
                     }
                 }
             }
@@ -524,7 +550,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     for (remoteRow in list) {
                         var index = root.childCount - remoteRow.position.index
                         if (index < 0) index = 0
-                        root.addView(remoteRow.toView(this), index)
+                        root.addView(HomeRemoteContainer(this, remoteRow), index)
                     }
                 }
             }
@@ -704,8 +730,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             })
             loadBanner()
             checkTgt(pdvId)
-            loadHomeRemoteItems()
         }
+        loadEditoRemoteConfig()
+        loadHeaderRemoteImage()
         swipeRefresh.isRefreshing = false
     }
 }

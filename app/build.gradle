@@ -356,7 +356,6 @@ dependencies {
     implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
     implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')
 
-    implementation "com.google.firebase:firebase-storage:$firebase_storage_version"
 }
 
 

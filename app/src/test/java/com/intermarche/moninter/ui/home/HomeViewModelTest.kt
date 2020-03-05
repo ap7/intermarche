@@ -23,6 +23,8 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
+import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
@@ -98,6 +100,8 @@ class HomeViewModelTest {
     @Mock private lateinit var adsFactory: AdsFactory
     @Mock private lateinit var tgtgRepository: TGTGRepository
     @Mock private lateinit var tagContext: TagContext
+    @Mock private lateinit var remoteHomeRowRepo: RemoteHomeRowRepo
+    @Mock private lateinit var remoteAssetsRepo: RemoteAssetsRepo
 
     @Before
     fun before() {
@@ -126,7 +130,9 @@ class HomeViewModelTest {
                                   userLocalStoreRepository = userLocalStoreRepository,
                                   tgtgRepository = tgtgRepository,
                                   adsFactory = adsFactory,
-                                  tagContext = tagContext)
+                                  tagContext = tagContext,
+                                  remoteHomeRowRepo = remoteHomeRowRepo,
+                                  remoteAssetsRepo = remoteAssetsRepo)
     }
 
     @Test

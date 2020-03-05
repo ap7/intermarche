@@ -71,6 +71,7 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
@@ -743,7 +744,8 @@ class AppModule(private val application: Application) {
                              TGTGRepository: TGTGRepository,
                              adsFactory: AdsFactory,
                              tagContext: TagContext,
-                             remoteHomeRowRepo: RemoteHomeRowRepo): HomeViewModel {
+                             remoteHomeRowRepo: RemoteHomeRowRepo,
+                             remoteAssetsRepo: RemoteAssetsRepo): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
@@ -761,7 +763,8 @@ class AppModule(private val application: Application) {
                              tgtgRepository = TGTGRepository,
                              adsFactory = adsFactory,
                              tagContext = tagContext,
-                             remoteHomeRowRepo = remoteHomeRowRepo)
+                             remoteHomeRowRepo = remoteHomeRowRepo,
+                             remoteAssetsRepo = remoteAssetsRepo)
     }
 
     @Provides

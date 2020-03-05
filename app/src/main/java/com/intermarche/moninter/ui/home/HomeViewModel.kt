@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.home
 
 import android.content.Context
+import android.net.Uri
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -24,6 +25,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
+import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
@@ -78,7 +80,8 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                     private val tgtgRepository: TGTGRepository,
                     val adsFactory: AdsFactory,
                     tagContext: TagContext,
-                    val remoteHomeRowRepo: RemoteHomeRowRepo) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+                    val remoteHomeRowRepo: RemoteHomeRowRepo,
+                    val remoteAssetsRepo: RemoteAssetsRepo) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -246,6 +249,14 @@ class HomeViewModel(shoppingCart: ShoppingCart,
 
     fun loadHomeRemoteItems(): Observable<List<HomeRemoteRowModel>> {
         return remoteHomeRowRepo.fetchRemoteHomeRowModel()
+    }
+
+    fun loadHomeHeaderImage(): Observable<Uri> {
+        return loadRemoteAsset("home/header.png")
+    }
+
+    fun loadRemoteAsset(path: String): Observable<Uri> {
+        return remoteAssetsRepo.fetchRemoteAsset(path)
     }
 
 }

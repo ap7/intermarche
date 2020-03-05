@@ -12,6 +12,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsVal
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.FLASH_SALE_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.GOOGLE_ANALYTICS_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.HOME_EDITO_REMOTE_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.HOME_HEADER_REMOTE_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LS_CARD_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.ITM_MIGRATION_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LUCKY_CART_DEFAULT_VALUE
@@ -50,7 +51,8 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     LS_CARD(R.id.feature_ls_card,isActivatedByDefault = LS_CARD_DEFAULT_VALUE),
     ITM_CONNECT_MIGRATION(R.id.feature_itm_migration, isActivatedByDefault = ITM_MIGRATION_DEFAULT_VALUE),
     TGTG_REMOTE(R.id.feature_tgtg_remote,isActivatedByDefault = TGTG_REMOTE_DEFAULT_VALUE),
-    HOME_EDITO_REMOTE(R.id.feature_home_edito, isActivatedByDefault = HOME_EDITO_REMOTE_DEFAULT_VALUE);
+    HOME_EDITO_REMOTE(R.id.feature_home_edito, isActivatedByDefault = HOME_EDITO_REMOTE_DEFAULT_VALUE),
+    HOME_HEADER_REMOTE(R.id.feature_home_header_remote, isActivatedByDefault = HOME_HEADER_REMOTE_DEFAULT_VALUE);
 
 
     companion object {

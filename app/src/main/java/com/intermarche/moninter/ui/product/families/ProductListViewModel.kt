@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.families
 
 import android.os.Bundle
 import androidx.databinding.ObservableBoolean
-import com.criteo.storetailsdk.view.models.StoButterfly
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
@@ -15,7 +14,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -34,7 +32,6 @@ import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
@@ -74,7 +71,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                             .toObservable()
                             .subscribeOn(ItmSchedulers.io())
                             .map {
-                                tagContext.updateSearchResult(it.totalPageCount, it.totalCount)
+                                tagContext.updateSearchResult(it.lastPageIndex, it.totalCount)
                                 lastProductList.addPage(it, exceptionReporter)
                             }
                             .doOnNext { productList -> lastProductList = productList }

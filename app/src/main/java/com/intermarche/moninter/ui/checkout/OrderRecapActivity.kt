@@ -11,13 +11,12 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
-import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE

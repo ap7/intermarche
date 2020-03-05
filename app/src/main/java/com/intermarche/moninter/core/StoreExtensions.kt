@@ -9,10 +9,10 @@ import androidx.annotation.DrawableRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
@@ -22,7 +22,8 @@ import org.threeten.bp.format.DateTimeFormatter
 val Store.postCodeCity
     get() = postCodeCity(address.postCode, address.townLabel)
 
-fun postCodeCity(postCode: String?, townLabel: String?) = postCode?.let { "$it $townLabel" } ?: townLabel
+fun postCodeCity(postCode: String?, townLabel: String?) = postCode?.let { "$it $townLabel" }
+        ?: townLabel
 
 val Store.longAddress
     get() = address.additionalAddress?.let { "${address.address} $it" } ?: address.address
@@ -37,11 +38,6 @@ fun fullAddress(longAddress: String?, postCodeCity: String?): String? {
         } ?: address
     } ?: postCodeCity
 }
-
-val Store.fullStoreName
-    get() = fullStoreName(modelLabel, address.townLabel)
-
-fun fullStoreName(modelLabel: String?, town: String?) = "${modelLabel ?: ""} ${town ?: ""}"
 
 private val outTimePattern = DateTimeFormatter.ofPattern("HH:mm")
 
@@ -78,11 +74,11 @@ private fun Store.nextOpenTimeSlot(currentTime: ZonedDateTime): TimeSlot? {
 
 }
 
-fun timeSlotCloseDate(timeSlot: TimeSlot) : ZonedDateTime{
+fun timeSlotCloseDate(timeSlot: TimeSlot): ZonedDateTime {
     return ZonedDateTime.now().withHour(timeSlot.to.hour).withMinute(timeSlot.to.minute)
 }
 
-fun timeSlotOpenDate(timeSlot: TimeSlot) : ZonedDateTime{
+fun timeSlotOpenDate(timeSlot: TimeSlot): ZonedDateTime {
     return ZonedDateTime.now().withHour(timeSlot.from.hour).withMinute(timeSlot.from.minute)
 }
 
@@ -107,7 +103,7 @@ fun Store.computeState(now: Long): Pair<StoreState, TimeSlot> {
     ?: return Pair(StoreState.CLOSED, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT))
 }
 
-enum class StoreState{
+enum class StoreState {
     OPEN, WILL_OPEN, CLOSED
 }
 

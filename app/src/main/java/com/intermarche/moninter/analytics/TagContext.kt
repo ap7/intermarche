@@ -73,6 +73,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
 
     fun getDataLayer() {
         dataLayerRepository.getDataLayer()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                updateProperties(it)
 
@@ -152,11 +154,11 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[PAGE_SHOP_NAME_KEY] = shopName?.toSlugify() ?: ""
     }
 
-    fun updateSearchKeyword(keyWord: String) {
+    fun updateSearchKeyword(keyWord: String?) {
         screensVariables[SEARCH_KEYWORDS_KEY] = keyWord
     }
 
-    fun updateSearchResult(totalPageNumber: Int, totalResult: Int) {
+    fun updateSearchResult(totalPageNumber: Int?, totalResult: Int?) {
         screensVariables[SEARCH_RESULTS_NUMBER_KEY] = totalResult
         screensVariables[SEARCH_PAGE_NUMBER_KEY] = totalPageNumber
     }
@@ -181,6 +183,10 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[QUERY_SEARCH_KEY] = query
     }
 
+    fun updateBoutiquePageName(pageName: String) {
+        screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName
+    }
+
     //================================================
     // Private method
     //================================================
@@ -195,6 +201,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[STORE_ID_ITM_KEY] = pdvId
         screensVariables[STORE_NAME_KEY] = dataLayer.storeName
         screensVariables[STORE_VOCATION_KEY] = dataLayer.storeVocation
+        screensVariables[STORE_ITM_REGION_KEY] = dataLayer.storeItmRegion
         screensVariables[STORE_CITY_KEY] = dataLayer.storeCity
         screensVariables[STORE_ECOMMERCE_STATUS_KEY] = dataLayer.storeEcommerceStatus
         screensVariables[STORE_NEXT_SLOTS_KEY] = dataLayer.storeNextSlots

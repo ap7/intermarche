@@ -17,20 +17,30 @@
         android:clipToPadding="false"
         android:orientation="vertical">
 
-        <ImageView imageUrl="@{model.banner}"
-            visible="@{!model.banner.empty}"
+        <androidx.cardview.widget.CardView visible="@{!model.banner.empty}"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/value_8dp"
-            android:layout_marginEnd="@dimen/value_8dp"
-            android:onClick="@{() -> model.onBannerClick()}"
-            tools:background="@color/red" />
+            android:layout_height="@dimen/height_criteo_butterfly"
+            android:layout_marginStart="@dimen/value_4dp"
+            android:layout_marginEnd="@dimen/value_4dp"
+            android:elevation="0dp"
+            app:cardCornerRadius="@dimen/value_4dp"
+            app:cardPreventCornerOverlap="false"
+            app:cardUseCompatPadding="true">
 
-        <androidx.recyclerview.widget.RecyclerView autobind="@{model.productsViewModelList}"
+            <ImageView imageUrl="@{model.banner}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:onClick="@{() -> model.onBannerClick()}"
+                android:scaleType="fitXY"
+                android:adjustViewBounds="true"
+                tools:src="@color/red" />
+        </androidx.cardview.widget.CardView>
+
+
+        <androidx.recyclerview.widget.RecyclerView flagShipAutoBind="@{model.productsViewModelList}"
             itemDecoration="@{model.getItemDecoration(context)}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
-            app:layoutManager="@{model.getLayoutManager(context)}" />
+            tools:listitem="@layout/flagship_product_item" />
     </LinearLayout>
 </layout>

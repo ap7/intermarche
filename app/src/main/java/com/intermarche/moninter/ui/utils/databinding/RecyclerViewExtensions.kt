@@ -53,11 +53,12 @@ fun autobind(recycler: RecyclerView,
              adaptPagingUpdate: Boolean?) {
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
-        recycler.layoutManager = layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
+        recycler.layoutManager = layoutManager
+                ?: LinearLayoutManager(recycler.context, VERTICAL, false)
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }
     (recycler.adapter!! as AutobindedViewModelAdapter).apply {
-        replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate, this)
+        this.replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate)
     }
 
     onScroll(
@@ -68,6 +69,31 @@ fun autobind(recycler: RecyclerView,
             lastPositionChangedEvent = lastPositionChangedEvent,
             lastPositionReached = lastPositionReachedEvent
     )
+}
+
+@BindingAdapter("flagShipAutoBind")
+fun flagShipAutoBind(recycler: RecyclerView,
+                     autobindedViewModels: List<AutobindedViewModel>?) {
+    recycler.adapter?.let {
+        val newLayoutManager = if (autobindedViewModels?.size ?: 1 == 2) GridLayoutManager(recycler.context, 2) else LinearLayoutManager(recycler.context, RecyclerView.HORIZONTAL, false)
+        if (!sameLayoutManger(newLayoutManager, recycler.layoutManager)) {
+            recycler.layoutManager = newLayoutManager
+        }
+    } ?: kotlin.run {
+        recycler.layoutManager = LinearLayoutManager(recycler.context, RecyclerView.HORIZONTAL, false)
+        recycler.adapter = AutobindedViewModelAdapter(recycler.context)
+    }
+    val adapter = recycler.adapter
+    (adapter as AutobindedViewModelAdapter).apply {
+        this.replaceData(autobindedViewModels.orEmpty(), false)
+
+    }
+}
+
+private fun sameLayoutManger(new: LayoutManager, old: LayoutManager?): Boolean {
+    return if (old == null) false else {
+        old::class == new::class
+    }
 }
 
 @BindingAdapter("itemDecoration")
@@ -183,7 +209,7 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
         holder.data = viewModels[position]
     }
 
-    fun replaceData(contentModels: List<AutobindedViewModel>, adaptPagingUpdate: Boolean?, autobindedViewModelAdapter: AutobindedViewModelAdapter) {
+    fun AutobindedViewModelAdapter.replaceData(contentModels: List<AutobindedViewModel>, adaptPagingUpdate: Boolean?) {
         viewModels.forEach {
             it.onCleared()
         }
@@ -199,7 +225,7 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
                 return
             }
             val diff = DiffUtil.calculateDiff(DiffUtilAutoBindedItemsCallback(initiaList, viewModels))
-            diff.dispatchUpdatesTo(autobindedViewModelAdapter)
+            diff.dispatchUpdatesTo(this)
         } ?: notifyDataSetChanged()
     }
 

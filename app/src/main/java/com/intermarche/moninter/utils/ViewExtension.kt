@@ -28,7 +28,9 @@ import androidx.annotation.StringRes
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.Toolbar
 import androidx.constraintlayout.widget.Group
+import androidx.databinding.BindingAdapter
 import com.google.android.material.textfield.TextInputLayout
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
 import io.reactivex.Observable
@@ -64,6 +66,7 @@ fun View.fadeIn(duration: AnimationDuration = MEDIUM) {
                 .setListener(null)
     }
 }
+
 
 fun View.fadeOut(duration: AnimationDuration = MEDIUM, gone: Boolean = false, onEnd: (() -> Unit)? = null) {
     if (visibility == View.VISIBLE) {
@@ -374,8 +377,19 @@ fun View.deepEnable(enable: Boolean) {
     }
     this.isEnabled = enable
 }
+
 fun EditText.setMaxLength(maxLength: Int) {
     val filterArray = arrayOfNulls<InputFilter>(1)
     filterArray[0] = InputFilter.LengthFilter(maxLength)
     this.filters = filterArray
+}
+
+@BindingAdapter(value = ["takeAllPlace"])
+fun isTakeAllPlace(productCellLayout: ProductCellLayout, takeAllPlace: Boolean?) {
+    takeAllPlace?.let {
+        val layoutParams = productCellLayout.layoutParams
+        if (it) {
+            layoutParams.width = LayoutParams.MATCH_PARENT
+        }
+    }
 }

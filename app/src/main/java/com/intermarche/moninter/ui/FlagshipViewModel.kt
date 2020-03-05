@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Rect
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
@@ -29,6 +30,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductR
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.convertDpToPixel
+import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import timber.log.Timber
 import java.lang.Exception
@@ -46,6 +48,7 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
     var optionValue: String? = null
     var optionType: String? = null
     val banner = ObservableString("")
+    var itemsCount = 0
     override fun onShoppingCartChanged(items: Collection<Item>) {
         productsViewModelList.clear()
         productsViewModelList.addAll(productsList.map {
@@ -123,16 +126,22 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                                 .doOnSubscribe {
                                     clearFormat()
                                 }
-                                .subscribe({ stoButtonContentModel ->
-                                               val product = stoButtonContentModel.product
-                                               if (product != null) {
-                                                   productsList.add(product)
-                                                   productsViewModelList.add(FavouriteProductsItemViewModel(cellModel = stoButtonContentModel.product.toCellModel(stoButtonContentModel.itemShoppingCart, locale = Locale.FRANCE, resources = resources),
-                                                                                                            expandedViews = mutableSetOf(),
-                                                                                                            resources = resources,
-                                                                                                            layout = R.layout.flagship_product_item,
-                                                                                                            listener = productListener
-                                                   ))
+                                .toList()
+                                .subscribe({ stoButtonContentModels ->
+                                               itemsCount = stoButtonContentModels.size
+                                               stoButtonContentModels.forEach { stoButtonContentModel ->
+                                                   val product = stoButtonContentModel.product
+                                                   if (product != null) {
+                                                       productsList.add(product)
+                                                       productsViewModelList.add(FavouriteProductsItemViewModel(cellModel = stoButtonContentModel.product.toCellModel(stoButtonContentModel.itemShoppingCart, locale = Locale.FRANCE, resources = resources),
+                                                                                                                expandedViews = mutableSetOf(),
+                                                                                                                resources = resources,
+                                                                                                                layout = R.layout.flagship_product_item,
+                                                                                                                isMatchParent = stoButtonContentModels.size < 3,
+                                                                                                                listener = productListener
+                                                       ))
+                                                   }
+
                                                }
 
                                            },
@@ -155,9 +164,6 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
 
     }
 
-    fun getLayoutManager(context: Context): LinearLayoutManager {
-        return LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
-    }
 
     fun getItemDecoration(context: Context): List<ItemDecoration> {
         val space = context.convertDpToPixel(8)
@@ -168,7 +174,15 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                         left = space
                     }
                     left = space
-                    right = 0
+                    right = if (itemsCount > 1) {
+                        if (itemPosition == itemsCount - 1) {
+                            space
+                        } else {
+                            0
+                        }
+                    } else {
+                        space
+                    }
                     bottom = 0
                 }
             }

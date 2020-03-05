@@ -5,7 +5,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
 
-    <com.intermarche.moninter.ui.shared.views.product.ProductCellLayout android:layout_width="150dp"
+    <com.intermarche.moninter.ui.shared.views.product.ProductCellLayout takeAllPlace="@{model.isMatchParent}"
+        android:layout_width="150dp"
         android:layout_height="wrap_content"
         android:background="@drawable/flagship_shape_product_item"
         android:clipChildren="false"
@@ -59,7 +60,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:lines="2"
+            android:lines="@{model.isMatchParent? 2:1}"
             android:text="@{model.description}"
             android:textColor="@{ContextCompat.getColor(context,model.isAvailable?model.textColorBlack: model.textColorLight)}"
             app:layout_constraintEnd_toEndOf="parent"

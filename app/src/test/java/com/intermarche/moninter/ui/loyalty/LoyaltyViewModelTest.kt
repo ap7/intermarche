@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.authProfile
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
@@ -46,6 +47,13 @@ import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
+import android.content.SharedPreferences
+import android.content.Context
+import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.tools.featureflipping.FEATURE_FLIPPING_KEY
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LS_CARD
+import org.mockito.Mockito.`when`
+
 
 @RunWith(MockitoJUnitRunner.Silent::class)
 class LoyaltyViewModelTest {
@@ -57,20 +65,54 @@ class LoyaltyViewModelTest {
     @Mock lateinit var getUserVouchersInteractor: GetUserVouchersInteractor
     @Mock lateinit var localPreferences: LocalPreferences
     @Mock lateinit var userSession: UserSession
+    @Mock lateinit var mockPrefs: SharedPreferences
+    @Mock lateinit var application: MonInterApplication
     lateinit var viewModel: LoyaltyViewModel
 
     @Before
     fun before() {
+
         ItmSchedulers.initForTests()
         Locale.setDefault(Locale.FRANCE)
         val account = mock<Account>()
+        given(application.getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE)).willReturn(mockPrefs)
+        LocalFeatureFlipping.init(application)
         given(userProfile.getAccount()).willReturn(account)
         given(storeRepository.getStoreDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
         given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
-
         given(localPreferences.isLSUpdateRequested()).willReturn(false)
-
         viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession)
+    }
+
+    @Test
+    fun should_get_an_empty_state_with_create_car_has_card_when_not_authenticated() {
+        //Given
+        given(LocalFeatureFlipping.isFeatureLsCardEnabled()).willReturn(true)
+        given(userSession.isSignedIn()).willReturn(false)
+        // When
+        viewModel.refresh()
+        // Then
+        val emptyState = viewModel.emptyState.get()
+        assertThat(emptyState).isNotNull()
+        assertThat(viewModel.hasData.get()).isFalse()
+        assertThat(emptyState?.actions?.size).isEqualTo(2)
+        assertThat(emptyState?.actions?.get(0)?.actionRes).isEqualTo(R.string.loyalty_cta_create_card)
+        assertThat(emptyState?.actions?.get(1)?.actionRes).isEqualTo(R.string.loyalty_setup_linking_cta)
+    }
+
+    @Test
+    fun should_get_an_empty_state_when_requesting_activation() {
+        //Given
+        given(localPreferences.isLSUpdateRequested()).willReturn(true)
+
+        //When
+        viewModel.refresh()
+
+        //Then
+        val emptyState = viewModel.emptyState.get()
+        assertThat(emptyState).isNotNull()
+        assertThat(viewModel.hasData.get()).isFalse()
+
     }
 
     @Test

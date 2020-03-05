@@ -118,10 +118,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         return AccountRequestBuilder.createAccountRequest {
             loyaltyCardNumber = form.loyaltyCardNumber
             loyaltyStoreId = getStoreLoyaltyId()
-            email = newEmail ?: form.email orAccountValue userAccount?.email
-            password = newPassword ?: form.password orAccountValue userAccount?.password
-            if (flowType.withAccountCreation && newEmail != null) email = newEmail
-            if (flowType.withAccountCreation && password != null) password = newPassword
+            email = if (flowType.withAccountCreation && newEmail != null) newEmail else form.email orAccountValue userAccount?.email
+            password = if (flowType.withAccountCreation && newPassword != null) newPassword else form.password orAccountValue userAccount?.password
             if (flowType.withAccountCreation) storeId = form.storeId
             when (val localFlowType = flowType) {
                 is CREATION -> {
@@ -163,8 +161,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 mail = form.optinMail ?: false orAccountValue userAccount?.optins?.mail
                 sms = form.optinSms ?: false orAccountValue userAccount?.optins?.sms
                 email = form.optinEmail ?: false orAccountValue userAccount?.optins?.email
-                shareDetails = form.optinShareDetails ?: false orAccountValue userAccount?.optins?.shareDetails
-                groupement = form.optinGroupement ?: false orAccountValue userAccount?.optins?.groupement
+                shareDetails = form.optinShareDetails ?: false orAccountValue userAccount ?. optins ?. shareDetails
+                groupement = form.optinGroupement ?: false orAccountValue userAccount ?. optins ?. groupement
             }
         }
     }

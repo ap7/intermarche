@@ -58,4 +58,4 @@ object LocalFeatureFlipping : FeatureFlipping {
 
 }
 
-private const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"
+const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

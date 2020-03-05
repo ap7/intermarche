@@ -53,7 +53,7 @@ class SignUpViewModelTest {
 
     @Test
     fun should_fail_if_email_already_exists() {
-        val expectedError = FieldErrorJson("erreur.newEmail.unique", "message")
+        val expectedError = FieldErrorJson("erreur.email.unique", "message")
         given(mockedAccountService.validateFields(any())).willReturn(
                 Completable.error(FieldValidationException(errors = listOf(expectedError)))
         )

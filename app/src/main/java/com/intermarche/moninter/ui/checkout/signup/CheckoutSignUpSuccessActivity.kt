@@ -20,7 +20,7 @@ class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes
     companion object {
 
         fun createIntent(source: Activity, email: String): Intent {
-            return source.intentFor<CheckoutSignUpSuccessActivity>().putExtra("newEmail", email)
+            return source.intentFor<CheckoutSignUpSuccessActivity>().putExtra("email", email)
         }
     }
 

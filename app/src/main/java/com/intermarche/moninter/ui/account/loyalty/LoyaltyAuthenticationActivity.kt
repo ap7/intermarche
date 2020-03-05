@@ -71,7 +71,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
             launchSignInFragment()
         }
         registerButton.setOnClickListener {
-            startActivityForResult(SignUpCredentialsActivity.createIntent(this, isFromLoyalty = true), CREDENTIAL_REQUEST_CODE)
+            goTo(SignUpCredentialsActivity.createIntent(this, isFromLoyalty = true), CREDENTIAL_REQUEST_CODE)
         }
     }
 

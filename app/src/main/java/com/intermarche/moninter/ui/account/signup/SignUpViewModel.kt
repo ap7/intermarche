@@ -121,7 +121,7 @@ class SignUpViewModel(private val accountService: AccountService,
         return when (t) {
             is FieldValidationException -> {
                 when {
-                    t.errors.find { it.code == "erreur.newEmail.unique" } != null -> {
+                    t.errors.find { it.code == "erreur.email.unique" } != null -> {
                         Completable.error(EmailAlreadyExistException())
                     }
                     t.errors.find { it.code == "erreur.compte.inactif" } != null -> {

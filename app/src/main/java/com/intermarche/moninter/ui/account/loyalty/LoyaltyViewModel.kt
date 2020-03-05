@@ -97,8 +97,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private var fullScreenWasShown = false
 
-    var userSayHasCard: Boolean? = null
-    var userNotContectedWantsNewCard: Boolean? = null
+    var cardAssociationRequestNotAuth: Boolean? = null
+    var cardCreationRequestNotAuth: Boolean? = null
     var autoRefresh = true
     fun onShowAdvantages() {
         listener?.onShowAdvantages()
@@ -155,8 +155,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
             refreshData(force = userSession.isSignedIn())
         } else {
             autoRefresh = true
-            userNotContectedWantsNewCard = false
-            userSayHasCard = false
+            cardCreationRequestNotAuth = false
+            cardAssociationRequestNotAuth = false
         }
     }
 
@@ -195,13 +195,13 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                    account.isLoyaltyPending -> manageLoyaltyPending(account)
                                    loyaltyCard == null -> {
                                        when {
-                                           userNotContectedWantsNewCard == true -> {
+                                           cardCreationRequestNotAuth == true -> {
                                                listener?.onCreateLoyalty()
-                                               userNotContectedWantsNewCard=null
+                                               cardCreationRequestNotAuth = null
                                            }
-                                           userSayHasCard==true -> {
+                                           cardAssociationRequestNotAuth == true -> {
                                                listener?.onLinkLoyalty()
-                                               userSayHasCard=null
+                                               cardAssociationRequestNotAuth = null
                                            }
                                            else -> manageNoLoyalty()
                                        }
@@ -401,8 +401,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                     if (userSession.isSignedIn()) {
                                         listener?.onCreateLoyalty()
                                     } else {
-                                        userNotContectedWantsNewCard = true
-                                        userSayHasCard = false
+                                        cardCreationRequestNotAuth = true
+                                        cardAssociationRequestNotAuth = false
                                         listener?.showAuthenticateOrSigintUp()
                                         autoRefresh = false
                                     }
@@ -414,8 +414,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                     if (userSession.isSignedIn()) {
                                         listener?.onLinkLoyalty()
                                     } else {
-                                        userSayHasCard = true
-                                        userNotContectedWantsNewCard = false
+                                        cardAssociationRequestNotAuth = true
+                                        cardCreationRequestNotAuth = false
                                         listener?.showAuthenticateOrSigintUp()
                                         autoRefresh = false
 

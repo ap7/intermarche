@@ -68,11 +68,11 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                     Activity.RESULT_OK -> {
                         data?.let {
                             if (it.extras != null) {
-                                if (viewModel.userNotContectedWantsNewCard == true) {
+                                if (viewModel.cardCreationRequestNotAuth == true) {
                                     onCreateLoyalty(data.extras, true)
                                     return
                                 }
-                                if (viewModel.userSayHasCard == true) {
+                                if (viewModel.cardAssociationRequestNotAuth == true) {
                                     onLinkLoyalty(true, data.extras)
                                 }
                             } else {
@@ -100,7 +100,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (LocalFeatureFlipping.isFeatureLsCardEnabled()) return false
         if (!viewModel.isUserSignIn()) {
             // Route to authentication activity when no account exists
-            startActivityForResult(LoyaltyAuthenticationLegacyActivity.createIntent(this), REQUEST_SIGN_IN)
+            goTo(LoyaltyAuthenticationLegacyActivity.createIntent(this), REQUEST_SIGN_IN)
             return true
         }
         return false
@@ -221,7 +221,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
     override fun showAuthenticateOrSigintUp() {
-        startActivityForResult(LoyaltyAuthenticationActivity.createIntent(this, viewModel.userNotContectedWantsNewCard?:false), REQUEST_SIGN_IN)
+        goTo(LoyaltyAuthenticationActivity.createIntent(this, viewModel.cardCreationRequestNotAuth?:false), REQUEST_SIGN_IN)
     }
 
     override fun showCreationLoyaltyFlow() {

@@ -118,7 +118,7 @@ class LoyaltyViewModelTest {
     @Test
     fun should_get_an_empty_state_when_service_call_failed() {
         // When
-        given(userSession.isSignedIn())
+        given(userSession.isSignedIn()).willReturn(true)
         viewModel.refresh()
 
         // Then

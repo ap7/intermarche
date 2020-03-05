@@ -31,6 +31,7 @@ import com.intermarche.moninter.app.Vendors.Lucky_cart
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.di.DaggerComponentInjector
@@ -154,6 +155,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         appInitializer.criteoSdkManager.initCriteo()
         appInitializer.initAdjust()
         appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
+        appInitializer.adsFactory.optInPartner(LUCKY_CART_GAME, true)
 
     }
 
@@ -168,6 +170,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 Lucky_cart -> {
                     checkVendorAndInit(it.idDidomi) {
                         appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
+                        appInitializer.adsFactory.optInPartner(LUCKY_CART_GAME, true)
                     }
 
                 }

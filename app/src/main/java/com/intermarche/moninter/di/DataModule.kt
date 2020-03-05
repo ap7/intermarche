@@ -22,6 +22,7 @@ import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
+import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
@@ -643,7 +644,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideLuckyCartRepository(adsApi: LuckyCartApi, onlinePreferences: OnlinePreferences): LuckyCartRepository = LuckyCartRepositoryImpl(adsApi, onlinePreferences)
+    fun provideLuckyCartRepository(luckCartApi: LuckyCartApi,luckyCartGameApi: LuckyCartGameApi, onlinePreferences: OnlinePreferences): LuckyCartRepository = LuckyCartRepositoryImpl(luckCartApi, luckyCartGameApi, onlinePreferences)
 
     @Provides
     @Singleton

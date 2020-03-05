@@ -29,7 +29,8 @@ class UrlEnvConfig private constructor(
         val mkpOrders: String,
         val favouriteListsUrl: String,
         val dataLayerUrl: String,
-        val luckyCartBaseUrl: String
+        val luckyCartBaseUrl: String,
+        val luckyCartGameUrl: String
 ) {
 
 
@@ -47,7 +48,8 @@ class UrlEnvConfig private constructor(
                           mkpStep1Cart = "https://uat-mkt.mousquetaires.com/op/order/delivery?connect=true",
                           mkpOrders = "https://uat-mkt.mousquetaires.com/op/orders?connect=true",
                           favouriteListsUrl = "/consommateur/v1/consommateurs/",
-                          luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                          luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                          luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
 
         val INTEG = wsConfig(baseUrl = "https://int-api-red.mousquetaires.com",
                              newsletterEnv = "/gestiondecompte/ReferentielClient/env/8/v1/",
@@ -62,7 +64,8 @@ class UrlEnvConfig private constructor(
                              mkpStep1Cart = "https://int-mkt.mousquetaires.com/op/order/delivery?connect=true",
                              mkpOrders = "https://int-mkt.mousquetaires.com/op/order/delivery?connect=true",
                              favouriteListsUrl = "/consommateur/v1/consommateurs/",
-                             luckyCartUrl = "https://promomatching.luckycart.coluckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                             luckyCartUrl = "https://promomatching.luckycart.coluckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
 
         val PREPROD = wsConfig(baseUrl = "https://pp-api-red.mousquetaires.com",
                                newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
@@ -77,7 +80,8 @@ class UrlEnvConfig private constructor(
                                mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
                                mkpOrders = "https://ppr-www.intermarche-shopping.fr/op/orders?connect=true",
                                favouriteListsUrl = "/consommateur/v1/consommateurs/",
-                               luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                               luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                               luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
 
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
                             newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
@@ -92,7 +96,8 @@ class UrlEnvConfig private constructor(
                             mkpStep1Cart = "https://www.intermarche-shopping.fr/op/order/delivery?connect=true",
                             mkpOrders = "https://www.intermarche-shopping.fr/op/orders?connect=true",
                             favouriteListsUrl = "/consommateur/v1/consommateurs/",
-                            luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                            luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                            luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
 
         private fun wsConfig(baseUrl: String,
                              appVersionApiBaseUrl: String,
@@ -107,7 +112,8 @@ class UrlEnvConfig private constructor(
                              mkpStep1Cart: String,
                              mkpOrders: String,
                              favouriteListsUrl: String,
-                             luckyCartUrl: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
+                             luckyCartUrl: String,
+                             luckyCartGameUrl: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
                                                                   accountApiBaseUrl = baseUrl,
                                                                   newsletterApiBaseUrl = baseUrl + newsletterEnv,
                                                                   geolocationApiBaseUrl = baseUrl,
@@ -131,6 +137,7 @@ class UrlEnvConfig private constructor(
                                                                   mkpOrders = mkpOrders,
                                                                   favouriteListsUrl = baseUrl + favouriteListsUrl,
                                                                   dataLayerUrl = baseUrl,
-                                                                  luckyCartBaseUrl = luckyCartUrl)
+                                                                  luckyCartBaseUrl = luckyCartUrl,
+                                                                  luckyCartGameUrl = luckyCartGameUrl)
     }
 }

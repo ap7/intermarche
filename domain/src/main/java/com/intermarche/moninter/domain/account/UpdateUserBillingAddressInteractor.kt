@@ -20,7 +20,7 @@ class UpdateUserBillingAddressInteractor(private val onlinePreferences: OnlinePr
         val accountId = onlinePreferences.getAuthProfile()?.accountId
                 ?: return Completable.error(IllegalStateException("Should have an accountId at that point !"))
 
-        val request = AccountRequestBuilder.createAccount {
+        val request = AccountRequestBuilder.createAccountRequest {
             this.address = mainAddress
             this.building = building.orEmpty()
             this.city = cityName

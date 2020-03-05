@@ -23,6 +23,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.ACTIVATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LoyaltyCardField
@@ -53,8 +54,15 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     companion object {
         const val BARCODE_REQUEST_CODE = 1002
-
-        fun createIntent(source: Activity) = source.intentFor<LoyaltyLinkingActivity>()
+        fun createIntent(source: Activity, flowAccountCreation: Boolean? = null, credentialsBundle: Bundle? = null) = source.intentFor<LoyaltyLinkingActivity>().apply {
+            flowAccountCreation?.let {
+                putExtra(IS_FLOW_ACCOUNT_CREATION, flowAccountCreation)
+            }
+            credentialsBundle?.let {
+                putExtra(SignUpCredentialsActivity.EMAIL_ARG, it.getString(SignUpCredentialsActivity.EMAIL_ARG, ""))
+                putExtra(SignUpCredentialsActivity.PASSWORD_ARG, it.getString(SignUpCredentialsActivity.PASSWORD_ARG, ""))
+            }
+        }
     }
 
     //================================================
@@ -71,23 +79,30 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     private val button by bindView<LoadingButton>(R.id.loyalty_associate_card_button)
     private val fidNumberInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_card_number)
     private val formValidator = FormValidator()
-
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
     private var datePickerDialog: DatePickerDialog? = null
-
     //================================================
     // Lifecycle
     //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
-        if (!LocalFeatureFlipping.isFeatureLsCardEnabled() && (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending())) {
-            injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this))
+        val emailExtra = intent.extras?.getString(SignUpCredentialsActivity.EMAIL_ARG, "")
+        emailExtra?.let {
+            if (it.isNotEmpty()) viewModel.newEmail = it
+        }
+        val passwordExtra = intent.extras?.getString(SignUpCredentialsActivity.PASSWORD_ARG, "")
+        passwordExtra?.let {
+            if (it.isNotEmpty()) viewModel.newPassword = it
+        }
+        val flowAccountCreationExtra = intent?.extras?.getBoolean(IS_FLOW_ACCOUNT_CREATION)
+        flowAccountCreationExtra?.let {
+            viewModel.flowType = LINKING(it)
+        } ?: kotlin.run {
+            viewModel.flowType = LINKING(false)
         }
         viewModel.shouldResetLoyaltyFlow = false
-        viewModel.flowType = LINKING
         super.onCreate(savedInstanceState)
 
         initFormFields()
@@ -125,7 +140,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     private fun attemptIdentification() {
         if (formValidator.validateForm()) {
-            compositeDisposable += viewModel.verifyLoyaltyCard()
+            compositeDisposable += viewModel.verifyLoyaltyCard(verifyCardStatus = true)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { button.post { button.startAnimation() } }
@@ -133,16 +148,19 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                     .subscribe(
                             {
                                 val isCardOperational = it.infos?.operational ?: false
-                                viewModel.flowType = if (isCardOperational) LINKING else ACTIVATION
                                 tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_succes))
+                                if (!isCardOperational) {
+                                    val flowAccountCreation = viewModel.flowType.withAccountCreation
+                                    viewModel.flowType = ACTIVATION(flowAccountCreation)
+                                    viewModel.lsCardPdvId = it.infos?.storeId
+                                }
                                 if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
-                                } else if (viewModel.flowType == ACTIVATION) {
-                                    viewModel.lsCardPdvId = it.infos?.storeId
-                                    goTo(LoyaltyStoreActivity.createIntent(this))
                                 } else {
-                                    goTo(LoyaltyTosActivity.createIntent(source = this))
+                                    goTo(LoyaltyStoreActivity.createIntent(this))
                                 }
+
+
                             },
                             { error ->
                                 tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_fail))

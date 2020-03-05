@@ -34,7 +34,7 @@ import kotlin.properties.Delegates
 class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity), SignInDialog.Callbacks {
 
     companion object {
-        const val EMAIL_EXTRAT = "email"
+        const val EMAIL_EXTRAT = "newEmail"
         fun createFirstStepIntent(source: Activity, email: String): Intent {
             return source.intentFor<EmailActivationActivity>().putExtra(EMAIL_EXTRAT, email)
         }

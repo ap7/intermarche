@@ -53,7 +53,7 @@ class SubmitSmsOptinAndPhoneInteractor(private val onlinePreferences: OnlinePref
         val accountId = onlinePreferences.getAuthProfile()?.accountId
                 ?: return Completable.error(IllegalStateException("An account should exist at that point !"))
 
-        return accountService.updateAccount(accountId, AccountRequestBuilder.createAccount {
+        return accountService.updateAccount(accountId, AccountRequestBuilder.createAccountRequest {
             this.cellPhone = cellPhone
             optins {
                 sms = true
@@ -88,7 +88,7 @@ class UpdateProfileInteractor(private val accountService: AccountService, privat
             return Completable.error(WarningOnLostLoyaltyException())
         }
 
-        AccountRequestBuilder.createAccount {
+        AccountRequestBuilder.createAccountRequest {
             this.gender = gender
             this.firstName = firstName
             this.lastName = lastName

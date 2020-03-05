@@ -6,7 +6,7 @@ import com.intermarche.moninter.data.network.account.management.OPTIN_MAIL
 import com.intermarche.moninter.data.network.account.management.OPTIN_PHONE
 import com.intermarche.moninter.data.network.account.management.OPTIN_SHARE
 import com.intermarche.moninter.data.network.account.management.OPTIN_SMS
-import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseJson.Companion.STATUS_CARD_OPERATIONAL
+import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseExtendedJson.Companion.STATUS_CARD_OPERATIONAL
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ClientIdentificationJson
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ClientIdentificationJsonLegacy
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.HeaderJsonLegacy
@@ -15,6 +15,7 @@ import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyReque
 import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CHECK
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.DateTimeException
 import org.threeten.bp.LocalDate
@@ -49,20 +50,33 @@ internal fun LocalDate.toJson(legacy: Boolean): String = format(if (legacy) BIRT
 private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 private val BIRTH_DATE_FORMATTER_LEGACY = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
-internal fun LoyaltyResponseJson.toLoyaltyState(featureLsCardEnabled: Boolean): LoyaltyState = LoyaltyState(
-        infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
-                                   visitsInProgress = visitsInProgress,
-                                   minVisitsForBonus = 4, // Don't trust the service !
-                                   balance = balance,
-                                   storeId = storeId,
-                                   dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                                   bonusSentence = bonusSentence,
-                                   balanceReset = getBalanceReset(),
-                                   operational = if (featureLsCardEnabled) cardStatus == STATUS_CARD_OPERATIONAL else true),
-        status = LoyaltyState.Status.OK
-)
+internal fun LoyaltyResponse.toLoyaltyState(featureLsCardEnabled: Boolean): LoyaltyState =
+        when (this) {
+            is LoyaltyResponseExtendedJson -> LoyaltyState(infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
+                                                                                      visitsInProgress = visitsInProgress,
+                                                                                      minVisitsForBonus = 4, // Don't trust the service !
+                                                                                      balance = balance,
+                                                                                      storeId = storeId,
+                                                                                      dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                                                                                      bonusSentence = bonusSentence,
+                                                                                      balanceReset = getBalanceReset(),
+                                                                                      operational = if (featureLsCardEnabled) cardStatus == STATUS_CARD_OPERATIONAL else true),
+                                                           status = LoyaltyState.Status.OK)
+            is LoyaltyResponseMinimumJson -> LoyaltyState(infos = LoyaltyState.Infos(
+                    loyaltyNumber = loyaltyNumber,
+                    storeId = storeId,
+                    operational = if (featureLsCardEnabled) cardStatus == STATUS_CARD_OPERATIONAL else true,
+                    balance = 0,
+                    dateTime = ZonedDateTime.now(),
+                    balanceReset = null,
+                    minVisitsForBonus = 4,
+                    visitsInProgress = 0,
+                    bonusSentence = null
+            ), status = CHECK)
+        }
 
-internal fun LoyaltyResponseJson.getBalanceReset(): LoyaltyState.BalanceReset? {
+
+internal fun LoyaltyResponseExtendedJson.getBalanceReset(): LoyaltyState.BalanceReset? {
     if (!isResetPeriod || resetBalance == null || resetBalanceMeasuredDate == null || resetEndDate == null) return null
 
     return try {
@@ -77,14 +91,14 @@ internal fun LoyaltyResponseJson.getBalanceReset(): LoyaltyState.BalanceReset? {
     }
 }
 
-internal fun LoyaltyResponseJson.ErrorJsonLegacy.toException() = when (code) {
+internal fun LoyaltyResponseExtendedJson.ErrorJsonLegacy.toException() = when (code) {
     1, 5, 9 -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
     3 -> LoyaltyException(LoyaltyException.Type.CANCELED)
     4 -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
     else -> Exception()
 }
 
-internal fun LoyaltyResponseJson.ErrorJson.toException() = when (code) {
+internal fun LoyaltyResponseExtendedJson.ErrorJson.toException() = when (code) {
     "CARD_INVALID" -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
     "CARD_OUTDATED" -> LoyaltyException(LoyaltyException.Type.CARD_OUTDATED)
     "CARD_RESILATED" -> LoyaltyException(LoyaltyException.Type.CANCELED)

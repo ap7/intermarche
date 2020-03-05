@@ -37,17 +37,17 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         val email = viewModel.getUserEmail()
         when (viewModel.flowType) {
 
-            FlowType.CREATION -> {
+            is FlowType.CREATION -> {
                 titleText = getString(R.string.loyalty_success_creation_title)
                 msgText = getString(R.string.loyalty_success_creation_msg, email)
                 btnText = getString(R.string.loyalty_success_button)
             }
-            FlowType.LINKING -> {
+            is FlowType.LINKING -> {
                 titleText = getString(R.string.loyalty_success_linking_title)
                 msgText = getString(R.string.loyalty_success_linking_msg)
                 btnText = getString(R.string.loyalty_success_button)
             }
-            FlowType.ACTIVATION -> {
+            is FlowType.ACTIVATION -> {
                 titleText = getString(R.string.loyalty_success_card_activation_title)
                 msgText = getString(R.string.loyalty_success_card_activation_message)
                 btnText = getString(R.string.loyalty_ls_success_button)

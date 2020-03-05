@@ -17,6 +17,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.ACTIVATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity.Companion.EXTRA_STORE
@@ -41,7 +42,17 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     companion object {
         private const val STORE_REQUEST_CODE = 1092
-        fun createIntent(source: Activity) = source.intentFor<LoyaltyStoreActivity>()
+        const val FLOW_ACCOUNT_CREATION_ARG = "flowAccountCreation"
+        fun createIntent(source: Activity, flowAccountCreation: Boolean? = null, credentialsBundle: Bundle? = null) = source.intentFor<LoyaltyStoreActivity>().apply {
+            flowAccountCreation?.let {
+                putExtra(FLOW_ACCOUNT_CREATION_ARG, flowAccountCreation)
+            }
+            credentialsBundle?.let {
+                putExtra(SignUpCredentialsActivity.EMAIL_ARG, it.getString(SignUpCredentialsActivity.EMAIL_ARG, ""))
+                putExtra(SignUpCredentialsActivity.PASSWORD_ARG, it.getString(SignUpCredentialsActivity.PASSWORD_ARG, ""))
+
+            }
+        }
     }
 
     private var lsStore: Store? = null
@@ -56,12 +67,25 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
-        if (!LocalFeatureFlipping.isFeatureLsCardEnabled() && (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending())) {
-            injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this))
+        val emailExtra = intent.extras?.getString(SignUpCredentialsActivity.EMAIL_ARG, "")
+        emailExtra?.let {
+            Timber.e("newEmail", emailExtra)
+
+            if (it.isNotEmpty()) viewModel.newEmail = it
         }
+        val passwordExtra = intent.extras?.getString(SignUpCredentialsActivity.PASSWORD_ARG, "")
+        passwordExtra?.let {
+            Timber.e("newPassword", passwordExtra)
+            if (it.isNotEmpty()) viewModel.newPassword = it
+        }
+
         viewModel.shouldResetLoyaltyFlow = false
-        viewModel.flowType = viewModel.lsCardPdvId?.let { ACTIVATION } ?: CREATION
+        val flowAccountCreationExtra = intent?.extras?.getBoolean(FLOW_ACCOUNT_CREATION_ARG)
+        flowAccountCreationExtra?.let { accountCreationFlow ->
+            viewModel.flowType = viewModel.lsCardPdvId?.let { ACTIVATION(accountCreationFlow) }
+                    ?: CREATION(accountCreationFlow)
+        }
+
         super.onCreate(savedInstanceState)
 
         storeChange.apply {
@@ -71,19 +95,25 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
         storeInfoViewManager = StoreInfoViewManager(rootView)
         nextButton.setOnClickListener {
-            if (viewModel.flowType == CREATION) goTo(LoyaltyFormActivity.createIntent(this)) else {
+            if (viewModel.flowType is CREATION) {
+                goTo(LoyaltyFormActivity.createIntent(this))
+            } else {
                 viewModel.observeStore()
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe({ localStore ->
                                        if (localStore.id != lsStore?.id) {
                                            showKeepOrChangeLoyaltyPdvDialog()
-                                       } else goTo(LoyaltyTosActivity.createIntent(this))
+                                       } else {
+                                           nextStep()
+                                       }
                                    }, {
                                        Timber.e(it)
                                        if (it is StoreStatusException) {
                                            handleStoreStatus(it.storeStatus)
-                                       } else goTo(LoyaltyTosActivity.createIntent(this))
+                                       } else {
+                                           nextStep()
+                                       }
                                    })
             }
         }
@@ -98,12 +128,20 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
             findViewById<TextView>(R.id.ls_dialog_body).text = getString(R.string.loyalty_store_change_dialog_body, lsStore?.fullStoreName).toHtmlSpanned()
             findViewById<Button>(R.id.keep_ls_loyalty_pdv_Button).setOnClickListener {
                 this.dismiss()
-                goTo(LoyaltyTosActivity.createIntent(this@LoyaltyStoreActivity))
+                nextStep()
             }
             findViewById<Button>(R.id.change_ls_loyalty_pdv_Button).setOnClickListener {
                 this.dismiss()
                 goTo(StoreLocatorActivity.createIntent(this@LoyaltyStoreActivity, StoreType.LOYALTY), STORE_REQUEST_CODE)
             }
+        }
+    }
+
+    private fun nextStep() {
+        if (viewModel.flowType.withAccountCreation) {
+            goTo(LoyaltyFormActivity.createIntent(this))
+        } else {
+            goTo(LoyaltyTosActivity.createIntent(this))
         }
     }
 
@@ -114,11 +152,13 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == Activity.RESULT_OK && viewModel.flowType == ACTIVATION) {
+        if (resultCode == Activity.RESULT_OK) {
             val chosenStore = data?.getParcelableExtra<Store>(EXTRA_STORE)
             chosenStore?.let {
-                lsStore = it
-                viewModel.lsCardPdvId = it.id
+                if (viewModel.flowType is ACTIVATION) {
+                    lsStore = it
+                    viewModel.lsCardPdvId = it.id
+                }
                 showStore(it)
             }
         }
@@ -132,7 +172,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     private fun manageLoyaltyStore() {
         disposable += viewModel.observeLoyaltyStore()
                 .flatMap { localStore ->
-                    if (viewModel.flowType == ACTIVATION) {
+                    if (viewModel.flowType is ACTIVATION) {
                         viewModel.lsCardPdvId?.let { lsCardId ->
                             if (localStore.id != lsCardId) {
                                 return@flatMap viewModel.getStoreInfos(storeId = lsCardId)
@@ -160,9 +200,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     private fun handleStoreError(throwable: Throwable) {
         // TODO handle properly : ask user to choose a store
         if (throwable is ShouldPassToTosActivityException) {
-            goTo(LoyaltyTosActivity.createIntent(this))
-            finish()
-            return
+            nextStep()
         }
         displaySnackbar(throwable.toCommonErrorStringRes(), Snackbar.LENGTH_LONG)
     }

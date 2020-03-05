@@ -190,7 +190,7 @@ class NetworkLoyaltyRepositoryTest {
                 cache = cache,
                 isFeatureLsCardEnabled = false,
                 localPreferences = localPreferences)
-        val response = LoyaltyResponseJson(
+        val response = LoyaltyResponseExtendedJson(
                 loyaltyNumber = "loyaltyNumber",
                 visitsInProgress = 1,
                 minVisitsForBonus = 1,
@@ -237,7 +237,7 @@ class NetworkLoyaltyRepositoryTest {
                 isFeatureLsCardEnabled = false,
                 localPreferences = localPreferences
         )
-        val response = LoyaltyResponseJson(
+        val response = LoyaltyResponseExtendedJson(
                 loyaltyNumber = "loyaltyNumber",
                 visitsInProgress = 1,
                 minVisitsForBonus = 1,
@@ -280,7 +280,7 @@ class NetworkLoyaltyRepositoryTest {
                 cache = cache,
                 isFeatureLsCardEnabled = false,
                 localPreferences = localPreferences)
-        val response = LoyaltyResponseJson(
+        val response = LoyaltyResponseExtendedJson(
                 loyaltyNumber = "loyaltyNumber",
                 visitsInProgress = 1,
                 minVisitsForBonus = 1,
@@ -323,7 +323,7 @@ class NetworkLoyaltyRepositoryTest {
                 cache = cache,
                 isFeatureLsCardEnabled = false,
                 localPreferences = localPreferences)
-        val response = LoyaltyResponseJson(
+        val response = LoyaltyResponseExtendedJson(
                 loyaltyNumber = "loyaltyNumber",
                 visitsInProgress = 1,
                 minVisitsForBonus = 1,
@@ -386,7 +386,7 @@ class NetworkLoyaltyRepositoryTest {
     fun should_not_refer_to_cache_when_data_is_in_cache_but_forceLoad() {
         // Given
         val loyaltyApi = mock<LoyaltyApi>()
-        val response = LoyaltyResponseJson(
+        val response = LoyaltyResponseExtendedJson(
                 loyaltyNumber = "loyaltyNumber",
                 visitsInProgress = 1,
                 minVisitsForBonus = 1,
@@ -407,7 +407,7 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, mock(), accountService, cache, false, localPreferences)
 
         // When
-        val test = loyaltyRepository.getLoyaltyInfos("1234567890123456789", "Firstname", "Lastname", forceLoad = true).test()
+        val test = loyaltyRepository.getLoyaltyInfos("1234567890123456789", "Firstname", "Lastname", forceLoad = true,verifyCardStatus = false).test()
 
         // Then
         test.assertValueCount(1)

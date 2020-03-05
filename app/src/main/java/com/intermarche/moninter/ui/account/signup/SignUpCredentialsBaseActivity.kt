@@ -46,6 +46,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     companion object {
         private const val SIGN_IN_REQUEST_CODE = 1001
         const val REQUEST_SIGN_IN_TYPE = 1111
+        const val ARG_FROM_LOYALTY = "arg_from_loyalty"
+
 
         @JvmField
         val ARG_IS_FIRST_STARTUP = "arg-is-first-startup"
@@ -71,6 +73,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     @Inject
     override lateinit var viewModel: SignUpViewModel
     protected var isFirstStartup = false
+    protected var isFromLoyalty = false
 
     //================================================
     // Lifecycle
@@ -82,6 +85,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         super.onCreate(savedInstanceState)
 
         isFirstStartup = intent.getBooleanExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
+        isFromLoyalty = intent.getBooleanExtra(ARG_FROM_LOYALTY, false)
 
         // Check if this is root activity to display or not back in toolbar
         supportActionBar?.setDisplayHomeAsUpEnabled(!isTaskRoot)

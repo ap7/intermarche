@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.Context
+import android.os.Bundle
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
@@ -12,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
@@ -27,6 +29,7 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -49,8 +52,9 @@ class LoyaltyViewModelFactory(private val loyaltyRepository: LoyaltyRepository,
                               private val accountService: AccountService,
                               private val storeRepository: StoreRepository,
                               private val getUserVouchersInteractor: GetUserVouchersInteractor,
-                              private val localPreferences: LocalPreferences) {
-    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences)
+                              private val localPreferences: LocalPreferences,
+                              private val userSession: UserSession) {
+    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession)
 }
 
 
@@ -59,7 +63,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                        private val accountService: AccountService,
                        private val storeRepository: StoreRepository,
                        getUserVouchersInteractor: GetUserVouchersInteractor,
-                       private val localPreferences: LocalPreferences) : ViewModel(), LifecycleObserver {
+                       private val localPreferences: LocalPreferences,
+                       private val userSession: UserSession) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -92,6 +97,9 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private var fullScreenWasShown = false
 
+    var cardAssociationRequestNotAuth: Boolean? = null
+    var cardCreationRequestNotAuth: Boolean? = null
+    var autoRefresh = true
     fun onShowAdvantages() {
         listener?.onShowAdvantages()
     }
@@ -111,14 +119,19 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     interface Listener {
         fun onShowAdvantages()
-        fun onLinkLoyalty()
-        fun onCreateLoyalty()
+        fun onLinkLoyalty(flowAccountCreation: Boolean = false, credentialsBundle: Bundle? = null)
+        fun onCreateLoyalty(credentialsBundle: Bundle? = null, flowAccountCreation: Boolean = false)
         fun onGotoStoreSummary(store: Store)
         fun onShowFullScreenCard()
         fun onDataChanged(hasData: Boolean)
         fun onGotoVouchers(showLoadedVouchers: Boolean, isPressOnZone: Boolean)
+        fun showAuthenticateOrSigintUp()
+        fun showCreationLoyaltyFlow()
     }
 
+    fun isUserSignIn(): Boolean {
+        return userSession.isSignedIn()
+    }
     /* *********************************************
      * Show / Hide card
      * *********************************************/
@@ -137,14 +150,27 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     private val compositeDisposable = CompositeDisposable()
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun refresh() = refreshData(force = true)
+    fun refresh() {
+        if (autoRefresh) {
+            refreshData(force = userSession.isSignedIn())
+        } else {
+            autoRefresh = true
+            cardCreationRequestNotAuth = false
+            cardAssociationRequestNotAuth = false
+        }
+    }
 
     fun refreshData(force: Boolean) {
 
-        if (localPreferences.isLSUpdateRequested()){
+        if (localPreferences.isLSUpdateRequested()) {
             setWaitingActivation()
             return
         }
+        if (!userSession.isSignedIn() && LocalFeatureFlipping.isFeatureLsCardEnabled()) {
+            manageNoLoyalty()
+            return
+        }
+
 
         val localAccount = userProfile.getAccount()
         val accountId = userProfile.getAuthProfile()?.accountId
@@ -167,7 +193,19 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                when {
                                    account.isPro -> managePro()
                                    account.isLoyaltyPending -> manageLoyaltyPending(account)
-                                   loyaltyCard == null -> manageNoLoyalty()
+                                   loyaltyCard == null -> {
+                                       when {
+                                           cardCreationRequestNotAuth == true -> {
+                                               listener?.onCreateLoyalty()
+                                               cardCreationRequestNotAuth = null
+                                           }
+                                           cardAssociationRequestNotAuth == true -> {
+                                               listener?.onLinkLoyalty()
+                                               cardAssociationRequestNotAuth = null
+                                           }
+                                           else -> manageNoLoyalty()
+                                       }
+                                   }
                                    else -> manageLoyalty(account, loyaltyCard, force)
                                }
                            },
@@ -192,6 +230,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     /* *********************************************
      * Base cases
      * *********************************************/
+
 
     private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard, force: Boolean) {
         localAccount = account
@@ -358,11 +397,30 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                         ActionViewModel(
                                 actionRes = R.string.loyalty_cta_create_card,
                                 isPrimary = true,
-                                onClick = { listener?.onCreateLoyalty() }),
+                                onClick = {
+                                    if (userSession.isSignedIn()) {
+                                        listener?.onCreateLoyalty()
+                                    } else {
+                                        cardCreationRequestNotAuth = true
+                                        cardAssociationRequestNotAuth = false
+                                        listener?.showAuthenticateOrSigintUp()
+                                        autoRefresh = false
+                                    }
+                                }),
                         ActionViewModel(
                                 actionRes = R.string.loyalty_setup_linking_cta,
                                 isPrimary = false,
-                                onClick = { listener?.onLinkLoyalty() }
+                                onClick = {
+                                    if (userSession.isSignedIn()) {
+                                        listener?.onLinkLoyalty()
+                                    } else {
+                                        cardAssociationRequestNotAuth = true
+                                        cardCreationRequestNotAuth = false
+                                        listener?.showAuthenticateOrSigintUp()
+                                        autoRefresh = false
+
+                                    }
+                                }
                         )
                 )
         ))
@@ -411,11 +469,12 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     fun setWaitingActivation() {
         emptyState.set(EmptyStateViewModel(titleRes = R.string.loyalty_state_waiting_association_title,
-                imageRes = R.drawable.img_loyalty,
-                infoRes = R.string.loyalty_state_waiting_association_message))
+                                           imageRes = R.drawable.img_loyalty,
+                                           infoRes = R.string.loyalty_state_waiting_association_message))
         hasData.set(false)
         isLoading.set(false)
     }
+
 
 }
 

@@ -16,7 +16,7 @@ abstract class SignUpSuccessBaseActivity(private val signUpMessageRes: Int, priv
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         findViewById<TextView>(R.id.signup_success_body).apply {
-            text = getString(R.string.signup_success_body, intent.getStringExtra("newEmail"))
+            text = getString(R.string.signup_success_body, intent.getStringExtra("email"))
         }
 
         findViewById<TextView>(R.id.sign_up_success_message).setText(signUpMessageRes)

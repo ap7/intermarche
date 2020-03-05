@@ -91,11 +91,8 @@ fun flagShipAutoBind(recycler: RecyclerView,
 }
 
 private fun sameLayoutManger(new: LayoutManager, old: LayoutManager?): Boolean {
-    return when (old) {
-        is GridLayoutManager -> new is GridLayoutManager
-        else -> {
-            new !is GridLayoutManager
-        }
+    return if (old == null) true else {
+        old::class == new::class
     }
 }
 

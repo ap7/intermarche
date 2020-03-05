@@ -41,7 +41,7 @@ class ShoppingCartSynchronizeResponseJson {
 
         data class MetaDataJson(
                 @SerializedName("valid") val valid: List<String>? = emptyList(),
-                @SerializedName("conflict") val invalid: CheckoutConflictsJson
+                @SerializedName("invalid") val invalid: CheckoutConflictsJson
         )
 
         data class CheckoutConflictsJson(

@@ -63,6 +63,7 @@ import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
+import com.intermarche.moninter.data.network.home.RemoteHomeRowRepoImpl
 import com.intermarche.moninter.data.network.home.TGTGRepositoryImpl
 import com.intermarche.moninter.data.network.home.TGTGRepositoryImplLegacy
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
@@ -124,6 +125,7 @@ import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.sav.SavTheme
@@ -643,4 +645,8 @@ class DataModule {
     @Provides
     @Singleton
     fun provideLuckyCartRepository(luckCartApi: LuckyCartApi,luckyCartGameApi: LuckyCartGameApi, onlinePreferences: OnlinePreferences): LuckyCartRepository = LuckyCartRepositoryImpl(luckCartApi, luckyCartGameApi, onlinePreferences)
+
+    @Provides
+    @Singleton
+    fun provideHomeRowRemote(remoteConfigApi: RemoteConfigApi): RemoteHomeRowRepo = RemoteHomeRowRepoImpl(remoteConfigApi)
 }

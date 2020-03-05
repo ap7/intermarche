@@ -105,5 +105,9 @@
 		<item android:id="@+id/feature_itm_migration"
 			android:checkable="true"
 			android:title="@string/feature_itm_connect_migration" />
+
+		<item android:id="@+id/feature_home_edito"
+			android:checkable="true"
+			android:title="@string/feature_home_edito_remote" />
 	</group>
 </menu>

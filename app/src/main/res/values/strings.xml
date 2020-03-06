@@ -389,7 +389,7 @@
     <string name="loyalty_delete_action">Dissocier la carte</string>
     <string name="loyalty_delete_title">Dissocier la carte</string>
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
-    <string name="loyalty_cta_create_card">Créer ma carte</string>
+    <string name="loyalty_cta_create_card">Pas encore de carte ?</string>
     <string name="loyalty_form_create_cta">Créer ma carte</string>
     <string name="loyalty_form_error_card_format">Veuillez saisir 19 chiffres</string>
     <string name="loyalty_form_link_cta">Associer ma carte</string>
@@ -415,7 +415,7 @@
     <string name="loyalty_pro_not_available_explanation">Mais avec votre compte professionnel, profitez de toutes les promotions du moment.</string>
     <string name="loyalty_setup_linking_cta">J\'ai déja une carte</string>
     <string name="loyalty_setup_text">Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.</string>
-    <string name="loyalty_setup_title">Par ici les avantages fidélité\u00a0!</string>
+    <string name="loyalty_setup_title">A vous les avantages fidélité\u00a0!</string>
     <string name="loyalty_signup_desc">Avant de créer ou d\'associer votre carte de fidélité, vous devez vous enregistrer. À vous les avantages Intermarché.</string>
     <string name="loyalty_signin_desc">Connectez-vous à votre compte pour accéder à votre espace fidélité, associer ou créer une carte.</string>
     <string name="loyalty_store_button">@string/next</string>
@@ -433,7 +433,7 @@
     <string name="loyalty_success_title">Félicitations</string>
     <string name="loyalty_success_card_activation_title">C’est tout bon !</string>
     <string name="loyalty_success_card_activation_message">Votre carte de fidélité a bien été activée.\nL\'association de votre carte de fidélité à votre compte digital peut prendre quelques minutes. Rendez-vous dans votre espace fidélité pour plus d\'informations. </string>
-    <string name="loyalty_title">Ma carte fidélité</string>
+    <string name="loyalty_title">Ma carte de fidélité</string>
     <string name="loyalty_tos_accept_button">J\'accepte</string>
     <string name="loyalty_tos_msg">En cliquant sur ce bouton, j\'accepte les CGU et je crée ma carte</string>
     <string name="loyalty_tos_title">Conditions générales d\'utilisation</string>
@@ -444,7 +444,7 @@
     <string name="loyalty_rotate_phone_description"><![CDATA[<font face="Open Sans"><b>Astuce :</b> Pour afficher votre carte fidélité, basculez votre mobile ou cliquez sur l’image.</font>]]></string>
 
     <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>
-    <string name="loyalty_state_waiting_association_message"></string>
+    <string name="loyalty_state_waiting_association_message">Nous sommes en train d\’associer votre carte de fidélité à votre compte Intermarché. Cette opération peut prendre quelques minutes.</string>
 
     <string name="menu_action_sopping_cart">Panier</string>
 

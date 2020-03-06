@@ -14,6 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
+        android:gravity="center"
 		android:background="@color/white"
         android:padding="@dimen/value_24dp">
 
@@ -22,9 +23,9 @@
             textRes="@{model.titleRes}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_16dp"
-            android:drawablePadding="@dimen/value_24dp"
             android:textAlignment="center"
+            android:layout_weight="0.3"
+            android:gravity="center"
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
             tools:drawableTop="@drawable/img_warning_connect"
             tools:text="État vide : pas de données"/>
@@ -35,7 +36,8 @@
             visible="@{model.infoRes != null}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
+            android:gravity="center"
+            android:layout_weight="0.3"
             android:textAlignment="center"
             tools:text="Il n'y a pas de données pour le moment."/>
 
@@ -43,6 +45,8 @@
             autobind="@{model.actions}"
             visible="{!model.actions.isEmpty()}"
             android:layout_width="match_parent"
+            android:gravity="center"
+            android:layout_weight="0.3"
             android:layout_height="wrap_content"
             android:orientation="vertical"/>
 

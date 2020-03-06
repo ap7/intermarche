@@ -48,7 +48,7 @@
                     <include android:id="@+id/loyalty_section_empty_state"
                         layout="@layout/commons_empty_state"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/loyalty_card"

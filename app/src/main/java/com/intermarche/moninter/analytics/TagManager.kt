@@ -63,14 +63,14 @@ class TagManager(private val tagLooper: TagLooper,
                  private val contentSquareTagManager: ContentSquareTagManager,
                  private val isDynatraceEnabled: Boolean,
                  private val fireBaseTagManager: FireBaseTagManager,
-                 private val tagContext: TagContext) : UpdateUserPropertiesListener {
+                 val tagContext: TagContext) : UpdateUserPropertiesListener {
 
 
     init {
         tagContext.updateUserPropertiesListener = this
     }
 
-    fun initDataLayer(){
+    fun initDataLayer() {
         tagContext.getDataLayer()
     }
 

@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.account.management.discount
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager

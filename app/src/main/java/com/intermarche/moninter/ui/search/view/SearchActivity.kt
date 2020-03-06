@@ -29,9 +29,9 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.ButterflyViewModel
-import com.intermarche.moninter.ui.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -170,6 +170,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
+                tagContext.updateSearchKeyword(text)
                 tagContext.updateListName(text)
                 if (::eventTechnicalName.isInitialized) {
                     tagManager.tagEvent(this@SearchActivity, eventTechnicalName, eventLabel = text)
@@ -408,6 +409,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onRestoreInstanceState(savedInstanceState: Bundle) {
         super.onRestoreInstanceState(savedInstanceState)
         searchViewManager.onRestoreInstanceState(savedInstanceState)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        tagContext.updateSearchKeyword(null)
+        tagContext.updateSearchResult(null, null)
     }
 
     override fun onBackPressed() {

@@ -3,13 +3,10 @@ package com.intermarche.moninter.data.network.datalayer
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Single
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.schedulers.Schedulers
-import timber.log.Timber
 
 class ImpDataLayerRepository(private val dataLayerApi: DataLayerApi, private val onlinePreferences: OnlinePreferences, private val userStoresManager: UserStoresManager) : DataLayerRepository {
     override fun getDataLayer(): Single<DataLayer> {
@@ -17,11 +14,13 @@ class ImpDataLayerRepository(private val dataLayerApi: DataLayerApi, private val
                 .flatMap { store ->
                     dataLayerApi.getDataLayerUser(pdvId = store.id, userId = onlinePreferences.getAuthProfile()?.accountId)
                             .map {
-                                it.toDomain()
+                                it.toDomain(store)
                             }
                             .onErrorReturn {
                                 return@onErrorReturn DataLayer(
+                                        storeName = store.fullStoreName,
                                         storeIdITM = store.id,
+                                        storeItmRegion = store.geoIdentity?.region,
                                         storePostalcode = store.address.postCode,
                                         storeVocation = store.modelLabel,
                                         storeOrderServices = store.services.map { it.serviceName }.joinToString("::"),
@@ -32,10 +31,6 @@ class ImpDataLayerRepository(private val dataLayerApi: DataLayerApi, private val
                                         userCardHolder = if (onlinePreferences.getAccount()?.loyaltyCard != null) 1 else 0)
                             }
                 }
-
-                .subscribeOn(Schedulers.io())
-
-                .observeOn(AndroidSchedulers.mainThread())
     }
 
 }

@@ -3,10 +3,10 @@ package com.intermarche.moninter.ui.shared.views
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.core.longAddress
 import com.intermarche.moninter.core.postCodeCity
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.store.formatStoreAccessModeIcon
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.unsafeLazy

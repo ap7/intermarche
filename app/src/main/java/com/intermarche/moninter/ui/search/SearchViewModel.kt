@@ -69,7 +69,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                             }.toObservable()
                                     .subscribeOn(ItmSchedulers.io())
                                     .map {
-                                        tagContext.updateSearchResult(totalPageNumber = it.totalPageCount, totalResult = it.totalCount)
+                                        tagContext.updateSearchResult(totalPageNumber = it.lastPageIndex, totalResult = it.totalCount)
                                         lastResults.addPage(it, exceptionReporter)
                                     }
                                     .doOnNext { productList -> lastResults = productList }

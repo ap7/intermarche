@@ -80,7 +80,7 @@
         android:id="@+id/cart_item_product_quality_picto"
         style="@style/productCellQualityPictoStyle"
         android:contentDescription="@null"
-        app:layout_constraintBottom_toTopOf="@id/cart_item_volume"
+        app:layout_constraintTop_toTopOf="@id/cart_item_image"
         app:layout_constraintStart_toStartOf="@id/cart_item_image"/>
 
     <TextView

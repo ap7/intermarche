@@ -209,6 +209,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[STORE_MINIMUM_ORDER_VALUES_KEY] = dataLayer.storeMinimumOrderValues
         screensVariables[STORE_POSTALCODE_KEY] = pdvZipCode
         screensVariables[STORE_ID_NTF_KEY] = dataLayer.storeIdNTF
+        screensVariables[STORE_ONLINE_PAYMENT_SERVICES_KEY] = dataLayer.storeOnlinePaymentServices
         userProperties[USER_LOGIN_KEY] = dataLayer.userLogin
         userProperties[USER_ID_KEY] = dataLayer.userId
         userProperties[USER_ID_WEB_KEY] = dataLayer.userIdWeb

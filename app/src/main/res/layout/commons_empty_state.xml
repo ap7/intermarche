@@ -18,17 +18,25 @@
 		android:background="@color/white"
         android:padding="@dimen/value_24dp">
 
-        <TextView
-            drawableTopRes="@{model.imageRes}"
-            textRes="@{model.titleRes}"
-            android:layout_width="match_parent"
+        <FrameLayout android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAlignment="center"
-            android:layout_weight="0.3"
-            android:gravity="center"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            tools:drawableTop="@drawable/img_warning_connect"
-            tools:text="État vide : pas de données"/>
+            android:orientation="vertical"
+            android:layout_weight="0.3">
+
+
+            <TextView drawableTopRes="@{model.imageRes}"
+                textRes="@{model.titleRes}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_gravity="center"
+                android:textAlignment="center"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:drawablePadding="@dimen/value_16dp"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                tools:drawableTop="@drawable/img_warning_connect"
+                tools:text="État vide : pas de données" />
+        </FrameLayout>
 
         <TextView
             textArgs="@{model.infoArgs}"
@@ -37,6 +45,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:layout_weight="0.3"
             android:textAlignment="center"
             tools:text="Il n'y a pas de données pour le moment."/>

@@ -465,7 +465,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                    }
                                })
         } else {
-            placeholderParallax.setImageResource(R.drawable.shape_bg_home_toolbar)
+            placeholderParallax.setImageResource(R.drawable.ic_home_background_image)
         }
     }
 

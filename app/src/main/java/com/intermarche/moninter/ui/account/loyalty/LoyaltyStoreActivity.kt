@@ -137,11 +137,14 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         }
     }
 
-    private fun nextStep() {
+    private fun nextStep(isOnError: Boolean = false) {
         if (viewModel.flowType.withAccountCreation) {
             goTo(LoyaltyFormActivity.createIntent(this))
         } else {
             goTo(LoyaltyTosActivity.createIntent(this))
+        }
+        if (isOnError) {
+            finish()
         }
     }
 
@@ -198,9 +201,8 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     }
 
     private fun handleStoreError(throwable: Throwable) {
-        // TODO handle properly : ask user to choose a store
         if (throwable is ShouldPassToTosActivityException) {
-            nextStep()
+            nextStep(true)
         }
         displaySnackbar(throwable.toCommonErrorStringRes(), Snackbar.LENGTH_LONG)
     }

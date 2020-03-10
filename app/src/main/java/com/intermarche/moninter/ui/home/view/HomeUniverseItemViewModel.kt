@@ -7,7 +7,6 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.shop.Gallery
-import com.intermarche.moninter.ui.product.universes.view.localImageResId
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.request.RequestOptions

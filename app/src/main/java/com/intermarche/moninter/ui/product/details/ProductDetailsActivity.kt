@@ -270,6 +270,7 @@ class ProductDetailsActivity : BaseActivity(
 
     override fun onAddToShoppingListClick(product: Product) {
         tagManager.sendAddToCartECom(product, this, 1, 0, form = SHOPPING_LIST)
+        tagManager.sendAddToSHoppingListInteractionEvent(this, product.idProduit)
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }
 

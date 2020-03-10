@@ -6498,7 +6498,7 @@
           },
           {
             "key": "event_label",
-            "value": "%id_pdv%::%distance(m)%"
+            "value": "%id_pdv%::%distance%"
           },
           {
             "key": "event_screen",
@@ -6547,6 +6547,30 @@
           {
             "key": "event_label",
             "value": "%store_id_itm%::%store_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cart_replace_product",
+      "value": {
+        "name": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "checkout"
+          },
+          {
+            "key": "event_action",
+            "value": "remplacement produits"
+          },
+          {
+            "key": "event_label",
+            "value": "%product_id%"
           },
           {
             "key": "event_screen",

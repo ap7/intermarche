@@ -13,6 +13,7 @@
     <string name="interaction_create_account_activate">interaction_create_account_activate</string>
     <string name="interaction_search_product_history">interaction_search_product_history</string>
     <string name="interaction_signin_logout">interaction_signin_logout</string>
+    <string name="interaction_signin_sign_in">interaction_signin_log</string>
     <string name="interaction_delete_account">interaction_delete_account</string>
     <string name="interaction_loyalty_create_validate">interaction_loyalty_create_validate</string>
     <string name="interaction_loyalty_unlink_validate">interaction_loyalty_unlink_validate</string>
@@ -31,4 +32,10 @@
     <string name="interaction_seller_mkp">interaction_seller_mkp</string>
     <string name="interaction_advantages_expired_event_label">avantages expires</string>
     <string name="interaction_shelfs_closed_event_label">rayon trad ferme</string>
+    <string name="interaction_search_scan_product">interaction_search_scan_product</string>
+    <string name="produt_add_to_list">produt_add_to_list</string>
+    <string name="interaction_check_jackpot">interaction_check_jackpot</string>
+    <string name="interaction_store_locator_geolocate">interaction_store_locator_geolocate</string>
+    <string name="interaction_store_locator_search">interaction_store_locator_search</string>
+    <string name="interaction_cart_replace_product">interaction_cart_replace_product</string>
 </resources>

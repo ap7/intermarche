@@ -214,6 +214,9 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
 
     override fun onAddToShoppingListClick(product: Product) {
+        requireActivity().let {
+            tagManager.sendAddToSHoppingListInteractionEvent(it, product.idProduit)
+        }
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)
     }
 

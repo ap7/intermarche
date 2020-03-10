@@ -218,6 +218,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 override fun onQuerySubmit(query: PlaceQuery): Boolean {
                     clearFocus()
                     tagManager.sendStoreSelector()
+                    tagManager.tagEvent(context = this@StoreLocatorActivity, appellant = getString(R.string.interaction_store_locator_search), eventLabel = query.fullText)
                     return viewModel.newPlaceQuery(query)
                 }
 
@@ -289,6 +290,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             R.id.store_locator_menu_item_my_location -> {
                 searchLayoutManager.clearFocus()
                 if (locationPermissionGranted) {
+                    //Interaction tag
+                    storeListLayoutManager.storeAdapter.data?.map { it.store }?.firstOrNull()?.let {
+                        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_store_locator_geolocate), eventLabel = "${it.id}::${it.distance}") }
+
                     compositeDisposable += viewModel.observeLastKnownLocation().subscribe({ location ->
                                                                                               if (storeListLayoutManager.isStoreSelected) {
                                                                                                   storeListLayoutManager.deselectStore()

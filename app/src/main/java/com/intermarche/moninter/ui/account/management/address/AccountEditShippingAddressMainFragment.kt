@@ -133,6 +133,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
 
     private fun notRestrictedStoreAutoComplete(): Disposable {
         return viewModel.observePlaceQuerysResutl()
+                .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
                     autoCompleteAddressAdapter.clear()

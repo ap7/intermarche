@@ -86,6 +86,7 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         }
 
         compositeDisposable += viewModel.observePlaceQuerysResutl()
+                .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
                     autoCompleteAddressAdapter.clear()

@@ -47,9 +47,8 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
         return locationSource.observeCurrentLocation()
     }
 
-    fun observeAutoCompletePlaceResult(scheduler: Scheduler = ItmSchedulers.io(), withAddressFilter: Boolean = true): Observable<List<AutocompletePrediction>> {
+    fun observeAutoCompletePlaceResult(withAddressFilter: Boolean = true): Observable<List<AutocompletePrediction>> {
         return autocompleteQueryRelay
-                .observeOn(scheduler)
                 .filter {
                     it.isNotEmpty()
                 }
@@ -58,22 +57,21 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                                         .defaultIfEmpty(DEFAULT_BOUNDARIES)
                                         .toObservable(),
                                 BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
-                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds, countryAutoCompleteFilter, withAddressFilter).toObservable() }
+                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds, countryAutoCompleteFilter, withAddressFilter) }
     }
 
-    fun observeAutoCompletePlaceResultRestrictedByCity(scheduler: Scheduler = ItmSchedulers.io(), latLonBounds: LatLonBounds): Observable<List<AutocompletePrediction>> {
+    fun observeAutoCompletePlaceResultRestrictedByCity(latLonBounds: LatLonBounds): Observable<List<AutocompletePrediction>> {
         return autocompleteQueryRelay
-                .observeOn(scheduler)
                 .filter {
                     it.isNotEmpty()
                 }
                 .switchMap {
-                    placeSearch.autocompleteSingle(it, latLonBounds, countryAutoCompleteFilter).toObservable()
+                    placeSearch.autocompleteSingle(it, latLonBounds, countryAutoCompleteFilter)
                 }
     }
 
-    fun observePlaceQuerysResutl(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceQuery> {
-        return observeAutoCompletePlaceResult(scheduler)
+    fun observePlaceQuerysResutl(): Observable<PlaceQuery> {
+        return observeAutoCompletePlaceResult()
                 .flatMap {
                     Observable.fromIterable(it)
                 }

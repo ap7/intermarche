@@ -11,6 +11,7 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.TextAppearanceSpan
 import com.intermarche.moninter.R
+import java.util.regex.Pattern
 
 fun CharSequence.toSpannable(): Spannable = SpannableString(this)
 fun Spannable.withColor(color: Int) = this.apply { setSpan(ForegroundColorSpan(color)) }
@@ -29,4 +30,8 @@ fun String.toOriginFormat(context: Context): String = if (this.split(' ').size =
     context.resources.getString(R.string.product_cell_origine, "\n", this.toUpperCase())
 } else {
     context.resources.getString(R.string.product_cell_origine, " ", this.toUpperCase())
+}
+
+fun String.containsHtml(): Boolean {
+    return Pattern.compile("<a\\s.*?<\\/a>").matcher(this).find()
 }

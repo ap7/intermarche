@@ -13,6 +13,8 @@ import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
+import com.intermarche.moninter.ui.setTextUrlSpan
+import com.intermarche.moninter.utils.android.containsHtml
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.getColorCompat
@@ -28,26 +30,29 @@ fun setBold(view: TextView, bold: Boolean) {
 fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlural: Boolean?) {
     val stringRes = stringRes ?: 0
     val isPlural = isPlural ?: false
-    if (stringRes == 0) {
-        view.text = ""
+    val text = if (stringRes == 0) {
+        ""
     } else {
         if (args == null) {
             if (isPlural) {
-                view.text = view.context.resources.getQuantityString(stringRes, 0)
+                view.context.resources.getQuantityString(stringRes, 0)
             } else {
-                view.setText(stringRes)
+                view.context.resources.getString(stringRes)
             }
         } else {
             if (isPlural) {
                 val getQuantity: Int = args[0] as Int
-                view.text = view.context.resources.getQuantityString(stringRes, getQuantity, *args)
+                view.context.resources.getQuantityString(stringRes, getQuantity, *args)
 
             } else {
-                view.text = view.context.getString(stringRes, *args)
+                view.context.getString(stringRes, *args)
             }
         }
     }
+
+    if (text.containsHtml()) view.setTextUrlSpan(text) else view.text = text
 }
+
 
 @BindingAdapter("numericText")
 fun setNumericText(view: TextView, number: Number?) {

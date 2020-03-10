@@ -107,9 +107,7 @@ private class ProspectusViewManager(val view: View,
         if (view is GATagConstraintLayout) {
             view.eventLabel = uiHomeProspectus.name
         }
-        thumbnailView.post {
-            Glide.with(thumbnailView.context).load(uiHomeProspectus.thumbnailUrl).apply(RequestOptions().override(thumbnailView.width, thumbnailView.height)).into(thumbnailView)
-        }
+        Glide.with(thumbnailView.context).load(uiHomeProspectus.thumbnailUrl).into(thumbnailView)
         validityView.text = uiHomeProspectus.validity
         nameView.text = uiHomeProspectus.name
         if (view is GATagConstraintLayout) {

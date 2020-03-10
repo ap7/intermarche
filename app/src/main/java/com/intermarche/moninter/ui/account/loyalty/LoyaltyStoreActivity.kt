@@ -137,13 +137,13 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         }
     }
 
-    private fun nextStep(isOnError: Boolean = false) {
+    private fun nextStep(needFinish: Boolean = false) {
         if (viewModel.flowType.withAccountCreation) {
             goTo(LoyaltyFormActivity.createIntent(this))
         } else {
             goTo(LoyaltyTosActivity.createIntent(this))
         }
-        if (isOnError) {
+        if (needFinish) {
             finish()
         }
     }

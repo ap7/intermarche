@@ -35,7 +35,7 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         val msgText: String
         val btnText: String
         val email = viewModel.getUserEmail()
-        when (viewModel.flowType) {
+        when (val flowType = viewModel.flowType) {
 
             is FlowType.CREATION -> {
                 titleText = getString(R.string.loyalty_success_creation_title)
@@ -47,16 +47,16 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
                 msgText = getString(R.string.loyalty_success_linking_msg)
                 btnText = getString(R.string.loyalty_success_button)
             }
-            is FlowType.ACTIVATION -> {
+            is FlowType.LS_CARD_FLOW -> {
                 titleText = getString(R.string.loyalty_success_card_activation_title)
-                msgText = getString(R.string.loyalty_success_card_activation_message)
-                btnText = getString(R.string.loyalty_ls_success_button)
-                image.setImageResource(R.drawable.ic_ls_waiting_association)
+                msgText = getString(if (flowType.isActivationOnly) R.string.loyalty_success_card_activation_message else R.string.loyalty_success_card_attach_message)
+                btnText = getString(if (flowType.isActivationOnly) R.string.loyalty_ls_activation_success_button else R.string.loyalty_ls_attach_success_button)
+                if (!flowType.isActivationOnly) image.setImageResource(R.drawable.ic_ls_waiting_association)
             }
         }
         title.text = titleText
         msg.text = msgText
-        button.setText(btnText)
+        button.text = btnText
 
         button.setOnClickListener {
             leaveFlow()

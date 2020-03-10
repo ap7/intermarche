@@ -19,9 +19,8 @@ import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.ACTIVATION
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
@@ -151,13 +150,16 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                 tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_succes))
                                 if (!isCardOperational) {
                                     val flowAccountCreation = viewModel.flowType.withAccountCreation
-                                    viewModel.flowType = ACTIVATION(flowAccountCreation)
+                                    viewModel.flowType = LS_CARD_FLOW(flowAccountCreation)
                                     viewModel.lsCardPdvId = it.infos?.storeId
+                                } else {
+                                    viewModel.operationalCardStoreId = it.infos?.storeId
                                 }
+
                                 if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
                                 } else {
-                                    goTo(LoyaltyStoreActivity.createIntent(this))
+                                    if (viewModel.flowType is LS_CARD_FLOW) goTo(LoyaltyStoreActivity.createIntent(this)) else goTo(LoyaltyTosActivity.createIntent(this))
                                 }
 
 

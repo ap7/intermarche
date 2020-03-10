@@ -224,9 +224,8 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                     dialogInterface.dismiss()
                     leaveFlow()
                 } else {
-                    val flowType = viewModel.flowType
-                    if (flowType is LS_CARD_FLOW) {
-                        flowType.isActivationOnly = true
+                    if (viewModel.flowType is LS_CARD_FLOW) {
+                        (viewModel.flowType as LS_CARD_FLOW).isActivationOnly = true
                     }
                     activateCard(false)
                 }
@@ -242,9 +241,9 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             goTo(EmailActivationActivity.createFirstStepIntent(this, viewModel.getUserEmail()))
             finishAffinity()
         } else {
-                goTo(LoyaltyActivity.createIntent(this))
-                finish()
-            }
+            goTo(LoyaltyActivity.createIntent(this))
+            finish()
+        }
     }
 
 

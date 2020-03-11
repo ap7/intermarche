@@ -12,8 +12,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.databinding.CheckoutConflictActivityBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
@@ -30,7 +30,7 @@ import com.intermarche.moninter.utils.intentFor
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import javax.inject.Inject
 
-class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activity), OnDialogInteractionListener, shouldFinishActivityListener {
+class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activity), OnDialogInteractionListener, ShouldFinishActivityListener {
 
 
     @Inject lateinit var vmFactory: CheckoutConflictViewModelFactory
@@ -39,11 +39,12 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     private var conflictAdapter: CheckoutConflictAdapter? = null
 
     companion object {
-        private const val CHECKOUT_CONFLICT = "CHECKOUT_CONFLICT"
+        const val DELIVERY_METHODS = "delivery_methods"
         private const val REPLACE_REQUEST_CODE = 170
-        fun createIntent(source: Activity, checkoutConflict: FilledSynchronizedItems): Intent {
+        const val CODE_GO_TO_DELIVERY_METHODS = 171
+        fun createIntent(source: Activity, deliveryMethods: DeliveryMethods?): Intent {
             val intent = source.intentFor<CheckoutConflictActivity>()
-            intent.putExtra(CHECKOUT_CONFLICT, checkoutConflict)
+            intent.putExtra(DELIVERY_METHODS, deliveryMethods)
             return intent
         }
     }
@@ -73,13 +74,17 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val filledSynchronizedItems = intent.extras[CHECKOUT_CONFLICT]
-        if (filledSynchronizedItems is FilledSynchronizedItems) {
+
+        val deliveryMethods = intent?.getParcelableExtra<DeliveryMethods>(DELIVERY_METHODS)
+                ?: kotlin.run {
+                    finish()
+                }
+        if (deliveryMethods is DeliveryMethods) {
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
             title = getString(R.string.checkout_conflict_activity)
             injector.appComponent().inject(this)
             viewModel = getViewModel {
-                vmFactory.supply(filledSynchronizedItems = filledSynchronizedItems,
+                vmFactory.supply(deliveryMethods = deliveryMethods,
                                  footerCartView = FooterCartView(findViewById(id.shopping_cart_footer),
                                                                  actionNameResource = R.string.checkout_conflict_validation,
                                                                  actionCart = ::onNextButtonClick),
@@ -148,11 +153,22 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     private fun onNextButtonClick() {
         tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_continue_without_replace), eventLabel = viewModel.unavailableProductsList.value?.filterIsInstance<UiConflictCartItem>()?.map { it.cartItem.product.idProduit }?.joinToString("::")
                 ?: "")
-        onDeleteUnavailableItems()
+        when (val redirection = viewModel.getRedirectionOnActionButton()) {
+            is ToDeliveryMethods -> {
+                finishActivity(code = CODE_GO_TO_DELIVERY_METHODS, intent = Intent().putExtra(DELIVERY_METHODS, redirection.deliveryMethods))
+            }
+            is ToShoppingCart -> {
+                onDeleteUnavailableItems()
+
+            }
+            is Undefined -> {
+                finishActivity()
+            }
+        }
     }
 
-    private fun finishActivity() {
-        setResult(Activity.RESULT_OK, Intent())
+    private fun finishActivity(code: Int = Activity.RESULT_OK, intent: Intent = Intent()) {
+        setResult(code, intent)
         finish()
     }
 

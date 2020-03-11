@@ -36,7 +36,7 @@ class BadRequestException(errorBody: String?, throwable: Throwable, message: Str
 class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
 class ShoppingCartConflictFoundException(val synchronizedItems: FilledSynchronizedItems, errorBody: String?, throwable: Throwable, message: String = "") : CommonConflictFoundException(errorBody, throwable, message)
-class ValidationShoppingCartConflictFoundException(val deliveryMethods: DeliveryMethods, errorBody: String?, throwable: Throwable, message: String = "") : CommonConflictFoundException(errorBody, throwable, message)
+class ValidationShoppingCartConflictFoundException(val deliveryMethods: DeliveryMethods?, errorBody: String?, throwable: Throwable, message: String = "") : CommonConflictFoundException(errorBody, throwable, message)
 
 open class CommonConflictFoundException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 

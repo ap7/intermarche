@@ -109,7 +109,7 @@ private class ProspectusViewManager(val view: View,
         }
         thumbnailView.post {
             Glide.with(thumbnailView.context).load(uiHomeProspectus.thumbnailUrl).apply(RequestOptions().override(thumbnailView.width, thumbnailView.height)).into(thumbnailView)
-        }
+    }
         validityView.text = uiHomeProspectus.validity
         nameView.text = uiHomeProspectus.name
         if (view is GATagConstraintLayout) {

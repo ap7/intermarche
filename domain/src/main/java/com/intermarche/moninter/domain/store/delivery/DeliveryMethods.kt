@@ -9,9 +9,9 @@ import org.threeten.bp.ZonedDateTime
 
 @Parcelize
 data class DeliveryMethods(
-        val isLoyaltyActive: Boolean,
-        val isDiscountActive: Boolean,
-        val deliveryMethods: Map<AccessMode, DeliveryMethod>,
+        val isLoyaltyActive: Boolean = false,
+        val isDiscountActive: Boolean = false,
+        val deliveryMethods: Map<AccessMode, DeliveryMethod> = mapOf(),
         val conflict: CheckoutConflicts? = null) : Parcelable
 
 @Parcelize

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.details
 
-import android.content.IntentSender
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
@@ -10,8 +9,6 @@ import android.transition.Transition.TransitionListener
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle.Event.ON_DESTROY
-import androidx.lifecycle.Lifecycle.Event.ON_PAUSE
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
@@ -536,17 +533,18 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             similarOffers.addAll(it)
         }
         updateSimilarOfferViewModels()
-        productInfoSectionVisibility.set(productDetails.productInfo?.let {
-            !it.isNull()
-        } ?: false)
         productNutritionSectionVisibility.set(productDetails.nutritionFacts != null)
 
         if (!isProductDetailsV3Enabled()) {
             productDetails.productInfo?.let {
                 productInfoLegacy.set(ProductInfoViewModelLegacy(it))
             }
+            productInfoSectionVisibility.set(productDetails.productInfo?.let {
+                !it.isNull()
+            } ?: false)
             nutritionFactsLegacy.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModelLegacy(it) })
         } else {
+            productInfoSectionVisibility.set(productDetails.informations?.sections?.isNullOrEmpty() == false)
             if (isMarketPlace) {
                 productDetails.product.marketPlace?.offers?.firstOrNull() {
                     it.bestOffer

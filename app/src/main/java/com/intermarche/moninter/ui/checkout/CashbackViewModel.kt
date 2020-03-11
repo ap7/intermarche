@@ -176,6 +176,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
                     loyaltyNumber = loyaltyCard.cardNumber,
                     firstName = account.firstName!!,
                     lastName = account.lastName!!,
+                    birthDate = account.birthDate,
                     forceLoad = true
             ).map { account to it }
         }

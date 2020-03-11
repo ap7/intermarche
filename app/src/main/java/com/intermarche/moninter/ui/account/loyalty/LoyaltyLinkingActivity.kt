@@ -201,16 +201,21 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
             }
         }
 
-        viewModel.form.birthDate?.let { birthDate.text = DateFormatter.format(it) }
+        viewModel.form.birthDate?.let {
+            birthDate.text = DateFormatter.format(it)
+            birthDate.isEnabled = birthDate.text.isNullOrEmpty()
+        }
 
         lastNameInput.apply {
             text = viewModel.form.lastName
+            this.isEnabled = text.isNullOrEmpty()
             validator = LastNameField::validate
             textChangeListener = viewModel.form::lastName::set
         }
 
         firstNameInput.apply {
             text = viewModel.form.firstName
+            isEnabled = text.isNullOrEmpty()
             validator = FirstNameField::validate
             textChangeListener = viewModel.form::firstName::set
         }

@@ -239,6 +239,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                 loyaltyNumber = loyaltyCard.cardNumber,
                 firstName = account.firstName!!,
                 lastName = account.lastName!!,
+                birthDate = account.birthDate,
                 dateTime = ZonedDateTime.now(),
                 forceLoad = force
         )

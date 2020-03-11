@@ -167,6 +167,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                                         loyaltyNumber = it.loyaltyCard!!.cardNumber,
                                         firstName = it.firstName!!,
                                         lastName = it.lastName!!,
+                                        birthDate = it.birthDate,
                                         dateTime = ZonedDateTime.now(),
                                         forceLoad = force).toObservable()
                             }

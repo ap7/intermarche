@@ -40,7 +40,7 @@ internal fun createLoyaltyQuery(isFeatureLsCardEnabled: Boolean, loyaltyNumber: 
                                   lang = "FR",
                                   processType = "3"),
             if (isFeatureLsCardEnabled)
-                ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate?.toJson(true /*it should be false but service sees the old format here ..*/), "FR", "IM")
+                ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate?.toJson(false), "FR", "IM")
             else ClientIdentificationJsonLegacy(loyaltyNumber, lastName, firstName, birthDate?.toJson(true))
     )
 

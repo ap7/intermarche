@@ -54,7 +54,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         compositeDisposable += shoppingCart.observeItems(ITM)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::onSuccess, ::handleError)
+                .subscribe({ onSuccess() }, ::handleError)
     }
 
     override fun onCleared() {
@@ -62,7 +62,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         super.onCleared()
     }
 
-    private fun onSuccess(products: Collection<Item>) {
+    private fun onSuccess() {
         /*
       Add section header if list of invalidAdvantagesProducts not emty
        */
@@ -116,7 +116,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
 
     fun getRedirectionOnActionButton(): RedirectionOnAction {
         return deliveryMethods.conflict?.let {
-            if (it.invalidAdvantagesProducts.isNotEmpty() && (it.noStockProducts.isEmpty() || it.unavailableProducts.isEmpty())) {
+            if (it.invalidAdvantagesProducts.isNotEmpty() && it.noStockProducts.isEmpty() && it.unavailableProducts.isEmpty()) {
                 return ToDeliveryMethods(deliveryMethods)
             } else {
                 ToShoppingCart()

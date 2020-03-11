@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.loyalty
 
-import android.annotation.SuppressLint
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -19,7 +18,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.ACTIVATION
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.signup.FullFormModel
@@ -41,7 +40,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     sealed class FlowType(open val withAccountCreation: Boolean) {
         data class CREATION(override val withAccountCreation: Boolean = false) : FlowType(withAccountCreation)
         data class LINKING(override val withAccountCreation: Boolean = false) : FlowType(withAccountCreation)
-        data class ACTIVATION(override val withAccountCreation: Boolean = false) : FlowType(withAccountCreation)
+        data class LS_CARD_FLOW(override val withAccountCreation: Boolean = false, var isActivationOnly: Boolean = false) : FlowType(withAccountCreation)
     }
 
     var flowType: FlowType = FlowType.CREATION()
@@ -50,8 +49,10 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     var tosVersion: String? = null
     var tosCode: String? = null
     var lsCardPdvId: String? = null
+    var operationalCardStoreId: String? = null
 
-    fun getStoreLoyaltyId(): String? = userProfile.getLoyaltyStore()?.id
+    private fun getStoreLoyaltyId(): String? = operationalCardStoreId
+            ?: userProfile.getLoyaltyStore()?.id
 
     init {
         userProfile.getAccount()?.let { account ->
@@ -128,7 +129,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 is LINKING -> {
                     isCreatingLoyaltyCard = false
                 }
-                is ACTIVATION -> {
+                is LS_CARD_FLOW -> {
                     isCreatingLoyaltyCard = false
                     if (localFlowType.withAccountCreation) {
                         attachLSCard = true
@@ -161,15 +162,22 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 mail = form.optinMail ?: false orAccountValue userAccount?.optins?.mail
                 sms = form.optinSms ?: false orAccountValue userAccount?.optins?.sms
                 email = form.optinEmail ?: false orAccountValue userAccount?.optins?.email
-                shareDetails = form.optinShareDetails ?: false orAccountValue userAccount ?. optins ?. shareDetails
-                groupement = form.optinGroupement ?: false orAccountValue userAccount ?. optins ?. groupement
+                shareDetails = form.optinShareDetails ?: false orAccountValue userAccount?.optins?.shareDetails
+                groupement = form.optinGroupement ?: false orAccountValue userAccount?.optins?.groupement
             }
         }
     }
 
     fun updateAccountWithLoyaltyInfo(): Completable {
         val accountRequest = buildAccountRequest()
-        return if (flowType.withAccountCreation) accountService.createAccount(accountRequest) else accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, accountRequest)
+        return if (flowType.withAccountCreation) {
+            accountService.createAccount(accountRequest)
+        } else {
+            accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, accountRequest)
+        }
+                .doOnComplete {
+                    userProfile.removeLoyaltyStore()
+                }
     }
 
     fun activateLsCard(attach: Boolean = true): Completable {
@@ -191,14 +199,15 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
         } ?: Completable.error(UserNotConnectedException())
+                .doOnComplete {
+                    if (attach) userProfile.removeLoyaltyStore()
+                }
     }
 
     fun loyaltyActivationReceiverRegistration(activationAction: () -> Unit): LoyaltyCardActivationReceiver? {
-        if (localPreferences.isLSUpdateRequested()) {
-            return LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, activationAction)
-        }
-
-        return null
+        return if (localPreferences.isLSUpdateRequested()) {
+            LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, activationAction)
+        } else null
     }
 
     fun verifyLoyaltyCard(verifyCardStatus: Boolean = false): Single<LoyaltyState> {
@@ -237,6 +246,9 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
 
             }
         } ?: Completable.error(UserNotConnectedException())
+                .doOnComplete {
+                    userProfile.removeLoyaltyStore()
+                }
 
     }
 

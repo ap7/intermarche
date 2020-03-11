@@ -7,7 +7,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.util.AttributeSet
-import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -33,7 +32,6 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
-import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
@@ -123,7 +121,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                     is LINKING -> {
                         updateAccount()
                     }
-                    is ACTIVATION -> {
+                    is LS_CARD_FLOW -> {
                         if (localFlowType.withAccountCreation) {
                             updateAccount()
                         } else {
@@ -162,11 +160,9 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     }
 
     private fun onActivateCard(attach: Boolean) {
+        goTo(LoyaltySuccessActivity.createIntent(this))
         if (attach) {
-            goTo(LoyaltySuccessActivity.createIntent(this))
             startActivationAlarm()
-        } else {
-            leaveFlow()
         }
     }
 
@@ -228,6 +224,9 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                     dialogInterface.dismiss()
                     leaveFlow()
                 } else {
+                    if (viewModel.flowType is LS_CARD_FLOW) {
+                        (viewModel.flowType as LS_CARD_FLOW).isActivationOnly = true
+                    }
                     activateCard(false)
                 }
 

@@ -102,7 +102,7 @@ internal fun LoyaltyResponseExtendedJson.ErrorJson.toException() = when (code) {
     "CARD_INVALID" -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
     "CARD_OUTDATED" -> LoyaltyException(LoyaltyException.Type.CARD_OUTDATED)
     "CARD_RESILATED" -> LoyaltyException(LoyaltyException.Type.CANCELED)
-    "INVALID-USER-DATA" -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
+    "INVALID-USER-DATA", "USER_INFO_INCORRECT" -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
     else -> Exception()
 }
 

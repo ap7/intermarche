@@ -14,8 +14,7 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.ACTIVATION
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
@@ -82,7 +81,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         viewModel.shouldResetLoyaltyFlow = false
         val flowAccountCreationExtra = intent?.extras?.getBoolean(FLOW_ACCOUNT_CREATION_ARG)
         flowAccountCreationExtra?.let { accountCreationFlow ->
-            viewModel.flowType = viewModel.lsCardPdvId?.let { ACTIVATION(accountCreationFlow) }
+            viewModel.flowType = viewModel.lsCardPdvId?.let { LS_CARD_FLOW(accountCreationFlow) }
                     ?: CREATION(accountCreationFlow)
         }
 
@@ -158,7 +157,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         if (resultCode == Activity.RESULT_OK) {
             val chosenStore = data?.getParcelableExtra<Store>(EXTRA_STORE)
             chosenStore?.let {
-                if (viewModel.flowType is ACTIVATION) {
+                if (viewModel.flowType is LS_CARD_FLOW) {
                     lsStore = it
                     viewModel.lsCardPdvId = it.id
                 }
@@ -175,20 +174,20 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     private fun manageLoyaltyStore() {
         disposable += viewModel.observeLoyaltyStore()
                 .flatMap { localStore ->
-                    if (viewModel.flowType is ACTIVATION) {
+                    if (viewModel.flowType is LS_CARD_FLOW) {
                         viewModel.lsCardPdvId?.let { lsCardId ->
                             if (localStore.id != lsCardId) {
                                 return@flatMap viewModel.getStoreInfos(storeId = lsCardId)
-                                        .map {
-                                            lsStore = it
-                                            it
-                                        }
                                         .onErrorResumeNext {
                                             Single.error<Store>(ShouldPassToTosActivityException())
                                         }
                             } else Single.just(localStore)
                         } ?: Single.just(localStore)
                     } else Single.just(localStore)
+                }
+                .map {
+                     lsStore = it
+                    it
                 }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

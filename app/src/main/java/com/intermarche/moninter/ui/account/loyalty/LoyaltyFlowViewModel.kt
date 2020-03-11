@@ -51,7 +51,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     var lsCardPdvId: String? = null
     var operationalCardStoreId: String? = null
 
-    private fun getStoreLoyaltyId(): String? = operationalCardStoreId ?: userProfile.getLoyaltyStore()?.id
+    private fun getStoreLoyaltyId(): String? = operationalCardStoreId
+            ?: userProfile.getLoyaltyStore()?.id
 
     init {
         userProfile.getAccount()?.let { account ->
@@ -204,13 +205,9 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     }
 
     fun loyaltyActivationReceiverRegistration(activationAction: () -> Unit): LoyaltyCardActivationReceiver? {
-        val flow = flowType
-        return if (localPreferences.isLSUpdateRequested() && flow is LS_CARD_FLOW) {
-            if (flow.isActivationOnly) null else LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, activationAction)
-        } else {
-            null
-        }
-
+        return if (localPreferences.isLSUpdateRequested()) {
+            LoyaltyCardActivationReceiver(localPreferences, accountService, userProfile, activationAction)
+        } else null
     }
 
     fun verifyLoyaltyCard(verifyCardStatus: Boolean = false): Single<LoyaltyState> {

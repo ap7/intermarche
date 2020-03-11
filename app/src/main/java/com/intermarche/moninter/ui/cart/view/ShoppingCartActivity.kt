@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -643,8 +644,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         openCustomTab(url)
     }
 
-    override fun onJackpotChecked(checked: Boolean, animationId: Int) {
+    override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
         Timber.e("onJackpotChecked Activity")
+        tagManager.tagEvent(this, eventLabel = animation.title, appellant = getString(R.string.interaction_check_jackpot))
     }
 
 }

@@ -138,6 +138,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     }
 
     private fun replaceProduct(shoppingCartItem: Item) {
+        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_cart_replace_product), eventLabel = shoppingCartItem.product.idProduit)
         goTo(ProductReplacementActivity.createIntent(this, shoppingCartItem.product), REPLACE_REQUEST_CODE)
     }
 

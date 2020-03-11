@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -98,9 +99,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
         val animations = animationsList.let { list ->
             ShoppingCartAnimationsViewModel(list, object : ShoppingCartAnimationsListener {
-                override fun onJackpotChecked(checked: Boolean, animationId: Int) {
+                override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
                     Timber.e("onJackpotChecked viewModel $checked")
-                    onlinePreferences.saveConsentAnimation(animationId = animationId, accepted = checked)
+                    onlinePreferences.saveConsentAnimation(animationId = animation.id, accepted = checked)
+                    listener?.onJackpotChecked(checked, animation)
                 }
 
                 override fun onGotoShop(shopId: String) {

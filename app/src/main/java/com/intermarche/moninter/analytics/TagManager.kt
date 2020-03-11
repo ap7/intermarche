@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Context
 import android.os.Bundle
 import com.criteo.storetailsdk.view.managing.StoPageType
+import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
@@ -967,6 +968,10 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendProductDetailECom(context: Context, product: Product, quantity: Int) {
         tagEComEvent(context, appellant = "ecom_product_detail", extraBundle = arrayListOf(product.toBundle(quantity)), singleElement = true)
+    }
+
+    fun sendAddToSHoppingListInteractionEvent(context: Context, productId: String) {
+        tagEvent(context, eventLabel = productId, appellant = context.getString(R.string.produt_add_to_list))
     }
 
 

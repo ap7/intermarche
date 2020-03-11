@@ -19,8 +19,6 @@ import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -43,7 +41,7 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
     private lateinit var binding: SignupIdentityFormProFragmentBinding
 
     @Inject lateinit var viewModel: SignUpViewModel
-    private var isDisplayed : Boolean = false
+    private var isDisplayed: Boolean = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.signup_identity_form_pro_fragment, container, false)
@@ -59,7 +57,7 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (isDisplayed){
+        if (isDisplayed) {
             viewModel.form.validator.setFormRootView(view as ViewGroup)
         }
     }
@@ -160,6 +158,10 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
             viewModel.listener = null
         }
         alertDialog?.dismiss()
+    }
+
+    override fun sendScreenTag() {
+
     }
 
 }

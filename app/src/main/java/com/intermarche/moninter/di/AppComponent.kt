@@ -80,6 +80,7 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -196,4 +197,5 @@ interface AppComponent {
     fun inject(gaClickListener: GaClickListener)
     fun inject(activity: AccountCredentialsSuccessActivity)
     fun inject(fragment: ProductDetailsImageFragment)
+    fun inject(signInDialog: SignInDialog)
 }

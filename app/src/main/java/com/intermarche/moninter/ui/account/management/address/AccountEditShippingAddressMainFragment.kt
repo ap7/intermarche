@@ -184,7 +184,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
     }
 
     override fun onEditRestrictedPart() {
-        if (!arguments!!.getBoolean(ARG_RESTRICT_TO_STORE)) throw IllegalStateException("Not in zipcode-restricted mode !")
+        if (arguments?.getBoolean(ARG_RESTRICT_TO_STORE) == false) return
         callbacks?.onBackToZipcodeRestrictedPart()
     }
 

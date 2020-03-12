@@ -36,8 +36,6 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.cart.ClearCartListener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
@@ -507,7 +505,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun validateUserStatus() {
         if (viewModel.isUserSignedIn) {
-            tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_validate), eventLabel = "validation::${tagContext.cartId}")
             disposables += viewModel.observeAccount()
                     .subscribe({ account ->
                                    if (account.isMinimal) {
@@ -526,8 +523,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun validateCart(isRetry: Boolean = false) {
         tagManager.sendClickOnValidateCart()
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_validate), eventLabel = "validation::${tagContext.cartId}")
         if (cartType == MKP) {
             tagManager.sendMarkerPlaceTunnelDisplayTag()
+            tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_validate_mkp), eventLabel = null)
             openCustomTab(uri = Uri.parse(urlEnvConfig.mkpStep1Cart))
         } else {
             if (viewModel.isProductAdditionLimitExceededForProducts()) {

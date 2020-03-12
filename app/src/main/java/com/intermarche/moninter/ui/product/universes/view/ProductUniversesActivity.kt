@@ -64,6 +64,7 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                                                   onCategoryClick = { uiCategory ->
                                                       tagContext.updatePageCategory(uiCategory.category)
                                                       tagManager.trackScreenCriteo(StoCategoryPage, univers = uiCategory.category.name)
+                                                      tagManager.tagEvent(this, appellant = getString(R.string.interaction_show_rayon), eventLabel = uiCategory.category.name)
                                                       goTo(ProductShelvesActivity.createIntent(this, uiCategory.category))
                                                   },
                                                   onPromotionsClick = { uiShop ->

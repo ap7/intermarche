@@ -2154,6 +2154,150 @@
       }
     },
     {
+      "technicalName": "interaction_seller_other_offre_product",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "ecommerce"
+          },
+          {
+            "key": "event_action",
+            "value": "cross sell::vendeur"
+          },
+          {
+            "key": "event_label",
+            "value": "%produc_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_show_rayon",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "choix rayons"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_category%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_show_rayon_details",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "recherche produit"
+          },
+          {
+            "key": "event_action",
+            "value": "choix sous-rayons"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_sub_category%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cart_validate_mkp",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "panier"
+          },
+          {
+            "key": "event_action",
+            "value": "checkout"
+          },
+          {
+            "key": "event_label",
+            "value": "marketplace"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_create_shopping_list",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "creer liste de course"
+          },
+          {
+            "key": "event_label",
+            "value": "succes"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_cancel_order",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "annuler commande"
+          },
+          {
+            "key": "event_label",
+            "value": "%transaction_id%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "name": "mes_produits",
       "technicalName": "FavouriteProductsActivity",
       "value": {

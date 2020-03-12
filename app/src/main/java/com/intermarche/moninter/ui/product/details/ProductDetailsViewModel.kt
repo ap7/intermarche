@@ -165,7 +165,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onSearchProduct()
         fun onShowStatePopup()
         fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int, offerId: String?)
-        fun onSimilarOfferUpdated()
+        fun onSimilarOfferUpdated(currentOfferId: String?)
         fun onDetailSellerClick(url: String?)
         fun onEcoTaxClick()
         fun onAddToCart(offerId: String?)
@@ -333,7 +333,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             updateQuantity(shoppingCart[product.idProduit, it])
         }
         updateSimilarOfferViewModels()
-        listener?.onSimilarOfferUpdated()
+        listener?.onSimilarOfferUpdated(currentOfferId)
 
     }
 

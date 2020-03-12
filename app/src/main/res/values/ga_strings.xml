@@ -22,7 +22,7 @@
     <string name="interaction_advantages_expired">interaction_advantages_expired</string>
     <string name="interaction_loyalty_show_card">interaction_loyalty_show_card</string>
     <string name="interaction_shelfs_closed">interaction_shelfs_closed</string>
-     <string name="interaction_loyalty_show_card_paysage">paysage</string>
+    <string name="interaction_loyalty_show_card_paysage">paysage</string>
     <string name="interaction_loyalty_show_card_click">clic</string>
     <string name="event_label_succes">succes</string>
     <string name="event_label_fail">error</string>
@@ -38,4 +38,15 @@
     <string name="interaction_store_locator_geolocate">interaction_store_locator_geolocate</string>
     <string name="interaction_store_locator_search">interaction_store_locator_search</string>
     <string name="interaction_cart_replace_product">interaction_cart_replace_product</string>
+    <string name="interaction_checkout_loyalty_used">interaction_checkout_loyalty_used</string>
+    <string name="interaction_checkout_voucher_used">interaction_checkout_voucher_used</string>
+    <string name="interaction_checkout_discount_code_used">interaction_checkout_discount_code_used</string>
+    <string name="interaction_cart_replace_products_deselect_all">interaction_cart_replace_products_deselect_all</string>
+    <string name="interaction_checkout_inform_sms">interaction_checkout_inform_sms</string>
+    <string name="interaction_seller_other_offre_product">interaction_seller_other_offre_product</string>
+    <string name="interaction_show_rayon">interaction_show_rayon</string>
+    <string name="interaction_show_rayon_details">interaction_show_rayon_details</string>
+    <string name="interaction_cart_validate_mkp">interaction_cart_validate_mkp</string>
+    <string name="interaction_create_shopping_list">interaction_create_shopping_list</string>
+    <string name="interaction_cancel_order">interaction_cancel_order</string>
 </resources>

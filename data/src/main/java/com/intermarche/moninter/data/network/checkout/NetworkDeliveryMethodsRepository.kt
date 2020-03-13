@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.checkout
 
+import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.ProductCommentEventJson
@@ -32,6 +33,15 @@ class NetworkDeliveryMethodsRepository(private val checkoutApi: CheckoutApi,
             shoppingCartRepository.getElementsForSync(true)
                     .flatMap { checkoutApi.getDeliveryMethods(it.toJson(storeId)) }
                     .map { it.toCheckoutMethods() }
+                    .doOnError { t ->
+                        if (t is ValidationShoppingCartConflictFoundException) {
+                            t.deliveryMethods?.shoppingCart?.let {
+                                shoppingCartRepository.setSnapshotAfterSync(emptyList(), it, true)
+
+                            }
+                        }
+                    }
+
 
 }
 

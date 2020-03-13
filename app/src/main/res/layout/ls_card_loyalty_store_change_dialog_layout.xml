@@ -7,7 +7,7 @@
     android:padding="@dimen/value_16dp">
 
     <TextView android:id="@+id/ls_dialog_title"
-        style="@style/AppTheme.TextAppearance.Title.H3"
+        style="@style/AppTheme.TextAppearance.Title.H2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/loyalty_store_change_dialog_title"
@@ -20,6 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/value_16dp"
+        android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/ls_dialog_title"
@@ -31,6 +32,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/value_16dp"
         android:text="@string/loyalty_store_change_dialog_keep_button"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/ls_dialog_body" />
 
@@ -38,8 +40,8 @@
         style="@style/AppTheme.Button.Borderless"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/value_16dp"
         android:text="@string/loyalty_store_change_dialog_change_button"
+        android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/keep_ls_loyalty_pdv_Button" />
 

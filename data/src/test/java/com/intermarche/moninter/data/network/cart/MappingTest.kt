@@ -95,8 +95,7 @@ class MappingTest {
                                                totalDiscount = 2.02,
                                                acceptsSubstitution = true,
                                                amount = 7.43,
-                                               animations = emptyList(),
-                                               conflict = CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()))
+                                               animations = emptyList())
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then
@@ -181,8 +180,7 @@ class MappingTest {
                                                totalDiscount = null,
                                                acceptsSubstitution = true,
                                                amount = 7.43,
-                                               animations = null,
-                                               conflict = CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()))
+                                               animations = null)
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then

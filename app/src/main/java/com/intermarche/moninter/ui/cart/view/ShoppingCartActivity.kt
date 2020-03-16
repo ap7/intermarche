@@ -16,7 +16,7 @@ import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.CheckoutConflictFoundException
+import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -36,8 +36,6 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.cart.ClearCartListener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
@@ -49,6 +47,7 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity.Companion.DELETE_CLOSED_RAYON_RESULT_CODE
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
+import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity.Companion.DELIVERY_METHODS
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -209,12 +208,21 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     if (!viewModel.shoppingCart.getItems().isEmpty()) {
                         validateCart(true)
                     }
+                } else if (resultCode == CheckoutConflictActivity.CODE_GO_TO_DELIVERY_METHODS) {
+                    retryStepOne = false
+                    data?.getParcelableExtra<DeliveryMethods>(DELIVERY_METHODS)?.let {
+                        if (it.deliveryMethods.isNotEmpty()) {
+                            goTo(DeliveryMethodsActivity.createIntent(this, deliveryMethods = it, cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                        }
+                    }
+
                 }
+
 
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
                     tagManager.sendSignInSuccess()
-                    data!!.let {
+                    data?.let {
                         val hasCartChanged = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION, false)
                         val hasToChangeStore = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_CHANGED, false)
 
@@ -230,7 +238,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
             REPLACE_REQUEST_CODE -> {
                 if (resultCode != Activity.RESULT_OK) return
-                data!!.let {
+                data?.let {
                     val newProduct = it.getParcelableExtra<Product>(ProductReplacementActivity.ARG_NEW_PRODUCT)
                     view.scrollToProduct(newProduct.idProduit)
                 }
@@ -547,7 +555,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     .observeOn(ItmSchedulers.mainThread())
                     .flatMap {
                         if (viewModel.shouldShowCheckoutConflictScreen()) {
-                            return@flatMap Single.error<DeliveryMethods>(CheckoutConflictFoundException(viewModel.buildFilledSynchronizedItems(), null, Throwable()))
+
+                            return@flatMap Single.error<DeliveryMethods>(viewModel.buildCheckoutConflicts())
                         } else {
                             return@flatMap Single.just(it)
                         }
@@ -610,8 +619,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 }
                 showBusinessExceptionDialog(message)
             }
-            is CheckoutConflictFoundException -> {
-                goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.synchronizedItems), COMPLETE_CONFLICT_DELETION_CODE)
+            is ValidationShoppingCartConflictFoundException -> {
+                goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.deliveryMethods), COMPLETE_CONFLICT_DELETION_CODE)
             }
 
             else -> {

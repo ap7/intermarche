@@ -6,7 +6,7 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.ConflictFoundException
+import com.intermarche.moninter.data.network.CommonConflictFoundException
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -68,7 +68,7 @@ class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: Favouri
                                callback?.showSuccessfulRenamingSnackbar()
                            }, { throwable ->
                                showError.set(true)
-                               if (throwable is ConflictFoundException) {
+                               if (throwable is CommonConflictFoundException) {
                                    errorText.set(throwable.message)
                                } else errorRes.set(throwable.toCommonErrorStringRes())
                            })

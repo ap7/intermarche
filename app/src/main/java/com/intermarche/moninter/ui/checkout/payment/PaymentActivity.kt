@@ -9,7 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
-import com.intermarche.moninter.data.network.CheckoutConflictFoundException
+import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -185,7 +185,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
 
     private fun handleError(throwable: Throwable) {
-        if (throwable is CheckoutConflictFoundException) {
+        if (throwable is ShoppingCartConflictFoundException) {
             dialog = showAlertDialog {
                 setTitle(R.string.checkout_conflict_dialog_tunel2_title)
                 setMessage(R.string.checkout_conflict_dialog_tunel2_msg)

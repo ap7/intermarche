@@ -1,6 +1,9 @@
 package com.intermarche.moninter.data.network.store.delivery
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.MetaDataJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.TimeSlotJson
 
 data class StoreDeliveryJson(
@@ -9,7 +12,18 @@ data class StoreDeliveryJson(
         @SerializedName("livraisonADomicile") val shipping: DeliveryMethodJson?,
         @SerializedName("drive") val drive: DeliveryMethodJson?,
         @SerializedName("drive24") val drive24: DeliveryMethodJson?,
-        @SerializedName("retraitMagasin") val pickup: DeliveryMethodJson?)
+        @SerializedName("retraitMagasin") val pickup: DeliveryMethodJson?,
+        @SerializedName("metaData") val metaData: MetaDataStoreDeliveryJson? = null)
+
+data class MetaDataStoreDeliveryJson(
+        @SerializedName("invalid") val invalid: ShoppingCartJson?,
+        @SerializedName("statuts") val status: StoreDeliveryStatusDataJson?
+)
+
+data class StoreDeliveryStatusDataJson(
+        @SerializedName("fid") val fidStoreDelivery: String?,
+        @SerializedName("promos") val promoStoreDelivery: String?
+)
 
 data class DeliveryMethodJson(
         @SerializedName("typeLivraison") val deliveryType: String,

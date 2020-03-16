@@ -4,6 +4,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -152,22 +153,16 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return shoppingCart.getItems(ITM).any { !it.product.isAvailable }
     }
 
-    fun buildFilledSynchronizedItems(): FilledSynchronizedItems {
-        val checkoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems(ITM).filter {
-            !it.product.isAvailable
-        }.map {
-            it.product.idProduit
-        }.toJavaArrayList()
-        )
-        var amount = 0.0
-        shoppingCart.getItems(ITM).filter {
-            !it.product.isAvailable
-        }.map {
-            amount += it.price
-        }
-        return FilledSynchronizedItems(lastSynchronizedDateTime = now(), acceptsSubstitution = true, amount = amount, animations = null, invalid = checkoutConflicts, items = shoppingCart.getItems(ITM).filter {
-            !it.product.isAvailable
-        }.toJavaArrayList(), totalDiscount = null, totalLoyaltyCardBenefit = null)
+    fun buildCheckoutConflicts(): ValidationShoppingCartConflictFoundException {
+        return ValidationShoppingCartConflictFoundException(DeliveryMethods(
+                conflict = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems(ITM).filter {
+                    !it.product.isAvailable
+                }.map {
+                    it.product.idProduit
+                }.toJavaArrayList()
+                )
+
+        ),throwable = Throwable("build chechkout conflicts"),errorBody = null ,message = "build chechkout conflicts")
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {

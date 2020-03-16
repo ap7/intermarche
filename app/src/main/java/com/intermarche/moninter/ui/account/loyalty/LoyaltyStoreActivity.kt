@@ -14,8 +14,8 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -101,11 +101,13 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe({ localStore ->
-                                       if (localStore.id != lsStore?.id) {
-                                           showKeepOrChangeLoyaltyPdvDialog()
-                                       } else {
-                                           nextStep()
-                                       }
+                                       lsStore?.id?.let { lsStoreId ->
+                                           if (localStore.id != lsStoreId) {
+                                               showKeepOrChangeLoyaltyPdvDialog()
+                                           } else {
+                                               nextStep()
+                                           }
+                                       } ?: nextStep()
                                    }, {
                                        Timber.e(it)
                                        if (it is StoreStatusException) {
@@ -186,7 +188,9 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
                     } else Single.just(localStore)
                 }
                 .map {
-                     lsStore = it
+                    if (viewModel.flowType is LS_CARD_FLOW) {
+                        lsStore = it
+                    }
                     it
                 }
                 .subscribeOn(ItmSchedulers.io())

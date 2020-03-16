@@ -35,7 +35,7 @@ class Data {
                 amount = 7.43,
                 animations = emptyList(),
                 collectors = emptyList(),
-                invalid = mock()
+                conflict = mock()
         )
 
 

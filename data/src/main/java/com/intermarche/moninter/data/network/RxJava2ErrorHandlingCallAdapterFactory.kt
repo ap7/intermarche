@@ -3,6 +3,8 @@ package com.intermarche.moninter.data.network
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
+import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
+import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.data.util.buildGson
 import io.reactivex.Completable
 import io.reactivex.Flowable
@@ -26,9 +28,6 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
             return RxJava2ErrorHandlingCallAdapterFactory(RxJava2CallAdapterFactory.create())
         }
 
-        fun createAsync(): CallAdapter.Factory {
-            return RxJava2ErrorHandlingCallAdapterFactory(RxJava2CallAdapterFactory.createAsync())
-        }
     }
 
     override fun get(returnType: Type?, annotations: Array<out Annotation>?, retrofit: Retrofit): CallAdapter<*, *>? {
@@ -66,9 +65,15 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                     val errorBody = t.response().errorBody()?.string()
                     try {
                         val error = buildGson().fromJson(errorBody, ShoppingCartJson::class.java)
-                        CheckoutConflictFoundException(error.toSynchronizedItems(), errorBody, t, "Conflict")
+                        ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, "Conflict")
                     } catch (e: Exception) {
-                        ConflictFoundException(errorBody, t, t.message())
+                        try {
+                            val error = buildGson().fromJson(errorBody, StoreDeliveryJson::class.java)
+                            ValidationShoppingCartConflictFoundException(error.toCheckoutMethods(), errorBody, t, "Conflict")
+                        } catch (e: Exception) {
+                            CommonConflictFoundException(errorBody, t, t.message())
+
+                        }
                     }
                 }
                 else -> UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")

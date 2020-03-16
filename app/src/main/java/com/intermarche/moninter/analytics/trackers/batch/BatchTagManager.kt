@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.product.Product
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
+import timber.log.Timber
 
 class BatchTagManager(private val sender: BatchTagSender, val tagContext: TagContext) {
 

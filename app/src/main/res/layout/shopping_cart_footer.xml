@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -10,8 +9,7 @@
     tools:showIn="@layout/shopping_cart_activity">
 
 
-    <ImageView
-        android:id="@+id/footer_icon"
+    <ImageView android:id="@+id/footer_icon"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_8dp"
@@ -19,10 +17,9 @@
         android:src="@drawable/ic_shopping_cart"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/footer_count_items"
+    <TextView android:id="@+id/footer_count_items"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textAppearance="@style/AppTheme.TextAppearance.White"
@@ -30,10 +27,9 @@
         app:layout_constraintLeft_toLeftOf="@+id/footer_price"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed"
-        tools:text="17 articles"/>
+        tools:text="17 articles" />
 
-    <TextView
-        android:id="@+id/footer_price"
+    <TextView android:id="@+id/footer_price"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_4dp"
@@ -41,14 +37,13 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@+id/footer_icon"
         app:layout_constraintTop_toBottomOf="@+id/footer_count_items"
-        tools:text="89,90 €"/>
+        tools:text="89,90 €" />
 
     <View android:id="@+id/footer_separator"
-          style="@style/separatorVertical.white"
-          app:layout_constraintEnd_toStartOf="@id/footer_button"/>
+        style="@style/separatorVertical.white"
+        app:layout_constraintEnd_toStartOf="@id/footer_button" />
 
-    <com.intermarche.moninter.ui.widget.LoadingButton
-        android:id="@+id/footer_button"
+    <com.intermarche.moninter.ui.widget.LoadingButton android:id="@+id/footer_button"
         style="@style/AppTheme.Button.Loading.Borderless"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -62,14 +57,12 @@
         app:itm_spinner_color="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:eventName="@string/interaction_cart_validate"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.constraintlayout.widget.Group
-        android:id="@+id/footer_cart_summary"
+    <androidx.constraintlayout.widget.Group android:id="@+id/footer_cart_summary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:constraint_referenced_ids="footer_price, footer_count_items,
-        footer_icon, footer_separator"/>
+        footer_icon, footer_separator" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

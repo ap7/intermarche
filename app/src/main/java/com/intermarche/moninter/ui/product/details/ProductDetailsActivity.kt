@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.details
 
 import android.app.Activity
 import android.app.ActivityOptions
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -25,8 +24,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
@@ -34,8 +31,6 @@ import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
@@ -58,7 +53,6 @@ import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 import timber.log.Timber
-import java.lang.Exception
 import javax.inject.Inject
 
 
@@ -243,8 +237,11 @@ class ProductDetailsActivity : BaseActivity(
         alertDialogBuilder.show()
     }
 
-    override fun onSimilarOfferUpdated() {
+    override fun onSimilarOfferUpdated(currentOfferId: String?) {
         scroll_view?.smoothScrollTo(0, 0)
+        currentOfferId?.let {
+            tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_seller_other_offre_product), eventLabel = it)
+        }
     }
 
     override fun onDetailSellerClick(url: String?) {
@@ -252,9 +249,9 @@ class ProductDetailsActivity : BaseActivity(
             if (url != null) {
                 openCustomTab(url)
             }
-        }catch (e:Exception){
+        } catch (e: Exception) {
             Timber.e(e.toString())
-            CrashlyticsExceptionReporter.reportNotFatalException(e,"ProductDetailsActivity onDetailSellerClick")
+            CrashlyticsExceptionReporter.reportNotFatalException(e, "ProductDetailsActivity onDetailSellerClick")
         }
 
     }

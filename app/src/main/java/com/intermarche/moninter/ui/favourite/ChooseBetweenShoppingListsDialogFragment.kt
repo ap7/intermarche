@@ -10,6 +10,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModel.ShoppingListChooserPopupListener
 import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.CREATE_LIST
@@ -31,6 +32,7 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
 
     }
 
+    @Inject lateinit var tagManager: TagManager
     @Inject
     lateinit var factory: ChooseBetweenShoppingListsDialogViewModelFactory
     lateinit var viewModel: ChooseBetweenShoppingListsDialogViewModel

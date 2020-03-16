@@ -154,9 +154,16 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun validate() {
         if (!paymentViewModel.validate()) return
         if (isPaymentValid()) {
+            tagGaPayementEvent()
             if (viewModel.isOnlinePayment()) placeOrderWithPayment()
             else placeOrder()
         }
+    }
+
+    private fun tagGaPayementEvent() {
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_loyalty_used), eventLabel = paymentViewModel.cashback.validatedAmount.value.toString())
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_voucher_used), eventLabel = paymentViewModel.coupons.validatedAmount.value.toString())
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_discount_code_used), eventLabel = paymentViewModel.discount.validatedAmount.value.toString())
     }
 
     private fun placeOrder() {

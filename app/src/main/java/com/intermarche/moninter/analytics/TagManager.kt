@@ -686,7 +686,7 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    private fun sendEventTag(appellant: String, eventLabel: String) {
+    private fun sendEventTag(appellant: String, eventLabel: String?) {
         val eventTag = getEventTag(appellant, eventLabel)
         withFireBaseAnalytics {
             eventTag?.let {
@@ -742,7 +742,7 @@ class TagManager(private val tagLooper: TagLooper,
 
 
     @SuppressLint("CheckResult")
-    fun tagEvent(context: Context, appellant: String, eventLabel: String) {
+    fun tagEvent(context: Context, appellant: String, eventLabel: String?) {
         if (!isPdmParsed) {
             initPDMData(context)
                     .subscribe({
@@ -864,6 +864,7 @@ class TagManager(private val tagLooper: TagLooper,
                 when (it.key) {
                     EVENT_LABEL_KEY -> newParams.add(FieldJson(it.key,
                                                                value = eventLabel?.toSlugify()
+                                                                       ?: defineValue(it.value as String)
                                                                        ?: UNDEFINED, values = null))
                     EVENT_SCREEN_KEY -> newParams.add(FieldJson(it.key, value =
                     if (it.value.toString().startsWith(PREFIX_GA)) {

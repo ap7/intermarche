@@ -4,6 +4,7 @@ import android.view.View
 import android.widget.Switch
 import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
@@ -21,7 +22,8 @@ open class CheckoutRecapViewManager(private val view: View,
                                     accessMode: Store.AccessMode,
                                     timeSlotInfo: TimeSlotInfo,
                                     private val country: Country,
-                                    private val storeInfoViewManager: StoreInfoViewManager? = null) {
+                                    private val storeInfoViewManager: StoreInfoViewManager? = null,
+                                    val tagManager: TagManager) {
 
     private val phoneInputLayout by unsafeLazy { view.findViewById<FormTextInputLayout>(R.id.checkout_recap_tel_input_layout) }
     private val smsPhoneNotificationSwitch by unsafeLazy { view.findViewById<Switch>(R.id.checkout_recap_phone_notification_switch) }
@@ -52,6 +54,8 @@ open class CheckoutRecapViewManager(private val view: View,
         phoneInputLayout.updateUi(isSwitchOn)
 
         smsPhoneNotificationSwitch.setOnCheckedChangeListener { _, isChecked ->
+            val context = view.context
+            tagManager.tagEvent(context, appellant = context.getString(R.string.interaction_checkout_inform_sms), eventLabel = null)
             phoneInputLayout.updateUi(isChecked)
             onSwitchChange(isChecked)
         }

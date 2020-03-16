@@ -100,6 +100,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 .doOnSubscribe { viewManager.startLoading() }
                 .doFinally { viewManager.endLoading() }
                 .subscribe({
+                               tagManager.tagEvent(this, appellant = getString(R.string.interaction_cancel_order), eventLabel = orderNumber)
                                setResult(Activity.RESULT_OK)
                                finish()
                            }, { showCancellationFailedSnackBar() })

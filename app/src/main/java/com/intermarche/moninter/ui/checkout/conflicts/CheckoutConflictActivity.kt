@@ -152,8 +152,9 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     }
 
     private fun onNextButtonClick() {
-        tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_continue_without_replace), eventLabel = viewModel.unavailableProductsList.value?.filterIsInstance<UiConflictCartItem>()?.map { it.cartItem.product.idProduit }?.joinToString("::")
-                ?: "")
+        viewModel.unavailableProductsList.value?.filterIsInstance<UiConflictCartItem>()?.map { it.cartItem.product.idProduit }?.map {
+            tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_continue_without_replace), eventLabel = it)
+        }
         when (val redirection = viewModel.getRedirectionOnActionButton()) {
             is ToDeliveryMethods -> {
                 finishActivity(code = CODE_GO_TO_DELIVERY_METHODS, intent = Intent().putExtra(DELIVERY_METHODS, redirection.deliveryMethods))

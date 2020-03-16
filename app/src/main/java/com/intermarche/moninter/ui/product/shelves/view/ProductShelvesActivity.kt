@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.product.shelves.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
-import com.criteo.storetailsdk.view.managing.StoPageType.StoCategoryPage
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -44,6 +43,7 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         ) { uiCategory ->
             tagContext.updatePageSubCategory(uiCategory.name)
             tagManager.trackScreenCriteo(StoProductsListPage, 0, univers = parentCategory.name, shelf = uiCategory.name)
+            tagManager.tagEvent(this, appellant = getString(R.string.interaction_show_rayon_details), eventLabel = uiCategory.name)
             goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category, parentCategory))
         }
     }

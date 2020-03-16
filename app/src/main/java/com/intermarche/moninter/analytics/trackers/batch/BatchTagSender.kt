@@ -58,7 +58,7 @@ class BatchTagSender(private val locationSource: LocationSource) {
         val label = tagLabel?.toSlugify()
 
         if (BuildConfig.DEBUG) {
-            Timber.d("Logging Batch event [$id] with label= $label}")
+            Timber.d("Logging Batch event [$id] with label='$label'")
         }
 
         Batch.User.trackEvent(id, label)

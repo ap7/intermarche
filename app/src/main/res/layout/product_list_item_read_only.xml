@@ -44,7 +44,7 @@
         android:id="@+id/cart_item_product_quality_picto"
         style="@style/productCellQualityPictoStyle"
         android:contentDescription="@null"
-        app:layout_constraintBottom_toTopOf="@id/order_product_volume"
+        app:layout_constraintTop_toTopOf="@id/order_product_image"
         app:layout_constraintStart_toStartOf="@id/order_product_image"/>
 
     <TextView

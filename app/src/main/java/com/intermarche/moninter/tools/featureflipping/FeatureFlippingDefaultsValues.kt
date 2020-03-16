@@ -20,7 +20,7 @@ object FeatureFlippingDefaultsValues {
     const val LUCKY_CART_DEFAULT_VALUE = true
     const val LUCKY_CART_GAME_DEFAULT_VALUE = false
     const val TOO_GOOD_TO_GO_DEFAULT_VALUE = true
-    const val DIDOMI_DEFAULT_VALUE = false
+    const val DIDOMI_DEFAULT_VALUE = true
     const val LS_CARD_DEFAULT_VALUE = false
     const val CRITEO_BUTTERFLY_DEFAULT_VALUE = true
     const val ITM_MIGRATION_DEFAULT_VALUE = false

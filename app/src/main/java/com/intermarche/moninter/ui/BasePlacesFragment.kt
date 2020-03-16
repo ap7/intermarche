@@ -92,6 +92,7 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
 
 
         compositeDisposable += addressSearchViewModel.observePlaceQuerysResutl()
+                .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
                     placesQueryList.clear()

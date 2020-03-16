@@ -104,6 +104,10 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     override fun onBottomReached() {
         enableButton()
     }
+    private fun enableButton() {
+        button.isEnabled = true
+        button.alpha = 1F
+    }
 
     //================================================
     // Private
@@ -136,10 +140,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         errorLayout.setOnClickListener { loadTermsOfUse() }
     }
 
-    private fun enableButton() {
-        button.isEnabled = true
-        button.alpha = 1F
-    }
 
     private fun startActivationAlarm() {
         val alarmManager: AlarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager

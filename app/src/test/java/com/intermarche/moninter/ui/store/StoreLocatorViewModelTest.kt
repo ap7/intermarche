@@ -34,7 +34,6 @@ import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
-import io.reactivex.schedulers.Schedulers
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -118,10 +117,10 @@ class StoreLocatorViewModelTest {
                 .willReturn((Maybe.just(LatLon(2.23, 45.54))))
 
         given(placeSearch.autocompleteSingle(Mockito.anyString(), any(LatLonBounds.create(LatLon(2.23, 45.54), 1000)), any(), any()))
-                .willReturn(Single.just(expected))
+                .willReturn(Observable.just(expected))
 
         val testObserver = TestObserver<List<AutocompletePrediction>>()
-        viewModel.observeAutoCompletePlaceResult(Schedulers.trampoline()).subscribe(testObserver)
+        viewModel.observeAutoCompletePlaceResult().subscribe(testObserver)
 
         viewModel.newAutoCompleteQuery("query")
 
@@ -139,10 +138,10 @@ class StoreLocatorViewModelTest {
                 .willReturn((Maybe.just(LatLon(2.23, 45.54))))
 
         given(placeSearch.autocompleteSingle(Mockito.anyString(), any(LatLonBounds.create(LatLon(2.23, 45.54), 1000)), any(), any()))
-                .willReturn(Single.just(expected))
+                .willReturn(Observable.just(expected))
 
         val testObserver = TestObserver<List<AutocompletePrediction>>()
-        viewModel.observeAutoCompletePlaceResult(Schedulers.trampoline()).subscribe(testObserver)
+        viewModel.observeAutoCompletePlaceResult().subscribe(testObserver)
 
         testObserver.assertNoValues()
         testObserver.assertNotComplete()
@@ -158,10 +157,10 @@ class StoreLocatorViewModelTest {
                 .willReturn(Maybe.create { it.onComplete() })
 
         given(placeSearch.autocompleteSingle(Mockito.anyString(), any(LatLonBounds.create(LatLon(2.23, 45.54), 1000)), any(), any()))
-                .willReturn(Single.just(expected))
+                .willReturn(Observable.just(expected))
 
         val testObserver = TestObserver<List<AutocompletePrediction>>()
-        viewModel.observeAutoCompletePlaceResult(Schedulers.trampoline()).subscribe(testObserver)
+        viewModel.observeAutoCompletePlaceResult().subscribe(testObserver)
 
         viewModel.newAutoCompleteQuery("query")
 

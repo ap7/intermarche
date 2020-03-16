@@ -18,6 +18,7 @@ import com.google.android.libraries.places.api.net.PlacesClient
 import com.google.maps.android.SphericalUtil
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -42,15 +43,17 @@ interface PlaceSearch {
     fun getPlaceAddressById(id: String): Task<FetchPlaceResponse>
     fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String>?
     fun getCityBounds(city: String): LatLonBounds?
-    fun autocompleteSingle(query: String, bounds: LatLonBounds, country: String? = "FR", withAddressFilter: Boolean = true): Single<List<PlaceSearch.AutocompletePrediction>> {
-        return Single.create { emitter ->
+    fun autocompleteSingle(query: String, bounds: LatLonBounds, country: String? = "FR", withAddressFilter: Boolean = true): Observable<List<PlaceSearch.AutocompletePrediction>> {
+        return Observable.create { emitter ->
             try {
                 autocomplete(query, bounds, country, withAddressFilter).addOnSuccessListener {
-                    emitter.onSuccess(it.autocompletePredictions.map { it.toAutoCompletePrediction() })
+                    emitter.onNext(it.autocompletePredictions.map { it.toAutoCompletePrediction() })
                 }.addOnFailureListener {
-                    emitter.onError(it)
+                    emitter.onNext(emptyList())
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.autocomplete()")
                 }
-            } catch (e: Throwable) {
+            } catch (e: Exception) {
                 emitter.onError(e)
             }
         }
@@ -103,7 +106,8 @@ class GooglePlaceSearch(private val token: AutocompleteSessionToken = Autocomple
 
     override fun getFullAddress(latLon: LatLon?): Observable<Address?> =
             Observable.fromCallable {
-                geocoder.getFromLocation(latLon?.latitude ?: 0.0, latLon?.longitude ?: 0.0, 1).first()
+                geocoder.getFromLocation(latLon?.latitude ?: 0.0, latLon?.longitude
+                        ?: 0.0, 1).first()
             }
 
 

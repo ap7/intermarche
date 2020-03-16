@@ -24,6 +24,8 @@ class BatchTagManager(private val sender: BatchTagSender, val tagContext: TagCon
         sender.logEvent(id = "app_launched")
     }
 
+    private fun otherPageView(pageName: String) = sender.logEvent(id = "visited_page", tagLabel = pageName)
+
     /* *********************************************
      * Shopping
      * *********************************************/
@@ -224,22 +226,7 @@ class BatchTagManager(private val sender: BatchTagSender, val tagContext: TagCon
      * *********************************************/
 
     fun orderRecap(nextDeliveryDate: LocalDate, nextDeliveryTime: LocalTime) {
-        val slot = when (nextDeliveryTime.hour) {
-            in 0..7 -> "nuit" // 0:00 -> 7:59
-            in 8..9 -> "debut_matinee" // 8:00 -> 9:59
-            in 10..11 -> "fin_matinee" // 10:00 -> 11:59
-            in 12..15 -> "debut_apres_midi" // 12:00 -> 15:59
-            in 16..19 -> "fin_apres_midi" // 16:00 -> 19:59
-            else -> "soiree" // 20:00 -> 0:00
-        }
-
-        sender.saveAttribute(attributeId = "delivery_slot_order",
-                             value = slot)
-
-        sender.saveAttribute(attributeId = "next_delivery_date",
-                             value = nextDeliveryDate)
-        tagDisplayedView("order_summary")
-
+        otherPageView("page_confirmation_commande")
     }
 
     /* *********************************************
@@ -280,6 +267,7 @@ class BatchTagManager(private val sender: BatchTagSender, val tagContext: TagCon
     fun userChoseAStore() {
         sender.logEvent(id = "store_drive_changed")
     }
+
 
     fun logout() {
         Batch.User.editor().setIdentifier(null).save()

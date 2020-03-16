@@ -25,6 +25,7 @@ val ProductCategory.localImageResId: Int?
         2875 -> R.drawable.bg_rayon_beaute
         2215 -> R.drawable.bg_rayon_entretien
         637 -> R.drawable.bg_rayon_maison
+        7748 -> R.drawable.bg_rayon_high_teck
         else -> R.drawable.bg_empty
     }
 val ProductCategory.localSmallImageResId: Int?
@@ -42,5 +43,6 @@ val ProductCategory.localSmallImageResId: Int?
         2875 -> R.drawable.bg_rayon_beaute_small
         2215 -> R.drawable.bg_rayon_entretien_small
         637 -> R.drawable.bg_rayon_maison_small
+        7748 -> R.drawable.bg_rayon_high_teck_small
         else -> null
     }

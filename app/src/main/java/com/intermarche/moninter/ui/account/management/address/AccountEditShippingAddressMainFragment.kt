@@ -133,6 +133,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
 
     private fun notRestrictedStoreAutoComplete(): Disposable {
         return viewModel.observePlaceQuerysResutl()
+                .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
                     autoCompleteAddressAdapter.clear()
@@ -183,7 +184,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
     }
 
     override fun onEditRestrictedPart() {
-        if (!arguments!!.getBoolean(ARG_RESTRICT_TO_STORE)) throw IllegalStateException("Not in zipcode-restricted mode !")
+        if (arguments?.getBoolean(ARG_RESTRICT_TO_STORE) == false) return
         callbacks?.onBackToZipcodeRestrictedPart()
     }
 

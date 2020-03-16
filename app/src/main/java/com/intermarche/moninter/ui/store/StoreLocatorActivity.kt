@@ -385,6 +385,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                            })
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult(withAddressFilter = false)
+                .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                searchLayoutManager.setPredictions(it)

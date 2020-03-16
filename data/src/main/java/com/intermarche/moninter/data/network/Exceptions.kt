@@ -44,3 +44,4 @@ class NotModifiedException : Exception()
 
 class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") : Exception(message, throwable)
 
+class ShoppingCartNotSynced():BusinessException("Shopping cart never synced")

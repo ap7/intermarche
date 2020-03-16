@@ -9,12 +9,12 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
-import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go

@@ -208,7 +208,7 @@ class ShoppingCartTest {
                                                                 amount = 10.2,
                                                                 animations = emptyList(),
                                                                 collectors = emptyList(),
-                                                                invalid = mock()
+                                                                conflict = mock()
                 )))
 
 
@@ -254,7 +254,7 @@ class ShoppingCartTest {
                                                               amount = 3.0,
                                                               animations = emptyList(),
                                                               collectors = emptyList(),
-                                                              invalid = mock())
+                                                              conflict = mock())
         given(syncer.forceSyncNow(eq(true))).willReturn(Single.just(filledSynchronizedItems))
 
         //When

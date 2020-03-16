@@ -9,4 +9,6 @@ interface LuckyCartRepository : AdsRepository {
     fun getAd(pageType: String, bannerId: String): Single<LuckyCartAd>
 
     fun trackClick(campaign: String, space: String, pdvId: String): Single<List<String>>
+
+    fun getGameAd(orderId: String): Single<LuckyCartGameResponse>
 }

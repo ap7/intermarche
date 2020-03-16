@@ -7,6 +7,7 @@ import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationLegacyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFragment
@@ -79,6 +80,7 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -108,6 +110,7 @@ interface AppComponent {
     fun inject(activity: SearchActivity)
     fun inject(activity: LoyaltyActivity)
     fun inject(activity: LoyaltyAuthenticationActivity)
+    fun inject(activity: LoyaltyAuthenticationLegacyActivity)
     fun inject(activity: LoyaltyDeleteActivity)
     fun inject(activity: AccountActivity)
     fun inject(activity: AccountNotConnectedFragment)
@@ -194,4 +197,5 @@ interface AppComponent {
     fun inject(gaClickListener: GaClickListener)
     fun inject(activity: AccountCredentialsSuccessActivity)
     fun inject(fragment: ProductDetailsImageFragment)
+    fun inject(signInDialog: SignInDialog)
 }

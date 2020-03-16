@@ -67,6 +67,11 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
         itemTouchHelper.attachToRecyclerView(bindings.shoppingListRecycler)
     }
 
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendShoppingListViewDisplayTag()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         favouriteListsViewModel.callback = null
@@ -85,7 +90,7 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
     }
 
     override fun onListItemClick(shoppingListItem: ShoppingListItem) {
-        goTo(FavouriteShoppingListDetailsActivity.createIntent(this, shoppingListItem.listId, shoppingListItem.libelle))
+        goTo(FavouriteShoppingListDetailsActivity.createIntent(this, shoppingListItem.listId, shoppingListItem.libelle, shoppingListItem.nbProduct))
     }
 
     override fun onCreateListClick() {
@@ -94,6 +99,9 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
     }
 
     override fun onSuccessfulListOperation(popupContext: PopupContext) {
+        if (popupContext == CREATE_LIST) {
+            tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_create_shopping_list), eventLabel = null)
+        }
         displaySnackbar(view = shopping_list_layout, messageResId = if (popupContext == CREATE_LIST) R.string.add_shopping_list_snackbar_success else R.string.rename_shopping_list_snackbar_success, duration = Snackbar.LENGTH_LONG)
         favouriteListsViewModel.reloadLists()
     }

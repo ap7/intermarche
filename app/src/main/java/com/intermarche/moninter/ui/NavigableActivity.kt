@@ -133,7 +133,9 @@ abstract class NavigableActivity(private val layoutId: Int,
             override fun onAdClicked(clickAction: AdClickAction) {
                 when (clickAction.type) {
                     AdClickAction.TYPE_BOUTIQUES -> {
-                        goTo(ShopActivity.createIntent(this@NavigableActivity, clickAction.ref, clickAction.src))
+                        clickAction.ref?.let { ref ->
+                            goTo(ShopActivity.createIntent(this@NavigableActivity, ref, clickAction.src))
+                        }
                     }
                 }
             }

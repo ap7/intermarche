@@ -47,7 +47,8 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
                                                accessMode = viewModel.form.pickedDeliveryMethod!!.accessMode,
                                                timeSlotInfo = viewModel.form.pickedSlot!!,
                                                storeInfoViewManager = StoreInfoViewManager(view),
-                                               country = viewModel.form.country)
+                                               country = viewModel.form.country,
+                                               tagManager = tagManager)
 
         viewModel.form.apply {
             viewManager.bindPhone(phoneNumber = orderPhoneNumber,

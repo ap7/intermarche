@@ -2,7 +2,7 @@ package com.intermarche.moninter.data.network.favourite
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
-import com.intermarche.moninter.data.network.ConflictFoundException
+import com.intermarche.moninter.data.network.CommonConflictFoundException
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi.ErrorJson
 import com.intermarche.moninter.data.network.product.search.toJson
 import com.intermarche.moninter.data.network.product.shops.toProductList
@@ -83,12 +83,12 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
     }
 
     private fun handleError(throwable: Throwable): Completable {
-        if (throwable is ConflictFoundException) {
+        if (throwable is CommonConflictFoundException) {
             throwable.errorBody?.let { errorBody ->
                 try {
                     gson.fromJson(errorBody, ErrorJson::class.java).message.let { apiMessage ->
                         apiMessage?.let {
-                            return Completable.error(ConflictFoundException(message = it, throwable = throwable, errorBody = errorBody))
+                            return Completable.error(CommonConflictFoundException(message = it, throwable = throwable, errorBody = errorBody))
                         }
                     }
                 } catch (e: Exception) {

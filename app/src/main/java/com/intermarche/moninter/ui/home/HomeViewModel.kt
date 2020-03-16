@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.home
 
 import android.content.Context
+import android.net.Uri
 import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
@@ -22,6 +24,9 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
+import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
+import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
+import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -41,11 +46,11 @@ import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
@@ -58,7 +63,7 @@ import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 
-class HomeViewModel(private val shoppingCart: ShoppingCart,
+class HomeViewModel(shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
                     private val storesManager: UserStoresManager,
                     private val prospectusRepository: ProspectusRepository,
@@ -68,12 +73,15 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                     private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
                     private val getUserVoucherInteractor: GetUserVouchersInteractor,
-                    private val userSession: UserSession,
+                    userSession: UserSession,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources,
                     private val userLocalStoreRepository: UserLocalStoreRepository,
                     private val tgtgRepository: TGTGRepository,
-                    val adsFactory: AdsFactory) {
+                    val adsFactory: AdsFactory,
+                    tagContext: TagContext,
+                    val remoteHomeRowRepo: RemoteHomeRowRepo,
+                    val remoteAssetsRepo: RemoteAssetsRepo) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -159,6 +167,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                                         loyaltyNumber = it.loyaltyCard!!.cardNumber,
                                         firstName = it.firstName!!,
                                         lastName = it.lastName!!,
+                                        birthDate = it.birthDate,
                                         dateTime = ZonedDateTime.now(),
                                         forceLoad = force).toObservable()
                             }
@@ -233,10 +242,22 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 .observeOn(ItmSchedulers.mainThread())
     }
 
-    fun observeTgt(pdv: String): Single<TGTGLink> {
+    fun observeTgt(pdv: String): Observable<TGTGLink> {
         return tgtgRepository.getTGTGLinks(pdv)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
+    }
+
+    fun loadHomeRemoteItems(): Observable<List<HomeRemoteRowModel>> {
+        return remoteHomeRowRepo.fetchRemoteHomeRowModel()
+    }
+
+    fun loadHomeHeaderImage(): Observable<Uri> {
+        return loadRemoteAsset("home/header.png")
+    }
+
+    fun loadRemoteAsset(path: String): Observable<Uri> {
+        return remoteAssetsRepo.fetchRemoteAsset(path)
     }
 
 }

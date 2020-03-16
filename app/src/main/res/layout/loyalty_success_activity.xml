@@ -26,11 +26,12 @@
 
 
             <ImageView
+                android:id="@+id/activity_success_image"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/form_horizontal_margin"
                 android:contentDescription="@null"
-                app:srcCompat="@drawable/img_loyalty"/>
+                app:srcCompat="@drawable/img_loyalty" />
 
             <TextView
                 android:id="@+id/loyalty_success_title"

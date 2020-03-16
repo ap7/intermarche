@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.network.store.delivery
 
+import com.intermarche.moninter.data.network.cart.toCheckoutConflicts
+import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.order.toAccessMode
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.RayonJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.StatusRayonJson
@@ -28,7 +30,10 @@ fun StoreDeliveryJson.toCheckoutMethods(): DeliveryMethods {
                 drive?.let { put(DRIVE, it.toDeliveryMethod(DRIVE)) }
                 drive24?.let { put(DRIVE24, it.toDeliveryMethod(DRIVE24)) }
                 pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP)) }
-            }.toMap()
+            }.toMap(),
+            shoppingCart = metaData?.invalid?.toSynchronizedItems(),
+            conflict = metaData?.invalid?.metaData?.invalid?.toCheckoutConflicts()
+
     )
 }
 

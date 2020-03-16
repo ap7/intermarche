@@ -21,11 +21,16 @@ class ItmLinkSpan() : UnderlineSpan() {
 }
 
 fun TextView.setTextUrlSpan(stringId: Int) {
-    val termsOfServiceSpannable = resources.getString(stringId).toHtmlSpanned() as Spannable
-    for (urlSpan in termsOfServiceSpannable.getSpans(0, termsOfServiceSpannable.length, URLSpan::class.java)) {
-        termsOfServiceSpannable.setSpan(ItmLinkSpan(), termsOfServiceSpannable.getSpanStart(urlSpan), termsOfServiceSpannable.getSpanEnd(urlSpan), 0)
+    val termsOfService = resources.getString(stringId)
+    setTextUrlSpan(termsOfService)
+    show()
+}
+
+fun TextView.setTextUrlSpan(string: String) {
+    val spannable = string.toHtmlSpanned() as Spannable
+    for (urlSpan in spannable.getSpans(0, spannable.length, URLSpan::class.java)) {
+        spannable.setSpan(ItmLinkSpan(), spannable.getSpanStart(urlSpan), spannable.getSpanEnd(urlSpan), 0)
     }
     movementMethod = LinkMovementMethod.getInstance()
-    text = termsOfServiceSpannable
-    show()
+    text = spannable
 }

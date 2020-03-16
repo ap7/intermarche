@@ -389,7 +389,7 @@
     <string name="loyalty_delete_action">Dissocier la carte</string>
     <string name="loyalty_delete_title">Dissocier la carte</string>
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
-    <string name="loyalty_cta_create_card">Créer ma carte</string>
+    <string name="loyalty_cta_create_card">Pas encore de carte ?</string>
     <string name="loyalty_form_create_cta">Créer ma carte</string>
     <string name="loyalty_form_error_card_format">Veuillez saisir 19 chiffres</string>
     <string name="loyalty_form_link_cta">Associer ma carte</string>
@@ -407,16 +407,15 @@
     <string name="loyalty_linking_content_msg">Votre carte de fidélité est rattachée à vos nom, prénom et date de naissance. Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>
     <string name="loyalty_linking_content_title">Saisissez les informations telles qu’elles apparaissent sur votre carte.</string>
     <string name="loyalty_linking_title">Associer ma carte</string>
-    <string name="loyalty_no_card_question">Pas encore de carte\u00a0?</string>
     <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_pending_title">Votre carte est en cours de création.</string>
     <string name="loyalty_reminder">@string/reminder</string>
     <string name="loyalty_reset_warn_sentence">Dont %1$s à utiliser avant le %2$s\n(solde calculé le %3$s).</string>
     <string name="loyalty_pro_not_available">La carte de fidélité est réservée aux particuliers.</string>
     <string name="loyalty_pro_not_available_explanation">Mais avec votre compte professionnel, profitez de toutes les promotions du moment.</string>
-    <string name="loyalty_setup_linking_cta">Associer ma carte</string>
-    <string name="loyalty_setup_text">Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.</string>
-    <string name="loyalty_setup_title">À vous les avantages fidélité\u00a0!</string>
+    <string name="loyalty_setup_linking_cta">J\'ai déja une carte</string>
+    <string name="loyalty_setup_text"><![CDATA[Bénéficiez sans plus attendre <a href="https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html"> <font color="#EF1033"><b>des avantages exclusifs fidélité</b></font> </a> en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.]]></string>
+    <string name="loyalty_setup_title">A vous les avantages fidélité\u00a0!</string>
     <string name="loyalty_signup_desc">Avant de créer ou d\'associer votre carte de fidélité, vous devez vous enregistrer. À vous les avantages Intermarché.</string>
     <string name="loyalty_signin_desc">Connectez-vous à votre compte pour accéder à votre espace fidélité, associer ou créer une carte.</string>
     <string name="loyalty_store_button">@string/next</string>
@@ -426,12 +425,17 @@
     <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de fidélité.</string>
     <string name="loyalty_store_title">Mon magasin fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
+    <string name="loyalty_ls_attach_success_button">Continuer mes courses</string>
+    <string name="loyalty_ls_activation_success_button"> Voir ma fidélité</string>
     <string name="loyalty_success_creation_msg">Vous recevrez un email de confirmation à l\'adresse %1$s dès qu\'elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>
     <string name="loyalty_success_linking_msg">Retrouvez dès à présent votre solde et vos avantages dans la rubrique Fidélité.</string>
     <string name="loyalty_success_linking_title">Votre carte est associée\u00a0!</string>
     <string name="loyalty_success_title">Félicitations</string>
-    <string name="loyalty_title">Mon espace fidélité</string>
+    <string name="loyalty_success_card_activation_title">C’est tout bon !</string>
+    <string name="loyalty_success_card_attach_message">Votre carte de fidélité a bien été activée.\nL\'association de votre carte de fidélité à votre compte digital peut prendre quelques minutes. Rendez-vous dans votre espace fidélité pour plus d\'informations. </string>
+    <string name="loyalty_success_card_activation_message">Votre carte de fidélité a bien été activée.\nProfitez-en dès maintenant en magasin.\nVous pouvez à tout moment associer votre carte de fidélité à votre compte pour profiter de tous ses avantages en ligne.</string>
+    <string name="loyalty_title">Ma carte de fidélité</string>
     <string name="loyalty_tos_accept_button">J\'accepte</string>
     <string name="loyalty_tos_msg">En cliquant sur ce bouton, j\'accepte les CGU et je crée ma carte</string>
     <string name="loyalty_tos_title">Conditions générales d\'utilisation</string>
@@ -440,6 +444,9 @@
     <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
     <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
     <string name="loyalty_rotate_phone_description"><![CDATA[<font face="Open Sans"><b>Astuce :</b> Pour afficher votre carte fidélité, basculez votre mobile ou cliquez sur l’image.</font>]]></string>
+
+    <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>
+    <string name="loyalty_state_waiting_association_message">Nous sommes en train d\’associer votre carte de fidélité à votre compte Intermarché. Cette opération peut prendre quelques minutes.</string>
 
     <string name="menu_action_sopping_cart">Panier</string>
 
@@ -737,6 +744,7 @@
     <string name="signup_success_loyalty_message">Bien entendu, une fois votre compte activé, vous pourrez associer ou créer une carte de fidélité.</string>
     <string name="signup_success_header">On y est presque !</string>
     <string name="signup_success_title">Félicitations\u00a0!</string>
+    <string name="selected_store_information">Vous êtes maintenant sur le magasin %s.</string>
 
     <string name="signup_type_title">Mon identité</string>
 
@@ -1153,6 +1161,11 @@
     <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
     <string name="close_dialog_content_desc">Touchez pour fermer cet écran.</string>
 
+    <string name="loyalty_store_change_dialog_title">Votre magasin fidélité</string>
+    <string name="loyalty_store_change_dialog_body"><![CDATA[<font face="Open Sans">Le magasin sur lequel vous allez activer votre carte est différent du magasin associé à votre compte digital.<br/><br/>Il deviendra votre magasin fidélité et sera le seul magasin dans lequel vous pourrez utiliser les euros cumulés sur votre carte (vous pourrez cependant les cumuler dans n\'importe quel magasin Intermarché).<br/><br/>Souhaitez-vous conserver le magasin <b>%s</b> comme magasin fidélité ou souhaitez-vous en changer ?</font>]]></string>
+    <string name="loyalty_store_change_dialog_keep_button">Conserver</string>
+    <string name="loyalty_store_change_dialog_change_button">Changer de magasin fidelité</string>
+
 
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
@@ -1552,20 +1565,32 @@
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
     <string name="feature_favourite_products_list_second_part">favourite products list (2)</string>
     <string name="feature_lucky_cart">lucky cart</string>
+    <string name="feature_lucky_cart_game">lucky cart game</string>
     <string name="feature_flash_sale">Vente flash</string>
     <string name="feature_data_dome">Datadome</string>
     <string name="feature_data_dome_user_agent">Datadome user agent</string>
     <string name="feature_too_good_to_go">Too good to go</string>
-
+    <string name="feature_ls_card">LS Card</string>
+    <string name="feature_itm_connect_migration">Itm Connect migration</string>
+    <string name="feature_criteo_butterfly">Criteo Butterfly</string>
+    <string name="feature_criteo_flagship">Criteo Flagship</string>
+    <string name="feature_tgtg_remote">TGTG Remote</string>
+    <string name="feature_home_edito_remote">EDITO Remote</string>
+    <string name="feature_home_header_remote">Home header Remote</string>
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
     <string name="too_good_to_go_btn">Découvrir</string>
     <string name="too_good_to_go_title">Intermarché s\'engage</string>
 
-    <string name="criteo_sdk">Criteo</string>
+
     <string name="card_loyalty_canceled_title_dialog">Votre carte de fidélité est résiliée</string>
     <string name="card_loyalty_canceled_message_dialog">Créez ou associez une nouvelle carte à votre compte pour continuer à profiter des avantages carte sur des centaines de produits. N\'hésitez pas à contacter notre Service Client pour en savoir plus.</string>
     <string name="card_loyalty_canceled_button_positive_dialog">Créer ou associer une carte</string>
     <string name="card_loyalty_canceled_button_cancel">Plus tard</string>
-
+    <string name="card_conflit_title_alert">Une carte est déjà associée</string>
+    <string name="card_conflit_msg_opreational_alert">Vous avez déjà une carte de fidélité associée à votre compte.\nSouhaitez-vous la conserver ou rattacher votre nouvelle carte ?\nSi vous souhaitez changer la carte associée à votre compte, votre ancienne carte reste active et vos euros cumulés restent utilisables en magasin.</string>
+    <string name="card_conflit_msg_ls_alert"> Vous avez déjà une carte de fidélité associée à votre compte.\nSouhaitez-vous la conserver ou rattacher votre nouvelle carte ?\nSi vous ne souhaitez pas changer la carte associée à votre compte, votre nouvelle carte sera activée et utilisable en magasin.\nSi vous souhaitez changer la carte associée à votre compte, votre ancienne carte reste active et vos euros cumulés restent utilisables en magasin.</string>
+    <string name="card_conflit_attach_card">Associer la nouvelle carte</string>
+    <string name="card_conflit_keep_card">Conserver mon ancienne carte</string>
+    <string name="add_new_card">Activer une nouvelle carte</string>
 </resources>

@@ -8,6 +8,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
+import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
@@ -31,6 +32,7 @@ import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
+import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
@@ -370,4 +372,15 @@ class NetworkModule {
         return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartBaseUrl, gsonConverterFactory)
                 .create(LuckyCartApi::class.java)
     }
+
+    @Provides
+    @Singleton
+    fun provideLuckyCartGameApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): LuckyCartGameApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartGameUrl, gsonConverterFactory)
+                .create(LuckyCartGameApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRemoteConfigApi() = RemoteConfigApi(if (BuildConfig.DEBUG) 0 else 60 * 60 * 12) // 0 seconds for debug and for users the refresh will be every 12 hours.
 }

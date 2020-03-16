@@ -77,7 +77,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             return@run anonymousCartId
         }
 
-    fun getAnonymousCartId(): String {
+    private fun getAnonymousCartId(): String {
         val currentDate = Calendar.getInstance().time
         val simpleDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", Locale.FRANCE)
         return "Anonymous -${simpleDateFormat.format(currentDate)}"

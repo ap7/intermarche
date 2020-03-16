@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
 import androidx.databinding.ObservableBoolean
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
@@ -66,7 +65,7 @@ class SignUpViewModel(private val accountService: AccountService,
             .onErrorComplete()
 
     fun validateCredentials(): Completable {
-        val account = AccountRequestBuilder.createAccount {
+        val account = AccountRequestBuilder.createAccountRequest {
             email = form.email
             password = form.password
         }
@@ -75,7 +74,7 @@ class SignUpViewModel(private val accountService: AccountService,
 
     // TODO migrate to private when activity minds its business
     internal fun createAccount(isMinimum: Boolean = false): Completable {
-        val account = AccountRequestBuilder.createAccount {
+        val account = AccountRequestBuilder.createAccountRequest {
             storeId = form.storeId
             isPro = form.isPro
             gender = form.gender

@@ -3,10 +3,11 @@ package com.intermarche.moninter.data.advertisement
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
+import com.intermarche.moninter.domain.advertisement.LuckyCartGameResponse
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import io.reactivex.Single
 
-class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val onlinePreferences: OnlinePreferences) : LuckyCartRepository {
+class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val luckyCartGameApi: LuckyCartGameApi, val onlinePreferences: OnlinePreferences) : LuckyCartRepository {
 
     companion object {
         private const val FALLBACK_USER_ID = "unknown"
@@ -38,5 +39,10 @@ class LuckyCartRepositoryImpl(val luckyCartApi: LuckyCartApi, val onlinePreferen
 
     private fun getUserId(): String = onlinePreferences.getAuthProfile()?.accountId
             ?: FALLBACK_USER_ID
+
+
+    override fun getGameAd(orderId: String): Single<LuckyCartGameResponse> {
+        return luckyCartGameApi.getGameAd(orderId)
+    }
 
 }

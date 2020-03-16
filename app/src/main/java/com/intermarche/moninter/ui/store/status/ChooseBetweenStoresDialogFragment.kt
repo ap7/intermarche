@@ -1,17 +1,18 @@
 package com.intermarche.moninter.ui.store.status
 
 import android.content.Context
-import android.content.DialogInterface
 import android.os.Bundle
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.StoreStatusChooseBetweenBinding
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModel.Listener
 import com.intermarche.moninter.ui.utils.requiredArguments
@@ -83,16 +84,18 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
     /* ****************************************
          * Handling viewModel callbacks
          * ****************************************/
-    override fun onStoreChosen() {
+    override fun onStoreChosen(remoteStore: Store?) {
         val baseActivity = activity
         if (baseActivity is BaseActivity) {
+            remoteStore?.let {
+                Toast.makeText(activity, resources.getString(R.string.selected_store_information, it.fullStoreName), Toast.LENGTH_LONG).show()
+            }
             baseActivity.reloadDataLayer()
             if (shouldShowLoyaltyCanceled) {
                 baseActivity.showLoyaltyCardCanceled()
             }
         }
         dismiss()
-
     }
 
 }

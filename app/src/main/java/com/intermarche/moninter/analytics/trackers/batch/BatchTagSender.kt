@@ -55,7 +55,6 @@ class BatchTagSender(private val locationSource: LocationSource) {
      * Log an event
      */
     fun logEvent(id: String, tagLabel: String? = null) {
-
         val label = tagLabel?.toSlugify()
 
         if (BuildConfig.DEBUG) {

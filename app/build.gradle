@@ -9,8 +9,8 @@ apply plugin: 'com.google.firebase.appdistribution'
 apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 5
-ext.versionMinor = 5
-ext.versionPatch = 2
+ext.versionMinor = 6
+ext.versionPatch = 0
 ext.versionClassifier = ""
 
 
@@ -181,6 +181,11 @@ android {
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_dev_site_key}\""
+
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                groups = "team-mobile"
+            }
         }
 
         auto {
@@ -188,17 +193,31 @@ android {
             versionNameSuffix = checkVersionNumber("", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                groups = "team-mobile"
+            }
         }
         sprint {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("SP", sprintNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                groups = "team-mobile"
+            }
         }
 
         rc {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("RC", releaseCandidate)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                groups = "team-mobile, homologateurs-tnr"
+            }
         }
 
 
@@ -224,6 +243,11 @@ android {
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_live_site_key}\""
+
+            firebaseAppDistribution {
+                serviceCredentialsFile = "$projectDir/intermarche-production-b34b724821e8.json"
+                groups = "team-mobile"
+            }
         }
     }
 

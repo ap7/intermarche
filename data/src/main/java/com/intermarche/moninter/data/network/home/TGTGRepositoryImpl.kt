@@ -1,28 +1,21 @@
 package com.intermarche.moninter.data.network.home
 
-import android.content.res.AssetManager
 import com.google.gson.GsonBuilder
 import com.intermarche.moninter.domain.home.TGTGLink
 import com.intermarche.moninter.domain.home.TGTGRepository
-import io.reactivex.Single
-import java.io.FileNotFoundException
-import java.io.InputStream
+import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
+import io.reactivex.Observable
 
-class TGTGRepositoryImpl(val assetManager: AssetManager) : TGTGRepository {
+class TGTGRepositoryImpl(val remoteConfigContract: RemoteConfigContract) : TGTGRepository {
 
-    private val tgtgFileName = "tgtg.json"
 
-    override fun getTGTGLinks(pdvId: String): Single<TGTGLink> {
-        return Single.fromCallable {
-            val tgtgJson = getJsonFromFile(assetManager, tgtgFileName)
-            GsonBuilder().create().fromJson(tgtgJson, Array<TGTGLink>::class.java)
-        }.map { tgtgList ->
+    override fun getTGTGLinks(pdvId: String): Observable<TGTGLink> {
+        return remoteConfigContract.fetchRemoteString("tooGoodToGo").map { tgtgJson ->
+
+            val tgtgList = GsonBuilder().create().fromJson(tgtgJson, Array<TGTGLink>::class.java)
             tgtgList.find { it.itmId == pdvId } ?: error("No link found for $pdvId")
+
         }
     }
 
-    private fun getJsonFromFile(assetManager: AssetManager, tgtgFileName: String): String {
-        val inputStream: InputStream = assetManager.open(tgtgFileName)
-        return inputStream.bufferedReader().use { it.readText() }
-    }
 }

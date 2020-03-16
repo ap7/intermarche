@@ -134,11 +134,16 @@ class SubstitutionViewModel(
         }
     }
 
-    fun saveSubstitutionStatus() {
-        shoppingCart.updateSubstitutionStatus(updatedSubstitutions.toList())
+    fun saveSubstitutionStatus(tagProductsSubstitution: ((Pair<Int, Int>) -> Unit)) {
+        val substitutionList = updatedSubstitutions.toList()
+        tagProductsSubstitution.invoke(Pair(substitutionList.filter { it.second }.size, substitutionList.size))
+        shoppingCart.updateSubstitutionStatus(substitutionList)
     }
 
     private fun updateSubstitutionAll(acceptsSubstitution: Boolean) {
+        if (!acceptsSubstitution) {
+            gaEventListener?.sendGaEvent()
+        }
         substitutableItems.forEach {
             if (updatedSubstitutions[it.product.idProduit] == null) {
                 updatedSubstitutions[it.product.idProduit] = acceptsSubstitution
@@ -200,6 +205,13 @@ class SubstitutionViewModel(
         compositeDisposable.clear()
         isSubstituteAllLiveSubject.onComplete()
         super.onCleared()
+    }
+
+
+    var gaEventListener: GaEventListener? = null
+
+    interface GaEventListener {
+        fun sendGaEvent()
     }
 
 }

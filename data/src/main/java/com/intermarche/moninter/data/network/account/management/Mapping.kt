@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.account.Floor.FLOOR_7
 import com.intermarche.moninter.domain.account.Floor.FLOOR_8
 import com.intermarche.moninter.domain.account.Floor.FLOOR_9
 import com.intermarche.moninter.domain.account.Floor.GROUND
+import com.intermarche.moninter.domain.account.TosData
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddresses
@@ -52,7 +53,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
             gender = genders.find { it.value == gender },
             isLoyaltyPending = isLoyaltyPending,
             loyaltyCard = if (loyaltyCardNumber == null) null else Account.LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId),
-            storeLoyaltyStatus =this.pdvFidOK?.toBoolean(),
+            storeLoyaltyStatus = this.pdvFidOK?.toBoolean(),
             loyaltyStatus = this.fidOK?.toBoolean())
 }
 
@@ -91,7 +92,10 @@ internal fun AccountRequest.toJson() = AccountJson(
         },
         corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) },
         fidOK = null,
-        pdvFidOK = null)
+        pdvFidOK = null,
+        attachCard = attachLSCard,
+        activateCard = activeCard,
+        cgus = listOfTos?.map { it.toJson() } ?: emptyList())
 
 
 private val Floor.serverValue: String?
@@ -124,6 +128,9 @@ private fun String.toFloor(): Floor? = when (this.toLowerCase()) {
     else -> null.also { Timber.wtf("Unknown floor value $this") }
 }
 
+private fun TosData.toJson(): TosDataJson {
+    return TosDataJson(code = code, dateAcceptation = dateOfAcceptation, version = version)
+}
 
 internal fun UserAddressesJson.toUserAddresses(countries: List<Country>): UserAddresses {
     val countryPerCode: Map<String, Country> = countries.associateBy { it.code }
@@ -194,10 +201,10 @@ private const val STATUS_CARD_OK = 2
 private const val STATUS_CARD_ASKED = 3
 private const val STATUS_CARD_FAILED = 10
 
-private const val OPTIN_EMAIL = "optIn1"
-private const val OPTIN_MAIL = "courrier"
-private const val OPTIN_SMS = "mobile"
-private const val OPTIN_GROUPEMENT = "optIn2"
-private const val OPTIN_SHARE = "partenaires"
-private const val OPTIN_PHONE = "fixe"
+const val OPTIN_EMAIL = "optIn1"
+const val OPTIN_MAIL = "courrier"
+const val OPTIN_SMS = "mobile"
+const val OPTIN_GROUPEMENT = "optIn2"
+const val OPTIN_SHARE = "partenaires"
+const val OPTIN_PHONE = "fixe"
 

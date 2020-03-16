@@ -14,6 +14,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
@@ -95,7 +96,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     }
 
     private fun initFormFields() {
-        if (viewModel.flowType == FlowType.CREATION) {
+        if (viewModel.flowType is FlowType.CREATION) {
             setTitle(R.string.loyalty_form_title)
             button.setText(R.string.loyalty_form_create_cta)
             birthDate.date = viewModel.form.birthDate
@@ -179,7 +180,13 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         emailInput.apply {
-            text = viewModel.form.email
+            text = if (viewModel.newEmail != null) {
+                isEnabled=false
+                viewModel.newEmail
+            } else {
+                isEnabled=true
+                viewModel.form.email
+            }
             validator = EmailField::validate
             textChangeListener = viewModel.form::email::set
         }
@@ -236,7 +243,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
     private fun attemptNext() {
         if (formValidator.validateForm()) {
-            tagManager.tagEvent(this,eventLabel = getString(R.string.event_label_succes),appellant = getString(R.string.interaction_loyalty_create_validate) )
+            tagManager.tagEvent(this, eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_loyalty_create_validate))
             goTo(LoyaltyTosActivity.createIntent(this))
         }
     }

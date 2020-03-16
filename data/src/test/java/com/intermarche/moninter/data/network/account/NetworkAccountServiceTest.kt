@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.utils.any
@@ -82,7 +81,7 @@ class NetworkAccountServiceTest {
             """)
         }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountRequestBuilder.createAccount { }).subscribe(observer)
+        accountService.validateFields(AccountRequestBuilder.createAccountRequest { }).subscribe(observer)
         observer.assertError(FieldValidationException::class.java)
         observer.assertError {
             it is FieldValidationException
@@ -106,7 +105,7 @@ class NetworkAccountServiceTest {
             """)
         }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountRequestBuilder.createAccount { }).subscribe(observer)
+        accountService.validateFields(AccountRequestBuilder.createAccountRequest { }).subscribe(observer)
         observer.assertError(UnexpectedException::class.java)
 
     }
@@ -115,7 +114,7 @@ class NetworkAccountServiceTest {
     fun should_complete_when_request_successful() {
         mockServer.setDispatcher { MockResponse().setResponseCode(200) }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountRequestBuilder.createAccount { }).subscribe(observer)
+        accountService.validateFields(AccountRequestBuilder.createAccountRequest { }).subscribe(observer)
         observer.assertNoErrors()
         observer.assertComplete()
     }
@@ -133,7 +132,7 @@ class NetworkAccountServiceTest {
             """)
         }
         val observer = TestObserver<Unit>()
-        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccount { }).subscribe(observer)
+        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccountRequest { }).subscribe(observer)
         observer.assertNoErrors()
         observer.assertComplete()
     }
@@ -144,7 +143,7 @@ class NetworkAccountServiceTest {
             MockResponse().setResponseCode(401)
         }
         val observer = TestObserver<Unit>()
-        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccount { }).subscribe(observer)
+        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccountRequest { }).subscribe(observer)
         observer.assertError(Exception::class.java)
 
     }
@@ -162,7 +161,7 @@ class NetworkAccountServiceTest {
                 }
             """)
         }
-        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         //when
         accountService.updateAccount("idAccount", accountRequest).test()
         //then
@@ -182,7 +181,7 @@ class NetworkAccountServiceTest {
                 }
             """)
         }
-        val accountRequest = AccountRequestBuilder.createAccount { storeId = null }
+        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = null }
         //when
         accountService.updateAccount("idAccount", accountRequest).test()
         //then
@@ -191,20 +190,20 @@ class NetworkAccountServiceTest {
 
     @Test
     fun should_an_update_store_request_invalidate_token() {
-        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aStore" }
+        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aStore" }
         assertThat(accountRequest.willInvalidateToken()).isTrue()
     }
 
     @Test
     fun should_an_update_request_without_store_not_invalidate_token() {
-        val accountRequest = AccountRequestBuilder.createAccount { storeId = null }
+        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = null }
         assertThat(accountRequest.willInvalidateToken()).isFalse()
     }
 
     @Test
     fun should_complete_after_creation_account() {
         //given
-        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         //when
         val testObserver = accountService.createAccount(accountRequest).test()
         //then
@@ -214,7 +213,7 @@ class NetworkAccountServiceTest {
     @Test
     fun should_get_error_after_creation_account_failure() {
         //given
-        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400)
         }
@@ -227,7 +226,7 @@ class NetworkAccountServiceTest {
     @Test
     fun should_wrap_error_when_updateAccount_and_response_has_an_API_message() {
         // Given
-        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody("{\"code\":\"erreur.id.mdp.inconnu\",\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}")
         }
@@ -243,7 +242,7 @@ class NetworkAccountServiceTest {
     @Test
     fun should_wrap_an_other_error_when_updateAccount_and_response_has_an_API_message() {
         // Given
-        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody("{ \"err\": [{ \"code\": \"erreur.email.unique\", \"message\": \"Il existe déjà un compte avec cet email.\", \"champs\": [] }]}")
         }

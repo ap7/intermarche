@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.cart
 
+import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson
@@ -104,6 +105,13 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                             }
                 }.map {
                     it.toCheckoutMethods()
+                }.doOnError { t ->
+                    if (t is ValidationShoppingCartConflictFoundException) {
+                        t.deliveryMethods?.shoppingCart?.let {
+                            cartRepository.setSnapshotAfterSync(emptyList(), it, true)
+
+                        }
+                    }
                 }
     }
     /* *********************************************

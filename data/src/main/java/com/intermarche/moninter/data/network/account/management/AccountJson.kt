@@ -28,8 +28,11 @@ class AccountJson(@SerializedName("email") val email: String?,
                   @SerializedName("statutAdrOrda") private val addressValidationStatus: Int?,
                   @SerializedName("dateAdrOrda") private val addressValidationDate: String?,
                   @SerializedName("dateEmailOrda") private val emailValidationDate: String?,
-                  @SerializedName("fidOK") val fidOK: String?=null,
-                  @SerializedName("pdvFidOK") val pdvFidOK: String?=null) {
+                  @SerializedName("fidOK") val fidOK: String? = null,
+                  @SerializedName("pdvFidOK") val pdvFidOK: String? = null,
+                  @SerializedName("attachCard") val attachCard: Boolean? = null,
+                  @SerializedName("activateCard") val activateCard: Boolean? = null,
+                  @SerializedName("cgus") val cgus: List<TosDataJson> = emptyList()) {
 
 
     class OptinJson(@SerializedName("nom") val name: String,
@@ -45,3 +48,4 @@ data class AccountErrorJson(@SerializedName("code") val code: String?,
 
 data class AccountErrorWrapperJson(@SerializedName("err") val errors: List<AccountErrorJson>?)
 
+data class TosDataJson(@SerializedName("codeCgu") val code: String?, @SerializedName("dateAcceptation") val dateAcceptation: String?, @SerializedName("idVerCgu") val version: String?)

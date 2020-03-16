@@ -6,7 +6,6 @@ import android.app.DatePickerDialog.OnDateSetListener
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
@@ -14,6 +13,7 @@ import android.view.View.OnTouchListener
 import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
@@ -21,6 +21,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LoyaltyCardField
@@ -51,8 +53,15 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     companion object {
         const val BARCODE_REQUEST_CODE = 1002
-
-        fun createIntent(source: Activity) = source.intentFor<LoyaltyLinkingActivity>()
+        fun createIntent(source: Activity, flowAccountCreation: Boolean? = null, credentialsBundle: Bundle? = null) = source.intentFor<LoyaltyLinkingActivity>().apply {
+            flowAccountCreation?.let {
+                putExtra(IS_FLOW_ACCOUNT_CREATION, flowAccountCreation)
+            }
+            credentialsBundle?.let {
+                putExtra(SignUpCredentialsActivity.EMAIL_ARG, it.getString(SignUpCredentialsActivity.EMAIL_ARG, ""))
+                putExtra(SignUpCredentialsActivity.PASSWORD_ARG, it.getString(SignUpCredentialsActivity.PASSWORD_ARG, ""))
+            }
+        }
     }
 
     //================================================
@@ -69,24 +78,30 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     private val button by bindView<LoadingButton>(R.id.loyalty_associate_card_button)
     private val fidNumberInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_card_number)
     private val formValidator = FormValidator()
-
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
     private var datePickerDialog: DatePickerDialog? = null
-
     //================================================
     // Lifecycle
     //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
-
-        if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
-            injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this))
+        val emailExtra = intent.extras?.getString(SignUpCredentialsActivity.EMAIL_ARG, "")
+        emailExtra?.let {
+            if (it.isNotEmpty()) viewModel.newEmail = it
+        }
+        val passwordExtra = intent.extras?.getString(SignUpCredentialsActivity.PASSWORD_ARG, "")
+        passwordExtra?.let {
+            if (it.isNotEmpty()) viewModel.newPassword = it
+        }
+        val flowAccountCreationExtra = intent?.extras?.getBoolean(IS_FLOW_ACCOUNT_CREATION)
+        flowAccountCreationExtra?.let {
+            viewModel.flowType = LINKING(it)
+        } ?: kotlin.run {
+            viewModel.flowType = LINKING(false)
         }
         viewModel.shouldResetLoyaltyFlow = false
-        viewModel.flowType = LINKING
         super.onCreate(savedInstanceState)
 
         initFormFields()
@@ -124,26 +139,37 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     private fun attemptIdentification() {
         if (formValidator.validateForm()) {
-            compositeDisposable += viewModel.verifyLoyaltyCard()
+            compositeDisposable += viewModel.verifyLoyaltyCard(verifyCardStatus = true)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { button.post { button.startAnimation() } }
                     .doFinally { button.post { button.revertAnimation() } }
                     .subscribe(
                             {
-                                tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_succes))
+                                val isCardOperational = it.infos?.operational ?: false
+                                tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_loyalty_link_validate), eventLabel = getString(R.string.event_label_succes))
+                                if (!isCardOperational) {
+                                    val flowAccountCreation = viewModel.flowType.withAccountCreation
+                                    viewModel.flowType = LS_CARD_FLOW(flowAccountCreation)
+                                    viewModel.lsCardPdvId = it.infos?.storeId
+                                } else {
+                                    viewModel.operationalCardStoreId = it.infos?.storeId
+                                }
+
                                 if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
                                 } else {
-                                    goTo(LoyaltyTosActivity.createIntent(this, true))
+                                    if (viewModel.flowType is LS_CARD_FLOW) goTo(LoyaltyStoreActivity.createIntent(this)) else goTo(LoyaltyTosActivity.createIntent(this))
                                 }
+
+
                             },
                             { error ->
                                 tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_fail))
                                 Timber.e(error)
                                 alertDialog = showAlertDialog {
                                     setTitle(R.string.loyalty_form_error_dialog_unkown_title)
-                                    setMessage(error.toMessage(this@LoyaltyLinkingActivity))
+                                    setMessage(if (error is LoyaltyException) this@LoyaltyLinkingActivity.getString(error.toMessageRes()) else error.toMessage(this@LoyaltyLinkingActivity))
                                     setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                                 }
                             }
@@ -175,16 +201,21 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
             }
         }
 
-        viewModel.form.birthDate?.let { birthDate.text = DateFormatter.format(it) }
+        viewModel.form.birthDate?.let {
+            birthDate.text = DateFormatter.format(it)
+            birthDate.isEnabled = birthDate.text.isNullOrEmpty() || viewModel.flowType == LINKING(true)
+        }
 
         lastNameInput.apply {
             text = viewModel.form.lastName
+            this.isEnabled = text.isNullOrEmpty()
             validator = LastNameField::validate
             textChangeListener = viewModel.form::lastName::set
         }
 
         firstNameInput.apply {
             text = viewModel.form.firstName
+            isEnabled = text.isNullOrEmpty()
             validator = FirstNameField::validate
             textChangeListener = viewModel.form::firstName::set
         }
@@ -223,11 +254,12 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
 }
 
-fun LoyaltyException.toMessageRes():Int{
-    return when(type){
+fun LoyaltyException.toMessageRes(): Int {
+    return when (type) {
         LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
         LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
         LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
+        LoyaltyException.Type.CARD_OUTDATED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
     }
 
 }

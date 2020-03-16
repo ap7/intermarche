@@ -5,16 +5,18 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
-import com.intermarche.moninter.core.fullStoreName
+import com.intermarche.moninter.data.advertisement.AdClickAction
+import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
@@ -67,6 +69,8 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
     private val remainingOrderSection by bindView<LinearLayout>(R.id.order_recap_remaining_cart)
     private val goToCartView by bindView<TextView>(R.id.remaining_cart_go_to_cart)
 
+    private val luckyCartContainer by bindView<FrameLayout>(R.id.recap_lucky_cart_container)
+
     val disposable = CompositeDisposable()
 
     /* ******************* */
@@ -89,6 +93,22 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                     Timber.e(it.toString())
                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${OrderRecapActivity::class.java.simpleName}injectAndInit")
                 }
+
+        disposable += viewModel.getLuckyCartGame().subscribe({ banner ->
+                                                                 banner.setOnAdClickListener(object : OnAdClickListener {
+                                                                     override fun onAdClicked(clickAction: AdClickAction) {
+                                                                         if (clickAction.type == AdClickAction.TYPE_GAME) {
+                                                                             clickAction.src?.let { gameUrl ->
+                                                                                 openCustomTab(gameUrl)
+                                                                             }
+                                                                         }
+                                                                     }
+                                                                 })
+                                                                 luckyCartContainer.addView(banner.getView(this))
+                                                             }, {
+                                                                 luckyCartContainer.removeAllViews()
+                                                                 Timber.e(it)
+                                                             })
     }
 
     override fun onSupportNavigateUp(): Boolean {

@@ -1,65 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModel"/>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModel" />
     </data>
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <LinearLayout android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="@dimen/value_16dp">
 
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H3"
+        <TextView style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/signup_select_a_store_title"/>
+            android:text="@string/signup_select_a_store_title" />
 
-        <TextView
-            style="@style/AppTheme.TextAppearance"
+        <TextView style="@style/AppTheme.TextAppearance"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
-            android:text="@string/signup_select_a_store_message"/>
+            android:text="@string/signup_select_a_store_message" />
 
-        <RadioGroup
-            android:id="@+id/store_chooser_group"
+        <RadioGroup android:id="@+id/store_chooser_group"
             contentModels="@{model.candidates}"
             contentViewLayout="@{@layout/store_status_candidate_item}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_16dp"
             android:onCheckedChanged="@{() -> model.onCheckChanged()}"
-            android:orientation="vertical"
-            />
+            android:orientation="vertical" />
 
-        <TextView
-            android:layout_marginTop="@dimen/value_8dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            style="@style/AppTheme.TextAppearance.Warning"
-            visible="@{model.error != 0}"
+        <TextView style="@style/AppTheme.TextAppearance.Warning"
             textRes="@{model.error}"
-            tools:text="Une erreur est survenue"/>
-
-
-        <com.intermarche.moninter.ui.widget.LoadingButton
-            setLoading="@{model.isLoading}"
+            visible="@{model.error != 0}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:layout_marginTop="@dimen/value_16dp"
-            android:enabled="@{model.isValid}"
-            android:onClick="@{() -> model.terminate()}"
-            android:paddingEnd="@dimen/value_24dp"
-            android:paddingStart="@dimen/value_24dp"
-            android:text="@string/store_locator_cell_choose_label"
-            />
+            android:layout_marginTop="@dimen/value_8dp"
+            tools:text="Une erreur est survenue" />
+
+
+        <LinearLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <com.intermarche.moninter.ui.widget.LoadingButton setLoading="@{model.isCancelProcessLoading}"
+                visible="@{model.isCancelProcessVisible}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:onClick="@{() -> model.onCancelClick()}"
+                android:paddingStart="@dimen/value_24dp"
+                android:paddingEnd="@dimen/value_24dp"
+                android:text="@string/cancel" />
+
+            <com.intermarche.moninter.ui.widget.LoadingButton setLoading="@{model.isLoading}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:enabled="@{model.isValid}"
+                android:onClick="@{() -> model.terminate()}"
+                android:paddingStart="@dimen/value_24dp"
+                android:paddingEnd="@dimen/value_24dp"
+                android:text="@string/store_locator_cell_choose_label" />
+
+        </LinearLayout>
     </LinearLayout>
 </layout>

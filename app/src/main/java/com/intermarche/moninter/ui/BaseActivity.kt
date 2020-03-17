@@ -39,10 +39,12 @@ import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 import android.net.Uri
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
+import java.lang.Exception
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
@@ -99,12 +101,13 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                 dialogInterface.dismiss()
 
                 var appPackageName = packageName
-                appPackageName = appPackageName.replace(".debug", "")
-
-
+                if (BuildConfig.DEBUG) {
+                    appPackageName = appPackageName.replace(".debug", "")
+                }
+                
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$appPackageName")))
-                } catch (anfe: android.content.ActivityNotFoundException) {
+                } catch (e: Exception) {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$appPackageName")))
                 }
 

@@ -43,7 +43,8 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
-import java.lang.Exception
+import kotlin.math.pow
+import kotlin.math.sqrt
 
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
@@ -65,6 +66,16 @@ private fun Context.findActivityContext(): Activity? {
             else -> return null
         }
     }
+}
+
+fun Context.isTablet(): Boolean {
+    val display = (this as Activity).windowManager.defaultDisplay
+    val metrics = DisplayMetrics()
+    display.getMetrics(metrics)
+    val widthInches = metrics.widthPixels / metrics.xdpi
+    val heightInches = metrics.heightPixels / metrics.ydpi
+    val diagonalInches = sqrt(widthInches.pow(2) + heightInches.pow(2));
+    return diagonalInches >= 7.0
 }
 
 fun Context.inflate(resource: Int, parent: ViewGroup? = null, attachToRoot: Boolean = false) = LayoutInflater.from(this).inflate(resource, parent, attachToRoot)
@@ -281,7 +292,7 @@ fun FragmentActivity.openRedirectCriteo(stoFormatOptionValue: String, stoFormatO
                 openCustomTab(uri)
             }
         }
-        VIDEO,LEGAL -> {
+        VIDEO, LEGAL -> {
             val uri = Uri.parse(stoFormatOptionValue)
             openCustomTab(uri)
 
@@ -290,7 +301,7 @@ fun FragmentActivity.openRedirectCriteo(stoFormatOptionValue: String, stoFormatO
             val uri = Uri.parse(stoFormatOptionValue)
             this.openPdvFile(uri)
         }
-        
+
     }
 
 }

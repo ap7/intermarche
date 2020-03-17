@@ -95,8 +95,8 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     }
 
 
-    override fun activateLoyaltyCard(accountNumber: String, attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?): Completable {
-        return loyaltyApi.activateLoyaltyCard(accountNumber, createLoyaltyActivationRequest(attachCard, activeCard, optins, birthDate, firstName, lastName, pdvId, fidNumber)).map {
+    override fun activateLoyaltyCard(accountNumber: String, attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?,email:String?): Completable {
+        return loyaltyApi.activateLoyaltyCard(accountNumber, createLoyaltyActivationRequest(attachCard, activeCard, optins, birthDate, firstName, lastName, pdvId, fidNumber,email)).map {
             if (it.isSuccessful) {
                 if (attachCard) localPreferences.requestLSCardUpdate()
             } else {

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
@@ -18,6 +19,16 @@ import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SERVICE_TYP
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SLOT_TIME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_TOTAL_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_CODE_VALUE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_104
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_57
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_58
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_59
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_60
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_62
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_63
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_64
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_65
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_66
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
@@ -27,7 +38,12 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
+import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProspectusBenefit
+import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
@@ -36,6 +52,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.isTablet
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 import java.util.ArrayList
@@ -336,6 +353,17 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val LIST_NAME_KEY = "list_name"
         const val BASKET_ID_KEY = "basket_id"
         const val QUERY_SEARCH_KEY = "QUERY_SEARCH"
+        //Dimension Variables
+        const val PRODUCT_DIMENSION_57 = "dimension57"
+        const val PRODUCT_DIMENSION_58 = "dimension58"
+        const val PRODUCT_DIMENSION_104 = "dimension104"
+        const val PRODUCT_DIMENSION_59 = "dimension59"
+        const val PRODUCT_DIMENSION_60 = "dimension60"
+        const val PRODUCT_DIMENSION_62 = "dimension62"
+        const val PRODUCT_DIMENSION_63 = "dimension63"
+        const val PRODUCT_DIMENSION_64 = "dimension64"
+        const val PRODUCT_DIMENSION_65 = "dimension65"
+        const val PRODUCT_DIMENSION_66 = "dimension66"
     }
 }
 
@@ -343,7 +371,7 @@ interface UpdateUserPropertiesListener {
     fun onUpdateUserProperties()
 }
 
-fun Product.toBundle(quantity: Int, index: Int? = null): Bundle {
+fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null, acceptSubstitution: Boolean? = null): Bundle {
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.ITEM_ID, idProduit)
     bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
@@ -356,7 +384,33 @@ fun Product.toBundle(quantity: Int, index: Int? = null): Bundle {
     if (index != null) {
         bundle.putLong(FirebaseAnalytics.Param.INDEX, index.toLong())
     }
+    bundle.putString(PRODUCT_DIMENSION_57, getBenefitTag(this))
+    bundle.putString(PRODUCT_DIMENSION_58, getBenefitTag(this))
+    bundle.putString(PRODUCT_DIMENSION_59, if (context?.isTablet() == true) "Tablet" else "Mobile")
+    bundle.putLong(PRODUCT_DIMENSION_104, if (isAvailable) 1 else 0)
+    bundle.putString(PRODUCT_DIMENSION_60, context?.javaClass?.simpleName ?: "")
+    if (isMarketPlace) {
+        bundle.putString(PRODUCT_DIMENSION_62, marketPlace?.seller?.name ?: "")
+        bundle.putString(PRODUCT_DIMENSION_63, marketPlace?.seller?.ratings?.rate?.toString() ?: "")
+        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString()
+                ?: "")
+        bundle.putString(PRODUCT_DIMENSION_65, marketPlace?.offers?.size.toString())
+    }
+    acceptSubstitution?.let {
+        bundle.putString(PRODUCT_DIMENSION_66, it.toString())
+    }
     return bundle
+}
+
+fun getBenefitTag(product: Product): String {
+    return when {
+        product.isMarketPlace -> "marketplace"
+        product.benefit is BundleDiscount -> "lot virtuel"
+        product.benefit is LoyaltyCardBenefit -> "avantage carte"
+        product.benefit is ProspectusBenefit -> "prospectus"
+        product.benefit is ImmediateReduction -> "remise immediate"
+        else -> ""
+    }
 }
 
 fun OrderTag.toBundle(): Bundle {
@@ -371,7 +425,7 @@ fun OrderTag.toBundle(): Bundle {
     }
     val productsBundle = ArrayList<Bundle>()
     shoppingCartItems.forEach {
-        productsBundle.add(it.product.toBundle(it.quantityIncrementCount))
+        productsBundle.add(it.product.toBundle(it.quantityIncrementCount, acceptSubstitution = it.acceptsSubstitution))
     }
     bundle.putParcelableArrayList("items", productsBundle)
     return bundle
@@ -404,5 +458,6 @@ fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
         HOME -> GALLERY_FROM_HOME
         RAYON -> GALLERY_FROM_RAYON
     })
+    bundle.putString(FirebaseAnalytics.Param.CREATIVE_NAME, this.description?.toSlugify())
     return bundle
 }

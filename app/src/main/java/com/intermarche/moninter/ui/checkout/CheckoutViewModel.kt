@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.content.Context
 import android.os.Bundle
+import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -11,7 +13,6 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
@@ -36,7 +37,6 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -60,6 +60,8 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
+import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter.formatSlotTag
@@ -128,6 +130,18 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
+    fun getUiBenefit(context: Context): ShoppingCartBenefitsViewModel {
+        return shoppingCartSummary.uiCartBenefits?.let {
+            benefitUiVisibility.set(true)
+            val globalBenefitsList = generateGlobalBenefitsList(it, context)
+            ShoppingCartBenefitsViewModel(globalBenefitsList)
+        } ?: kotlin.run {
+            benefitUiVisibility.set(false)
+            return ShoppingCartBenefitsViewModel(emptyList())
+        }
+    }
+
+    var benefitUiVisibility = ObservableBoolean(false)
 
     var orderTag: OrderTag? = null
     var orderPurchaseTag: OrderPurchaseTag? = null

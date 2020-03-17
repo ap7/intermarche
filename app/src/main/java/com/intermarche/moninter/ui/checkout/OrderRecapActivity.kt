@@ -121,6 +121,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
     private fun initViews(orderSummary: UiOrderSummary) {
         binding.paymentDetails = viewModel.paymentDetailsViewModel
         binding.model = orderSummary.shopAnimations
+        binding.checkoutModel = viewModel
         title_cart_total.text = orderSummary.cartItemCountLabel
         orderNumberView.text = orderSummary.orderNumber
         cartAmountView.text = orderSummary.totalPayableLabel
@@ -170,7 +171,6 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
 
             }
         }
-        setupBenefitsCart()
         if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
             manageRemainingOrderProducts()
         }
@@ -207,22 +207,6 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         )
-    }
-
-    private fun setupBenefitsCart() {
-        val uiCartBenefits = viewModel.shoppingCartSummary.uiCartBenefits
-        uiCartBenefits?.let {
-            if (it.userHasLoyaltyCard) {
-                cart_benefit_loyalty_card.visibility = View.VISIBLE
-                cart_benefit_loyalty_card_price.text = it.totalLoyaltyCardBenefit
-                        ?: PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 0.0)
-            } else {
-                cart_benefit_loyalty_card.visibility = View.GONE
-            }
-            cart_benefit_discount_price.text = it.totalDiscount
-                    ?: PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 0.0)
-        } ?: benefit_container.go()
-
     }
 
     override fun onResume() {

@@ -112,7 +112,7 @@ class ProductListAdapter(private val context: Context,
                                                                       flashSaleContainer.flash_sale_number.text = ""
                                                                   },
                                                                   onFinished = {
-                                                                      models.removeAt(position)
+                                                                      models.removeAt(getItemPosition(position))
                                                                       notifyDataSetChanged()
                                                                       itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
                                                                   },
@@ -199,21 +199,25 @@ class ProductListAdapter(private val context: Context,
     }
 
     private fun getItem(position: Int): ItemListModels {
+        return models[getItemPosition(position)]
+
+    }
+
+    private fun getItemPosition(position: Int): Int {
         return if (position > bannerPosition && luckyCartBanner != null) {
-            val positionLc = position - 1 - (position - bannerPosition) / bannerRepeatAfterPosition
-            models[positionLc]
+            position - 1 - (position - bannerPosition) / bannerRepeatAfterPosition
         } else {
-            models[position]
+            position
         }
 
     }
 
-    fun updateData(models: List<CellProductModel>, diff: DiffResult? = null, attachButterFly: Boolean = true) {
+    fun updateData(models: List<CellProductModel>, attachButterFly: Boolean = true) {
         this.models = models.toJavaArrayList()
         if (attachButterFly) {
             attachButterFly()
         }
-        diff?.dispatchUpdatesTo(this) ?: notifyDataSetChanged()
+        notifyDataSetChanged()
     }
 
     fun clear() {

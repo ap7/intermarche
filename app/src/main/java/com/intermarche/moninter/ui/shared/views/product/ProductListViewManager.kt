@@ -98,7 +98,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
                 } else items
         val attachCriteo = selectedFilters.isEmpty()
-        productsAdapter.updateData(filteredItems, if (attachCriteo) DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems().filterIsInstance(CellProductModel::class.java), items)) else null, attachCriteo)
+        productsAdapter.updateData(filteredItems, attachCriteo)
         if (shouldResetRecyclerPosition.get()) {
             recyclerView.scrollToPosition(0)
             shouldResetRecyclerPosition.set(false)

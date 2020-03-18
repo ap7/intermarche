@@ -25,6 +25,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TOO_GOOD_TO_GO
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LS_CARD
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART_GAME
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.RATING_POPUP
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TGTG_REMOTE
 
 object LocalFeatureFlipping : FeatureFlipping {
@@ -63,6 +64,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeatureTgtgRemoteEnabled() = isFeatureActivated(TGTG_REMOTE)
     fun isFeatureHomeEditoEnabled() = isFeatureActivated(HOME_EDITO_REMOTE)
     fun isFeatureHomeHeaderRemoteEnabled() = isFeatureActivated(HOME_HEADER_REMOTE)
+    fun isRatingPopupEnabled()= isFeatureActivated(RATING_POPUP)
 
 }
 

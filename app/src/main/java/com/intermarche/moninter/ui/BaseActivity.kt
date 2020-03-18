@@ -1,9 +1,11 @@
 package com.intermarche.moninter.ui
 
 import android.app.Dialog
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.os.Handler
@@ -13,8 +15,6 @@ import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
-import com.intermarche.moninter.R
-import com.intermarche.moninter.R.id
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
@@ -31,13 +31,21 @@ import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
 import io.didomi.sdk.Didomi
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
+import android.net.Uri
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
+import java.lang.Exception
+
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
     @Inject lateinit var appVersionManager: AppVersionManager
@@ -84,6 +92,48 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     }
 
+    private fun showRatingDialog() {
+        dialog?.dismiss()
+        dialog = showAlertDialog {
+            setTitle(getString(R.string.rating_dialog_title))
+            setMessage(getString(R.string.rating_dialog_message))
+            setPositiveButton(getString(R.string.rating_dialog_to_store_button)) { dialogInterface, Int ->
+                dialogInterface.dismiss()
+
+                var appPackageName = packageName
+                if (BuildConfig.DEBUG) {
+                    appPackageName = appPackageName.replace(".debug", "")
+                }
+                
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$appPackageName")))
+                } catch (e: Exception) {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$appPackageName")))
+                }
+
+            }
+            setNegativeButton(getString(R.string.rating_dialog_dissmis)) { DialogInterface, Int ->
+                DialogInterface.dismiss()
+                showReviewDialog()
+            }
+        }
+    }
+
+    private fun showReviewDialog() {
+        dialog?.dismiss()
+        dialog = showAlertDialog {
+            setTitle(getString(string.rating_sav_dialog_title))
+            setMessage(getString(string.rating_sav_dialog_message))
+            setPositiveButton(getString(string.rating_sav_dialog_positive_button)) { dialogInterface, _ ->
+                dialogInterface.dismiss()
+                goTo(AccountSavThemesActivity.createIntent(this@BaseActivity))
+            }
+            setNegativeButton(getString(string.rating_sav_dialog_negative_button)) { dialogInterface, _ ->
+                dialogInterface.dismiss()
+            }
+        }
+    }
+
     private fun createDialogLoyaltyCanceled(): AlertDialog {
         return createAlertDialog {
             setTitle(getString(R.string.card_loyalty_canceled_title_dialog))
@@ -113,11 +163,18 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         }
     }
 
+    val ratingBroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            showRatingDialog()
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
         sendScreenTag()
         tagManager.setBatchDoNotDisturbMode(false)
+        LocalBroadcastManager.getInstance(this).registerReceiver(ratingBroadcastReceiver, IntentFilter(MonInterApplication.SHOW_RATING_POPUP))
 
     }
 
@@ -128,6 +185,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun onPause() {
         super.onPause()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.remove()
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(ratingBroadcastReceiver)
     }
 
     override fun onDestroy() {
@@ -171,7 +229,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     fun initToolbar() {
-        findViewById<Toolbar>(id.toolbar)?.let {
+        findViewById<Toolbar>(R.id.toolbar)?.let {
             toolbar = it
             setSupportActionBar(it)
         }

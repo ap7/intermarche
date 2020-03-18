@@ -17,6 +17,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsVal
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.ITM_MIGRATION_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LUCKY_CART_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LUCKY_CART_GAME_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.RATING_POPUP_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.TGTG_REMOTE_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.TOO_GOOD_TO_GO_DEFAULT_VALUE
 
@@ -52,7 +53,8 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     ITM_CONNECT_MIGRATION(R.id.feature_itm_migration, isActivatedByDefault = ITM_MIGRATION_DEFAULT_VALUE),
     TGTG_REMOTE(R.id.feature_tgtg_remote,isActivatedByDefault = TGTG_REMOTE_DEFAULT_VALUE),
     HOME_EDITO_REMOTE(R.id.feature_home_edito, isActivatedByDefault = HOME_EDITO_REMOTE_DEFAULT_VALUE),
-    HOME_HEADER_REMOTE(R.id.feature_home_header_remote, isActivatedByDefault = HOME_HEADER_REMOTE_DEFAULT_VALUE);
+    HOME_HEADER_REMOTE(R.id.feature_home_header_remote, isActivatedByDefault = HOME_HEADER_REMOTE_DEFAULT_VALUE),
+    RATING_POPUP(R.id.feature_rating_popup,RATING_POPUP_DEFAULT_VALUE);
 
 
     companion object {

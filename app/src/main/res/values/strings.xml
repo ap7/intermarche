@@ -1577,6 +1577,7 @@
     <string name="feature_tgtg_remote">TGTG Remote</string>
     <string name="feature_home_edito_remote">EDITO Remote</string>
     <string name="feature_home_header_remote">Home header Remote</string>
+    <string name="feature_rating_popup">Notation app</string>
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
     <string name="too_good_to_go_btn">Découvrir</string>
@@ -1593,4 +1594,15 @@
     <string name="card_conflit_attach_card">Associer la nouvelle carte</string>
     <string name="card_conflit_keep_card">Conserver mon ancienne carte</string>
     <string name="add_new_card">Activer une nouvelle carte</string>
+
+    <!--rating-->
+    <string name="rating_dialog_title">Votre avis compte pour nous !</string>
+    <string name="rating_dialog_message">Que pensez-vous de votre expérience de courses en ligne ?</string>
+    <string name="rating_dialog_to_store_button">Au top !</string>
+    <string name="rating_dialog_dissmis">Bien, mais…</string>
+    <string name="rating_sav_dialog_title">Dites-nous ce qui pourrait mieux fonctionner !</string>
+    <string name="rating_sav_dialog_message">Écrivez-nous ce qui vous a gêné ou paru compliqué dans votre expérience de courses. C’est la meilleure façon pour nous d’améliorer l’application afin qu’elle réponde vraiment à vos attentes.</string>
+    <string name="rating_sav_dialog_positive_button">Oui</string>
+    <string name="rating_sav_dialog_negative_button">Non</string>
+
 </resources>

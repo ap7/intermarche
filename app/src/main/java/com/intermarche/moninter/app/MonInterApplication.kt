@@ -2,13 +2,20 @@ package com.intermarche.moninter.app
 
 import android.app.Activity
 import android.app.Application.ActivityLifecycleCallbacks
+import android.content.Intent
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.os.Bundle
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustConfig
 import com.batch.android.Batch
+import com.batch.android.Batch.Messaging
+import com.batch.android.Batch.Messaging.LifecycleListener
+import com.batch.android.Batch.Messaging.LifecycleListener2
 import com.batch.android.BatchActivityLifecycleHelper
+import com.batch.android.BatchInAppMessage
+import com.batch.android.BatchModalContent
 import com.batch.android.Config
 import com.bumptech.glide.request.target.ViewTarget
 import com.crashlytics.android.Crashlytics
@@ -41,6 +48,7 @@ import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.didomi.sdk.Didomi
@@ -54,6 +62,10 @@ import timber.log.Timber.DebugTree
 import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
+    companion object {
+        const val SHOW_RATING_POPUP = "show_rating_popup"
+        const val RATING_POPUP_TITLE = "notation"
+    }
 
     override fun onActivityPaused(activity: Activity?) {
 
@@ -85,7 +97,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     private lateinit var appInitializer: AppInitializer
 
     val vendors = enumValues<Vendors>()
-
     override fun onCreate() {
         super.onCreate()
         Fabric.with(this,
@@ -136,6 +147,29 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
 
     private fun initBatch() {
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        Messaging.setLifecycleListener(object : LifecycleListener2 {
+            override fun onBatchMessageShown(p0: String?) {
+            }
+
+            override fun onBatchInAppMessageReady(inApp: BatchInAppMessage): Boolean {
+                if (!LocalFeatureFlipping.isRatingPopupEnabled()) return false
+                val content = inApp.content
+                if (content is BatchModalContent) {
+                    return if (content.title == RATING_POPUP_TITLE) {
+                        LocalBroadcastManager.getInstance(this@MonInterApplication).sendBroadcast(Intent(SHOW_RATING_POPUP))
+                        true
+                    } else {
+                        false
+                    }
+                }
+                return false
+
+            }
+
+            override fun onBatchMessageClosed(p0: String?) {
+            }
+
+        })
         registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
         Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
         if (VERSION.SDK_INT >= VERSION_CODES.M) {

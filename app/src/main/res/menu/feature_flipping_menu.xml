@@ -113,5 +113,9 @@
 		<item android:id="@+id/feature_home_header_remote"
 			android:checkable="true"
 			android:title="@string/feature_home_header_remote" />
+
+        <item android:id="@+id/feature_rating_popup"
+            android:checkable="true"
+            android:title="@string/feature_rating_popup" />
 	</group>
 </menu>

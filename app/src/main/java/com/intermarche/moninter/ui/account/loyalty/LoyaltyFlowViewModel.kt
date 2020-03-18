@@ -115,8 +115,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
             }
         }
     }
-    @VisibleForTesting
-    fun buildAccountRequest(): AccountRequest {
+
+    private fun buildAccountRequest(): AccountRequest {
         val userAccount = userProfile.getAccount()
         return AccountRequestBuilder.createAccountRequest {
             loyaltyCardNumber = form.loyaltyCardNumber

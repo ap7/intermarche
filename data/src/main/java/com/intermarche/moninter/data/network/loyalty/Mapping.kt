@@ -106,8 +106,8 @@ internal fun LoyaltyResponseExtendedJson.ErrorJson.toException() = when (code) {
     else -> Exception()
 }
 
-internal fun createLoyaltyActivationRequest(attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?): LoyaltyActivationRequest {
-    return LoyaltyActivationRequest(attachCard, activeCard, optins?.toOptinsJson(), birthDate?.toJson(false), firstName, lastName, pdvId, fidNumber)
+internal fun createLoyaltyActivationRequest(attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?,email:String?): LoyaltyActivationRequest {
+    return LoyaltyActivationRequest(attachCard, activeCard, optins?.toOptinsJson(), birthDate?.toJson(false), firstName, lastName, pdvId, fidNumber,email)
 }
 
 internal fun LoyaltyActivationOptin.toOptinsJson(): List<LoyaltyActivationRequest.OptinJson> = mutableListOf<LoyaltyActivationRequest.OptinJson>().apply {

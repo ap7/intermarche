@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.loyalty
 
-import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -164,14 +163,13 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 mail = form.optinMail ?: false orAccountValue userAccount?.optins?.mail
                 sms = form.optinSms ?: false orAccountValue userAccount?.optins?.sms
                 email = form.optinEmail ?: false orAccountValue userAccount?.optins?.email
-                shareDetails = form.optinShareDetails ?: false orAccountValue userAccount?.optins?.shareDetails
-                groupement = form.optinGroupement ?: false orAccountValue userAccount?.optins?.groupement
+                shareDetails = form.optinShareDetails ?: false orAccountValue userAccount ?. optins ?. shareDetails
+                groupement = form.optinGroupement ?: false orAccountValue userAccount ?. optins ?. groupement
                 phone = form.phone?.let {
                     if (form.phone?.isMobilePhone(form.country) == true) null else false
                 } ?: kotlin.run {
                     userAccount?.optins?.phone
                 }
-
             }
         }
     }
@@ -191,19 +189,25 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     fun activateLsCard(attach: Boolean = true): Completable {
         return userProfile.getAuthProfile()?.let {
             val userAccount = userProfile.getAccount()
-            loyaltyRepository.activateLoyaltyCard(it.accountId, attach, true, LoyaltyActivationOptin(form.optinMail
-                                                                                                             ?: userAccount?.optins?.mail,
-                                                                                                     form.optinSms
-                                                                                                             ?: userAccount?.optins?.mail,
-                                                                                                     form.optinEmail
-                                                                                                             ?: userAccount?.optins?.mail,
-                                                                                                     form.optinEmail
-                                                                                                             ?: userAccount?.optins?.mail,
-                                                                                                     form.optinEmail
-                                                                                                             ?: userAccount?.optins?.mail),
-                                                  userAccount?.birthDate, userAccount?.firstName, userAccount?.lastName, form.loyaltyStoreId
-                                                          ?: lsCardPdvId
-                                                          ?: userAccount?.storeId, form.loyaltyCardNumber)
+            loyaltyRepository.activateLoyaltyCard(accountNumber = it.accountId,
+                                                  attachCard = attach,
+                                                  activeCard = true,
+                                                  optins = LoyaltyActivationOptin(form.optinMail
+                                                                                          ?: userAccount?.optins?.mail,
+                                                                                  form.optinSms
+                                                                                          ?: userAccount?.optins?.mail,
+                                                                                  form.optinEmail
+                                                                                          ?: userAccount?.optins?.mail,
+                                                                                  form.optinEmail
+                                                                                          ?: userAccount?.optins?.mail,
+                                                                                  form.optinEmail
+                                                                                          ?: userAccount?.optins?.mail),
+                                                  birthDate = userAccount?.birthDate,
+                                                  firstName = userAccount?.firstName,
+                                                  lastName = userAccount?.lastName,
+                                                  pdvId = form.loyaltyStoreId ?: lsCardPdvId ?: userAccount?.storeId,
+                                                  fidNumber = form.loyaltyCardNumber,
+                                                  email = form.email ?:userAccount?.email)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
         } ?: Completable.error(UserNotConnectedException())

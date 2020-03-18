@@ -4,13 +4,10 @@
         xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
         <variable name="model" type="com.intermarche.moninter.ui.checkout.CheckoutShopAnimationsViewModel"/>
-
+        <variable name="checkoutModel" type="com.intermarche.moninter.ui.checkout.CheckoutViewModel"/>
         <variable name="paymentDetails"
                   type="com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel"/>
-
-
     </data>
 
     <LinearLayout
@@ -338,6 +335,7 @@
 
                 <LinearLayout
                     android:id="@+id/benefit_container"
+                    visible="@{checkoutModel.benefitUiVisibility}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:background="@color/white"
@@ -357,51 +355,8 @@
                         android:drawableStart="@drawable/ic_benfits_recap"
                         android:text="@string/recap_benefits_titles"/>
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:id="@+id/benfits_cart_list"
-                        xmlns:android="http://schemas.android.com/apk/res/android"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/value_16dp">
-
-
-                        <LinearLayout
-                            android:id="@+id/cart_benefit_loyalty_card"
-                            style="@style/AppTheme.Cart.Benefit.Recap"
-                            android:layout_marginTop="8dp"
-                            android:background="@drawable/bg_shopping_cart_benefit_recap"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toStartOf="@+id/cart_benefit_discount"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
-
-                            <TextView
-                                android:id="@+id/cart_benefit_loyalty_card_price"
-                                style="@style/LoyaltyRecap"/>
-
-                            <TextView
-                                style="@style/AppTheme.Cart.Benefit.Recap.Text"
-                                android:text="@string/shopping_cart_benefit_loyalty_text"/>
-                        </LinearLayout>
-
-
-                        <LinearLayout android:id="@+id/cart_benefit_discount"
-                                      style="@style/AppTheme.Cart.Benefit.Recap"
-                                      android:layout_marginTop="8dp"
-                                      android:background="@drawable/bg_shopping_cart_benefit_recap"
-                                      app:layout_constraintBottom_toBottomOf="parent"
-                                      app:layout_constraintEnd_toEndOf="parent"
-                                      app:layout_constraintStart_toEndOf="@id/cart_benefit_loyalty_card"
-                                      app:layout_constraintTop_toTopOf="parent">
-
-                            <TextView android:id="@+id/cart_benefit_discount_price"
-                                      style="@style/AppTheme.Cart.Benefit.Price.Discount"/>
-
-                            <TextView
-                                style="@style/AppTheme.Cart.Benefit.Recap.Text"
-                                android:text="@string/shopping_cart_benefit_discount_text"/>
-                        </LinearLayout>
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                        <include layout="@layout/shopping_cart_benefits_recycler_layout"
+                            bind:model="@{checkoutModel.getUiBenefit(context)}"/>
 
                     <View
                         android:layout_width="match_parent"

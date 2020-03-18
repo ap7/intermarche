@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.account.loyalty
 
+import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
@@ -113,8 +115,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
             }
         }
     }
-
-    private fun buildAccountRequest(): AccountRequest {
+    @VisibleForTesting
+    fun buildAccountRequest(): AccountRequest {
         val userAccount = userProfile.getAccount()
         return AccountRequestBuilder.createAccountRequest {
             loyaltyCardNumber = form.loyaltyCardNumber
@@ -164,6 +166,12 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 email = form.optinEmail ?: false orAccountValue userAccount?.optins?.email
                 shareDetails = form.optinShareDetails ?: false orAccountValue userAccount?.optins?.shareDetails
                 groupement = form.optinGroupement ?: false orAccountValue userAccount?.optins?.groupement
+                phone = form.phone?.let {
+                    if (form.phone?.isMobilePhone(form.country) == true) null else false
+                } ?: kotlin.run {
+                    userAccount?.optins?.phone
+                }
+
             }
         }
     }

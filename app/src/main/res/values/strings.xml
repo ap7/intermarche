@@ -963,6 +963,8 @@
     <string name="checkout_conflict_activity">Vérifier mon panier</string>
     <string name="checkout_conflict_next_button">Continuer\n sans remplacer</string>
     <string name="checkout_conflict_advantage_header">Promotions Expirées</string>
+    <string name="partial_stock_checkout_title">Stock changées</string>
+    <string name="partial_stock_checkout_message">Stock changées message</string>
     <string name="checkout_conflict_no_stock_header">Produit(s) Indisponible(s) ( %s )</string>
     <string name="checkout_conflict_validation">Continuer\nsans remplacer</string>
     <string name="checkout_conflict_no_stock_delete">Tout supprimer</string>
@@ -1604,5 +1606,7 @@
     <string name="rating_sav_dialog_message">Écrivez-nous ce qui vous a gêné ou paru compliqué dans votre expérience de courses. C’est la meilleure façon pour nous d’améliorer l’application afin qu’elle réponde vraiment à vos attentes.</string>
     <string name="rating_sav_dialog_positive_button">Oui</string>
     <string name="rating_sav_dialog_negative_button">Non</string>
+    <string name="stock_changed_dialog_title"><b>Stock changed title</b></string>
+    <string name="stock_changed_dialog_button">OK</string>
 
 </resources>

@@ -14,6 +14,10 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ConflictItemType
+import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
+import com.intermarche.moninter.ui.cart.ConflictItemType.NO_STOCK
+import com.intermarche.moninter.ui.cart.ConflictItemType.STOCK_CHANGED
+import com.intermarche.moninter.ui.cart.ConflictItemType.UNAVAILABLE
 import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.cart.toUiConflictCartItem
@@ -69,34 +73,11 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         unavailableProductsList.value?.clear()
         val productsList = ArrayList<UiConflictCartHeaderItem>()
 
-        if (!deliveryMethods.conflict?.invalidAdvantagesProducts.isNullOrEmpty()) {
-            productsList.add(UiConflictCartHeaderItem(ConflictItemType.INVALID_ADVANTAGE, true))
-            deliveryMethods.conflict?.invalidAdvantagesProducts?.forEach { ean13 ->
-                shoppingCart[ean13]?.let {
-                    productsList.add(it.toUiConflictCartItem(ConflictItemType.INVALID_ADVANTAGE, false, locale, currency, androidResources))
-                }
-            }
-        }
+        setListProducts(INVALID_ADVANTAGE, productsList, deliveryMethods.conflict?.invalidAdvantagesProducts)
+        setListProducts(NO_STOCK,productsList,deliveryMethods.conflict?.noStockProducts)
+        setListProducts(UNAVAILABLE,productsList,deliveryMethods.conflict?.unavailableProducts)
+        setListProducts(STOCK_CHANGED,productsList,deliveryMethods.conflict?.stockChanged)
 
-        /*
-          Add section header if list of NO_STOCK or UNAVAILABLE not emty
-         */
-        if (!deliveryMethods.conflict?.noStockProducts.isNullOrEmpty() ||
-                !deliveryMethods.conflict?.unavailableProducts.isNullOrEmpty()) {
-            productsList.add(UiConflictCartHeaderItem(ConflictItemType.NO_STOCK, true))
-        }
-
-
-        deliveryMethods.conflict?.noStockProducts?.forEach {
-            shoppingCart[it]?.let {
-                productsList.add(it.toUiConflictCartItem(ConflictItemType.NO_STOCK, false, locale, currency, androidResources))
-            }
-        }
-        deliveryMethods.conflict?.unavailableProducts?.forEach { ean13 ->
-            shoppingCart[ean13]?.let {
-                productsList.add(it.toUiConflictCartItem(ConflictItemType.UNAVAILABLE, false, locale, currency, androidResources))
-            }
-        }
         if (productsList.none { it is UiConflictCartItem }) {
             shouldFinishActivityListener?.onShouldFinishActivity()
         } else {
@@ -112,6 +93,25 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
 
     private fun handleError(t: Throwable) {
         Timber.e(t)
+    }
+
+    private fun setListProducts(conflictItemType: ConflictItemType, productList: ArrayList<UiConflictCartHeaderItem>, conflictEan13List: List<String>?) {
+        val uiConflictCartItemList = mutableListOf<UiConflictCartItem>()
+        conflictEan13List?.forEach {
+            shoppingCart[it]?.let {
+                uiConflictCartItemList.add(it.toUiConflictCartItem(type = conflictItemType, isHeader = false, locale = locale, currency = currency, resources = androidResources))
+            }
+        }
+        if (uiConflictCartItemList.isEmpty()) return
+        if (conflictItemType == INVALID_ADVANTAGE || conflictItemType == STOCK_CHANGED) {
+            productList.add(UiConflictCartHeaderItem(conflictItemType, true))
+        } else {
+            if (productList.firstOrNull { it.isHeaderView && it.typeConflict == NO_STOCK } == null) {
+                productList.add(UiConflictCartHeaderItem(NO_STOCK, true))
+            }
+        }
+        productList.addAll(uiConflictCartItemList)
+
     }
 
     fun getRedirectionOnActionButton(): RedirectionOnAction {

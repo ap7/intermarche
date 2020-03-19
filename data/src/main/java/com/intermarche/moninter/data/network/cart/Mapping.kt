@@ -68,6 +68,7 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
         collectors = valorization?.collectors?.map {
             it.toCollector()
         } ?: emptyList(),
+        cartId = this.cartId,
         detailPaniers = detailPaniers?.toDomain())
 
 
@@ -98,7 +99,8 @@ private fun CollectorJson.toCollector(): Collector {
 
 
 internal fun CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts.toJavaArrayList(),
-                                                                                               unavailableProducts = unavailableProducts.toJavaArrayList(),
-                                                                                               noStockProducts = noStockProducts.toJavaArrayList())
+                                                                                                unavailableProducts = unavailableProducts.toJavaArrayList(),
+                                                                                                noStockProducts = noStockProducts.toJavaArrayList(),
+                                                                                                stockChanged = stockChanged.toJavaArrayList())
 
 private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

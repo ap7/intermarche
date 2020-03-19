@@ -22,6 +22,7 @@ class ItmUserSession(private val onlinePreferences: OnlinePreferences,
             removeAccount()
             removeAuthProfile()
             removeLoyaltyStore()
+            removeStockChanged()
         }
         newsletterOptionsStorage.localOptions = null
         authStateManager.removeAuthState()

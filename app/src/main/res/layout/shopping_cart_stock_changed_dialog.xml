@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.cart.view.ShoppingCartStockChangedDialogViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView android:id="@+id/title_dialog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:text="@string/stock_changed_dialog_title"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView android:id="@+id/message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/title_dialog" />
+
+        <View android:id="@+id/top_separtor"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/light_separtor"
+            app:layout_constraintTop_toBottomOf="@+id/message" />
+
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/list"
+            autobind="@{model.items}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/top_separtor"
+            tools:listitem="@layout/product_list_item_read_only" />
+
+        <View android:id="@+id/buttom_separtor"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/light_separtor"
+            app:layout_constraintTop_toBottomOf="@+id/list" />
+
+        <Button android:id="@+id/dialog_button"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+             android:layout_marginEnd="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:text="@string/stock_changed_dialog_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/buttom_separtor" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

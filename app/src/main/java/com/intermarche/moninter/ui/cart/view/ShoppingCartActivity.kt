@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.cart.view
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -11,6 +13,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagError.ERROR_CHECKOUT_MIN_CART
 import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
@@ -21,6 +24,7 @@ import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -82,7 +86,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import kotlinx.android.synthetic.main.shopping_cart_footer.*
+import kotlinx.android.synthetic.main.state_marketplace_dialog.*
 import timber.log.Timber
+import java.lang.StringBuilder
 import java.util.Locale
 import javax.inject.Inject
 
@@ -157,7 +163,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
-    private var dialog: AlertDialog? = null
+    private var dialog: DialogInterface? = null
 
     private val disposables = CompositeDisposable()
     private var retryStepOne = false
@@ -325,10 +331,15 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { swipeRefresh.isRefreshing = true }
                 .doFinally { swipeRefresh.isRefreshing = false }
-                .subscribe({}, {
-                    Timber.e(it)
-                    displaySnackbar(it.toCommonErrorStringRes())
-                })
+                .subscribe({
+                               val stockChanged = viewModel.getStockChanged()
+                               showStockChangedDialog(stockChanged)
+
+                           }, {
+
+                               Timber.e(it)
+                               displaySnackbar(it.toCommonErrorStringRes())
+                           })
     }
 
 
@@ -396,9 +407,15 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
-/* ********************** */
+    /* ********************** */
 /*  Dialogs & SnackBars  */
 /* ********************* */
+    private fun showStockChangedDialog(products: List<ShoppingCart.Item>) {
+        if (products.isEmpty()) return
+        dialog?.dismiss()
+        val shoppingCartStockChangedDialogFragment = ShoppingCartStockChangedDialogFragment.newInstance(products)
+        shoppingCartStockChangedDialogFragment.show(supportFragmentManager, ShoppingCartActivity::class.java.simpleName)
+    }
 
     private fun showClearCartConfirmDialog(cartType: CartType) {
         dialog = showAlertDialog {
@@ -466,6 +483,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             viewModel.updateItemQuantity(product = product, newQuantity = newQuantity, oldQuantity = oldQuantity, offerId = offerId, observer = object : CompletableObserver {
                 override fun onComplete() {
                     footer_button?.setLoading(false)
+                    showStockChangedDialog(viewModel.getStockChanged())
+
                 }
 
                 override fun onSubscribe(d: Disposable) {

@@ -9,11 +9,8 @@ import android.os.Bundle
 import android.view.Menu
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
-import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
-import com.intermarche.moninter.data.network.BadRequestException
-import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -22,11 +19,10 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
-import com.intermarche.moninter.domain.order.UnavailableTimeSlotErrorObject
+import com.intermarche.moninter.domain.loyalty.OrderErrors
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureUnavailableSlotEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
@@ -46,7 +42,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
-import java.lang.Exception
 import javax.inject.Inject
 
 class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
@@ -195,12 +190,12 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun handleError(throwable: Throwable) {
 
         when(throwable){
-            is ShoppingCartConflictFoundException -> {
+            is OrderErrors.UnavailableProductException -> {
                 handleUnavailableProducts()
             }
 
-            is BadRequestException -> {
-                handleUnavailableTimeSlot(throwable)
+            is OrderErrors.UnavailableTimeSlotException -> {
+                handleUnavailableTimeSlot()
             }
 
             else -> {
@@ -216,26 +211,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 duration = Snackbar.LENGTH_SHORT)
     }
 
-    private fun handleUnavailableTimeSlot(badRequest: BadRequestException) {
-        if (isFeatureUnavailableSlotEnabled()) {
-            try {
-                val errorObject = Gson().fromJson(badRequest.errorBody, UnavailableTimeSlotErrorObject::class.java)
-                if (errorObject.code
-                        == UnavailableTimeSlotErrorObject.UNAVAILABLE_TIME_SLOT) {
-                    showUnavailableSlotDialog()
-                } else {
-                    handleCommonError(badRequest)
-                }
-            } catch (e: Exception) {
-                handleCommonError(badRequest)
-            }
-
-        } else {
-            handleCommonError(badRequest)
-        }
-    }
-
-    private fun showUnavailableSlotDialog() {
+    private fun handleUnavailableTimeSlot() {
         dialog = showAlertDialog {
             setTitle(R.string.payment_slot_error_dialog_title)
             setMessage(R.string.payment_slot_error_dialog_msg)

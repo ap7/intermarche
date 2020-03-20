@@ -34,9 +34,6 @@ data class LoyaltyResponseExtendedJson(@SerializedName(value = "num", alternate 
                                @SerializedName("msg") val message: String)
 
 
-    data class ErrorJson(@SerializedName("code") val code: String,
-                         @SerializedName("msg") val message: String)
-
     companion object {
         // status enumeration
         //case ls card

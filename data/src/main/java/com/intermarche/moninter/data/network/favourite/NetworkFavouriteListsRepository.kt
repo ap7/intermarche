@@ -3,7 +3,7 @@ package com.intermarche.moninter.data.network.favourite
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.CommonConflictFoundException
-import com.intermarche.moninter.data.network.favourite.FavouriteListsApi.ErrorJson
+import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.product.search.toJson
 import com.intermarche.moninter.data.network.product.shops.toProductList
 import com.intermarche.moninter.domain.OnlinePreferences

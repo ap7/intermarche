@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.UnexpectedException
 import com.intermarche.moninter.domain.LocalPreferences
@@ -107,4 +108,4 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
 }
 
 internal fun Response<*>.parseErrorLegacy(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseExtendedJson.ErrorJsonLegacy::class.java)
-internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseExtendedJson.ErrorJson::class.java)
+internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), ErrorJson::class.java)

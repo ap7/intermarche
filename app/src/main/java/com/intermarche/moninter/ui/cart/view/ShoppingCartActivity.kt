@@ -484,7 +484,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 override fun onComplete() {
                     footer_button?.setLoading(false)
                     showStockChangedDialog(viewModel.getStockChanged())
-
                 }
 
                 override fun onSubscribe(d: Disposable) {

@@ -186,9 +186,10 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
 
     override fun saveStockChanged(productIds: List<String>) {
         if (productIds.isNotEmpty()) {
+            val distinctProductId = productIds.distinct()
             val savedValue = preferencesStorage.get(STOCK_CHANGED_KEY) ?: ""
             val savedProductIds = if (savedValue.isEmpty()) mutableListOf() else savedValue.split(STOCK_CHANGED_DELIMITER).toMutableList()
-            savedProductIds.addAll(productIds.filterNot { it in savedProductIds })
+            savedProductIds.addAll(distinctProductId.filterNot { it in savedProductIds })
             preferencesStorage.save(STOCK_CHANGED_KEY, savedProductIds.joinToString(STOCK_CHANGED_DELIMITER))
         }
     }

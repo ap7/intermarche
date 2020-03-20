@@ -205,7 +205,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     }
 
     private fun handleCommonError(throwable: Throwable) {
-        val message = throwable.toCommonErrorStringRes()
+        val message = throwable.toCommonErrorStringRes(true)
         displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
                 messageResId = message,
                 duration = Snackbar.LENGTH_SHORT)

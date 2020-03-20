@@ -127,8 +127,7 @@
                                 style="@style/AppTheme.TextAppearance.labelCommandeHome"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_below="@+id/txtUserName"
-                                android:text="@string/txt_label_commandes_home" />
+                                android:layout_below="@+id/txtUserName" />
 
                             <ImageView android:id="@+id/btnConfigureHome"
                                 android:layout_width="@dimen/value_24dp"

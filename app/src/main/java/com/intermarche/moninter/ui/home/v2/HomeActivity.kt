@@ -486,7 +486,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
     }
 
-    private fun updateItemsPositions(homeRowList : List<HomeRemoteRowModel> = listOf()) {
+    private fun updateItemsPositions(homeRowList: List<HomeRemoteRowModel> = listOf()) {
 
         removeRemoteViews()
 

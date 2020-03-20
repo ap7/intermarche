@@ -11,6 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
+import com.intermarche.moninter.domain.wording.WordingService
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListEnabled
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.bindView
@@ -20,6 +21,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
+import javax.inject.Inject
 
 
 abstract class NavigableActivity(private val layoutId: Int,
@@ -31,6 +33,7 @@ abstract class NavigableActivity(private val layoutId: Int,
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
     protected val navigationDrawerContentView by unsafeLazy { drawerLayout.findById<FrameLayout>(R.id.navigation_drawer_content) }
+    @Inject protected lateinit var wordingService: WordingService
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

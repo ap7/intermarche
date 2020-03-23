@@ -63,6 +63,7 @@ import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
+import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
@@ -198,4 +199,6 @@ interface AppComponent {
     fun inject(activity: AccountCredentialsSuccessActivity)
     fun inject(fragment: ProductDetailsImageFragment)
     fun inject(signInDialog: SignInDialog)
+
+    fun inject(notificationCenterActivity: NotificationCenterActivity)
 }

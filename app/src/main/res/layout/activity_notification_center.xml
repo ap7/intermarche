@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.notification.NotificationCenterViewModel" />
+	</data>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:orientation="vertical">
+
+		<Toolbar
+			android:id="@+id/toolbar"
+			android:layout_width="match_parent"
+			android:layout_height="?attr/actionBarSize"/>
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical">
+
+			<View
+				android:layout_width="match_parent"
+				android:layout_height="@dimen/value_1dp"
+				android:background="@color/grey_separator" />
+
+			<include layout="@layout/notification_optin_header" />
+
+
+			<View
+				android:layout_width="match_parent"
+				android:layout_height="@dimen/value_1dp"
+				android:background="@color/grey_separator" />
+		</LinearLayout>
+
+
+		<androidx.recyclerview.widget.RecyclerView
+			autobind="@{model.notificationsModels}"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			tools:listitem="@layout/item_notification_center" />
+
+	</LinearLayout>
+
+</layout>
+

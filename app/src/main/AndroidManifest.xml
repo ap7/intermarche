@@ -21,7 +21,10 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
-        <activity
+		<activity
+			android:name=".ui.notification.NotificationCenterActivity"
+			android:label="@string/notification_center" />
+		<activity
             android:name=".ui.home.v2.HomeCustomisationActivity"
             android:theme="@style/AppTheme.ColorAccent">
         </activity>

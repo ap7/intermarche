@@ -28,6 +28,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART_GAM
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.RATING_POPUP
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TGTG_REMOTE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.UNAVAILABLE_SLOT
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.NOTIFICATION_CENTER
 
 object LocalFeatureFlipping : FeatureFlipping {
 
@@ -67,6 +68,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeatureHomeHeaderRemoteEnabled() = isFeatureActivated(HOME_HEADER_REMOTE)
     fun isRatingPopupEnabled()= isFeatureActivated(RATING_POPUP)
     fun isFeatureUnavailableSlotEnabled() = isFeatureActivated(UNAVAILABLE_SLOT)
+    fun isFeatureNotificationCenterEnabled() = isFeatureActivated(NOTIFICATION_CENTER)
 
 }
 

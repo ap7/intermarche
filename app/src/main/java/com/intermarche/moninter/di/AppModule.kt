@@ -137,6 +137,7 @@ import com.intermarche.moninter.ui.favourite.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
+import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
@@ -812,5 +813,11 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideStoRetrieverInterface(shoppingCart: ShoppingCart, getProductDetailsInteractor: GetProductDetailsInteractor): StoRetrieverInterface {
         return StoRetrieverInterfaceImp(shoppingCart, getProductDetailsInteractor)
+    }
+
+    @Provides
+    @Singleton
+    fun provideNotificationCenterViewModelFactory(): NotificationCenterViewModelFactory {
+        return NotificationCenterViewModelFactory()
     }
 }

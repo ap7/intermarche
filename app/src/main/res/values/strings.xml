@@ -1584,6 +1584,7 @@
     <string name="feature_home_header_remote">Home header Remote</string>
     <string name="feature_rating_popup">Notation app</string>
     <string name="feature_unavailable_slot">Error Payment time-slot</string>
+    <string name="feature_notification_center">Notification center</string>
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
     <string name="too_good_to_go_btn">Découvrir</string>
@@ -1610,5 +1611,9 @@
     <string name="rating_sav_dialog_message">Écrivez-nous ce qui vous a gêné ou paru compliqué dans votre expérience de courses. C’est la meilleure façon pour nous d’améliorer l’application afin qu’elle réponde vraiment à vos attentes.</string>
     <string name="rating_sav_dialog_positive_button">Oui</string>
     <string name="rating_sav_dialog_negative_button">Non</string>
+
+	<!--Notification center-->
+
+	<string name="notification_center">Mes Notifications</string>
 
 </resources>

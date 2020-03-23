@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -11,13 +12,14 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureNotificationCenterEnabled
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.store.handleStoreStatus
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.synthetic.main.account_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -59,6 +61,15 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         injector.appComponent().inject(this)
 
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
+
+        if (isFeatureNotificationCenterEnabled()){
+            toolbar_notification.go()
+        } else {
+            toolbar_notification.show()
+            toolbar_notification.setOnClickListener {
+                goTo(Intent(this@AccountActivity, NotificationCenterActivity::class.java))
+            }
+        }
     }
 
     override fun onResume() {

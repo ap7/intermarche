@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	android:paddingEnd="@dimen/value_12dp"
+	tools:ignore="RtlSymmetry">
+
+	<FrameLayout
+		android:id="@+id/notification_center_item_status"
+		android:layout_width="wrap_content"
+		android:layout_height="0dp"
+		android:paddingEnd="@dimen/value_16dp"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent">
+
+		<View
+			android:layout_width="@dimen/value_4dp"
+			android:layout_height="match_parent"
+			android:background="@color/red" />
+
+	</FrameLayout>
+
+	<TextView
+		android:id="@+id/notification_center_item_title"
+		style="@style/AppTheme.TextAppearance.Title.H3"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/contentsquare_value_16dp"
+		app:layout_constraintStart_toEndOf="@id/notification_center_item_status"
+		app:layout_constraintTop_toTopOf="parent"
+		tools:text="Notification Title" />
+
+	<TextView
+		android:id="@+id/notification_center_item_msg"
+		style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/contentsquare_value_4dp"
+		app:layout_constraintStart_toEndOf="@+id/notification_center_item_status"
+		app:layout_constraintTop_toBottomOf="@+id/notification_center_item_title"
+		tools:text="Profiter dès maintenant de notre sélection !!" />
+
+	<ImageView
+		android:id="@+id/notification_center_item_image"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/contentsquare_value_8dp"
+		android:adjustViewBounds="true"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toEndOf="@id/notification_center_item_status"
+		app:layout_constraintTop_toBottomOf="@id/notification_center_item_msg"
+		tools:src="@drawable/ic_home_background_image" />
+
+
+	<TextView
+		android:id="@+id/notification_center_item_date"
+		style="@style/AppTheme.TextAppearance.Title.H4.Regular.grey"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/contentsquare_value_8dp"
+		android:paddingBottom="@dimen/contentsquare_value_8dp"
+		app:layout_constraintStart_toEndOf="@id/notification_center_item_status"
+		app:layout_constraintTop_toBottomOf="@id/notification_center_item_image"
+		tools:text="Il y\'a 3 heures" />
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/value_1dp"
+		android:layout_marginTop="@dimen/contentsquare_value_8dp"
+		android:background="@color/grey_border"
+		app:layout_constraintBottom_toBottomOf="@id/notification_center_item_date"
+		app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

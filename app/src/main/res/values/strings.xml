@@ -584,6 +584,11 @@
     <string name="payment_error_dialog_title_error">Problème technique</string>
     <string name="payment_error_dialog_desc_error">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Si votre commande a été validée, vous recevrez un email de confirmation d\'ici 10 minutes. Sinon, reprenez votre panier et finalisez votre commande.</string>
 
+    <string name="payment_slot_error_dialog_title">Créneau complet ou indisponible</string>
+    <string name="payment_slot_error_dialog_msg">Le créneau que vous avez sélectionné n\'est plus disponible. Veuillez en sélectionner un autre.</string>
+    <string name="payment_slot_error_dialog_positive">Choisir un autre créneau</string>
+    <string name="payment_slot_error_dialog_negative">@string/cancel</string>
+
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
@@ -1578,6 +1583,7 @@
     <string name="feature_home_edito_remote">EDITO Remote</string>
     <string name="feature_home_header_remote">Home header Remote</string>
     <string name="feature_rating_popup">Notation app</string>
+    <string name="feature_unavailable_slot">Error Payment time-slot</string>
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
     <string name="too_good_to_go_btn">Découvrir</string>

@@ -1606,7 +1606,9 @@
     <string name="rating_sav_dialog_message">Écrivez-nous ce qui vous a gêné ou paru compliqué dans votre expérience de courses. C’est la meilleure façon pour nous d’améliorer l’application afin qu’elle réponde vraiment à vos attentes.</string>
     <string name="rating_sav_dialog_positive_button">Oui</string>
     <string name="rating_sav_dialog_negative_button">Non</string>
-    <string name="stock_changed_dialog_title"><b>Stock changed title</b></string>
+    <!--stock_changed-->
+    <string name="stock_changed_dialog_title"><b> Stock(s) limité(s)</b></string>
+    <string name="stock_changed_dialog_message">Les quantités des produits ci dessous ont été mis à jour en fonction des stocks disponibles dans votre magasin</string>
     <string name="stock_changed_dialog_button">OK</string>
 
 </resources>

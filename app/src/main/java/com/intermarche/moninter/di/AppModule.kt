@@ -31,6 +31,7 @@ import com.intermarche.moninter.data.network.account.signin.LegacySignInService
 import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
+import com.intermarche.moninter.data.network.notification.NotificationRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
@@ -817,7 +818,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideNotificationCenterViewModelFactory(): NotificationCenterViewModelFactory {
-        return NotificationCenterViewModelFactory()
+    fun provideNotificationCenterViewModelFactory(notificationRepository: NotificationRepository): NotificationCenterViewModelFactory {
+        return NotificationCenterViewModelFactory(notificationRepository)
     }
 }

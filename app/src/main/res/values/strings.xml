@@ -1616,4 +1616,7 @@
 
 	<string name="notification_center">Mes Notifications</string>
 
+	<string name="empty_notification_title">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</string>
+	<string name="empty_notification_msg">Maecenas varius augue at purus accumsan, quis condimentum quam egestas. Donec ac lacinia magna. In finibus mi sollicitudin tempor maximus.</string>
+
 </resources>

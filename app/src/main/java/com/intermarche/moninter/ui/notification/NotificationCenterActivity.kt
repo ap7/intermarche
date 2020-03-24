@@ -24,4 +24,6 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         }
 
     }
+
+    override fun onSupportNavigateUp() = onBackPressed().let { true }
 }

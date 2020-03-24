@@ -22,6 +22,7 @@
 		android:id="@+id/notification_optin_header_close_ic"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
+		android:foreground="?android:attr/selectableItemBackgroundBorderless"
 		android:src="@drawable/ic_close"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintTop_toTopOf="parent" />
@@ -57,8 +58,8 @@
 		style="@style/AppTheme.TextAppearance.Title.H4"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
+		android:foreground="?android:attr/selectableItemBackgroundBorderless"
 		android:paddingTop="@dimen/value_4dp"
-		android:paddingEnd="@dimen/value_16dp"
 		android:paddingBottom="@dimen/value_4dp"
 		android:text="Activer"
 		android:textColor="@color/red"

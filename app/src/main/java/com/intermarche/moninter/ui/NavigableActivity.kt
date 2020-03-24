@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.FrameLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.drawerlayout.widget.DrawerLayout
+import com.google.android.material.tabs.TabItem
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
@@ -11,15 +12,15 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
+import com.intermarche.moninter.data.network.notification.NotificationRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureNotificationCenterEnabled
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.findById
-import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.inflate
-import com.intermarche.moninter.utils.tint
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import javax.inject.Inject
 
 
 abstract class NavigableActivity(private val layoutId: Int,
@@ -31,9 +32,12 @@ abstract class NavigableActivity(private val layoutId: Int,
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
     protected val navigationDrawerContentView by unsafeLazy { drawerLayout.findById<FrameLayout>(R.id.navigation_drawer_content) }
+    @Inject lateinit var notificationRepository: NotificationRepository
+    val notifDisposable = CompositeDisposable()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
         if (layoutId > 0) {
             if (useNavigableCoordinatorLayout) {
                 inflate(R.layout.navigable_coordinator_layout, findViewById(R.id.nav_bar_view_container), true)
@@ -46,6 +50,34 @@ abstract class NavigableActivity(private val layoutId: Int,
                 .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
         initBottomBar()
+
+        checkAvailableNotificaitons()
+
+        notificationStatus()
+    }
+
+    private fun notificationStatus() {
+        if (isFeatureNotificationCenterEnabled()) {
+            notifDisposable += notificationRepository.fetchNotifications().subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread()).subscribe({
+                checkAvailableNotificaitons()
+            }, {
+                checkAvailableNotificaitons()
+            })
+        }
+    }
+
+    private fun checkAvailableNotificaitons() {
+        val availableNotifications = notificationRepository.getAvailableNotifications()
+        if (availableNotifications.isNotEmpty()) {
+            bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.setIcon(R.drawable.ic_account_notification)
+        } else {
+            bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.setIcon(R.drawable.ic_account)
+        }
+    }
+
+    override fun onDestroy() {
+        notifDisposable.clear()
+        super.onDestroy()
     }
 
     override fun onResume() {

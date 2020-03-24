@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
@@ -201,4 +202,5 @@ interface AppComponent {
     fun inject(signInDialog: SignInDialog)
 
     fun inject(notificationCenterActivity: NotificationCenterActivity)
+    fun inject(navigableActivity: NavigableActivity)
 }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:bind="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools">
 
 	<data>
@@ -9,43 +10,70 @@
 			type="com.intermarche.moninter.ui.notification.NotificationCenterViewModel" />
 	</data>
 
-	<LinearLayout
+
+	<androidx.constraintlayout.widget.ConstraintLayout
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
 		android:orientation="vertical">
 
-		<Toolbar
+		<androidx.appcompat.widget.Toolbar
 			android:id="@+id/toolbar"
 			android:layout_width="match_parent"
-			android:layout_height="?attr/actionBarSize"/>
+			android:layout_height="?attr/actionBarSize"
+			bind:layout_constraintEnd_toEndOf="parent"
+			bind:layout_constraintStart_toStartOf="parent"
+			bind:layout_constraintTop_toTopOf="parent" />
 
 		<LinearLayout
 			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:orientation="vertical">
+			android:layout_height="0dp"
+			android:orientation="vertical"
+			bind:layout_constraintEnd_toEndOf="parent"
+			bind:layout_constraintStart_toStartOf="parent"
+			bind:layout_constraintTop_toBottomOf="@id/toolbar">
 
-			<View
+			<LinearLayout
+
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/value_1dp"
-				android:background="@color/grey_separator" />
+				android:layout_height="wrap_content"
+				android:orientation="vertical">
 
-			<include layout="@layout/notification_optin_header" />
+				<View
+					android:layout_width="match_parent"
+					android:layout_height="@dimen/value_1dp"
+					android:background="@color/grey_separator" />
+
+				<include layout="@layout/notification_optin_header" />
 
 
-			<View
+				<View
+					android:layout_width="match_parent"
+					android:layout_height="@dimen/value_1dp"
+					android:background="@color/grey_separator" />
+			</LinearLayout>
+
+
+			<androidx.recyclerview.widget.RecyclerView
+				autobind="@{model.notificationsModels}"
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/value_1dp"
-				android:background="@color/grey_separator" />
+				android:layout_height="match_parent"
+				tools:listitem="@layout/item_notification_center" />
+
+
 		</LinearLayout>
 
-
-		<androidx.recyclerview.widget.RecyclerView
-			autobind="@{model.notificationsModels}"
+		<include
+			android:id="@+id/notification_empty_state"
+			layout="@layout/commons_empty_state"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
-			tools:listitem="@layout/item_notification_center" />
+			android:layout_gravity="center"
+			android:layout_marginTop="?attr/actionBarSize"
+			bind:layout_constraintEnd_toEndOf="parent"
+			bind:layout_constraintStart_toStartOf="parent"
+			bind:layout_constraintTop_toBottomOf="@id/toolbar"
+			bind:model="@{model.emptyState}" />
 
-	</LinearLayout>
-
+	</androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
 

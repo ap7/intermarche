@@ -94,7 +94,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     }
 
-    private fun reloadDataCompletable(isUserConnected: Boolean = isUserConnectedInit): Completable {
+    private fun reloadDataCompletable(isUserConnected: Boolean = isUserConnectedInit, synchronizedItems: SynchronizedItems? = null): Completable {
         return dao.getAllEvents()
                 .subscribeOn(ItmSchedulers.computation())
                 .map { events ->
@@ -202,6 +202,14 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                     }
                             )
 
+                        }
+                    } else if (!isUserConnected) {
+                        synchronizedItems?.let {
+                            if (it is FilledSynchronizedItems) {
+                                it.items.map { syncedItem ->
+                                    cart[syncedItem.product.idProduit] = syncedItem
+                                }
+                            }
                         }
                     }
                 }.toCompletable()
@@ -449,7 +457,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  isUserConnected = isUserConnected,
                                  detailsPaniers = detailsPanier,
                                  cartId = cartId)
-                .andThen(reloadDataCompletable(isUserConnected))
+                .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
                 .doOnComplete { onChange.onNext(Unit) }
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe({}, {
@@ -482,7 +490,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  isUserConnected = isUserConnected,
                                  cartId = cartId
                 )
-                .andThen(reloadDataCompletable(isUserConnected))
+                .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
                 .doOnComplete { onChange.onNext(Unit) }
                 .subscribeOn(ItmSchedulers.computation())
     }

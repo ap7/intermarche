@@ -200,7 +200,6 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         return when {
             savedValue.isEmpty() -> emptyList()
             savedValue.contains(STOCK_CHANGED_DELIMITER) -> {
-                preferencesStorage.remove(STOCK_CHANGED_KEY)
                 savedValue.split(STOCK_CHANGED_DELIMITER)
             }
             else -> listOf(savedValue)

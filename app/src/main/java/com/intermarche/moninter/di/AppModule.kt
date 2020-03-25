@@ -92,8 +92,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.wording.WordingRepository
-import com.intermarche.moninter.domain.wording.WordingService
-import com.intermarche.moninter.domain.wording.WordingServiceImp
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
@@ -817,11 +815,5 @@ class AppModule(private val application: Application) {
         return StoRetrieverInterfaceImp(shoppingCart, getProductDetailsInteractor)
     }
 
-    @Provides
-    @Singleton
-    fun provideWordingService(wordingRepository: WordingRepository, application: Application): WordingService {
-        val androidResources = application.resources
-        val packageName = application.packageName
-        return WordingServiceImp(androidResources, wordingRepository, packageName)
-    }
+
 }

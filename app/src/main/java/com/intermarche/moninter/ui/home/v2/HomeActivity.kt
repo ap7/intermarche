@@ -605,7 +605,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                                                          tgtgMoreInfo.setOnClickListener { openCustomTab(BuildConfig.INTERMARCHE_TGTG_LINK) }
 
                                                                      }, { error ->
-                                                                         Timber.e(error)
                                                                          tgtgContainner.go()
                                                                      })
             }
@@ -629,9 +628,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun removeBanner(error: Throwable? = null) {
-        error?.let {
-            Timber.e(it)
-        }
         luckyCartBanner.removeAllViews()
         luckyCartBanner.visibility = View.VISIBLE
     }

@@ -1,6 +1,9 @@
 package com.intermarche.moninter.domain.wording
 
+import io.reactivex.Observable
+
+
 interface WordingRepository {
-    fun getRemoteWording()
+    fun syncWording()
     fun getStringByName(name:String):String?
 }

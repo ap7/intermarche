@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
+import io.reactivex.Observable
 import timber.log.Timber
 
 class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContract, val cache: Cache<WordingCache>) : WordingRepository {
@@ -19,10 +20,10 @@ class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContrac
     }
 
     @SuppressLint("CheckResult")
-    override fun getRemoteWording() {
+    override fun syncWording() {
         remoteConfigContract.fetchRemoteString(REMOTE_WORDING_KEY)
                 .map {
-                    Timber.i("getRemoteWording $it")
+                    Timber.e("syncWording $it")
                     return@map Gson().fromJson(it, Map::class.java)
                 }
                 .map {
@@ -34,22 +35,21 @@ class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContrac
                     }
                     return@map WordingCache(map)
                 }
-
+                .map {
+                    Timber.e("wording setted")
+                    cache.drop(cacheKey)
+                    cache.put(cacheKey, it)
+                    true
+                }
                 .subscribe({
-                               cache.drop(cacheKey)
-                               cache.put(cacheKey, it)
-
-                           }, {
-                               Timber.e("erorr getting remote wording $it")
+                               Timber.e("sync wording $it")
+                           },
+                           {
+                               Timber.e(it)
                            })
 
 
     }
 
-    init {
-
-        getRemoteWording()
-
-    }
 
 }

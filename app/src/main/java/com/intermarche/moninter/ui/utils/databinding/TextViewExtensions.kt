@@ -5,6 +5,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
+import android.widget.EditText
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
@@ -13,11 +14,13 @@ import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.utils.android.containsHtml
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.getColorCompat
+import timber.log.Timber
 
 
 @BindingAdapter("bold")
@@ -109,3 +112,18 @@ fun setTextViewFlags(view: TextView, strikeThrough: Boolean) {
 
 @BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))
 class TextViewExtensionsExtensions
+@BindingAdapter("wording")
+fun setWording(view: TextView, key: String) {
+    Timber.e("text $key")
+    val text = WordingServiceImp.getStringByName(key)
+    Timber.e("text : $text")
+    if (view is EditText) {
+        view.hint = text
+    } else {
+        view.text = text
+    }
+
+}
+
+
+

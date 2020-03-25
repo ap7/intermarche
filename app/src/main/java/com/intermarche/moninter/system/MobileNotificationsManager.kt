@@ -15,6 +15,9 @@ import java.util.EnumSet
  * [NotificationManagerCompat] Wrapper for unit tests.
  */
 class MobileNotificationsManager(private val context: Context) {
+    companion object {
+        const val BATCH_PUSH_OPTIN = "PUSH_OPTIN"
+    }
 
     private val manager = NotificationManagerCompat.from(context)
 
@@ -30,5 +33,7 @@ class MobileNotificationsManager(private val context: Context) {
         } else {
             setNotificationsType(EnumSet.of(NONE))
         }
+        Batch.User.editor().setAttribute(BATCH_PUSH_OPTIN, active).save()
+
     }
 }

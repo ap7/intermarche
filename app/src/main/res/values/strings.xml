@@ -1616,7 +1616,17 @@
 
 	<string name="notification_center">Mes Notifications</string>
 
-	<string name="empty_notification_title">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</string>
-	<string name="empty_notification_msg">Maecenas varius augue at purus accumsan, quis condimentum quam egestas. Donec ac lacinia magna. In finibus mi sollicitudin tempor maximus.</string>
+	<string name="empty_notification_title">Pas de nouvelles notifications</string>
+	<string name="empty_notification_msg">Retrouvez ici les notifications et bons plans d\'Intermarché.</string>
+	<string name="empty_notification_inactive_msg">Retrouvez ici les notifications et bons plans d\'Intermarché. N\'attendez plus pour activer les notifications mobiles et être au courant de nos actualités et bons plans avant tout le monde.</string>
+	<string name="empty_notification_inactive_cta">Accepter les notifications</string>
+	<string name="notification_status_unread">NOUVEAU</string>
+
+	<string name="notification_date_hour">Il y\'a une heure</string>
+	<string name="notification_date_hours">Il y\'a %d heures</string>
+	<string name="notification_date_day">Il y\'a un jour</string>
+	<string name="notification_date_days">Il y\'a %d jours</string>
+	<string name="notification_date_week">Il y\'a une semaine</string>
+	<string name="notification_date_weeks">Il y\'a %d semaines</string>
 
 </resources>

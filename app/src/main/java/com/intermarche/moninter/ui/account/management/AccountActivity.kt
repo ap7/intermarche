@@ -64,6 +64,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
         if (isFeatureNotificationCenterEnabled()){
             toolbar_notification.show()
+            toolbar_notification_count.setText(notificationRepository.getAvailableNotifications().size.toString())
             toolbar_notification.setOnClickListener {
                 goTo(Intent(this@AccountActivity, NotificationCenterActivity::class.java))
             }

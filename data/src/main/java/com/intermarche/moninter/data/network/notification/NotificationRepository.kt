@@ -60,4 +60,8 @@ class NotificationRepository(val fetcher: BatchInboxFetcher) {
         return publisher
     }
 
+    fun markNotificationAsRead(batchInboxNotificationContent: BatchInboxNotificationContent){
+        fetcher.markAsRead(batchInboxNotificationContent)
+    }
+
 }

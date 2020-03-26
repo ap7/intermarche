@@ -33,6 +33,7 @@
 					tools:ignore="ContentDescription" />
 
 				<TextView
+					android:id="@+id/toolbar_notification_count"
 					style="@style/AppTheme.TextAppearance.NotificatonIconStyle"
 					android:layout_width="@dimen/value_12dp"
 					android:layout_height="@dimen/value_12dp"

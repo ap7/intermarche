@@ -248,6 +248,7 @@
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.NavigableActivity"/>
         <activity android:name=".ui.product.details.ProductDetailsActivity"/>
+        <activity android:name=".ui.product.details.ProductImageZoomActivity"/>
         <activity
             android:name=".ui.search.view.SearchActivity"
             android:theme="@style/AppTheme.NavigableActivity"

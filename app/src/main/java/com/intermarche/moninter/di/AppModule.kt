@@ -818,7 +818,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideNotificationCenterViewModelFactory(notificationRepository: NotificationRepository, context: Application): NotificationCenterViewModelFactory {
-        return NotificationCenterViewModelFactory(notificationRepository, context.resources)
+    fun provideNotificationCenterViewModelFactory(notificationRepository: NotificationRepository, context: Application,notificationManager: MobileNotificationsManager): NotificationCenterViewModelFactory {
+        return NotificationCenterViewModelFactory(notificationRepository, context.resources,notificationManager)
     }
 }

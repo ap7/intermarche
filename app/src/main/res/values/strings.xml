@@ -1628,5 +1628,8 @@
 	<string name="notification_date_days">Il y\'a %d jours</string>
 	<string name="notification_date_week">Il y\'a une semaine</string>
 	<string name="notification_date_weeks">Il y\'a %d semaines</string>
+    <string name="notification_header_message">Ne ratez aucune nouveauté en activant les notifications sur votre mobile !</string>
+    <string name="notification_header_title">Notifications mobiles</string>
+    <string name="notification_header_cta">Activer</string>
 
 </resources>

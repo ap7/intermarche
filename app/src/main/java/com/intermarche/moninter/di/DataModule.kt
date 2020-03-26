@@ -564,8 +564,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideAdjustTagManager(): AdjustTagManager {
-        return AdjustTagManager(AdjustTagManagerConfig(BuildConfig.ADJUST_ORDER_RECAP_EVENT, BuildConfig.ADJUST_REVENUE_EVENT, BuildConfig.ADJUST_SIGN_UP_EVENT, BuildConfig.ADJUST_SIGN_IN_EVENT, BuildConfig.ADJUST_ADD_TO_CART_EVENT))
+    fun provideAdjustTagManager(onlinePreferences: OnlinePreferences): AdjustTagManager {
+        return AdjustTagManager(AdjustTagManagerConfig(BuildConfig.ADJUST_ORDER_RECAP_EVENT, BuildConfig.ADJUST_REVENUE_EVENT, BuildConfig.ADJUST_SIGN_UP_EVENT, BuildConfig.ADJUST_SIGN_IN_EVENT, BuildConfig.ADJUST_ADD_TO_CART_EVENT),onlinePreferences)
     }
 
     @Provides

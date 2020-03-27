@@ -23,7 +23,6 @@ class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContrac
     override fun syncWording() {
         remoteConfigContract.fetchRemoteString(REMOTE_WORDING_KEY)
                 .map {
-                    Timber.e("syncWording $it")
                     return@map Gson().fromJson(it, Map::class.java)
                 }
                 .map {
@@ -36,13 +35,12 @@ class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContrac
                     return@map WordingCache(map)
                 }
                 .map {
-                    Timber.e("wording setted")
                     cache.drop(cacheKey)
                     cache.put(cacheKey, it)
                     true
                 }
                 .subscribe({
-                               Timber.e("sync wording $it")
+                               Timber.d("sync wording $it")
                            },
                            {
                                Timber.e(it)

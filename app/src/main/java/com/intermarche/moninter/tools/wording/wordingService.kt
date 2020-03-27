@@ -8,8 +8,6 @@ import javax.inject.Inject
 object WordingServiceImp : WordingService() {
 
     fun getStringByName(name: String): String {
-        val wording = wordingRepository.getStringByName(name) ?: ""
-        Timber.e("wording $wording")
         return wordingRepository.getStringByName(name) ?: ""
 
     }

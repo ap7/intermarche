@@ -75,7 +75,8 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
 
 @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", requireAll = false)
 fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?) {
-    view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom ?: 0)
+    view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom
+            ?: 0)
 }
 
 @BindingAdapter("drawableResourceStart", "drawableTint")
@@ -112,18 +113,17 @@ fun setTextViewFlags(view: TextView, strikeThrough: Boolean) {
 
 @BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))
 class TextViewExtensionsExtensions
-@BindingAdapter("wording")
-fun setWording(view: TextView, key: String) {
-    Timber.e("text $key")
-    val text = WordingServiceImp.getStringByName(key)
-    Timber.e("text : $text")
-    if (view is EditText) {
-        view.hint = text
-    } else {
-        view.text = text
-    }
 
+@BindingAdapter("wording")
+fun setWordingText(view: TextView, key: String) {
+    val text = WordingServiceImp.getStringByName(key)
+    view.text = text
 }
 
+@BindingAdapter("wordingHint")
+fun setWordingHint(view: EditText, key: String) {
+    val text = WordingServiceImp.getStringByName(key)
+    view.hint = text
 
+}
 

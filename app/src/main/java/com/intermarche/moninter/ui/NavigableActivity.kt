@@ -20,7 +20,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
-import javax.inject.Inject
 
 
 abstract class NavigableActivity(private val layoutId: Int,

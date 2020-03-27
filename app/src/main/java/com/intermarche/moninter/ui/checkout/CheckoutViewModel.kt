@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.os.Bundle
 import androidx.databinding.ObservableBoolean
+import com.google.gson.Gson
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -16,7 +17,10 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.ErrorJson
+import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -36,6 +40,7 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
+import com.intermarche.moninter.domain.loyalty.OrderErrors
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
@@ -58,6 +63,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
@@ -68,10 +74,7 @@ import com.intermarche.moninter.utils.DateFormatter.formatSlotTag
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import io.reactivex.Completable
-import io.reactivex.Maybe
-import io.reactivex.Observable
-import io.reactivex.Single
+import io.reactivex.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
@@ -207,7 +210,35 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
                     onlinePreferences.removeConsentAnimation()
                 }
+                .onErrorResumeNext {
+                    mapOrderError(it)
+                }
                 .toCompletable()
+    }
+
+    private fun mapOrderError(throwable: Throwable): SingleSource<out Unit> {
+        return when (throwable) {
+            is ShoppingCartConflictFoundException -> {
+                Single.error(OrderErrors.UnavailableProductException())
+            }
+
+            is BadRequestException -> {
+                if (LocalFeatureFlipping.isFeatureUnavailableSlotEnabled()) {
+                    val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java)
+                    if (errorObject.code == OrderErrors.UnavailableTimeSlotException.VALUE) {
+                        Single.error(OrderErrors.UnavailableTimeSlotException())
+                    } else {
+                        Single.error(OrderErrors.OrderException())
+                    }
+                } else {
+                    Single.error(OrderErrors.OrderException())
+                }
+            }
+
+            else -> {
+                Single.error(OrderErrors.OrderException())
+            }
+        }
     }
 
     private fun getShippingFees(): Double {

@@ -112,7 +112,7 @@
             <!-- Shopping Cart Button -->
             <Button android:id="@+id/search_result_cell_quantity"
                 style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
-                visible="@{model.isProductInCart &amp;&amp;!model.isEditMode  &amp;&amp; !model.isProductHeterogeneous}"
+                visible="@{model.isProductInCart &amp;&amp;!model.isEditMode  &amp;&amp; !model.readOnly}"
                 whenNotVisible='@{"gone"}'
                 android:layout_width="44dp"
                 android:layout_height="40dp"
@@ -132,7 +132,7 @@
 
             <!-- Shopping Cart Button / Quantity -->
             <ImageButton android:id="@+id/search_result_cell_cart_button"
-                visible="@{!model.isProductInCart &amp;&amp; !model.isEditMode &amp;&amp; !model.isProductHeterogeneous}"
+                visible="@{!model.isProductInCart &amp;&amp; !model.isEditMode &amp;&amp; !model.readOnly}"
                 whenNotVisible='@{"gone"}'
                 android:layout_width="44dp"
                 android:layout_height="40dp"
@@ -147,7 +147,7 @@
                 tools:visibility="gone" />
 
             <TextView style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
-                visible="@{model.isProductHeterogeneous }"
+                visible="@{model.readOnly }"
                 android:layout_width="@dimen/cart_item_quantity_unavailable_conflict"
                 android:layout_height="@dimen/value_40dp"
                 android:text="@{model.quantityLabel}"

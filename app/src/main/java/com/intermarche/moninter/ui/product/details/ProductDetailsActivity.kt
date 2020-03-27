@@ -292,14 +292,3 @@ enum class OpenedFrom(val hasTransition: Boolean) {
     FROM_CART(false),
     FROM_FLAGSHIP(false)
 }
-
-class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {
-
-    val images = imageUrls?.let {
-        it.map { imageUrl -> ProductDetailsImageFragmentViewModel(imageUrl) }
-    } ?: listOf(ProductDetailsImageFragmentViewModel(""))
-
-    override fun getItem(position: Int): Fragment = ProductDetailsImageFragment.newInstance(images[position])
-
-    override fun getCount() = images.size
-}

@@ -502,7 +502,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
                                            resources = resources,
                                            isEditable = false,
-                                           isProductHeterogeneous = true,
+                                           readOnly = true,
                                            expandedViews = mutableSetOf(),
                                            listener = object : FavouriteProductsViewModel.BaseProductsListListener {
                                                override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {

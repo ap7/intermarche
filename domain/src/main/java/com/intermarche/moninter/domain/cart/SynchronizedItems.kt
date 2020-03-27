@@ -21,7 +21,8 @@ sealed class SynchronizedItems {
             val amount: Double,
             val animations: List<ShopAnimation>?,
             val collectors: List<Collector> = emptyList(),
-            val conflict: CheckoutConflicts?=null,
+            val conflict: CheckoutConflicts? = null,
+            val cartId: String? = null,
             val detailPaniers: DetailsPaniers? = null) : SynchronizedItems(), Parcelable
 
     @Parcelize

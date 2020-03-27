@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.account.management.OPTIN_EMAIL
 import com.intermarche.moninter.data.network.account.management.OPTIN_GROUPEMENT
 import com.intermarche.moninter.data.network.account.management.OPTIN_MAIL
@@ -98,7 +99,7 @@ internal fun LoyaltyResponseExtendedJson.ErrorJsonLegacy.toException() = when (c
     else -> Exception()
 }
 
-internal fun LoyaltyResponseExtendedJson.ErrorJson.toException() = when (code) {
+internal fun ErrorJson.toException() = when (code) {
     "CARD_INVALID" -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
     "CARD_OUTDATED" -> LoyaltyException(LoyaltyException.Type.CARD_OUTDATED)
     "CARD_RESILATED" -> LoyaltyException(LoyaltyException.Type.CANCELED)

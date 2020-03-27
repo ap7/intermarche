@@ -2,7 +2,6 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
-import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
@@ -187,7 +186,6 @@ interface AppComponent {
     fun inject(activity: OrdersListSavActivity)
     fun inject(activity: SearchBarCodeScannerActivity)
     fun inject(activity: LoyaltyBarCodeScannerActivity)
-
     fun inject(fragment: FilterStoreLocatorFragment)
     fun inject(fragment: PlaceholderMarketPlaceOrdersListFragment)
     fun inject(fragment: InterMarcheOrderListFragment)
@@ -199,5 +197,6 @@ interface AppComponent {
     fun inject(activity: AccountCredentialsSuccessActivity)
     fun inject(fragment: ProductDetailsImageFragment)
     fun inject(signInDialog: SignInDialog)
+    fun inject(activity: ProductImageZoomActivity)
     fun inject(wordingService: WordingService)
 }

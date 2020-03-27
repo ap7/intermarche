@@ -74,7 +74,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         }
     }
 
-    fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CartType):
+    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CartType):
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
         val animationsList: MutableList<ShopAnimation> = mutableListOf()
@@ -162,7 +162,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 }.toJavaArrayList()
                 )
 
-        ),throwable = Throwable("build chechkout conflicts"),errorBody = null ,message = "build chechkout conflicts")
+        ), throwable = Throwable("build chechkout conflicts"), errorBody = null, message = "build chechkout conflicts")
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {
@@ -209,6 +209,13 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun observeStore() = userStoresManager.observeStoreStatus()
 
+    fun getStockChanged(): List<Item> {
+        val productIds = onlinePreferences.getStockChanged()
+        if (productIds.isEmpty()) return emptyList()
+        return productIds.mapNotNull { ean13 ->
+            shoppingCart[ean13]
+        }
+    }
 
     interface Listener : ShoppingCartAnimationsListener
 
@@ -263,6 +270,7 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                     else -> false
                 }
             }
+
 
     fun signOut() = userSession.signOut()
 

@@ -43,7 +43,6 @@
 
                 <androidx.recyclerview.widget.RecyclerView
                     autobind="@{model.notificationsModels}"
-                    visible="@{!model.isLoading &amp;&amp; !model.notificationsModels.empty}"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 

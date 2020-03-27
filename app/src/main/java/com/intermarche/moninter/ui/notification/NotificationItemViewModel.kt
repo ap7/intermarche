@@ -6,8 +6,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import java.util.*
 
-class NotificationItemViewModel(val resources: Resources, val title: String?, val body: String?, val source: String? = null, val notificationDate: Date, val unread: Boolean, override val layout: Int = R.layout.item_notification_center,
-                                override val variable: Int = BR.model, val clickAction: () -> Unit) : AutobindedViewModel {
+class NotificationItemViewModel(val resources: Resources, val title: String?, val body: String?, val source: String? = null, val notificationDate: Date, var unread: Boolean, override val layout: Int = R.layout.item_notification_center,
+                                override val variable: Int = BR.model, val clickAction: (NotificationItemViewModel) -> Unit) : AutobindedViewModel {
 
     companion object {
         private const val ONE_HOUR = 60L * 60L * 1000L
@@ -49,6 +49,6 @@ class NotificationItemViewModel(val resources: Resources, val title: String?, va
     }
 
     fun onClick() {
-        clickAction.invoke()
+        clickAction.invoke(this)
     }
 }

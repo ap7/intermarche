@@ -15,6 +15,7 @@
 		android:layout_height="wrap_content"
 		android:orientation="vertical"
 		tools:ignore="RtlSymmetry"
+		android:foreground="?android:attr/selectableItemBackgroundBorderless"
 		android:onClick="@{() -> model.onClick()}">
 
 		<FrameLayout

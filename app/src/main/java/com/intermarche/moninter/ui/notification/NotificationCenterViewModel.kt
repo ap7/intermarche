@@ -1,22 +1,19 @@
 package com.intermarche.moninter.ui.notification
 
 import android.content.res.Resources
+import android.net.Uri
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import androidx.lifecycle.ViewModel
-import com.batch.android.BatchInboxNotificationContent
-import com.batch.android.BatchNotificationSource
-import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.notification.NotificationRepository
+import com.intermarche.moninter.domain.notification.NotificationModel
+import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.MobileNotificationsManager
-import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
-import java.util.*
+import io.reactivex.subjects.PublishSubject
 
 class NotificationCenterViewModel(val notificationRepository: NotificationRepository, val resources: Resources, val notificationsManager: MobileNotificationsManager) : ViewModel() {
 
@@ -26,6 +23,8 @@ class NotificationCenterViewModel(val notificationRepository: NotificationReposi
 
     val isLoading = ObservableBoolean(true)
     val headerViewModel = NotificationCenterHeaderViewModel(notificationsManager)
+
+    var redirectObservable: PublishSubject<Uri> = PublishSubject.create()
 
     init {
         updateData(notificationRepository.getAvailableNotifications())
@@ -38,7 +37,7 @@ class NotificationCenterViewModel(val notificationRepository: NotificationReposi
                 .fetchNotifications()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doFinally {
+                .doOnNext {
                     isLoading.set(false)
                 }
                 .subscribe({
@@ -49,19 +48,35 @@ class NotificationCenterViewModel(val notificationRepository: NotificationReposi
                            })
     }
 
-    private fun updateData(notificationItems: List<BatchInboxNotificationContent>) {
+    private fun updateData(notificationItems: List<NotificationModel>) {
         if (notificationItems.isNotEmpty()) {
             notificationsModels.clear()
             notificationsModels.addAll(notificationItems.map { notification ->
                 NotificationItemViewModel(resources,
-                                          title = notification.title,
-                                          body = notification.body,
-                                          source = notification.pushPayload.getBigPictureURL(null), //TODO: needs context
-                                          unread = notification.isUnread,
-                                          notificationDate = notification.date) {
-                    notificationRepository.markNotificationAsRead(notification)
+                        title = notification.title,
+                        body = notification.message,
+                        source = notification.imageUrl,
+                        unread = notification.isUnread,
+                        notificationDate = notification.date) { notificationItem ->
+                    notificationClickAction(notificationItem, notification)
                 }
             })
+        }
+    }
+
+    private fun notificationClickAction(notificationItem: NotificationItemViewModel, notification: NotificationModel) {
+        notificationItem.unread = false
+        notificationRepository.markNotificationAsRead(notification)
+        notification.deepLink?.let {
+            redirectObservable.onNext(Uri.parse(it))
+        }
+        for (i in 0..notificationsModels.size) {
+            val notificationModel = notificationsModels[i]
+            if (notificationModel == notificationItem) {
+                notificationsModels.removeAt(i)
+                notificationsModels.add(i, notificationItem)
+                return
+            }
         }
     }
 

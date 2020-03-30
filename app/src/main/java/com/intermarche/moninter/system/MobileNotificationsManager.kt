@@ -24,6 +24,8 @@ class MobileNotificationsManager(private val context: Context) {
         return Batch.Push.getNotificationsType(context) != EnumSet.of(NONE)
     }
 
+    fun isNotificationEnabled() = isNotificationOptin() && isSystemNotificationEnabled()
+
     fun setNotificationOptin(active: Boolean) {
         if (active) {
             setNotificationsType(EnumSet.of(ALERT, SOUND, LIGHTS, VIBRATE))

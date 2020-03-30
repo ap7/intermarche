@@ -7,10 +7,11 @@
 
         <variable name="model"
             type="com.intermarche.moninter.ui.notification.NotificationCenterHeaderViewModel" />
+
+        <variable name="loading" type="Boolean" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        visible="@{model.visible}"
+    <androidx.constraintlayout.widget.ConstraintLayout visible="@{!loading &amp;&amp; model.visible}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/grey_header">

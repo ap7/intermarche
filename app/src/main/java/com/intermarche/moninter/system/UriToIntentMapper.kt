@@ -2,6 +2,7 @@ package com.intermarche.moninter.system
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import com.adjust.sdk.Adjust
@@ -61,6 +62,33 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
+class UriToIntentMapperFactory(private val userStoresManager: UserStoresManager,
+                               private val shopRepository: ShopRepository,
+                               private val prospectusRepository: ProspectusRepository,
+                               private val userSession: UserSession,
+                               private val getProductDetailsInteractor: GetProductDetailsInteractor,
+                               private val syncer: ShoppingCartSyncer,
+                               private val productCategoryRepository: ProductCategoryRepository,
+                               private val favouriteListsRepository: FavouriteListsRepository,
+                               private val userProfile: UserProfile,
+                               private val notificationsManager: MobileNotificationsManager,
+                               private val tagManager: TagManager) {
+    fun supply(activity: Activity, ignoreError: Boolean = false): UriToIntentMapper {
+        return UriToIntentMapper(activity,
+                                 userStoresManager,
+                                 shopRepository,
+                                 prospectusRepository,
+                                 userSession,
+                                 getProductDetailsInteractor,
+                                 syncer,
+                                 productCategoryRepository,
+                                 favouriteListsRepository,
+                                 userProfile,
+                                 notificationsManager,
+                                 tagManager,
+                                 ignoreError)
+    }
+}
 
 class UriToIntentMapper(private val activity: Activity,
                         private val userStoresManager: UserStoresManager,
@@ -73,7 +101,8 @@ class UriToIntentMapper(private val activity: Activity,
                         private val favouriteListsRepository: FavouriteListsRepository,
                         private val userProfile: UserProfile,
                         private val notificationsManager: MobileNotificationsManager,
-                        private val tagManager: TagManager) {
+                        private val tagManager: TagManager,
+                        private val ignoreError: Boolean = false) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -88,7 +117,7 @@ class UriToIntentMapper(private val activity: Activity,
     }
 
     @SuppressLint("CheckResult")
-    fun dispatchData(uri: Uri){
+    fun dispatchData(uri: Uri) {
         if (DidomiFeatureFlipping.adjustEnabled) {
             Adjust.appWillOpenUrl(uri, activity.applicationContext)
         }
@@ -107,7 +136,9 @@ class UriToIntentMapper(private val activity: Activity,
 
     private fun handleError(throwable: Throwable) {
         Timber.e(throwable)
-        reachActivity(splashScreenIntent)
+        if (!ignoreError) {
+            reachActivity(splashScreenIntent)
+        }
     }
 
     private fun reachActivity(intent: Intent) {

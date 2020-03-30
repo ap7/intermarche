@@ -3,10 +3,10 @@ package com.intermarche.moninter.ui.notification
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.system.MobileNotificationsManager
 
-class NotificationCenterHeaderViewModel(private val notificationsManager: MobileNotificationsManager) {
-    val visible: ObservableBoolean = ObservableBoolean(!notificationsManager.isNotificationOptin())
+class NotificationCenterHeaderViewModel(val enableNotification: (() -> Unit)?) {
+    val visible: ObservableBoolean = ObservableBoolean(true)
     fun onEnableClicked() {
-        notificationsManager.setNotificationOptin(true)
+        enableNotification?.invoke()
         visible.set(false)
     }
 

@@ -1631,5 +1631,7 @@
     <string name="notification_header_message">Ne ratez aucune nouveauté en activant les notifications sur votre mobile !</string>
     <string name="notification_header_title">Notifications mobiles</string>
     <string name="notification_header_cta">Activer</string>
+     <string name="redirect_to_preferences_notification_centre">Accéder à mes préférences</string>
+    <string name="mark_all_read_notification_center">Marquer tout comme lu</string>
 
 </resources>

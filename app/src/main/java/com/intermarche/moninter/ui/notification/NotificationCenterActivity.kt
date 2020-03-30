@@ -2,22 +2,18 @@ package com.intermarche.moninter.ui.notification
 
 import android.net.Uri
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import androidx.lifecycle.Observer
+import com.batch.android.Batch
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityNotificationCenterBinding
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
-import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
-import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
-import com.intermarche.moninter.domain.store.shop.ShopRepository
-import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.system.MobileNotificationsManager
-import com.intermarche.moninter.system.UriToIntentMapper
+import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -25,20 +21,9 @@ import timber.log.Timber
 import javax.inject.Inject
 
 class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_center) {
+    @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
 
-    @Inject lateinit var userStoresManager: UserStoresManager
-    @Inject lateinit var shopRepository: ShopRepository
-    @Inject lateinit var prospectusRepository: ProspectusRepository
-    @Inject lateinit var userSession: UserSession
-    @Inject lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
-    @Inject lateinit var productCategoryRepository: ProductCategoryRepository
-    @Inject lateinit var favouriteListsRepository: FavouriteListsRepository
-    @Inject lateinit var syncer: ShoppingCartSyncer
-    @Inject lateinit var notificationsManager: MobileNotificationsManager
-    @Inject lateinit var userProfile: UserProfile
-
-    @Inject
-    lateinit var viewModelFactory: NotificationCenterViewModelFactory
+    @Inject lateinit var viewModelFactory: NotificationCenterViewModelFactory
     lateinit var viewModel: NotificationCenterViewModel
     val disposable = CompositeDisposable()
 
@@ -48,33 +33,57 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
-
-        viewModel = getViewModel {
+         viewModel = getViewModel {
             viewModelFactory.supply()
         }
-
         bindings.model = viewModel
-
-
         disposable += viewModel.redirectObservable.subscribe {
             redirect(it)
         }
+        viewModel.showAppNotificationDialogListener.observe(this, Observer<Boolean> {
+            if (it) {
+                buildAppSettingsNotification()
+            }
+        })
     }
 
-    private fun redirect(uri: Uri){
-        val uriMapper = UriToIntentMapper(this,
-                userStoresManager,
-                shopRepository,
-                prospectusRepository,
-                userSession,
-                getProductDetailsInteractor,
-                syncer,
-                productCategoryRepository,
-                favouriteListsRepository,
-                userProfile,
-                notificationsManager,
-                tagManager)
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        onlinePreferences.getAuthProfile()?.let {
+            menuInflater.inflate(R.menu.notification_center_menu, menu)
+        }
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
+        menu?.findItem(R.id.mark_all_read)?.apply {
+            this.isVisible = viewModel.hasNotification
+        }
+        return super.onPrepareOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return item?.let {
+            when (it.itemId) {
+                R.id.redirect_to_preferences -> {
+                    goTo(NotificationsActivity.createIntent(this))
+                    true
+                }
+                R.id.mark_all_read -> {
+                    viewModel.markAsAllRead()
+                    true
+                }
+                else -> {
+                    super.onOptionsItemSelected(item)
+                }
+            }
+        } ?: kotlin.run {
+            super.onOptionsItemSelected(item)
+        }
+
+    }
+
+    private fun redirect(uri: Uri) {
+        val uriMapper = uriToIntentMapperFactory.supply(this, true)
         try {
             uriMapper.dispatchData(uri)
         } catch (e: IllegalArgumentException) {

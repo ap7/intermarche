@@ -88,6 +88,7 @@ import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
+import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -96,6 +97,8 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.system.UriToIntentMapper
+import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
@@ -614,8 +617,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences,userSession: UserSession): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences,userSession)
+    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession): LoyaltyViewModelFactory {
+        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession)
     }
 
 
@@ -777,7 +780,7 @@ class AppModule(private val application: Application) {
                 addPartner(LUCKY_CART, luckyCartRepository)
             }
 
-            if (LocalFeatureFlipping.isLuckyCartGameEnabled()){
+            if (LocalFeatureFlipping.isLuckyCartGameEnabled()) {
                 addPartner(LUCKY_CART_GAME, luckyCartRepository)
             }
         }
@@ -818,7 +821,33 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideNotificationCenterViewModelFactory(notificationRepository: NotificationRepository, context: Application,notificationManager: MobileNotificationsManager): NotificationCenterViewModelFactory {
-        return NotificationCenterViewModelFactory(notificationRepository, context.resources,notificationManager)
+    fun provideNotificationCenterViewModelFactory(notificationRepository: NotificationRepository, context: Application, notificationManager: MobileNotificationsManager): NotificationCenterViewModelFactory {
+        return NotificationCenterViewModelFactory(notificationRepository, context.resources, notificationManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUriToIntentMapperFactory(userStoresManager: UserStoresManager,
+                                        shopRepository: ShopRepository,
+                                        prospectusRepository: ProspectusRepository,
+                                        userSession: UserSession,
+                                        getProductDetailsInteractor: GetProductDetailsInteractor,
+                                        syncer: ShoppingCartSyncer,
+                                        productCategoryRepository: ProductCategoryRepository,
+                                        favouriteListsRepository: FavouriteListsRepository,
+                                        userProfile: UserProfile,
+                                        notificationsManager: MobileNotificationsManager,
+                                        tagManager: TagManager): UriToIntentMapperFactory {
+        return UriToIntentMapperFactory(userStoresManager,
+                                        shopRepository,
+                                        prospectusRepository,
+                                        userSession,
+                                        getProductDetailsInteractor,
+                                        syncer,
+                                        productCategoryRepository,
+                                        favouriteListsRepository,
+                                        userProfile,
+                                        notificationsManager,
+                                        tagManager)
     }
 }

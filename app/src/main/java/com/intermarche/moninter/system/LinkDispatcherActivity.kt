@@ -24,15 +24,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
             mapIntent()
         }
 
-    @Inject lateinit var userStoresManager: UserStoresManager
-    @Inject lateinit var shopRepository: ShopRepository
-    @Inject lateinit var prospectusRepository: ProspectusRepository
-    @Inject lateinit var userSession: UserSession
-    @Inject lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
-    @Inject lateinit var productCategoryRepository: ProductCategoryRepository
-    @Inject lateinit var favouriteListsRepository: FavouriteListsRepository
-    @Inject lateinit var syncer: ShoppingCartSyncer
-    @Inject lateinit var notificationsManager: MobileNotificationsManager
+    @Inject lateinit var  factory:UriToIntentMapperFactory
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
@@ -46,18 +38,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
         if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
             return
         }
-        val uriMapper = UriToIntentMapper(this,
-                                          userStoresManager,
-                                          shopRepository,
-                                          prospectusRepository,
-                                          userSession,
-                                          getProductDetailsInteractor,
-                                          syncer,
-                                          productCategoryRepository,
-                                          favouriteListsRepository,
-                                          userProfile,
-                                          notificationsManager,
-                                          tagManager)
+        val uriMapper = factory.supply(this)
         try {
             uriMapper.dispatchIntent(intent)
         } catch (e: IllegalArgumentException) {

@@ -56,23 +56,18 @@ class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Co
         fetcher.fetchNewNotifications(object : BatchInboxFetcher.OnNewNotificationsFetchedListener {
             override fun onFetchSuccess(content: MutableList<BatchInboxNotificationContent>, p1: Boolean, p2: Boolean) {
                 val list = getFetchedNotifications(content)
-                if (list.isEmpty()) {
-                    publisher.onError(Exception("No notification has been loaded"))
-                } else {
-                    publisher.onNext(getFetchedNotifications())
-                }
+                publisher.onNext(list)
             }
 
-            override fun onFetchFailure(p0: String) {
-                if (notificationContent.isEmpty()) {
-                    publisher.onError(Exception("No notification has been loaded"))
-                } else {
-                    publisher.onNext(getFetchedNotifications())
-                }
+            override fun onFetchFailure(message: String) {
+                publisher.onError(Throwable(message))
             }
         })
 
         return publisher
     }
 
+    override fun markAllNotificationsAsRead() {
+        fetcher.markAllAsRead()
+    }
 }

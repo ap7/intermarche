@@ -1,6 +1,9 @@
 package com.intermarche.moninter.ui
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.FrameLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.drawerlayout.widget.DrawerLayout
@@ -58,10 +61,10 @@ abstract class NavigableActivity(private val layoutId: Int,
     private fun notificationStatus() {
         if (isFeatureNotificationCenterEnabled()) {
             notifDisposable += notificationRepository.fetchNotifications().subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread()).subscribe({
-                checkAvailableNotificaitons()
-            }, {
-                checkAvailableNotificaitons()
-            })
+                                                                                                                                                               checkAvailableNotificaitons()
+                                                                                                                                                           }, {
+                                                                                                                                                               checkAvailableNotificaitons()
+                                                                                                                                                           })
         }
     }
 
@@ -172,5 +175,7 @@ abstract class NavigableActivity(private val layoutId: Int,
             }
         })
     }
+
+
 
 }

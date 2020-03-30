@@ -38,22 +38,22 @@
 
 
                 <include layout="@layout/notification_optin_header"
+                    bind:loading="@{model.isLoading}"
                     bind:model="@{model.headerViewModel}" />
 
 
-                <androidx.recyclerview.widget.RecyclerView
-                    autobind="@{model.notificationsModels}"
+                <androidx.recyclerview.widget.RecyclerView autobind="@{model.notificationsModels}"
+                    visible="@{model.emptyStateViewModel==null &amp;&amp; !model.isLoading()}"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 
-                <include layout="@layout/notification_empty_state_layout"
-                    bind:visible="@{!model.isLoading &amp;&amp; model.notificationsModels.empty}" />
+
+                <include layout="@layout/commons_empty_state"
+                    bind:model="@{model.emptyStateViewModel}" />
 
 
             </LinearLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
-
 
 
     </LinearLayout>

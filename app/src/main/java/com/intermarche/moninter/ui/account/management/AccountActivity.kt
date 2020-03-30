@@ -62,19 +62,12 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
 
-        if (isFeatureNotificationCenterEnabled()){
-            toolbar_notification.show()
-            toolbar_notification_count.setText(notificationRepository.getAvailableNotifications().size.toString())
-            toolbar_notification.setOnClickListener {
-                goTo(Intent(this@AccountActivity, NotificationCenterActivity::class.java))
-            }
-        } else {
-            toolbar_notification.go()
-        }
     }
 
     override fun onResume() {
         super.onResume()
+
+        updateNotificationBell()
 
         disposable += viewModel.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
@@ -87,6 +80,20 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                            { t -> Timber.e(t) })
 
         toggleFragment()
+    }
+
+    private fun updateNotificationBell() {
+        if (isFeatureNotificationCenterEnabled()) {
+            toolbar_notification.show()
+            toolbar_notification_count.text = notificationRepository.getAvailableNotifications()
+                                            .filter { it.isUnread }
+                                            .size.toString()
+            toolbar_notification.setOnClickListener {
+                goTo(Intent(this@AccountActivity, NotificationCenterActivity::class.java))
+            }
+        } else {
+            toolbar_notification.go()
+        }
     }
 
     override fun onPause() {

@@ -70,11 +70,10 @@ abstract class NavigableActivity(private val layoutId: Int,
 
     private fun checkAvailableNotificaitons() {
         val availableNotifications = notificationRepository.getAvailableNotifications()
-        if (availableNotifications.isNotEmpty()) {
+        availableNotifications.firstOrNull{it.isUnread}?.let {
             bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.setIcon(R.drawable.ic_account_notification)
-        } else {
-            bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.setIcon(R.drawable.ic_account)
-        }
+        } ?:
+        bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.setIcon(R.drawable.ic_account)
     }
 
     override fun onDestroy() {

@@ -53,9 +53,6 @@ abstract class NavigableActivity(private val layoutId: Int,
         initToolbar()
         initBottomBar()
 
-        checkAvailableNotificaitons()
-
-        notificationStatus()
     }
 
     private fun notificationStatus() {
@@ -83,6 +80,8 @@ abstract class NavigableActivity(private val layoutId: Int,
 
     override fun onResume() {
         super.onResume()
+        checkAvailableNotificaitons()
+        notificationStatus()
         bottomNavigationTab.selectTabView(type)
     }
 

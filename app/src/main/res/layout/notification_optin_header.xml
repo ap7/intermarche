@@ -43,7 +43,8 @@
         <TextView android:id="@+id/notification_optin_header_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/value_8dp"
+            android:paddingStart="@dimen/value_8dp"
+			android:paddingEnd="@dimen/value_8dp"
             android:layout_marginTop="@dimen/value_8dp"
             android:fontFamily="@font/opensans_bold"
             android:gravity="start"
@@ -59,6 +60,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
+			android:paddingStart="@dimen/value_8dp"
+			android:paddingEnd="@dimen/value_8dp"
             android:gravity="start"
             android:text="@string/notification_header_message"
             app:layout_constraintEnd_toStartOf="@id/notification_optin_header_close_ic"
@@ -67,15 +70,16 @@
             app:layout_constraintTop_toBottomOf="@id/notification_optin_header_title" />
 
         <TextView android:id="@+id/notification_optin_header_activate_btn"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="@dimen/min_touch"
+			android:paddingStart="@dimen/value_8dp"
+			android:paddingEnd="@dimen/value_8dp"
             android:fontFamily="@font/opensans_bold"
             android:foreground="?selectableItemBackground"
             android:gravity="center_vertical"
             android:onClick="@{()->model.onEnableClicked()}"
             android:text="@string/notification_header_cta"
             android:textColor="@color/color_accent_state_list"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/notification_optin_header_msg"
             app:layout_constraintTop_toBottomOf="@id/notification_optin_header_msg" />
 

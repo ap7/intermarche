@@ -50,6 +50,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     @OnLifecycleEvent(ON_RESUME)
     fun checkNotifications() {
         isLoading.set(true)
+        headerViewModel.set(null)
         val availableNotifications = notificationRepository.getAvailableNotifications()
         disposable += Observable.just(availableNotifications)
                 .concatWith(notificationRepository
@@ -118,7 +119,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         notificationRepository.markAllNotificationsAsRead()
         val newItems = mutableListOf<NotificationItemViewModel>()
         newItems.addAll(notificationsModels.map {
-            it.unread = true
+            it.unread = false
             it
         })
         notificationsModels.clear()

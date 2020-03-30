@@ -22,7 +22,6 @@ import javax.inject.Inject
 
 class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_center) {
     @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
-
     @Inject lateinit var viewModelFactory: NotificationCenterViewModelFactory
     lateinit var viewModel: NotificationCenterViewModel
     val disposable = CompositeDisposable()

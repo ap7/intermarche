@@ -52,16 +52,15 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         isLoading.set(true)
         headerViewModel.set(null)
         val availableNotifications = notificationRepository.getAvailableNotifications()
-        disposable += Observable.just(availableNotifications)
-                .concatWith(notificationRepository
-                                    .fetchNotifications()
-                                    .onErrorReturn {
-                                        if (availableNotifications.isEmpty()) {
-                                            throw  it
-                                        } else {
-                                            emptyList()
-                                        }
-                                    })
+        disposable += notificationRepository
+                .fetchNotifications()
+                .onErrorReturn {
+                    if (availableNotifications.isEmpty()) {
+                        throw  it
+                    } else {
+                        availableNotifications
+                    }
+                }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({

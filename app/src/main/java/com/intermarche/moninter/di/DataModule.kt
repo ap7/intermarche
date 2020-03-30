@@ -30,6 +30,7 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
+import com.intermarche.moninter.data.cache.TTL.Companion
 import com.intermarche.moninter.data.cart.LocalShoppingCartDao
 import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
 import com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer
@@ -101,6 +102,7 @@ import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
+import com.intermarche.moninter.data.wording.WordingRepositoryImp
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -131,6 +133,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
+import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
@@ -152,6 +155,8 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.domain.wording.WordingCache
+import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -568,8 +573,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideAdjustTagManager(): AdjustTagManager {
-        return AdjustTagManager(AdjustTagManagerConfig(BuildConfig.ADJUST_ORDER_RECAP_EVENT, BuildConfig.ADJUST_REVENUE_EVENT, BuildConfig.ADJUST_SIGN_UP_EVENT, BuildConfig.ADJUST_SIGN_IN_EVENT, BuildConfig.ADJUST_ADD_TO_CART_EVENT))
+    fun provideAdjustTagManager(onlinePreferences: OnlinePreferences): AdjustTagManager {
+        return AdjustTagManager(AdjustTagManagerConfig(BuildConfig.ADJUST_ORDER_RECAP_EVENT, BuildConfig.ADJUST_REVENUE_EVENT, BuildConfig.ADJUST_SIGN_UP_EVENT, BuildConfig.ADJUST_SIGN_IN_EVENT, BuildConfig.ADJUST_ADD_TO_CART_EVENT),onlinePreferences)
     }
 
     @Provides
@@ -646,19 +651,33 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideTgtgRepository(assetsManager: AssetManager, remoteConfigApi: RemoteConfigApi): TGTGRepository = if (isFeatureTgtgRemoteEnabled()) TGTGRepositoryImpl(remoteConfigApi) else TGTGRepositoryImplLegacy(assetsManager)
+    fun provideTgtgRepository(assetsManager: AssetManager, remoteConfigApi: RemoteConfigContract): TGTGRepository = if (isFeatureTgtgRemoteEnabled()) TGTGRepositoryImpl(remoteConfigApi) else TGTGRepositoryImplLegacy(assetsManager)
 
     @Provides
     @Singleton
-    fun provideLuckyCartRepository(luckCartApi: LuckyCartApi,luckyCartGameApi: LuckyCartGameApi, onlinePreferences: OnlinePreferences): LuckyCartRepository = LuckyCartRepositoryImpl(luckCartApi, luckyCartGameApi, onlinePreferences)
+    fun provideLuckyCartRepository(luckCartApi: LuckyCartApi, luckyCartGameApi: LuckyCartGameApi, onlinePreferences: OnlinePreferences): LuckyCartRepository = LuckyCartRepositoryImpl(luckCartApi, luckyCartGameApi, onlinePreferences)
 
     @Provides
     @Singleton
-    fun provideHomeRowRemote(remoteConfigApi: RemoteConfigApi): RemoteHomeRowRepo = RemoteHomeRowRepoImpl(remoteConfigApi)
+    fun provideHomeRowRemote(remoteConfigApi: RemoteConfigContract): RemoteHomeRowRepo = RemoteHomeRowRepoImpl(remoteConfigApi)
 
     @Provides
     @Singleton
     fun provideRemoteAssetsRepo(): RemoteAssetsRepo = RemoteAssetsRepoImpl()
+
+    @Provides
+    @Singleton
+    fun provideWordingCache(gson: Gson, diskLruCache: DiskLruCache): Cache<WordingCache> {
+        return LRUPersistentCache(gson, WordingCache::class.java, diskLruCache, defaultTtl = TTL.expiringOnNextHour(), shouldExpire = false)
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideWordingRemoteRepository(remoteConfigContract: RemoteConfigContract, cache: Cache<WordingCache>): WordingRepository {
+        return WordingRepositoryImp(remoteConfigContract, cache)
+    }
+
 
     @Provides
     @Singleton

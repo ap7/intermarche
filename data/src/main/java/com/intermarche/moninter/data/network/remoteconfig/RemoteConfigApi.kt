@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.remoteconfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.intermarche.moninter.data.BuildConfig
+import com.intermarche.moninter.data.R
 import com.intermarche.moninter.data.network.UnexpectedException
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import io.reactivex.Observable
@@ -14,6 +15,7 @@ class RemoteConfigApi(val refreshIntervalSec: Long) : RemoteConfigContract {
         setConfigSettingsAsync(FirebaseRemoteConfigSettings.Builder()
                                        .setMinimumFetchIntervalInSeconds(refreshIntervalSec)
                                        .build())
+        setDefaultsAsync(R.xml.remote_config_defaults)
     }
 
     override fun fetchRemoteString(remoteKey: String): Observable<String> {

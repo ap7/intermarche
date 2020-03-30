@@ -3,6 +3,7 @@ package com.intermarche.moninter.di
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
@@ -70,6 +71,7 @@ import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsImageFragment
+import com.intermarche.moninter.ui.product.details.ProductImageZoomActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -200,6 +202,8 @@ interface AppComponent {
     fun inject(activity: AccountCredentialsSuccessActivity)
     fun inject(fragment: ProductDetailsImageFragment)
     fun inject(signInDialog: SignInDialog)
+    fun inject(activity: ProductImageZoomActivity)
+    fun inject(wordingService: WordingService)
 
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)

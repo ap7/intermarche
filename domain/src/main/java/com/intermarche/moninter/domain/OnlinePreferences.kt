@@ -24,8 +24,12 @@ interface OnlinePreferences {
     fun removeLoyaltyStore()
     fun containsLoyaltyStore(): Boolean
 
-    fun isAnimationConsentAccepted (animationId:Int):Boolean
-    fun saveConsentAnimation (animationId: Int, accepted:Boolean)
-    fun getAnimationAcceptedId():List<Int>?
-    fun removeConsentAnimation ()
+    fun isAnimationConsentAccepted(animationId: Int): Boolean
+    fun saveConsentAnimation(animationId: Int, accepted: Boolean)
+    fun getAnimationAcceptedId(): List<Int>?
+    fun removeConsentAnimation()
+
+    fun saveStockChanged(productIds: List<String>)
+    fun getStockChanged(): List<String>
+    fun removeStockChanged()
 }

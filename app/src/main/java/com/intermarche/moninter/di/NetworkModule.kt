@@ -38,6 +38,7 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
+import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
@@ -382,5 +383,7 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRemoteConfigApi() = RemoteConfigApi(if (BuildConfig.DEBUG) 0 else 60 * 60 * 12) // 0 seconds for debug and for users the refresh will be every 12 hours.
+    fun provideRemoteConfigContract(): RemoteConfigContract {
+        return RemoteConfigApi(if (BuildConfig.DEBUG) 0 else 60 * 60 * 12)// 0 seconds for debug and for users the refresh will be every 12 hours.
+    }
 }

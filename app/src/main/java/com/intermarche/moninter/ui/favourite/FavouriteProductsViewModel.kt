@@ -700,7 +700,7 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
                                      val listener: BaseProductsListListener?,
                                      val expandedViews: MutableSet<String>,
                                      val isEditable: Boolean = false,
-                                     val isProductHeterogeneous: Boolean = false,
+                                     val readOnly: Boolean = false,
                                      val checkedStateListener: FavoriteCheckListener? = null,
                                      val isMatchParent: Boolean = false,
                                      override val layout: Int = R.layout.binded_product_list_item,
@@ -759,7 +759,7 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
         }
     }
 
-    var isAddToListVisible = isFavouriteProductsListSecondPartEnabled()
+    var isAddToListVisible = isFavouriteProductsListSecondPartEnabled() && listener != null
 
     val soldByText =
             cellModel.marketPlaceSeller?.let {

@@ -100,8 +100,6 @@ android {
 
         buildConfigField "String", "Didomi_KEY", "\"${didomi_api_key}\""
 
-        buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
-
         buildConfigField "long", "ADJUST_ID", "4"
         buildConfigField "long", "ADJUST_INFO_1", "1424649648"
         buildConfigField "long", "ADJUST_INFO_2", "1959160578"
@@ -167,6 +165,7 @@ android {
             buildConfigField "String", "DATA_DOME_API_KEY", "\"${data_dome_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
             buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
+            buildConfigField "String", "ADJUST_TOKEN", "\"zfmu3g7ap7gg\""
 
             buildConfigField "String", "APPTENTIVE_KEY", "\"ANDROID-ANDROID-ITM-AI\""
             buildConfigField "String", "APPTENTIVE_SIGNATURE", "\"3e437e8ac1ddcc9bfb28ba3fa3e49a14\""
@@ -230,6 +229,7 @@ android {
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
             buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "true"
+            buildConfigField "String", "ADJUST_TOKEN", "\"c9b3thpi11xc\""
 
             buildConfigField "Integer", "AT_SITE_ID", "599091"
             buildConfigField "String", "AT_LOG", "\"logc410\""

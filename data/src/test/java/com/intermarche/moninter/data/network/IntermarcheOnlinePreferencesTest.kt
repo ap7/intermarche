@@ -298,8 +298,9 @@ class IntermarcheOnlinePreferencesTest {
         onlinePreferences.saveConsentAnimation(animationId = 1203, accepted = true)
         // Then
         assertThat(preferenceStorage.get("animation_consent_key")).isEqualTo("1309.1203")
-        assertThat(onlinePreferences.getAnimationAcceptedId()).containsExactly(1203,1309)
+        assertThat(onlinePreferences.getAnimationAcceptedId()).containsExactly(1203, 1309)
     }
+
     @Test
     fun should_have_one_animations_when_remove_one_from_two() {
         val preferenceStorage = MemoryPreferenceStorage()
@@ -307,9 +308,45 @@ class IntermarcheOnlinePreferencesTest {
         val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
         //when
         onlinePreferences.saveConsentAnimation(animationId = 1203, accepted = true)
-        onlinePreferences.saveConsentAnimation(animationId=1309,accepted = false)
+        onlinePreferences.saveConsentAnimation(animationId = 1309, accepted = false)
         // Then
         assertThat(preferenceStorage.get("animation_consent_key")).isEqualTo("1203")
         assertThat(onlinePreferences.getAnimationAcceptedId()).containsExactly(1203)
+    }
+
+    @Test
+    fun should_have_one_occurence_of_product_id_when_add_to_stock_changed() {
+        val preferencesStorage = MemoryPreferenceStorage()
+        preferencesStorage.save("stock_changed", "123123")
+        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
+        //when
+        onlinePreferences.saveStockChanged(listOf("123123"))
+        //Then
+        Truth.assertThat(preferencesStorage.get("stock_changed")).isEqualTo("123123")
+    }
+
+    @Test
+    fun should_remove_stock_change_when_read_from_local() {
+        val preferencesStorage = MemoryPreferenceStorage()
+        preferencesStorage.save("stock_changed", "123123")
+        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
+
+        //when
+
+        onlinePreferences.getStockChanged()
+
+        //Then
+        assertThat(preferencesStorage.get("stock_changed")).isEqualTo(null)
+
+    }
+    @Test
+    fun should_save_list_of_stock_changed_when_add_to_stock_cahnged(){
+        val preferencesStorage = MemoryPreferenceStorage()
+         val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
+        //when
+        onlinePreferences.saveStockChanged(listOf("123123","123123","124124","125125"))
+        //Then
+        Truth.assertThat(preferencesStorage.get("stock_changed")).isEqualTo("123123.124124.125125")
+        Truth.assertThat(onlinePreferences.getStockChanged()).isEqualTo(listOf("123123","124124","125125"))
     }
 }

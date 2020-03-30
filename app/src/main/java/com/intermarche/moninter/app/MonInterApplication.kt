@@ -48,7 +48,7 @@ import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.didomi.sdk.Didomi
@@ -99,6 +99,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     val vendors = enumValues<Vendors>()
     override fun onCreate() {
         super.onCreate()
+        WordingServiceImp.init(injector)
         Fabric.with(this,
                     Crashlytics.Builder().core(
                             CrashlyticsCore.Builder()

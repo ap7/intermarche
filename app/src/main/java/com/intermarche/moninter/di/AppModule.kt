@@ -91,6 +91,7 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
@@ -612,8 +613,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences,userSession: UserSession): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences,userSession)
+    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession): LoyaltyViewModelFactory {
+        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession)
     }
 
 
@@ -775,7 +776,7 @@ class AppModule(private val application: Application) {
                 addPartner(LUCKY_CART, luckyCartRepository)
             }
 
-            if (LocalFeatureFlipping.isLuckyCartGameEnabled()){
+            if (LocalFeatureFlipping.isLuckyCartGameEnabled()) {
                 addPartner(LUCKY_CART_GAME, luckyCartRepository)
             }
         }
@@ -813,4 +814,6 @@ class AppModule(private val application: Application) {
     fun provideStoRetrieverInterface(shoppingCart: ShoppingCart, getProductDetailsInteractor: GetProductDetailsInteractor): StoRetrieverInterface {
         return StoRetrieverInterfaceImp(shoppingCart, getProductDetailsInteractor)
     }
+
+
 }

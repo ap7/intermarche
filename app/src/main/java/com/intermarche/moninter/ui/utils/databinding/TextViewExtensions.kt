@@ -5,6 +5,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
+import android.widget.EditText
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
@@ -13,11 +14,13 @@ import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.utils.android.containsHtml
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.getColorCompat
+import timber.log.Timber
 
 
 @BindingAdapter("bold")
@@ -72,7 +75,8 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
 
 @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", requireAll = false)
 fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?) {
-    view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom ?: 0)
+    view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom
+            ?: 0)
 }
 
 @BindingAdapter("drawableResourceStart", "drawableTint")
@@ -109,3 +113,17 @@ fun setTextViewFlags(view: TextView, strikeThrough: Boolean) {
 
 @BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))
 class TextViewExtensionsExtensions
+
+@BindingAdapter("wording")
+fun setWordingText(view: TextView, key: String) {
+    val text = WordingServiceImp.getStringByName(key)
+    view.text = text
+}
+
+@BindingAdapter("wordingHint")
+fun setWordingHint(view: EditText, key: String) {
+    val text = WordingServiceImp.getStringByName(key)
+    view.hint = text
+
+}
+

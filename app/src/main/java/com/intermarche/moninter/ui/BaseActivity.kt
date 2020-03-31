@@ -126,7 +126,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
             setMessage(getString(string.rating_sav_dialog_message))
             setPositiveButton(getString(string.rating_sav_dialog_positive_button)) { dialogInterface, _ ->
                 dialogInterface.dismiss()
-                goTo(AccountSavThemesActivity.createIntent(this@BaseActivity))
+                goTo(AccountSavThemesActivity.createIntent(this@BaseActivity,true))
             }
             setNegativeButton(getString(string.rating_sav_dialog_negative_button)) { dialogInterface, _ ->
                 dialogInterface.dismiss()

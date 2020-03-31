@@ -42,10 +42,12 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     var emptyStateViewModel = ObservableField<EmptyStateViewModel>().apply {
         this.set(null)
     }
-    var showAppNotificationDialogListener = MutableLiveData<Boolean>().apply {
+    val showAppNotificationDialogListener = MutableLiveData<Boolean>().apply {
         this.value = false
     }
-
+    val onUserEnableNotificationListener = MutableLiveData<Boolean>().apply {
+        this.value = false
+    }
 
     @OnLifecycleEvent(ON_RESUME)
     fun checkNotifications() {
@@ -147,10 +149,11 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     }
 
     private fun buildEmptyState(): EmptyStateViewModel {
+        val notificationEnabled = notificationsManager.isNotificationEnabled()
         return EmptyStateViewModel(titleRes = R.string.empty_notification_title,
                                    imageRes = R.drawable.ic_notifications_empty_state,
-                                   infoRes = R.string.empty_notification_msg,
-                                   actions = if (!notificationsManager.isNotificationEnabled())
+                                   infoRes = if (notificationEnabled) R.string.empty_notification_msg else R.string.empty_notification_disabled_msg,
+                                   actions = if (!notificationEnabled)
                                        listOf(ActionViewModel(R.string.empty_notification_inactive_cta,
                                                               {
                                                                   enableNotification()
@@ -165,6 +168,8 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         notificationsManager.setNotificationOptin(true)
         if (!notificationsManager.isSystemNotificationEnabled()) {
             showAppNotificationDialogListener.value = true
+        } else {
+            onUserEnableNotificationListener.value = true
         }
         checkNotifications()
     }

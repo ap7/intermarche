@@ -1624,6 +1624,7 @@
 
 	<string name="empty_notification_title">Pas de nouvelles notifications</string>
 	<string name="empty_notification_msg">Retrouvez ici les notifications et bons plans d\'Intermarché.</string>
+	<string name="empty_notification_disabled_msg">Retrouvez ici les notifications et bons plans d\'Intermarché. N\'attendez plus pour activer les notifications mobiles et être au courant de nos actualités et bons plans avant tout le monde.</string>
 	<string name="empty_notification_inactive_msg">Retrouvez ici les notifications et bons plans d\'Intermarché. N\'attendez plus pour activer les notifications mobiles et être au courant de nos actualités et bons plans avant tout le monde.</string>
 	<string name="empty_notification_inactive_cta">Accepter les notifications</string>
 	<string name="notification_status_unread">NOUVEAU</string>
@@ -1639,5 +1640,6 @@
     <string name="notification_header_cta">Activer</string>
      <string name="redirect_to_preferences_notification_centre">Accéder à mes préférences</string>
     <string name="mark_all_read_notification_center">Marquer tout comme lu</string>
+    <string name="notification_enabled_success_message">Les notifications ont été activées !</string>
 
 </resources>

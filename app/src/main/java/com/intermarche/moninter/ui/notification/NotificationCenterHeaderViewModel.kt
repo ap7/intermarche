@@ -9,9 +9,4 @@ class NotificationCenterHeaderViewModel(val enableNotification: (() -> Unit)?) {
         enableNotification?.invoke()
         visible.set(false)
     }
-
-    fun onCloseClicked() {
-        visible.set(false)
-    }
-
 }

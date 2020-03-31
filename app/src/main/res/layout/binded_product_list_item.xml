@@ -11,9 +11,9 @@
         android:clipToPadding="false"
         android:minHeight="@dimen/product_cell_min_height"
         android:onClick="@{model::onProductClicked}"
-        android:paddingBottom="@dimen/value_8dp"
-        android:paddingEnd="@dimen/value_8dp"
         android:paddingStart="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_8dp"
         android:transitionGroup="false">
 
         <ImageView android:id="@+id/search_result_cell_image"
@@ -38,8 +38,8 @@
             imageUrl="@{model.regulationPictoUrl}"
             visible="@{model.regulationPictoVisibility}"
             android:contentDescription="@null"
-            app:layout_constraintTop_toTopOf="@id/search_result_cell_image"
-            app:layout_constraintStart_toStartOf="@id/search_result_cell_image" />
+            app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
+            app:layout_constraintTop_toTopOf="@id/search_result_cell_image" />
 
         <!-- IMAGE -->
 
@@ -53,9 +53,9 @@
             android:contentDescription="@string/product_details_add_to_list_image_content_description"
             android:focusable="true"
             android:onClick="@{() -> model.onAddToShoppingListCLick()}"
-            android:paddingBottom="@dimen/value_16dp"
-            android:paddingEnd="@dimen/zero"
             android:paddingStart="@dimen/value_16dp"
+            android:paddingEnd="@dimen/zero"
+            android:paddingBottom="@dimen/value_16dp"
             android:src="@drawable/ic_add_to_list"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/search_result_cell_description" />
@@ -209,9 +209,9 @@
             style="@style/AppTheme.TextAppearence.ProductCell.Description"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
             android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
             android:text="@{model.description}"
             android:textColor="@{ContextCompat.getColor(context,model.isAvailable?model.textColorBlack: model.textColorLight)}"
             app:layout_constraintBottom_toTopOf="@id/search_result_cell_conditioning"
@@ -265,12 +265,13 @@
         <!-- Picto quality -->
         <TextView android:id="@+id/search_result_cell_origin_price"
             style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            visible="@{model.priceOrigin!=null}"
+            android:layout_width="30dp"
+            android:layout_height="16dp"
             android:text="@{model.priceOrigin}"
             app:layout_constraintBottom_toBottomOf="@id/origin_price_space"
             app:layout_constraintEnd_toEndOf="@id/search_result_cell_price"
-            tools:text="5,45 €" />
+            tools:layout_editor_absoluteX="319dp" tools:text="5,45 €" />
 
         <!-- Picto quality -->
         <TextView android:id="@+id/search_result_cell_price"
@@ -279,8 +280,8 @@
             whenNotVisible='@{"gone"}'
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="10dp"
             android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
             android:text="@{model.price}"
             app:layout_constraintBottom_toTopOf="@id/search_result_cell_volume_price"
             app:layout_constraintEnd_toStartOf="@id/quantityContainer"
@@ -320,8 +321,8 @@
             visible="@{model.isBenefitDescriptionVisible}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_16dp"
             android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_16dp"
             android:paddingTop="@dimen/value_16dp"
             android:text="@{model.benefitDescription}"
             android:visibility="gone"
@@ -343,9 +344,9 @@
             tools:visibility="visible" />
 
 
-        <include layout="@layout/binded_flash_sale"
-			bind:model='@{model.flashSaleViewModel}'
-            android:id="@+id/flash_sale_container"/>
+        <include android:id="@+id/flash_sale_container"
+            layout="@layout/binded_flash_sale"
+            bind:model='@{model.flashSaleViewModel}' />
 
         <!-- UNAVAILABLE -->
 

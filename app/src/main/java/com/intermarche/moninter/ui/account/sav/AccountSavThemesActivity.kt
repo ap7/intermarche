@@ -19,8 +19,11 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
 
     companion object {
         const val REQUEST_SHOW_SAV = 1220
+        private const val OPEN_APP_SAV_EXTRA = "open_app_sav"
 
-        fun createIntent(source: Context) = source.intentFor<AccountSavThemesActivity>()
+        fun createIntent(source: Context, openAppSav: Boolean = false) = source.intentFor<AccountSavThemesActivity>().apply {
+            putExtra(OPEN_APP_SAV_EXTRA, openAppSav)
+        }
     }
 
     @Inject lateinit var factory: AccountSavThemesViewModelFactory
@@ -32,14 +35,18 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        val openAppSav = intent?.getBooleanExtra(OPEN_APP_SAV_EXTRA, false)
         viewModel = getViewModel {
-            factory.supply { savTheme ->
+            factory.supply(openAppSavTheme = openAppSav ?: false, onSavThemeClick = { savTheme ->
                 if (savTheme.commande) {
                     goTo(OrdersListSavActivity.createIntent(this, savTheme), OrdersListSavActivity.REQUEST_SEND_SAV_COMMEND)
                 } else {
                     goTo(SendMessageSavActivity.createIntent(this, savTheme = savTheme), SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_COMMENT)
                 }
-            }
+                if (openAppSav==true) {
+                    finish()
+                }
+            })
         }
         binding.model = viewModel
     }

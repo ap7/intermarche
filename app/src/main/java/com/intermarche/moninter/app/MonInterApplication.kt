@@ -68,15 +68,13 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     }
 
     override fun onActivityPaused(activity: Activity?) {
-
     }
 
     override fun onActivityResumed(activity: Activity?) {
     }
 
     override fun onActivityStarted(activity: Activity?) {
-        appInitializer.init()
-    }
+     }
 
     override fun onActivityDestroyed(activity: Activity?) {
     }
@@ -122,7 +120,6 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
-        appInitializer = AppInitializer()
         if (LocalFeatureFlipping.isDidomiEnabled()) {
             try {
                 Didomi.getInstance().initialize(this,
@@ -146,6 +143,10 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         registerActivityLifecycleCallbacks(this)
     }
 
+    fun initApp(){
+        appInitializer = AppInitializer()
+
+    }
     private fun initBatch() {
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
         Messaging.setLifecycleListener(object : LifecycleListener2 {
@@ -186,7 +187,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         super.onTerminate()
     }
 
-    fun enableVendorsInCaseDidomiOff() {
+    private fun enableVendorsInCaseDidomiOff() {
         appInitializer.criteoSdkManager.initCriteo()
         appInitializer.initAdjust()
         appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
@@ -281,29 +282,22 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
         @Inject lateinit var adsFactory: AdsFactory
         @Inject lateinit var criteoSdkManager: CriteoSdkManager
-        var isInitialized = false
         var adjustInitialized = false
 
         init {
             injector.appComponent().inject(this)
-        }
+            productCategoryRefreshStrategy.refreshProductCategories()
+            registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
+            initDynatrace()
+            tagTasks.init()
+            tagManager.initDataLayer()
+            cartSyncer.initialize()
+         }
 
-        fun init() {
-            if (!isInitialized) {
-                productCategoryRefreshStrategy.refreshProductCategories()
-                registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
-                initDynatrace()
-                tagTasks.init()
-                tagManager.initDataLayer()
-                cartSyncer.initialize()
-                isInitialized = true
-            }
-        }
 
         @Suppress("ConstantConditionIf")
         private fun initDynatrace() {
             if (!BuildConfig.DYNATRACE_ENABLED) return
-
             dynatraceEnvConfig?.let {
                 Dynatrace.startup(this@MonInterApplication,
                                   DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)

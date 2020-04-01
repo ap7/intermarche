@@ -384,6 +384,7 @@
             android:parentActivityName=".ui.search.view.SearchActivity"/>
         <activity android:name=".ui.SignOutActivity"/>
         <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationLegacyActivity" />
+        <activity android:name="com.queue_it.androidsdk.QueueActivity" />
 
     </application>
 

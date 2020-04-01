@@ -85,9 +85,15 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     private fun updateNotificationBell() {
         if (isFeatureNotificationCenterEnabled()) {
             toolbar_notification.show()
-            toolbar_notification_count.text = notificationRepository.getAvailableNotifications()
-                                            .filter { it.isUnread }
-                                            .size.toString()
+            val unreadNotificationCount = notificationRepository.getAvailableNotifications()
+                    .filter { it.isUnread }
+                    .size
+            if (unreadNotificationCount == 0){
+                toolbar_notification_count.go()
+            } else {
+                toolbar_notification_count.show()
+                toolbar_notification_count.text = unreadNotificationCount.toString()
+            }
             toolbar_notification.setOnClickListener {
                 goTo(Intent(this@AccountActivity, NotificationCenterActivity::class.java))
             }

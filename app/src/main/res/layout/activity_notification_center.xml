@@ -42,7 +42,10 @@
                     bind:model="@{model.headerViewModel}" />
 
 
-                <androidx.recyclerview.widget.RecyclerView autobind="@{model.notificationsModels}"
+                <androidx.recyclerview.widget.RecyclerView
+					android:id="@+id/notification_center_list"
+					autobind="@{model.notificationsModels}"
+					adaptPagingUpdate="@{true}"
                     visible="@{model.emptyStateViewModel==null &amp;&amp; !model.isLoading()}"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />

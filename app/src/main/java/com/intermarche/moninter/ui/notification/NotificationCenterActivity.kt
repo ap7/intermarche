@@ -5,22 +5,21 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.lifecycle.Observer
-import com.batch.android.Batch
-import com.google.android.material.snackbar.Snackbar
+import androidx.recyclerview.widget.ItemTouchHelper
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.ActivityNotificationCenterBinding
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
+import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.android.synthetic.main.activity_notification_center.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -31,6 +30,15 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
     val disposable = CompositeDisposable()
 
     private val bindings by bind<ActivityNotificationCenterBinding>(R.id.notificationCenterActivity)
+
+    private val itemTouchHelper by lazy {
+        ItemTouchHelper(SwipeLeftRightCallbacks(context = this, leftImageRes = R.drawable.ic_trash_white, rightImageRes = R.drawable.ic_check_green, onLeftSwipe = {
+            viewModel.markNotificationAsDeleted(it)
+        }, onRightSwipe = {
+            viewModel.markNotificationAsRead(it)
+            notification_center_list.adapter?.notifyItemChanged(it)
+        }))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,18 +61,25 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
                 displaySnackbar(messageResId = R.string.notification_enabled_success_message)
              }
         })
+
+        itemTouchHelper.attachToRecyclerView(bindings.notificationCenterList)
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        onlinePreferences.getAuthProfile()?.let {
-            menuInflater.inflate(R.menu.notification_center_menu, menu)
-        }
+        menuInflater.inflate(R.menu.notification_center_menu, menu)
         return super.onCreateOptionsMenu(menu)
     }
 
     override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
-        menu?.findItem(R.id.mark_all_read)?.apply {
-            this.isVisible = viewModel.hasNotification
+        menu?.run {
+
+            findItem(R.id.mark_all_read)?.apply {
+                this.isVisible = viewModel.hasNotification
+            }
+
+            findItem(R.id.redirect_to_preferences)?.apply {
+                this.isVisible = onlinePreferences.getAuthProfile()?.let { true } ?: false
+            }
         }
         return super.onPrepareOptionsMenu(menu)
     }

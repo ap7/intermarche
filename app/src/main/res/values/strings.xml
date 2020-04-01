@@ -1629,12 +1629,14 @@
 	<string name="empty_notification_inactive_cta">Accepter les notifications</string>
 	<string name="notification_status_unread">NOUVEAU</string>
 
-	<string name="notification_date_hour">Il y\'a une heure</string>
-	<string name="notification_date_hours">Il y\'a %d heures</string>
-	<string name="notification_date_day">Il y\'a un jour</string>
-	<string name="notification_date_days">Il y\'a %d jours</string>
-	<string name="notification_date_week">Il y\'a une semaine</string>
-	<string name="notification_date_weeks">Il y\'a %d semaines</string>
+	<string name="notification_date_minute">Il y a une minute</string>
+	<string name="notification_date_minutes">Il y a %d minutes</string>
+	<string name="notification_date_hour">Il y a une heure</string>
+	<string name="notification_date_hours">Il y a %d heures</string>
+	<string name="notification_date_day">Il y a un jour</string>
+	<string name="notification_date_days">Il y a %d jours</string>
+	<string name="notification_date_week">Il y a une semaine</string>
+	<string name="notification_date_weeks">Il y a %d semaines</string>
     <string name="notification_header_message">Ne ratez aucune nouveauté en activant les notifications sur votre mobile !</string>
     <string name="notification_header_title">Notifications mobiles</string>
     <string name="notification_header_cta">Activer</string>

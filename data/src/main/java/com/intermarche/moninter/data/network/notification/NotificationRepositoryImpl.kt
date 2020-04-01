@@ -44,10 +44,16 @@ class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Co
         return getFetchedNotifications()
     }
 
-    override fun markNotificationAsRead(notificationModel: NotificationModel) {
-        notificationModel.isUnread = false
-        notificationContent[notificationModel.notificationId]?.let {
+    override fun markNotificationAsRead(notificationId: String) {
+        notificationContent[notificationId]?.let {
             fetcher.markAsRead(it)
+        }
+    }
+
+    override fun markNotificationAsDeleted(notificationId: String) {
+        notificationContent[notificationId]?.let {
+            fetcher.markAsDeleted(it)
+            notificationContent.remove(notificationId)
         }
     }
 

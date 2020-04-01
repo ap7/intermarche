@@ -67,10 +67,19 @@ abstract class NavigableActivity(private val layoutId: Int,
 
     private fun checkAvailableNotificaitons() {
         val availableNotifications = notificationRepository.getAvailableNotifications()
-        availableNotifications.firstOrNull{it.isUnread}?.let {
-            bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.setIcon(R.drawable.ic_account_notification)
-        } ?:
-        bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.setIcon(R.drawable.ic_account)
+        bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.let {tab ->
+
+            availableNotifications.firstOrNull{it.isUnread}?.let {
+                tab.setIcon(R.drawable.ic_account_notification)
+            } ?:
+            if (tab.isSelected) {
+                tab.setIcon(R.drawable.ic_account)
+                tab.decorateWithSelectedDrawable()
+            } else {
+                tab.setIcon(R.drawable.ic_account)
+                tab.decorateWithUnselectedDrawable()
+            }
+        }
     }
 
     override fun onDestroy() {

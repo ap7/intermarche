@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.notification
 
-import android.app.NotificationManager
 import android.content.res.Resources
 import android.net.Uri
 import androidx.databinding.ObservableArrayList
@@ -19,7 +18,6 @@ import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -47,6 +45,10 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     }
     val onUserEnableNotificationListener = MutableLiveData<Boolean>().apply {
         this.value = false
+    }
+
+    init {
+        addItems(notificationRepository.getAvailableNotifications())
     }
 
     @OnLifecycleEvent(ON_RESUME)
@@ -84,25 +86,34 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
                     enableNotification()
                 }))
             }
-            notificationsModels.clear()
-            notificationsModels.addAll(notificationItems.map { notification ->
-                NotificationItemViewModel(resources,
-                                          title = notification.title,
-                                          body = notification.message,
-                                          source = notification.imageUrl,
-                                          unread = notification.isUnread,
-                                          notificationDate = notification.date) { notificationItem ->
-                    notificationClickAction(notificationItem, notification)
-                }
-            })
+            addItems(notificationItems)
         } else {
             emptyStateViewModel.set(buildEmptyState())
         }
     }
 
+    private fun addItems(notificationItems: List<NotificationModel>) {
+        notificationsModels.clear()
+        notificationsModels.addAll(notificationItems.map { notification ->
+            notification.toItemModel()
+        })
+    }
+
+    private fun NotificationModel.toItemModel() : NotificationItemViewModel{
+        return NotificationItemViewModel(resources,
+                notificationId = notificationId,
+                title = title,
+                body = message,
+                source = imageUrl,
+                unread = isUnread,
+                notificationDate = date) { notificationItem ->
+            notificationClickAction(notificationItem, this)
+        }
+    }
+
     private fun notificationClickAction(notificationItem: NotificationItemViewModel, notification: NotificationModel) {
         notificationItem.unread = false
-        notificationRepository.markNotificationAsRead(notification)
+        notificationRepository.markNotificationAsRead(notification.notificationId)
         notification.deepLink?.let {
             redirectObservable.onNext(Uri.parse(it))
         }
@@ -116,23 +127,30 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         }
     }
 
+    fun markNotificationAsRead(position: Int){
+        notificationsModels[position].unread = false
+        notificationRepository.markNotificationAsRead(notificationsModels[position].notificationId)
+    }
+
+    fun markNotificationAsDeleted(position: Int){
+        notificationRepository.markNotificationAsDeleted(notificationsModels[position].notificationId)
+        notificationsModels.removeAt(position)
+        if (!hasNotification){
+            headerViewModel.set(null)
+            emptyStateViewModel.set(buildEmptyState())
+        }
+    }
+
     fun markAsAllRead() {
         notificationRepository.markAllNotificationsAsRead()
-        val newItems = mutableListOf<NotificationItemViewModel>()
-        newItems.addAll(notificationsModels.map {
-            it.unread = false
-            it
-        })
         notificationsModels.clear()
-        notificationsModels.addAll(newItems)
+        notificationsModels.addAll(notificationRepository.getAvailableNotifications().map { it.toItemModel() })
 
     }
 
 
     fun onSwipeToRefresh() {
-        if (notificationsManager.isNotificationEnabled()) {
-            checkNotifications()
-        }
+        checkNotifications()
     }
 
 

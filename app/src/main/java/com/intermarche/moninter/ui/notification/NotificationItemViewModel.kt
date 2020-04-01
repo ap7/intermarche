@@ -6,11 +6,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import java.util.*
 
-class NotificationItemViewModel(val resources: Resources, val title: String?, val body: String?, val source: String? = null, val notificationDate: Date, var unread: Boolean, override val layout: Int = R.layout.item_notification_center,
+class NotificationItemViewModel(val resources: Resources, val notificationId: String, val title: String?, val body: String?, val source: String? = null, val notificationDate: Date, var unread: Boolean, override val layout: Int = R.layout.item_notification_center,
                                 override val variable: Int = BR.model, val clickAction: (NotificationItemViewModel) -> Unit) : AutobindedViewModel {
 
     companion object {
-        private const val ONE_HOUR = 60L * 60L * 1000L
+        private const val ONE_MINUTE = 60L * 1000L
+        private const val ONE_HOUR = ONE_MINUTE * 60L
         private const val ONE_DAY = ONE_HOUR * 24L
         private const val ONE_WEEK = ONE_DAY * 7L
     }
@@ -18,6 +19,15 @@ class NotificationItemViewModel(val resources: Resources, val title: String?, va
     fun getDate(): String {
         val diff = System.currentTimeMillis() - notificationDate.time
         when {
+            diff <= ONE_HOUR -> {
+                val minutes = (diff / ONE_MINUTE).toInt() + if (diff % ONE_MINUTE > 0) 1 else 0
+                return if (minutes == 1) {
+                    resources.getString(R.string.notification_date_minute)
+                } else {
+                    resources.getString(R.string.notification_date_minutes, minutes)
+
+                }
+            }
             diff <= ONE_DAY -> {
                 val hours = (diff / ONE_HOUR).toInt() + if (diff % ONE_HOUR > 0) 1 else 0
                 return if (hours == 1) {
@@ -50,5 +60,9 @@ class NotificationItemViewModel(val resources: Resources, val title: String?, va
 
     fun onClick() {
         clickAction.invoke(this)
+    }
+
+    override fun equals(other: Any?): Boolean {
+        return (other is NotificationItemViewModel) && other.notificationId == notificationId && other.unread == unread
     }
 }

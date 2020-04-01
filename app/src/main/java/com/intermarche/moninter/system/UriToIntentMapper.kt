@@ -2,7 +2,6 @@ package com.intermarche.moninter.system
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import com.adjust.sdk.Adjust
@@ -102,7 +101,7 @@ class UriToIntentMapper(private val activity: Activity,
                         private val userProfile: UserProfile,
                         private val notificationsManager: MobileNotificationsManager,
                         private val tagManager: TagManager,
-                        private val ignoreError: Boolean = false) {
+                        private val isInternalLink: Boolean = false) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -136,7 +135,7 @@ class UriToIntentMapper(private val activity: Activity,
 
     private fun handleError(throwable: Throwable) {
         Timber.e(throwable)
-        if (!ignoreError) {
+        if (!isInternalLink) {
             reachActivity(splashScreenIntent)
         }
     }
@@ -148,7 +147,7 @@ class UriToIntentMapper(private val activity: Activity,
             if (this.data?.encodedPath?.matches(ACCOUNT_VALIDATION_PATH.toRegex()) == true) {
                 return@apply
             }
-            if (!ignoreError) {
+            if (!isInternalLink) {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
@@ -171,7 +170,7 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath(emitter)
                 uri.encodedPath.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(uri, emitter)
                 uri.encodedPath.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri, emitter)
-                uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
+                uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri, !isInternalLink))
                 uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
                 uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
                 uri.encodedPath.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))

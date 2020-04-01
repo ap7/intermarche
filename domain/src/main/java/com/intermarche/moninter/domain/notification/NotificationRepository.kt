@@ -6,6 +6,7 @@ interface NotificationRepository {
 
     fun fetchNotifications() : Observable<List<NotificationModel>>
     fun getAvailableNotifications() : List<NotificationModel>
-    fun markNotificationAsRead(notificationModel: NotificationModel)
+    fun markNotificationAsRead(notificationId: String)
+    fun markNotificationAsDeleted(notificationId: String)
     fun markAllNotificationsAsRead()
 }

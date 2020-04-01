@@ -13,10 +13,11 @@
 
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:orientation="vertical"
-		tools:ignore="RtlSymmetry"
+		android:background="@color/white"
 		android:foreground="?android:attr/selectableItemBackgroundBorderless"
-		android:onClick="@{() -> model.onClick()}">
+		android:onClick="@{() -> model.onClick()}"
+		android:orientation="vertical"
+		tools:ignore="RtlSymmetry">
 
 		<FrameLayout
 			android:id="@+id/notification_center_item_status"

@@ -716,9 +716,9 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
             ?: ""
     val regulationPictoVisibility = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id } != null
     val description: CharSequence = cellModel.description
-    val price: CharSequence = cellModel.price ?: ""
-    val priceOrigin: CharSequence? = cellModel.priceOrigin ?: ""
-    val pricePerUnit: CharSequence? = cellModel.pricePerUnit ?: ""
+    val price: CharSequence = cellModel.price
+    val priceOrigin: CharSequence? = cellModel.priceOrigin
+    val pricePerUnit: CharSequence? = cellModel.pricePerUnit
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
     val benefitDescription: String? = cellModel.benefitDescription

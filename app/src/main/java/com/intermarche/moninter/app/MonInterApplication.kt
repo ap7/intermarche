@@ -74,7 +74,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     }
 
     override fun onActivityStarted(activity: Activity?) {
-     }
+    }
 
     override fun onActivityDestroyed(activity: Activity?) {
     }
@@ -120,6 +120,12 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
+
+        registerActivityLifecycleCallbacks(this)
+    }
+
+    fun initApp() {
+        appInitializer = AppInitializer()
         if (LocalFeatureFlipping.isDidomiEnabled()) {
             try {
                 Didomi.getInstance().initialize(this,
@@ -140,13 +146,9 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         } else {
             enableVendorsInCaseDidomiOff()
         }
-        registerActivityLifecycleCallbacks(this)
-    }
-
-    fun initApp(){
-        appInitializer = AppInitializer()
 
     }
+
     private fun initBatch() {
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
         Messaging.setLifecycleListener(object : LifecycleListener2 {
@@ -292,7 +294,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             tagTasks.init()
             tagManager.initDataLayer()
             cartSyncer.initialize()
-         }
+        }
 
 
         @Suppress("ConstantConditionIf")

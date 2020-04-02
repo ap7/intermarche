@@ -11,11 +11,13 @@ import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
+import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.monInterApplication
+import com.intermarche.moninter.utils.rootView
 import com.queue_it.androidsdk.Error
 import com.queue_it.androidsdk.QueueITEngine
 import com.queue_it.androidsdk.QueueITException
@@ -24,48 +26,24 @@ import com.queue_it.androidsdk.QueuePassedInfo
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.splash_screen_layout.*
+import kotlinx.android.synthetic.main.splash_screen_layout.view.*
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
-class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate, QueueListener {
-    override fun onQueuePassed(queuePassedInfo: QueuePassedInfo?) {
-        lunchApp()
-    }
-
-    override fun onQueueItUnavailable() {
-        Timber.e("Queue It Unavailable")
-        lunchApp()
-    }
-
-    override fun onQueueViewWillOpen() {
-    }
-
-    override fun onQueueDisabled() {
-        Timber.e("Queue It disabled")
-
-        lunchApp()
-    }
-
-    override fun onError(error: Error?, errorMessage: String?) {
-        lunchApp()
-    }
+class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
 
     override val onFidClosed: () -> Unit
         get() = {
             lunchApp()
         }
 
-    @Inject lateinit var viewModel: SplashViewModel
     private val batchAlreadyResetPrefKey = "batch_already_reset"
     private lateinit var batchSharedPefs: SharedPreferences
     private val disposables = CompositeDisposable()
 
     companion object {
         const val OPTIONAL_UPDATE_REQUEST_CODE = 7465
-        const val QUEUE_CUSTOMER_ID = "intermarche"
-        const val QUEUE_EVENT_ID = "testevent1"
-        const val QUEUE_LAYOUT_NAME = "PPR test event"
     }
 
     /**
@@ -79,7 +57,6 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
-        injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         disposables += checkApplicationStatus(appAvailableAction = ::onAppVersionChecked)
@@ -107,37 +84,11 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
     /*      Private      */
     /* ***************** */
     private fun onAppVersionChecked() {
-        val engine = QueueITEngine(this, QUEUE_CUSTOMER_ID, QUEUE_EVENT_ID, QUEUE_LAYOUT_NAME, Locale.FRANCE.language, this)
-        try {
-            engine.run(this)
-        } catch (e: QueueITException) {
-            Timber.e(e.toString())
-            lunchApp()
-        }
-    }
-
-    private fun lunchApp() {
-        if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
-            return
-        }
-        splash_image.pauseAnimation()
-        monInterApplication.initApp()
-        if (viewModel.shouldShowOnBoarding()) {
-            goTo(OnboardingActivity.createIntent(this), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
-        } else {
-            manageRedirectionWhenNoOnboarding()
-        }
-        shouldShowDidomi = true
-    }
-
-    private fun manageRedirectionWhenNoOnboarding() {
-        if (viewModel.isFreshVisitor) {
-            goTo(WelcomeActivity.createIntent(this))
-        } else {
-            goTo(HomeActivity.createIntent(this))
-        }
+        rootView.splash_image?.pauseAnimation()
+        goTo(Intent(this, QueueActivity::class.java))
         finish()
     }
+
 
     /* *************************** */
     /*  Mandatory Update Delegate  */

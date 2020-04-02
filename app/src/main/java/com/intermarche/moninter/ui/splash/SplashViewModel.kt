@@ -21,4 +21,5 @@ class SplashViewModel(private val appVersionManager: AppVersionManager,
     fun dontShowOnBoardingNextTime () {
         userProfile.shouldShowOnboarding(false)
     }
+    fun getUserCardNumber()=userProfile.getAccount()?.loyaltyCard?.cardNumber
 }

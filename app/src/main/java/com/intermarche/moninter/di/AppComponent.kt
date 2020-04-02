@@ -82,7 +82,9 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
+import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -106,7 +108,7 @@ interface AppComponent {
     fun signInComponentBuilder(): SignInComponent.Builder
     fun checkoutComponentBuilder(): CheckoutComponent.Builder
 
-    fun inject(activity: SplashScreenActivity)
+    fun inject(activity: SplashFidHelperActivity)
     fun inject(activity: StoreDetailActivity)
     fun inject(activity: StoreLocatorActivity)
     fun inject(activity: SearchActivity)
@@ -201,4 +203,6 @@ interface AppComponent {
     fun inject(signInDialog: SignInDialog)
     fun inject(activity: ProductImageZoomActivity)
     fun inject(wordingService: WordingService)
+    fun inject(queueActivity: QueueActivity)
+
 }

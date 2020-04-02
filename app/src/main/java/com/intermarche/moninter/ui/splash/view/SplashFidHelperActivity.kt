@@ -2,23 +2,26 @@ package com.intermarche.moninter.ui.splash.view
 
 import android.content.Intent
 import android.os.Bundle
-import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.onboarding.OnboardingActivity
+import com.intermarche.moninter.ui.splash.SplashViewModel
+import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.monInterApplication
 import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.splash_fid_layout.*
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import javax.inject.Inject
 
-abstract class SplashFidHelperActivity(layoutId: Int) : BaseActivity(layoutId) {
+abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActivity(layoutId) {
 
-    @Inject lateinit var userProfile: UserProfile
+    abstract val onFidClosed: (() -> Unit)?
 
-    abstract val onFidClosed: (() -> Unit)
-
-    var couldLaunchNextActivity: Boolean = true
 
     companion object {
         const val LOYALTY_CLOSED = 12
@@ -26,11 +29,12 @@ abstract class SplashFidHelperActivity(layoutId: Int) : BaseActivity(layoutId) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
         manageLoyaltyCard()
     }
 
     private fun manageLoyaltyCard() {
-        val cardNumber = userProfile.getAccount()?.loyaltyCard?.cardNumber
+        val cardNumber = viewModel.getUserCardNumber()
         if (cardNumber.isNullOrEmpty()) {
             loyalty_layout.go()
         } else {
@@ -46,7 +50,35 @@ abstract class SplashFidHelperActivity(layoutId: Int) : BaseActivity(layoutId) {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == LOYALTY_CLOSED) {
             couldLaunchNextActivity = true
-            onFidClosed.invoke()
+            onFidClosed?.invoke()
         } else super.onActivityResult(requestCode, resultCode, data)
+    }
+
+
+}
+
+abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
+    @Inject lateinit var viewModel: SplashViewModel
+    var couldLaunchNextActivity: Boolean = true
+    fun lunchApp() {
+        if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
+            return
+        }
+        monInterApplication.initApp()
+        if (viewModel.shouldShowOnBoarding()) {
+            goTo(OnboardingActivity.createIntent(this), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
+        } else {
+            manageRedirectionWhenNoOnboarding()
+        }
+        shouldShowDidomi = true
+    }
+
+    fun manageRedirectionWhenNoOnboarding() {
+        if (viewModel.isFreshVisitor) {
+            goTo(WelcomeActivity.createIntent(this))
+        } else {
+            goTo(HomeActivity.createIntent(this))
+        }
+        finish()
     }
 }

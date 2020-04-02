@@ -259,7 +259,7 @@ class BatchTagManager(private val sender: BatchTagSender, val tagContext: TagCon
         val storeId = tagContext.pdvId
                 ?: return Unit.also { Timber.w("No store will be logged to Batch as it is empty.") }
 
-        sender.saveAttribute(attributeId = "my_active_store", value = storeId)
+        BatchTagSender.saveAttribute(attributeId = "my_active_store", value = storeId)
 
         sender.saveTag(attributeId = "my_stores", value = storeId)
     }

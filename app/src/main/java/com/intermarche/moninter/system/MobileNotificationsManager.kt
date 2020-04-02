@@ -35,8 +35,6 @@ class MobileNotificationsManager(private val context: Context) {
         } else {
             setNotificationsType(EnumSet.of(NONE))
         }
-        BatchTagSender.saveAttribute(BATCH_PUSH_OPTIN,active)
-        Batch.User.editor().setAttribute(BATCH_PUSH_OPTIN, active).save()
-
+        BatchTagSender.saveAttribute(BATCH_PUSH_OPTIN, active)
     }
 }

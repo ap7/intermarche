@@ -253,7 +253,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
                             { appVersionInfo ->
-                                isCheckVersionServiceEmitting=false
+                                isCheckVersionServiceEmitting = false
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
@@ -265,7 +265,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 }
                             },
                             { error ->
-                                isCheckVersionServiceEmitting=false
+                                isCheckVersionServiceEmitting = false
                                 Timber.w(error)
                                 failureAction.invoke()
                             }

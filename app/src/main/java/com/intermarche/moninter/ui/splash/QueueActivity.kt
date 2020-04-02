@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.splash
 
 import android.os.Bundle
-import com.intermarche.moninter.ui.splash.view.BaseAppLauncherActivity
 import com.intermarche.moninter.utils.injector
 import com.queue_it.androidsdk.Error
 import com.queue_it.androidsdk.QueueITEngine

@@ -17,6 +17,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsVal
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.ITM_MIGRATION_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LUCKY_CART_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.LUCKY_CART_GAME_DEFAULT_VALUE
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.QUEUE_IT_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.RATING_POPUP_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.TGTG_REMOTE_DEFAULT_VALUE
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingDefaultsValues.TOO_GOOD_TO_GO_DEFAULT_VALUE
@@ -56,6 +57,7 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     HOME_EDITO_REMOTE(R.id.feature_home_edito, isActivatedByDefault = HOME_EDITO_REMOTE_DEFAULT_VALUE),
     HOME_HEADER_REMOTE(R.id.feature_home_header_remote, isActivatedByDefault = HOME_HEADER_REMOTE_DEFAULT_VALUE),
     RATING_POPUP(R.id.feature_rating_popup,RATING_POPUP_DEFAULT_VALUE),
+    QUEUE_IT(R.id.feature_queue_it, QUEUE_IT_DEFAULT_VALUE),
     UNAVAILABLE_SLOT(R.id.feature_unavailable_slot, isActivatedByDefault = UNAVAILABLE_SLOT_DEFAULT_VALUE);
 
 

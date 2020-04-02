@@ -33,9 +33,12 @@ import javax.inject.Inject
 
 class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
 
+
     override val onFidClosed: () -> Unit
         get() = {
-            lunchApp()
+            if (!isCheckVersionServiceEmitting) {
+                onAppVersionChecked()
+            }
         }
 
     private val batchAlreadyResetPrefKey = "batch_already_reset"
@@ -71,22 +74,12 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {
-        OPTIONAL_UPDATE_REQUEST_CODE -> lunchApp()
+        OPTIONAL_UPDATE_REQUEST_CODE -> onAppVersionChecked()
         OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
             viewModel.dontShowOnBoardingNextTime()
             manageRedirectionWhenNoOnboarding()
         }
         else -> super.onActivityResult(requestCode, resultCode, data)
-    }
-
-
-    /* ***************** */
-    /*      Private      */
-    /* ***************** */
-    private fun onAppVersionChecked() {
-        rootView.splash_image?.pauseAnimation()
-        goTo(Intent(this, QueueActivity::class.java))
-        finish()
     }
 
 

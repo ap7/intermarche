@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.splash
 
+import android.net.Uri
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -12,14 +13,18 @@ class SplashViewModel(private val appVersionManager: AppVersionManager,
                       private val userSession: UserSession,
                       private val userProfile: UserProfile) {
 
+
+    var deepLink: Uri? = null
+
     val isFreshVisitor: Boolean
         get() = !userSession.isSignedIn() && !userLocalStoreRepository.hasLocalStore()
 
     fun observeAppVersionInfo(): Single<AppVersionInfos> = appVersionManager.observeAppVersionInfo()
 
-    fun shouldShowOnBoarding ()=userProfile.shouldShowOnboarding()
-    fun dontShowOnBoardingNextTime () {
+    fun shouldShowOnBoarding() = userProfile.shouldShowOnboarding()
+    fun dontShowOnBoardingNextTime() {
         userProfile.shouldShowOnboarding(false)
     }
-    fun getUserCardNumber()=userProfile.getAccount()?.loyaltyCard?.cardNumber
+
+    fun getUserCardNumber() = userProfile.getAccount()?.loyaltyCard?.cardNumber
 }

@@ -3,20 +3,21 @@ package com.intermarche.moninter.ui.splash.view
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
-import com.intermarche.moninter.ui.splash.SplashViewModel
-import com.intermarche.moninter.ui.welcome.WelcomeActivity
+import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
+import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.monInterApplication
+import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.splash_fid_layout.*
 import kotlinx.android.synthetic.main.splash_screen_layout.*
-import javax.inject.Inject
+import kotlinx.android.synthetic.main.splash_screen_layout.view.*
 
 abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActivity(layoutId) {
 
@@ -31,6 +32,18 @@ abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActiv
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         manageLoyaltyCard()
+    }
+
+    fun onAppVersionChecked() {
+        if (couldLaunchNextActivity) {
+            if (LocalFeatureFlipping.isQueueItEnabled()) {
+                rootView.splash_image?.pauseAnimation()
+                goTo(Intent(this, QueueActivity::class.java))
+                finish()
+            } else {
+                lunchApp()
+            }
+        }
     }
 
     private fun manageLoyaltyCard() {
@@ -55,30 +68,4 @@ abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActiv
     }
 
 
-}
-
-abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
-    @Inject lateinit var viewModel: SplashViewModel
-    var couldLaunchNextActivity: Boolean = true
-    fun lunchApp() {
-        if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
-            return
-        }
-        monInterApplication.initApp()
-        if (viewModel.shouldShowOnBoarding()) {
-            goTo(OnboardingActivity.createIntent(this), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
-        } else {
-            manageRedirectionWhenNoOnboarding()
-        }
-        shouldShowDidomi = true
-    }
-
-    fun manageRedirectionWhenNoOnboarding() {
-        if (viewModel.isFreshVisitor) {
-            goTo(WelcomeActivity.createIntent(this))
-        } else {
-            goTo(HomeActivity.createIntent(this))
-        }
-        finish()
-    }
 }

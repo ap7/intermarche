@@ -121,5 +121,9 @@
 		<item android:id="@+id/feature_unavailable_slot"
 			android:checkable="true"
 			android:title="@string/feature_unavailable_slot" />
+
+        <item android:id="@+id/feature_queue_it"
+            android:checkable="true"
+            android:title="@string/feature_queue_it" />
 	</group>
 </menu>

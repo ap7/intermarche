@@ -18,7 +18,7 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
             duration = 600
             setAnimationListener(getLeftAnimationListener())
             fillAfter = true
-            interpolator = AccelerateDecelerateInterpolator()
+            interpolator = DecelerateInterpolator(1.5F)
         }
     }
 
@@ -27,7 +27,7 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
             duration = 600
             setAnimationListener(getRightAnimationListener())
             fillAfter = true
-            interpolator = AccelerateDecelerateInterpolator()
+            interpolator = DecelerateInterpolator(1.5F)
         }
     }
 

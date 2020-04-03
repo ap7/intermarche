@@ -13,21 +13,6 @@ class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Co
 
     private val notificationContent = mutableMapOf<String, BatchInboxNotificationContent>()
 
-    init {
-        notificationContent.putAll(fetcher.fetchedNotifications.map { Pair(it.notificationIdentifier, it) })
-
-        fetcher.fetchNewNotifications(object : BatchInboxFetcher.OnNewNotificationsFetchedListener {
-            override fun onFetchSuccess(content: MutableList<BatchInboxNotificationContent>, p1: Boolean, p2: Boolean) {
-                notificationContent.putAll(content.map { Pair(it.notificationIdentifier, it) })
-            }
-
-            override fun onFetchFailure(p0: String) {
-
-            }
-
-        })
-    }
-
     private fun getFetchedNotifications(withContent: List<BatchInboxNotificationContent>? = null): List<NotificationModel> {
         withContent?.let {
             notificationContent.putAll(withContent.map { Pair(it.notificationIdentifier, it) })

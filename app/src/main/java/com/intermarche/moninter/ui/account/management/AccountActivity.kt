@@ -86,8 +86,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         if (isFeatureNotificationCenterEnabled()) {
             toolbar_notification.show()
             val unreadNotificationCount = notificationRepository.getAvailableNotifications()
-                    .filter { it.isUnread }
-                    .size
+                    .count { it.isUnread }
             if (unreadNotificationCount == 0){
                 toolbar_notification_count.go()
             } else {

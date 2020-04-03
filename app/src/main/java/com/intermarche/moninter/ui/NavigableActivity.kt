@@ -82,9 +82,9 @@ abstract class NavigableActivity(private val layoutId: Int,
         }
     }
 
-    override fun onDestroy() {
+    override fun onPause() {
         notifDisposable.clear()
-        super.onDestroy()
+        super.onPause()
     }
 
     override fun onResume() {

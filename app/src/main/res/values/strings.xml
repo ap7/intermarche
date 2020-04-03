@@ -1643,5 +1643,7 @@
      <string name="redirect_to_preferences_notification_centre">Accéder à mes préférences</string>
     <string name="mark_all_read_notification_center">Marquer tout comme lu</string>
     <string name="notification_enabled_success_message">Les notifications ont été activées !</string>
+	<string name="mark_notification_as_read">Marquer comme lu</string>
+	<string name="delete_notification">Supprimer</string>
 
 </resources>

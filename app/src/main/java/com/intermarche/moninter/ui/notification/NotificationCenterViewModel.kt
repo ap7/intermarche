@@ -34,7 +34,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         this.set(null)
     }
     val hasNotification: Boolean
-        get() = notificationsModels.isNotEmpty()
+        get() = notificationRepository.getAvailableNotifications().isNotEmpty()
 
     var redirectObservable: PublishSubject<Uri> = PublishSubject.create()
     var emptyStateViewModel = ObservableField<EmptyStateViewModel>().apply {
@@ -47,9 +47,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         this.value = false
     }
 
-    init {
-        addItems(notificationRepository.getAvailableNotifications())
-    }
+    private var enableSwipeIndicator : Boolean = false
 
     @OnLifecycleEvent(ON_RESUME)
     fun checkNotifications() {
@@ -94,37 +92,51 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
 
     private fun addItems(notificationItems: List<NotificationModel>) {
         notificationsModels.clear()
+        var addedSwipeIndicatorFlag = false
         notificationsModels.addAll(notificationItems.map { notification ->
-            notification.toItemModel()
+            notification.toItemModel(!addedSwipeIndicatorFlag && enableSwipeIndicator).also {
+                addedSwipeIndicatorFlag = true
+                enableSwipeIndicator = false
+            }
         })
     }
 
-    private fun NotificationModel.toItemModel() : NotificationItemViewModel{
+    private fun NotificationModel.toItemModel(shouldShowIndicator: Boolean): NotificationItemViewModel {
         return NotificationItemViewModel(resources,
                 notificationId = notificationId,
                 title = title,
                 body = message,
                 source = imageUrl,
                 unread = isUnread,
-                notificationDate = date) { notificationItem ->
-            notificationClickAction(notificationItem, this)
-        }
+                notificationDate = date,
+                shouldShowIndicator = shouldShowIndicator,
+                clickAction = {
+                    notificationClickAction(this)
+                },
+                deleteAction = { notificationItem ->
+                    notificationRepository.markNotificationAsDeleted(notificationItem.notificationId)
+                    notificationsModels.remove(notificationItem)
+                    if (!hasNotification){
+                        headerViewModel.set(null)
+                        emptyStateViewModel.set(buildEmptyState())
+                    }
+                },
+                markAsReadAction = {
+                    markNotificationAsRead(this)
+                })
     }
 
-    private fun notificationClickAction(notificationItem: NotificationItemViewModel, notification: NotificationModel) {
-        notificationItem.unread = false
-        notificationRepository.markNotificationAsRead(notification.notificationId)
+    private fun notificationClickAction(notification: NotificationModel) {
         notification.deepLink?.let {
             redirectObservable.onNext(Uri.parse(it))
         }
-        for (i in 0..notificationsModels.size) {
-            val notificationModel = notificationsModels[i]
-            if (notificationModel == notificationItem) {
-                notificationsModels.removeAt(i)
-                notificationsModels.add(i, notificationItem)
-                return
-            }
-        }
+        markNotificationAsRead(notification)
+    }
+
+    private fun markNotificationAsRead(notification: NotificationModel){
+        notificationRepository.markNotificationAsRead(notification.notificationId)
+        notificationsModels.clear()
+        notificationsModels.addAll(notificationRepository.getAvailableNotifications().map { it.toItemModel(false) })
     }
 
     fun markNotificationAsRead(position: Int){
@@ -144,7 +156,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     fun markAsAllRead() {
         notificationRepository.markAllNotificationsAsRead()
         notificationsModels.clear()
-        notificationsModels.addAll(notificationRepository.getAvailableNotifications().map { it.toItemModel() })
+        notificationsModels.addAll(notificationRepository.getAvailableNotifications().map { it.toItemModel(false) })
 
     }
 

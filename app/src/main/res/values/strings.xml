@@ -1588,6 +1588,7 @@
     <string name="feature_home_header_remote">Home header Remote</string>
     <string name="feature_rating_popup">Notation app</string>
     <string name="feature_unavailable_slot">Error Payment time-slot</string>
+    <string name="feature_zoom_image_product">Zoom Images Produit</string>
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
     <string name="too_good_to_go_btn">Découvrir</string>

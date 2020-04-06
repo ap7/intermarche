@@ -45,7 +45,7 @@ class ProductDetailsImageFragment : BaseFragment() {
                               savedInstanceState: Bundle?): View? {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.product_details_header_images, container, false)
-        viewModel?.let {viewModel ->
+        viewModel?.let { viewModel ->
             view.product_details_image.loadUrl(viewModel.imageUrls[viewModel.position], ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
             if (viewModel.isClickable) {
                 view.setOnClickListener {

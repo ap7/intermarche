@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
     <domain-config cleartextTrafficPermitted="true">
+        <access origin="*" />
+        <allow-navigation href="*" />
         <domain includeSubdomains="true">mousquetaires.com</domain>
         <domain includeSubdomains="true">intermarche.com</domain>
         <domain includeSubdomains="true">tk.storetail.io</domain>
     </domain-config>
     <debug-overrides>
         <trust-anchors>
-            <certificates src="system"/>
-            <certificates src="user"/>
+            <certificates src="system" />
+            <certificates src="user" />
         </trust-anchors>
     </debug-overrides>
 </network-security-config>

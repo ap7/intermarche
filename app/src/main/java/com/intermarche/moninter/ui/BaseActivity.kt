@@ -104,7 +104,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                 if (BuildConfig.DEBUG) {
                     appPackageName = appPackageName.replace(".debug", "")
                 }
-                
+
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$appPackageName")))
                 } catch (e: Exception) {
@@ -249,11 +249,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                         appVersionManager.observeAppVersionInfo()
                     }
                     .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                    .doFinally { isCheckVersionServiceEmitting = false }
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
                             { appVersionInfo ->
+                                isCheckVersionServiceEmitting = false
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
@@ -265,6 +265,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 }
                             },
                             { error ->
+                                isCheckVersionServiceEmitting = false
                                 Timber.w(error)
                                 failureAction.invoke()
                             }

@@ -390,41 +390,61 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * *********************************************/
 
     private fun manageNoLoyalty() {
-        emptyState.set(EmptyStateViewModel(
-                titleRes = R.string.loyalty_setup_title,
-                infoRes = R.string.loyalty_setup_text,
-                imageRes = R.drawable.img_loyalty,
-                actions = listOf(
-                        ActionViewModel(
-                                actionRes = R.string.loyalty_cta_create_card,
-                                isPrimary = true,
-                                onClick = {
-                                    if (userSession.isSignedIn()) {
-                                        listener?.onCreateLoyalty()
-                                    } else {
-                                        cardCreationRequestNotAuth = true
-                                        cardAssociationRequestNotAuth = false
-                                        listener?.showAuthenticateOrSigintUp()
-                                        autoRefresh = false
-                                    }
-                                }),
-                        ActionViewModel(
-                                actionRes = R.string.loyalty_setup_linking_cta,
-                                isPrimary = false,
-                                onClick = {
-                                    if (userSession.isSignedIn()) {
-                                        listener?.onLinkLoyalty()
-                                    } else {
-                                        cardAssociationRequestNotAuth = true
-                                        cardCreationRequestNotAuth = false
-                                        listener?.showAuthenticateOrSigintUp()
-                                        autoRefresh = false
+        if (LocalFeatureFlipping.isFeatureLsCardEnabled()) {
+            emptyState.set(EmptyStateViewModel(
+                    titleRes = R.string.loyalty_setup_title,
+                    infoRes = R.string.loyalty_setup_text,
+                    imageRes = R.drawable.img_loyalty,
+                    actions = listOf(
+                            ActionViewModel(
+                                    actionRes = R.string.loyalty_cta_create_card,
+                                    isPrimary = true,
+                                    onClick = {
+                                        if (userSession.isSignedIn()) {
+                                            listener?.onCreateLoyalty()
+                                        } else {
+                                            cardCreationRequestNotAuth = true
+                                            cardAssociationRequestNotAuth = false
+                                            listener?.showAuthenticateOrSigintUp()
+                                            autoRefresh = false
+                                        }
+                                    }),
+                            ActionViewModel(
+                                    actionRes = R.string.loyalty_setup_linking_cta,
+                                    isPrimary = false,
+                                    onClick = {
+                                        if (userSession.isSignedIn()) {
+                                            listener?.onLinkLoyalty()
+                                        } else {
+                                            cardAssociationRequestNotAuth = true
+                                            cardCreationRequestNotAuth = false
+                                            listener?.showAuthenticateOrSigintUp()
+                                            autoRefresh = false
 
+                                        }
                                     }
-                                }
-                        )
-                )
-        ))
+                            )
+                    )
+            ))
+        }else{
+            emptyState.set(EmptyStateViewModel(
+                    titleRes = R.string.loyalty_setup_title,
+                    infoRes = R.string.loyalty_setup_text,
+                    imageRes = R.drawable.img_loyalty,
+                    actions = listOf(
+                            ActionViewModel(
+                                    actionRes = R.string.loyalty_setup_linking_cta,
+                                    isPrimary = true,
+                                    onClick = { listener?.onLinkLoyalty() }),
+                            ActionViewModel(
+                                    actionRes = R.string.loyalty_cta_create_card_legacy,
+                                    isPrimary = false,
+                                    actionDescriptionRes = R.string.loyalty_no_card_question,
+                                    onClick = { listener?.onCreateLoyalty() }
+                            )
+                    )
+            ))
+        }
         hasData.set(false)
         isLoading.set(false)
     }

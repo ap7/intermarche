@@ -156,6 +156,11 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun validate() {
         if (!paymentViewModel.validate()) return
+        val maxOrderAmountReachedResult = viewModel.checkMaxAllowedOrderReached()
+        if (maxOrderAmountReachedResult.first && maxOrderAmountReachedResult.second != null) {
+            showBusinessExceptionDialog(getString(R.string.shopping_cart_validation_warning_max_dialog_msg, maxOrderAmountReachedResult.second))
+            return
+        }
         if (isPaymentValid()) {
             tagGaPayementEvent()
             if (viewModel.isOnlinePayment()) placeOrderWithPayment()
@@ -189,7 +194,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun handleError(throwable: Throwable) {
 
-        when(throwable){
+        when (throwable) {
             is OrderErrors.UnavailableProductException -> {
                 handleUnavailableProducts()
             }
@@ -207,8 +212,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun handleCommonError(throwable: Throwable) {
         val message = throwable.toCommonErrorStringRes(true)
         displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                messageResId = message,
-                duration = Snackbar.LENGTH_SHORT)
+                        messageResId = message,
+                        duration = Snackbar.LENGTH_SHORT)
     }
 
     private fun handleUnavailableTimeSlot() {

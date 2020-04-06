@@ -31,6 +31,8 @@ class Data {
                                           PaymentCard.VISA,
                                           PaymentCard.MASTERCARD))
 
+        fun onlinePaymentWithMaxOrder(maxOrder: Double) = payment.copy(isBlockingOrderAmount = true, maxOrderAmount = maxOrder)
+
         private val day1 by lazy {
             DeliveryMethod.Day(date = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE),
                                timeSlots = mutableListOf(slot11, slot12, slot13))

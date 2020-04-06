@@ -896,6 +896,7 @@
     <string name="two_shopping_cart_title">Paniers</string>
     <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
+    <string name="shopping_cart_validation_warning_max_dialog_msg">Le montant de votre panier dépasse %s et ne vous permet pas de bénéficier du paiement en ligne.</string>
 
     <string name="shopping_cart_item_zero_count">0 produit</string>
     <string name="shopping_cart_intermarche_title">Mon panier Intermarché</string>

@@ -370,10 +370,18 @@ class CheckoutViewModelTest {
         //given
         val deliveryMethod = mock<DeliveryMethod>()
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
+        given(deliveryMethod.paymentsList).willAnswer { listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(60.0)) }
+        val deliveryMethod2 = mock<DeliveryMethod>()
+        given(deliveryMethod2.minAmount).willAnswer { 30.0 }
+        given(deliveryMethod2.paymentsList).willAnswer { listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(40.0),deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL))}
+
         //when
-        val isAvailable = deliveryMethod.isAvailable(45.0)
+        val isAvailable1 = deliveryMethod.isAvailable(45.0)
+        val isAvailable2 = deliveryMethod.isAvailable(45.0)
         //then
-        Truth.assertThat(isAvailable).isTrue()
+        Truth.assertThat(isAvailable1).isInstanceOf(DeliveryMethodAvailable::class.java)
+        Truth.assertThat(isAvailable2).isInstanceOf(DeliveryMethodAvailable::class.java)
+        //given
     }
 
     @Test
@@ -381,10 +389,14 @@ class CheckoutViewModelTest {
         //given
         val deliveryMethod = mock<DeliveryMethod>()
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
+        given(deliveryMethod.paymentsList).willAnswer { listOf(deliveryMethodsData.payment) }
+        val deliveryMethod2 = deliveryMethodsData.shippingOption.copy(paymentsList = listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(10.0)))
+
         //when
         val isAvailable = deliveryMethod.isAvailable(25.0)
         //then
-        Truth.assertThat(isAvailable).isFalse()
+        Truth.assertThat(isAvailable).isInstanceOf(MinAmountNotReached::class.java)
+        Truth.assertThat(deliveryMethod2.isAvailable(25.0)).isInstanceOf(OnlineMaximumOrderAmountReached::class.java)
     }
 
     @Test
@@ -587,7 +599,7 @@ class CheckoutViewModelTest {
                                         quantityIncrementCount = 1,
                                         acceptsSubstitution = product.isSubstitutable,
                                         isSynced = true)))
-         given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
+        given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
 
         val orderExpected = OrderPlacement(storeId = store.id,
                                            useCoupons = false,

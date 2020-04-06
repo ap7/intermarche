@@ -18,7 +18,7 @@ import java.util.EnumSet
  */
 class MobileNotificationsManager(private val context: Context) {
     companion object {
-        const val BATCH_PUSH_OPTIN = "PUSH_OPTIN"
+        const val BATCH_PUSH_OPTIN = "is_optin_push"
     }
 
     private val manager = NotificationManagerCompat.from(context)

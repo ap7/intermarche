@@ -5,7 +5,8 @@ import okhttp3.Interceptor.Chain
 import timber.log.Timber
 
 
-class ItmInterceptor(private val tokenProvider: TokenProvider,
+class
+ItmInterceptor(private val tokenProvider: TokenProvider,
                      private val config: Config) : Interceptor {
 
     companion object {

@@ -173,7 +173,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (viewModel.hasData.get()) {
             menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
             menuInflater.inflate(R.menu.loyalty_conditions_menu, menu)
-            menuInflater.inflate(R.menu.loyalty_add_new_card, menu)
+            if (LocalFeatureFlipping.isFeatureLsCardEnabled()) {
+                menuInflater.inflate(R.menu.loyalty_add_new_card, menu)
+            }
 
         }
         return true
@@ -221,7 +223,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
     override fun showAuthenticateOrSigintUp() {
-        goTo(LoyaltyAuthenticationActivity.createIntent(this, viewModel.cardCreationRequestNotAuth?:false), REQUEST_SIGN_IN)
+        goTo(LoyaltyAuthenticationActivity.createIntent(this, viewModel.cardCreationRequestNotAuth
+                ?: false), REQUEST_SIGN_IN)
     }
 
     override fun showCreationLoyaltyFlow() {

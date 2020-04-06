@@ -1,6 +1,7 @@
 package com.intermarche.moninter.analytics.trackers.batch
 
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion.saveAttribute
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import timber.log.Timber
@@ -176,10 +177,10 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
             else -> "soiree" // 20:00 -> 0:00
         }
 
-        sender.saveAttribute(attributeId = "delivery_slot_order",
+        saveAttribute(attributeId = "delivery_slot_order",
                              value = slot)
 
-        sender.saveAttribute(attributeId = "next_delivery_date",
+        saveAttribute(attributeId = "next_delivery_date",
                              value = nextDeliveryDate)
         otherPageView("order_summary")
 
@@ -215,7 +216,7 @@ class BatchTagManagerOld(private val sender: BatchTagSender, private val tagCont
         val storeId = tagContext.pdvId
                 ?: return Unit.also { Timber.w("No store will be logged to Batch as it is empty.") }
 
-        sender.saveAttribute(attributeId = "my_active_store", value = storeId)
+        saveAttribute(attributeId = "my_active_store", value = storeId)
 
         sender.saveTag(attributeId = "my_stores", value = storeId)
     }

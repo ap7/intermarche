@@ -140,6 +140,7 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -559,8 +560,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagSender(locationSource: LocationSource): BatchTagSender {
-        return BatchTagSender(locationSource)
+    fun provideBatchTagSender(locationSource: LocationSource,mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
+        return BatchTagSender(locationSource,mobileNotificationsManager.isNotificationOptin())
     }
 
     @Provides

@@ -10,32 +10,39 @@ import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Date
 
-class BatchTagSender(private val locationSource: LocationSource) {
+class BatchTagSender(private val locationSource: LocationSource, isNotificationEnabled: Boolean) {
+    companion object {
+        const val BATCH_PUSH_OPTIN = "is_optin_push"
+        fun saveAttribute(attributeId: String,
+                          value: Any) {
 
-    fun saveAttribute(attributeId: String,
-                      value: Any) {
+            if (BuildConfig.DEBUG) {
+                Timber.d("Saving Batch attribute [$attributeId]=[$value]")
+            }
 
-        if (BuildConfig.DEBUG) {
-            Timber.d("Saving Batch attribute [$attributeId]=[$value]")
+            try {
+                Batch.User.editor().apply {
+                    when (value) {
+                        is Boolean -> setAttribute(attributeId, value)
+                        is String -> setAttribute(attributeId, value)
+                        is Int -> setAttribute(attributeId, value.toLong())
+                        is Long -> setAttribute(attributeId, value)
+                        is Date -> setAttribute(attributeId, value)
+                        is LocalDate -> setAttribute(attributeId, value.toDate())
+                        is ZonedDateTime -> setAttribute(attributeId, value.toDate())
+                    }
+                }.save()
+            } catch (e: Exception) {
+                Timber.e(e, "Error while parsing tagParam value for Batch")
+            }
+
         }
-
-        try {
-            Batch.User.editor().apply {
-                when (value) {
-                    is Boolean -> setAttribute(attributeId, value)
-                    is String -> setAttribute(attributeId, value)
-                    is Int -> setAttribute(attributeId, value.toLong())
-                    is Long -> setAttribute(attributeId, value)
-                    is Date -> setAttribute(attributeId, value)
-                    is LocalDate -> setAttribute(attributeId, value.toDate())
-                    is ZonedDateTime -> setAttribute(attributeId, value.toDate())
-                }
-            }.save()
-        } catch (e: Exception) {
-            Timber.e(e, "Error while parsing tagParam value for Batch")
-        }
-
     }
+
+    init {
+        saveAttribute(BATCH_PUSH_OPTIN, isNotificationEnabled)
+    }
+
 
     /**
      * Save a tag (a string attribute to be saved into a collection)

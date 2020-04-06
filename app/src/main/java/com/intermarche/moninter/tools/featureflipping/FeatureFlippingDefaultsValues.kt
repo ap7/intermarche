@@ -32,4 +32,5 @@ object FeatureFlippingDefaultsValues {
     const val QUEUE_IT_DEFAULT_VALUE=false
     const val UNAVAILABLE_SLOT_DEFAULT_VALUE = false
     const val ZOOM_IMAGE_PRODUCT_DEFAULT_VALUE = false
+    const val MAX_ORDER_REACHED_ONLINE=false
 }

@@ -583,7 +583,7 @@ class OnlineMaximumOrderAmountReached(val maxOrderAmount: String?) : DeliveryMet
 fun PaymentBenefit.reductionAmount() = if (isImmediate) (this as BenefitCode.DiscountBenefit).discountAmount else .0
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): DeliveryMethodAvailabilityStatus {
-    return if (paymentsList.size == 1) {
+    return if (paymentsList.size == 1 && LocalFeatureFlipping.isMaxOnlinePaymentEnabled()) {
         val paymentOption = paymentsList[0]
         if (paymentOption.type == ONLINE && paymentOption.isBlockingOrderAmount && paymentOption.maxOrderAmount < amountCart) {
             OnlineMaximumOrderAmountReached(maxOrderAmount = PriceFormatter.format(Locale.FRANCE, currency, paymentOption.maxOrderAmount))

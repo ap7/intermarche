@@ -47,7 +47,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         this.value = false
     }
 
-    private var enableSwipeIndicator : Boolean = false
+    private var enableSwipeIndicator : Boolean = true
 
     @OnLifecycleEvent(ON_RESUME)
     fun checkNotifications() {

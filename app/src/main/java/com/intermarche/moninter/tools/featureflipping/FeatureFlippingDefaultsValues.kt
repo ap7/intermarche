@@ -31,5 +31,6 @@ object FeatureFlippingDefaultsValues {
     const val RATING_POPUP_DEFAULT_VALUE = false
     const val QUEUE_IT_DEFAULT_VALUE=false
     const val UNAVAILABLE_SLOT_DEFAULT_VALUE = false
+    const val NOTIFICATION_CENTER_DEFAULT_VALUE = false
     const val ZOOM_IMAGE_PRODUCT_DEFAULT_VALUE = false
 }

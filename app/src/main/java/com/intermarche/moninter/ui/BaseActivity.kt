@@ -38,11 +38,13 @@ import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 import android.net.Uri
+import android.provider.Settings
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import java.lang.Exception
 
@@ -52,6 +54,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
     @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
+    @Inject lateinit var  onlinePreferences: OnlinePreferences
     lateinit var signOutViewModel: SignOutViewModel
 
     var screenName: String = javaClass.simpleName
@@ -312,6 +315,21 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     fun reloadDataLayer() {
         tagContext.getDataLayer()
+    }
+    private fun goToAppSettings() {
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+    }
+
+    fun buildAppSettingsNotification() = showAlertDialog {
+        setTitle(R.string.preferences_notifications_enable_dialog_title)
+        setMessage(R.string.preferences_notifications_enable_dialog_text)
+        setPositiveButton(R.string.ok) { dialog, _ ->
+            goToAppSettings()
+            dialog.dismiss()
+        }
+        setNegativeButton(R.string.cancel) { dialog, _ ->
+            dialog.dismiss()
+        }
     }
 }
 

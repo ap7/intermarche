@@ -4,6 +4,8 @@ import android.app.Application
 import android.content.Context
 import android.content.res.AssetManager
 import androidx.room.Room
+import com.batch.android.Batch
+import com.batch.android.BatchInboxFetcher
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
@@ -73,6 +75,7 @@ import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
 import com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.UserVouchersStatus
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
+import com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.ProductJson
@@ -123,6 +126,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
+import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -674,4 +678,12 @@ class DataModule {
         return WordingRepositoryImp(remoteConfigContract, cache)
     }
 
+
+    @Provides
+    @Singleton
+    fun provideBatchFetcher(application: Context): BatchInboxFetcher = Batch.Inbox.getFetcher(application)
+
+    @Provides
+    @Singleton
+    fun provideNotificationRepository(batchInboxFetcher: BatchInboxFetcher, context: Context) : NotificationRepository = NotificationRepositoryImpl(batchInboxFetcher, context)
 }

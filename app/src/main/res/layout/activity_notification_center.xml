@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.notification.NotificationCenterViewModel" />
+    </data>
+
+
+    <LinearLayout android:id="@+id/notificationCenterActivity"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/notification_swipe_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            bind:onRefreshListener="@{() -> model.onSwipeToRefresh()}"
+            bind:refreshing="@{model.isLoading}">
+
+            <LinearLayout android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+
+                <include layout="@layout/notification_optin_header"
+                    bind:loading="@{model.isLoading}"
+                    bind:model="@{model.headerViewModel}" />
+
+
+                <androidx.recyclerview.widget.RecyclerView
+					android:id="@+id/notification_center_list"
+					autobind="@{model.notificationsModels}"
+					adaptPagingUpdate="@{true}"
+                    visible="@{model.emptyStateViewModel==null &amp;&amp; !model.isLoading()}"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+
+                <include layout="@layout/commons_empty_state"
+                    bind:model="@{model.emptyStateViewModel}" />
+
+
+            </LinearLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+
+    </LinearLayout>
+</layout>
+

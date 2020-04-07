@@ -6,6 +6,7 @@ import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
+import com.batch.android.Batch
 import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.advertisement.AdPartner
@@ -30,6 +31,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
     fun signOutObsevable(): Completable {
         return Completable.fromCallable { userSession.signOut() }.doFinally {
             syncAccountInteractor.reinitCache()
+            Batch.User.editor().setIdentifier(null).save()
             favouriteListsRepository.dropFavouriteShoppingListsCache()
             adsFactory.clear(AdPartner.LUCKY_CART)
             localPreferences.removeLsUpdateRequest()
@@ -47,7 +49,8 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
                                    val rcId = onlinePreferences.getAuthProfile()?.accountId
                                    //Set Dynatrace user id
                                    Dynatrace.identifyUser(rcId)
-                                   CrashlyticsExceptionReporter.reportNotFatalException(it.third ?: Throwable(), "Session expirée rcId : $rcId traceId : ${it.second}")
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it.third
+                                                                                                ?: Throwable(), "Session expirée rcId : $rcId traceId : ${it.second}")
                                    NeedReLoggingManager.reset()
                                }
                            }, {

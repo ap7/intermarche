@@ -8,7 +8,6 @@ import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.uiFormat
 import org.threeten.bp.Clock
 import org.threeten.bp.DayOfWeek
-import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.TextStyle.FULL_STANDALONE
 import java.util.Locale
@@ -64,10 +63,12 @@ private val Store.TimeSlot.isCrossingMidnight: Boolean
  * Representation of an opening day
  */
 class StoreOpeningDayViewModel(day: OpeningDay, currentDayOfWeek: DayOfWeek) {
-    val openingDay: String = day.day.getDisplayName(FULL_STANDALONE, Locale.getDefault()).capitalize()
-    val slots = day.slots.joinToString(
-            separator = ", ",
-            transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
-    )
+    val openingDay: String = day.day.getDisplayName(FULL_STANDALONE, Locale.FRANCE).capitalize()
+    val slots = day.slots
+            .sortedBy { it.from }
+            .joinToString(
+                    separator = ", ",
+                    transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
+            )
     val isToday: Boolean = currentDayOfWeek == day.day
 }

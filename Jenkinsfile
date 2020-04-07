@@ -87,6 +87,8 @@ pipeline {
                 success {
                     junit testResults: 'app/build/test-results/testAutoUnitTest/TEST-*.xml', allowEmptyResults: true
 
+                    slackSend (channel: "#app-mobile-android", message: "[${env.JOB_NAME}][${env.BUILD_NUMBER}] Build succeeded... Please check the report at ${env.RUN_DISPLAY_URL}")
+
                     jacoco(
                             execPattern: 'app/build/jacoco/*.exec',
                             classPattern: 'app/build/tmp/kotlin-classes/auto/com/intermarche/moninter',

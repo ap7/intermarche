@@ -10,9 +10,6 @@ import android.view.View.VISIBLE
 import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.intermarche.moninter.R
@@ -21,6 +18,7 @@ import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isImageProductZoomEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
@@ -154,7 +152,7 @@ class ProductDetailsActivity : BaseActivity(
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
-        pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager)
+        pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, isImageProductZoomEnabled())
         viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
     }

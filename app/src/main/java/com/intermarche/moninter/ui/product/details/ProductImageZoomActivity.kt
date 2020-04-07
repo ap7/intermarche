@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.details
 
 import android.os.Bundle
+import android.widget.ImageButton
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager.widget.ViewPager
 import com.intermarche.moninter.R
@@ -24,6 +25,7 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
 
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
+    private val closeButton by bindView<ImageButton>(R.id.close_button)
     var imageUrls: List<String>? = null
     var position: Int = 0
 
@@ -43,6 +45,8 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
         imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
         pagerView.currentItem = position
+
+        closeButton.setOnClickListener { onBackPressed() }
     }
 
 }

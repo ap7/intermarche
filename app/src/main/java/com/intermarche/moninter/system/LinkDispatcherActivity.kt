@@ -3,6 +3,7 @@ package com.intermarche.moninter.system
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -21,31 +22,20 @@ import javax.inject.Inject
 class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
     override val onFidClosed: () -> Unit
         get() = {
-            mapIntent()
+            if (!isCheckVersionServiceEmitting) {
+                onAppVersionChecked()
+            }
         }
 
-    @Inject lateinit var  factory:UriToIntentMapperFactory
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
+        viewModel.deepLink = intent.data
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
-        checkApplicationStatus(appAvailableAction = ::mapIntent)
-    }
+        checkApplicationStatus(appAvailableAction = ::onAppVersionChecked)
 
-    private fun mapIntent() {
-        if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
-            return
-        }
-        val uriMapper = factory.supply(this)
-        try {
-            uriMapper.dispatchIntent(intent)
-        } catch (e: IllegalArgumentException) {
-            Timber.e(e, "Invalid deep links")
-        } finally {
-            finish()
-        }
     }
 
     /* *************************** */

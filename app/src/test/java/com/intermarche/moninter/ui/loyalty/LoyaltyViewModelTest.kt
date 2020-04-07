@@ -235,6 +235,7 @@ class LoyaltyViewModelTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(loyaltyCard = null))
+        given(LocalFeatureFlipping.isFeatureLsCardEnabled()).willReturn(true)
         given(userSession.isSignedIn()).willReturn(true)
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -259,7 +260,35 @@ class LoyaltyViewModelTest {
 
         verifyNoMoreInteractions(listener)
     }
+    fun should_show_create_emptyState_when_fidelity_is_absent_legacy() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(userProfile.getAccount()).willReturn(onlineAccount.copy(loyaltyCard = null))
+        given(userSession.isSignedIn()).willReturn(false)
 
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.refresh()
+
+        // Then
+        val emptyState = viewModel.emptyState.get()!!
+        assertThat(emptyState).isNotNull()
+        assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_setup_title)
+        assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_setup_text)
+        assertThat(emptyState.actions).hasSize(2)
+
+        verify(listener, never()).onLinkLoyalty()
+        emptyState.actions[0].onClick()
+        verify(listener, once()).onLinkLoyalty()
+
+        verify(listener, never()).onCreateLoyalty()
+        emptyState.actions[1].onClick()
+        verify(listener, once()).onCreateLoyalty()
+
+        verifyNoMoreInteractions(listener)
+    }
     @Test
     fun should_have_a_storeSummary_when_loyaltyStore_exists() {
         // Given

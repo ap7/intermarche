@@ -444,6 +444,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
+    @Singleton
     fun provideSplashViewModel(appVersionManager: AppVersionManager,
                                localStoreRepository: UserLocalStoreRepository,
                                userSession: UserSession,

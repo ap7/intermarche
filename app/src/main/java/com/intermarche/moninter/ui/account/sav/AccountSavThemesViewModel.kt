@@ -15,6 +15,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavTheme
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.account.sav.SavThemeType.APPLICATION
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -23,10 +24,10 @@ import io.reactivex.disposables.Disposable
 import timber.log.Timber
 
 class AccountSavThemesViewModelFactory(private val savRepository: SavRepository) {
-    fun supply(onSavThemeClick: (SavTheme) -> Unit) = AccountSavThemesViewModel(savRepository, onSavThemeClick)
+    fun supply(onSavThemeClick: (SavTheme) -> Unit, openAppSavTheme: Boolean) = AccountSavThemesViewModel(savRepository, onSavThemeClick, openAppSavTheme)
 }
 
-class AccountSavThemesViewModel(private val savRepository: SavRepository, private val onSavThemeClick: (SavTheme) -> Unit) : ViewModel(), LifecycleObserver {
+class AccountSavThemesViewModel(private val savRepository: SavRepository, private val onSavThemeClick: (SavTheme) -> Unit, val openAppSavTheme: Boolean) : ViewModel(), LifecycleObserver {
 
     val savThemesList = ObservableArrayList<AutobindedViewModel>()
 
@@ -52,6 +53,19 @@ class AccountSavThemesViewModel(private val savRepository: SavRepository, privat
     fun clearDisposable() = disposable.dispose()
 
     private fun onThemesSuccess(themesList: List<SavTheme>) {
+        if (openAppSavTheme) {
+            themesList.firstOrNull { it.type == APPLICATION.toString() }?.let {
+                onSavThemeClick.invoke(it)
+            } ?: kotlin.run {
+                displayThemeList(themesList)
+            }
+        } else {
+            displayThemeList(themesList)
+        }
+
+    }
+
+    private fun displayThemeList(themesList: List<SavTheme>) {
         emptyState.set(null)
         savThemesList.clear()
         savThemesList.addAll(themesList.map {

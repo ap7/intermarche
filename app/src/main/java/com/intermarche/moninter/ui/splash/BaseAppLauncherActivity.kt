@@ -1,0 +1,85 @@
+package com.intermarche.moninter.ui.splash
+
+import android.content.Intent
+import android.net.Uri
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.shop.ShopRepository
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.system.UriToIntentMapper
+import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.onboarding.OnboardingActivity
+import com.intermarche.moninter.ui.welcome.WelcomeActivity
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.monInterApplication
+import timber.log.Timber
+import javax.inject.Inject
+
+abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
+    @Inject lateinit var viewModel: SplashViewModel
+    @Inject lateinit var userStoresManager: UserStoresManager
+    @Inject lateinit var shopRepository: ShopRepository
+    @Inject lateinit var prospectusRepository: ProspectusRepository
+    @Inject lateinit var userSession: UserSession
+    @Inject lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
+    @Inject lateinit var productCategoryRepository: ProductCategoryRepository
+    @Inject lateinit var favouriteListsRepository: FavouriteListsRepository
+    @Inject lateinit var syncer: ShoppingCartSyncer
+    @Inject lateinit var userProfile: UserProfile
+    @Inject lateinit var notificationsManager: MobileNotificationsManager
+
+    var couldLaunchNextActivity: Boolean = true
+    fun lunchApp() {
+        if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
+            return
+        }
+        monInterApplication.initApp()
+        shouldShowDidomi = true
+        viewModel.deepLink?.let {
+            val uriMapper = UriToIntentMapper(this,
+                                              userStoresManager,
+                                              shopRepository,
+                                              prospectusRepository,
+                                              userSession,
+                                              getProductDetailsInteractor,
+                                              syncer,
+                                              productCategoryRepository,
+                                              favouriteListsRepository,
+                                              userProfile,
+                                              notificationsManager,
+                                              tagManager)
+            try {
+                uriMapper.dispatchIntent(Intent(Intent.ACTION_VIEW, it))
+            } catch (e: IllegalArgumentException) {
+                Timber.e(e, "Invalid deep links")
+            } finally {
+                finish()
+            }
+        } ?: let {
+            if (viewModel.shouldShowOnBoarding()) {
+                goTo(OnboardingActivity.createIntent(this), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
+            } else {
+                manageRedirectionWhenNoOnboarding()
+            }
+        }
+    }
+
+
+    fun manageRedirectionWhenNoOnboarding() {
+        if (viewModel.isFreshVisitor) {
+            goTo(WelcomeActivity.createIntent(this))
+        } else {
+            goTo(HomeActivity.createIntent(this))
+        }
+        finish()
+    }
+
+
+}

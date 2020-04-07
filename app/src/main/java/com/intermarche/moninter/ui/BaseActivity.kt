@@ -7,44 +7,49 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
+import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
+import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
+import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import io.didomi.sdk.Didomi
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
+import io.reactivex.functions.BiFunction
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
-import android.net.Uri
-import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
-import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
-import java.lang.Exception
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
@@ -52,6 +57,9 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
     @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
+    @Inject lateinit var remoteConfigContract: RemoteConfigContract
+    @Inject lateinit var featureFlippingRepository: FeatureFlippingRepository
+
     lateinit var signOutViewModel: SignOutViewModel
 
     var screenName: String = javaClass.simpleName
@@ -126,7 +134,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
             setMessage(getString(string.rating_sav_dialog_message))
             setPositiveButton(getString(string.rating_sav_dialog_positive_button)) { dialogInterface, _ ->
                 dialogInterface.dismiss()
-                goTo(AccountSavThemesActivity.createIntent(this@BaseActivity,true))
+                goTo(AccountSavThemesActivity.createIntent(this@BaseActivity, true))
             }
             setNegativeButton(getString(string.rating_sav_dialog_negative_button)) { dialogInterface, _ ->
                 dialogInterface.dismiss()
@@ -243,17 +251,26 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         supportActionBar?.setDisplayShowTitleEnabled(isEnabled)
     }
 
-    protected fun checkApplicationStatus(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable =
+    protected fun prepareApplicationData(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable =
             Single.timer(SPLASH_DELAY, SECONDS)
-                    .flatMap {
-                        appVersionManager.observeAppVersionInfo()
+                    .flatMapObservable {
+                        Observable.zip(appVersionManager.observeAppVersionInfo().toObservable(),
+                                       remoteConfigContract.fetchRemoteConfigData()
+                                       , BiFunction { appVersionInfo: AppVersionInfos, fetchResult: Unit ->
+                            return@BiFunction Pair(appVersionInfo, fetchResult)
+                        })
                     }
                     .doOnSubscribe { isCheckVersionServiceEmitting = true }
+                    .doFinally {
+                        featureFlippingRepository.fetchAppFeatures()
+                        WordingServiceImp.init(injector)
+                    }
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
-                            { appVersionInfo ->
+                            {
                                 isCheckVersionServiceEmitting = false
+                                val appVersionInfo = it.first
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,

@@ -2,7 +2,6 @@ package com.intermarche.moninter.tools.wording
 
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.wording.WordingRepository
-import timber.log.Timber
 import javax.inject.Inject
 
 object WordingServiceImp : WordingService() {

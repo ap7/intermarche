@@ -10,7 +10,7 @@ class TGTGRepositoryImpl(val remoteConfigContract: RemoteConfigContract) : TGTGR
 
 
     override fun getTGTGLinks(pdvId: String): Observable<TGTGLink> {
-        return remoteConfigContract.fetchRemoteString("tooGoodToGo").map { tgtgJson ->
+        return remoteConfigContract.getRemoteConfigString("tooGoodToGo").map { tgtgJson ->
 
             val tgtgList = GsonBuilder().create().fromJson(tgtgJson, Array<TGTGLink>::class.java)
             tgtgList.find { it.itmId == pdvId } ?: error("No link found for $pdvId")

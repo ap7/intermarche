@@ -28,12 +28,12 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
-import com.intermarche.moninter.data.cache.TTL.Companion
 import com.intermarche.moninter.data.cart.LocalShoppingCartDao
 import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
 import com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter
 import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
+import com.intermarche.moninter.data.featureflipping.FeatureFlippingRepositoryImp
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
@@ -85,7 +85,6 @@ import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
 import com.intermarche.moninter.data.network.remoteconfig.RemoteAssetsRepoImpl
-import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
@@ -117,6 +116,7 @@ import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -570,7 +570,7 @@ class DataModule {
     @Provides
     @Singleton
     fun provideAdjustTagManager(onlinePreferences: OnlinePreferences): AdjustTagManager {
-        return AdjustTagManager(AdjustTagManagerConfig(BuildConfig.ADJUST_ORDER_RECAP_EVENT, BuildConfig.ADJUST_REVENUE_EVENT, BuildConfig.ADJUST_SIGN_UP_EVENT, BuildConfig.ADJUST_SIGN_IN_EVENT, BuildConfig.ADJUST_ADD_TO_CART_EVENT),onlinePreferences)
+        return AdjustTagManager(AdjustTagManagerConfig(BuildConfig.ADJUST_ORDER_RECAP_EVENT, BuildConfig.ADJUST_REVENUE_EVENT, BuildConfig.ADJUST_SIGN_UP_EVENT, BuildConfig.ADJUST_SIGN_IN_EVENT, BuildConfig.ADJUST_ADD_TO_CART_EVENT), onlinePreferences)
     }
 
     @Provides
@@ -674,4 +674,7 @@ class DataModule {
         return WordingRepositoryImp(remoteConfigContract, cache)
     }
 
+    @Provides
+    @Singleton
+    fun provideFeatureFlippgingRepository(remoteConfigContract: RemoteConfigContract): FeatureFlippingRepository = FeatureFlippingRepositoryImp(remoteConfigContract)
 }

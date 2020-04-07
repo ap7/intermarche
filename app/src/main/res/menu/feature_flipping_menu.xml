@@ -122,8 +122,5 @@
         <item android:id="@+id/feature_zoom_image_product"
             android:checkable="true"
             android:title="@string/feature_zoom_image_product" />
-        <item android:id="@+id/feature_queue_it"
-            android:checkable="true"
-            android:title="@string/feature_queue_it" />
     </group>
 </menu>

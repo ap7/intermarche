@@ -9,15 +9,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
-import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
-import com.intermarche.moninter.ui.splash.QueueActivity
-import com.intermarche.moninter.ui.splash.SplashViewModel
-import com.intermarche.moninter.ui.welcome.WelcomeActivity
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.monInterApplication
-import com.intermarche.moninter.utils.rootView
 import com.queue_it.androidsdk.Error
 import com.queue_it.androidsdk.QueueITEngine
 import com.queue_it.androidsdk.QueueITException
@@ -26,10 +18,6 @@ import com.queue_it.androidsdk.QueuePassedInfo
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.splash_screen_layout.*
-import kotlinx.android.synthetic.main.splash_screen_layout.view.*
-import timber.log.Timber
-import java.util.Locale
-import javax.inject.Inject
 
 class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
 
@@ -62,7 +50,7 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
-        disposables += checkApplicationStatus(appAvailableAction = ::onAppVersionChecked)
+        disposables += prepareApplicationData(appAvailableAction = ::onAppVersionChecked)
         tagManager.sendAppLaunchTag()
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }

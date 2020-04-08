@@ -138,6 +138,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
 
     companion object {
+        private const val Home_SCREEN_NAME_TAG_NOT_ECOM = "home_magasin_non_ecommerce"
+        private const val Home_SCREEN_NAME_TAG_ECOM = "home_magasin_ecommerce"
         private const val REQUEST_CODE_LOCATOR = 3
         private const val SHOW_POP_UP_LOGOUT_EXTRA = "show_pop_up_extra"
         fun createIntent(source: Context, showLogoutPopup: Boolean = false) = source.intentFor<HomeActivity>().apply {
@@ -585,10 +587,13 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                               goTo(TimeSlotsActivity.createIntent(this))
                                           })
                 if (storeStatus.store.eCommerceIsAvailable()) {
+                    screenName = Home_SCREEN_NAME_TAG_ECOM
                     manageNextTimeSlot()
                 } else {
+                    screenName = Home_SCREEN_NAME_TAG_NOT_ECOM
                     homeStoreLayout.hideNextTimeSlot()
                 }
+                tagManager.tagScreenView(this, screenName)
                 loadBanner(storeStatus)
 
                 checkTgt(storeStatus.store.id)
@@ -699,6 +704,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onGotoShop(shopId: String) {
         startActivity(ShopActivity.createIntent(this, shopId))
+    }
+
+    override fun sendScreenTag() {
+        //send tag manually
     }
 
 //================================================

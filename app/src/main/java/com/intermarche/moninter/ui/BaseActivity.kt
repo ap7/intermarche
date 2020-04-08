@@ -94,6 +94,14 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         }
 
     }
+    fun showBusinessExceptionDialog(message: String) {
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_validation_warning_dialog_title)
+            setIcon(R.drawable.img_warning)
+            setMessage(message)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
+    }
 
     private fun showRatingDialog() {
         dialog?.dismiss()

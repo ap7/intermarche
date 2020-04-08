@@ -78,8 +78,9 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
             val isInSingleMode: Boolean = getBoolean(IS_SINGLE_ARG)
             val cartSummary: ShoppingCartSummary = getParcelable(CART_SUMMARY_ARG)
             val benefitExpirationDate = getSerializable(BENEFIT_EXPIRATION_DATE_ARG) as ZonedDateTime?
+            val deliveryMethodAvailabilityStatus = deliveryMethod.isAvailable(cartSummary.price)
 
-            isInEmptyState = !deliveryMethod.isAvailable(cartSummary.price)
+            isInEmptyState = deliveryMethodAvailabilityStatus.isEmptyView()
 
             viewManager = DeliverySlotsViewManager(view = view,
                                                    timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
@@ -91,7 +92,8 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                                 },
                                                                                 isInSingleMode = isInSingleMode),
                                                    emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                                 deliveryMethod.toImage(), deliveryMethod.minAmountLabel()))
+                                                                                 deliveryMethod.toImage(),
+                                                                                 deliveryMethodAvailabilityStatus))
 
             if (isInEmptyState) {
                 viewManager.showEmptyView()

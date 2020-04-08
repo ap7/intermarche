@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.cart.view
 
 import android.app.Activity
-import android.app.Dialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -9,11 +8,9 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import androidx.appcompat.app.AlertDialog
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagError.ERROR_CHECKOUT_MIN_CART
 import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
@@ -44,6 +41,7 @@ import com.intermarche.moninter.ui.cart.ClearCartListener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.StorePaimentOnlineOnlyMaxReachedException
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
@@ -86,9 +84,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import kotlinx.android.synthetic.main.shopping_cart_footer.*
-import kotlinx.android.synthetic.main.state_marketplace_dialog.*
 import timber.log.Timber
-import java.lang.StringBuilder
 import java.util.Locale
 import javax.inject.Inject
 
@@ -431,15 +427,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
-    private fun showBusinessExceptionDialog(message: String) {
-        dialog = showAlertDialog {
-            setTitle(R.string.shopping_cart_validation_warning_dialog_title)
-            setIcon(R.drawable.img_warning)
-            setMessage(message)
-            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-        }
-    }
-
     private fun showCartChangedDialog() {
         dialog = showAlertDialog {
             setTitle(R.string.shopping_cart_authentication_cart_changed_title)
@@ -597,7 +584,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
-
     private fun onSubstitutionClicked() {
         goTo(SubstitutionActivity.createIntent(this))
     }
@@ -624,6 +610,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         when (throwable) {
             is BusinessException -> {
                 val message: String = when (throwable) {
+                    is StorePaimentOnlineOnlyMaxReachedException -> {
+                        getString(R.string.shopping_cart_validation_warning_max_dialog_msg, throwable.message)
+                    }
                     is MinimumOrderAmountNotReachedException -> {
                         tagManager.sendErrorLaunchCheckout(ERROR_CHECKOUT_MIN_CART, throwable)
                         getString(R.string.shopping_cart_validation_warning_dialog_msg, throwable.message)

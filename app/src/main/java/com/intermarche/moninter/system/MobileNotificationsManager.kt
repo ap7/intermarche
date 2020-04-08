@@ -11,15 +11,13 @@ import com.batch.android.PushNotificationType.SOUND
 import com.batch.android.PushNotificationType.VIBRATE
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion.BATCH_PUSH_OPTIN
 import java.util.EnumSet
 
 /**
  * [NotificationManagerCompat] Wrapper for unit tests.
  */
 class MobileNotificationsManager(private val context: Context) {
-    companion object {
-        const val BATCH_PUSH_OPTIN = "PUSH_OPTIN"
-    }
 
     private val manager = NotificationManagerCompat.from(context)
 
@@ -28,6 +26,8 @@ class MobileNotificationsManager(private val context: Context) {
     fun isNotificationOptin(): Boolean {
         return Batch.Push.getNotificationsType(context) != EnumSet.of(NONE)
     }
+
+    fun isNotificationEnabled() = isNotificationOptin() && isSystemNotificationEnabled()
 
     fun setNotificationOptin(active: Boolean) {
         if (active) {

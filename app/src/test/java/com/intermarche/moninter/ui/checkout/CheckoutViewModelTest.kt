@@ -1,8 +1,11 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.content.Context
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.UserProfile
@@ -40,6 +43,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
@@ -118,6 +122,8 @@ class CheckoutViewModelTest {
     @Mock
     private lateinit var storesManager: UserStoresManager
 
+    @Mock lateinit var mockPrefs: SharedPreferences
+    @Mock lateinit var application: MonInterApplication
     private val stringResource = AndroidResources(RuntimeEnvironment.application)
     private val franceCountry = Account.Country("FRA", "France")
 
@@ -129,6 +135,8 @@ class CheckoutViewModelTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
+        given(application.getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE)).willReturn(mockPrefs)
+        LocalFeatureFlipping.init(application)
         given(userProfile.getAccount()).willAnswer { userAccount }
         given(userAccount.cellPhone).willReturn(null)
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
@@ -370,26 +378,65 @@ class CheckoutViewModelTest {
         //given
         val deliveryMethod = mock<DeliveryMethod>()
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
+        given(deliveryMethod.paymentsList).willAnswer { listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(60.0)) }
+        val deliveryMethod2 = mock<DeliveryMethod>()
+        given(deliveryMethod2.minAmount).willAnswer { 30.0 }
+        given(deliveryMethod2.paymentsList).willAnswer { listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(40.0),deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL))}
+
+        //when
+        val isAvailable1 = deliveryMethod.isAvailable(45.0)
+        val isAvailable2 = deliveryMethod.isAvailable(45.0)
+        //then
+        Truth.assertThat(isAvailable1).isInstanceOf(DeliveryMethodAvailable::class.java)
+        Truth.assertThat(isAvailable2).isInstanceOf(DeliveryMethodAvailable::class.java)
+        //given
+    }
+    @Test
+    fun should_delivery_method_be_available_legacy() {
+        //given
+        given(LocalFeatureFlipping.isMaxOnlinePaymentEnabled()).willAnswer { false }
+
+        val deliveryMethod = mock<DeliveryMethod>()
+
+        given(deliveryMethod.minAmount).willAnswer { 30.0 }
         //when
         val isAvailable = deliveryMethod.isAvailable(45.0)
         //then
-        Truth.assertThat(isAvailable).isTrue()
+        Truth.assertThat(isAvailable).isInstanceOf(DeliveryMethodAvailable::class.java)
+    }
+
+    @Test
+    fun should_delivery_method_not_be_available_legacy() {
+        //given
+        given(LocalFeatureFlipping.isMaxOnlinePaymentEnabled()).willAnswer { false }
+        val deliveryMethod = mock<DeliveryMethod>()
+        given(deliveryMethod.minAmount).willAnswer { 30.0 }
+        //when
+        val isAvailable = deliveryMethod.isAvailable(25.0)
+        //then
+        Truth.assertThat(isAvailable).isInstanceOf(MinAmountNotReached::class.java)
     }
 
     @Test
     fun should_delivery_method_not_be_available() {
         //given
         val deliveryMethod = mock<DeliveryMethod>()
+        given(LocalFeatureFlipping.isMaxOnlinePaymentEnabled()).willAnswer { true }
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
+        given(deliveryMethod.paymentsList).willAnswer { listOf(deliveryMethodsData.payment) }
+        val deliveryMethod2 = deliveryMethodsData.shippingOption.copy(paymentsList = listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(10.0)))
+
         //when
         val isAvailable = deliveryMethod.isAvailable(25.0)
         //then
-        Truth.assertThat(isAvailable).isFalse()
+        Truth.assertThat(isAvailable).isInstanceOf(MinAmountNotReached::class.java)
+        Truth.assertThat(deliveryMethod2.isAvailable(25.0)).isInstanceOf(OnlineMaximumOrderAmountReached::class.java)
     }
 
     @Test
     fun should_compute_min_amount_label() {
         //given
+        given(LocalFeatureFlipping.isMaxOnlinePaymentEnabled()).willAnswer { true }
         val deliveryMethod = mock<DeliveryMethod>()
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
         //when
@@ -587,7 +634,7 @@ class CheckoutViewModelTest {
                                         quantityIncrementCount = 1,
                                         acceptsSubstitution = product.isSubstitutable,
                                         isSynced = true)))
-         given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
+        given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
 
         val orderExpected = OrderPlacement(storeId = store.id,
                                            useCoupons = false,

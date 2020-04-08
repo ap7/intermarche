@@ -61,6 +61,33 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
+class UriToIntentMapperFactory(private val userStoresManager: UserStoresManager,
+                               private val shopRepository: ShopRepository,
+                               private val prospectusRepository: ProspectusRepository,
+                               private val userSession: UserSession,
+                               private val getProductDetailsInteractor: GetProductDetailsInteractor,
+                               private val syncer: ShoppingCartSyncer,
+                               private val productCategoryRepository: ProductCategoryRepository,
+                               private val favouriteListsRepository: FavouriteListsRepository,
+                               private val userProfile: UserProfile,
+                               private val notificationsManager: MobileNotificationsManager,
+                               private val tagManager: TagManager) {
+    fun supply(activity: Activity, ignoreError: Boolean = false): UriToIntentMapper {
+        return UriToIntentMapper(activity,
+                                 userStoresManager,
+                                 shopRepository,
+                                 prospectusRepository,
+                                 userSession,
+                                 getProductDetailsInteractor,
+                                 syncer,
+                                 productCategoryRepository,
+                                 favouriteListsRepository,
+                                 userProfile,
+                                 notificationsManager,
+                                 tagManager,
+                                 ignoreError)
+    }
+}
 
 class UriToIntentMapper(private val activity: Activity,
                         private val userStoresManager: UserStoresManager,
@@ -73,7 +100,8 @@ class UriToIntentMapper(private val activity: Activity,
                         private val favouriteListsRepository: FavouriteListsRepository,
                         private val userProfile: UserProfile,
                         private val notificationsManager: MobileNotificationsManager,
-                        private val tagManager: TagManager) {
+                        private val tagManager: TagManager,
+                        private val isInternalLink: Boolean = false) {
 
     companion object {
         private const val HTTP_SCHEME = "http"
@@ -82,9 +110,13 @@ class UriToIntentMapper(private val activity: Activity,
 
     private val splashScreenIntent = activity.intentFor<SplashScreenActivity>()
 
-    @SuppressLint("CheckResult")
     fun dispatchIntent(intent: Intent) {
         val uri = intent.data?.let { it } ?: throw IllegalArgumentException("Uri cannot be null")
+        dispatchData(uri)
+    }
+
+    @SuppressLint("CheckResult")
+    fun dispatchData(uri: Uri) {
         if (DidomiFeatureFlipping.adjustEnabled) {
             Adjust.appWillOpenUrl(uri, activity.applicationContext)
         }
@@ -103,7 +135,9 @@ class UriToIntentMapper(private val activity: Activity,
 
     private fun handleError(throwable: Throwable) {
         Timber.e(throwable)
-        reachActivity(splashScreenIntent)
+        if (!isInternalLink) {
+            reachActivity(splashScreenIntent)
+        }
     }
 
     private fun reachActivity(intent: Intent) {
@@ -113,8 +147,10 @@ class UriToIntentMapper(private val activity: Activity,
             if (this.data?.encodedPath?.matches(ACCOUNT_VALIDATION_PATH.toRegex()) == true) {
                 return@apply
             }
-            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (!isInternalLink) {
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
         })
     }
 
@@ -134,7 +170,7 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath(emitter)
                 uri.encodedPath.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(uri, emitter)
                 uri.encodedPath.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri, emitter)
-                uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
+                uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri, !isInternalLink))
                 uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
                 uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
                 uri.encodedPath.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))

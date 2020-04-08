@@ -16,7 +16,7 @@ data class ProductDetailsJson(
         @SerializedName("idProduit") val productId: String,
         @SerializedName("produitEan13") val ean13: String,
         @SerializedName("marque") val brand: String?,
-        @SerializedName("libelle") val label: String,
+        @SerializedName("libelle") val label: String?,
         @SerializedName("conditionnement") val packaging: String?,
         @SerializedName("prix") val price: Double,
         @SerializedName("prixKg") val pricePerUnit: Double?,

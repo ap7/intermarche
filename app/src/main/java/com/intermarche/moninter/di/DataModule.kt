@@ -4,6 +4,8 @@ import android.app.Application
 import android.content.Context
 import android.content.res.AssetManager
 import androidx.room.Room
+import com.batch.android.Batch
+import com.batch.android.BatchInboxFetcher
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
@@ -73,6 +75,7 @@ import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
 import com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.UserVouchersStatus
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
+import com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.ProductJson
@@ -123,6 +126,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
+import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -153,6 +157,7 @@ import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
+import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -575,8 +580,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagSender(locationSource: LocationSource): BatchTagSender {
-        return BatchTagSender(locationSource)
+    fun provideBatchTagSender(locationSource: LocationSource,mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
+        return BatchTagSender(locationSource,mobileNotificationsManager.isNotificationOptin())
     }
 
     @Provides
@@ -673,6 +678,15 @@ class DataModule {
     fun provideWordingRemoteRepository(remoteConfigContract: RemoteConfigContract, cache: Cache<WordingCache>): WordingRepository {
         return WordingRepositoryImp(remoteConfigContract, cache)
     }
+
+
+    @Provides
+    @Singleton
+    fun provideBatchFetcher(application: Context): BatchInboxFetcher = Batch.Inbox.getFetcher(application)
+
+    @Provides
+    @Singleton
+    fun provideNotificationRepository(batchInboxFetcher: BatchInboxFetcher, context: Context) : NotificationRepository = NotificationRepositoryImpl(batchInboxFetcher, context)
 
     @Provides
     @Singleton

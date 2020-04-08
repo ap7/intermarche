@@ -65,6 +65,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
+import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
@@ -87,6 +88,7 @@ import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
+import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -96,6 +98,8 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.system.UriToIntentMapper
+import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
@@ -138,6 +142,7 @@ import com.intermarche.moninter.ui.favourite.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
+import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
@@ -816,5 +821,35 @@ class AppModule(private val application: Application) {
         return StoRetrieverInterfaceImp(shoppingCart, getProductDetailsInteractor)
     }
 
+    @Provides
+    @Singleton
+    fun provideNotificationCenterViewModelFactory(notificationRepository: NotificationRepository, context: Application, notificationManager: MobileNotificationsManager): NotificationCenterViewModelFactory {
+        return NotificationCenterViewModelFactory(notificationRepository, context.resources, notificationManager)
+    }
 
+    @Provides
+    @Singleton
+    fun provideUriToIntentMapperFactory(userStoresManager: UserStoresManager,
+                                        shopRepository: ShopRepository,
+                                        prospectusRepository: ProspectusRepository,
+                                        userSession: UserSession,
+                                        getProductDetailsInteractor: GetProductDetailsInteractor,
+                                        syncer: ShoppingCartSyncer,
+                                        productCategoryRepository: ProductCategoryRepository,
+                                        favouriteListsRepository: FavouriteListsRepository,
+                                        userProfile: UserProfile,
+                                        notificationsManager: MobileNotificationsManager,
+                                        tagManager: TagManager): UriToIntentMapperFactory {
+        return UriToIntentMapperFactory(userStoresManager,
+                                        shopRepository,
+                                        prospectusRepository,
+                                        userSession,
+                                        getProductDetailsInteractor,
+                                        syncer,
+                                        productCategoryRepository,
+                                        favouriteListsRepository,
+                                        userProfile,
+                                        notificationsManager,
+                                        tagManager)
+    }
 }

@@ -115,6 +115,10 @@
             android:checkable="true"
             android:title="@string/feature_rating_popup" />
 
+		<item android:id="@+id/feature_notification_center"
+			android:checkable="true"
+			android:title="@string/feature_notification_center" />
+
         <item android:id="@+id/feature_unavailable_slot"
             android:checkable="true"
             android:title="@string/feature_unavailable_slot" />

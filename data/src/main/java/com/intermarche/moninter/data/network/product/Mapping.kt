@@ -38,7 +38,7 @@ internal fun ProductJson.toProduct(): Product {
     val quantityIncrement = if (productType != PVI) 1 else (pviIncrement ?: 0)
     return Product(idProduit = productId,
                    brand = brand.nullIfEmpty(),
-                   label = label,
+                   label = label ?: "",
                    conditioning = packaging,
                    volume = weightVolume ?: 0,
                    initialPrice = initialPrice,

@@ -11,6 +11,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
@@ -23,6 +24,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
@@ -57,6 +59,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
     @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
+    @Inject lateinit var  onlinePreferences: OnlinePreferences
     @Inject lateinit var remoteConfigContract: RemoteConfigContract
     @Inject lateinit var featureFlippingRepository: FeatureFlippingRepository
 
@@ -329,6 +332,21 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     fun reloadDataLayer() {
         tagContext.getDataLayer()
+    }
+    private fun goToAppSettings() {
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+    }
+
+    fun buildAppSettingsNotification() = showAlertDialog {
+        setTitle(R.string.preferences_notifications_enable_dialog_title)
+        setMessage(R.string.preferences_notifications_enable_dialog_text)
+        setPositiveButton(R.string.ok) { dialog, _ ->
+            goToAppSettings()
+            dialog.dismiss()
+        }
+        setNegativeButton(R.string.cancel) { dialog, _ ->
+            dialog.dismiss()
+        }
     }
 }
 

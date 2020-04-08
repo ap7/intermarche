@@ -13,10 +13,13 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import org.threeten.bp.format.TextStyle
+import java.util.*
 
 
 val Store.postCodeCity
@@ -65,12 +68,47 @@ private fun Store.openTimeSlot(currentTime: ZonedDateTime): TimeSlot? {
     return openingDay.slots.find { it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
 }
 
-private fun Store.nextOpenTimeSlot(currentTime: ZonedDateTime): TimeSlot? {
+private fun Store.nextOpenTimeSlot(currentTime: ZonedDateTime): Pair<TimeSlot?, String> {
+    // returns opening hour for the current day if it's currently BEFORE opening (same day) -> CASE 1
+    // returns "tomorrow" + opening hour for tomorrow if the current hour is AFTER closing -> CASE 2
+    // returns "day name" + opening hour if the store does not open on the day + 1 -> CASE 3
+    // TODO take into account exceptional dates
 
     //check if it's an opening day.
-    val openingDay = openingDays.firstOrNull { it.day == currentTime.dayOfWeek } ?: return null
+    val openingDayToday = openingDays.firstOrNull { it.day == currentTime.dayOfWeek }
+    val timeSlotToday = openingDayToday?.slots?.filter { it.from.isAfter(currentTime.toLocalTime()) }?.minBy { it.from.toSecondOfDay() }
 
-    return openingDay.slots.filter { it.from.isAfter(currentTime.toLocalTime()) }.minBy { it.from.toSecondOfDay() }
+    if (openingDayToday != null && timeSlotToday != null) {
+        // CASE 1 -> before opening
+        return Pair(timeSlotToday, "")
+    } else {
+        var nextDayOfWeek = currentTime.dayOfWeek.plus(1)
+        var nextSlotWording: String
+
+        var nextOpenDayOfWeek: DayOfWeek? = null
+        var nextOpeningDay: Store.OpeningDay? = null
+        while (nextOpenDayOfWeek == null) {
+            nextOpeningDay = openingDays.firstOrNull { it.day == nextDayOfWeek }
+            nextOpenDayOfWeek = nextOpeningDay?.day
+            nextDayOfWeek = nextDayOfWeek.plus(1)
+        }
+
+        if (currentTime.dayOfWeek.plus(1) == nextOpenDayOfWeek && nextOpeningDay != null) {
+            // CASE 2 -> next opening is tomorrow
+            nextSlotWording = "demain"
+        } else {
+            // CASE 3 -> next opening is after tomorrow, so we get the display name for the day of the week
+            nextSlotWording = nextOpenDayOfWeek?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).toLowerCase()
+        }
+
+        val nextTimeSlot = nextOpeningDay?.slots?.minBy { it.from.toSecondOfDay() }
+
+        if (nextTimeSlot != null) {
+            return Pair(nextTimeSlot, nextSlotWording)
+        }
+    }
+
+    return Pair(null, "")
 
 }
 
@@ -88,23 +126,27 @@ fun Store.computeOpenTillMessage(context: Context, now: Long, withFont: Boolean 
 
     return when (state.first) {
         StoreState.OPEN -> context.getString(if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg, TimeFormatter.format(timeSlotCloseDate(state.second)))
-        StoreState.WILL_OPEN -> context.getString(if (withFont) R.string.store_locator_cell_closed_will_open_msg_with_font else R.string.store_locator_cell_closed_will_open_msg, TimeFormatter.format(timeSlotOpenDate(state.second)))
-        StoreState.CLOSED -> context.getString(if (withFont) R.string.store_locator_cell_closed_msg_with_font else R.string.store_locator_cell_closed_msg)
+        StoreState.CLOSED_WILL_OPEN_SAME_DAY -> context.getString(if (withFont) R.string.store_locator_cell_closed_will_open_same_day_msg_with_font else R.string.store_locator_cell_closed_will_open_same_day_msg, TimeFormatter.format(timeSlotOpenDate(state.second)))
+        StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> context.getString(if (withFont) R.string.store_locator_cell_closed_will_open_next_days_msg_with_font else R.string.store_locator_cell_closed_will_open_next_days_msg, state.third, TimeFormatter.format(timeSlotOpenDate(state.second)))
     }
 }
 
-fun Store.computeState(now: Long): Pair<StoreState, TimeSlot> {
+fun Store.computeState(now: Long): Triple<StoreState, TimeSlot, String> {
     val currentTime = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
     openTimeSlot(currentTime)?.let {
-        return Pair(StoreState.OPEN, it)
-    } ?: nextOpenTimeSlot(currentTime)?.let {
-        return Pair(StoreState.WILL_OPEN, it)
+        return Triple(StoreState.OPEN, it, "")
+    } ?: nextOpenTimeSlot(currentTime).let { pair ->
+        val slotWording = pair.second
+        pair.first?.let {
+            if (slotWording == "") return Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, it, slotWording)
+            else return Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, it, slotWording)
+        }
     }
-    ?: return Pair(StoreState.CLOSED, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT))
+    ?: return Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT), "")
 }
 
 enum class StoreState {
-    OPEN, WILL_OPEN, CLOSED
+    OPEN, CLOSED_WILL_OPEN_SAME_DAY, CLOSED_WILL_OPEN_NEXT_DAYS
 }
 
 fun Store.AccessMode.toLabel(androidResources: AndroidResources): String = when (this) {

@@ -66,7 +66,7 @@ class StoreOpeningViewModelTest {
         val closingHour = dateTime.toLocalTime().minusHours(1)
         val storeOpening = listOf(OpeningDay(DayOfWeek.from(dateTime), listOf(TimeSlot(openingHour, closingHour))))
 
-        given(context.getString(eq(R.string.store_locator_cell_closed_msg))).willReturn("Closed now sentence")
+        given(context.getString(eq(R.string.store_locator_cell_closed_will_open_next_days_msg))).willReturn("Closed now sentence")
 
         val clock = Clock.fixed(dateTime.toInstant(), ZoneId.of("Europe/Paris"))
         // When

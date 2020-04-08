@@ -6,33 +6,21 @@ import android.text.style.StyleSpan
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.Store.Address
-import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.store.Data
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import org.threeten.bp.DayOfWeek
-import org.threeten.bp.DayOfWeek.MONDAY
-import org.threeten.bp.DayOfWeek.THURSDAY
 import org.threeten.bp.DayOfWeek.TUESDAY
-import org.threeten.bp.DayOfWeek.WEDNESDAY
-import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
-import org.threeten.bp.Month
-import org.threeten.bp.ZonedDateTime
 
 
 @RunWith(RobolectricTestRunner::class)
@@ -261,19 +249,19 @@ class StoreExtensionsTest {
 
         //Tuesday, January 28, 2020 1:00:00 AM GMT+01:00
         Truth.assertThat(store.computeState(1580169600000))
-                .isEqualTo(Pair(StoreState.WILL_OPEN, TimeSlot(_8_00, _12_45)))
+                .isEqualTo(Pair(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45)))
 
         //Tuesday, January 28, 2020 7:00:00 AM GMT+01:00
         Truth.assertThat(store.computeState(1580191200000))
-                .isEqualTo(Pair(StoreState.WILL_OPEN, TimeSlot(_8_00, _12_45)))
+                .isEqualTo(Pair(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45)))
 
         //Tuesday, January 28, 2020 1:00:00 PM GMT+01:00
         Truth.assertThat(store.computeState(1580212800000))
-                .isEqualTo(Pair(StoreState.WILL_OPEN, TimeSlot(_14_00, _20_00)))
+                .isEqualTo(Pair(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_14_00, _20_00)))
 
         //Tuesday, January 28, 2020 9:00:00 PM GMT+01:00
         Truth.assertThat(store.computeState(1580241600000))
-                .isEqualTo(Pair(StoreState.CLOSED, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT)))
+                .isEqualTo(Pair(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT)))
 
 
     }

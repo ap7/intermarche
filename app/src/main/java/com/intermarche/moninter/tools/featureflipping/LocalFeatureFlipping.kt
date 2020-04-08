@@ -3,7 +3,11 @@ package com.intermarche.moninter.tools.featureflipping
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CRITEO_BUTTER_FLY
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CRITEO_FLAGSHIP
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.CUSTOMISATION_HOME
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DATA_DOME
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DATA_DOME_USER_AGENT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DIDOMI
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.DOUBLE_PANIER
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FAVOURITE_PRODUCTS_LIST
@@ -11,11 +15,22 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FAVOURITE_PROD
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FID_ORDER_DATE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.FLASH_SALE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.GOOGLE_ANALYTICS
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_EDITO_REMOTE
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_HEADER_REMOTE
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ITM_CONNECT_MIGRATION
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TOO_GOOD_TO_GO
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.*
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LS_CARD
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART_GAME
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.QUEUE_IT
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.RATING_POPUP
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TGTG_REMOTE
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.UNAVAILABLE_SLOT
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.NOTIFICATION_CENTER
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ZOOM_IMAGE_PRODUCT
 
 object LocalFeatureFlipping : FeatureFlipping {
 
@@ -41,12 +56,24 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isGoogleAnalyticsEnabled() = isFeatureActivated(GOOGLE_ANALYTICS)
     fun isFlashSaleEnabled() = isFeatureActivated(FLASH_SALE)
     fun isLuckyCartEnabled() = isFeatureActivated(LUCKY_CART)
+    fun isLuckyCartGameEnabled() = isFeatureActivated(LUCKY_CART_GAME)
     fun isTooGoodToGoEnabled() = isFeatureActivated(TOO_GOOD_TO_GO)
     fun isDidomiEnabled() = isFeatureActivated(DIDOMI)
     fun isDataDomeEnabled() = isFeatureActivated(DATA_DOME)
     fun isDataDomeForced() = isFeatureActivated(DATA_DOME_USER_AGENT)
-    fun isFeatureCriteoEnabled() = isFeatureActivated(CRITEO)
+    fun isFeatureCriteoButterFlyEnabled() = isFeatureActivated(CRITEO_BUTTER_FLY)
+    fun isFeatureCriteoFlagShipEnabled() = isFeatureActivated(CRITEO_FLAGSHIP)
+    fun isFeatureLsCardEnabled() = isFeatureActivated(LS_CARD)
+    fun isFeatureItmConnectMigrationEnabled() = isFeatureActivated(ITM_CONNECT_MIGRATION)
+    fun isFeatureTgtgRemoteEnabled() = isFeatureActivated(TGTG_REMOTE)
+    fun isFeatureHomeEditoEnabled() = isFeatureActivated(HOME_EDITO_REMOTE)
+    fun isFeatureHomeHeaderRemoteEnabled() = isFeatureActivated(HOME_HEADER_REMOTE)
+    fun isRatingPopupEnabled() = isFeatureActivated(RATING_POPUP)
+    fun isFeatureUnavailableSlotEnabled() = isFeatureActivated(UNAVAILABLE_SLOT)
+    fun isFeatureNotificationCenterEnabled() = isFeatureActivated(NOTIFICATION_CENTER)
+    fun isQueueItEnabled()= isFeatureActivated(QUEUE_IT)
+    fun isImageProductZoomEnabled() = isFeatureActivated(ZOOM_IMAGE_PRODUCT)
 
 }
 
-private const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"
+const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

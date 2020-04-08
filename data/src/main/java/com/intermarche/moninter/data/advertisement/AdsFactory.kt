@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.advertisement
 
 import android.os.Bundle
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.domain.advertisement.AdsRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import io.reactivex.Single
@@ -20,8 +21,11 @@ import java.lang.Exception
 class AdsFactory {
 
     companion object {
+        // keys used to get a classic lucky cart banner
         val KEY_PDV_ID = "key-pdv-id"
         val KEY_PAGE = "key-page"
+        // keys used to get a lucky cart - game banner
+        val LUCKY_GAME_ORDER_ID = "lucky-cart-game-order-id"
     }
 
     private val partnersMap = mutableMapOf<AdPartner, AdsAdapter>()
@@ -35,7 +39,7 @@ class AdsFactory {
     fun addPartner(adPartner: AdPartner, adsRepository: AdsRepository) {
 
         when (adPartner) {
-            LUCKY_CART -> if (adsRepository is LuckyCartRepository) {
+            LUCKY_CART, LUCKY_CART_GAME -> if (adsRepository is LuckyCartRepository) {
 
                 partnersMap[adPartner] = LuckyCartAdapter(adsRepository)
 

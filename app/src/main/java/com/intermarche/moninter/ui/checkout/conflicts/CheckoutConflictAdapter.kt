@@ -14,7 +14,11 @@ import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ui.cart.ConflictItemType
 import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
+import com.intermarche.moninter.ui.cart.ConflictItemType.NO_STOCK
+import com.intermarche.moninter.ui.cart.ConflictItemType.STOCK_CHANGED
+import com.intermarche.moninter.ui.cart.ConflictItemType.UNAVAILABLE
 import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.shared.views.ImageOption
@@ -36,14 +40,14 @@ class CheckoutConflictAdapter(var list: ArrayList<UiConflictCartHeaderItem>, var
         private const val ITEM_TYPE: Int = 1
     }
 
-    var nbrUnavailableProducts = 0
+    private var nbrUnavailableProducts = 0
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
-        if (viewType == 0)
-            return CheckoutConflictHeaderViewHolder(inflater, parent)
+        return if (viewType == TYPE_HEADER)
+            CheckoutConflictHeaderViewHolder(inflater, parent)
         else
-            return CheckoutConflictViewHolder(inflater, parent)
+            CheckoutConflictViewHolder(inflater, parent)
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
@@ -64,10 +68,10 @@ class CheckoutConflictAdapter(var list: ArrayList<UiConflictCartHeaderItem>, var
         //return 0 when it's header
         // and 1 when it's an item
         val item = list[position]
-        if (item.isHeaderView)
-            return TYPE_HEADER
+        return if (item.isHeaderView)
+            TYPE_HEADER
         else
-            return ITEM_TYPE
+            ITEM_TYPE
     }
 
 
@@ -79,7 +83,7 @@ class CheckoutConflictAdapter(var list: ArrayList<UiConflictCartHeaderItem>, var
     }
 
     fun getItem(position: Int): UiConflictCartHeaderItem {
-        return list.get(position)
+        return list[position]
     }
 
     fun removeItemAt(position: Int) {
@@ -88,10 +92,10 @@ class CheckoutConflictAdapter(var list: ArrayList<UiConflictCartHeaderItem>, var
         notifyItemRemoved(position)
     }
 
-    fun initNbrIndispoProduct() {
+    private fun initNbrIndispoProduct() {
         nbrUnavailableProducts = 0
         list.forEach {
-            if (it.typeConflict != INVALID_ADVANTAGE && !it.isHeaderView) {
+            if (it.typeConflict.readOnly && !it.isHeaderView) {
                 nbrUnavailableProducts++
             }
         }
@@ -149,7 +153,7 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
 
     fun bind(item: UiConflictCartItem, callbacks: CheckOutConflictCallbacks, nbrIndipoProducts: Int) {
 
-        if (item.typeConflict == INVALID_ADVANTAGE) {
+        if (item.typeConflict.readOnly) {
             quantityReadOnlyView?.apply {
                 text = item.quantity
             }
@@ -171,11 +175,11 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
                 } ?: go()
             }
 
-            isInvalidAdvantage = true
+            isInvalidAdvantage = item.typeConflict == INVALID_ADVANTAGE
             availableProductsView?.show()
             unavailableProductsView?.hide()
         } else {
-            conflictLabel?.text = context.resources.getString(R.string.checkout_conflict_no_stock_header,nbrIndipoProducts.toString())
+            conflictLabel?.text = context.resources.getString(R.string.checkout_conflict_no_stock_header, nbrIndipoProducts.toString())
             quantityReadOnlyView?.apply {
                 text = item.quantity
             }
@@ -247,15 +251,21 @@ class CheckoutConflictHeaderViewHolder(inflater: LayoutInflater, parent: ViewGro
         if (item.typeConflict == INVALID_ADVANTAGE) {
             conflictLabel?.text = androidResources.getString(R.string.checkout_conflict_advantage_header)
             infoLabel?.text = androidResources.getString(R.string.checkout_conflict_advantage_info)
-            deleteAllBtn?.visibility = View.GONE
+        } else if (item.typeConflict == STOCK_CHANGED) {
+            conflictLabel?.text = androidResources.getString(R.string.partial_stock_checkout_title)
+            infoLabel?.text = androidResources.getString(R.string.partial_stock_checkout_message)
+
         } else {
-            conflictLabel?.text = androidResources.getString(R.string.checkout_conflict_no_stock_header,nbrIndipoProducts.toString())
+            conflictLabel?.text = androidResources.getString(R.string.checkout_conflict_no_stock_header, nbrIndipoProducts.toString())
             infoLabel?.text = androidResources.getString(R.string.checkout_conflict_no_stock_info)
-            deleteAllBtn?.apply {
-                visibility = View.VISIBLE
+        }
+        deleteAllBtn?.apply {
+            visibility = if (item.typeConflict.readOnly) View.GONE else View.VISIBLE
+            if (!item.typeConflict.readOnly) {
                 setOnClickListener { callbacks.onDeleteAll() }
             }
         }
+
 
         InfoContainerLabel?.apply {
             visibility = View.VISIBLE

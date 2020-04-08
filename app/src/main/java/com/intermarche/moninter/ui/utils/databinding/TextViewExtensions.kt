@@ -5,6 +5,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
+import android.widget.EditText
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
@@ -13,9 +14,13 @@ import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.setTextUrlSpan
+import com.intermarche.moninter.utils.android.containsHtml
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.getColorCompat
+import timber.log.Timber
 
 
 @BindingAdapter("bold")
@@ -28,26 +33,29 @@ fun setBold(view: TextView, bold: Boolean) {
 fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlural: Boolean?) {
     val stringRes = stringRes ?: 0
     val isPlural = isPlural ?: false
-    if (stringRes == 0) {
-        view.text = ""
+    val text = if (stringRes == 0) {
+        ""
     } else {
         if (args == null) {
             if (isPlural) {
-                view.text = view.context.resources.getQuantityString(stringRes, 0)
+                view.context.resources.getQuantityString(stringRes, 0)
             } else {
-                view.setText(stringRes)
+                view.context.resources.getString(stringRes)
             }
         } else {
             if (isPlural) {
                 val getQuantity: Int = args[0] as Int
-                view.text = view.context.resources.getQuantityString(stringRes, getQuantity, *args)
+                view.context.resources.getQuantityString(stringRes, getQuantity, *args)
 
             } else {
-                view.text = view.context.getString(stringRes, *args)
+                view.context.getString(stringRes, *args)
             }
         }
     }
+
+    if (text.containsHtml()) view.setTextUrlSpan(text) else view.text = text
 }
+
 
 @BindingAdapter("numericText")
 fun setNumericText(view: TextView, number: Number?) {
@@ -67,7 +75,8 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
 
 @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", requireAll = false)
 fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?) {
-    view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom ?: 0)
+    view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom
+            ?: 0)
 }
 
 @BindingAdapter("drawableResourceStart", "drawableTint")
@@ -104,3 +113,17 @@ fun setTextViewFlags(view: TextView, strikeThrough: Boolean) {
 
 @BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))
 class TextViewExtensionsExtensions
+
+@BindingAdapter("wording")
+fun setWordingText(view: TextView, key: String) {
+    val text = WordingServiceImp.getStringByName(key)
+    view.text = text
+}
+
+@BindingAdapter("wordingHint")
+fun setWordingHint(view: EditText, key: String) {
+    val text = WordingServiceImp.getStringByName(key)
+    view.hint = text
+
+}
+

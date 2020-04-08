@@ -105,10 +105,11 @@ open class UiConflictCartHeaderItem(
 }
 
 
-enum class ConflictItemType {
-    NO_STOCK,
-    UNAVAILABLE,
-    INVALID_ADVANTAGE
+enum class ConflictItemType(val readOnly:Boolean) {
+    NO_STOCK(false),
+    UNAVAILABLE(false),
+    INVALID_ADVANTAGE(true),
+    STOCK_CHANGED(true)
 }
 
 

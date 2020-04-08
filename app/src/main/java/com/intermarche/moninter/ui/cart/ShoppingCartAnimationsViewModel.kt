@@ -51,7 +51,7 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
         isChecked.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: androidx.databinding.Observable?, propertyId: Int) {
                 animation.consentChecked = isChecked.get()
-                listener.onJackpotChecked(isChecked.get(), animation.id)
+                listener.onJackpotChecked(isChecked.get(), animation)
             }
 
         })
@@ -109,5 +109,5 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
 interface ShoppingCartAnimationsListener {
     fun onGotoShop(shopId: String)
     fun onGotoUrl(url: String)
-    fun onJackpotChecked(checked: Boolean, animationId: Int)
+    fun onJackpotChecked(checked: Boolean, animation: ShopAnimation)
 }

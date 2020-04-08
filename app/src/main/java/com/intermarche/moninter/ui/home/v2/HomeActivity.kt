@@ -3,13 +3,14 @@ package com.intermarche.moninter.ui.home.v2
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.bumptech.glide.Glide
 import com.criteo.storetailsdk.extras.StoEventCommunicator
 import com.criteo.storetailsdk.extras.StoFormatsListener
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BuildConfig
@@ -29,7 +30,10 @@ import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
 import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
+import com.intermarche.moninter.domain.remoteconfig.Position
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -37,21 +41,25 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isLuckyCartEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureCriteoFlagShipEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.FlagShipBannerClickListener
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiHomeProspectus
@@ -64,6 +72,8 @@ import com.intermarche.moninter.ui.home.view.PendingOrderViewManager
 import com.intermarche.moninter.ui.home.view.ProspectusesViewManager
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
@@ -71,7 +81,11 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.V
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity.Companion.ARG_START_SCAN
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -89,6 +103,7 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
+import com.intermarche.moninter.utils.openRedirectCriteo
 import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -100,7 +115,16 @@ import java.util.Calendar
 import javax.inject.Inject
 
 
-class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener {
+class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener, QuantityPickerDialog.OnDialogInteractionListener, FlagShipBannerClickListener {
+    override fun onFlagShipBannerClick(optionValue: String, stoFormatOptionType: StoFormatOptionType) {
+        openRedirectCriteo(optionValue, stoFormatOptionType)
+    }
+
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
+        viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
+
+    }
+
     override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
         formats?.forEach {
             Timber.e(it.toString())
@@ -153,7 +177,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                            { goTo(LoyaltyActivity.createIntent(this@HomeActivity)) })
     }
 
-    private val disposables = CompositeDisposable()
+    val disposables = CompositeDisposable()
     private val luckyCartDisposable = CompositeDisposable()
     @Inject
     lateinit var viewModel: HomeViewModel
@@ -165,6 +189,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     lateinit var syncAccountInteractor: SyncAccountInteractor
     @Inject
     lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
+    @Inject lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
     private val binding by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
     var isSearchAvailabe = false
@@ -177,6 +202,30 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)
         binding.productUniversesViewModel = productUniversesViewModel
+        binding.flagshipViewModel = if (isFeatureCriteoFlagShipEnabled()) {
+            getViewModel {
+                stoFormatViewModelFactory.supplyFlagship(flagShipProductListener = object : ProductRegularListener {
+                    override fun onShoppingCartClick(model: CellProductModel) {
+                        addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
+                            viewModel.updateItemQuantity(model.product, quantity)
+                            tagManager.sendAddToCartFromShoppingList(model.product)
+                        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))?.show()
+
+                    }
+
+                    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+                        QuantityPickerDialog.show(this@HomeActivity, model.product, viewModel.shoppingCart[model.product.idProduit]?.quantityIncrementCount, offerId = null)
+
+                    }
+
+                    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+                        goTo(ProductDetailsActivity.createIntent(this@HomeActivity, product, FROM_FLAGSHIP))
+                    }
+                }, resources = AndroidResources(this), bannerClickListener = this)
+            }
+        } else {
+            null
+        }
         productUniversesViewModel.listener = object : HomeCategoryClickListener {
             override fun onPromoGalleryClicked(gallery: Gallery) {
                 goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
@@ -275,39 +324,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onResume() {
         super.onResume()
-        if (isCustomisationHomeEnabled()) {
-            var index = 1
-            HomeCustomisation.items.forEach {
-                if (isLuckyCartEnabled() && index == (HomeCustomisation.items.size)) {
-                    rearrangeItemView(R.id.luckyCartBanner, index)
-                    index++
-                }
-                when (it.keyLocal) {
-                    PROSPECTUS -> {
-                        rearrangeItemView(R.id.home_prospectuses, index)
-                    }
-                    RAYONS -> {
-                        rearrangeItemView(R.id.products_categories, index)
-                    }
-                    GALLERIES -> {
-                        rearrangeItemView(R.id.home_galleries, index)
-                    }
-                    SHOPANIMATION -> {
-                        rearrangeItemView(R.id.shop_animations, index)
+        updateItemsPositions()
+        loadEditoRemoteConfig()
 
-                    }
-                    COMMANDES -> {
-                        rearrangeItemView(R.id.home_pending_order_container, index)
-
-                    }
-                    LOYALTY -> {
-                        rearrangeItemView(R.id.home_loyalty_container, index)
-                    }
-
-                }
-                index += 1
-            }
-        }
+        loadHeaderRemoteImage()
 
         StoEventCommunicator.addStoFormatsListener(this)
         tagManager.trackScreenCriteo(StoHomePage)
@@ -349,24 +369,24 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribe({
                                bindStore(it)
 
-                }, {
-                    Timber.e(it)
-                })
+                           }, {
+                               Timber.e(it)
+                           })
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ state ->
-                    when {
-                        state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
-                        state.loading -> prospectusesViewManager.onLoading()
-                        state.error -> prospectusesViewManager.onError()
-                    }
-                },
-                        { error ->
-                            prospectusesViewManager.onError()
-                            exceptionReporter.reportException(error)
-                        })
+                               when {
+                                   state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
+                                   state.loading -> prospectusesViewManager.onLoading()
+                                   state.error -> prospectusesViewManager.onError()
+                               }
+                           },
+                           { error ->
+                               prospectusesViewManager.onError()
+                               exceptionReporter.reportException(error)
+                           })
 
         productUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
             viewModel.homeGalleries.onSuccess(it)
@@ -381,18 +401,18 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ animations ->
-                    if (animations.isEmpty()) {
-                        binding.shopAnimationsViewModel = null
-                        shop_animations.go(true)
-                    } else {
-                        binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
-                        shop_animations.show(true)
+                               if (animations.isEmpty()) {
+                                   binding.shopAnimationsViewModel = null
+                                   shop_animations.go(true)
+                               } else {
+                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
+                                   shop_animations.show(true)
 
-                    }
-                }, {
-                    shop_animations.go(true)
+                               }
+                           }, {
+                               shop_animations.go(true)
 
-                })
+                           })
 
 
         val pendingOrdersMaybe = viewModel.observePendingOrders()
@@ -431,6 +451,125 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         binding.txtUserName.text = welcomeMsg
     }
 
+    private fun loadHeaderRemoteImage() {
+        if (isFeatureHomeHeaderRemoteEnabled()) {
+            disposables += viewModel.loadHomeHeaderImage()
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                                   if (isFeatureHomeHeaderRemoteEnabled()) {
+                                       Glide.with(this@HomeActivity).load(it).into(placeholderParallax)
+                                   }
+                               }, {
+                                   if (isFeatureHomeHeaderRemoteEnabled()) {
+                                       Timber.e(it)
+                                   }
+                               })
+        } else {
+            placeholderParallax.setImageResource(R.drawable.ic_home_background_image)
+        }
+    }
+
+    private fun loadEditoRemoteConfig() {
+        if (isFeatureHomeEditoEnabled()) {
+            disposables += viewModel.loadHomeRemoteItems()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                                   if (isFeatureHomeEditoEnabled()) {
+                                       updateItemsPositions(it)
+                                   }
+                               }, {
+                                   if (isFeatureHomeEditoEnabled()) {
+                                       Timber.e(it, "Could not reach home remote items")
+                                   }
+                               })
+        }
+    }
+
+    private fun updateItemsPositions(homeRowList: List<HomeRemoteRowModel> = listOf()) {
+
+        removeRemoteViews()
+
+        updateLocalItemsPosition()
+
+        rearrangeItemView(id.flagship, 4) // Add Criteo-Flagship in 5th position
+
+        updateRemoteItemsPosition(homeRowList)
+    }
+
+    private fun updateLocalItemsPosition() {
+        if (isCustomisationHomeEnabled()) {
+            var index = 1
+            HomeCustomisation.items.forEach {
+
+                when (it.keyLocal) {
+                    PROSPECTUS -> {
+                        rearrangeItemView(id.home_prospectuses, index)
+                    }
+                    RAYONS -> {
+                        rearrangeItemView(id.products_categories, index)
+                    }
+                    GALLERIES -> {
+                        rearrangeItemView(id.home_galleries, index)
+                    }
+                    SHOPANIMATION -> {
+                        rearrangeItemView(id.shop_animations, index)
+
+                    }
+                    COMMANDES -> {
+                        rearrangeItemView(id.home_pending_order_container, index)
+
+                    }
+                    LOYALTY -> {
+                        rearrangeItemView(id.home_loyalty_container, index)
+                    }
+
+                }
+                index += 1
+            }
+        }
+    }
+
+    private fun updateRemoteItemsPosition(homeRowList: List<HomeRemoteRowModel>) {
+        if (isFeatureHomeEditoEnabled()) {
+            homeRowList.filter {
+                it.position.from == Position.FROM_TOP
+            }.sortedBy { it.position.index }.let { list ->
+                root_scroll?.let { root ->
+                    for (remoteRow in list) {
+                        val index = if (remoteRow.position.index < root.childCount) remoteRow.position.index else root.childCount - 1
+                        root.addView(HomeRemoteContainer(this, remoteRow), index)
+                    }
+                }
+            }
+
+            homeRowList.filter {
+                it.position.from == Position.FROM_BOTTOM
+            }.sortedBy { it.position.index }.reversed().let { list ->
+                root_scroll?.let { root ->
+                    for (remoteRow in list) {
+                        var index = root.childCount - remoteRow.position.index
+                        if (index < 0) index = 0
+                        root.addView(HomeRemoteContainer(this, remoteRow), index)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun removeRemoteViews() {
+        root_scroll?.let { root ->
+            var index = 0
+            while (index < root.childCount) {
+                if (root.getChildAt(index) is HomeRemoteContainer) {
+                    root.removeViewAt(index)
+                } else {
+                    index++
+                }
+            }
+        }
+    }
+
     private fun bindStore(storeStatus: StoreStatus) {
         handleStoreStatus(storeStatus)
         when (storeStatus) {
@@ -457,22 +596,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
     }
 
-    private fun openUrl(url: String) {
-        startActivity(Intent(Intent.ACTION_VIEW).apply {
-            data = Uri.parse(url)
-        })
-    }
-
     private fun checkTgt(storeId: String?) {
         if (isTooGoodToGoEnabled()) {
             storeId?.let { store ->
                 disposables += viewModel.observeTgt(store).subscribe({ tgtgLink ->
                                                                          tgtgContainner.show()
-                                                                         tgtgButton.setOnClickListener { openUrl(BuildConfig.TOO_GOOD_TO_GO_BASE_URL + tgtgLink.tgtgLink) }
-                                                                         tgtgMoreInfo.setOnClickListener { openUrl(BuildConfig.INTERMARCHE_TGTG_LINK) }
+                                                                         tgtgButton.setOnClickListener { openCustomTab(BuildConfig.TOO_GOOD_TO_GO_BASE_URL + tgtgLink.tgtgLink) }
+                                                                         tgtgMoreInfo.setOnClickListener { openCustomTab(BuildConfig.INTERMARCHE_TGTG_LINK) }
 
                                                                      }, { error ->
-                                                                         Timber.e(error)
                                                                          tgtgContainner.go()
                                                                      })
             }
@@ -496,9 +628,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun removeBanner(error: Throwable? = null) {
-        error?.let {
-            Timber.e(it)
-        }
         luckyCartBanner.removeAllViews()
         luckyCartBanner.visibility = View.VISIBLE
     }
@@ -598,6 +727,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             loadBanner()
             checkTgt(pdvId)
         }
+        loadEditoRemoteConfig()
+        loadHeaderRemoteImage()
         swipeRefresh.isRefreshing = false
     }
 }

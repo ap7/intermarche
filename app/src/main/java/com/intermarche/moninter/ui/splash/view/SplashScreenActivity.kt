@@ -11,24 +11,38 @@ import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
+import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.monInterApplication
+import com.intermarche.moninter.utils.rootView
+import com.queue_it.androidsdk.Error
+import com.queue_it.androidsdk.QueueITEngine
+import com.queue_it.androidsdk.QueueITException
+import com.queue_it.androidsdk.QueueListener
+import com.queue_it.androidsdk.QueuePassedInfo
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.splash_screen_layout.*
+import kotlinx.android.synthetic.main.splash_screen_layout.view.*
+import timber.log.Timber
+import java.util.Locale
 import javax.inject.Inject
 
 class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
+
+
     override val onFidClosed: () -> Unit
         get() = {
-            openApplication()
+            if (!isCheckVersionServiceEmitting) {
+                onAppVersionChecked()
+            }
         }
 
-    @Inject lateinit var viewModel: SplashViewModel
-    val batchAlreadyResetPrefKey = "batch_already_reset"
-    lateinit var batchSharedPefs: SharedPreferences
+    private val batchAlreadyResetPrefKey = "batch_already_reset"
+    private lateinit var batchSharedPefs: SharedPreferences
     private val disposables = CompositeDisposable()
 
     companion object {
@@ -46,10 +60,9 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
-        injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
-        disposables += checkApplicationStatus(appAvailableAction = ::openApplication)
+        disposables += checkApplicationStatus(appAvailableAction = ::onAppVersionChecked)
         tagManager.sendAppLaunchTag()
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
@@ -61,40 +74,14 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {
-        OPTIONAL_UPDATE_REQUEST_CODE -> openApplication()
+        OPTIONAL_UPDATE_REQUEST_CODE -> onAppVersionChecked()
         OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
             viewModel.dontShowOnBoardingNextTime()
-            redirectToApp()
+            manageRedirectionWhenNoOnboarding()
         }
         else -> super.onActivityResult(requestCode, resultCode, data)
     }
 
-
-    /* ***************** */
-    /*      Private      */
-    /* ***************** */
-
-    private fun openApplication() {
-        if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
-            return
-        }
-        splash_image.pauseAnimation()
-        if (viewModel.shouldShowOnBoarding()) {
-            goTo(OnboardingActivity.createIntent(this), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
-        } else {
-            redirectToApp()
-        }
-        shouldShowDidomi = true
-    }
-
-    private fun redirectToApp() {
-        if (viewModel.isFreshVisitor) {
-            goTo(WelcomeActivity.createIntent(this))
-        } else {
-            goTo(HomeActivity.createIntent(this))
-        }
-        finish()
-    }
 
     /* *************************** */
     /*  Mandatory Update Delegate  */

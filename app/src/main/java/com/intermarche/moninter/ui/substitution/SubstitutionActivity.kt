@@ -8,12 +8,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SubstitutionActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.substitution.SubstitutionViewModel.GaEventListener
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class SubstitutionActivity : BaseActivity(R.layout.substitution_activity) {
+class SubstitutionActivity : BaseActivity(R.layout.substitution_activity), GaEventListener {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<SubstitutionActivity>()
@@ -36,6 +37,16 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity) {
         showTitle(false)
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.gaEventListener = this
+    }
+
+    override fun onPause() {
+        super.onPause()
+        viewModel.gaEventListener = null
+    }
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.substitution_menu, menu)
         return true
@@ -52,5 +63,12 @@ class SubstitutionActivity : BaseActivity(R.layout.substitution_activity) {
         }
     }
 
-    private fun saveSubstitutionStatus() = viewModel.saveSubstitutionStatus()
+    override fun sendGaEvent() {
+        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_cart_replace_products_deselect_all), eventLabel = tagContext.cartId
+                ?: "")
+    }
+
+    private fun saveSubstitutionStatus() = viewModel.saveSubstitutionStatus {
+        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_cart_unavailable_replace), eventLabel = "${it.first}::${it.second}")
+    }
 }

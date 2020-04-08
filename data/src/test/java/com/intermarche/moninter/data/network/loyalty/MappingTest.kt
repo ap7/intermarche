@@ -28,20 +28,21 @@ class MappingTest {
 
     @Test
     fun should_map_birth_date() {
-        Truth.assertThat(LocalDate.of(2012, 6, 12).toJson()).isEqualTo("2012-06-12")
+        Truth.assertThat(LocalDate.of(2012, 6, 12).toJson(true)).isEqualTo("2012-06-12")
     }
 }
 
-private val loyaltyResponse = LoyaltyResponseJson(loyaltyNumber = "number",
-                                                  visitsInProgress = 1,
-                                                  minVisitsForBonus = 2,
-                                                  currentBonusRate = 3,
-                                                  currentBonus = 4,
-                                                  balance = 5,
-                                                  storeId = "store id",
-                                                  dateTime = "",
-                                                  isResetPeriod = true,
-                                                  resetBalance = 6,
-                                                  resetBalanceMeasuredDate = "",
-                                                  resetEndDate = "",
-                                                  bonusSentence = null)
+private val loyaltyResponse = LoyaltyResponseExtendedJson(loyaltyNumber = "number",
+                                                          visitsInProgress = 1,
+                                                          minVisitsForBonus = 2,
+                                                          currentBonusRate = 3,
+                                                          currentBonus = 4,
+                                                          balance = 5,
+                                                          storeId = "store id",
+                                                          dateTime = "",
+                                                          isResetPeriod = true,
+                                                          resetBalance = 6,
+                                                          resetBalanceMeasuredDate = "",
+                                                          resetEndDate = "",
+                                                          bonusSentence = null,
+                                                          cardStatus = null)

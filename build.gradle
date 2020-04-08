@@ -47,13 +47,15 @@ ext {
     android_lifecycle_version = '2.0.0'
     appauth_version = "0.7.0"
     androidx_version = "1.0.0"
-    batch_version = "1.14.4"
+    batch_version = "1.15.1"
     crashlytics_version = "2.9.4"
     constraint_layout_version = "2.0.0-alpha2"
     dagger_version = "2.11"
     databinding_version = "3.0.1"
     firebase_core_version = "17.2.1"
-    firebase_messaging_version = "20.0.0"
+    firebase_messaging_version = "20.0.1"
+    firebase_config_version = "19.1.1"
+    firebase_storage_version = "19.1.1"
     fresco_version = "0.12.0"
     glide_version = "4.0.0"
     gson_version = "2.8.0"
@@ -94,6 +96,7 @@ ext {
     didomi_version='1.10.11'
     data_dome_version='1.5.2'
     detekt_version = "1.0.1"
+    queue_it_version="2.0.19"
 }
 
 allprojects {

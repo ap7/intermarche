@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -592,7 +591,7 @@ class SubstitutionViewModelTest {
         val expected = listOf(product1.idProduit to true, product2.idProduit to false, product3.idProduit to false, product4.idProduit to true)
 
         //when
-        viewModel.saveSubstitutionStatus()
+        viewModel.saveSubstitutionStatus {}
         //then
 
         verify(shoppingCart, once()).updateSubstitutionStatus(expected)
@@ -605,6 +604,6 @@ class SubstitutionViewModelTest {
     private fun givenCart(items: List<Item>) {
         given(shoppingCart.getItems()).willReturn(items)
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(items))
-     }
+    }
 
 }

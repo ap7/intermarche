@@ -2,11 +2,14 @@ package com.intermarche.moninter.analytics.trackers.adjust
 
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustEvent
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 
 
-class AdjustTagManager(private val configuration: AdjustTagManagerConfig) {
-
+class AdjustTagManager(private val configuration: AdjustTagManagerConfig, val onlinePreferences: OnlinePreferences) {
+    companion object {
+        const val USER_ID_KEY = "user_id"
+    }
 
     fun orderRecap(amount: Double, orderId: String) {
         val orderRecapEvent = AdjustEvent(configuration.orderRecapEventValue)
@@ -48,6 +51,9 @@ class AdjustTagManager(private val configuration: AdjustTagManagerConfig) {
     }
 
     private fun trackEvent(event: AdjustEvent) {
+        onlinePreferences.getAuthProfile()?.accountId?.let {
+            event.addCallbackParameter(USER_ID_KEY, it)
+        }
         if (DidomiFeatureFlipping.adjustEnabled) {
             Adjust.trackEvent(event)
         } else {

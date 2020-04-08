@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.cart
 
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -72,7 +74,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         }
     }
 
-    fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CartType):
+    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CartType):
             FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
         val animationsList: MutableList<ShopAnimation> = mutableListOf()
@@ -98,9 +100,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
         val animations = animationsList.let { list ->
             ShoppingCartAnimationsViewModel(list, object : ShoppingCartAnimationsListener {
-                override fun onJackpotChecked(checked: Boolean, animationId: Int) {
+                override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
                     Timber.e("onJackpotChecked viewModel $checked")
-                    onlinePreferences.saveConsentAnimation(animationId = animationId, accepted = checked)
+                    onlinePreferences.saveConsentAnimation(animationId = animation.id, accepted = checked)
+                    listener?.onJackpotChecked(checked, animation)
                 }
 
                 override fun onGotoShop(shopId: String) {
@@ -150,22 +153,16 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return shoppingCart.getItems(ITM).any { !it.product.isAvailable }
     }
 
-    fun buildFilledSynchronizedItems(): FilledSynchronizedItems {
-        val checkoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems(ITM).filter {
-            !it.product.isAvailable
-        }.map {
-            it.product.idProduit
-        }.toJavaArrayList()
-        )
-        var amount = 0.0
-        shoppingCart.getItems(ITM).filter {
-            !it.product.isAvailable
-        }.map {
-            amount += it.price
-        }
-        return FilledSynchronizedItems(lastSynchronizedDateTime = now(), acceptsSubstitution = true, amount = amount, animations = null, invalid = checkoutConflicts, items = shoppingCart.getItems(ITM).filter {
-            !it.product.isAvailable
-        }.toJavaArrayList(), totalDiscount = null, totalLoyaltyCardBenefit = null)
+    fun buildCheckoutConflicts(): ValidationShoppingCartConflictFoundException {
+        return ValidationShoppingCartConflictFoundException(DeliveryMethods(
+                conflict = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems(ITM).filter {
+                    !it.product.isAvailable
+                }.map {
+                    it.product.idProduit
+                }.toJavaArrayList()
+                )
+
+        ), throwable = Throwable("build chechkout conflicts"), errorBody = null, message = "build chechkout conflicts")
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {
@@ -212,6 +209,13 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun observeStore() = userStoresManager.observeStoreStatus()
 
+    fun getStockChanged(): List<Item> {
+        val productIds = onlinePreferences.getStockChanged()
+        if (productIds.isEmpty()) return emptyList()
+        return productIds.mapNotNull { ean13 ->
+            shoppingCart[ean13]
+        }
+    }
 
     interface Listener : ShoppingCartAnimationsListener
 
@@ -266,6 +270,7 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                     else -> false
                 }
             }
+
 
     fun signOut() = userSession.signOut()
 

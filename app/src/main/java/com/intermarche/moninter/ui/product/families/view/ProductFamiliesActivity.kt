@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.ButterflyViewModelFactory
+import com.intermarche.moninter.ui.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
@@ -65,9 +65,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
 
-    @Inject lateinit var butterflyViewModelFactory: ButterflyViewModelFactory
+    @Inject lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     @Inject lateinit var viewModel: ProductFamiliesViewModel
-
     private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe, tagContext) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
@@ -101,7 +100,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         getViewModel {
-            butterflyViewModelFactory.supply()
+            stoFormatViewModelFactory.supply()
         }
         shelf = intent.extras.getParcelable(ProductFamiliesActivity.ARG_SHELF_CATEGORY)
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)

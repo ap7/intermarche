@@ -2,13 +2,20 @@ package com.intermarche.moninter.app
 
 import android.app.Activity
 import android.app.Application.ActivityLifecycleCallbacks
+import android.content.Intent
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.os.Bundle
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustConfig
 import com.batch.android.Batch
+import com.batch.android.Batch.Messaging
+import com.batch.android.Batch.Messaging.LifecycleListener
+import com.batch.android.Batch.Messaging.LifecycleListener2
 import com.batch.android.BatchActivityLifecycleHelper
+import com.batch.android.BatchInAppMessage
+import com.batch.android.BatchModalContent
 import com.batch.android.Config
 import com.bumptech.glide.request.target.ViewTarget
 import com.crashlytics.android.Crashlytics
@@ -31,6 +38,7 @@ import com.intermarche.moninter.app.Vendors.Lucky_cart
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.di.DaggerComponentInjector
@@ -40,6 +48,7 @@ import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.didomi.sdk.Didomi
@@ -52,30 +61,10 @@ import timber.log.Timber
 import timber.log.Timber.DebugTree
 import javax.inject.Inject
 
-class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
-
-    override fun onActivityPaused(activity: Activity?) {
-
-    }
-
-    override fun onActivityResumed(activity: Activity?) {
-    }
-
-    override fun onActivityStarted(activity: Activity?) {
-        appInitializer.init()
-    }
-
-    override fun onActivityDestroyed(activity: Activity?) {
-    }
-
-    override fun onActivitySaveInstanceState(activity: Activity?, outState: Bundle?) {
-    }
-
-    override fun onActivityStopped(activity: Activity?) {
-    }
-
-    override fun onActivityCreated(activity: Activity?, savedInstanceState: Bundle?) {
-
+class MonInterApplication : BuildTypeApplication() {
+    companion object {
+        const val SHOW_RATING_POPUP = "show_rating_popup"
+        const val RATING_POPUP_TITLE = "notation"
     }
 
     val injector by unsafeLazy { DaggerComponentInjector(this) }
@@ -84,9 +73,9 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
     private lateinit var appInitializer: AppInitializer
 
     val vendors = enumValues<Vendors>()
-
     override fun onCreate() {
         super.onCreate()
+        WordingServiceImp.init(injector)
         Fabric.with(this,
                     Crashlytics.Builder().core(
                             CrashlyticsCore.Builder()
@@ -109,6 +98,9 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
+    }
+
+    fun initApp() {
         appInitializer = AppInitializer()
         if (LocalFeatureFlipping.isDidomiEnabled()) {
             try {
@@ -125,16 +117,38 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
             } catch (e: Exception) {
                 Timber.e("Error while initializing the Didomi SDK ${e.message}")
                 enableVendorsInCaseDidomiOff()
-                registerActivityLifecycleCallbacks(this)
             }
         } else {
             enableVendorsInCaseDidomiOff()
         }
-        registerActivityLifecycleCallbacks(this)
+
     }
 
     private fun initBatch() {
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        Messaging.setLifecycleListener(object : LifecycleListener2 {
+            override fun onBatchMessageShown(p0: String?) {
+            }
+
+            override fun onBatchInAppMessageReady(inApp: BatchInAppMessage): Boolean {
+                if (!LocalFeatureFlipping.isRatingPopupEnabled()) return false
+                val content = inApp.content
+                if (content is BatchModalContent) {
+                    return if (content.title == RATING_POPUP_TITLE) {
+                        LocalBroadcastManager.getInstance(this@MonInterApplication).sendBroadcast(Intent(SHOW_RATING_POPUP))
+                        true
+                    } else {
+                        false
+                    }
+                }
+                return false
+
+            }
+
+            override fun onBatchMessageClosed(p0: String?) {
+            }
+
+        })
         registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
         Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
         if (VERSION.SDK_INT >= VERSION_CODES.M) {
@@ -150,10 +164,11 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         super.onTerminate()
     }
 
-    fun enableVendorsInCaseDidomiOff() {
+    private fun enableVendorsInCaseDidomiOff() {
         appInitializer.criteoSdkManager.initCriteo()
         appInitializer.initAdjust()
         appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
+        appInitializer.adsFactory.optInPartner(LUCKY_CART_GAME, true)
 
     }
 
@@ -168,6 +183,7 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
                 Lucky_cart -> {
                     checkVendorAndInit(it.idDidomi) {
                         appInitializer.adsFactory.optInPartner(LUCKY_CART, true)
+                        appInitializer.adsFactory.optInPartner(LUCKY_CART_GAME, true)
                     }
 
                 }
@@ -243,29 +259,22 @@ class MonInterApplication : BuildTypeApplication(), ActivityLifecycleCallbacks {
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
         @Inject lateinit var adsFactory: AdsFactory
         @Inject lateinit var criteoSdkManager: CriteoSdkManager
-        var isInitialized = false
         var adjustInitialized = false
 
         init {
             injector.appComponent().inject(this)
+            productCategoryRefreshStrategy.refreshProductCategories()
+            registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
+            initDynatrace()
+            tagTasks.init()
+            tagManager.initDataLayer()
+            cartSyncer.initialize()
         }
 
-        fun init() {
-            if (!isInitialized) {
-                productCategoryRefreshStrategy.refreshProductCategories()
-                registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
-                initDynatrace()
-                tagTasks.init()
-                tagManager.initDataLayer()
-                cartSyncer.initialize()
-                isInitialized = true
-            }
-        }
 
         @Suppress("ConstantConditionIf")
         private fun initDynatrace() {
             if (!BuildConfig.DYNATRACE_ENABLED) return
-
             dynatraceEnvConfig?.let {
                 Dynatrace.startup(this@MonInterApplication,
                                   DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)

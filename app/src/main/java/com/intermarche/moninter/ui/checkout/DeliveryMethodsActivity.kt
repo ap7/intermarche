@@ -51,6 +51,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         private const val DELIVERY_METHODS_PARAM = "DELIVERY_METHODS_PARAM"
         private const val CART_SUMMARY_PARAM = "CART_SUMMARY_PARAM"
 
+        const val ACTION_REFRESH_STEP_ONE = "action_refresh_step_one"
+
         fun createIntent(source: Context,
                          deliveryMethods: DeliveryMethods,
                          cartSummary: ShoppingCartSummary) = source.intentFor<DeliveryMethodsActivity>().apply {
@@ -116,8 +118,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onStop() {
+        compositeDisposable.clear()
         super.onStop()
-        compositeDisposable.dispose()
     }
 
     fun clear() {
@@ -171,20 +173,31 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (resultCode == SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE) {
 
-            viewModel.retryStepOne()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe { progress_deleting.show(true) }
-                    .doFinally { progress_deleting.go(true) }
-                    .subscribe({
-                                   val currentPositionViewPager = delivery_methods_viewpager?.currentItem
-                                   setData()
-                                   stayInSamePosition(currentPositionViewPager)
-                               }, {
-                                   Timber.e(it)
-                               })
+            stepOne()
         }
         super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        if (intent?.action == ACTION_REFRESH_STEP_ONE){
+            stepOne()
+        }
+    }
+
+    private fun stepOne() {
+        compositeDisposable += viewModel.retryStepOne()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { progress_deleting.show(true) }
+                .doFinally { progress_deleting.go(true) }
+                .subscribe({
+                    val currentPositionViewPager = delivery_methods_viewpager?.currentItem
+                    setData()
+                    stayInSamePosition(currentPositionViewPager)
+                }, {
+                    Timber.e(it)
+                })
     }
 
     private fun showBenefitExpirationDialog(item: UiTimeSlotItem) {

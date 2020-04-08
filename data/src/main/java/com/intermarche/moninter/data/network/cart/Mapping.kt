@@ -62,13 +62,15 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,
-        amount = detailPaniers?.pdvCartJson?.montantTotalPanier?:totalPrice ?: 0.0,
-        invalid = metaData?.invalid?.toCheckoutConflicts() ?: CheckoutConflicts(ArrayList(), ArrayList(), ArrayList()),
+        amount = detailPaniers?.pdvCartJson?.montantTotalPanier ?: totalPrice ?: 0.0,
+        conflict = metaData?.invalid?.toCheckoutConflicts(),
         animations = animations?.map { it.toShopAnimation() },
         collectors = valorization?.collectors?.map {
             it.toCollector()
         } ?: emptyList(),
+        cartId = this.cartId,
         detailPaniers = detailPaniers?.toDomain())
+
 
 private fun DetailsPaniersJson.toDomain(): DetailsPaniers = DetailsPaniers(markertPlaceCart = markertPlaceCart?.toDomain(), pdvCar = pdvCartJson?.toDomain())
 
@@ -96,8 +98,9 @@ private fun CollectorJson.toCollector(): Collector {
 }
 
 
-private fun CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts.toJavaArrayList(),
-                                                                                               unavailableProducts = unavailableProducts.toJavaArrayList(),
-                                                                                               noStockProducts = noStockProducts.toJavaArrayList())
+internal fun CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts.toJavaArrayList(),
+                                                                                                unavailableProducts = unavailableProducts.toJavaArrayList(),
+                                                                                                noStockProducts = noStockProducts.toJavaArrayList(),
+                                                                                                stockChanged = stockChanged.toJavaArrayList())
 
 private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

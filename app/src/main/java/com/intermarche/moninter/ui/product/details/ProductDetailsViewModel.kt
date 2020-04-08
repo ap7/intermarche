@@ -39,7 +39,6 @@ import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.isNull
-import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -166,7 +165,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onSearchProduct()
         fun onShowStatePopup()
         fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int, offerId: String?)
-        fun onSimilarOfferUpdated()
+        fun onSimilarOfferUpdated(currentOfferId: String?)
         fun onDetailSellerClick(url: String?)
         fun onEcoTaxClick()
         fun onAddToCart(offerId: String?)
@@ -227,7 +226,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private var benefit = product.benefit
-    var hasBenefit: ObservableBoolean = ObservableBoolean(product.hasBenefit)
+    var hasBenefit: ObservableBoolean = ObservableBoolean(false)
     val benefitUi: ObservableField<UiBenefit> = ObservableField()
     val benefitCondition: ObservableField<String> = ObservableField()
     fun getBenefitUi() = benefit?.toUiBenefit(resources, Locale.getDefault(), currency)
@@ -334,7 +333,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             updateQuantity(shoppingCart[product.idProduit, it])
         }
         updateSimilarOfferViewModels()
-        listener?.onSimilarOfferUpdated()
+        listener?.onSimilarOfferUpdated(currentOfferId)
 
     }
 
@@ -456,6 +455,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         benefit = product.benefit
         price.set(product.decoratePrice(resources, Locale.getDefault()))
         benefitUi.set(getBenefitUi())
+        hasBenefit.set(benefit != null)
         benefitCondition.set(getBenefitConditions())
     }
 
@@ -502,7 +502,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
                                            resources = resources,
                                            isEditable = false,
-                                           isProductHeterogeneous = true,
+                                           readOnly = true,
                                            expandedViews = mutableSetOf(),
                                            listener = object : FavouriteProductsViewModel.BaseProductsListListener {
                                                override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {

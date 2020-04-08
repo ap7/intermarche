@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.cart
 
+import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
+import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson
@@ -96,7 +98,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
 
     override fun retryStep1withBlockingCall(): Single<DeliveryMethods> {
-        return forceSyncBlocking(false)
+        return forceSyncBlocking()
                 .flatMap {
                     storeManager.getStoreOrError()
                             .flatMap { store ->
@@ -104,6 +106,13 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                             }
                 }.map {
                     it.toCheckoutMethods()
+                }.doOnError { t ->
+                    if (t is ValidationShoppingCartConflictFoundException) {
+                        t.deliveryMethods?.shoppingCart?.let {
+                            cartRepository.setSnapshotAfterSync(emptyList(), it, true)
+
+                        }
+                    }
                 }
     }
     /* *********************************************
@@ -124,18 +133,27 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
                     synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
+                            .map { it.toSynchronizedItems() }
+                            .onErrorResumeNext { throwable ->
+                                if (throwable is ShoppingCartConflictFoundException) {
+                                    throwable.synchronizedItems.conflict?.stockChanged?.let {
+                                        onlinePreferences.saveStockChanged(it)
+                                    }
+                                    return@onErrorResumeNext Single.just(throwable.synchronizedItems)
+                                } else {
+                                    Single.error(throwable)
+                                }
+                            }
                             .doOnSuccess {
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
-                                        synchronizedItems = it.toSynchronizedItems(),
+                                        synchronizedItems = it,
                                         isUserConnected = isUserConnected,
                                         cartId = it.cartId
-                                        )
+                                )
                             }
                 }
-                .map {
-                    it.toSynchronizedItems()
-                }
+
     }
 
     private fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync> {
@@ -151,19 +169,26 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
                     synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
+                            .map { it.toSynchronizedItems() }
+                            .onErrorResumeNext {
+                                if (it is ShoppingCartConflictFoundException) {
+                                    return@onErrorResumeNext Single.just(it.synchronizedItems)
+                                } else {
+                                    Single.error(it)
+                                }
+                            }
                             .map {
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
-                                        synchronizedItems = it.toSynchronizedItems(),
+                                        synchronizedItems = it,
                                         isUserConnected = isUserConnected,
                                         cartId = it.cartId)
                                 it
                             }
                 }
-                .map { it.toSynchronizedItems() }
     }
 
-    private fun forceSyncBlocking(valorisationNeeded: Boolean): Single<ShoppingCartJson> {
+    private fun forceSyncBlocking(): Single<ShoppingCartJson> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
         return cartRepository.getElementsForSync(isUserConnected)
                 .flatMap {
@@ -171,7 +196,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                             .toSingleDefault(it)
                 }
                 .flatMap { (cartSnapshot, events) ->
-                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
+                    synchronizeAndWriteRepository(cartSnapshot, events, false, isUserConnected)
                             .map {
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,

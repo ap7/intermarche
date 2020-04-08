@@ -14,10 +14,9 @@
         <item android:id="@+id/feature_ga"
             android:checkable="true"
             android:title="@string/feature_flipping_google_analytics" />
-        <item
-            android:id="@+id/feature_didomi"
+        <item android:id="@+id/feature_didomi"
             android:checkable="true"
-            android:title="@string/feature_flipping_didomi"/>
+            android:title="@string/feature_flipping_didomi" />
     </group>
     <group android:id="@+id/env_group">
         <item android:id="@+id/env_int"
@@ -69,25 +68,66 @@
         <item android:id="@+id/feature_lucky_cart"
             android:checkable="true"
             android:title="@string/feature_lucky_cart" />
+        <item android:id="@+id/feature_lucky_cart_game"
+            android:checkable="true"
+            android:title="@string/feature_lucky_cart_game" />
         <item android:id="@+id/feature_flash_sale"
             android:checkable="true"
             android:title="@string/feature_flash_sale" />
-		<item
-			android:id="@+id/feature_data_dome"
-			android:checkable="true"
-			android:title="@string/feature_data_dome"/>
-		<item
-			android:id="@+id/feature_data_dome_user_agent"
-			android:checkable="true"
-			android:title="@string/feature_data_dome_user_agent"/>
-		<item
-			android:id="@+id/feature_too_good_to_go"
-			android:checkable="true"
-			android:title="@string/feature_too_good_to_go"/>
+        <item android:id="@+id/feature_data_dome"
+            android:checkable="true"
+            android:title="@string/feature_data_dome" />
+        <item android:id="@+id/feature_data_dome_user_agent"
+            android:checkable="true"
+            android:title="@string/feature_data_dome_user_agent" />
+        <item android:id="@+id/feature_too_good_to_go"
+            android:checkable="true"
+            android:title="@string/feature_too_good_to_go" />
 
-		<item
-			android:id="@+id/feature_criteo_sdk"
+        <item android:id="@+id/feature_criteo_butterfly"
+            android:checkable="true"
+            android:title="@string/feature_criteo_butterfly" />
+        <item android:id="@+id/feature_criteo_flagShip"
+            android:checkable="true"
+            android:title="@string/feature_criteo_flagship" />
+
+        <item android:id="@+id/feature_tgtg_remote"
+            android:checkable="true"
+            android:title="@string/feature_tgtg_remote" />
+
+        <item android:id="@+id/feature_ls_card"
+            android:checkable="true"
+            android:title="@string/feature_ls_card" />
+
+        <item android:id="@+id/feature_itm_migration"
+            android:checkable="true"
+            android:title="@string/feature_itm_connect_migration" />
+
+        <item android:id="@+id/feature_home_edito"
+            android:checkable="true"
+            android:title="@string/feature_home_edito_remote" />
+
+        <item android:id="@+id/feature_home_header_remote"
+            android:checkable="true"
+            android:title="@string/feature_home_header_remote" />
+
+        <item android:id="@+id/feature_rating_popup"
+            android:checkable="true"
+            android:title="@string/feature_rating_popup" />
+
+		<item android:id="@+id/feature_notification_center"
 			android:checkable="true"
-			android:title="@string/criteo_sdk" />
-	</group>
+			android:title="@string/feature_notification_center" />
+
+        <item android:id="@+id/feature_unavailable_slot"
+            android:checkable="true"
+            android:title="@string/feature_unavailable_slot" />
+
+        <item android:id="@+id/feature_zoom_image_product"
+            android:checkable="true"
+            android:title="@string/feature_zoom_image_product" />
+        <item android:id="@+id/feature_queue_it"
+            android:checkable="true"
+            android:title="@string/feature_queue_it" />
+    </group>
 </menu>

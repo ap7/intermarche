@@ -15,6 +15,7 @@ import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
@@ -64,12 +65,15 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
+import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
+import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
@@ -84,14 +88,18 @@ import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
+import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.system.UriToIntentMapper
+import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
@@ -101,7 +109,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
-import com.intermarche.moninter.ui.ButterflyViewModelFactory
+import com.intermarche.moninter.ui.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
@@ -134,6 +142,7 @@ import com.intermarche.moninter.ui.favourite.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
+import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
@@ -328,8 +337,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences)
     }
 
     @Provides
@@ -384,8 +393,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideButterflyViewModelFactory(shoppingCart: ShoppingCart,
-                                         storesManager: UserStoresManager, productSearchRepository: ProductSearchRepository): ButterflyViewModelFactory {
-        return ButterflyViewModelFactory(shoppingCart, storesManager, productSearchRepository)
+                                         storesManager: UserStoresManager, productSearchRepository: ProductSearchRepository): StoFormatViewModelFactory {
+        return StoFormatViewModelFactory(shoppingCart, storesManager, productSearchRepository)
     }
 
     @Provides
@@ -435,6 +444,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
+    @Singleton
     fun provideSplashViewModel(appVersionManager: AppVersionManager,
                                localStoreRepository: UserLocalStoreRepository,
                                userSession: UserSession,
@@ -609,8 +619,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor)
+    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession): LoyaltyViewModelFactory {
+        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession)
     }
 
 
@@ -739,7 +749,10 @@ class AppModule(private val application: Application) {
                              androidResources: AndroidResources,
                              userLocalStoreRepo: UserLocalStoreRepository,
                              TGTGRepository: TGTGRepository,
-                             adsFactory: AdsFactory): HomeViewModel {
+                             adsFactory: AdsFactory,
+                             tagContext: TagContext,
+                             remoteHomeRowRepo: RemoteHomeRowRepo,
+                             remoteAssetsRepo: RemoteAssetsRepo): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
@@ -755,7 +768,10 @@ class AppModule(private val application: Application) {
                              androidResources = androidResources,
                              userLocalStoreRepository = userLocalStoreRepo,
                              tgtgRepository = TGTGRepository,
-                             adsFactory = adsFactory)
+                             adsFactory = adsFactory,
+                             tagContext = tagContext,
+                             remoteHomeRowRepo = remoteHomeRowRepo,
+                             remoteAssetsRepo = remoteAssetsRepo)
     }
 
     @Provides
@@ -764,6 +780,10 @@ class AppModule(private val application: Application) {
         return AdsFactory().apply {
             if (LocalFeatureFlipping.isLuckyCartEnabled()) {
                 addPartner(LUCKY_CART, luckyCartRepository)
+            }
+
+            if (LocalFeatureFlipping.isLuckyCartGameEnabled()) {
+                addPartner(LUCKY_CART_GAME, luckyCartRepository)
             }
         }
     }
@@ -774,8 +794,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences): SignOutViewModelFactory {
-        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences)
+    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences): SignOutViewModelFactory {
+        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences)
     }
 
     @Provides
@@ -799,5 +819,37 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideStoRetrieverInterface(shoppingCart: ShoppingCart, getProductDetailsInteractor: GetProductDetailsInteractor): StoRetrieverInterface {
         return StoRetrieverInterfaceImp(shoppingCart, getProductDetailsInteractor)
+    }
+
+    @Provides
+    @Singleton
+    fun provideNotificationCenterViewModelFactory(notificationRepository: NotificationRepository, context: Application, notificationManager: MobileNotificationsManager): NotificationCenterViewModelFactory {
+        return NotificationCenterViewModelFactory(notificationRepository, context.resources, notificationManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUriToIntentMapperFactory(userStoresManager: UserStoresManager,
+                                        shopRepository: ShopRepository,
+                                        prospectusRepository: ProspectusRepository,
+                                        userSession: UserSession,
+                                        getProductDetailsInteractor: GetProductDetailsInteractor,
+                                        syncer: ShoppingCartSyncer,
+                                        productCategoryRepository: ProductCategoryRepository,
+                                        favouriteListsRepository: FavouriteListsRepository,
+                                        userProfile: UserProfile,
+                                        notificationsManager: MobileNotificationsManager,
+                                        tagManager: TagManager): UriToIntentMapperFactory {
+        return UriToIntentMapperFactory(userStoresManager,
+                                        shopRepository,
+                                        prospectusRepository,
+                                        userSession,
+                                        getProductDetailsInteractor,
+                                        syncer,
+                                        productCategoryRepository,
+                                        favouriteListsRepository,
+                                        userProfile,
+                                        notificationsManager,
+                                        tagManager)
     }
 }

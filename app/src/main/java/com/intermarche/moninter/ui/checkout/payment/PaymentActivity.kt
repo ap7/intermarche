@@ -3,13 +3,14 @@ package com.intermarche.moninter.ui.checkout.payment
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+import android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
 import android.os.Bundle
 import android.view.Menu
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
-import com.intermarche.moninter.data.network.CheckoutConflictFoundException
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -18,16 +19,16 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
+import com.intermarche.moninter.domain.loyalty.OrderErrors
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.AlertDialogHelper
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
@@ -156,9 +157,16 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun validate() {
         if (!paymentViewModel.validate()) return
         if (isPaymentValid()) {
+            tagGaPayementEvent()
             if (viewModel.isOnlinePayment()) placeOrderWithPayment()
             else placeOrder()
         }
+    }
+
+    private fun tagGaPayementEvent() {
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_loyalty_used), eventLabel = paymentViewModel.cashback.validatedAmount.value.toString())
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_voucher_used), eventLabel = paymentViewModel.coupons.validatedAmount.value.toString())
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_discount_code_used), eventLabel = paymentViewModel.discount.validatedAmount.value.toString())
     }
 
     private fun placeOrder() {
@@ -180,22 +188,56 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
 
     private fun handleError(throwable: Throwable) {
-        if (throwable is CheckoutConflictFoundException) {
-            dialog = showAlertDialog {
-                setTitle(R.string.checkout_conflict_dialog_tunel2_title)
-                setMessage(R.string.checkout_conflict_dialog_tunel2_msg)
-                setPositiveButton(R.string.checkout_conflict_dialog_tunel2_cta) { dialog, _ ->
-                    dialog.dismiss()
-                    leaveFlow(LEAVE_FLOW_RESULT_CODE)
-                }
-            }
-        } else {
-            val message = throwable.toCommonErrorStringRes()
-            displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                            messageResId = message,
-                            duration = Snackbar.LENGTH_SHORT)
-        }
 
+        when(throwable){
+            is OrderErrors.UnavailableProductException -> {
+                handleUnavailableProducts()
+            }
+
+            is OrderErrors.UnavailableTimeSlotException -> {
+                handleUnavailableTimeSlot()
+            }
+
+            else -> {
+                handleCommonError(throwable)
+            }
+        }
+    }
+
+    private fun handleCommonError(throwable: Throwable) {
+        val message = throwable.toCommonErrorStringRes(true)
+        displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
+                messageResId = message,
+                duration = Snackbar.LENGTH_SHORT)
+    }
+
+    private fun handleUnavailableTimeSlot() {
+        dialog = showAlertDialog {
+            setTitle(R.string.payment_slot_error_dialog_title)
+            setMessage(R.string.payment_slot_error_dialog_msg)
+            setPositiveButton(R.string.payment_slot_error_dialog_positive) { dialog, _ ->
+                dialog.dismiss()
+                goTo(Intent(this@PaymentActivity, DeliveryMethodsActivity::class.java).apply {
+                    addFlags(FLAG_ACTIVITY_CLEAR_TOP)
+                    addFlags(FLAG_ACTIVITY_SINGLE_TOP)
+                    action = DeliveryMethodsActivity.ACTION_REFRESH_STEP_ONE
+                })
+            }.setNegativeButton(R.string.payment_slot_error_dialog_negative) { dialog, _ ->
+                dialog.dismiss()
+                leaveFlow(LEAVE_FLOW_RESULT_CODE)
+            }
+        }
+    }
+
+    private fun handleUnavailableProducts() {
+        dialog = showAlertDialog {
+            setTitle(R.string.checkout_conflict_dialog_tunel2_title)
+            setMessage(R.string.checkout_conflict_dialog_tunel2_msg)
+            setPositiveButton(R.string.checkout_conflict_dialog_tunel2_cta) { dialog, _ ->
+                dialog.dismiss()
+                leaveFlow(LEAVE_FLOW_RESULT_CODE)
+            }
+        }
     }
 
 

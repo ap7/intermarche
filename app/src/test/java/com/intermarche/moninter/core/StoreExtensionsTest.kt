@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.ui.store.getLatestTimeSlot
@@ -344,10 +345,10 @@ class StoreExtensionsTest {
     }
 
     @Test
-    fun computeStateTest(){
+    fun computeStateTest() {
 
-        val store = data.domain.store.copy (
-            openingDays = listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00))))
+        val store = data.domain.store.copy(
+                openingDays = listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00))))
         )
 
         //Tuesday, January 28, 2020 1:00:00 AM GMT+01:00

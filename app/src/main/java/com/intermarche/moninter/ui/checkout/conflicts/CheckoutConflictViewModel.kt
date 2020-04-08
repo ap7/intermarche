@@ -8,12 +8,16 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ConflictItemType
+import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
+import com.intermarche.moninter.ui.cart.ConflictItemType.NO_STOCK
+import com.intermarche.moninter.ui.cart.ConflictItemType.STOCK_CHANGED
+import com.intermarche.moninter.ui.cart.ConflictItemType.UNAVAILABLE
 import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.cart.toUiConflictCartItem
@@ -32,7 +36,7 @@ import java.util.Locale
 class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
                                 private val androidResources: AndroidResources,
                                 private val locale: Locale = Locale.getDefault(),
-                                private val filledSynchronizedItems: FilledSynchronizedItems,
+                                private val deliveryMethods: DeliveryMethods,
                                 private val footerCartView: FooterCartView,
                                 userSession: UserSession,
                                 tagContext: TagContext
@@ -47,14 +51,14 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         unavailableProductsList.value = ArrayList()
     }
 
-    var shouldFinishActivityListener: shouldFinishActivityListener? = null
+    var shouldFinishActivityListener: ShouldFinishActivityListener? = null
 
     fun updateData() {
         compositeDisposable.clear()
         compositeDisposable += shoppingCart.observeItems(ITM)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::onSuccess, ::handleError)
+                .subscribe({ onSuccess() }, ::handleError)
     }
 
     override fun onCleared() {
@@ -62,48 +66,23 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         super.onCleared()
     }
 
-    private fun onSuccess(products: Collection<Item>) {
+    private fun onSuccess() {
         /*
       Add section header if list of invalidAdvantagesProducts not emty
        */
         unavailableProductsList.value?.clear()
         val productsList = ArrayList<UiConflictCartHeaderItem>()
 
-        if (!filledSynchronizedItems.invalid.invalidAdvantagesProducts.isNullOrEmpty()) {
-            productsList.add(UiConflictCartHeaderItem(ConflictItemType.INVALID_ADVANTAGE, true))
-            filledSynchronizedItems.invalid.invalidAdvantagesProducts.forEach {
-                shoppingCart.get(it)?.let {
-                    productsList.add(it.toUiConflictCartItem(ConflictItemType.INVALID_ADVANTAGE, false, locale, currency, androidResources))
-                }
-            }
-        }
+        setListProducts(INVALID_ADVANTAGE, productsList, deliveryMethods.conflict?.invalidAdvantagesProducts)
+        setListProducts(NO_STOCK,productsList,deliveryMethods.conflict?.noStockProducts)
+        setListProducts(UNAVAILABLE,productsList,deliveryMethods.conflict?.unavailableProducts)
+        setListProducts(STOCK_CHANGED,productsList,deliveryMethods.conflict?.stockChanged)
 
-        /*
-          Add section header if list of NO_STOCK or UNAVAILABLE not emty
-         */
-        if (!filledSynchronizedItems.invalid.noStockProducts.isNullOrEmpty() ||
-                !filledSynchronizedItems.invalid.unavailableProducts.isNullOrEmpty()) {
-            productsList.add(UiConflictCartHeaderItem(ConflictItemType.NO_STOCK, true))
-        }
-
-
-        filledSynchronizedItems.invalid.noStockProducts.forEach {
-            shoppingCart.get(it)?.let {
-                productsList.add(it.toUiConflictCartItem(ConflictItemType.NO_STOCK, false, locale, currency, androidResources))
-            }
-        }
-        filledSynchronizedItems.invalid.unavailableProducts.forEach {
-            shoppingCart.get(it)?.let {
-                productsList.add(it.toUiConflictCartItem(ConflictItemType.UNAVAILABLE, false, locale, currency, androidResources))
-            }
-        }
         if (productsList.none { it is UiConflictCartItem }) {
             shouldFinishActivityListener?.onShouldFinishActivity()
         } else {
-            unavailableProductsList.let {
-                it.value = productsList
-            }
-            val shoppingCartSummary = ShoppingCartSummary(filledSynchronizedItems.amount, shoppingCart.countUniqueItm)
+            unavailableProductsList.value = productsList
+            val shoppingCartSummary = ShoppingCartSummary(shoppingCart.totalPriceItm, shoppingCart.countUniqueItm)
             val uiCartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
             val totalPriceFormatted = PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm, round = true)
             footerCartView.update(totalPriceFormatted, uiCartFooter.itemCountLabel)
@@ -116,6 +95,35 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         Timber.e(t)
     }
 
+    private fun setListProducts(conflictItemType: ConflictItemType, productList: ArrayList<UiConflictCartHeaderItem>, conflictEan13List: List<String>?) {
+        val uiConflictCartItemList = mutableListOf<UiConflictCartItem>()
+        conflictEan13List?.forEach {
+            shoppingCart[it]?.let {
+                uiConflictCartItemList.add(it.toUiConflictCartItem(type = conflictItemType, isHeader = false, locale = locale, currency = currency, resources = androidResources))
+            }
+        }
+        if (uiConflictCartItemList.isEmpty()) return
+        if (conflictItemType == INVALID_ADVANTAGE || conflictItemType == STOCK_CHANGED) {
+            productList.add(UiConflictCartHeaderItem(conflictItemType, true))
+        } else {
+            if (productList.firstOrNull { it.isHeaderView && it.typeConflict == NO_STOCK } == null) {
+                productList.add(UiConflictCartHeaderItem(NO_STOCK, true))
+            }
+        }
+        productList.addAll(uiConflictCartItemList)
+
+    }
+
+    fun getRedirectionOnActionButton(): RedirectionOnAction {
+        return deliveryMethods.conflict?.let {
+            if (it.invalidAdvantagesProducts.isNotEmpty() && it.noStockProducts.isEmpty() && it.unavailableProducts.isEmpty()) {
+                return ToDeliveryMethods(deliveryMethods)
+            } else {
+                ToShoppingCart()
+            }
+        } ?: Undefined()
+    }
+
     fun deleteUnavailableItems(): List<Pair<Product, Int>> {
         val unavailable = shoppingCart.getItems().filter { !it.product.isAvailable }
         val undoRemove = unavailable
@@ -126,7 +134,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
         return undoRemove
     }
 
-    fun deleteListItems(items: List<ShoppingCart.Item>) {
+    private fun deleteListItems(items: List<Item>) {
         shoppingCart.delete(items)
     }
 
@@ -138,7 +146,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
 
 }
 
-interface shouldFinishActivityListener {
+interface ShouldFinishActivityListener {
     fun onShouldFinishActivity()
 }
 
@@ -151,14 +159,20 @@ class CheckoutConflictViewModelFactory(private val shoppingCart: ShoppingCart,
                                        private val userSession: UserSession,
                                        private val locale: Locale = Locale.getDefault()) {
 
-    fun supply(filledSynchronizedItems: FilledSynchronizedItems, footerCartView: FooterCartView, tagContext: TagContext) = CheckoutConflictViewModel(
+    fun supply(deliveryMethods: DeliveryMethods, footerCartView: FooterCartView, tagContext: TagContext) = CheckoutConflictViewModel(
             shoppingCart = shoppingCart,
             androidResources = resources,
             locale = locale,
             footerCartView = footerCartView,
-            filledSynchronizedItems = filledSynchronizedItems,
+            deliveryMethods = deliveryMethods,
             userSession = userSession,
             tagContext = tagContext
     )
 }
+
+sealed class RedirectionOnAction()
+class ToDeliveryMethods(val deliveryMethods: DeliveryMethods) : RedirectionOnAction()
+class ToShoppingCart() : RedirectionOnAction()
+class Undefined() : RedirectionOnAction()
+
 

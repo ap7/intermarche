@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<androidx.viewpager.widget.ViewPager
+		android:id="@+id/product_image_pager"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
+		android:layout_marginStart="@dimen/value_8dp"
+		android:layout_marginTop="@dimen/value_8dp"
+		android:layout_marginEnd="@dimen/value_8dp"
+		android:layout_marginBottom="@dimen/value_32dp"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent" />
+
+	<com.pixelcan.inkpageindicator.InkPageIndicator
+		android:id="@+id/product_image_pager_indicator"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		app:ipi_currentPageIndicatorColor="@color/selected_page_indicator"
+		app:ipi_pageIndicatorColor="@color/page_indicator"
+		app:layout_constraintTop_toBottomOf="@id/product_image_pager"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"/>
+
+	<ImageButton
+		android:id="@+id/close_button"
+		style="@style/AppTheme.Button.Borderless"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:paddingEnd="@dimen/value_16dp"
+		android:paddingTop="@dimen/value_16dp"
+		android:contentDescription="@string/close_dialog_content_desc"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		android:src="@drawable/ic_close"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

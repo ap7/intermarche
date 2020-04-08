@@ -112,8 +112,6 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
 
 
-    val shouldLoggoutBehaviorSubject: BehaviorSubject<Boolean> = syncer.needReLoggingNeed
-
     val countUniqueItm: Int
         get() = filterItems(includeNoStock = false, cartType = ITM).size
     val countUniqueMkp: Int
@@ -252,9 +250,6 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun syncCart() {
         if (syncer.valorizationNeeded.value)
             syncForCheckout().subscribe({}, {
-                if (it is NeedReLoggingException) {
-                    shouldLoggoutBehaviorSubject.onNext(true)
-                }
                 Timber.e(it)
             })
         else syncer.notifyChange()
@@ -310,19 +305,16 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun retryStepOne(itemsToDelet: List<Item> = emptyList()): Single<DeliveryMethods> {
         val products = itemsToDelet.map { it.product }.distinctBy { it.idProduit }
-        if (products.size == getItems(ITM).size) {
-            return shoppingCartRepository.deleteListOfProductsToCart(products)
-                    .toSingleDefault(true)
-                    .flatMap {
-                        return@flatMap Single.error<DeliveryMethods>(EmptyShoppingCartException())
-                    }
-        } else {
-            return shoppingCartRepository.deleteListOfProductsToCart(products)
-                    .toSingleDefault(true)
-                    .flatMap {
+        return shoppingCartRepository.deleteListOfProductsToCart(products)
+                .toSingleDefault(true)
+                .flatMap {
+                    if (products.size == getItems(ITM).size) {
+                        Single.error<DeliveryMethods>(EmptyShoppingCartException())
+                    } else {
                         syncer.retryStep1withBlockingCall()
+
                     }
-        }
+                }
     }
 
     operator fun get(ean13: String): Item? = shoppingCartRepository[ean13]

@@ -14,20 +14,29 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
+        android:gravity="center"
 		android:background="@color/white"
         android:padding="@dimen/value_24dp">
 
-        <TextView
-            drawableTopRes="@{model.imageRes}"
-            textRes="@{model.titleRes}"
-            android:layout_width="match_parent"
+        <FrameLayout android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_16dp"
-            android:drawablePadding="@dimen/value_24dp"
-            android:textAlignment="center"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            tools:drawableTop="@drawable/img_warning_connect"
-            tools:text="État vide : pas de données"/>
+            android:orientation="vertical"
+            android:layout_weight="0.3">
+
+
+            <TextView drawableTopRes="@{model.imageRes}"
+                textRes="@{model.titleRes}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_gravity="center"
+                android:textAlignment="center"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:drawablePadding="@dimen/value_16dp"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                tools:drawableTop="@drawable/img_warning_connect"
+                tools:text="État vide : pas de données" />
+        </FrameLayout>
 
         <TextView
             textArgs="@{model.infoArgs}"
@@ -35,7 +44,9 @@
             visible="@{model.infoRes != null}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
+            android:gravity="center"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            android:layout_weight="0.3"
             android:textAlignment="center"
             tools:text="Il n'y a pas de données pour le moment."/>
 
@@ -43,6 +54,8 @@
             autobind="@{model.actions}"
             visible="{!model.actions.isEmpty()}"
             android:layout_width="match_parent"
+            android:gravity="center"
+            android:layout_weight="0.3"
             android:layout_height="wrap_content"
             android:orientation="vertical"/>
 

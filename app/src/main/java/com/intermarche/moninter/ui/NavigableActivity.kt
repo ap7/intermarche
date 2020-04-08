@@ -1,6 +1,9 @@
 package com.intermarche.moninter.ui
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.FrameLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.drawerlayout.widget.DrawerLayout
@@ -11,15 +14,15 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
+import com.intermarche.moninter.domain.notification.NotificationRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListEnabled
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureNotificationCenterEnabled
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.findById
-import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.inflate
-import com.intermarche.moninter.utils.tint
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import javax.inject.Inject
 
 
 abstract class NavigableActivity(private val layoutId: Int,
@@ -31,9 +34,12 @@ abstract class NavigableActivity(private val layoutId: Int,
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
     protected val navigationDrawerContentView by unsafeLazy { drawerLayout.findById<FrameLayout>(R.id.navigation_drawer_content) }
+    @Inject lateinit var notificationRepository: NotificationRepository
+    val notifDisposable = CompositeDisposable()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
         if (layoutId > 0) {
             if (useNavigableCoordinatorLayout) {
                 inflate(R.layout.navigable_coordinator_layout, findViewById(R.id.nav_bar_view_container), true)
@@ -46,10 +52,45 @@ abstract class NavigableActivity(private val layoutId: Int,
                 .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
         initBottomBar()
+
+    }
+
+    private fun notificationStatus() {
+        if (isFeatureNotificationCenterEnabled()) {
+            notifDisposable += notificationRepository.fetchNotifications().subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread()).subscribe({
+                                                                                                                                                               checkAvailableNotificaitons()
+                                                                                                                                                           }, {
+                                                                                                                                                               checkAvailableNotificaitons()
+                                                                                                                                                           })
+        }
+    }
+
+    private fun checkAvailableNotificaitons() {
+        val availableNotifications = notificationRepository.getAvailableNotifications()
+        bottomNavigationTab.getTabAt(bottomNavigationTab.tabCount - 1)?.let {tab ->
+
+            availableNotifications.firstOrNull{it.isUnread}?.let {
+                tab.setIcon(R.drawable.ic_account_notification)
+            } ?:
+            if (tab.isSelected) {
+                tab.setIcon(R.drawable.ic_account)
+                tab.decorateWithSelectedDrawable()
+            } else {
+                tab.setIcon(R.drawable.ic_account)
+                tab.decorateWithUnselectedDrawable()
+            }
+        }
+    }
+
+    override fun onPause() {
+        notifDisposable.clear()
+        super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
+        checkAvailableNotificaitons()
+        notificationStatus()
         bottomNavigationTab.selectTabView(type)
     }
 
@@ -133,11 +174,15 @@ abstract class NavigableActivity(private val layoutId: Int,
             override fun onAdClicked(clickAction: AdClickAction) {
                 when (clickAction.type) {
                     AdClickAction.TYPE_BOUTIQUES -> {
-                        goTo(ShopActivity.createIntent(this@NavigableActivity, clickAction.ref, clickAction.src))
+                        clickAction.ref?.let { ref ->
+                            goTo(ShopActivity.createIntent(this@NavigableActivity, ref, clickAction.src))
+                        }
                     }
                 }
             }
         })
     }
+
+
 
 }

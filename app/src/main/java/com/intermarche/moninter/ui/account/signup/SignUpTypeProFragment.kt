@@ -162,4 +162,7 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
         alertDialog?.dismiss()
     }
 
+    override fun sendScreenTag() {
+        super.sendScreenTag()
+    }
 }

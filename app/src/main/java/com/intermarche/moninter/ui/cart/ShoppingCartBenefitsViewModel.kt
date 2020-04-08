@@ -36,5 +36,5 @@ class ShoppingCartBenefitsViewModel(benefitsCumulated: List<BenefitItemView>, ov
     }
 
     fun getAvailableLayoutManager(context: Context) = if (benefitsCumulated.count() == 2) GridLayoutManager(context, 2, RecyclerView.VERTICAL, false)
-    else LinearLayoutManager(context, LinearLayout.HORIZONTAL, false)
+    else LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
 }

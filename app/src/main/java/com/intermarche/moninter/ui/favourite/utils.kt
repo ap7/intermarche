@@ -16,5 +16,5 @@ fun displayConfirmationSnackBar(context: Context, listItem: ListItemViewModel) {
 }
 
 private fun launchListDetailsActivity(context: Context, listItem: ListItemViewModel) {
-    (context as? Activity)?.goTo(FavouriteShoppingListDetailsActivity.createIntent(context, listItem.listId, listItem.name))
+    (context as? Activity)?.goTo(FavouriteShoppingListDetailsActivity.createIntent(context, listItem.listId, listItem.name, listSize = listItem.item.nbProduct))
 }

@@ -1,0 +1,16 @@
+package com.intermarche.moninter.ui.product.details
+
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
+
+class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager, isClickable: Boolean) : FragmentPagerAdapter(fragmentManager) {
+
+    val images = imageUrls?.let {
+        it.map { imageUrl -> ProductDetailsImageFragmentViewModel(imageUrls, it.indexOf(imageUrl), isClickable) }
+    } ?: listOf(ProductDetailsImageFragmentViewModel(listOf(), 0, false))
+
+    override fun getItem(position: Int): Fragment = ProductDetailsImageFragment.newInstance(images[position])
+
+    override fun getCount() = images.size
+}

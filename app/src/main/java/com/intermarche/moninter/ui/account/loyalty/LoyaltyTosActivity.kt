@@ -1,9 +1,12 @@
 package com.intermarche.moninter.ui.account.loyalty
 
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.util.AttributeSet
-import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -12,10 +15,13 @@ import android.widget.ProgressBar
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.*
 import com.intermarche.moninter.ui.account.loyalty.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -34,10 +40,8 @@ import javax.inject.Inject
 class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), OnScrollListener {
 
     companion object {
-        const val IS_LINKING_OPERATION = "is_linking_operation"
-        fun createIntent(source: Context, isLinking: Boolean = false) = source.intentFor<LoyaltyTosActivity>().apply {
-            putExtra(IS_LINKING_OPERATION, isLinking)
-        }
+
+        fun createIntent(source: Context) = source.intentFor<LoyaltyTosActivity>()
     }
 
     //================================================
@@ -53,6 +57,8 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     private val errorLayout by bindView<LinearLayout>(R.id.loyalty_tos_error_layout)
     private var alertDialog: AlertDialog? = null
     private var isLinkingOperation = false
+    private var cardConflict = false
+    private var isCardOperational = false
     private val compositeDisposable = CompositeDisposable()
 
     //================================================
@@ -62,7 +68,9 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
-        isLinkingOperation = intent?.getBooleanExtra(IS_LINKING_OPERATION, false) ?: false
+        isLinkingOperation = viewModel.flowType !is CREATION
+        isCardOperational = viewModel.flowType is LINKING
+        cardConflict = viewModel.userHasCardNumber()
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 view.loadUrl(request.url.toString())
@@ -107,35 +115,137 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     private fun initViews() {
         button.setOnClickListener {
-            compositeDisposable += viewModel.updateAccountWithLoyaltyInfo()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe { button.startAnimation() }
-                    .doFinally { button.revertAnimation() }
-                    .subscribe(
-                            {
-                                tagManager.sendLoyaltyTermsConfirmed(viewModel.flowType == CREATION)
+            if (viewModel.userHasCardNumber()) {
+                showConflictLoyatyDialog()
+            } else {
+                when (val localFlowType = viewModel.flowType) {
+                    is CREATION -> {
+                        updateAccount()
+                    }
+                    is LINKING -> {
+                        updateAccount()
+                    }
+                    is LS_CARD_FLOW -> {
+                        if (localFlowType.withAccountCreation) {
+                            updateAccount()
+                        } else {
+                            activateCard(attach = true)
+                        }
+                    }
+                }
 
-                                if (viewModel.userHasCardNumber())
-                                    goTo(LoyaltySuccessActivity.createIntent(this))
-                                else {
-                                    goTo(LoyaltyActivity.createIntent(this))
-                                    injector.releaseSignUpComponent()
-                                }
-                            },
-                            { t ->
-                                Timber.e(t)
-                                alertDialog = showAlertDialog {
-                                    setTitle(string.loyalty_form_error_dialog_unkown_title)
-                                    setMessage(if (isLinkingOperation) R.string.loyalty_linking_error_dialog_unkown_msg else R.string.loyalty_form_error_dialog_unkown_msg)
-                                    setPositiveButton(string.ok) { dialog, _ -> dialog.dismiss() }
-                                }
-                            }
-                    )
+            }
         }
 
         errorLayout.setOnClickListener { loadTermsOfUse() }
     }
+
+
+    private fun startActivationAlarm() {
+        val alarmManager: AlarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val pendingIntent: PendingIntent = PendingIntent.getBroadcast(this, 100, Intent().apply { action = ACTION_ACTIVATION_COLLAPSED }, 0)
+        alarmManager.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + IntermarcheLocalPreferences.LS_ATTACHMENT_DELAY, pendingIntent)
+    }
+
+    private fun activateCard(attach: Boolean = true) {
+        compositeDisposable += viewModel.activateLsCard(attach)
+                .doOnSubscribe { button.startAnimation() }
+                .doFinally { button.revertAnimation() }
+                .subscribe({
+                               onActivateCard(attach)
+                           }, { t ->
+                               Timber.e(t)
+                               onErrorLinkingCard(t)
+                           })
+    }
+
+    private fun onActivateCard(attach: Boolean) {
+        goTo(LoyaltySuccessActivity.createIntent(this))
+        if (attach) {
+            startActivationAlarm()
+        }
+    }
+
+    private fun onErrorLinkingCard(throwable: Throwable) {
+        Timber.e(throwable)
+        if (throwable is UserNotConnectedException) leaveFlow()
+        alertDialog = showAlertDialog {
+            setTitle(string.loyalty_form_error_dialog_unkown_title)
+            setMessage(if (isLinkingOperation) string.loyalty_linking_error_dialog_unkown_msg else string.loyalty_form_error_dialog_unkown_msg)
+            setPositiveButton(string.ok) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    private fun updateAccount() {
+        compositeDisposable += viewModel.updateAccountWithLoyaltyInfo()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { button.startAnimation() }
+                .doFinally { button.revertAnimation() }
+                .subscribe(
+                        {
+                            tagManager.sendLoyaltyTermsConfirmed(viewModel.flowType is CREATION)
+                            if (viewModel.userHasCardNumber())
+                                goTo(LoyaltySuccessActivity.createIntent(this))
+                            else {
+                                leaveFlow()
+                            }
+                        },
+                        { t ->
+                            Timber.e(t)
+                            onErrorLinkingCard(t)
+                        }
+                )
+    }
+
+    private fun showConflictLoyatyDialog() {
+        showAlertDialog {
+            setTitle(R.string.card_conflit_title_alert)
+            setMessage(if (isCardOperational) R.string.card_conflit_msg_opreational_alert else R.string.card_conflit_msg_ls_alert)
+            setPositiveButton(R.string.card_conflit_attach_card) { dialogInterface, _ ->
+                if (isCardOperational) {
+                    dialogInterface.dismiss()
+                    updateAccount()
+                } else {
+                    compositeDisposable += viewModel.removeLoyaltyCard()
+                            .subscribeOn(ItmSchedulers.io())
+                            .observeOn(ItmSchedulers.mainThread())
+                            .andThen(viewModel.activateLsCard(true))
+                            .subscribe({
+                                           onActivateCard(true)
+                                       }, {
+                                           onErrorLinkingCard(it)
+                                       })
+                }
+
+            }
+            setNegativeButton(R.string.card_conflit_keep_card) { dialogInterface, _ ->
+                if (isCardOperational) {
+                    dialogInterface.dismiss()
+                    leaveFlow()
+                } else {
+                    if (viewModel.flowType is LS_CARD_FLOW) {
+                        (viewModel.flowType as LS_CARD_FLOW).isActivationOnly = true
+                    }
+                    activateCard(false)
+                }
+
+            }
+        }
+    }
+
+    private fun leaveFlow() {
+        injector.releaseSignUpComponent()
+        compositeDisposable.clear()
+        if (viewModel.flowType.withAccountCreation) {
+            goTo(EmailActivationActivity.createFirstStepIntent(this, viewModel.getUserEmail()))
+            finishAffinity()
+        } else {
+            goTo(LoyaltyActivity.createIntent(this))
+            finish()
+        }
+    }
+
 
     private fun loadTermsOfUse() {
         compositeDisposable += viewModel.observeTermsOfService()

@@ -9,10 +9,15 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInActivity
+import javax.inject.Inject
 
 class SignInDialog : DialogFragment() {
+
+    @Inject lateinit var tagManager: TagManager
 
     companion object {
         private const val AUTH_REQUEST_CODE = 150
@@ -29,6 +34,7 @@ class SignInDialog : DialogFragment() {
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
+        injector.appComponent().inject(this)
         launchSignInActivity(AUTH_REQUEST_CODE)
     }
 
@@ -53,9 +59,15 @@ class SignInDialog : DialogFragment() {
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
+                    requireActivity().let {
+                        tagManager.tagEvent(it.applicationContext, eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_signin_sign_in))
+                    }
                     callbacks?.onSignInSuccess()
                     dismiss()
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
+                    requireActivity().let {
+                        tagManager.tagEvent(it.applicationContext, eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_signin_sign_in))
+                    }
                     callbacks?.onSignInFailure()
                     dismiss()
                 }

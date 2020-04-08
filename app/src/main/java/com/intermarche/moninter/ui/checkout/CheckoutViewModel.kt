@@ -1,5 +1,9 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.content.Context
+import android.os.Bundle
+import androidx.databinding.ObservableBoolean
+import com.google.gson.Gson
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -10,7 +14,13 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
+import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.ErrorJson
+import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -30,8 +40,8 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
+import com.intermarche.moninter.domain.loyalty.OrderErrors
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -53,18 +63,18 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
+import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter.formatSlotTag
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import io.reactivex.Completable
-import io.reactivex.Maybe
-import io.reactivex.Observable
-import io.reactivex.Single
+import io.reactivex.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
@@ -87,7 +97,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         private val usualProductsRepository: ProductSearchRepository,
                         deliveryMethodsRepository: DeliveryMethodsRepository,
                         val onlinePreferences: OnlinePreferences,
-                        tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext) {
+                        tagContext: TagContext,
+                        val adsFactory: AdsFactory) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)
@@ -122,6 +133,18 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
+    fun getUiBenefit(context: Context): ShoppingCartBenefitsViewModel {
+        return shoppingCartSummary.uiCartBenefits?.let {
+            benefitUiVisibility.set(true)
+            val globalBenefitsList = generateGlobalBenefitsList(it, context)
+            ShoppingCartBenefitsViewModel(globalBenefitsList)
+        } ?: kotlin.run {
+            benefitUiVisibility.set(false)
+            return ShoppingCartBenefitsViewModel(emptyList())
+        }
+    }
+
+    var benefitUiVisibility = ObservableBoolean(false)
 
     var orderTag: OrderTag? = null
     var orderPurchaseTag: OrderPurchaseTag? = null
@@ -187,7 +210,35 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
                     onlinePreferences.removeConsentAnimation()
                 }
+                .onErrorResumeNext {
+                    mapOrderError(it)
+                }
                 .toCompletable()
+    }
+
+    private fun mapOrderError(throwable: Throwable): SingleSource<out Unit> {
+        return when (throwable) {
+            is ShoppingCartConflictFoundException -> {
+                Single.error(OrderErrors.UnavailableProductException())
+            }
+
+            is BadRequestException -> {
+                if (LocalFeatureFlipping.isFeatureUnavailableSlotEnabled()) {
+                    val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java)
+                    if (errorObject.code == OrderErrors.UnavailableTimeSlotException.VALUE) {
+                        Single.error(OrderErrors.UnavailableTimeSlotException())
+                    } else {
+                        Single.error(OrderErrors.OrderException())
+                    }
+                } else {
+                    Single.error(OrderErrors.OrderException())
+                }
+            }
+
+            else -> {
+                Single.error(OrderErrors.OrderException())
+            }
+        }
     }
 
     private fun getShippingFees(): Double {
@@ -243,7 +294,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 },
                 orderServiceType = form.pickedDeliveryMethod?.accessMode?.value,
                 orderProductQuantity = shoppingCartSummary.itemCount,
-                orderItemQuantity = shoppingCart.getItems(ITM).map { item -> item.product }.sumBy { it.getQuantity(it.quantityIncrement) }
+                orderItemQuantity = shoppingCart.getItems(ITM).sumBy { item -> item.quantityIncrementCount }
         )
     }
 
@@ -468,6 +519,18 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun removeStartTime() {
         userProfile.removeTimeStartTunnel()
+    }
+
+    fun getLuckyCartGame(): Single<Banner> {
+        orderRecap?.orderId?.let { orderId ->
+            return adsFactory.loadBanner(LUCKY_CART_GAME, Bundle().apply {
+                putString(AdsFactory.LUCKY_GAME_ORDER_ID, orderId)
+            })
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+        }
+
+        return Single.error(Exception("Order id not available."))
     }
 
 }

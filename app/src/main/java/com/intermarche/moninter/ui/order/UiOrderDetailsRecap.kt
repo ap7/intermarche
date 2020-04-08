@@ -2,10 +2,10 @@ package com.intermarche.moninter.ui.order
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
-import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.core.postCodeCity
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home
 import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserProfile
@@ -22,6 +23,8 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
+import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL
@@ -96,6 +99,9 @@ class HomeViewModelTest {
     @Mock private lateinit var currentTime: Calendar
     @Mock private lateinit var adsFactory: AdsFactory
     @Mock private lateinit var tgtgRepository: TGTGRepository
+    @Mock private lateinit var tagContext: TagContext
+    @Mock private lateinit var remoteHomeRowRepo: RemoteHomeRowRepo
+    @Mock private lateinit var remoteAssetsRepo: RemoteAssetsRepo
 
     @Before
     fun before() {
@@ -123,7 +129,10 @@ class HomeViewModelTest {
                                   androidResources = AndroidResources(RuntimeEnvironment.application),
                                   userLocalStoreRepository = userLocalStoreRepository,
                                   tgtgRepository = tgtgRepository,
-                                  adsFactory = adsFactory)
+                                  adsFactory = adsFactory,
+                                  tagContext = tagContext,
+                                  remoteHomeRowRepo = remoteHomeRowRepo,
+                                  remoteAssetsRepo = remoteAssetsRepo)
     }
 
     @Test
@@ -139,8 +148,8 @@ class HomeViewModelTest {
                 .assertNoErrors()
                 .assertNotComplete()
                 .assertValueCount(2)
-                .assertValueAt(0) { value -> value.loading == true }
-                .assertValueAt(1) { value -> value.error == true }
+                .assertValueAt(0) { value -> value.loading }
+                .assertValueAt(1) { value -> value.error }
     }
 
     @Test
@@ -315,7 +324,7 @@ class HomeViewModelTest {
         // Given
         given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount.copy(loyaltyCard = LoyaltyCard("123", "012345")))))
 
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
 
         // When
         viewModel.observeLoyalty()
@@ -369,7 +378,7 @@ class HomeViewModelTest {
     fun should_retry_loyalty_status() {
         // Given
         given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount)))
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
 
         // When
         val testObserver = viewModel.observeLoyalty().test()

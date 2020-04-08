@@ -6,9 +6,11 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
+import java.util.Calendar
 
 data class AccountRequest(val isPro: Boolean,
                           val email: String?,
+                          val attachLSCard: Boolean?,
                           val password: String?,
                           val oldPassword: String?,
                           val gender: Gender?,
@@ -30,7 +32,9 @@ data class AccountRequest(val isPro: Boolean,
                           val loyaltyCardNumber: String?,
                           val loyaltyStoreId: String?,
                           val loyaltyCardStatus: Int?,
-                          val isCreatingLoyaltyCard: Boolean?)
+                          val isCreatingLoyaltyCard: Boolean?,
+                          val activeCard: Boolean?,
+                          val listOfTos: List<TosData>? = emptyList())
 
 class AccountRequestBuilder private constructor() {
 
@@ -49,7 +53,7 @@ class AccountRequestBuilder private constructor() {
     }
 
     companion object {
-        fun createAccount(f: AccountRequestBuilder.() -> Unit): AccountRequest {
+        fun createAccountRequest(f: AccountRequestBuilder.() -> Unit): AccountRequest {
             val accountCreationBuilder = AccountRequestBuilder()
             accountCreationBuilder.f()
             return AccountRequest(isPro = accountCreationBuilder.isPro,
@@ -75,7 +79,15 @@ class AccountRequestBuilder private constructor() {
                                   loyaltyCardNumber = accountCreationBuilder.loyaltyCardNumber,
                                   loyaltyStoreId = accountCreationBuilder.loyaltyStoreId,
                                   loyaltyCardStatus = accountCreationBuilder.loyaltyCardStatus,
-                                  isCreatingLoyaltyCard = accountCreationBuilder.isCreatingLoyaltyCard)
+                                  isCreatingLoyaltyCard = accountCreationBuilder.isCreatingLoyaltyCard,
+                                  attachLSCard = accountCreationBuilder.attachLSCard,
+                                  listOfTos = accountCreationBuilder.codeCgu?.let { code ->
+                                      accountCreationBuilder.versionCgu?.let { version ->
+                                          listOf(TosData(code = code, version = version))
+                                      } ?: emptyList()
+                                  } ?: emptyList(),
+                                  activeCard = accountCreationBuilder.activeCard
+                                  )
         }
     }
 
@@ -101,9 +113,12 @@ class AccountRequestBuilder private constructor() {
     var city: String? = null
     var country: Country? = null
     var floor: Floor? = null
-
+    var attachLSCard: Boolean? = null
+    var codeCgu: String? = null
+    var versionCgu: String? = null
     private var optins: Optins? = null
     private var corporation: Corporation? = null
+    var activeCard:Boolean?=null
 
     fun optins(f: OptinBuilder.() -> Unit) {
         val optinsBuilder = OptinBuilder()
@@ -124,3 +139,5 @@ class AccountRequestBuilder private constructor() {
     }
 
 }
+
+data class TosData(val dateOfAcceptation: String = DateFormatter.format(LocalDate.now()), val code: String, val version: String)

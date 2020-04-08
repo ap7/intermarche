@@ -22,6 +22,9 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         private const val USER_ACCOUNT_KEY = "user_account"
         private const val ANIMATION_CONSENT_KEY = "animation_consent_key"
         private const val ANIMATION_CONSENT_KEY_DELIMITER = "."
+        private const val STOCK_CHANGED_KEY = "stock_changed"
+        private const val STOCK_CHANGED_DELIMITER = "."
+
     }
 
     override fun getAuthProfile(): AuthProfile? {
@@ -180,4 +183,32 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
             }
         }
     }
+
+    override fun saveStockChanged(productIds: List<String>) {
+        if (productIds.isNotEmpty()) {
+            val distinctProductId = productIds.distinct()
+            val savedValue = preferencesStorage.get(STOCK_CHANGED_KEY) ?: ""
+            val savedProductIds = if (savedValue.isEmpty()) mutableListOf() else savedValue.split(STOCK_CHANGED_DELIMITER).toMutableList()
+            savedProductIds.addAll(distinctProductId.filterNot { it in savedProductIds })
+            preferencesStorage.save(STOCK_CHANGED_KEY, savedProductIds.joinToString(STOCK_CHANGED_DELIMITER))
+        }
+    }
+
+    override fun getStockChanged(): List<String> {
+        val savedValue = preferencesStorage.get(STOCK_CHANGED_KEY) ?: ""
+        removeStockChanged()
+        return when {
+            savedValue.isEmpty() -> emptyList()
+            savedValue.contains(STOCK_CHANGED_DELIMITER) -> {
+                savedValue.split(STOCK_CHANGED_DELIMITER)
+            }
+            else -> listOf(savedValue)
+        }
+
+    }
+
+    override fun removeStockChanged() {
+        preferencesStorage.remove(STOCK_CHANGED_KEY)
+    }
+
 }

@@ -148,14 +148,14 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
 
     fun updateAccount(storeId: String? = null): Completable {
         return onlinePreferences.getAuthProfile()?.accountId?.let {
-            accountService.updateAccount(it, AccountRequestBuilder.createAccount {
+            accountService.updateAccount(it, AccountRequestBuilder.createAccountRequest {
                 this.storeId = storeId
 
             })
         } ?: Completable.error(IllegalStateException("Auth should be present"))
     }
 
-    private fun getStore(storeId: String): Single<Store> {
+    fun getStore(storeId: String): Single<Store> {
         userLocalStoreRepository.getLocalStore()?.let { if (it.id == storeId) return Single.just(it) }
         return storeRepository.getStoreDetails(storeId)
     }
@@ -168,7 +168,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             account != null && account.storeId == store.id && !store.eCommerceIsAvailable() -> Completable.complete()
             authProfile != null && account != null ->
                 accountService.updateAccount(authProfile.accountId,
-                                             AccountRequestBuilder.createAccount {
+                                             AccountRequestBuilder.createAccountRequest {
                                                  if (store.eCommerceIsAvailable()) {
                                                      this.storeId = store.id
 

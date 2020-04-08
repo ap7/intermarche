@@ -15,8 +15,6 @@ import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.store.Data
-import com.intermarche.moninter.ui.store.getLatestTimeSlot
-import com.intermarche.moninter.ui.store.getOpeningHoursText
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
@@ -188,96 +186,6 @@ class StoreExtensionsTest {
         val timeSlotFormatted = getTimeSlotsMsg(timeSlots)
         //then
         Truth.assertThat(timeSlotFormatted).isEqualTo(expectedFormat)
-    }
-
-    @Test
-    fun should_display_closed_msg() {
-        //given
-        val now = ZonedDateTime.of(2017, 8, 22, 20, 27, 0, 0, ZONE_ID_PARIS)
-        val store = mock<Store>()
-        given(store.openingDays).willReturn(listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_9_00, _20_00)))))
-        //when
-        val message = store.openingDays.getOpeningHoursText(context, now)
-        //then
-        Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_closed_msg))
-    }
-
-    @Test
-    fun should_display_closed_msg_when_no_closing_time_found() {
-        //given
-        val now = ZonedDateTime.of(2017, 8, 22, 20, 27, 0, 0, ZONE_ID_PARIS)
-        val store = mock<Store>()
-        //when
-        val message = store.openingDays.getOpeningHoursText(context, now)
-        //then
-        Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_closed_msg))
-    }
-
-    @Test
-    fun should_display_open_msg() {
-        //given
-        val now = ZonedDateTime.of(2017, 8, 22, 19, 59, 0, 0, ZONE_ID_PARIS)
-        val store = mock<Store>()
-        given(store.openingDays).willReturn(listOf(OpeningDay(TUESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0))))))
-        //when
-        val message = store.openingDays.getOpeningHoursText(context, now)
-        //then
-        Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_open_till_msg, _20_00))
-    }
-
-    @Test
-    fun should_parse_open_till_to_null_when_store_closed_for_that_day() {
-
-        val store = Store(id = "50302",
-                          tradeNameLabel = "INTERMARCHE",
-                          modelLabel = "CONTACT",
-                          address = Address(address = "AVENUE DE LORRAINE",
-                                            additionalAddress = "LE REPEROUX",
-                                            postCode = "87290",
-                                            latLon = LatLon(46.13396, 1.27541),
-                                            townLabel = "CHATEAUPONSAC",
-                                            region = null),
-                          contact = Contact(tel = "0555765758",
-                                            mail = "PDV50302@MOUSQUETAIRES.COM",
-                                            fax = "0555765900",
-                                            web = null),
-                          distance = 22834,
-                          openingDays = listOf(OpeningDay(DayOfWeek.MONDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0)))),
-                                               OpeningDay(TUESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0)))),
-                                               OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0))))),
-                          services = emptyList(),
-                          eCommerceServices = emptyList())
-
-        val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 8, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openingDays.getLatestTimeSlot(now.dayOfWeek)).isNull()
-    }
-
-    @Test
-    fun should_parse_open_till_to_null_when_no_opening_hours() {
-
-        val store = Store(id = "50302",
-                          tradeNameLabel = "INTERMARCHE",
-                          modelLabel = "CONTACT",
-                          address = Address(address = "AVENUE DE LORRAINE",
-                                            additionalAddress = "LE REPEROUX",
-                                            postCode = "87290",
-                                            latLon = LatLon(46.13396, 1.27541),
-                                            townLabel = "CHATEAUPONSAC",
-                                            region = null),
-                          contact = Contact(tel = "0555765758",
-                                            mail = "PDV50302@MOUSQUETAIRES.COM",
-                                            fax = "0555765900",
-                                            web = null),
-                          distance = 22834,
-                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
-                                               OpeningDay(TUESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
-                                               OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
-                                               OpeningDay(THURSDAY, mutableListOf())),
-                          services = emptyList(),
-                          eCommerceServices = emptyList())
-
-        val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 10, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openingDays.getLatestTimeSlot(now.dayOfWeek)).isNull()
     }
 
     @Test

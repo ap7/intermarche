@@ -3,6 +3,8 @@ package com.intermarche.moninter.domain.store
 import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.DayOfWeek
+import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
 
 @Parcelize
@@ -15,6 +17,7 @@ data class Store(
         val services: List<Service>,
         val eCommerceServices: List<ECommerceService>,
         val openingDays: List<OpeningDay>,
+        val exceptionalDates: List<ExceptionalDate>?,
         val distance: Int?,
         val isPrivate: Boolean = false,
         val isEcommerceOnly: Boolean = false,
@@ -63,8 +66,30 @@ data class Store(
                           val slots: List<TimeSlot>) : Parcelable
 
     @Parcelize
+    data class ExceptionalDate(val type: ExceptionalDateType?,
+                               val date: DateTimeSlot?,
+                               val slot: TimeSlot?,
+                               val isRecurring: Boolean) : Parcelable {
+
+        @Parcelize
+        enum class ExceptionalDateType(val value: String) : Parcelable {
+            EXCEPTIONAL_OPENING("exceptional_opening"),
+            EXCEPTIONAL_CLOSING("exceptional_closing");
+
+            companion object {
+                private val map = ExceptionalDateType.values().associateBy(ExceptionalDateType::value)
+                fun fromValue(type: String) = map[type]
+            }
+        }
+    }
+
+    @Parcelize
     data class TimeSlot(val from: LocalTime,
                         val to: LocalTime) : Parcelable
+
+    @Parcelize
+    data class DateTimeSlot(val from: LocalDate,
+                            val to: LocalDate) : Parcelable
 
     @Parcelize
     data class GeoIdentity(val region: String,

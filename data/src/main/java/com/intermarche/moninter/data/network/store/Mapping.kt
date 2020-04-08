@@ -13,14 +13,21 @@ import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.GeoIdentity
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.Service
+import com.intermarche.moninter.domain.store.Store.DateTimeSlot
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.domain.store.Store.ExceptionalDate
+import com.intermarche.moninter.domain.store.Store.ExceptionalDate.ExceptionalDateType
+import com.intermarche.moninter.utils.toLocalDate
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalTime
 import timber.log.Timber
 
 
 internal fun StoreJson.toStore(): Store {
+    Timber.d("YOYOYO ${this.toString()}")
     val openingDays = this.calendar?.toOpeningDays().orEmpty()
+    val exceptionalDates = this.calendar?.toExceptionalDates().orEmpty()
+
     return Store(id = pos,
                  tradeNameLabel = tradeNameLabel.firstWord().toLowerCase().capitalize(),
                  modelLabel = modelLabel?.firstWord()?.toLowerCase()?.capitalize()?:"",
@@ -34,7 +41,8 @@ internal fun StoreJson.toStore(): Store {
                  isEcommerceOnly = isPhysical?.not() ?: false,
                  geoIdentity = geoIdentity?.let {
                      GeoIdentity(region = it.region, countryCode = it.countryCode, department = it.department, departmentCode = it.departmentCode)
-                 })
+                 },
+                 exceptionalDates = exceptionalDates)
 
 }
 
@@ -64,8 +72,8 @@ internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap 
 
     storeOpening.daysRepresentation.mapIndexedNotNull { dayOfWeek, isValid ->
         if (isValid == '1' && !storeOpening.startHour.isNullOrEmpty() && !storeOpening.endHour.isNullOrEmpty()) {
-            val timeSlot = TimeSlot(from = storeOpening.startHour!!.toLocalTime(),
-                                    to = storeOpening.endHour!!.toLocalTime())
+            val timeSlot = TimeSlot(from = storeOpening.startHour.toLocalTime(),
+                                    to = storeOpening.endHour.toLocalTime())
             Pair<DayOfWeek, TimeSlot>(DayOfWeek.of(dayOfWeek + 1), timeSlot)
         } else {
             null
@@ -76,6 +84,33 @@ internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap 
         .groupBy(keySelector = { it.first }, valueTransform = { it.second })
         .toSortedMap()
         .map { (dayOfWeek, slots) -> OpeningDay(dayOfWeek, slots) }
+
+internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> = exceptionalDates?.mapNotNull { dates ->
+
+    var timeSlot: TimeSlot? = null
+    if (!dates.startHour.isNullOrEmpty() && !dates.endHour.isNullOrEmpty()) {
+        timeSlot = TimeSlot(from = dates.startHour.toLocalTime(),
+                            to = dates.endHour.toLocalTime())
+    }
+
+    var dateSlot: DateTimeSlot? = null
+    if (!dates.startDateISO8601.isNullOrEmpty() && !dates.endDateISO8601.isNullOrEmpty()) {
+        dateSlot = DateTimeSlot(from = dates.startDateISO8601.split("T")[0].toLocalDate(),
+                to = dates.endDateISO8601.split("T")[0].toLocalDate())
+    }
+
+    val type = when (dates.exceptionType) {
+        "OUVERTURE_EXCEPTIONNELLE" -> ExceptionalDateType.EXCEPTIONAL_OPENING
+        "FERMETURE_EXCEPTIONNELLE" -> ExceptionalDateType.EXCEPTIONAL_CLOSING
+        else -> {
+            Timber.w("Unknown exceptional date '${dates.exceptionType}' could not be mapped.")
+            null
+        }
+    }
+
+    ExceptionalDate(type, dateSlot, timeSlot, dates.isRecurring )
+
+}.orEmpty()
 
 internal fun String.firstWord() = split(" ")[0]
 

@@ -120,7 +120,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     val phoneNumber = store.contact?.tel
     val hasPhoneNumber = !store.contact?.tel.isNullOrBlank()
 
-    val openingsViewModel = StoreOpeningViewModel(store.openingDays)
+    val openingsViewModel = StoreOpeningViewModel(store)
     val servicesViewModel = StoreServicesViewModel(store.services)
     val eCommerceViewModel = ObservableField<StoreECommerceServicesViewModel>()
     val feedbackViewModel = StoreFeedbackViewModel { listener?.onFeedbackClick() }

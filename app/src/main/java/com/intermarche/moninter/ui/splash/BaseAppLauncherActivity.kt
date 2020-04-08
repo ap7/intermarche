@@ -1,7 +1,11 @@
 package com.intermarche.moninter.ui.splash
 
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.net.Uri
+import android.os.Bundle
+import com.batch.android.Batch
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer

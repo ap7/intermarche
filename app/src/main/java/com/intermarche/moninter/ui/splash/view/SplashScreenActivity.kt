@@ -8,6 +8,7 @@ import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.system.createIntent
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
@@ -41,8 +42,7 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
             }
         }
 
-    private val batchAlreadyResetPrefKey = "batch_already_reset"
-    private lateinit var batchSharedPefs: SharedPreferences
+
     private val disposables = CompositeDisposable()
 
     companion object {
@@ -64,21 +64,16 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         disposables += checkApplicationStatus(appAvailableAction = ::onAppVersionChecked)
         tagManager.sendAppLaunchTag()
-        batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
 
     override fun onDestroy() {
         disposables.clear()
-        tagManager.setBatchDoNotDisturbMode(false)
+        if (!LocalFeatureFlipping.isQueueItEnabled()) tagManager.setBatchDoNotDisturbMode(false)
         super.onDestroy()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {
         OPTIONAL_UPDATE_REQUEST_CODE -> onAppVersionChecked()
-        OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
-            viewModel.dontShowOnBoardingNextTime()
-            manageRedirectionWhenNoOnboarding()
-        }
         else -> super.onActivityResult(requestCode, resultCode, data)
     }
 
@@ -95,16 +90,5 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         finish()
     }
 
-    override fun onResume() {
-        super.onResume()
-
-        if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
-            Batch.User.editor().clearAttributes().clearTags().save()
-            batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
-        }
-        tagManager.sendAppLaunchTag()
-        tagManager.setBatchDoNotDisturbMode(true)
-
-    }
 
 }

@@ -67,5 +67,11 @@ abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActiv
         } else super.onActivityResult(requestCode, resultCode, data)
     }
 
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendAppLaunchTag()
+
+    }
+
 
 }

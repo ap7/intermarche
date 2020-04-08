@@ -10,7 +10,6 @@ import android.widget.Toast
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.databinding.StoreStatusChooseBetweenBinding
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName

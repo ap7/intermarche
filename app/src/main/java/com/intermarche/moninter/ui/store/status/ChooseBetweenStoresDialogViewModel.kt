@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.store.status
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor

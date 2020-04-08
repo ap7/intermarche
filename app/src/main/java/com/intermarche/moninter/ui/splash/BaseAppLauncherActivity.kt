@@ -75,6 +75,10 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        tagManager.setBatchDoNotDisturbMode(true)
+    }
 
     fun manageRedirectionWhenNoOnboarding() {
         if (viewModel.isFreshVisitor) {

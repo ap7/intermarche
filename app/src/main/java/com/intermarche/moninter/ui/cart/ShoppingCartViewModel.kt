@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
@@ -15,7 +14,6 @@ import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
@@ -24,13 +22,16 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.StorePaimentOnlineOnlyMaxReachedException
 import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -38,7 +39,6 @@ import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.isNullOrEmpty
-import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -202,6 +202,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
     class NoDeliveryOptionsException : BusinessException()
+    class StorePaimentOnlineOnlyMaxReachedException(maxOrderAllow: String) : BusinessException(maxOrderAllow)
 
     fun observeAccount(): Observable<Account> {
         return Observable.create<Account> { emitter -> emitter.onNext(userProfile.getAccount()!!) }
@@ -237,7 +238,21 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                 .map { validateCart(it) }
     }
 
+    private fun checkPaymentOptions(deliveryMethods: DeliveryMethods) {
+        val paymentsOptions = deliveryMethods.deliveryMethods.values.flatMap { it.paymentsList }
+        if (paymentsOptions.all { it.type == ONLINE && it.isBlockingOrderAmount }) {
+            paymentsOptions.maxBy {
+                it.maxOrderAmount
+            }?.maxOrderAmount?.let {
+                if (shoppingCart.totalPriceItm > it && LocalFeatureFlipping.isMaxOnlinePaymentEnabled()) throw StorePaimentOnlineOnlyMaxReachedException(PriceFormatter.format(locale, currency, it))
+            }
+
+        }
+
+    }
+
     fun validateCart(deliveryMethods: DeliveryMethods, accessMode: AccessMode? = null): DeliveryMethods {
+        checkPaymentOptions(deliveryMethods)
         val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
                 ?: throw NoDeliveryOptionsException()
         if (minAmount > shoppingCart.totalPriceItm) {

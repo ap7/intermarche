@@ -52,6 +52,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
@@ -72,6 +73,7 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter.formatSlotTag
 import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.Either.Companion
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.*
@@ -390,6 +392,12 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return Either.OK
     }
 
+    fun checkMaxAllowedOrderReached(): Pair<Boolean, String?> {
+        return form.paymentMethod?.maxOrderAllowed?.let {
+            Pair(cartAmount > it, PriceFormatter.format(Locale.FRANCE, currency, it))
+        }?: Pair(false,null)
+    }
+
     fun validatePaymentCard(): Either<Boolean, Int> {
         if (form.paymentMethod?.value?.type == DeliveryMethod.PaymentOption.Type.ONLINE && form.paymentCard == null) {
             return Either(false, 0)
@@ -535,13 +543,59 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
 }
 
-class ShoppingCartEmpty : Throwable()
+interface DeliveryMethodAvailabilityStatus {
+    fun isEmptyView(): Boolean
+    fun getMessage(context: Context?): String? = null
+    fun getDescription(context: Context?): String? = null
+}
 
-//TODO : Test
+class DeliveryMethodAvailable : DeliveryMethodAvailabilityStatus {
+    override fun isEmptyView(): Boolean {
+        return false
+    }
+}
+
+
+class MinAmountNotReached(val minAmount: String?) : DeliveryMethodAvailabilityStatus {
+    override fun isEmptyView() = true
+
+
+    override fun getMessage(context: Context?): String? {
+        return context?.getString(R.string.delivery_empty_state_title, minAmount)
+    }
+
+    override fun getDescription(context: Context?): String? {
+        return context?.getString(R.string.delivery_empty_state_msg)
+    }
+}
+
+class OnlineMaximumOrderAmountReached(val maxOrderAmount: String?) : DeliveryMethodAvailabilityStatus {
+    override fun isEmptyView() = true
+
+    override fun getMessage(context: Context?): String? {
+        return context?.getString(R.string.shopping_cart_validation_warning_max_dialog_msg, maxOrderAmount)
+
+    }
+
+}
+
+
 fun PaymentBenefit.reductionAmount() = if (isImmediate) (this as BenefitCode.DiscountBenefit).discountAmount else .0
 
-internal fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart
+internal fun DeliveryMethod.isAvailable(amountCart: Double): DeliveryMethodAvailabilityStatus {
+    return if (paymentsList.size == 1 && LocalFeatureFlipping.isMaxOnlinePaymentEnabled()) {
+        val paymentOption = paymentsList[0]
+        if (paymentOption.type == ONLINE && paymentOption.isBlockingOrderAmount && paymentOption.maxOrderAmount < amountCart) {
+            OnlineMaximumOrderAmountReached(maxOrderAmount = PriceFormatter.format(Locale.FRANCE, currency, paymentOption.maxOrderAmount))
+        } else {
+            if (isAboveMinimumOrder(amountCart)) DeliveryMethodAvailable() else MinAmountNotReached(minAmount = PriceFormatter.format(Locale.FRANCE, currency, this.minAmount))
+        }
+    } else {
+        if (isAboveMinimumOrder(amountCart)) DeliveryMethodAvailable() else MinAmountNotReached(minAmount = PriceFormatter.format(Locale.FRANCE, currency, this.minAmount))
+    }
+}
 
+internal fun DeliveryMethod.isAboveMinimumOrder(amountCart: Double): Boolean = minAmount <= amountCart
 fun Collection<ShoppingCart.Item>.extractCumbersome(): List<ShoppingCart.Item> {
     return filter { it.product.isCumbersome }
 }

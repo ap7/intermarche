@@ -81,22 +81,9 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
     }
 
     override fun onGotoSystemPreferences() {
-        showAlertDialog {
-            setTitle(R.string.preferences_notifications_enable_dialog_title)
-            setMessage(R.string.preferences_notifications_enable_dialog_text)
-            setPositiveButton(R.string.ok) { dialog, _ ->
-                goToAppSettings()
-                dialog.dismiss()
-            }
-            setNegativeButton(R.string.cancel) { dialog, _ ->
-                dialog.dismiss()
-            }
-        }
+        buildAppSettingsNotification()
     }
 
-    private fun goToAppSettings() {
-        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
-    }
 
     /* ****************************************
      * Fragment callbacks
@@ -133,3 +120,4 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
         const val EXTRA_SHOW_APP_SETTING = "extra_show_app_setting"
     }
 }
+

@@ -177,7 +177,7 @@ android {
             buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app_dev\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "true"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_dev_site_key}\""
 
@@ -190,7 +190,7 @@ android {
         auto {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("", buildNumber)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
 
             firebaseAppDistribution {
                 serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
@@ -200,7 +200,7 @@ android {
         sprint {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("SP", sprintNumber)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
 
             firebaseAppDistribution {
                 serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
@@ -211,7 +211,7 @@ android {
         rc {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("RC", releaseCandidate)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
 
             firebaseAppDistribution {
                 serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
@@ -240,7 +240,7 @@ android {
             buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher", "snapShotContentSquare": "false"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_live_site_key}\""
 
@@ -352,6 +352,7 @@ dependencies {
     implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
 
     implementation "co.datadome.sdk:sdk:$data_dome_version"
+    implementation "com.queue_it.androidsdk:library:$queue_it_version"
 
     implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
     implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')

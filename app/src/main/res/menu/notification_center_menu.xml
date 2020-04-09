@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/redirect_to_preferences"
+        android:title="@string/redirect_to_preferences_notification_centre"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/mark_all_read"
+        app:showAsAction="never"
+        android:title="@string/mark_all_read_notification_center"/>
+</menu>

@@ -2,23 +2,22 @@ package com.intermarche.moninter.ui.splash.view
 
 import android.content.Intent
 import android.os.Bundle
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
+import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
+import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.splash_fid_layout.*
 import kotlinx.android.synthetic.main.splash_screen_layout.*
-import javax.inject.Inject
+import kotlinx.android.synthetic.main.splash_screen_layout.view.*
 
-abstract class SplashFidHelperActivity(layoutId: Int) : BaseActivity(layoutId) {
+abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActivity(layoutId) {
 
-    @Inject lateinit var userProfile: UserProfile
+    abstract val onFidClosed: (() -> Unit)?
 
-    abstract val onFidClosed: (() -> Unit)
-
-    var couldLaunchNextActivity: Boolean = true
 
     companion object {
         const val LOYALTY_CLOSED = 12
@@ -26,11 +25,24 @@ abstract class SplashFidHelperActivity(layoutId: Int) : BaseActivity(layoutId) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
         manageLoyaltyCard()
     }
 
+    fun onAppVersionChecked() {
+        if (couldLaunchNextActivity) {
+            if (featureFlippingRepository.getFeatureById("queueit")?.isEnabled == true) {
+                rootView.splash_image?.pauseAnimation()
+                goTo(Intent(this, QueueActivity::class.java))
+                finish()
+            } else {
+                lunchApp()
+            }
+        }
+    }
+
     private fun manageLoyaltyCard() {
-        val cardNumber = userProfile.getAccount()?.loyaltyCard?.cardNumber
+        val cardNumber = viewModel.getUserCardNumber()
         if (cardNumber.isNullOrEmpty()) {
             loyalty_layout.go()
         } else {
@@ -46,7 +58,15 @@ abstract class SplashFidHelperActivity(layoutId: Int) : BaseActivity(layoutId) {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == LOYALTY_CLOSED) {
             couldLaunchNextActivity = true
-            onFidClosed.invoke()
+            onFidClosed?.invoke()
         } else super.onActivityResult(requestCode, resultCode, data)
     }
+
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendAppLaunchTag()
+
+    }
+
+
 }

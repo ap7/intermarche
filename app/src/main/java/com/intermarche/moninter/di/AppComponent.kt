@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
@@ -64,6 +65,7 @@ import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
+import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
@@ -82,7 +84,9 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
+import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -106,7 +110,7 @@ interface AppComponent {
     fun signInComponentBuilder(): SignInComponent.Builder
     fun checkoutComponentBuilder(): CheckoutComponent.Builder
 
-    fun inject(activity: SplashScreenActivity)
+    fun inject(activity: SplashFidHelperActivity)
     fun inject(activity: StoreDetailActivity)
     fun inject(activity: StoreLocatorActivity)
     fun inject(activity: SearchActivity)
@@ -188,6 +192,7 @@ interface AppComponent {
     fun inject(activity: OrdersListSavActivity)
     fun inject(activity: SearchBarCodeScannerActivity)
     fun inject(activity: LoyaltyBarCodeScannerActivity)
+
     fun inject(fragment: FilterStoreLocatorFragment)
     fun inject(fragment: PlaceholderMarketPlaceOrdersListFragment)
     fun inject(fragment: InterMarcheOrderListFragment)
@@ -201,4 +206,8 @@ interface AppComponent {
     fun inject(signInDialog: SignInDialog)
     fun inject(activity: ProductImageZoomActivity)
     fun inject(wordingService: WordingService)
+
+    fun inject(notificationCenterActivity: NotificationCenterActivity)
+    fun inject(navigableActivity: NavigableActivity)
+    fun inject(queueActivity: QueueActivity)
 }

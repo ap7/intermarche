@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
                              private val updateOptInsUseCase: UpdateOptInsUseCase,
-                             notificationManager: MobileNotificationsManager) : ViewModel(), LifecycleObserver {
+                             val notificationManager: MobileNotificationsManager) : ViewModel(), LifecycleObserver {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -81,6 +81,12 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun onResume() {
+        if (notificationManager.isSystemNotificationEnabled() && !notificationManager.isNotificationOptin()) {
+            notificationManager.setNotificationOptin(true)
+        }
+        if(!notificationManager.isSystemNotificationEnabled()){
+            listener?.onGotoSystemPreferences()
+        }
         form.notifyChange()
     }
 
@@ -119,10 +125,13 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
                         ),
                         newsletterOptions = NewsletterOptions(
                                 driveInfo = form.optinDriveInfo?.let {
-                                    NewsletterOption(form.optinDriveInfoTitle ?: "", form.optinDriveInfo ?: false)
+                                    NewsletterOption(form.optinDriveInfoTitle
+                                                             ?: "", form.optinDriveInfo ?: false)
                                 },
-                                promo = NewsletterOption(form.optinPromoTitle ?: "", form.optinPromo ?: false),
-                                fid = NewsletterOption(form.optinFidTitle ?: "", form.optinFid ?: false)
+                                promo = NewsletterOption(form.optinPromoTitle ?: "", form.optinPromo
+                                        ?: false),
+                                fid = NewsletterOption(form.optinFidTitle ?: "", form.optinFid
+                                        ?: false)
                         )
                 ))
                 .doOnSubscribe { isLoading.set(true) }

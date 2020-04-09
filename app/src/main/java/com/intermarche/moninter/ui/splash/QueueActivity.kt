@@ -61,5 +61,11 @@ class QueueActivity : BaseAppLauncherActivity(0), QueueListener {
         }
     }
 
+    override fun onDestroy() {
+        tagManager.setBatchDoNotDisturbMode(false)
+        super.onDestroy()
+
+    }
+
 
 }

@@ -24,6 +24,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART_GAME
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.NOTIFICATION_CENTER
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MAX_ONLINE_PAIMENT_REACHED
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.RATING_POPUP
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TGTG_REMOTE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TOO_GOOD_TO_GO
@@ -71,6 +72,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeatureUnavailableSlotEnabled() = isFeatureActivated(UNAVAILABLE_SLOT)
     fun isFeatureNotificationCenterEnabled() = isFeatureActivated(NOTIFICATION_CENTER)
     fun isImageProductZoomEnabled() = isFeatureActivated(ZOOM_IMAGE_PRODUCT)
+    fun isMaxOnlinePaymentEnabled()= isFeatureActivated(MAX_ONLINE_PAIMENT_REACHED)
 
 }
 

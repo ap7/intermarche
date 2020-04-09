@@ -126,5 +126,10 @@
         <item android:id="@+id/feature_zoom_image_product"
             android:checkable="true"
             android:title="@string/feature_zoom_image_product" />
+
+        <item android:id="@+id/feature_max_order_online"
+            android:checkable="true"
+            android:title="@string/feature_max_online_reached" />
+
     </group>
 </menu>

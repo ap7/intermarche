@@ -4,7 +4,7 @@
 
 
     <application>
-        <meta-data android:name="com.contentsquare.android.clientmode" android:value="true"/>
+        <meta-data android:name="com.contentsquare.android.clientmode" android:value="${snapShotContentSquare}"/>
 <!--        // This value will be FALSE as default.-->
     </application>
 

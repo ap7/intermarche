@@ -1,20 +1,11 @@
 package com.intermarche.moninter.ui.splash.view
 
-import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
-import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
-import com.intermarche.moninter.ui.onboarding.OnboardingActivity
-import com.queue_it.androidsdk.Error
-import com.queue_it.androidsdk.QueueITEngine
-import com.queue_it.androidsdk.QueueITException
-import com.queue_it.androidsdk.QueueListener
-import com.queue_it.androidsdk.QueuePassedInfo
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.splash_screen_layout.*
@@ -29,8 +20,7 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
             }
         }
 
-    private val batchAlreadyResetPrefKey = "batch_already_reset"
-    private lateinit var batchSharedPefs: SharedPreferences
+
     private val disposables = CompositeDisposable()
 
     companion object {
@@ -52,21 +42,16 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         disposables += prepareApplicationData(appAvailableAction = ::onAppVersionChecked)
         tagManager.sendAppLaunchTag()
-        batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
 
     override fun onDestroy() {
         disposables.clear()
-        tagManager.setBatchDoNotDisturbMode(false)
+        if (featureFlippingRepository.getFeatureById("queueit")?.isEnabled == false) tagManager.setBatchDoNotDisturbMode(false)
         super.onDestroy()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {
         OPTIONAL_UPDATE_REQUEST_CODE -> onAppVersionChecked()
-        OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
-            viewModel.dontShowOnBoardingNextTime()
-            manageRedirectionWhenNoOnboarding()
-        }
         else -> super.onActivityResult(requestCode, resultCode, data)
     }
 
@@ -83,16 +68,5 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
         finish()
     }
 
-    override fun onResume() {
-        super.onResume()
-
-        if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
-            Batch.User.editor().clearAttributes().clearTags().save()
-            batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
-        }
-        tagManager.sendAppLaunchTag()
-        tagManager.setBatchDoNotDisturbMode(true)
-
-    }
 
 }

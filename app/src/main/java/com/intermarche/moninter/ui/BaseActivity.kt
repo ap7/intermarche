@@ -269,13 +269,14 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                     }
                     .flatMap {
                         appVersionManager.observeAppVersionInfo().toObservable()
+                                .subscribeOn(ItmSchedulers.io())
                                 .onErrorResumeNext { throwable: Throwable ->
                                     Timber.e(throwable)
                                     Observable.just(AppVersionInfos(NOT_FOUND, null, "", null))
                                 }
                     }
                     .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                    .subscribeOn(ItmSchedulers.io())
+
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
                             { appVersionInfo ->

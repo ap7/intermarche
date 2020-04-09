@@ -49,9 +49,14 @@ abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActiv
             loyalty_layout.show()
             kiwi_barcode.code = cardNumber
         }
-        loyalty_layout.setOnClickListener {
-            couldLaunchNextActivity = false
-            goTo(FullScreenLoyaltyCardActivity.createIntent(this), LOYALTY_CLOSED)
+        loyalty_layout.setOnTouchListener { v, event ->
+            if (couldLaunchNextActivity) {
+                couldLaunchNextActivity = false
+                goTo(FullScreenLoyaltyCardActivity.createIntent(this), LOYALTY_CLOSED)
+                return@setOnTouchListener true
+            } else {
+                return@setOnTouchListener false
+            }
         }
     }
 

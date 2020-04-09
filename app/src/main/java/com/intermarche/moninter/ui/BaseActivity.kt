@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
+import com.intermarche.moninter.domain.versioning.AppVersionInfos.Status.NOT_FOUND
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
@@ -48,7 +49,6 @@ import io.didomi.sdk.Didomi
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.Disposable
-import io.reactivex.functions.BiFunction
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
@@ -59,7 +59,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
     @Inject lateinit var signOutViewModelFactory: SignOutViewModelFactory
-    @Inject lateinit var  onlinePreferences: OnlinePreferences
+    @Inject lateinit var onlinePreferences: OnlinePreferences
     @Inject lateinit var remoteConfigContract: RemoteConfigContract
     @Inject lateinit var featureFlippingRepository: FeatureFlippingRepository
 
@@ -69,7 +69,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     var dialogLoyaltyCanceled: AlertDialog? = null
 
     companion object {
-        private const val SPLASH_DELAY: Long = 3
+        private const val SPLASH_DELAY: Long = 2
         private const val REQUEST_SIGN_OUT = 3
         var shouldShowDidomi: Boolean = false
     }
@@ -257,11 +257,14 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     protected fun prepareApplicationData(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable =
             Single.timer(SPLASH_DELAY, SECONDS)
                     .flatMapObservable {
-                        Observable.zip(appVersionManager.observeAppVersionInfo().toObservable(),
-                                       remoteConfigContract.fetchRemoteConfigData()
-                                       , BiFunction { appVersionInfo: AppVersionInfos, fetchResult: Unit ->
-                            return@BiFunction Pair(appVersionInfo, fetchResult)
-                        })
+                        remoteConfigContract.fetchRemoteConfigData()
+                    }
+                    .flatMap {
+                        appVersionManager.observeAppVersionInfo().toObservable()
+                                .onErrorResumeNext { throwable: Throwable ->
+                                    Timber.e(throwable)
+                                    Observable.just(AppVersionInfos(NOT_FOUND, null, "", null))
+                                }
                     }
                     .doOnSubscribe { isCheckVersionServiceEmitting = true }
                     .doFinally {
@@ -271,9 +274,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
-                            {
+                            { appVersionInfo ->
                                 isCheckVersionServiceEmitting = false
-                                val appVersionInfo = it.first
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
@@ -333,6 +335,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     fun reloadDataLayer() {
         tagContext.getDataLayer()
     }
+
     private fun goToAppSettings() {
         startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
     }

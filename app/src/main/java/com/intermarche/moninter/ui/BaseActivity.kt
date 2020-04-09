@@ -275,15 +275,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 }
                     }
                     .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                    .doFinally {
-                        featureFlippingRepository.fetchAppFeatures()
-                        WordingServiceImp.init(injector)
-                    }
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
                             { appVersionInfo ->
-                                isCheckVersionServiceEmitting = false
+                                prepareRemainingRemoteFiles()
                                 when (appVersionInfo.status) {
                                     AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
                                     AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
@@ -295,11 +291,17 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 }
                             },
                             { error ->
-                                isCheckVersionServiceEmitting = false
+                                prepareRemainingRemoteFiles()
                                 Timber.w(error)
                                 failureAction.invoke()
                             }
                     )
+
+    private fun prepareRemainingRemoteFiles() {
+        isCheckVersionServiceEmitting = false
+        featureFlippingRepository.fetchAppFeatures()
+        WordingServiceImp.init(injector)
+    }
 
     private fun displayOptionalUpdateDialog(message: AppVersionInfos.Message, updateUrl: String, action: () -> Unit) = showAlertDialog {
         setTitle(message.title)

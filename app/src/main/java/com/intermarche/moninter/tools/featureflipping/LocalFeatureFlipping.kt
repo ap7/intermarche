@@ -19,18 +19,17 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_EDITO_REM
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HOME_HEADER_REMOTE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ITM_CONNECT_MIGRATION
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TOO_GOOD_TO_GO
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LS_CARD
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART_GAME
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.NOTIFICATION_CENTER
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MAX_ONLINE_PAIMENT_REACHED
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.QUEUE_IT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.RATING_POPUP
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TGTG_REMOTE
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.TOO_GOOD_TO_GO
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.UNAVAILABLE_SLOT
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.NOTIFICATION_CENTER
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.USUAL_PRODUCTS_UPADTE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ZOOM_IMAGE_PRODUCT
 
 object LocalFeatureFlipping : FeatureFlipping {
@@ -72,7 +71,6 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isRatingPopupEnabled() = isFeatureActivated(RATING_POPUP)
     fun isFeatureUnavailableSlotEnabled() = isFeatureActivated(UNAVAILABLE_SLOT)
     fun isFeatureNotificationCenterEnabled() = isFeatureActivated(NOTIFICATION_CENTER)
-    fun isQueueItEnabled()= isFeatureActivated(QUEUE_IT)
     fun isImageProductZoomEnabled() = isFeatureActivated(ZOOM_IMAGE_PRODUCT)
     fun isMaxOnlinePaymentEnabled()= isFeatureActivated(MAX_ONLINE_PAIMENT_REACHED)
 

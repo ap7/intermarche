@@ -11,7 +11,6 @@ import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustConfig
 import com.batch.android.Batch
 import com.batch.android.Batch.Messaging
-import com.batch.android.Batch.Messaging.LifecycleListener
 import com.batch.android.Batch.Messaging.LifecycleListener2
 import com.batch.android.BatchActivityLifecycleHelper
 import com.batch.android.BatchInAppMessage
@@ -28,6 +27,7 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.Vendors.AB_Tasty
 import com.intermarche.moninter.app.Vendors.Capital_Data
 import com.intermarche.moninter.app.Vendors.Content_Square
@@ -36,19 +36,17 @@ import com.intermarche.moninter.app.Vendors.FaceBook
 import com.intermarche.moninter.app.Vendors.Google
 import com.intermarche.moninter.app.Vendors.Lucky_cart
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
+import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.didomi.sdk.Didomi
@@ -75,7 +73,6 @@ class MonInterApplication : BuildTypeApplication() {
     val vendors = enumValues<Vendors>()
     override fun onCreate() {
         super.onCreate()
-        WordingServiceImp.init(injector)
         Fabric.with(this,
                     Crashlytics.Builder().core(
                             CrashlyticsCore.Builder()

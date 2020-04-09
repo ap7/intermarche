@@ -2,10 +2,6 @@ package com.intermarche.moninter.ui.splash.view
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.MotionEvent
-import androidx.core.view.MotionEventCompat
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
 import com.intermarche.moninter.ui.splash.QueueActivity

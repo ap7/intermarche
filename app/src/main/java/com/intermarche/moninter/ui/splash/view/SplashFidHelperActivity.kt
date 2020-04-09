@@ -2,7 +2,8 @@ package com.intermarche.moninter.ui.splash.view
 
 import android.content.Intent
 import android.os.Bundle
-import com.intermarche.moninter.R
+import android.view.MotionEvent
+import androidx.core.view.MotionEventCompat
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
@@ -54,9 +55,14 @@ abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActiv
             loyalty_layout.show()
             kiwi_barcode.code = cardNumber
         }
-        loyalty_layout.setOnClickListener {
-            couldLaunchNextActivity = false
-            goTo(FullScreenLoyaltyCardActivity.createIntent(this), LOYALTY_CLOSED)
+        loyalty_layout.setOnTouchListener { v, event ->
+            if (couldLaunchNextActivity) {
+                couldLaunchNextActivity = false
+                goTo(FullScreenLoyaltyCardActivity.createIntent(this), LOYALTY_CLOSED)
+                return@setOnTouchListener true
+            } else {
+                return@setOnTouchListener false
+            }
         }
     }
 

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+	<data>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.store.StoreExceptionalClosingViewModel"/>
+	</data>
+
+	<LinearLayout
+		android:orientation="horizontal"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:paddingRight="@dimen/value_16dp"
+		android:paddingLeft="@dimen/value_16dp">
+
+		<TextView
+			android:id="@+id/store_exceptional_closing_cell_day"
+			style="@style/AppTheme.TextAppearance.ExceptionalDate"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_weight="2"
+			android:ellipsize="end"
+			tools:text="Lundi"
+			android:text="@{model.dateLabel}"/>
+
+		<TextView
+			android:id="@+id/store_exceptional_closing_cell_hours"
+			style="@style/AppTheme.TextAppearance.OpeningDay"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="3"
+			android:lineSpacingExtra="10sp"
+			tools:text="09:00 - 20:00"
+			android:text="@{model.dateSlot}"/>
+	</LinearLayout>
+</layout>

@@ -6,7 +6,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
         <variable
             name="model"
             type="com.intermarche.moninter.ui.store.StoreDetailViewModel"/>
@@ -60,7 +59,7 @@
 
                 <include
                     layout="@layout/store_detail_openings"
-                    bind:openingDays="@{model.openingsViewModel}"/>
+                    bind:parentOpening="@{model.openingsViewModel}"/>
 
                 <include
                     layout="@layout/store_detail_services"

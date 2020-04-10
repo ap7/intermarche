@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.GeoIdentity
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.Service
-import com.intermarche.moninter.domain.store.Store.DateTimeSlot
+import com.intermarche.moninter.domain.store.Store.DateSlot
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate.ExceptionalDateType
@@ -24,7 +24,6 @@ import timber.log.Timber
 
 
 internal fun StoreJson.toStore(): Store {
-    Timber.d("YOYOYO ${this.toString()}")
     val openingDays = this.calendar?.toOpeningDays().orEmpty()
     val exceptionalDates = this.calendar?.toExceptionalDates().orEmpty()
 
@@ -85,32 +84,48 @@ internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap 
         .toSortedMap()
         .map { (dayOfWeek, slots) -> OpeningDay(dayOfWeek, slots) }
 
-internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> = exceptionalDates?.mapNotNull { dates ->
+internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
+    val mapSlots = mutableMapOf<String, List<TimeSlot?>>()
+    val parsedDates = mutableListOf<ExceptionalDate>()
 
-    var timeSlot: TimeSlot? = null
-    if (!dates.startHour.isNullOrEmpty() && !dates.endHour.isNullOrEmpty()) {
-        timeSlot = TimeSlot(from = dates.startHour.toLocalTime(),
-                            to = dates.endHour.toLocalTime())
-    }
+    exceptionalDates
+            ?.groupBy{it.startDateISO8601}
+            ?.map{
+                var slots = it.value
+                        .sortedBy{w -> w.startHour}
+                        .map{ v ->
+                            if(!v.startHour.isNullOrEmpty() && !v.endHour.isNullOrEmpty()) {
+                                TimeSlot(v.startHour.toLocalTime(), v.endHour.toLocalTime())
+                            } else null
+                        }.toList()
+                mapSlots[it.key.toString()] = slots
+            }
 
-    var dateSlot: DateTimeSlot? = null
-    if (!dates.startDateISO8601.isNullOrEmpty() && !dates.endDateISO8601.isNullOrEmpty()) {
-        dateSlot = DateTimeSlot(from = dates.startDateISO8601.split("T")[0].toLocalDate(),
-                to = dates.endDateISO8601.split("T")[0].toLocalDate())
-    }
-
-    val type = when (dates.exceptionType) {
-        "OUVERTURE_EXCEPTIONNELLE" -> ExceptionalDateType.EXCEPTIONAL_OPENING
-        "FERMETURE_EXCEPTIONNELLE" -> ExceptionalDateType.EXCEPTIONAL_CLOSING
-        else -> {
-            Timber.w("Unknown exceptional date '${dates.exceptionType}' could not be mapped.")
-            null
+    exceptionalDates?.map{
+        dates ->
+        var dateSlot: DateSlot? = null
+        if (!dates.startDateISO8601.isNullOrEmpty()) {
+            var endDate = dates.endDateISO8601
+            if (endDate == null) endDate = dates.startDateISO8601
+            dateSlot = DateSlot(from = dates.startDateISO8601.split("T")[0].toLocalDate(),
+                                to = endDate.split("T")[0].toLocalDate())
         }
+
+        val type = when (dates.exceptionType) {
+            "OUVERTURE_EXCEPTIONNELLE" -> ExceptionalDateType.EXCEPTIONAL_OPENING
+            "FERMETURE_EXCEPTIONNELLE" -> ExceptionalDateType.EXCEPTIONAL_CLOSING
+            else -> {
+                Timber.w("Unknown exceptional date '${dates.exceptionType}' could not be mapped.")
+                null
+            }
+        }
+
+        val exDate = ExceptionalDate(type, dateSlot, mapSlots[dates.startDateISO8601], dates.isRecurring )
+        if (!parsedDates.contains(exDate)) parsedDates.add(exDate)
     }
 
-    ExceptionalDate(type, dateSlot, timeSlot, dates.isRecurring )
-
-}.orEmpty()
+    return parsedDates.sortedBy { it.date?.from?.toEpochDay() }
+}
 
 internal fun String.firstWord() = split(" ")[0]
 

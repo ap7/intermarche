@@ -324,6 +324,6 @@
     </style>
 
     <style name="ColorSwitchStyle">
-        <item name="colorControlActivated">@color/green_customusation_home</item>
+        <item name="colorControlActivated">@color/green_customisation_home</item>
     </style>
 </resources>

@@ -1,44 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
 
-    <data>
+	<data>
+		<variable
+			name="parentOpening"
+			type="com.intermarche.moninter.ui.store.StoreOpeningViewModel"/>
+	</data>
 
-        <variable
-            name="openingDays"
-            type="com.intermarche.moninter.ui.store.StoreOpeningViewModel"/>
-    </data>
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		visible="@{parentOpening.isShown}">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        visible="@{openingDays.isShown}">
+		<Button
+			android:id="@+id/store_current_opening"
+			style="@style/AppTheme.Button.Borderless.Toggler"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:drawableStart="@drawable/ic_access_time"
+			android:text="@{parentOpening.getCurrentOpenings(context)}"
+			toggleView="@{storeOpeningDays}"
+			tools:text="Ouvert jusqu'à 22:00"
+			/>
 
-        <Button
-            style="@style/AppTheme.Button.Borderless.Toggler"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:drawableStart="@drawable/ic_access_time"
-            android:text="@{openingDays.getCurrentOpenings(context)}"
-            toggleView="@{storeOpeningDays}"
-            tools:text="Ouvert jusqu'à 22:00"
-            />
+		<LinearLayout
+			android:id="@+id/store_opening_days"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@color/white"
+			android:orientation="vertical"
+			contentModels="@{parentOpening.regularOpeningSlots}"
+			contentViewLayout="@{@layout/store_opening_days_cell}"
+			app:layout_constraintTop_toBottomOf="@+id/store_current_opening"
+			android:showDividers="middle"
+			android:divider="@drawable/divider_vertical_transparent_8dp"
+			/>
 
-        <LinearLayout
-            android:id="@+id/store_opening_days"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/white"
-            android:orientation="vertical"
-            contentModels="@{openingDays.slots}"
-            contentViewLayout="@{@layout/store_opening_days_cell}"
-            app:layout_constraintTop_toBottomOf="@+id/store_cta_choose"
-            android:visibility="gone"
-            android:showDividers="middle"
-            android:divider="@drawable/divider_vertical_transparent_8dp"
-            />
-    </LinearLayout>
+		<TextView
+			android:id="@+id/store_exceptional_opening_title"
+			style="@style/AppTheme.TextAppearance.ExceptionalDate"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			app:layout_constraintTop_toBottomOf="@+id/store_opening_days"
+			android:text="Ouvert exceptionnellement"
+			android:textColor="@color/green_open"
+			tools:text="Bla"
+			android:paddingTop="@dimen/value_24dp"
+			android:paddingRight="@dimen/value_16dp"
+			android:paddingLeft="@dimen/value_16dp"
+			android:paddingBottom="@dimen/value_8dp"/>
+
+		<LinearLayout
+			android:id="@+id/store_exceptional_openings"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@color/white"
+			android:orientation="vertical"
+			contentModels="@{parentOpening.exceptionalOpenings}"
+			contentViewLayout="@{@layout/store_exceptional_opening_cell}"
+			app:layout_constraintTop_toBottomOf="@+id/store_exceptional_opening_title"
+			android:visibility="visible"
+			android:showDividers="middle"
+			android:divider="@drawable/divider_vertical_transparent_8dp"
+			/>
+
+		<TextView
+			android:id="@+id/store_exceptional_closing_title"
+			style="@style/AppTheme.TextAppearance.ExceptionalDate"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			app:layout_constraintTop_toBottomOf="@+id/store_exceptional_openings"
+			android:text="Fermé exceptionnellement"
+			android:textColor="@color/soft_red"
+			tools:text="Bla"
+			android:paddingTop="@dimen/value_24dp"
+			android:paddingRight="@dimen/value_16dp"
+			android:paddingLeft="@dimen/value_16dp"
+			android:paddingBottom="@dimen/value_8dp"/>
+
+		<LinearLayout
+			android:id="@+id/store_exceptional_closings"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@color/white"
+			android:orientation="vertical"
+			contentModels="@{parentOpening.exceptionalClosings}"
+			contentViewLayout="@{@layout/store_exceptional_closing_cell}"
+			app:layout_constraintTop_toBottomOf="@+id/store_exceptional_closing_title"
+			android:visibility="visible"
+			android:showDividers="middle"
+			android:divider="@drawable/divider_vertical_transparent_8dp"
+			/>
+	</LinearLayout>
 
 </layout>

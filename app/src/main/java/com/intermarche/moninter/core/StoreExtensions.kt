@@ -163,3 +163,7 @@ fun Store.AccessMode.toImageRes(): Int = when (this) {
     Store.AccessMode.PICKUP -> R.drawable.ic_pickup
     Store.AccessMode.SHIPPING -> R.drawable.ic_shipping
 }
+
+fun Store.OpeningDay.getLabel() = this.day.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()
+fun Store.DateSlot.getLabelFrom() = "${this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.from.dayOfMonth} ${this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)}"
+fun Store.DateSlot.getLabelTo() = "${this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.to.dayOfMonth} ${this.to.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)}"

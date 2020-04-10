@@ -4,7 +4,6 @@ import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
-import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
 
 @Parcelize
@@ -67,8 +66,8 @@ data class Store(
 
     @Parcelize
     data class ExceptionalDate(val type: ExceptionalDateType?,
-                               val date: DateTimeSlot?,
-                               val slot: TimeSlot?,
+                               val date: DateSlot?,
+                               val slots: List<TimeSlot?>?,
                                val isRecurring: Boolean) : Parcelable {
 
         @Parcelize
@@ -88,8 +87,8 @@ data class Store(
                         val to: LocalTime) : Parcelable
 
     @Parcelize
-    data class DateTimeSlot(val from: LocalDate,
-                            val to: LocalDate) : Parcelable
+    data class DateSlot(val from: LocalDate,
+                        val to: LocalDate) : Parcelable
 
     @Parcelize
     data class GeoIdentity(val region: String,

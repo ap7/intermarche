@@ -232,6 +232,11 @@
         <item name="android:textSize">14sp</item>
     </style>
 
+	<style name="AppTheme.TextAppearance.ExceptionalDate">
+		<item name="android:fontFamily">@font/opensans_bold</item>
+		<item name="android:textSize">14sp</item>
+	</style>
+
     <style name="AppTheme.TextAppearance.productDetailsSectionsHeader"
         parent="AppTheme.TextAppearance.Title.H3.Bold">
         <item name="android:textColor">@color/black_header_title</item>

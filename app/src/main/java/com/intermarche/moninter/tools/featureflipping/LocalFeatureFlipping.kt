@@ -22,6 +22,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.JACKPOT
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LS_CARD
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LUCKY_CART_GAME
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MESSENGER_SAV
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.NOTIFICATION_CENTER
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.PRODUCT_DETAILS_V3
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MAX_ONLINE_PAIMENT_REACHED
@@ -73,6 +74,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeatureNotificationCenterEnabled() = isFeatureActivated(NOTIFICATION_CENTER)
     fun isImageProductZoomEnabled() = isFeatureActivated(ZOOM_IMAGE_PRODUCT)
     fun isMaxOnlinePaymentEnabled()= isFeatureActivated(MAX_ONLINE_PAIMENT_REACHED)
+    fun isFeatureMessengerEnabled() = isFeatureActivated(MESSENGER_SAV)
 
 }
 

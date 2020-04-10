@@ -1592,6 +1592,7 @@
     <string name="feature_notification_center">Notification center</string>
     <string name="feature_zoom_image_product">Zoom Images Produit</string>
     <string name="feature_max_online_reached">Blocage paiment en ligne</string>
+    <string name="feature_messenger_sav">Messenger Sav</string>
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
     <string name="too_good_to_go_btn">Découvrir</string>

@@ -33,4 +33,5 @@ object FeatureFlippingDefaultsValues {
     const val NOTIFICATION_CENTER_DEFAULT_VALUE = false
     const val ZOOM_IMAGE_PRODUCT_DEFAULT_VALUE = false
     const val MAX_ORDER_REACHED_ONLINE=false
+    const val MESSENGER_SAV_DEFAULT_VALUE = false
 }

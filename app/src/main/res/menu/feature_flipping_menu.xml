@@ -130,6 +130,8 @@
         <item android:id="@+id/feature_max_order_online"
             android:checkable="true"
             android:title="@string/feature_max_online_reached" />
-
-    </group>
+        <item android:id="@+id/feature_messenger_sav"
+            android:checkable="true"
+            android:title="@string/feature_messenger_sav" />
+	</group>
 </menu>

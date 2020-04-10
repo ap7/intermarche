@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -26,15 +27,20 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureMessengerEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.synthetic.main.account_connected_fragment.view.*
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
@@ -44,7 +50,7 @@ class AccountConnectedFragment : BaseFragment() {
 
     companion object {
         private const val ACCOUNT_DELETION_REQUEST_CODE = 1002
-
+        private val INTER_MARCH_MESSENGER = Uri.parse("https://m.me/366230539391")
         fun newInstance() = AccountConnectedFragment()
     }
 
@@ -78,28 +84,43 @@ class AccountConnectedFragment : BaseFragment() {
     @Inject lateinit var shoppingCart: ShoppingCart
 
     private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
-
     private var lastStoreStatus: StoreStatus? = null
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        var view = inflater.inflate(R.layout.account_connected_fragment, container, false)
-        var activity = activity as AccountActivity
-        if (activity.openOrdersActivityAfterSignIn) {
+        val view = inflater.inflate(R.layout.account_connected_fragment, container, false)
+        val safeActivity = activity
+        if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
             val intent =
                     if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
-                        AccountOrdersListWithMarketPlaceActivity.createIntent(activity)
+                        AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
                     } else {
-                        AccountOrdersActivity.createIntent(activity)
+                        AccountOrdersActivity.createIntent(safeActivity)
                     }
             startActivity(intent)
         }
         return view
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        if (isFeatureMessengerEnabled()) {
+            view.messenger?.show(true)
+            view.messenger?.setOnClickListener {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, INTER_MARCH_MESSENGER))
+                } catch (e: ActivityNotFoundException) {
+                    val safeActivity = activity
+                    if (safeActivity is BaseActivity) {
+                        safeActivity.openCustomTab(INTER_MARCH_MESSENGER)
+                    }
+                }
+            }
+        }
+    }
+
     override fun onAttach(context: Context?) {
         super.onAttach(context)
-
         injector.appComponent().inject(this)
         callbacks = context as Callbacks
     }

@@ -9,7 +9,7 @@ import io.reactivex.Observable
 class RemoteHomeRowRepoImpl(val remoteConfigContract: RemoteConfigContract) : RemoteHomeRowRepo {
 
     override fun fetchRemoteHomeRowModel(): Observable<List<HomeRemoteRowModel>> {
-        return remoteConfigContract.fetchRemoteString("edito").map {
+        return remoteConfigContract.getRemoteConfigString("edito").map {
             GsonBuilder().create().fromJson(it, EditoResponse::class.java).home
         }
     }

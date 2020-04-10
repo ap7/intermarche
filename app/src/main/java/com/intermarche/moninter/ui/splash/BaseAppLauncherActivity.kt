@@ -1,7 +1,11 @@
 package com.intermarche.moninter.ui.splash
 
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.net.Uri
+import android.os.Bundle
+import com.batch.android.Batch
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -16,6 +20,8 @@ import com.intermarche.moninter.system.UriToIntentMapper
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
+import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.splash.view.SplashScreenActivity.Companion
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.monInterApplication
@@ -34,8 +40,15 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
     @Inject lateinit var syncer: ShoppingCartSyncer
     @Inject lateinit var userProfile: UserProfile
     @Inject lateinit var notificationsManager: MobileNotificationsManager
-
+    private val batchAlreadyResetPrefKey = "batch_already_reset"
+    private lateinit var batchSharedPefs: SharedPreferences
     var couldLaunchNextActivity: Boolean = true
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
+    }
+
     fun lunchApp() {
         if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
             return
@@ -71,6 +84,23 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+
+        if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
+            Batch.User.editor().clearAttributes().clearTags().save()
+            batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
+        }
+        tagManager.setBatchDoNotDisturbMode(true)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {
+        OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
+            viewModel.dontShowOnBoardingNextTime()
+            manageRedirectionWhenNoOnboarding()
+        }
+        else -> super.onActivityResult(requestCode, resultCode, data)
+    }
 
     fun manageRedirectionWhenNoOnboarding() {
         if (viewModel.isFreshVisitor) {

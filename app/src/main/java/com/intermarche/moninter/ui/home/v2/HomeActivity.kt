@@ -330,8 +330,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         loadEditoRemoteConfig()
 
         loadHeaderRemoteImage()
-
-        StoEventCommunicator.addStoFormatsListener(this)
         tagManager.trackScreenCriteo(StoHomePage)
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
@@ -661,7 +659,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onPause() {
         super.onPause()
-        StoEventCommunicator.removeStoFormatsListener(this)
         disposables.clear()
         luckyCartDisposable.clear()
     }

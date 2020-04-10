@@ -29,9 +29,9 @@ object FeatureFlippingDefaultsValues {
     const val HOME_EDITO_REMOTE_DEFAULT_VALUE = false
     const val HOME_HEADER_REMOTE_DEFAULT_VALUE = false
     const val RATING_POPUP_DEFAULT_VALUE = false
-    const val QUEUE_IT_DEFAULT_VALUE=false
     const val UNAVAILABLE_SLOT_DEFAULT_VALUE = false
     const val NOTIFICATION_CENTER_DEFAULT_VALUE = false
     const val ZOOM_IMAGE_PRODUCT_DEFAULT_VALUE = false
     const val MAX_ORDER_REACHED_ONLINE=false
+    const val MESSENGER_SAV_DEFAULT_VALUE = false
 }

@@ -51,7 +51,8 @@
 			android:paddingTop="@dimen/value_24dp"
 			android:paddingRight="@dimen/value_16dp"
 			android:paddingLeft="@dimen/value_16dp"
-			android:paddingBottom="@dimen/value_8dp"/>
+			android:paddingBottom="@dimen/value_8dp"
+			visible="@{parentOpening.exceptionalOpenings.size() > 0}"/>
 
 		<LinearLayout
 			android:id="@+id/store_exceptional_openings"
@@ -65,7 +66,7 @@
 			android:visibility="visible"
 			android:showDividers="middle"
 			android:divider="@drawable/divider_vertical_transparent_8dp"
-			/>
+			visible="@{parentOpening.exceptionalOpenings.size() > 0}"/>
 
 		<TextView
 			android:id="@+id/store_exceptional_closing_title"
@@ -79,7 +80,8 @@
 			android:paddingTop="@dimen/value_24dp"
 			android:paddingRight="@dimen/value_16dp"
 			android:paddingLeft="@dimen/value_16dp"
-			android:paddingBottom="@dimen/value_8dp"/>
+			android:paddingBottom="@dimen/value_8dp"
+			visible="@{parentOpening.exceptionalClosings.size() > 0}"/>
 
 		<LinearLayout
 			android:id="@+id/store_exceptional_closings"
@@ -93,7 +95,7 @@
 			android:visibility="visible"
 			android:showDividers="middle"
 			android:divider="@drawable/divider_vertical_transparent_8dp"
-			/>
+			visible="@{parentOpening.exceptionalClosings.size() > 0}"/>
 	</LinearLayout>
 
 </layout>

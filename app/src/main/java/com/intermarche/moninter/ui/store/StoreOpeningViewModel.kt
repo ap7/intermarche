@@ -13,11 +13,7 @@ import com.intermarche.moninter.domain.store.Store.ExceptionalDate.ExceptionalDa
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.uiFormat
-import org.threeten.bp.Clock
-import org.threeten.bp.DayOfWeek
-import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.format.TextStyle.FULL_STANDALONE
-import java.util.Locale
+import org.threeten.bp.*
 
 /**
  * ViewModel for a store opening
@@ -29,15 +25,19 @@ class StoreOpeningViewModel(private val store: Store,
 
     val isShown = store.openingDays.isNotEmpty()
 
-    val regularOpeningSlots = store.openingDays.map { StoreOpeningDayViewModel(it, ZonedDateTime.now(clock).dayOfWeek) }
-
-    val exceptionalOpenings = store.exceptionalDates?.filter { it.type == EXCEPTIONAL_OPENING }?.map { StoreExceptionalOpeningViewModel(it) }
-
-    val exceptionalClosings = store.exceptionalDates?.filter { it.type == EXCEPTIONAL_CLOSING }?.map { StoreExceptionalClosingViewModel(it) }
+    val exceptionalOpenings = store.exceptionalDates?.filter { it.type == EXCEPTIONAL_OPENING }
+    val exceptionalClosings = store.exceptionalDates?.filter { it.type == EXCEPTIONAL_CLOSING }
 
     val nextExceptionalOpening = if (exceptionalOpenings?.size == 0) null else exceptionalOpenings?.subList(0, 1)
-
     val nextExceptionalClosing = if (exceptionalClosings?.size == 0) null else exceptionalClosings?.subList(0, 1)
+
+    val regularOpeningSlots = store.openingDays.map { StoreOpeningDayViewModel(it, LocalDateTime.now(clock), nextExceptionalOpening, nextExceptionalClosing) }
+
+    val exceptionalOpeningsViewModel = exceptionalOpenings?.map { StoreExceptionalOpeningViewModel(it) }
+    val exceptionalClosingsViewModel = exceptionalClosings?.map { StoreExceptionalClosingViewModel(it) }
+
+    val nextExceptionalOpeningViewModel = if (exceptionalOpeningsViewModel?.size == 0) null else exceptionalOpeningsViewModel?.subList(0, 1)
+    val nextExceptionalClosingViewModel = if (exceptionalClosingsViewModel?.size == 0) null else exceptionalClosingsViewModel?.subList(0, 1)
 }
 
 /* *********************************************
@@ -47,15 +47,50 @@ class StoreOpeningViewModel(private val store: Store,
 /**
  * Representation of an opening day
  */
-class StoreOpeningDayViewModel(day: OpeningDay, currentDayOfWeek: DayOfWeek) {
-    val openingDay = day.getLabel()
+class StoreOpeningDayViewModel(val day: OpeningDay, val now: LocalDateTime, val exceptionalOpening: List<ExceptionalDate>?, val exceptionalClosing: List<ExceptionalDate>?) {
+
     val slots = day.slots
             .sortedBy { it.from }
             .joinToString(
                     separator = ", ",
                     transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
             )
-    val isToday: Boolean = currentDayOfWeek == day.day
+    val isToday: Boolean = now.dayOfWeek == day.day
+
+    fun getOpeningDayLabel() : String {
+        val openingDay = day.getLabel()
+        var exceptionalIdentifier = ""
+
+        var exceptionalDayOfWeekList = mutableListOf<DayOfWeek>()
+
+        exceptionalOpening?.firstOrNull()?.let {
+            var d = it.date?.from
+            while(!exceptionalDayOfWeekList.contains(it.date?.to?.dayOfWeek)) {
+                d?.let {localDate ->
+                    val diffDays = localDate.compareTo(now.toLocalDate())
+                    if (diffDays in 0..6) // only consider from now to now + 6 days
+                        exceptionalDayOfWeekList.add(localDate.dayOfWeek)
+                }
+                d = d?.plusDays(1)
+            }
+        }
+
+        exceptionalClosing?.firstOrNull()?.let {
+            var d = it.date?.from
+            while(!exceptionalDayOfWeekList.contains(it.date?.to?.dayOfWeek)) {
+                d?.let {localDate ->
+                    val diffDays = localDate.compareTo(now.toLocalDate())
+                    if (diffDays in 0..6) // only consider from now to now + 6 days
+                        exceptionalDayOfWeekList.add(localDate.dayOfWeek)
+                }
+                d = d?.plusDays(1)
+            }
+        }
+
+        if (exceptionalDayOfWeekList.contains(day.day)) exceptionalIdentifier = "*"
+
+        return "${openingDay}${exceptionalIdentifier}"
+    }
 }
 
 class StoreExceptionalOpeningViewModel(exceptionalDate: ExceptionalDate) {

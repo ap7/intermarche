@@ -24,7 +24,7 @@
             android:ellipsize="end"
             tools:text="Lundi"
             bold="@{model.isToday}"
-            android:text="@{model.openingDay}"/>
+            android:text="@{model.getOpeningDayLabel()}"/>
 
         <TextView
             android:id="@+id/store_opening_days_cell_hours"

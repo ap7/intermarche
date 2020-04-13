@@ -34,6 +34,10 @@ class StoreOpeningViewModel(private val store: Store,
     val exceptionalOpenings = store.exceptionalDates?.filter { it.type == EXCEPTIONAL_OPENING }?.map { StoreExceptionalOpeningViewModel(it) }
 
     val exceptionalClosings = store.exceptionalDates?.filter { it.type == EXCEPTIONAL_CLOSING }?.map { StoreExceptionalClosingViewModel(it) }
+
+    val nextExceptionalOpening = if (exceptionalOpenings?.size == 0) null else exceptionalOpenings?.subList(0, 1)
+
+    val nextExceptionalClosing = if (exceptionalClosings?.size == 0) null else exceptionalClosings?.subList(0, 1)
 }
 
 /* *********************************************

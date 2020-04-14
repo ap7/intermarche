@@ -14,8 +14,8 @@ import java.util.concurrent.TimeUnit.SECONDS
 class HttpApiFactory(baseUrl: String) {
 
     companion object {
-        const val CONNECTION_TIMEOUT = 5L
-        const val READ_TIMEOUT = 5L
+        const val CONNECTION_TIMEOUT = 10L
+        const val READ_TIMEOUT = 10L
     }
 
     private object HttpClient {

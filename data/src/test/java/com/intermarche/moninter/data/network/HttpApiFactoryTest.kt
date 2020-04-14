@@ -13,7 +13,8 @@ import retrofit2.http.GET
 class HttpApiFactoryTest {
 
     interface TestService {
-        @GET("query") fun query(): Single<String>
+        @GET("query")
+        fun query(): Single<String>
     }
 
     private lateinit var mockServer: MockServer
@@ -45,9 +46,9 @@ class HttpApiFactoryTest {
     }
 
     @Test
-    fun should_timeout_after_5_seconds() {
+    fun should_timeout_after_10_seconds() {
         mockServer.setDispatcher {
-            Thread.sleep(6000)
+            Thread.sleep(11000)
             MockResponse().setResponseCode(200).setBody("success")
         }
         val observer = TestObserver<String>()

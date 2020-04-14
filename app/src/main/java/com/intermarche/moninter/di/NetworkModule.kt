@@ -70,8 +70,8 @@ import javax.inject.Singleton
 @Module
 class NetworkModule {
     companion object {
-        const val CONNECTION_TIMEOUT = 7L
-        const val READ_TIMEOUT = 7L
+        const val CONNECTION_TIMEOUT = 10L
+        const val READ_TIMEOUT = 10L
         const val DATADOME_USER_AGENT = "BLOCKUA"
         const val USER_AGENT_HEADER = "User-Agent"
         const val USER_AGENT_ITM = "itm-android"

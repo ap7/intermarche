@@ -5,7 +5,7 @@
 	<data>
 		<variable
 			name="model"
-			type="com.intermarche.moninter.ui.store.StoreExceptionalClosingViewModel"/>
+			type="com.intermarche.moninter.ui.store.StoreExceptionalDateViewModel"/>
 	</data>
 
 	<LinearLayout
@@ -33,6 +33,7 @@
 			android:layout_weight="3"
 			android:lineSpacingExtra="10sp"
 			tools:text="09:00 - 20:00"
-			android:text="@{model.dateSlot}"/>
+			android:text="@{model.dateSlot}"
+			visible="@{model.showDateSlot}"/>
 	</LinearLayout>
 </layout>

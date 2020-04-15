@@ -43,7 +43,7 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:text="@string/store_detail_exceptional_date_text"
-			style="@style/AppTheme.TextAppearance.OpeningDay"
+			style="@style/AppTheme.TextAppearance.OpeningDayExceptionalLabel"
 			android:paddingTop="@dimen/value_8dp"
 			android:paddingLeft="@dimen/value_16dp"
 			android:textStyle="italic"

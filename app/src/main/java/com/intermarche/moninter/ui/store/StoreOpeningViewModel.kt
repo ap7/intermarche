@@ -97,8 +97,8 @@ class StoreOpeningDayViewModel(val day: OpeningDay, val now: LocalDateTime, val 
 
 class StoreExceptionalDateViewModel(exceptionalDate: ExceptionalDate) {
     val dateLabel = exceptionalDate.date?.let {
-        if (it.from == it.to) it.getLabelFrom()
-        else { "Du ${it.getLabelFrom().toLowerCase()} jusqu'au ${it.getLabelTo().toLowerCase()}" }
+        if (it.from == it.to) it.getLabelFrom(true, true)
+        else { it.getLabel() }
     }
 
     val dateSlot = exceptionalDate.slots

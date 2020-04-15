@@ -263,8 +263,26 @@ fun Store.AccessMode.toImageRes(): Int = when (this) {
 }
 
 fun Store.OpeningDay.getLabel() = this.day.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()
-fun Store.DateSlot.getLabelFrom() = "${this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.from.dayOfMonth} ${this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)}"
-fun Store.DateSlot.getLabelTo() = "${this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.to.dayOfMonth} ${this.to.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)}"
+fun Store.DateSlot.getLabelFrom(showMonth: Boolean, canShowYear: Boolean) : String {
+    var monthLabel = ""
+    if (showMonth) monthLabel = this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)
+
+    var yearLabel = ""
+    if (canShowYear && this.from.year > ZonedDateTime.now().year) yearLabel = this.from.year.toString()
+
+  return "${this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.from.dayOfMonth} ${monthLabel} ${yearLabel}"
+}
+fun Store.DateSlot.getLabelTo(canShowYear: Boolean) : String {
+    var yearLabel = ""
+    if (canShowYear && this.to.year > ZonedDateTime.now().year) yearLabel = this.to.year.toString()
+    return "${this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.to.dayOfMonth} ${this.to.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)} ${yearLabel}"
+}
+fun Store.DateSlot.getLabel() : String {
+    var showMonthForFromDate = true
+    if (this.from.month == this.to.month) showMonthForFromDate = false
+
+    return "Du ${this.getLabelFrom(showMonthForFromDate, false).toLowerCase()} au ${this.getLabelTo(true).toLowerCase()}".replace("\\s+".toRegex(), " ")
+}
 
 fun Store.getExceptionalOpenings() = this.exceptionalDates?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING }
 fun Store.getExceptionalClosings() = this.exceptionalDates?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING }

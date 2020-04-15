@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.account.management
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -12,8 +14,11 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureNotificationCenterEnabled
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.AccountConnectedFragment.Companion
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.store.handleStoreStatus
@@ -35,6 +40,9 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
         private const val TAG_FRAGMENT_CONNECTED = "TAG_FRAGMENT_CONNECTED"
         private const val TAG_FRAGMENT_NOT_CONNECTED = "TAG_FRAGMENT_NOT_CONNECTED"
+
+        private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
+
 
         fun createIntent(source: Context, openOrdersActivityAfterSignIn: Boolean = false) =
                 source.intentFor<AccountActivity>().apply {
@@ -59,7 +67,17 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        if (LocalFeatureFlipping.isFeatureMessengerEnabled()) {
+            messenger?.show(true)
+            messenger?.setOnClickListener {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, INTER_MARCHE_MESSENGER))
+                } catch (e: ActivityNotFoundException) {
+                    openCustomTab(INTER_MARCHE_MESSENGER)
 
+                }
+            }
+        }
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
 
     }
@@ -87,7 +105,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             toolbar_notification.show()
             val unreadNotificationCount = notificationRepository.getAvailableNotifications()
                     .count { it.isUnread }
-            if (unreadNotificationCount == 0){
+            if (unreadNotificationCount == 0) {
                 toolbar_notification_count.go()
             } else {
                 toolbar_notification_count.show()

@@ -133,22 +133,39 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
     val exceptionalClosing = this.getNextExceptionalClosing()?.firstOrNull()
     if (exceptionalClosing != null && nextSlotDateTime != null) {
         var closing = exceptionalClosing.date?.from
-        if (nextSlotDateTime.toLocalDate() == closing) {
-            nextSlotDateTime = nextSlotDateTime.plusDays(1)
-            diffDays++
-        }
-        while (closing != exceptionalClosing.date?.to?.plusDays(1)) {
-            if (nextSlotDateTime.toLocalDate() == closing) {
+        closing?.let { it ->
+            var closingDate = it
+            if (nextSlotDateTime.toLocalDate() == closingDate) {
                 nextSlotDateTime = nextSlotDateTime.plusDays(1)
                 diffDays++
+                nextOpeningDay = openingDays.firstOrNull { it.day == nextSlotDateTime.dayOfWeek }
+                while (nextOpeningDay == null) {
+                    nextSlotDateTime = nextSlotDateTime.plusDays(1)
+                    diffDays++
+                    nextOpeningDay = openingDays.firstOrNull { it.day == nextSlotDateTime.dayOfWeek }
+                }
             }
-            closing = closing?.plusDays(1)
+            while (closingDate <= exceptionalClosing.date?.to) {
+                var valueToAdd = 1L
+                if (nextSlotDateTime.toLocalDate() == closingDate) {
+                    nextSlotDateTime = nextSlotDateTime.plusDays(1)
+                    nextOpeningDay = openingDays.firstOrNull { it.day == nextSlotDateTime.dayOfWeek }
+                    diffDays++
+                    valueToAdd = 1L
+                    while (nextOpeningDay == null) {
+                        nextSlotDateTime = nextSlotDateTime.plusDays(1)
+                        diffDays++
+                        valueToAdd++
+                        nextOpeningDay = openingDays.firstOrNull { it.day == nextSlotDateTime.dayOfWeek }
+                    }
+                }
+                closingDate = closingDate.plusDays(valueToAdd)
+            }
         }
     }
 
     // re-calculate return values
     if (diffDays > 0) {
-        nextOpeningDay = openingDays.firstOrNull { it.day == nextSlotDateTime.dayOfWeek }
         nextOpenDayOfWeek = nextOpeningDay?.day
 
         if (currentTime.plusDays(1).toLocalDate() == nextSlotDateTime.toLocalDate()) {
@@ -186,8 +203,8 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
     }
 
     if (dateFound) {
-        nextOpeningDay = Store.OpeningDay(nextSlotDateTime.dayOfWeek, slots as List<TimeSlot>)
-        nextOpenDayOfWeek = nextOpeningDay.day
+        var nextOpeningDay2 = Store.OpeningDay(nextSlotDateTime.dayOfWeek, slots as List<TimeSlot>)
+        nextOpenDayOfWeek = nextOpeningDay2.day
 
         if (currentTime.plusDays(1).toLocalDate() == nextSlotDateTime.toLocalDate()) {
             // CASE 2 -> next opening is tomorrow
@@ -199,7 +216,7 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
             }
         }
 
-        val nextTimeSlot = nextOpeningDay?.slots?.minBy { it.from.toSecondOfDay() }
+        val nextTimeSlot = nextOpeningDay2.slots.minBy { it.from.toSecondOfDay() }
 
         if (nextTimeSlot != null) {
             nextTimeSlotResult = nextTimeSlot

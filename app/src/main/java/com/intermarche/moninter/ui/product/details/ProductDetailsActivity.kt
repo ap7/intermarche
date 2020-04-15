@@ -7,19 +7,16 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View.VISIBLE
-import android.widget.LinearLayout.SHOW_DIVIDER_NONE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
-import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isImageProductZoomEnabled
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -54,12 +51,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class ProductDetailsActivity : BaseActivity(
-        layoutId = if (isProductDetailsV3Enabled()) {
-            R.layout.product_details_activity_v_3
-        } else {
-            R.layout.product_details_activity
-        }), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
+class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
 
     companion object {
@@ -104,8 +96,7 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
-    private val bindingsLegacy by bind<ProductDetailsActivityBinding>(R.id.product_details_activity_legacy)
-    private val bindingsV3 by bind<com.intermarche.moninter.databinding.ProductDetailsActivityV3Binding>(R.id.product_details_activity)
+    private val bindings by bind<com.intermarche.moninter.databinding.ProductDetailsActivityBinding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
     private var dialog: AlertDialog? = null
     lateinit var product: Product
@@ -133,13 +124,7 @@ class ProductDetailsActivity : BaseActivity(
         } else {
             transition.addListener(viewModel)
         }
-        if (isProductDetailsV3Enabled()) {
-            bindingsV3.model = viewModel
-
-        } else {
-            bindingsLegacy.model = viewModel
-
-        }
+        bindings.model = viewModel
         when (openedFrom) {
             FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
             FROM_PRODUCT_FAMILY -> {
@@ -177,9 +162,6 @@ class ProductDetailsActivity : BaseActivity(
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        if (!isProductDetailsV3Enabled()) {
-            bindingsLegacy.infoContainer.showDividers = SHOW_DIVIDER_NONE
-        }
         finishAfterTransition()
         return true
     }

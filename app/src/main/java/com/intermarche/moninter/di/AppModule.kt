@@ -93,7 +93,6 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
-import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
@@ -778,10 +777,7 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideAdsFactory(luckyCartRepository: LuckyCartRepository): AdsFactory {
         return AdsFactory().apply {
-            if (LocalFeatureFlipping.isLuckyCartEnabled()) {
-                addPartner(LUCKY_CART, luckyCartRepository)
-            }
-
+            addPartner(LUCKY_CART, luckyCartRepository)
             if (LocalFeatureFlipping.isLuckyCartGameEnabled()) {
                 addPartner(LUCKY_CART_GAME, luckyCartRepository)
             }

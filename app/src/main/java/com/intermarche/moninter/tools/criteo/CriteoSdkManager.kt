@@ -23,20 +23,14 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
-import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
-import com.intermarche.moninter.domain.store.user.UserShouldChoose
-import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import timber.log.Timber
-import java.util.Optional
 
 class CriteoSdkManager(val userStoresManager: UserStoresManager, val applicationContext: Context, val stoRetrieverInterface: StoRetrieverInterface, val tagContext: TagContext) {
 
@@ -56,10 +50,8 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
     var isCriteoEnabled = false
 
     fun initCriteo() {
-        if (LocalFeatureFlipping.isFeatureCriteoButterFlyEnabled()) {
-            enableSdk()
-            setStore()
-        }
+        enableSdk()
+        setStore()
     }
 
 

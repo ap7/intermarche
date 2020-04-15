@@ -31,8 +31,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDoublePanierActivated
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureActivated
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
@@ -51,7 +51,6 @@ import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity.Companion.DELIVERY_METHODS
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
-import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -103,7 +102,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val COMPLETE_CONFLICT_DELETION_CODE = 140
         private const val CART_TYPE_EXTRA_KEY = "cart_type"
         private const val CAME_FROM_DOUBLE_CART = "come_from_double_cart"
-        fun createIntent(source: Context) = if (isDoublePanierActivated()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()
+        fun createIntent(source: Context) = if (isFeatureActivated(MARKET_PLACE)) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()
         fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType) =
                 source.intentFor<ShoppingCartActivity>().apply {
                     putExtra(CAME_FROM_DOUBLE_CART, doubleCart)
@@ -151,11 +150,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         if (!viewModel.isUserSignedIn) {
             goTo(ProductUniversesActivity.createIntent(this))
         } else {
-            if (LocalFeatureFlipping.isFavouriteProductsListEnabled()) {
-                goTo(FavouriteActivity.createIntent(this))
-            } else {
-                goTo(FavouriteProductsActivity.createIntent(this))
-            }
+            goTo(FavouriteActivity.createIntent(this))
         }
     }
 

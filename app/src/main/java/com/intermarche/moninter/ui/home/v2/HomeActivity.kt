@@ -43,9 +43,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isCustomisationHomeEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureCriteoFlagShipEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
@@ -249,14 +246,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
 
         }
-        if (isCustomisationHomeEnabled()) {
-            btnConfigureHome.setOnClickListener {
-                goTo(Intent(this, HomeCustomisationActivity::class.java))
-            }
-        } else {
-            btnConfigureHome.go()
+        btnConfigureHome.setOnClickListener {
+            goTo(Intent(this, HomeCustomisationActivity::class.java))
         }
-
         search_container.setOnClickListener {
             goTo(SearchActivity.createIntent(this@HomeActivity))
         }
@@ -266,7 +258,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             }
         }
 
-        handelFeatureFlippingScan()
+        handleScanProduct()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         home_pending_order_title.text = getString(R.string.my_order_home_title)
 
@@ -280,7 +272,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
-        handelFeatureFlippingScan()
+        handleScanProduct()
         intent?.let {
             if (it.getBooleanExtra(SHOW_POP_UP_LOGOUT_EXTRA, false)) {
                 showLogoutPopup()
@@ -304,16 +296,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
     }
 
-    private fun handelFeatureFlippingScan() {
-        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
-            icnSearchWithScan.show()
-            icnSearchWithScan.setOnClickListener {
-                goTo(Intent(this, SearchActivity::class.java).apply {
-                    putExtra(ARG_START_SCAN, true)
-                })
-            }
-        } else {
-            icnSearchWithScan.hide()
+    private fun handleScanProduct() {
+        icnSearchWithScan.show()
+        icnSearchWithScan.setOnClickListener {
+            goTo(Intent(this, SearchActivity::class.java).apply {
+                putExtra(ARG_START_SCAN, true)
+            })
         }
     }
 
@@ -498,35 +486,33 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun updateLocalItemsPosition() {
-        if (isCustomisationHomeEnabled()) {
-            var index = 1
-            HomeCustomisation.items.forEach {
+        var index = 1
+        HomeCustomisation.items.forEach {
 
-                when (it.keyLocal) {
-                    PROSPECTUS -> {
-                        rearrangeItemView(id.home_prospectuses, index)
-                    }
-                    RAYONS -> {
-                        rearrangeItemView(id.products_categories, index)
-                    }
-                    GALLERIES -> {
-                        rearrangeItemView(id.home_galleries, index)
-                    }
-                    SHOPANIMATION -> {
-                        rearrangeItemView(id.shop_animations, index)
-
-                    }
-                    COMMANDES -> {
-                        rearrangeItemView(id.home_pending_order_container, index)
-
-                    }
-                    LOYALTY -> {
-                        rearrangeItemView(id.home_loyalty_container, index)
-                    }
+            when (it.keyLocal) {
+                PROSPECTUS -> {
+                    rearrangeItemView(id.home_prospectuses, index)
+                }
+                RAYONS -> {
+                    rearrangeItemView(id.products_categories, index)
+                }
+                GALLERIES -> {
+                    rearrangeItemView(id.home_galleries, index)
+                }
+                SHOPANIMATION -> {
+                    rearrangeItemView(id.shop_animations, index)
 
                 }
-                index += 1
+                COMMANDES -> {
+                    rearrangeItemView(id.home_pending_order_container, index)
+
+                }
+                LOYALTY -> {
+                    rearrangeItemView(id.home_loyalty_container, index)
+                }
+
             }
+            index += 1
         }
     }
 

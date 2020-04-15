@@ -4,7 +4,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
@@ -28,9 +27,7 @@ class EmptyCartView(private val isUserConnected: Boolean, view: View, onEmptyCar
         return if (!isUserConnected) {
             view.context.getString(R.string.shopping_cart_empty_not_connected_action_label)
         } else {
-            if (LocalFeatureFlipping.isFavouriteProductsListEnabled()) {
-                view.context.getString(R.string.shopping_cart_empty_action_label)
-            } else view.context.getString(R.string.shopping_cart_empty_action_label_legacy)
+            view.context.getString(R.string.shopping_cart_empty_action_label)
         }
     }
 
@@ -38,9 +35,7 @@ class EmptyCartView(private val isUserConnected: Boolean, view: View, onEmptyCar
         return if (!isUserConnected) {
             view.context.getString(R.string.shopping_cart_not_connected_empty_message)
         } else {
-            if (LocalFeatureFlipping.isFavouriteProductsListEnabled()) {
-                view.context.getString(R.string.shopping_cart_empty_message)
-            } else view.context.getString(R.string.shopping_cart_empty_message_legacy)
+            view.context.getString(R.string.shopping_cart_empty_message)
         }
     }
 

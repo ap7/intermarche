@@ -41,8 +41,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isUsualProductsUpdateEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
@@ -675,7 +673,7 @@ class UsualProductHeaderViewModel(nbrProducts: Int,
 
     var labelNbrProducts: ObservableString = ObservableString(if (isFavouriteListDetails) listName else "$nbrProducts Produits")
     var isEditMode: ObservableBoolean = ObservableBoolean(false)
-    var shouldShowHeader: ObservableBoolean = ObservableBoolean(if (!isUsualProductsUpdateEnabled() || (isFavouriteListDetails && !isFavouriteProductsListSecondPartEnabled())) false else showHeader)
+    var shouldShowHeader: ObservableBoolean = ObservableBoolean(showHeader)
 
 
     fun onEditClicked() {
@@ -759,7 +757,7 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
         }
     }
 
-    var isAddToListVisible = isFavouriteProductsListSecondPartEnabled() && listener != null
+    var isAddToListVisible = listener != null
 
     val soldByText =
             cellModel.marketPlaceSeller?.let {

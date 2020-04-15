@@ -23,9 +23,6 @@ import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.HISTORIC_SEARCH
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.SEARCH_WITH_SCAN
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.ButterflyViewModel
@@ -159,7 +156,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         bindings.autocomplete = autocompleteViewModel
         search_last_layout.itemAnimator = DefaultItemAnimator()
 
-        if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN) && showScan) {
+        if (showScan) {
             scan.show()
             scan_divider.show()
         } else {
@@ -188,13 +185,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                     search_last_layout.go(true)
                     scan_divider.go(true)
                 } else {
-                    if (LocalFeatureFlipping.isFeatureActivated(SEARCH_WITH_SCAN)) {
-                        scan.show(true)
-                        scan_divider.show(false)
-                    }
-                    if (LocalFeatureFlipping.isFeatureActivated(HISTORIC_SEARCH)) {
-                        search_last_layout.show(true)
-                    }
+                    scan.show(true)
+                    scan_divider.show(false)
+                    search_last_layout.show(true)
                 }
                 return true
             }

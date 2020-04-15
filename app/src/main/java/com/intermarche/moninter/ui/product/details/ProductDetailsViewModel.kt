@@ -38,7 +38,6 @@ import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.domain.product.details.isNull
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -48,8 +47,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isProductDetailsV3Enabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -232,7 +229,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     fun getBenefitUi() = benefit?.toUiBenefit(resources, Locale.getDefault(), currency)
     fun getBenefitConditions() = benefit?.toDescription(Locale.getDefault(), resources)
 
-    var isAddToListVisible = !product.isMarketPlace && userSession.isSignedIn() && isFavouriteProductsListSecondPartEnabled()
+    var isAddToListVisible = !product.isMarketPlace && userSession.isSignedIn()
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
@@ -416,11 +413,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val isLoading = ObservableBoolean(false)
     val handler = Handler(Looper.getMainLooper())
     val productInfo = ObservableField<ProductInfoViewModel>()
-    val productInfoLegacy = ObservableField<ProductInfoViewModelLegacy>()
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
     val productInfoSectionVisibility = ObservableBoolean(false)
     val productNutritionSectionVisibility = ObservableBoolean(false)
-    val nutritionFactsLegacy = ObservableField<ProductNutritionFactsViewModelLegacy>()
     val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
     val nutritionGroupLabel = ObservableField<String>()
     val productDetailsInfoVisibility = ObservableBoolean(false)
@@ -534,34 +529,22 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
         updateSimilarOfferViewModels()
         productNutritionSectionVisibility.set(productDetails.nutritionFacts != null)
-
-        if (!isProductDetailsV3Enabled()) {
-            productDetails.productInfo?.let {
-                productInfoLegacy.set(ProductInfoViewModelLegacy(it))
-            }
-            productInfoSectionVisibility.set(productDetails.productInfo?.let {
-                !it.isNull()
-            } ?: false)
-            nutritionFactsLegacy.set(productDetails.nutritionFacts?.let { ProductNutritionFactsViewModelLegacy(it) })
+        productInfoSectionVisibility.set(productDetails.informations?.sections?.isNullOrEmpty() == false)
+        if (isMarketPlace) {
+            productDetails.product.marketPlace?.offers?.firstOrNull() {
+                it.bestOffer
+            }?.ecoparticipationDeee
         } else {
-            productInfoSectionVisibility.set(productDetails.informations?.sections?.isNullOrEmpty() == false)
-            if (isMarketPlace) {
-                productDetails.product.marketPlace?.offers?.firstOrNull() {
-                    it.bestOffer
-                }?.ecoparticipationDeee
-            } else {
-                productDetails.ecoparticipationDeee
+            productDetails.ecoparticipationDeee
 
-            }?.let {
-                ecoTaxPrice.set(it)
-            }
-            productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null)
-            nutritionGroupLabel.set(productDetails.nutrition?.label)
-            productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
-            productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
-            nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
+        }?.let {
+            ecoTaxPrice.set(it)
         }
-
+        productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null)
+        nutritionGroupLabel.set(productDetails.nutrition?.label)
+        productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
+        productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
+        nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
         productDetails.productBrandImage?.let {
             brandImageVisibility.set(true)
             brandImageUrl.set(it)

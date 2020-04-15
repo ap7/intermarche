@@ -55,22 +55,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
         while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)
-
-            if (menuItem.groupId == R.id.technicals_feature_flipping_group) {
-                val menuItemSwitchView = Switch(this)
-
-                // Add a toggle button to each feature menu item
-                if (BuildConfig.BUILD_TYPE=="rc"){
-                    menuItem?.isVisible=false
-                }else{
-                    menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
-                    MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
-
-                }
-
-                // Display toggled features as checked in the menu
-                menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
-            } else if (menuItem.groupId == R.id.env_group) {
+            if (menuItem.groupId == R.id.env_group) {
                 // Add a toggle button to each environment menu item
                 val menuItemSwitchView = Switch(this)
                 menuItemSwitchView.setOnClickListener { _ -> updateEnvironment(debugNavigationView.menu, menuItem) }

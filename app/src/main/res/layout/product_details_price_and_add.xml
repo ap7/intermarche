@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:bind="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        tools:showIn="@layout/product_details_activity">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <variable
-            name="model"
-            type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel"/>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipChildren="false"
         android:paddingBottom="@dimen/value_8dp"
@@ -22,8 +19,7 @@
         android:paddingTop="@dimen/value_8dp"
         android:transitionGroup="false">
 
-        <include
-            android:id="@+id/product_details_benefit"
+        <include android:id="@+id/product_details_benefit"
             style="@style/AppTheme.Benefit"
             layout="@layout/benefit_view"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -31,12 +27,10 @@
             app:layout_constraintTop_toTopOf="parent"
             bind:benefitView="@{model.benefitUi}"
             bind:hasBenefit="@{model.hasBenefit}"
-            bind:transitionName="@{@string/shared_elt_benefit}"
-            />
+            bind:transitionName="@{@string/shared_elt_benefit}" />
 
         <!-- Shopping Cart Button -->
-        <ImageButton
-            android:id="@+id/product_details_shopping_cart"
+        <ImageButton android:id="@+id/product_details_shopping_cart"
             visible="@{!model.isInCart}"
             whenNotVisible='@{"invisible"}'
             android:visibility="invisible"
@@ -51,11 +45,10 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_cart_add"
-            tools:visibility="invisible"/>
+            tools:visibility="invisible" />
 
         <!-- Shopping Cart Quantity -->
-        <Button
-            android:id="@+id/product_details_quantity"
+        <Button android:id="@+id/product_details_quantity"
             style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
             visible="@{model.isInCart}"
             android:visibility="invisible"
@@ -75,12 +68,10 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="10"
-            tools:visibility="visible"
-            />
+            tools:visibility="visible" />
 
         <!-- Price -->
-        <TextView
-            android:id="@+id/product_details_price"
+        <TextView android:id="@+id/product_details_price"
             style="@style/AppTheme.TextAppearence.ProductCell.Price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -89,12 +80,10 @@
             android:transitionName="@string/shared_elt_price"
             app:layout_constraintEnd_toStartOf="@+id/product_details_shopping_cart"
             app:layout_constraintTop_toBottomOf="@+id/product_details_originPrice"
-            tools:text="3,60 €"
-            />
+            tools:text="3,60 €" />
 
         <!-- Prices -->
-        <TextView
-            android:id="@+id/product_details_originPrice"
+        <TextView android:id="@+id/product_details_originPrice"
             style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
             visible="@{model.originPrice != null}"
             android:layout_width="wrap_content"
@@ -103,12 +92,10 @@
             android:transitionName="@string/shared_elt_origin_price"
             app:layout_constraintEnd_toEndOf="@+id/product_details_price"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="5,45 €"
-            />
+            tools:text="5,45 €" />
 
         <!-- Price / Unit -->
-        <TextView
-            android:id="@+id/product_details_quantity_price"
+        <TextView android:id="@+id/product_details_quantity_price"
             style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
             visible="@{model.pricePerUnit != null}"
             android:layout_width="wrap_content"
@@ -118,12 +105,10 @@
             android:transitionName="@string/shared_elt_volume_price"
             app:layout_constraintEnd_toEndOf="@+id/product_details_price"
             app:layout_constraintTop_toBottomOf="@+id/product_details_price"
-            tools:text="36,00 €/Kg"
-            />
+            tools:text="36,00 €/Kg" />
 
         <!-- EcoTaxe Price -->
-        <TextView
-            style="@style/AppTheme.TextAppearance.EcoPartStyle"
+        <TextView style="@style/AppTheme.TextAppearance.EcoPartStyle"
             visible="@{model.ecoTaxPrice != null}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -131,7 +116,7 @@
             android:text="@{@string/product_details_eco_participation_amount_information(model.ecoTaxPrice)}"
             app:layout_constraintEnd_toEndOf="@+id/product_details_price"
             app:layout_constraintTop_toBottomOf="@+id/product_details_quantity_price"
-            tools:text="Dont 1,43€ d'éco-part.(DEEE)"/>
+            tools:text="Dont 1,43€ d'éco-part.(DEEE)" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

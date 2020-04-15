@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
-        <import type="android.view.View"/>
+        <import type="android.view.View" />
 
-        <variable name="model" type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel"/>
+        <variable name="model" type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel" />
     </data>
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <LinearLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?selectableItemBackground"
         android:orientation="vertical"
@@ -21,32 +20,30 @@
         tools:context=".ui.home.HomeActivity">
 
         <!-- Title -->
-        <TextView
-            android:id="@+id/home_shop_title"
+        <TextView android:id="@+id/home_shop_title"
             style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
-            android:text="@string/home_shop_title"/>
+            android:text="@string/home_shop_title" />
 
         <!-- Shop List -->
         <HorizontalScrollView android:id="@+id/home_shop_list_container"
-                              android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:layout_marginTop="@dimen/value_8dp"
-                              android:scrollbars="none"
-                              app:layout_constraintLeft_toLeftOf="parent"
-                              app:layout_constraintRight_toRightOf="parent"
-                              app:layout_constraintTop_toBottomOf="@id/home_shop_promotion"
-                              tools:visibility="visible">
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:scrollbars="none"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            tools:visibility="visible">
 
 
             <LinearLayout android:id="@+id/home_shop_list"
-                          autobind="@{model.homeGalleryList}"
-                          android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:orientation="horizontal"/>
+                autobind="@{model.homeGalleryList}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
 
 
         </HorizontalScrollView>

@@ -17,17 +17,21 @@ import com.criteo.storetailsdk.tracker.StoTracker
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.models.StoButterfly
 import com.criteo.storetailsdk.view.models.StoFormat
-import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
 import com.intermarche.moninter.ui.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.milliSecondsToTime
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.toCalendar
+import com.intermarche.moninter.utils.toJavaArrayList
 import kotlinx.android.synthetic.main.binded_flash_sale.view.*
 import kotlinx.android.synthetic.main.butterfly_layout.view.*
 import org.threeten.bp.ZonedDateTime
@@ -38,7 +42,6 @@ import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import java.util.concurrent.TimeUnit.SECONDS
-import kotlin.collections.toList
 
 class ProductListAdapter(private val context: Context,
                          private var itemCallBacks: ItemCallBacks?,
@@ -285,7 +288,7 @@ class ProductListAdapter(private val context: Context,
                     val stoFormatOptionType = butterFlyModel.stoButterfly.option
                     val stoFormatOptionValue = butterFlyModel.stoButterfly.optionValue
                     if (stoFormatOptionType != null && stoFormatOptionValue != null) {
-                        itemClickListener?.openRedirectButterFly(stoFormatOptionValue,stoFormatOptionType)
+                        itemClickListener?.openRedirectButterFly(stoFormatOptionValue, stoFormatOptionType)
                     }
                 }
                 if (safeButterFlyModel.buttonsButterfly.size == 1) {
@@ -394,10 +397,6 @@ class ProductListAdapter(private val context: Context,
         }
 
         fun bindFlashSale(hide: () -> Unit, show: () -> Unit, update: (Map<TimeUnit, Long>, needDay: Boolean) -> Unit, onFinished: () -> Unit, exprationDate: ZonedDateTime?, flashSale: FlashSale): CountDownTimer? {
-            if (!isFlashSaleEnabled()) {
-                hide.invoke()
-                return null
-            }
             val endFlashSale = flashSale.endCalendar
             val now = Calendar.getInstance()
             val flashSaleBenefitExpirationDate = exprationDate?.toCalendar()

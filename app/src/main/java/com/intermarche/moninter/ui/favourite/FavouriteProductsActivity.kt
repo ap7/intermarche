@@ -7,16 +7,12 @@ import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.google.android.material.snackbar.Snackbar
-import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListEnabled
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus
@@ -47,7 +43,7 @@ import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.retrieveSignInFragment
 import javax.inject.Inject
 
-class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_activity, Type.FAVOURITES, !isFavouriteProductsListEnabled()),
+class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_activity, Type.FAVOURITES),
         QuantityPickerDialog.OnDialogInteractionListener, SignInDialog.Callbacks, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     companion object {
@@ -79,7 +75,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home && isFavouriteProductsListEnabled()) {
+        if (item.itemId == android.R.id.home) {
             handleBack(FavouriteActivity.createIntent(this))
         }
         return true
@@ -100,16 +96,9 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     }
 
     private fun manageToolbar() {
-        if (!isFavouriteProductsListEnabled()) {
-            toolbar?.setNavigationIcon(R.drawable.ic_logo_intermarche)
-            toolbar?.setPadding(resources.getDimensionPixelSize(R.dimen.value_16dp), toolbar?.paddingTop
-                    ?: 0, toolbar?.paddingRight ?: 0, toolbar?.paddingBottom ?: 0)
-            toolbar?.title = ""
-        } else {
-            supportActionBar?.setDisplayHomeAsUpEnabled(true)
-            toolbar?.setNavigationIcon(R.drawable.ic_arrow_back)
-            toolbar?.setTitle(R.string.favourite_activity_product_title)
-        }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        toolbar?.setNavigationIcon(R.drawable.ic_arrow_back)
+        toolbar?.setTitle(R.string.favourite_activity_product_title)
     }
 
     private fun showQuantityPicker(product: Product) {
@@ -150,7 +139,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
 
         override fun onDeleteProductsError() {
             displaySnackbar(R.string.ws_error_delete_usual_product,
-                    R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
+                            R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
         }
 
         override fun sendScreenStatus(status: ScreenStatus) {

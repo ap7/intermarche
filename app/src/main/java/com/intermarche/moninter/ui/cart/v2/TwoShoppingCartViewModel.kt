@@ -23,7 +23,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.v2.STATE_CART.DOUBLE
@@ -131,10 +130,10 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                         }
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe({ uiTwoShopping ->
-                                         val stateCart = getStateCart(uiTwoShopping)
-                                        stateCart.screenName?.let {
-                                            listener?.updateScreenName(it)
-                                        }
+                                       val stateCart = getStateCart(uiTwoShopping)
+                                       stateCart.screenName?.let {
+                                           listener?.updateScreenName(it)
+                                       }
                                        when (stateCart) {
                                            NOT_ECOMERCE -> {
                                                emptyStateCartViewModel.set(null)
@@ -291,9 +290,7 @@ class EmptyStateCartViewModel(private val isUserConnected: Boolean, val callback
         return if (!isUserConnected) {
             context.getString(R.string.shopping_cart_not_connected_empty_message)
         } else {
-            if (LocalFeatureFlipping.isFavouriteProductsListEnabled()) {
-                context.getString(R.string.shopping_cart_empty_message)
-            } else context.getString(R.string.shopping_cart_empty_message_legacy)
+            context.getString(R.string.shopping_cart_empty_message)
         }
     }
 
@@ -301,9 +298,7 @@ class EmptyStateCartViewModel(private val isUserConnected: Boolean, val callback
         return if (!isUserConnected) {
             context.getString(R.string.shopping_cart_empty_not_connected_action_label)
         } else {
-            if (LocalFeatureFlipping.isFavouriteProductsListEnabled()) {
-                context.getString(R.string.shopping_cart_empty_action_label)
-            } else context.getString(R.string.shopping_cart_empty_action_label_legacy)
+            context.getString(R.string.shopping_cart_empty_action_label)
         }
     }
 

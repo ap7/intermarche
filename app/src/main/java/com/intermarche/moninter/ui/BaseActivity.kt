@@ -16,8 +16,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.atinternet.tracker.ATInternet
-import com.atinternet.tracker.Debugger
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -32,7 +30,6 @@ import com.intermarche.moninter.domain.versioning.AppVersionInfos.Status.NOT_FOU
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -190,7 +187,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     override fun onResume() {
         super.onResume()
-        if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
         sendScreenTag()
         tagManager.setBatchDoNotDisturbMode(false)
         LocalBroadcastManager.getInstance(this).registerReceiver(ratingBroadcastReceiver, IntentFilter(MonInterApplication.SHOW_RATING_POPUP))
@@ -203,7 +199,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     override fun onPause() {
         super.onPause()
-        if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.remove()
         LocalBroadcastManager.getInstance(this).unregisterReceiver(ratingBroadcastReceiver)
     }
 

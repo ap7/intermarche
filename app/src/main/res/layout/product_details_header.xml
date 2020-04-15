@@ -1,41 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
-	xmlns:bind="http://schemas.android.com/apk/res-auto"
-	xmlns:tools="http://schemas.android.com/tools"
-	tools:showIn="@layout/product_details_activity">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-	<data>
+    <data>
 
-		<variable
-			name="model"
-			type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
-	</data>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel" />
+    </data>
 
-	<androidx.constraintlayout.widget.ConstraintLayout
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:paddingStart="@dimen/value_16dp"
- 		android:paddingEnd="@dimen/value_16dp"
-		android:paddingBottom="@dimen/value_8dp"
-		android:transitionGroup="false">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_8dp"
+        android:transitionGroup="false">
 
         <include android:id="@+id/flash_sale_container"
             layout="@layout/binded_flash_sale"
             bind:model="@{model.flashSaleViewModel}" />
 
-		<androidx.viewpager.widget.ViewPager
-			android:id="@+id/product_image_pager"
-			android:layout_width="0dp"
-			android:layout_height="@dimen/value_168dp"
-			android:layout_marginTop="@dimen/value_8dp"
-			android:transitionName="@string/shared_elt_product_image"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/flash_sale_container" />
+        <androidx.viewpager.widget.ViewPager android:id="@+id/product_image_pager"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/value_168dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:transitionName="@string/shared_elt_product_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/flash_sale_container" />
 
-        <com.pixelcan.inkpageindicator.InkPageIndicator
-            android:id="@+id/product_image_pager_indicator"
+        <com.pixelcan.inkpageindicator.InkPageIndicator android:id="@+id/product_image_pager_indicator"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:padding="@dimen/value_8dp"
@@ -43,118 +38,109 @@
             app:ipi_pageIndicatorColor="@color/page_indicator"
             app:layout_constraintTop_toBottomOf="@id/product_image_pager"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
+            app:layout_constraintStart_toStartOf="parent" />
 
-		<!-- Brand Image-->
-		<ImageView
-			style="@style/productBrandImageStyle"
-			imageUrl="@{model.brandImageUrl}"
-			visible="@{model.brandImageVisibility}"
-			android:contentDescription="@string/product_details_brand_image_content_description"
-			app:layout_constraintStart_toStartOf="@+id/product_image_pager"
-			app:layout_constraintTop_toTopOf="@+id/product_image_pager" />
+        <!-- Brand Image-->
+        <ImageView style="@style/productBrandImageStyle"
+            imageUrl="@{model.brandImageUrl}"
+            visible="@{model.brandImageVisibility}"
+            android:contentDescription="@string/product_details_brand_image_content_description"
+            app:layout_constraintStart_toStartOf="@+id/product_image_pager"
+            app:layout_constraintTop_toTopOf="@+id/product_image_pager" />
 
-		<!-- Important Picto -->
-		<include
-			android:id="@+id/search_result_cell_important_picto"
-			layout="@layout/product_important_picto_view"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginBottom="@dimen/value_4dp"
-			app:layout_constraintBottom_toBottomOf="@+id/product_image_pager"
-			app:layout_constraintBottom_toTopOf="@+id/product_details_volume"
-			app:layout_constraintStart_toStartOf="parent"
-			bind:model="@{model.importantPictoViewModel}" />
+        <!-- Important Picto -->
+        <include android:id="@+id/search_result_cell_important_picto"
+            layout="@layout/product_important_picto_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/value_4dp"
+            app:layout_constraintBottom_toBottomOf="@+id/product_image_pager"
+            app:layout_constraintBottom_toTopOf="@+id/product_details_volume"
+            app:layout_constraintStart_toStartOf="parent"
+            bind:model="@{model.importantPictoViewModel}" />
 
-		<TextView
-			android:id="@+id/product_details_volume"
-			style="@style/AppTheme.TextAppearence.ProductCell.Volume"
-			visible="@{model.volume.empty}"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:background="@drawable/volume_textview_shape"
-			android:text="@{model.volume}"
-			android:transitionName="@string/shared_elt_volume"
-			app:layout_constraintBottom_toBottomOf="@+id/product_image_pager"
-			app:layout_constraintStart_toStartOf="parent"
-			tools:text="6x50cl" />
+        <TextView android:id="@+id/product_details_volume"
+            style="@style/AppTheme.TextAppearence.ProductCell.Volume"
+            visible="@{model.volume.empty}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/volume_textview_shape"
+            android:text="@{model.volume}"
+            android:transitionName="@string/shared_elt_volume"
+            app:layout_constraintBottom_toBottomOf="@+id/product_image_pager"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="6x50cl" />
 
-		<TextView
-			android:id="@+id/product_details_brand"
-			style="@style/AppTheme.TextAppearance.Title.H3"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/value_16dp"
-			android:text="@{model.brand}"
-			android:transitionName="@string/shared_elt_description"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/product_image_pager_indicator"
-			tools:text="Pâturages" />
+        <TextView android:id="@+id/product_details_brand"
+            style="@style/AppTheme.TextAppearance.Title.H3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:text="@{model.brand}"
+            android:transitionName="@string/shared_elt_description"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/product_image_pager_indicator"
+            tools:text="Pâturages" />
 
-		<TextView
-			android:id="@+id/product_details_name"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:text="@{model.description}"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/product_details_brand"
-			tools:text="Lait demi-écrémé stérilisé UHT origine France" />
+        <TextView android:id="@+id/product_details_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{model.description}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/product_details_brand"
+            tools:text="Lait demi-écrémé stérilisé UHT origine France" />
 
-		<TextView
-			android:id="@+id/product_details_conditioning"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:text="@{model.conditioning}"
-			android:transitionName="@string/shared_elt_conditioning"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/product_details_name"
-			tools:text="La bouteille de 1 Litre" />
+        <TextView android:id="@+id/product_details_conditioning"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{model.conditioning}"
+            android:transitionName="@string/shared_elt_conditioning"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/product_details_name"
+            tools:text="La bouteille de 1 Litre" />
 
-		<TextView
-			android:id="@+id/market_place_state"
-			visible="@{model.isMarketPlace}"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:text="@{model.state}"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/product_details_conditioning"
-			tools:text="Etat du produit:" />
+        <TextView android:id="@+id/market_place_state"
+            visible="@{model.isMarketPlace}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.state}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/product_details_conditioning"
+            tools:text="Etat du produit:" />
 
-		<ImageButton
-			android:id="@+id/market_place_states_info"
-			style="@style/Apptentive.Widget.Button.Borderless"
-			visible="@{model.isMarketPlace}"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:contentDescription="@null"
-			android:onClick="@{() -> model.onShowStatePopupClicked()}"
-			android:src="@drawable/ic_info_state_marketplace"
-			app:layout_constraintBottom_toBottomOf="@+id/market_place_state"
-			app:layout_constraintStart_toEndOf="@id/market_place_state"
-			app:layout_constraintTop_toTopOf="@+id/market_place_state" />
+        <ImageButton android:id="@+id/market_place_states_info"
+            style="@style/Apptentive.Widget.Button.Borderless"
+            visible="@{model.isMarketPlace}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            android:onClick="@{() -> model.onShowStatePopupClicked()}"
+            android:src="@drawable/ic_info_state_marketplace"
+            app:layout_constraintBottom_toBottomOf="@+id/market_place_state"
+            app:layout_constraintStart_toEndOf="@id/market_place_state"
+            app:layout_constraintTop_toTopOf="@+id/market_place_state" />
 
-		<LinearLayout
-			autobind="@{model.qualityPictogramItemViewModel}"
-			layoutWeightSum="@{model.layoutWeightSum}"
-			visible="@{model.visibilityPictos}"
-			whenNotVisible='"invisible"'
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:orientation="horizontal"
-			android:paddingTop="@dimen/value_8dp"
-			android:paddingBottom="@dimen/value_8dp"
-			app:layout_constraintBottom_toBottomOf="parent"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/market_place_state"
-			bind:transitionName="@{@string/shared_elt_important_picto}">
+        <LinearLayout autobind="@{model.qualityPictogramItemViewModel}"
+            layoutWeightSum="@{model.layoutWeightSum}"
+            visible="@{model.visibilityPictos}"
+            whenNotVisible='"invisible"'
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="@dimen/value_8dp"
+            android:paddingBottom="@dimen/value_8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/market_place_state"
+            bind:transitionName="@{@string/shared_elt_important_picto}">
 
-		</LinearLayout>
+        </LinearLayout>
 
 
-	</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

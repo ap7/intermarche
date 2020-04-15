@@ -19,7 +19,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListSecondPartEnabled
 import com.intermarche.moninter.ui.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
@@ -171,7 +170,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
 
             addToShoppingListButton.apply {
-                visibility = if (!model.product.isMarketPlace && isUserConnected && !isProductReplace && isFavouriteProductsListSecondPartEnabled()) {
+                visibility = if (!model.product.isMarketPlace && isUserConnected && !isProductReplace) {
                     View.VISIBLE
                 } else View.GONE
             }.setOnClickListener {
@@ -238,7 +237,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private fun transitionName(model: CellProductModel, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
 
 
-    private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean,stoFormat: StoFormat?=null) {
+    private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean, stoFormat: StoFormat? = null) {
         if (isAvailable) {
             unavailableProductTextView.visibility = View.GONE
             priceTextView.visibility = View.VISIBLE

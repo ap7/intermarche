@@ -16,7 +16,6 @@ import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFavouriteProductsListEnabled
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureNotificationCenterEnabled
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.*
@@ -121,9 +120,6 @@ abstract class NavigableActivity(private val layoutId: Int,
     fun initBottomBar() {
         bottomNavigationTab.apply {
             addOnTabSelectedListener(this@NavigableActivity)
-        }
-        if (!isFavouriteProductsListEnabled()) {
-            bottomNavigationTab.getTabAt(2)?.text = this.resources.getString(R.string.nav_bar_my_products_legacy)
         }
         bottomNavigationTab.getTabAt(type.index)?.decorateWithSelectedDrawable()
     }

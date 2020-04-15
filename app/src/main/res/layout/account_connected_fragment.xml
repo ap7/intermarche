@@ -278,16 +278,4 @@
                 android:textAppearance="@style/AppTheme.TextAppearance.redBold" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/messenger"
-        android:visibility="gone"
-        tools:visibility="visible"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="@dimen/value_16dp"
-        android:src="@drawable/ic_bulle"
-        app:backgroundTint="@color/red"
-        app:maxImageSize="36dp" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

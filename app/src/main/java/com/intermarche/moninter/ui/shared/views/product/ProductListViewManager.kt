@@ -17,7 +17,6 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFlashSaleEnabled
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
@@ -88,15 +87,14 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                 selectedFilters: List<Query.Filter>,
                 items: List<CellProductModel>) {
         progressBar.hide()
-        val filteredItems = if (isFlashSaleEnabled()) items.toMutableList()
+        val filteredItems = items.toMutableList()
                 .filterNot {
                     it.product.benefits.firstOrNull()?.let { benefit ->
                         benefit.flashSale?.let { flashSale ->
                             !flashSale.isValid(benefit.expirationDate?.toCalendar())
                         } ?: false
                     } ?: false
-
-                } else items
+                }
         val attachCriteo = selectedFilters.isEmpty()
         productsAdapter.updateData(filteredItems, attachCriteo)
         if (shouldResetRecyclerPosition.get()) {
@@ -182,7 +180,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onFlashSaleFinished(productId)
     }
 
-    override fun openRedirectButterFly(stoFormatOptionValue: String, stoFormatOptionType:StoFormatOptionType) {
+    override fun openRedirectButterFly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType) {
         callbacks?.openRedirectCriteoButterfly(stoFormatOptionValue, stoFormatOptionType)
     }
 
@@ -202,7 +200,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onQuickViewOpened(product: Product)
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
-        fun openRedirectCriteoButterfly(stoFormatOptionValue: String,stoFormatOptionType: StoFormatOptionType)
+        fun openRedirectCriteoButterfly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType)
     }
 
 

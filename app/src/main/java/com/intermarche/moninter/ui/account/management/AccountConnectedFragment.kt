@@ -50,7 +50,6 @@ class AccountConnectedFragment : BaseFragment() {
 
     companion object {
         private const val ACCOUNT_DELETION_REQUEST_CODE = 1002
-        private val INTER_MARCH_MESSENGER = Uri.parse("https://m.me/366230539391")
         fun newInstance() = AccountConnectedFragment()
     }
 
@@ -102,22 +101,6 @@ class AccountConnectedFragment : BaseFragment() {
         return view
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        if (isFeatureMessengerEnabled()) {
-            view.messenger?.show(true)
-            view.messenger?.setOnClickListener {
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, INTER_MARCH_MESSENGER))
-                } catch (e: ActivityNotFoundException) {
-                    val safeActivity = activity
-                    if (safeActivity is BaseActivity) {
-                        safeActivity.openCustomTab(INTER_MARCH_MESSENGER)
-                    }
-                }
-            }
-        }
-    }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)

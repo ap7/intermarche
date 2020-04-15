@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="feature_flipping_cart">Panier synchronisé</string>
-    <string name="feature_flipping_itm_connect">ITM Connect</string>
-    <string name="feature_flipping_at_debugger">Show AT Debugger</string>
-    <string name="feature_flipping_okhttp_logs">OKHttp Logs</string>
-    <string name="feature_flipping_google_analytics">Google Analytics</string>
-    <string name="feature_flipping_didomi">Didomi</string>
-</resources>

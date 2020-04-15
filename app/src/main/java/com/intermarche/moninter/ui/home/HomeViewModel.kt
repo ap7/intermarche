@@ -104,7 +104,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
 
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
-    fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus()
+    fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus(true)
 
     fun observeProspectuses(): Observable<State<List<UiHomeProspectus>>> = storesManager.observeStoreStatus()
             .replayWhen(prospectusesRetry)

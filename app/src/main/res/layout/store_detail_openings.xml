@@ -51,7 +51,7 @@
 			/>
 
 		<TextView
-			android:id="@+id/store_exceptional_opening_title"
+			android:id="@+id/store_exceptional_opening_up_title"
 			style="@style/AppTheme.TextAppearance.ExceptionalDate"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
@@ -62,10 +62,10 @@
 			android:paddingRight="@dimen/value_16dp"
 			android:paddingLeft="@dimen/value_16dp"
 			android:paddingBottom="@dimen/value_8dp"
-			visible="@{parentOpening.exceptionalOpeningsViewModel.size() > 0}"/>
+			visible="@{parentOpening.showUpperOpening}"/>
 
 		<LinearLayout
-			android:id="@+id/store_exceptional_openings"
+			android:id="@+id/store_exceptional_up_openings"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:background="@color/white"
@@ -75,7 +75,7 @@
 			android:visibility="visible"
 			android:showDividers="middle"
 			android:divider="@drawable/divider_vertical_transparent_8dp"
-			visible="@{parentOpening.exceptionalOpeningsViewModel.size() > 0}"/>
+			visible="@{parentOpening.showUpperOpening}"/>
 
 		<TextView
 			android:id="@+id/store_exceptional_closing_title"
@@ -103,6 +103,33 @@
 			android:showDividers="middle"
 			android:divider="@drawable/divider_vertical_transparent_8dp"
 			visible="@{parentOpening.exceptionalClosingsViewModel.size() > 0}"/>
+
+		<TextView
+			android:id="@+id/store_exceptional_opening_down_title"
+			style="@style/AppTheme.TextAppearance.ExceptionalDate"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="Ouvert exceptionnellement"
+			android:textColor="@color/green_open"
+			tools:text="Bla"
+			android:paddingTop="@dimen/value_24dp"
+			android:paddingRight="@dimen/value_16dp"
+			android:paddingLeft="@dimen/value_16dp"
+			android:paddingBottom="@dimen/value_8dp"
+			visible="@{parentOpening.showLowerOpening}"/>
+
+		<LinearLayout
+			android:id="@+id/store_exceptional_down_openings"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:background="@color/white"
+			android:orientation="vertical"
+			contentModels="@{parentOpening.exceptionalOpeningsViewModel}"
+			contentViewLayout="@{@layout/store_exceptional_opening_cell}"
+			android:visibility="visible"
+			android:showDividers="middle"
+			android:divider="@drawable/divider_vertical_transparent_8dp"
+			visible="@{parentOpening.showLowerOpening}"/>
 	</LinearLayout>
 
 </layout>

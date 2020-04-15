@@ -17,9 +17,13 @@ import com.intermarche.moninter.domain.store.Store.DateSlot
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate.ExceptionalDateType
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toLocalDate
+import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
 
@@ -105,10 +109,14 @@ internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
         dates ->
         var dateSlot: DateSlot? = null
         if (!dates.startDateISO8601.isNullOrEmpty()) {
-            var endDate = dates.endDateISO8601
-            if (endDate == null) endDate = dates.startDateISO8601
-            dateSlot = DateSlot(from = dates.startDateISO8601.split("T")[0].toLocalDate(),
-                                to = endDate.split("T")[0].toLocalDate())
+            val startDateZoned = dates.startDateISO8601.toZonedDateTime(exceptionalDateTimeFormatter).withZoneSameInstant(ZONE_ID_PARIS)
+            var endDateZoned = startDateZoned
+            if (dates.endDateISO8601 != null) {
+                endDateZoned = dates.endDateISO8601.toZonedDateTime(exceptionalDateTimeFormatter).withZoneSameInstant(ZONE_ID_PARIS)
+            }
+
+            dateSlot = DateSlot(from = startDateZoned.toLocalDate(),
+                                to = endDateZoned.toLocalDate())
         }
 
         val type = when (dates.exceptionType) {
@@ -156,3 +164,5 @@ private fun String.toLocalTime(): LocalTime {
 
     return LocalTime.of(hour, min)
 }
+
+private val exceptionalDateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSZ")

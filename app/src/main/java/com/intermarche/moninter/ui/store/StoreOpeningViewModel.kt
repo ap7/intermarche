@@ -33,6 +33,11 @@ class StoreOpeningViewModel(private val store: Store,
 
     val nextExceptionalOpeningViewModel = if (exceptionalOpeningsViewModel?.size == 0) null else exceptionalOpeningsViewModel?.subList(0, 1)
     val nextExceptionalClosingViewModel = if (exceptionalClosingsViewModel?.size == 0) null else exceptionalClosingsViewModel?.subList(0, 1)
+
+    val showClosingFirst : Boolean = store.hasExceptionalDates() && store.exceptionalDates?.first()?.type == ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING
+
+    val showUpperOpening = exceptionalOpeningsViewModel != null && exceptionalOpeningsViewModel.size > 0 && !showClosingFirst
+    val showLowerOpening = exceptionalOpeningsViewModel != null && exceptionalOpeningsViewModel.size > 0 && showClosingFirst
 }
 
 /* *********************************************

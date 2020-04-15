@@ -271,3 +271,5 @@ fun Store.getExceptionalClosings() = this.exceptionalDates?.filter { it.type == 
 
 fun Store.getNextExceptionalOpening() = if (this.getExceptionalOpenings()?.size == 0) null else this.getExceptionalOpenings()?.subList(0, 1)
 fun Store.getNextExceptionalClosing() = if (this.getExceptionalClosings()?.size == 0) null else this.getExceptionalClosings()?.subList(0, 1)
+
+fun Store.hasExceptionalDates() = !this.exceptionalDates.isNullOrEmpty()

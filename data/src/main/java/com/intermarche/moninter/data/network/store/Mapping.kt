@@ -21,6 +21,7 @@ import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toLocalDate
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.DayOfWeek
+import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -129,7 +130,7 @@ internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
         }
 
         val exDate = ExceptionalDate(type, dateSlot, mapSlots[dates.startDateISO8601], dates.isRecurring )
-        if (!parsedDates.contains(exDate)) parsedDates.add(exDate)
+        if (!parsedDates.contains(exDate) && dateSlot != null && dateSlot.to.isAfter(LocalDate.now())) parsedDates.add(exDate)
     }
 
     return parsedDates.sortedBy { it.date?.from?.toEpochDay() }

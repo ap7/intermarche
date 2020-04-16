@@ -120,32 +120,4 @@ class StoreOpeningViewModelTest {
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.getCurrentOpenings(context)).isEqualTo("Open now sentence")
     }
-
-
-
-    @Test
-    fun should_be_today_when_provided_opening_matches_currentDay() {
-        // Given
-        val openingDay = OpeningDay(TUESDAY, listOf(TimeSlot(LocalTime.of(12, 0), LocalTime.of(18, 0))))
-        val today = TUESDAY
-
-        // When
-        val viewModel = StoreOpeningDayViewModel(openingDay, today)
-
-        // Then
-        assertThat(viewModel.isToday).isTrue()
-    }
-
-    @Test
-    fun should_not_be_today_when_provided_opening_does_not_match_currentDay() {
-        // Given
-        val openingDay = OpeningDay(WEDNESDAY, listOf(TimeSlot(LocalTime.of(12, 0), LocalTime.of(18, 0))))
-        val today = TUESDAY
-
-        // When
-        val viewModel = StoreOpeningDayViewModel(openingDay, today)
-
-        // Then
-        assertThat(viewModel.isToday).isFalse()
-    }
 }

@@ -232,6 +232,10 @@
         <item name="android:textSize">14sp</item>
     </style>
 
+	<style name="AppTheme.TextAppearance.OpeningDay.Bold" parent="AppTheme.TextAppearance.OpeningDay">
+		<item name="android:fontFamily">@font/opensans_bold</item>
+	</style>
+
 	<style name="AppTheme.TextAppearance.OpeningDayExceptionalLabel">
 		<item name="android:fontFamily">sans-serif</item>
 		<item name="android:textStyle">italic</item>

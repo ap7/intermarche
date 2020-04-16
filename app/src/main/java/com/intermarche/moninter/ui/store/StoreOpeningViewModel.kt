@@ -34,7 +34,7 @@ class StoreOpeningViewModel(private val store: Store,
     val nextExceptionalOpeningViewModel = if (exceptionalOpeningsViewModel?.size == 0) null else exceptionalOpeningsViewModel?.subList(0, 1)
     val nextExceptionalClosingViewModel = if (exceptionalClosingsViewModel?.size == 0) null else exceptionalClosingsViewModel?.subList(0, 1)
 
-    val showClosingFirst : Boolean = store.hasExceptionalDates() && store.exceptionalDates?.first()?.type == ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING
+    private val showClosingFirst : Boolean = store.hasExceptionalDates() && store.exceptionalDates?.first()?.type == ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING
 
     val showUpperOpening = exceptionalOpeningsViewModel != null && exceptionalOpeningsViewModel.size > 0 && !showClosingFirst
     val showLowerOpening = exceptionalOpeningsViewModel != null && exceptionalOpeningsViewModel.size > 0 && showClosingFirst
@@ -55,7 +55,7 @@ class StoreOpeningDayViewModel(val day: OpeningDay, val now: LocalDateTime, val 
                     separator = ", ",
                     transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
             )
-    val isToday: Boolean = now.dayOfWeek == day.day
+    val textStyleResource: String = if (now.dayOfWeek == day.day) "AppTheme.TextAppearance.OpeningDay.Bold" else "AppTheme.TextAppearance.OpeningDay"
 
     fun getOpeningDayLabel() : String {
         val openingDay = day.getLabel()

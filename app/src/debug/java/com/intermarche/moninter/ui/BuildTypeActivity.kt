@@ -8,10 +8,10 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.MenuItemCompat
 import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.featureflipping.Feature
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
@@ -19,31 +19,36 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
-import com.intermarche.moninter.tools.featureflipping.Feature
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.inflate
 
 
 abstract class BuildTypeActivity : AppCompatActivity() {
+    var shouldShowFeatureFlippingNavigation = true
+    var appFeatures: List<Feature> = emptyList()
 
     override fun setContentView(view: View?) {
-        super.setContentView(initializeDebugDrawer(view))
+        if (shouldShowFeatureFlippingNavigation) {
+            super.setContentView(initializeDebugDrawer(view))
+        } else super.setContentView(view)
     }
 
     override fun setContentView(view: View?, params: ViewGroup.LayoutParams?) {
-        super.setContentView(initializeDebugDrawer(view), params)
+        if (shouldShowFeatureFlippingNavigation) {
+            super.setContentView(initializeDebugDrawer(view), params)
+        } else super.setContentView(view, params)
     }
 
     override fun setContentView(layoutResID: Int) {
-        super.setContentView(initializeDebugDrawer(inflate(layoutResID)))
+        if (shouldShowFeatureFlippingNavigation) {
+            super.setContentView(initializeDebugDrawer(inflate(layoutResID)))
+        } else super.setContentView(layoutResID)
     }
 
-    private fun initializeDebugDrawer(nestedView: View?) = injectDebugDrawerInViewHierarchy(nestedView)
-    private fun injectDebugDrawerInViewHierarchy(nestedView: View?): View {
+    private fun initializeDebugDrawer(nestedView: View?): View {
+        appFeatures = LocalFeatureFlipping.appFeatures
         val debugContainerView = inflate(R.layout.debug_drawer_layout, null, false)
         val debugContentView = debugContainerView.findViewById<FrameLayout>(R.id.debug_content_view)
-
         nestedView?.let { debugContentView.addView(it, ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)) }
         initializeFeatureToggleSection(debugContainerView)
         return debugContainerView
@@ -53,43 +58,59 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     private fun initializeFeatureToggleSection(debugContainerView: View) {
         var i = 0
         val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
+        populateFeatureFlippingSubMenu(debugContainerView)
         while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)
             if (menuItem.groupId == R.id.env_group) {
                 // Add a toggle button to each environment menu item
                 val menuItemSwitchView = Switch(this)
                 menuItemSwitchView.setOnClickListener { _ -> updateEnvironment(debugNavigationView.menu, menuItem) }
-                MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
+                menuItem.actionView = menuItemSwitchView
 
                 // Display selected environment
                 menuItemSwitchView.isChecked = LocalEnvironmentSwitch.selectedEnvironment() == menuItem.itemId.environment()
             } else if (menuItem.groupId == R.id.features_flipping_group) {
                 val menuItemSwitchView = Switch(this)
-                if (BuildConfig.BUILD_TYPE=="rc"){
-                    menuItem?.isVisible=false
-                }else{
+                if (BuildConfig.BUILD_TYPE == "rc") {
+                    menuItem?.isVisible = false
+                } else {
                     menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
-                    MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
+                    menuItem.actionView = menuItemSwitchView
 
                     // Display toggled features as checked in the menu
                 }
-                menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
-
+                val currentFeature = appFeatures.firstOrNull { it.featureName == menuItem.title.toString() }
+                currentFeature?.let {
+                    menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(it.featureId)
+                }
             }
             i++
         }
     }
 
+    private fun populateFeatureFlippingSubMenu(debugContainerView: View) {
+        val groupId = R.id.features_flipping_group
+        val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
+        var i = 200
+        appFeatures.map {
+            debugNavigationView.menu.add(groupId, Menu.NONE, i++, it.featureName)
+        }
+    }
+
     private fun toggleFeature(menuItem: MenuItem) {
-        val menuItemSwitchView: Switch = MenuItemCompat.getActionView(menuItem) as Switch
-        LocalFeatureFlipping.updateFeature(Feature(FeatureEnum.fromFeatureId(menuItem.itemId)!!, menuItemSwitchView.isChecked))
+        val menuItemSwitchView: Switch = menuItem.actionView as Switch
+        val clickedFeature = appFeatures.firstOrNull { it.featureName == menuItem.title.toString() }
+        clickedFeature?.let {
+            LocalFeatureFlipping.updateFeature(it.featureId, menuItemSwitchView.isChecked)
+
+        }
     }
 
     private fun updateEnvironment(menu: Menu, menuItem: MenuItem) {
         var i = 0
         while (i < menu.size()) {
             if (menu.getItem(i).groupId == R.id.env_group) {
-                val menuItemSwitchView: Switch = MenuItemCompat.getActionView(menu.getItem(i)) as Switch
+                val menuItemSwitchView: Switch = menu.getItem(i).actionView as Switch
                 menuItemSwitchView.isChecked = menu.getItem(i) == menuItem
 
                 if (menu.getItem(i) == menuItem) {

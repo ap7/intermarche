@@ -382,6 +382,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideRemoteConfigContract(): RemoteConfigContract {
-        return RemoteConfigApi(if (BuildConfig.DEBUG) 0 else 60 * 60 * 12)// 0 seconds for debug and for users the refresh will be every 12 hours.
+        val isDebugMode = BuildConfig.DEBUG
+        return RemoteConfigApi(if (isDebugMode) 0 else 60 * 30, isDebugMode)// 0 seconds for debug and for users the refresh will be every 30 minutes.
     }
 }

@@ -31,8 +31,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureActivated
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
@@ -102,7 +101,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val COMPLETE_CONFLICT_DELETION_CODE = 140
         private const val CART_TYPE_EXTRA_KEY = "cart_type"
         private const val CAME_FROM_DOUBLE_CART = "come_from_double_cart"
-        fun createIntent(source: Context) = if (isFeatureActivated(MARKET_PLACE)) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()
+        fun createIntent(source: Context) = if (LocalFeatureFlipping.isMarketPlaceEnabled()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()
         fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType) =
                 source.intentFor<ShoppingCartActivity>().apply {
                     putExtra(CAME_FROM_DOUBLE_CART, doubleCart)

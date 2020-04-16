@@ -51,8 +51,6 @@ import android.content.SharedPreferences
 import android.content.Context
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.tools.featureflipping.FEATURE_FLIPPING_KEY
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.LS_CARD
-import org.mockito.Mockito.`when`
 
 
 @RunWith(MockitoJUnitRunner.Silent::class)

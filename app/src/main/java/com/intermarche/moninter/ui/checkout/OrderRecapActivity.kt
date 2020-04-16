@@ -19,7 +19,6 @@ import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -41,7 +40,6 @@ import kotlinx.android.synthetic.main.order_recap_activity.*
 import kotlinx.android.synthetic.main.order_recap_remaining_cart.*
 import kotlinx.android.synthetic.main.payment_recap_infos_details.*
 import timber.log.Timber
-import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
@@ -171,7 +169,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
 
             }
         }
-        if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+        if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
             manageRemainingOrderProducts()
         }
     }

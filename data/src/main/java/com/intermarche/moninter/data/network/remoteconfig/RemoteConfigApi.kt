@@ -2,12 +2,11 @@ package com.intermarche.moninter.data.network.remoteconfig
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
-import com.intermarche.moninter.data.R
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
 
-class RemoteConfigApi(private val refreshIntervalSec: Long) : RemoteConfigContract {
+class RemoteConfigApi(private val refreshIntervalSec: Long, private val isDebugVersion: Boolean) : RemoteConfigContract {
 
     companion object {
         const val REMOTE_CONFIG_TIMEOUT: Long = 3 // 3 seconds
@@ -18,7 +17,14 @@ class RemoteConfigApi(private val refreshIntervalSec: Long) : RemoteConfigContra
                                        .setFetchTimeoutInSeconds(REMOTE_CONFIG_TIMEOUT)
                                        .setMinimumFetchIntervalInSeconds(refreshIntervalSec)
                                        .build())
-        setDefaultsAsync(R.xml.remote_config_defaults)
+        setDefaultsAsync(if (isDebugVersion) DEBUG_DEFAULT_VALUES else RELEASE_DEFAULT_VALUES)
+    }
+
+    override fun changeFetchTimeOut(timeout: Long) {
+        remoteConfig.setConfigSettingsAsync(FirebaseRemoteConfigSettings.Builder()
+                                                    .setFetchTimeoutInSeconds(timeout)
+                                                    .setMinimumFetchIntervalInSeconds(refreshIntervalSec)
+                                                    .build())
     }
 
     override fun fetchRemoteConfigData(): Observable<Unit> {

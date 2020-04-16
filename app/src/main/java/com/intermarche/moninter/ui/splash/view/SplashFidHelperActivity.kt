@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.splash.view
 
 import android.content.Intent
 import android.os.Bundle
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
 import com.intermarche.moninter.ui.splash.QueueActivity
@@ -31,7 +32,7 @@ abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActiv
 
     fun onAppVersionChecked() {
         if (couldLaunchNextActivity) {
-            if (featureFlippingRepository.getFeatureById("queueit")?.isEnabled == true) {
+            if (LocalFeatureFlipping.isQueueItEnabled()) {
                 rootView.splash_image?.pauseAnimation()
                 goTo(Intent(this, QueueActivity::class.java))
                 finish()

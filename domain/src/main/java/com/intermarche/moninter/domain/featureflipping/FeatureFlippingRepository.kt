@@ -1,12 +1,11 @@
 package com.intermarche.moninter.domain.featureflipping
 
 import com.google.gson.annotations.SerializedName
+import io.reactivex.Observable
 
 interface FeatureFlippingRepository {
 
-    fun fetchAppFeatures()
-
-    fun getFeatureById(featureId: String): Feature?
+    fun fetchAppFeatures(): Observable<List<Feature>>
 
     fun getAllFeatures(): List<Feature>
 }

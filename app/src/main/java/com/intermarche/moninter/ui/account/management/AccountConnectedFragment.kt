@@ -25,7 +25,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureMessengerEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -91,7 +90,7 @@ class AccountConnectedFragment : BaseFragment() {
         val safeActivity = activity
         if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
             val intent =
-                    if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+                    if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
                         AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
                     } else {
                         AccountOrdersActivity.createIntent(safeActivity)
@@ -184,7 +183,7 @@ class AccountConnectedFragment : BaseFragment() {
         profileView.setOnClickListener { startActivity(AccountInfoActivity.createIntent(it.context)) }
         ordersView.setOnClickListener {
             val intent =
-                    if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+                    if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
                         AccountOrdersListWithMarketPlaceActivity.createIntent(it.context)
                     } else {
                         AccountOrdersActivity.createIntent(it.context)

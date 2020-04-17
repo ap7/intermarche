@@ -7,6 +7,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.CRITEO_
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.DATA_DOME_FEATURE_ID
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.DATA_DOME_USER_AGENT_FEATURE_ID
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.DIDOMI_FEATURE_ID
+import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.EXCEPTIONAL_DATES_ID
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.FID_ORDER_DATE_FEATURE_ID
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.HOME_EDITO_REMOTE_FEATURE_ID
 import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.HOME_HEADER_REMOTE_FEATURE_ID
@@ -63,6 +64,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isMaxOnlinePaymentEnabled() = isFeatureActivated(MAX_ORDER_REACHED_ONLINE_FEATURE_ID)
     fun isFeatureMessengerEnabled() = isFeatureActivated(MESSENGER_SAV_FEATURE_ID)
     fun isQueueItEnabled() = isFeatureActivated(QUEUE_IT_FEATURE_ID)
+    fun isExceptionalDatesEnabled() = isFeatureActivated(EXCEPTIONAL_DATES_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

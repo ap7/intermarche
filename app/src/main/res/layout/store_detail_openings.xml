@@ -89,7 +89,7 @@
 			android:paddingRight="@dimen/value_16dp"
 			android:paddingLeft="@dimen/value_16dp"
 			android:paddingBottom="@dimen/value_8dp"
-			visible="@{parentOpening.exceptionalClosingsViewModel.size() > 0}"/>
+			visible="@{parentOpening.showClosingBlock}"/>
 
 		<LinearLayout
 			android:id="@+id/store_exceptional_closings"
@@ -102,7 +102,7 @@
 			android:visibility="visible"
 			android:showDividers="middle"
 			android:divider="@drawable/divider_vertical_transparent_8dp"
-			visible="@{parentOpening.exceptionalClosingsViewModel.size() > 0}"/>
+			visible="@{parentOpening.showClosingBlock}"/>
 
 		<TextView
 			android:id="@+id/store_exceptional_opening_down_title"

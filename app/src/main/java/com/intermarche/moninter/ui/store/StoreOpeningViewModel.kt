@@ -5,6 +5,7 @@ import com.intermarche.moninter.core.*
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate
 import com.intermarche.moninter.domain.store.Store.OpeningDay
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isExceptionalDatesEnabled
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.uiFormat
@@ -36,8 +37,9 @@ class StoreOpeningViewModel(private val store: Store,
 
     private val showClosingFirst : Boolean = store.hasExceptionalDates() && store.exceptionalDates?.first()?.type == ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING
 
-    val showUpperOpening = exceptionalOpeningsViewModel != null && exceptionalOpeningsViewModel.size > 0 && !showClosingFirst
-    val showLowerOpening = exceptionalOpeningsViewModel != null && exceptionalOpeningsViewModel.size > 0 && showClosingFirst
+    val showClosingBlock : Boolean = isExceptionalDatesEnabled() && exceptionalClosingsViewModel != null && exceptionalClosingsViewModel.isNotEmpty()
+    val showUpperOpening : Boolean = isExceptionalDatesEnabled() && exceptionalOpeningsViewModel != null && exceptionalOpeningsViewModel.isNotEmpty() && !showClosingFirst
+    val showLowerOpening : Boolean = isExceptionalDatesEnabled() && exceptionalOpeningsViewModel != null && exceptionalOpeningsViewModel.isNotEmpty() && showClosingFirst
 }
 
 /* *********************************************

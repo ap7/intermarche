@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.advertisement
 
-import android.content.Context
 import android.view.View
+import android.view.ViewGroup
 
 interface Banner {
-    fun getView(context: Context): View
+    fun getView(parent: ViewGroup,inList:Boolean): View
     fun setOnAdClickListener(onAdClickListener: OnAdClickListener? = null)
 }

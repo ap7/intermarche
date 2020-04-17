@@ -102,9 +102,10 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                                                                          }
                                                                      }
                                                                  })
-                                                                 luckyCartContainer.addView(banner.getView(this))
+                                                                 luckyCartContainer.addView(banner.getView(rootView,false))
                                                              }, {
                                                                  luckyCartContainer.removeAllViews()
+                                                                 luckyCartContainer.go()
                                                                  Timber.e(it)
                                                              })
     }

@@ -45,7 +45,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
@@ -86,7 +85,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
     fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext): ProductDetailsViewModel {
 
-        if (!LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+        if (!LocalFeatureFlipping.isMarketPlaceEnabled()) {
             product.marketPlace = null
             product.isMarketPlace = false
         }

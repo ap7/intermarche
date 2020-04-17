@@ -97,62 +97,65 @@ class ProductListAdapter(private val context: Context,
 
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        if (holder is ProductCellViewHolder) {
-            val model = getItem(position)
-            if (model is CellProductModel) {
-                holder.view.apply {
-                    bind(model, isProductReplace, isUserConnected = isUserConnected)
-                    if (holder.countDownTimer != null) {
-                        holder.countDownTimer?.cancel()
-                    }
-                    model.product.benefits.firstOrNull()?.let { benefit ->
-                        benefit.flashSale?.let {
-                            holder.countDownTimer = bindFlashSale(hide =
-                                                                  {
-                                                                      flashSaleContainer.go()
-                                                                      flashSaleContainer.flash_sale_number.text = ""
-                                                                  },
-                                                                  onFinished = {
-                                                                      models.removeAt(getItemPosition(position))
-                                                                      notifyDataSetChanged()
-                                                                      itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
-                                                                  },
-                                                                  flashSale = it,
-                                                                  show = {
-                                                                      flashSaleContainer.show(true)
-                                                                      flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
-                                                                              ?: ""
-                                                                  },
-                                                                  exprationDate = benefit.expirationDate,
-                                                                  update = { remainingTime, needDay ->
-                                                                      if (needDay) {
-                                                                          flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                                                  ?: ""
-                                                                      } else {
-                                                                          flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
-                                                                                  ?: ""
-                                                                      }
+        when (holder) {
+            is ProductCellViewHolder -> {
+                val model = getItem(position)
+                if (model is CellProductModel) {
+                    holder.view.apply {
+                        bind(model, isProductReplace, isUserConnected = isUserConnected)
+                        if (holder.countDownTimer != null) {
+                            holder.countDownTimer?.cancel()
+                        }
+                        model.product.benefits.firstOrNull()?.let { benefit ->
+                            benefit.flashSale?.let {
+                                holder.countDownTimer = bindFlashSale(hide =
+                                                                      {
+                                                                          flashSaleContainer.go()
+                                                                          flashSaleContainer.flash_sale_number.text = ""
+                                                                      },
+                                                                      onFinished = {
+                                                                          models.removeAt(getItemPosition(position))
+                                                                          notifyDataSetChanged()
+                                                                          itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
 
-                                                                  })
-                                    ?.apply {
-                                        countDownTimers.add(this)
-                                    }
+                                                                      },
+                                                                      flashSale = it,
+                                                                      show = {
+                                                                          flashSaleContainer.show(true)
+                                                                          flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
+                                                                                  ?: ""
+                                                                      },
+                                                                      exprationDate = benefit.expirationDate,
+                                                                      update = { remainingTime, needDay ->
+                                                                          if (needDay) {
+                                                                              flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                                      ?: ""
+                                                                          } else {
+                                                                              flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                                      ?: ""
+                                                                          }
 
+                                                                      })
+                                        ?.apply {
+                                            countDownTimers.add(this)
+                                        }
+
+                            } ?: kotlin.run {
+                                flashSaleContainer.go()
+                            }
                         } ?: kotlin.run {
                             flashSaleContainer.go()
                         }
-                    } ?: kotlin.run {
-                        flashSaleContainer.go()
+                        setOnProductClickListener(addOnProductClickListener(itemCallBacks, holder.view, getItemPosition(position)))
                     }
-                    setOnProductClickListener(addOnProductClickListener(itemCallBacks, holder.view, position))
                 }
             }
-        } else if (holder is ButterFlyViewHolder) {
+            is ButterFlyViewHolder -> {
+                holder.bind(butterFlyModel)
+            }
 
-            holder.bind(butterFlyModel)
-        } else {
-            holder.setIsRecyclable(false)
         }
+
     }
 
 
@@ -174,7 +177,7 @@ class ProductListAdapter(private val context: Context,
 
         return when (viewType) {
             ViewType.LUCKY_CART.ordinal -> {
-                return luckyCartBanner?.getView(context)?.let { LuckyCartViewHolder(it) }
+                luckyCartBanner?.getView(parent, true)?.let { LuckyCartViewHolder(it) }
                         ?: ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
             }
             ViewType.BUTTERFLY.ordinal -> {

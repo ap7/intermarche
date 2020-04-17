@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.featureflipping.AppFeatures
 import com.intermarche.moninter.domain.featureflipping.Feature
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
-import timber.log.Timber
+import io.reactivex.Observable
 
 class FeatureFlippingRepositoryImp(private val remoteConfigContract: RemoteConfigContract) : FeatureFlippingRepository {
     companion object {
@@ -16,23 +16,12 @@ class FeatureFlippingRepositoryImp(private val remoteConfigContract: RemoteConfi
     var appFeatures: List<Feature> = emptyList()
 
     @SuppressLint("CheckResult")
-    override fun fetchAppFeatures() {
-        remoteConfigContract.getRemoteConfigString(FEATURE_FLIPPING_REMOTE_KEY)
+    override fun fetchAppFeatures(): Observable<List<Feature>> {
+        return remoteConfigContract.getRemoteConfigString(FEATURE_FLIPPING_REMOTE_KEY)
                 .map {
                     appFeatures = GsonBuilder().create().fromJson(it, AppFeatures::class.java).featureList
                     return@map appFeatures
-                }.subscribe({
-                                Timber.d("AppFeatures: $it")
-                            },
-                            {
-                                Timber.e(it)
-                            })
-    }
-
-    override fun getFeatureById(featureId: String): Feature? {
-        return appFeatures.firstOrNull {
-            it.featureId == featureId
-        }
+                }
     }
 
     override fun getAllFeatures(): List<Feature> {

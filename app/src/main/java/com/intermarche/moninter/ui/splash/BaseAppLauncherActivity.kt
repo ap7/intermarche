@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.splash
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
-import android.net.Uri
 import android.os.Bundle
 import com.batch.android.Batch
 import com.intermarche.moninter.domain.UserProfile
@@ -20,8 +19,6 @@ import com.intermarche.moninter.system.UriToIntentMapper
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
-import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
-import com.intermarche.moninter.ui.splash.view.SplashScreenActivity.Companion
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.monInterApplication
@@ -45,6 +42,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
     var couldLaunchNextActivity: Boolean = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        shouldShowFeatureFlippingNavigation = false
         super.onCreate(savedInstanceState)
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
@@ -110,6 +108,5 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
         }
         finish()
     }
-
 
 }

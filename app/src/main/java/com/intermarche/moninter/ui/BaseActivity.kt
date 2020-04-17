@@ -99,6 +99,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         }
 
     }
+
     fun showBusinessExceptionDialog(message: String) {
         dialog = showAlertDialog {
             setTitle(R.string.shopping_cart_validation_warning_dialog_title)
@@ -261,6 +262,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
             Single.timer(SPLASH_DELAY, SECONDS)
                     .flatMapObservable {
                         remoteConfigContract.fetchRemoteConfigData()
+                    }.flatMap {
+                        featureFlippingRepository.fetchAppFeatures()
+                    }
+                    .map {
+                        LocalFeatureFlipping.initAppFeaturesList(it)
                     }
                     .flatMap {
                         appVersionManager.observeAppVersionInfo().toObservable()
@@ -271,7 +277,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                                 }
                     }
                     .doOnSubscribe { isCheckVersionServiceEmitting = true }
-
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
                             { appVersionInfo ->
@@ -295,8 +300,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     private fun prepareRemainingRemoteFiles() {
         isCheckVersionServiceEmitting = false
-        featureFlippingRepository.fetchAppFeatures()
         WordingServiceImp.init(injector)
+        //Launch New async Fetch with 1 minute timeout
+        remoteConfigContract.changeFetchTimeOut(60L)
+        remoteConfigContract.fetchRemoteConfigData()
     }
 
     private fun displayOptionalUpdateDialog(message: AppVersionInfos.Message, updateUrl: String, action: () -> Unit) = showAlertDialog {

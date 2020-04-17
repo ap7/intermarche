@@ -24,7 +24,6 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.CallbackActivity
@@ -387,7 +386,7 @@ class UriToIntentMapper(private val activity: Activity,
     @SuppressLint("CheckResult")
     private fun ordersIntent(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
-            if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+            if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
                 emitter.onSuccess(AccountOrdersListWithMarketPlaceActivity.createIntent(activity))
             } else {
                 emitter.onSuccess(AccountOrdersActivity.createIntent(activity))

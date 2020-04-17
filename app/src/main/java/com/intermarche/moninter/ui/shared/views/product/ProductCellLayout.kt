@@ -17,7 +17,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MARKET_PLACE
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -87,7 +86,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
         model.apply {
-            if (LocalFeatureFlipping.isFeatureActivated(MARKET_PLACE)) {
+            if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
                 marketPlaceSeller?.let {
                     marketPlaceSellerView.text = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
                     marketPlaceSellerView.show()

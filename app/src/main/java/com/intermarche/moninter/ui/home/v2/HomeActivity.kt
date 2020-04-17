@@ -101,6 +101,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.openRedirectCriteo
+import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -606,19 +607,26 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
         luckyCartDisposable.clear()
 
-        luckyCartDisposable += viewModel.loadLuckyCartBanner(storeStatus?.store?.id).subscribe(::displayBanner, ::removeBanner)
+        luckyCartDisposable += viewModel.loadLuckyCartBanner(storeStatus?.store?.id)
+                .subscribe({
+                               displayBanner(it)
+                           }, {
+                               removeBanner(it)
+                           })
     }
 
     private fun displayBanner(banner: Banner) {
         removeBanner()
-
         addLuckyCartClick(banner)
-        luckyCartBanner.addView(banner.getView(this))
+        luckyCartBanner.addView(banner.getView(rootView,false))
+        luckyCartBanner.show()
     }
 
     private fun removeBanner(error: Throwable? = null) {
         luckyCartBanner.removeAllViews()
-        luckyCartBanner.visibility = View.VISIBLE
+        error?.let {
+            luckyCartBanner.go()
+        }
     }
 
     private fun manageNextTimeSlot() {

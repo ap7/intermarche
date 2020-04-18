@@ -1,15 +1,9 @@
 package com.intermarche.moninter.utils
 
-import org.threeten.bp.Instant
-import org.threeten.bp.LocalDate
-import org.threeten.bp.LocalDateTime
-import org.threeten.bp.LocalTime
-import org.threeten.bp.Year
-import org.threeten.bp.ZoneId
-import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.*
 import org.threeten.bp.format.DateTimeFormatter
-import java.util.Calendar
-import java.util.Date
+import org.threeten.bp.format.TextStyle
+import java.util.*
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeUnit.DAYS
 import java.util.concurrent.TimeUnit.HOURS
@@ -47,7 +41,6 @@ fun String.toZonedDateTime(formatter: DateTimeFormatter = DateTimeFormatter.ISO_
 
 fun Long.toZonedDateTime() = ZonedDateTime.ofInstant(Instant.ofEpochMilli(this), ZONE_ID_PARIS)
 
-
 fun String.millisToZonedDateTime(): ZonedDateTime = ZonedDateTime.ofInstant(Instant.ofEpochSecond(split(".")[0].toLong()), ZONE_ID_PARIS)
 fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE): LocalDate = LocalDate.parse(this, formatter)
 
@@ -75,3 +68,5 @@ fun Long.milliSecondsToTime(daysNeeded: Boolean = false): Map<TimeUnit, Long> {
     mutableMap[SECONDS] = remainingSeconds
     return mutableMap
 }
+
+fun DayOfWeek.getLabel() = this.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).toLowerCase()

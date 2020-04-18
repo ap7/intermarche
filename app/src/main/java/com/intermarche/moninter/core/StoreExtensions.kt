@@ -13,10 +13,11 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.getLabel
 import org.threeten.bp.*
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
-import timber.log.Timber
+import org.threeten.bp.temporal.WeekFields
 import java.util.*
 
 
@@ -61,10 +62,10 @@ val Store.decorateStoreNameWithBold: Spannable
 private fun Store.openTimeSlot(currentTime: LocalDateTime): TimeSlot? {
 
     //check if it's an opening day.
-    val openingDay = openingDays.firstOrNull { it.day == currentTime.dayOfWeek } ?: return null
+    val openingDay = openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek } ?: return null
 
     //check latest closing time.
-    var timeSlotResult = openingDay.slots.find { it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
+    val timeSlotResult = openingDay.slots.find { it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
     if (timeSlotResult == null) return null
 
     // check if it's not a exceptional closing
@@ -80,146 +81,97 @@ private fun Store.openTimeSlot(currentTime: LocalDateTime): TimeSlot? {
     return timeSlotResult
 }
 
+fun Store.getNextOpeningDayAndDiff(currentDate: LocalDate, diffDaysArg: Long): Pair<Store.OpeningDay?, Long> {
+    var nextOpeningDay: Store.OpeningDay? = null
+    var diffDays = diffDaysArg + 1
+    var nextDayOfWeek = currentDate.dayOfWeek.plus(diffDays)
+
+    while (nextOpeningDay?.dayOfWeek == null) {
+        nextOpeningDay = openingDays.firstOrNull { it.dayOfWeek == nextDayOfWeek }
+        nextDayOfWeek = nextDayOfWeek.plus(diffDays++)
+    }
+
+    return Pair(nextOpeningDay, diffDays - 1)
+}
+
+data class Quadruple(val localDate: LocalDate, val timeSlot: TimeSlot?, val wording: String, val diffDays: Long)
+
+fun Store.getNextSlot(currentDate: LocalDate, diffDaysArg: Long): Quadruple {
+    val nextSlotDate: LocalDate
+    var nextTimeSlotResult: TimeSlot? = null
+    var wordingResult = ""
+
+    val (nextOpeningDay, diffDays) = getNextOpeningDayAndDiff(currentDate, diffDaysArg)
+
+    if (currentDate.dayOfWeek.plus(1) == nextOpeningDay?.dayOfWeek) {
+        // CASE 2 -> next opening is tomorrow
+        wordingResult = "demain"
+        nextSlotDate = currentDate.plusDays(1)
+    } else {
+        // CASE 3 -> next opening is after tomorrow, so we get the display name for the day of the week
+        if (nextOpeningDay != null)  wordingResult = nextOpeningDay.dayOfWeek.getLabel()
+        nextSlotDate = currentDate.plusDays(diffDays)
+    }
+
+    nextOpeningDay?.slots?.minBy { it.from.toSecondOfDay() }?.let {
+        nextTimeSlotResult = it
+    }
+
+    return Quadruple(nextSlotDate, nextTimeSlotResult, wordingResult, diffDays)
+}
+
 private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, String> {
     // returns opening hour for the current day if it's currently BEFORE opening (same day) -> CASE 1
     // returns "tomorrow" + opening hour for tomorrow if the current hour is AFTER closing -> CASE 2
     // returns "day name" + opening hour if the store does not open on the day + 1 -> CASE 3
-    // TODO take into account exceptional dates
 
-    var nextTimeSlotResult: TimeSlot? = null
+    var nextSlotDate: LocalDate
+    var nextTimeSlotResult: TimeSlot?
     var wordingResult = ""
-    var nextSlotDateTime: LocalDateTime
-    var nextOpeningDay: Store.OpeningDay? = null
-    var nextOpenDayOfWeek: DayOfWeek? = null
+    var diffDays = 0L
 
     //check if it's an opening day.
-    val openingDayToday = openingDays.firstOrNull { it.day == currentTime.dayOfWeek }
+    val openingDayToday = openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek }
     val timeSlotToday = openingDayToday?.slots?.filter { it.from.isAfter(currentTime.toLocalTime()) }?.minBy { it.from.toSecondOfDay() }
 
     if (openingDayToday != null && timeSlotToday != null) {
         // CASE 1 -> before opening
         nextTimeSlotResult = timeSlotToday
-        nextSlotDateTime = currentTime
+        nextSlotDate = currentTime.toLocalDate()
     } else {
-        var nextDayOfWeek = currentTime.dayOfWeek.plus(1)
-
-        var diffDays = 1L
-        while (nextOpenDayOfWeek == null) {
-            nextOpeningDay = openingDays.firstOrNull { it.day == nextDayOfWeek }
-            nextOpenDayOfWeek = nextOpeningDay?.day
-            nextDayOfWeek = nextDayOfWeek.plus(1)
-            diffDays++
-        }
-
-        if (currentTime.dayOfWeek.plus(1) == nextOpenDayOfWeek && nextOpeningDay != null) {
-            // CASE 2 -> next opening is tomorrow
-            wordingResult = "demain"
-            nextSlotDateTime = currentTime.plusDays(1)
-        } else {
-            // CASE 3 -> next opening is after tomorrow, so we get the display name for the day of the week
-            wordingResult = nextOpenDayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).toLowerCase()
-            nextSlotDateTime = currentTime.plusDays(diffDays)
-        }
-
-        val nextTimeSlot = nextOpeningDay?.slots?.minBy { it.from.toSecondOfDay() }
-
-        if (nextTimeSlot != null) {
-            nextTimeSlotResult = nextTimeSlot
-        }
+        val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
+        nextSlotDate = quadruple.localDate
+        nextTimeSlotResult = quadruple.timeSlot
+        wordingResult = quadruple.wording
+        diffDays = quadruple.diffDays
     }
 
-    // check if it's not a exceptional closing
-    var diffDays = 0
+    // check if it's not an exceptional closing
     val exceptionalClosing = this.getNextExceptionalClosing()?.firstOrNull()
-    if (exceptionalClosing != null && nextSlotDateTime != null) {
-        var closing = exceptionalClosing.date?.from
-        closing?.let { it ->
-            var closingDate = it
-            if (nextSlotDateTime.toLocalDate() == closingDate) {
-                nextSlotDateTime = nextSlotDateTime.plusDays(1)
-                diffDays++
-                nextOpeningDay = openingDays.firstOrNull { it.day == nextSlotDateTime.dayOfWeek }
-                while (nextOpeningDay == null) {
-                    nextSlotDateTime = nextSlotDateTime.plusDays(1)
-                    diffDays++
-                    nextOpeningDay = openingDays.firstOrNull { it.day == nextSlotDateTime.dayOfWeek }
-                }
-            }
-            while (closingDate <= exceptionalClosing.date?.to) {
-                var valueToAdd = 1L
-                if (nextSlotDateTime.toLocalDate() == closingDate) {
-                    nextSlotDateTime = nextSlotDateTime.plusDays(1)
-                    nextOpeningDay = openingDays.firstOrNull { it.day == nextSlotDateTime.dayOfWeek }
-                    diffDays++
-                    valueToAdd = 1L
-                    while (nextOpeningDay == null) {
-                        nextSlotDateTime = nextSlotDateTime.plusDays(1)
-                        diffDays++
-                        valueToAdd++
-                        nextOpeningDay = openingDays.firstOrNull { it.day == nextSlotDateTime.dayOfWeek }
-                    }
-                }
-                closingDate = closingDate.plusDays(valueToAdd)
-            }
-        }
-    }
-
-    // re-calculate return values
-    if (diffDays > 0) {
-        nextOpenDayOfWeek = nextOpeningDay?.day
-
-        if (currentTime.plusDays(1).toLocalDate() == nextSlotDateTime.toLocalDate()) {
-            // CASE 2 -> next opening is tomorrow
-            wordingResult = "demain"
-        } else {
-            // CASE 3 -> next opening is after tomorrow, so we get the display name for the day of the week
-            if (nextOpenDayOfWeek != null) {
-                wordingResult = nextOpenDayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).toLowerCase()
-            }
-        }
-
-        val nextTimeSlot = nextOpeningDay?.slots?.minBy { it.from.toSecondOfDay() }
-
-        if (nextTimeSlot != null) {
-            nextTimeSlotResult = nextTimeSlot
+    if (exceptionalClosing != null && exceptionalClosing.date?.from != null && exceptionalClosing.date?.to != null) {
+        val dateFrom = exceptionalClosing.date?.from as LocalDate
+        val dateTo = exceptionalClosing.date?.to as LocalDate
+        while (nextSlotDate in dateFrom..dateTo) {
+            val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
+            nextSlotDate = quadruple.localDate
+            nextTimeSlotResult = quadruple.timeSlot
+            wordingResult = quadruple.wording
+            diffDays = quadruple.diffDays
         }
     }
 
     // check if there's an exceptional opening before nextSlot
-    var dateFound = false
-    var slots: List<TimeSlot?>? = listOf()
     val exceptionalOpening = this.getNextExceptionalOpening()?.firstOrNull()
-    if (exceptionalOpening != null && nextSlotDateTime != null) {
+    if (exceptionalOpening != null) {
         val dateFrom = exceptionalOpening.date?.from
         val dateTo = exceptionalOpening.date?.to
         if (dateFrom != null && dateTo != null) {
-            var opening: LocalDate = dateFrom
-            if (opening.isBefore(nextSlotDateTime.toLocalDate())) {
-                dateFound = true
-                nextSlotDateTime = opening.atTime(exceptionalOpening.slots?.get(0)?.from)
-                slots = exceptionalOpening.slots
+            val opening: LocalDate = dateFrom
+            if (opening.isBefore(nextSlotDate)) {
+                val nextOpeningDay = Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
+                wordingResult = if (currentTime.plusDays(1).toLocalDate() == opening) "demain" else nextOpeningDay.dayOfWeek.getLabel()
+                nextOpeningDay.slots.minBy { it.from.toSecondOfDay() }?.let { nextTimeSlotResult = it }
             }
-        }
-    }
-
-    if (dateFound) {
-        var nextOpeningDay2 = Store.OpeningDay(nextSlotDateTime.dayOfWeek, slots as List<TimeSlot>)
-        nextOpenDayOfWeek = nextOpeningDay2.day
-
-        if (currentTime.plusDays(1).toLocalDate() == nextSlotDateTime.toLocalDate()) {
-            // CASE 2 -> next opening is tomorrow
-            wordingResult = "demain"
-        } else {
-            // CASE 3 -> next opening is after tomorrow, so we get the display name for the day of the week
-            if (nextOpenDayOfWeek != null) {
-                wordingResult = nextOpenDayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).toLowerCase()
-            }
-        }
-
-        val nextTimeSlot = nextOpeningDay2.slots.minBy { it.from.toSecondOfDay() }
-
-        if (nextTimeSlot != null) {
-            nextTimeSlotResult = nextTimeSlot
         }
     }
 
@@ -279,7 +231,7 @@ fun Store.AccessMode.toImageRes(): Int = when (this) {
     Store.AccessMode.SHIPPING -> R.drawable.ic_shipping
 }
 
-fun Store.OpeningDay.getLabel() = this.day.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()
+fun Store.OpeningDay.getLabel() = this.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()
 fun Store.DateSlot.getLabelFrom(showMonth: Boolean, canShowYear: Boolean) : String {
     var monthLabel = ""
     if (showMonth) monthLabel = this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)
@@ -308,3 +260,22 @@ fun Store.getNextExceptionalOpening() = if (this.getExceptionalOpenings()?.size 
 fun Store.getNextExceptionalClosing() = if (this.getExceptionalClosings()?.size == 0) null else this.getExceptionalClosings()?.subList(0, 1)
 
 fun Store.hasExceptionalDates() = !this.exceptionalDates.isNullOrEmpty()
+
+fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
+    val exceptionalDayOfWeekList = mutableListOf<DayOfWeek>()
+
+    this.map {
+        var d = it.date?.from
+        while(d != it.date?.to?.plusDays(1)) {
+            d?.let { localDate ->
+                val weekFields = WeekFields.of(Locale.FRANCE)
+                val localDateWeek = localDate.get(weekFields.weekOfWeekBasedYear())
+                val currentWeek = LocalDate.now().get(weekFields.weekOfWeekBasedYear())
+                if (localDateWeek == currentWeek) exceptionalDayOfWeekList.add(localDate.dayOfWeek)
+            }
+            d = d?.plusDays(1)
+        }
+    }
+
+    return exceptionalDayOfWeekList
+}

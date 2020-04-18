@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.getLabel
@@ -146,31 +147,33 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
         diffDays = quadruple.diffDays
     }
 
-    // check if it's not an exceptional closing
-    val exceptionalClosing = this.getNextExceptionalClosing()?.firstOrNull()
-    if (exceptionalClosing != null && exceptionalClosing.date?.from != null && exceptionalClosing.date?.to != null) {
-        val dateFrom = exceptionalClosing.date?.from as LocalDate
-        val dateTo = exceptionalClosing.date?.to as LocalDate
-        while (nextSlotDate in dateFrom..dateTo) {
-            val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
-            nextSlotDate = quadruple.localDate
-            nextTimeSlotResult = quadruple.timeSlot
-            wordingResult = quadruple.wording
-            diffDays = quadruple.diffDays
+    if (LocalFeatureFlipping.isExceptionalDatesEnabled()) {
+        // check if it's not an exceptional closing
+        val exceptionalClosing = this.getNextExceptionalClosing()?.firstOrNull()
+        if (exceptionalClosing != null && exceptionalClosing.date?.from != null && exceptionalClosing.date?.to != null) {
+            val dateFrom = exceptionalClosing.date?.from as LocalDate
+            val dateTo = exceptionalClosing.date?.to as LocalDate
+            while (nextSlotDate in dateFrom..dateTo) {
+                val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
+                nextSlotDate = quadruple.localDate
+                nextTimeSlotResult = quadruple.timeSlot
+                wordingResult = quadruple.wording
+                diffDays = quadruple.diffDays
+            }
         }
-    }
 
-    // check if there's an exceptional opening before nextSlot
-    val exceptionalOpening = this.getNextExceptionalOpening()?.firstOrNull()
-    if (exceptionalOpening != null) {
-        val dateFrom = exceptionalOpening.date?.from
-        val dateTo = exceptionalOpening.date?.to
-        if (dateFrom != null && dateTo != null) {
-            val opening: LocalDate = dateFrom
-            if (opening.isBefore(nextSlotDate)) {
-                val nextOpeningDay = Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
-                wordingResult = if (currentTime.plusDays(1).toLocalDate() == opening) "demain" else nextOpeningDay.dayOfWeek.getLabel()
-                nextOpeningDay.slots.minBy { it.from.toSecondOfDay() }?.let { nextTimeSlotResult = it }
+        // check if there's an exceptional opening before nextSlot
+        val exceptionalOpening = this.getNextExceptionalOpening()?.firstOrNull()
+        if (exceptionalOpening != null) {
+            val dateFrom = exceptionalOpening.date?.from
+            val dateTo = exceptionalOpening.date?.to
+            if (dateFrom != null && dateTo != null) {
+                val opening: LocalDate = dateFrom
+                if (opening.isBefore(nextSlotDate)) {
+                    val nextOpeningDay = Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
+                    wordingResult = if (currentTime.plusDays(1).toLocalDate() == opening) "demain" else nextOpeningDay.dayOfWeek.getLabel()
+                    nextOpeningDay.slots.minBy { it.from.toSecondOfDay() }?.let { nextTimeSlotResult = it }
+                }
             }
         }
     }

@@ -24,7 +24,7 @@ class StoreOpeningViewModel(private val store: Store,
 
     val regularOpeningSlots = store.openingDays.map { StoreOpeningDayViewModel(it, LocalDateTime.now(clock), store.exceptionalDates) }
 
-    val currentWeekHasExceptionalDates = regularOpeningSlots.count { it.getOpeningDayLabel().contains("*") } > 0
+    val currentWeekHasExceptionalDates = isExceptionalDatesEnabled() && regularOpeningSlots.count { it.getOpeningDayLabel().contains("*") } > 0
 
     val exceptionalOpeningsViewModel = store.getExceptionalOpenings()?.map { StoreExceptionalDateViewModel(it) }
     val exceptionalClosingsViewModel = store.getExceptionalClosings()?.map { StoreExceptionalDateViewModel(it) }
@@ -57,8 +57,10 @@ class StoreOpeningDayViewModel(private val day: OpeningDay, val now: LocalDateTi
         val openingDay = day.getLabel()
         var exceptionalIdentifier = ""
 
-        val exceptionalDayOfWeekList = exceptionalDates?.currentWeekDaysList()
-        exceptionalDayOfWeekList?.let { if (it.contains(day.dayOfWeek)) exceptionalIdentifier = "*" }
+        if (isExceptionalDatesEnabled()) {
+            val exceptionalDayOfWeekList = exceptionalDates?.currentWeekDaysList()
+            exceptionalDayOfWeekList?.let { if (it.contains(day.dayOfWeek)) exceptionalIdentifier = "*" }
+        }
 
         return "${openingDay}${exceptionalIdentifier}"
     }

@@ -119,7 +119,8 @@ class ShoppingCartViewModelTest {
                               modelLabel = "",
                               openingDays = emptyList(),
                               services = emptyList(),
-                              tradeNameLabel = "")
+                              tradeNameLabel = "",
+                              exceptionalDates = null)
 
     private fun deliveryMethod(minAmount: Double) = DeliveryMethod(accessMode = SHIPPING,
                                                                    deliveryType = SHIPPING.value,

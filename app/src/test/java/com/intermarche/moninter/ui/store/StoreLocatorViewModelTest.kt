@@ -386,7 +386,8 @@ private val storeDrive24Fuel = Store(
                 ECommerceService(accessMode = Store.AccessMode.DRIVE24)
         ),
         openingDays = emptyList(),
-        distance = 1
+        distance = 1,
+        exceptionalDates = null
 )
 
 private val storeDrive24 = Store(
@@ -400,7 +401,8 @@ private val storeDrive24 = Store(
                 ECommerceService(accessMode = Store.AccessMode.DRIVE24)
         ),
         openingDays = emptyList(),
-        distance = 1
+        distance = 1,
+        exceptionalDates = null
 )
 
 private val storeDelivery = Store(
@@ -414,7 +416,8 @@ private val storeDelivery = Store(
                 ECommerceService(accessMode = Store.AccessMode.SHIPPING)
         ),
         openingDays = emptyList(),
-        distance = 1
+        distance = 1,
+        exceptionalDates = null
 )
 
 private val storeFuel = Store(
@@ -428,9 +431,10 @@ private val storeFuel = Store(
         ),
         eCommerceServices = emptyList(),
         openingDays = emptyList(),
-        distance = 1
+        distance = 1,
+        exceptionalDates = null
 )
 
 
 private val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
-private val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), emptyList(), null)
+private val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), emptyList(), null, distance = 1)

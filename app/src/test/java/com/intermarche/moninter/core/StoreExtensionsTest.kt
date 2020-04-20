@@ -249,21 +249,19 @@ class StoreExtensionsTest {
 
         //Tuesday, January 28, 2020 1:00:00 AM GMT+01:00
         Truth.assertThat(store.computeState(1580169600000))
-                .isEqualTo(Pair(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45)))
+                .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
 
         //Tuesday, January 28, 2020 7:00:00 AM GMT+01:00
         Truth.assertThat(store.computeState(1580191200000))
-                .isEqualTo(Pair(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45)))
+                .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
 
         //Tuesday, January 28, 2020 1:00:00 PM GMT+01:00
         Truth.assertThat(store.computeState(1580212800000))
-                .isEqualTo(Pair(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_14_00, _20_00)))
+                .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_14_00, _20_00), ""))
 
         //Tuesday, January 28, 2020 9:00:00 PM GMT+01:00
         Truth.assertThat(store.computeState(1580241600000))
-                .isEqualTo(Pair(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT)))
-
-
+                .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, TimeSlot(_8_00, _12_45), "mardi"))
     }
 
     private val _9_00 = LocalTime.of(9, 0)

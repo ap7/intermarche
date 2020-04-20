@@ -3,8 +3,6 @@ package com.intermarche.moninter.data.local
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferencesTest.MemoryPreferenceStorage
 import com.intermarche.moninter.domain.feedback.FeedbackType
-import com.intermarche.moninter.domain.store.LatLon
-import com.intermarche.moninter.domain.store.Store
 import org.junit.Test
 
 class IntermarcheLocalPreferencesTest {
@@ -44,6 +42,3 @@ class IntermarcheLocalPreferencesTest {
 
     }
 }
-
-private val storeAddress = Store.Address("", null, LatLon(1.0, 1.0), null, "", null)
-private val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), emptyList(), null)

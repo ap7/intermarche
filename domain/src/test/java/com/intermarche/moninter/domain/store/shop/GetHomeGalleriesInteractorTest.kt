@@ -85,5 +85,6 @@ class GetHomeGalleriesInteractorTest {
                                        services = listOf(Service("serviceCode", "serviceName")),
                                        eCommerceServices = listOf(ECommerceService(DRIVE), ECommerceService(DRIVE24)),
                                        openingDays = emptyList(),
-                                       distance = 1)
+                                       distance = 1,
+                                       exceptionalDates = emptyList())
 }

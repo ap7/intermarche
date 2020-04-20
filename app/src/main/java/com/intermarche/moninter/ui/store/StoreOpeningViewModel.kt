@@ -18,7 +18,8 @@ import org.threeten.bp.LocalDateTime
 class StoreOpeningViewModel(private val store: Store,
                             private val clock: Clock = Clock.system(ZONE_ID_PARIS)) {
 
-    fun getCurrentOpenings(context: Context) = store.computeOpenTillMessage(context, System.currentTimeMillis(), true)?.run { toHtmlSpanned() }
+    fun getCurrentOpenings(context: Context, withFont: Boolean = false) = store.computeOpenTillMessage(context, System.currentTimeMillis(), withFont)
+    fun getCurrentOpeningsWithFont(context: Context) = getCurrentOpenings(context, true)?.run { toHtmlSpanned() }
 
     val isShown = store.openingDays.isNotEmpty()
 

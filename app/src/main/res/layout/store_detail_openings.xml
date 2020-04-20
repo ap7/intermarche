@@ -21,7 +21,7 @@
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:drawableStart="@drawable/ic_access_time"
-			android:text="@{parentOpening.getCurrentOpenings(context)}"
+			android:text="@{parentOpening.getCurrentOpeningsWithFont(context)}"
 			toggleView="@{storeOpeningDays}"
 			tools:text="Ouvert jusqu'à 22:00"
 			/>

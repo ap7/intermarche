@@ -33,7 +33,8 @@ class SharedPrefUserLocalStoreRepositoryTest {
             services = emptyList(),
             eCommerceServices = emptyList(),
             openingDays = emptyList(),
-            distance = null
+            distance = null,
+            exceptionalDates = null
     )
 
     @Test

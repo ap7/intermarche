@@ -5,6 +5,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
@@ -54,11 +55,17 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         return debugContainerView
     }
 
-
-    private fun initializeFeatureToggleSection(debugContainerView: View) {
+    private fun initializeFeatureToggleSection(debugContainerView: View, refreshList: Boolean = false) {
         var i = 0
         val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
-        populateFeatureFlippingSubMenu(debugContainerView)
+        val resetAllFeaturesButton = debugNavigationView.findViewById<Button>(R.id.reset_all_features_button)
+        resetAllFeaturesButton.setOnClickListener {
+            LocalFeatureFlipping.resetFeatureFlippingSharedPref()
+            initializeFeatureToggleSection(debugContainerView, true)
+        }
+        if (!refreshList) {
+            populateFeatureFlippingSubMenu(debugContainerView)
+        }
         while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)
             if (menuItem.groupId == R.id.env_group) {

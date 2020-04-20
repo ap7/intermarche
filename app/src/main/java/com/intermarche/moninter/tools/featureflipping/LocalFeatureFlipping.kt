@@ -39,9 +39,14 @@ object LocalFeatureFlipping : FeatureFlipping {
         appFeatures = features
     }
 
+    fun resetFeatureFlippingSharedPref() {
+        sharedPreferences.edit().clear().apply()
+    }
+
     override fun updateFeature(featureId: String, isEnabled: Boolean) = sharedPreferences.edit().putBoolean(featureId, isEnabled).apply()
 
-    override fun isFeatureActivated(featureId: String): Boolean = sharedPreferences.getBoolean(featureId, appFeatures.firstOrNull { it.featureId == featureId }?.isEnabled ?: false)
+    override fun isFeatureActivated(featureId: String): Boolean = sharedPreferences.getBoolean(featureId, appFeatures.firstOrNull { it.featureId == featureId }?.isEnabled
+            ?: false)
 
     fun isMarketPlaceEnabled() = isFeatureActivated(MARKET_PLACE_FEATURE_ID)
     fun isFidOrderDateEnabled() = isFeatureActivated(FID_ORDER_DATE_FEATURE_ID)

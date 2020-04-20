@@ -1565,28 +1565,12 @@
     <string name="flash_chrono_withoutDay">VENTE FLASH %02dH %02dM %02dS</string>
     <string name="flash_chrono_withDay">VENTE FLASH %02dJ %02dH %02dM %02dS</string>
     <string name="flash_sale_stock">%d Exemplaires</string>
-    <!--Feature flipping titles-->
-    <string name="feature_fid_order_date">Fid en date de commande</string>
-    <string name="feature_jackpot">Jackpot</string>
+
     <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
-    <string name="feature_lucky_cart_game">lucky cart game</string>
-    <string name="feature_data_dome">Datadome</string>
-    <string name="feature_data_dome_user_agent">Datadome user agent</string>
-    <string name="feature_too_good_to_go">Too good to go</string>
-    <string name="feature_ls_card">LS Card</string>
-    <string name="feature_itm_connect_migration">Itm Connect migration</string>
-    <string name="feature_criteo_flagship">Criteo Flagship</string>
-    <string name="feature_tgtg_remote">TGTG Remote</string>
-    <string name="feature_home_edito_remote">EDITO Remote</string>
-    <string name="feature_home_header_remote">Home header Remote</string>
-    <string name="feature_rating_popup">Notation app</string>
-    <string name="feature_unavailable_slot">Error Payment time-slot</string>
-    <string name="feature_notification_center">Notification center</string>
-    <string name="feature_zoom_image_product">Zoom Images Produit</string>
-    <string name="feature_max_online_reached">Blocage paiment en ligne</string>
-    <string name="feature_messenger_sav">Messenger Sav</string>
-    <string name="feature_flipping_didomi">Didomi</string>
+
+    <!-- Navigation Drawer -->
+    <string name="drawer_reset_all_button_text">Reset all features</string>
 
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
@@ -1619,32 +1603,32 @@
     <string name="stock_changed_dialog_message">Les quantités des produits ci dessous ont été mis à jour en fonction des stocks disponibles dans votre magasin</string>
     <string name="stock_changed_dialog_button">OK</string>
 
-	<!--Notification center-->
+    <!--Notification center-->
 
-	<string name="notification_center">Mes Notifications</string>
+    <string name="notification_center">Mes Notifications</string>
 
-	<string name="empty_notification_title">Pas de nouvelles notifications</string>
-	<string name="empty_notification_msg">Retrouvez ici les notifications et bons plans d\'Intermarché.</string>
-	<string name="empty_notification_disabled_msg">Retrouvez ici les notifications et bons plans d\'Intermarché. N\'attendez plus pour activer les notifications mobiles et être au courant de nos actualités et bons plans avant tout le monde.</string>
-	<string name="empty_notification_inactive_msg">Retrouvez ici les notifications et bons plans d\'Intermarché. N\'attendez plus pour activer les notifications mobiles et être au courant de nos actualités et bons plans avant tout le monde.</string>
-	<string name="empty_notification_inactive_cta">Accepter les notifications</string>
-	<string name="notification_status_unread">NOUVEAU</string>
+    <string name="empty_notification_title">Pas de nouvelles notifications</string>
+    <string name="empty_notification_msg">Retrouvez ici les notifications et bons plans d\'Intermarché.</string>
+    <string name="empty_notification_disabled_msg">Retrouvez ici les notifications et bons plans d\'Intermarché. N\'attendez plus pour activer les notifications mobiles et être au courant de nos actualités et bons plans avant tout le monde.</string>
+    <string name="empty_notification_inactive_msg">Retrouvez ici les notifications et bons plans d\'Intermarché. N\'attendez plus pour activer les notifications mobiles et être au courant de nos actualités et bons plans avant tout le monde.</string>
+    <string name="empty_notification_inactive_cta">Accepter les notifications</string>
+    <string name="notification_status_unread">NOUVEAU</string>
 
-	<string name="notification_date_minute">Il y a une minute</string>
-	<string name="notification_date_minutes">Il y a %d minutes</string>
-	<string name="notification_date_hour">Il y a une heure</string>
-	<string name="notification_date_hours">Il y a %d heures</string>
-	<string name="notification_date_day">Il y a un jour</string>
-	<string name="notification_date_days">Il y a %d jours</string>
-	<string name="notification_date_week">Il y a une semaine</string>
-	<string name="notification_date_weeks">Il y a %d semaines</string>
+    <string name="notification_date_minute">Il y a une minute</string>
+    <string name="notification_date_minutes">Il y a %d minutes</string>
+    <string name="notification_date_hour">Il y a une heure</string>
+    <string name="notification_date_hours">Il y a %d heures</string>
+    <string name="notification_date_day">Il y a un jour</string>
+    <string name="notification_date_days">Il y a %d jours</string>
+    <string name="notification_date_week">Il y a une semaine</string>
+    <string name="notification_date_weeks">Il y a %d semaines</string>
     <string name="notification_header_message">Ne ratez aucune nouveauté en activant les notifications sur votre mobile !</string>
     <string name="notification_header_title">Notifications mobiles</string>
     <string name="notification_header_cta">Activer</string>
-     <string name="redirect_to_preferences_notification_centre">Accéder à mes préférences</string>
+    <string name="redirect_to_preferences_notification_centre">Accéder à mes préférences</string>
     <string name="mark_all_read_notification_center">Marquer tout comme lu</string>
     <string name="notification_enabled_success_message">Les notifications ont été activées !</string>
-	<string name="mark_notification_as_read">Marquer comme lu</string>
-	<string name="delete_notification">Supprimer</string>
+    <string name="mark_notification_as_read">Marquer comme lu</string>
+    <string name="delete_notification">Supprimer</string>
 
 </resources>

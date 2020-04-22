@@ -18,13 +18,5 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:menu="@menu/feature_flipping_menu">
-
-        <Button android:id="@+id/reset_all_features_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/drawer_reset_all_button_text"
-            android:layout_gravity="bottom" />
-    </com.google.android.material.navigation.NavigationView>
-
+        app:menu="@menu/feature_flipping_menu" />
 </androidx.drawerlayout.widget.DrawerLayout>

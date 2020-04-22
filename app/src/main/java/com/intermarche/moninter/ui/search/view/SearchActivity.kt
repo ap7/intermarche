@@ -25,10 +25,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
-import com.intermarche.moninter.ui.ButterflyViewModel
+import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.StoFormatViewModelFactory
+import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -149,7 +149,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
         }
-        searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext)
+        searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext,criteoSdkManager = tagManager.criteoSdkManager)
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 

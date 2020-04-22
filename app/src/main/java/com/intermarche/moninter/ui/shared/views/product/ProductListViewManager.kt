@@ -17,6 +17,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
@@ -39,6 +40,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              sortOrderEnabled: Boolean = true,
                              private val headerEnabled: Boolean = true,
                              private val tagContext: TagContext,
+                             private val criteoSdkManager: CriteoSdkManager,
                              private val isProductReplace: Boolean = false,
                              private val isUserConnected: Boolean) : ProductListAdapter.ItemCallBacks, RefreshCallbacks {
 
@@ -61,7 +63,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     private val productsAdapter by unsafeLazy {
-        ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected)
+        ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected, criteoSdkManager)
     }
 
     fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {

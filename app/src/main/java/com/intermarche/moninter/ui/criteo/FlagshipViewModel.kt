@@ -1,11 +1,8 @@
-package com.intermarche.moninter.ui
+package com.intermarche.moninter.ui.criteo
 
 import android.content.Context
 import android.graphics.Rect
 import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import com.criteo.storetailsdk.view.StoFormatOptionType
@@ -25,12 +22,9 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.BaseProductsListListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
-import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.convertDpToPixel
-import io.reactivex.Observable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import timber.log.Timber
 import java.lang.Exception
@@ -116,7 +110,7 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                     if (stoButtonContents is List<*>) {
                         mapProductToButton(buildStoButtonContents(stoButtonContents))
                                 .map {
-                                    if (it.isMandatory && it.product == null) {
+                                    if (it.stoButtonContent.isMandatory && it.product == null) {
                                         throw NoMandatoryProductAvailable()
                                     } else {
                                         it

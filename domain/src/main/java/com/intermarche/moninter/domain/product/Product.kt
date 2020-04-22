@@ -10,6 +10,7 @@ import kotlinx.android.parcel.Parcelize
 @Parcelize
 data class Product(
         val idProduit: String,
+        val idProduitNtf: String?,
         val brand: String?,
         val label: String,
         val conditioning: String?,

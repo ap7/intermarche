@@ -17,9 +17,9 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.*
+import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -134,7 +134,8 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_progressbar),
                                                         this,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
-                                                        tagContext = tagContext).apply { onLoading() }
+                                                        tagContext = tagContext,
+                                                        criteoSdkManager = tagManager.criteoSdkManager).apply { onLoading() }
 
 
     }

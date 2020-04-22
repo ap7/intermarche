@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.cart.v2
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import com.criteo.storetailsdk.tracker.utils.StoTrackerUtils
+import com.criteo.storetailsdk.view.managing.StoPageType.StoCheckoutPage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -42,6 +44,7 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
                     Timber.e(it)
                 }
         )
+        tagManager.trackScreenCriteo(StoCheckoutPage)
     }
 
     override fun onResume() {

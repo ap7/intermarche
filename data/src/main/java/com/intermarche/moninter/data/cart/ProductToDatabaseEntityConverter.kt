@@ -34,6 +34,7 @@ class ProductToDatabaseEntityConverter(private val gson: Gson) {
 
 private fun ProductEntity.asDomain() = Product(
         idProduit = ean13,
+        idProduitNtf = idProductNtf,
         privateData = privateData,
         type = type,
         benefits = benefits.map { it.fromBenefitEntity() },
@@ -67,6 +68,7 @@ private fun ProductEntity.asDomain() = Product(
 private fun Product.asEntity() = ProductEntity(
         ean13 = idProduit,
         privateData = privateData,
+        idProductNtf = idProduitNtf,
         type = type,
         benefits = benefits.map { it.toBenefitEntity() },
         brand = brand,
@@ -231,6 +233,7 @@ private fun Type.toEntity(): BenefitTypeEntity = when (this) {
 
 data class ProductEntity(
         @SerializedName("idProduit") val ean13: String,
+        @SerializedName("identifier") val idProductNtf:String?,
         @SerializedName("brand") val brand: String?,
         @SerializedName("label") val label: String,
         @SerializedName("conditioning") val conditioning: String?,

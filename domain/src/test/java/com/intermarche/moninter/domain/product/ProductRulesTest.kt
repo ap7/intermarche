@@ -144,7 +144,7 @@ class ProductRulesTest {
                         )
                 ),
                 imageUrls = emptyList()
-        )
+        ,idProduitNtf = "")
 
         // When
         val price = product.price

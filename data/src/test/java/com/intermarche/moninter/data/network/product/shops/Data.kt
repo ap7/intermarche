@@ -67,7 +67,8 @@ class Data {
                 offers = null,
                 collectorPoint = 0,
                 marketPlace = null,
-                catalog = PDV)
+                catalog = PDV,
+                productIdNtf = "")
 
 
         val benefits = ShopLightJson(shopId = "PROMOTIONS",
@@ -148,7 +149,8 @@ class Data {
                               pictograms = listOf(qualityPictogram, pictogram),
                               isAvailableInStore = true,
                               collector = null,
-                              imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"))
+                              imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"),
+                              idProduitNtf = "")
 
 
         val benefits = HomeShop(shopId = "PROMOTIONS",

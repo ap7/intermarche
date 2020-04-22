@@ -26,6 +26,7 @@
   "produits": [
     {
       "idProduit": "1111000000008",
+      "identifier": "",
       "produitEan13": "1111000000008",
       "catalog": "PDV",
       "typeProduit": {
@@ -97,6 +98,7 @@
     {
       "idProduit": "1111000000008",
       "produitEan13": "1111000000008",
+      "identifier": "",
       "typeProduit": {
         "code": "PU",
         "value": "Pièce unitaire"
@@ -156,6 +158,7 @@
     {
       "idProduit": "1111000000039",
       "produitEan13": "1111000000039",
+      "identifier": "",
       "typeProduit": {
         "code": "PUV",
         "value": "Pièce avec volume"
@@ -214,6 +217,7 @@
     },
     {
       "idProduit": "3000000000005",
+      "identifier": "",
       "produitEan13": "3000000000005",
       "typeProduit": {
         "code": "PU",
@@ -283,6 +287,7 @@
     },
     {
       "idProduit": "1111000000030",
+      "identifier": "",
       "produitEan13": "1111000000030",
       "typeProduit": {
         "code": "PUV",
@@ -344,6 +349,7 @@
     },
     {
       "idProduit": "1111000000031",
+      "identifier": "",
       "produitEan13": "1111000000031",
       "typeProduit": {
         "code": "PUV",
@@ -405,6 +411,7 @@
     },
     {
       "idProduit": "1111000000002",
+      "identifier": "",
       "produitEan13": "1111000000002",
       "typeProduit": {
         "code": "PU",
@@ -466,6 +473,7 @@
     },
     {
       "idProduit": "1111000000030",
+      "identifier": "",
       "produitEan13": "1111000000030",
       "typeProduit": {
         "code": "PUV",
@@ -527,6 +535,7 @@
     },
     {
       "idProduit": "1111000000031",
+      "identifier": "",
       "produitEan13": "1111000000031",
       "typeProduit": {
         "code": "PUV",
@@ -587,6 +596,7 @@
       "titreCategorie": null
     },
     {
+      "identifier": "",
       "idProduit": "3000000000002",
       "produitEan13": "3000000000002",
       "typeProduit": {
@@ -649,6 +659,7 @@
       "titreCategorie": null
     },
     {
+      "identifier": "",
       "idProduit": "1111000000039",
       "produitEan13": "1111000000039",
       "typeProduit": {
@@ -710,11 +721,12 @@
       "titreCategorie": null
     },
     {
+      "identifier": "",
       "idProduit": "1111000000002",
       "produitEan13": "1111000000002",
       "typeProduit": {
         "code": "PU",
-        "value": "Pièce unitaire"
+        "value": "Pièce unitaire"x
       },
       "unitePrixVente": {
         "value": "€/Pièce"

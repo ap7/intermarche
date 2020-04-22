@@ -56,7 +56,8 @@ class ClosedRayonAlertDialogViewModelTest {
                               shelveId = 35,
                               isAvailableInStore = true,
                               collector = null,
-                              imageUrls = emptyList())
+                              imageUrls = emptyList(),
+                              idProduitNtf = "")
 
         rayonsLabelsOne = listOf<String>("pain")
         rayonsLabelTwo = listOf<String>("pain", "poisson")

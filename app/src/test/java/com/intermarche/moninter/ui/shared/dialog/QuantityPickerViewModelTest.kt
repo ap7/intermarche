@@ -73,5 +73,6 @@ class QuantityPickerViewModelTest {
                                   pictograms = emptyList(),
                                   isAvailableInStore = true,
                                   collector = null,
-                                  imageUrls = emptyList())
+                                  imageUrls = emptyList(),
+                                  idProduitNtf = "")
 }

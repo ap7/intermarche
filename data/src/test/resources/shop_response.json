@@ -726,7 +726,7 @@
       "produitEan13": "1111000000002",
       "typeProduit": {
         "code": "PU",
-        "value": "Pièce unitaire"x
+        "value": "Pièce unitaire"
       },
       "unitePrixVente": {
         "value": "€/Pièce"

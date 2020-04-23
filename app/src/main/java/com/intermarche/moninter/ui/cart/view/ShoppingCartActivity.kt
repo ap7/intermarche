@@ -94,6 +94,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     companion object {
+        private const val CLEAR_CART_DIALOG_SCREEN_TAG = "alert_cart_delete"
+        private const val MINIMUM_CART_DIALOG_SCREEN_TAG = "alert_cart_minimum_not_reached"
         private const val AUTH_REQUEST_CODE = 150
         private const val CHECKOUT_REQUEST_CODE = 160
         private const val REPLACE_REQUEST_CODE = 170
@@ -408,6 +410,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun showClearCartConfirmDialog(cartType: CartType) {
+        tagManager.tagScreenView(this, CLEAR_CART_DIALOG_SCREEN_TAG)
         dialog = showAlertDialog {
             setIcon(R.drawable.img_delete)
             setTitle(R.string.shopping_cart_dialog_empty_title)
@@ -609,6 +612,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     }
                     is MinimumOrderAmountNotReachedException -> {
                         tagManager.sendErrorLaunchCheckout(ERROR_CHECKOUT_MIN_CART, throwable)
+                        tagManager.tagScreenView(this, MINIMUM_CART_DIALOG_SCREEN_TAG)
                         getString(R.string.shopping_cart_validation_warning_dialog_msg, throwable.message)
                     }
                     is ShoppingCartViewModel.NoDeliveryOptionsException -> {

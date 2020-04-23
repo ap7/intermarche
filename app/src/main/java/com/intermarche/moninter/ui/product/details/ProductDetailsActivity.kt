@@ -151,8 +151,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         super.onResume()
         tagManager.trackScreenCriteo(StoProductPage, product = product)
         viewModel.listener = this
-        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
-                ?: 0)
+        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull() ?: 0)
     }
 
     override fun onPause() {

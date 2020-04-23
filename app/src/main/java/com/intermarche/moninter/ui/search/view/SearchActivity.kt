@@ -293,7 +293,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                            })
         if (!blockReload) {
             disposables += viewModel.searchResults
-
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ state ->
                                    snackbars.forEach { it.dismiss() }
@@ -313,7 +312,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                        state.error -> handleError(state.asError())
                                        state.loading -> searchViewManager.onLoading()
                                    }
+                                   tagManager.tagScreenView(this, screenName)
                                }, {
+                                   tagContext.updateSearchResult(null, null)
+                                   tagManager.tagScreenView(this, screenName)
                                    Timber.e(it)
                                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
                                })
@@ -559,5 +561,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     private fun onFilterClosed() = tagManager.sendFilterButtonPressed()
+
+    override fun sendScreenTag() {
+        //Send Tag Manually
+    }
 
 }

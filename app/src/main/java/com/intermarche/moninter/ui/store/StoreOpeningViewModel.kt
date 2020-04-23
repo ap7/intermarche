@@ -64,7 +64,7 @@ private val Store.TimeSlot.isCrossingMidnight: Boolean
  * Representation of an opening day
  */
 class StoreOpeningDayViewModel(day: OpeningDay, currentDayOfWeek: DayOfWeek) {
-    val openingDay: String = day.day.getDisplayName(FULL_STANDALONE, Locale.getDefault()).capitalize()
+    val openingDay: String = day.day?.getDisplayName(FULL_STANDALONE, Locale.getDefault())?.capitalize() ?: ""
     val slots = day.slots.joinToString(
             separator = ", ",
             transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }

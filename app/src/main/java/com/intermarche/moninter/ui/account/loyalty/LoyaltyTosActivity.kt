@@ -21,7 +21,9 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.*
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.loyalty.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -40,7 +42,8 @@ import javax.inject.Inject
 class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), OnScrollListener {
 
     companion object {
-
+        private const val CARD_CREATION_SCREEN_NAME = "creation_carte_fid_cgu_carte_fid"
+        private const val CARD_LINKING_SCREEN_NAME = "rattachement_carte_fid_cgu_carte_fid"
         fun createIntent(source: Context) = source.intentFor<LoyaltyTosActivity>()
     }
 
@@ -97,6 +100,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         super.onDestroy()
     }
 
+    override fun onResume() {
+        initScreenTagName()
+        super.onResume()
+    }
+
     //================================================
     // WebView Scroll Listener
     //================================================
@@ -104,6 +112,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     override fun onBottomReached() {
         enableButton()
     }
+
     private fun enableButton() {
         button.isEnabled = true
         button.alpha = 1F
@@ -138,6 +147,12 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         }
 
         errorLayout.setOnClickListener { loadTermsOfUse() }
+    }
+
+    private fun initScreenTagName() {
+        screenName = if (viewModel.flowType is CREATION) {
+            CARD_CREATION_SCREEN_NAME
+        } else CARD_LINKING_SCREEN_NAME
     }
 
 

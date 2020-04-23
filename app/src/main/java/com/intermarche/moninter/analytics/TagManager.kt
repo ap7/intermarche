@@ -700,23 +700,23 @@ class TagManager(private val tagLooper: TagLooper,
     private fun sendScreenNameTag(appellant: String) {
         Timber.e("appellant $appellant")
         val screenTAG = getScreenTAG(appellant)
-        screenTAG?.value?.params?.firstOrNull {
-            it.key == PAGE_TYPE_KEY
-        }?.value.toString().let {
-            tagContext.screensVariables[PAGE_TYPE_KEY] = it
-        }
-        screenTAG?.name?.let {
-            tagContext.updateEventScreen(it)
-            tagContext.updatePageName(pageName = it)
-        } ?: kotlin.run {
-            tagContext.updateEventScreen(appellant)
-            tagContext.updatePageName(pageName = appellant)
-        }
-        withContentSquare {
-            contentSquareTagManager.sendScreenView(screenName = screenTAG?.name, technicalName = appellant)
-        }
-        withFireBaseAnalytics {
-            screenTAG?.let {
+        screenTAG?.let {
+            it.value.params.firstOrNull {
+                it.key == PAGE_TYPE_KEY
+            }?.value.toString().let {
+                tagContext.screensVariables[PAGE_TYPE_KEY] = it
+            }
+            it.name?.let {
+                tagContext.updateEventScreen(it)
+                tagContext.updatePageName(pageName = it)
+            } ?: kotlin.run {
+                tagContext.updateEventScreen(appellant)
+                tagContext.updatePageName(pageName = appellant)
+            }
+            withContentSquare {
+                contentSquareTagManager.sendScreenView(screenName = it.name, technicalName = appellant)
+            }
+            withFireBaseAnalytics {
                 fireBaseTagManager.sendScreenTag(it)
             }
         }

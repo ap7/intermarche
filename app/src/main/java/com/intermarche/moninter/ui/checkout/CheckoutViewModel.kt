@@ -295,7 +295,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     formatSlotTag(it)
                 },
                 orderServiceType = form.pickedDeliveryMethod?.accessMode?.value,
-                orderProductQuantity = shoppingCartSummary.itemCount,
+                orderProductQuantity = shoppingCart.getItems().size,
                 orderItemQuantity = shoppingCart.getItems(ITM).sumBy { item -> item.quantityIncrementCount }
         )
     }

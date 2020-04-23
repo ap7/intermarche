@@ -9,12 +9,13 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Single
 
 class ImpDataLayerRepository(private val dataLayerApi: DataLayerApi, private val onlinePreferences: OnlinePreferences, private val userStoresManager: UserStoresManager) : DataLayerRepository {
+
     override fun getDataLayer(): Single<DataLayer> {
         return userStoresManager.getStoreOrError()
                 .flatMap { store ->
                     dataLayerApi.getDataLayerUser(pdvId = store.id, userId = onlinePreferences.getAuthProfile()?.accountId)
                             .map {
-                                it.toDomain(store)
+                                it.toDomain(store, onlinePreferences.getAccount())
                             }
                             .onErrorReturn {
                                 return@onErrorReturn DataLayer(
@@ -28,9 +29,9 @@ class ImpDataLayerRepository(private val dataLayerApi: DataLayerApi, private val
                                         storeCity = store.address.townLabel,
                                         userLogin = if (onlinePreferences.getAccount() != null) "1" else "0",
                                         userId = onlinePreferences.getAuthProfile()?.accountId,
-                                        userCardHolder = if (onlinePreferences.getAccount()?.loyaltyCard != null) 1 else 0)
+                                        userCardHolder = if (onlinePreferences.getAccount()?.loyaltyCard != null) 1 else 0,
+                                        userEmail = onlinePreferences.getAccount()?.email)
                             }
                 }
     }
-
 }

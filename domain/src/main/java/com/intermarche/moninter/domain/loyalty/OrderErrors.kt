@@ -2,12 +2,15 @@ package com.intermarche.moninter.domain.loyalty
 
 import java.lang.Exception
 
-sealed class OrderErrors {
+sealed class OrderErrors(message:String?):Exception(message) {
 
-    class UnavailableTimeSlotException : Exception(VALUE) {
+    class UnavailableTimeSlotException(code: String) : Exception(code) {
         companion object {
-            const val VALUE = "UNAVAILABLE_SLOT"
+            private val POSSIBLE_VALUES = listOf("UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND")
+            fun isUnavailableTimeSlotException(code: String): Boolean = code in POSSIBLE_VALUES
+
         }
+
     }
 
     class UnavailableProductException : Exception(VALUE) {

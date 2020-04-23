@@ -24,25 +24,18 @@ import com.intermarche.moninter.utils.inflate
 
 
 abstract class BuildTypeActivity : AppCompatActivity() {
-    var shouldShowFeatureFlippingNavigation = true
     var appFeatures: List<Feature> = emptyList()
 
     override fun setContentView(view: View?) {
-        if (shouldShowFeatureFlippingNavigation) {
-            super.setContentView(initializeDebugDrawer(view))
-        } else super.setContentView(view)
+        super.setContentView(initializeDebugDrawer(view))
     }
 
     override fun setContentView(view: View?, params: ViewGroup.LayoutParams?) {
-        if (shouldShowFeatureFlippingNavigation) {
-            super.setContentView(initializeDebugDrawer(view), params)
-        } else super.setContentView(view, params)
+        super.setContentView(initializeDebugDrawer(view), params)
     }
 
     override fun setContentView(layoutResID: Int) {
-        if (shouldShowFeatureFlippingNavigation) {
-            super.setContentView(initializeDebugDrawer(inflate(layoutResID)))
-        } else super.setContentView(layoutResID)
+        super.setContentView(initializeDebugDrawer(inflate(layoutResID)))
     }
 
     private fun initializeDebugDrawer(nestedView: View?): View {

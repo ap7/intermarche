@@ -42,7 +42,6 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
     var couldLaunchNextActivity: Boolean = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        shouldShowFeatureFlippingNavigation = false
         super.onCreate(savedInstanceState)
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.analytics.trackers.contentsquare
 
 
-import com.contentsquare.android.ContentSquare
+import com.contentsquare.android.Contentsquare
 import com.contentsquare.android.api.Currencies
 import com.contentsquare.android.api.model.Transaction
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
@@ -11,8 +11,8 @@ class ContentSquareTagManager {
     fun sendScreenView(screenName: String?, technicalName: String) {
         if (DidomiFeatureFlipping.contentSquareEnabled) {
             screenName?.let {
-                ContentSquare.send(screenName)
-            } ?: ContentSquare.send(technicalName)
+                Contentsquare.send(screenName)
+            } ?: Contentsquare.send(technicalName)
         } else {
             queueTags.add(screenName ?: technicalName)
         }
@@ -22,7 +22,7 @@ class ContentSquareTagManager {
         DidomiFeatureFlipping.contentSquareEnableListener = {
             if (it && queueTags.isNotEmpty()) {
                 queueTags.forEach {
-                    ContentSquare.send(it)
+                    Contentsquare.send(it)
                 }
                 queueTags.clear()
             }
@@ -32,7 +32,7 @@ class ContentSquareTagManager {
 
     fun orderRecap(price: Float, orderNumber: String) {
         if (DidomiFeatureFlipping.contentSquareEnabled) {
-            ContentSquare.send(Transaction.builder(price,
+            Contentsquare.send(Transaction.builder(price,
                                                    Currencies.EUR).id(orderNumber).build())
         }
     }

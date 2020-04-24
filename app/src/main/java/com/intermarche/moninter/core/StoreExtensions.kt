@@ -87,7 +87,7 @@ fun Store.getNextOpeningDayAndDiff(currentDate: LocalDate, diffDaysArg: Long): P
     var diffDays = diffDaysArg + 1
     var nextDayOfWeek = currentDate.dayOfWeek.plus(diffDays)
 
-    while (nextOpeningDay?.dayOfWeek == null) {
+    while (nextOpeningDay?.dayOfWeek == null && diffDays < 100) {
         nextOpeningDay = openingDays.firstOrNull { it.dayOfWeek == nextDayOfWeek }
         nextDayOfWeek = nextDayOfWeek.plus(diffDays++)
     }
@@ -110,7 +110,7 @@ fun Store.getNextSlot(currentDate: LocalDate, diffDaysArg: Long): Quadruple {
         nextSlotDate = currentDate.plusDays(1)
     } else {
         // CASE 3 -> next opening is after tomorrow, so we get the display name for the day of the week
-        if (nextOpeningDay != null)  wordingResult = nextOpeningDay.dayOfWeek.getLabel()
+        if (nextOpeningDay != null) wordingResult = nextOpeningDay.dayOfWeek.getLabel()
         nextSlotDate = currentDate.plusDays(diffDays)
     }
 
@@ -234,7 +234,7 @@ fun Store.AccessMode.toImageRes(): Int = when (this) {
     Store.AccessMode.SHIPPING -> R.drawable.ic_shipping
 }
 
-fun Store.OpeningDay.getLabel() = this.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()
+fun Store.OpeningDay.getLabel() = this.dayOfWeek?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.capitalize() ?: ""
 fun Store.DateSlot.getLabelFrom(showMonth: Boolean, canShowYear: Boolean) : String {
     var monthLabel = ""
     if (showMonth) monthLabel = this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)

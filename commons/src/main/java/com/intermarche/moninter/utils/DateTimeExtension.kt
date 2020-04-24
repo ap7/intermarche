@@ -69,4 +69,4 @@ fun Long.milliSecondsToTime(daysNeeded: Boolean = false): Map<TimeUnit, Long> {
     return mutableMap
 }
 
-fun DayOfWeek.getLabel() = this.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).toLowerCase()
+fun DayOfWeek?.getLabel() = this?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.toLowerCase() ?: ""

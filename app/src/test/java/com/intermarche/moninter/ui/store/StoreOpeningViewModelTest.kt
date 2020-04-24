@@ -3,24 +3,29 @@ package com.intermarche.moninter.ui.store
 import android.content.Context
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 import org.threeten.bp.Clock
 import org.threeten.bp.DayOfWeek
-import org.threeten.bp.DayOfWeek.TUESDAY
-import org.threeten.bp.DayOfWeek.WEDNESDAY
-import org.threeten.bp.LocalTime
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class StoreOpeningViewModelTest {
 
     // TODO REVIEW THIS
@@ -30,6 +35,7 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_get_null_when_no_store_openings() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
         val openings = emptyList<OpeningDay>()
         val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), openings, null, distance = 1)
@@ -44,6 +50,7 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_get_open_message_from_context_when_opening_exist_and_is_opened() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val dateTime = ZonedDateTime.of(2017, 3, 1, 14, 30, 0, 0, ZONE_ID_PARIS)
         val openingHour = dateTime.toLocalTime().minusHours(1)
         val closingHour = dateTime.toLocalTime().plusHours(1)
@@ -57,7 +64,6 @@ class StoreOpeningViewModelTest {
 
         // When
         val viewModel = StoreOpeningViewModel(store, clock)
-        val wording = viewModel.getCurrentOpenings(context)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -67,6 +73,7 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_get_closed_message_from_context_when_opening_exist_and_is_closed() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val dateTime = ZonedDateTime.of(2017, 3, 1, 14, 30, 0, 0, ZONE_ID_PARIS)
         val openingHour = dateTime.toLocalTime().minusHours(2)
         val closingHour = dateTime.toLocalTime().minusHours(1)
@@ -89,6 +96,7 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_store_be_open_when_closing_time_after_midnight() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val dateTime = ZonedDateTime.of(2017, 3, 1, 23, 30, 0, 0, ZONE_ID_PARIS)
         val openingHour = dateTime.toLocalTime().minusHours(1)
         val closingHour = dateTime.toLocalTime().plusHours(1)
@@ -112,6 +120,7 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_store_be_closed_when_closing_time_after_midnight() {
         // Given
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
         val dateTime = ZonedDateTime.of(2017, 3, 1, 23, 30, 0, 0, ZONE_ID_PARIS)
         val openingHour = dateTime.toLocalTime().minusHours(1)
         val closingHour = dateTime.toLocalTime().plusHours(1)

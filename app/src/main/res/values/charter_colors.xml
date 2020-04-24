@@ -20,7 +20,7 @@
     <color name="yellow_promo">#fff371</color>
     <color name="orange_flash_sell">#f48a3a</color>
     <color name="green_preorder">#81b606</color>
-    <color name="green_customusation_home">#8CBD32</color>
+    <color name="green_customisation_home">#8CBD32</color>
     <color name="purple_promo">#7a0d9b</color>
     <color name="blue_new_top">#473ce7</color>
     <color name="soft_red">#FFEF1033</color>
@@ -34,5 +34,7 @@
     <color name="text_disabled">#999999</color>
 
     <color name="background_Image_tint">#70ac4501</color>
+	<color name="green_open">#1f9849</color>
+	<color name="orange_closed">#f48a3a</color>
 
 </resources>

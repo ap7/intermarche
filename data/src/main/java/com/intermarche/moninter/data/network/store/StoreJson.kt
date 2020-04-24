@@ -49,10 +49,11 @@ data class StoreJson(
                            @SerializedName("endHours") val endHour: String?)
 
     data class ExceptionalDateJson(
-            @SerializedName("endDate") val endDateISO8601: String,
-            @SerializedName("endHours") val endHour: String,
+            @SerializedName("endDate") val endDateISO8601: String?,
+            @SerializedName("endHours") val endHour: String?,
             @SerializedName("exceptionType") val exceptionType: String,
-            @SerializedName("startDate") val startDateISO8601: String,
-            @SerializedName("startHours") val startHours: String?
+            @SerializedName("startDate") val startDateISO8601: String?,
+            @SerializedName("startHours") val startHour: String?,
+            @SerializedName("isRecurrent") val isRecurring: Boolean
     )
 }

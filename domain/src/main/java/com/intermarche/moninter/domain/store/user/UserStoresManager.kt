@@ -29,9 +29,9 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
 
     private val onNewLocalStorage = BehaviorSubject.createDefault(Unit)
 
-    fun observeStoreStatus(): Observable<StoreStatus> = Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
+    fun observeStoreStatus(forceLoad: Boolean = false): Observable<StoreStatus> = Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
             .switchMapSingle { (optAccount, _) ->
-                getStoreStatus(optAccount.value)
+                getStoreStatus(optAccount.value, forceLoad)
                         .onErrorReturn { StoreStatusUnknown(it) }
             }
 
@@ -76,7 +76,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
  * ****************************************/
 
     @SuppressLint("CheckResult")
-    private fun getStoreStatus(account: Account?): Single<StoreStatus> {
+    private fun getStoreStatus(account: Account?, forceLoad: Boolean = false): Single<StoreStatus> {
         val accountStoreId = account?.storeId
         val localStore = userLocalStoreRepository.getLocalStore()
         return when {
@@ -84,14 +84,15 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             accountStoreId == null -> {
                 manageNoStoreAccount()
             }
+            forceLoad -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account), forceLoad)
             localStore != null && accountStoreId == localStore.id -> {
 
                 Single.just(StorePresent(localStore,
                                          checkLoyaltyStatus(account)))
             }
-            localStore == null -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account))
+            localStore == null -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account), forceLoad)
             else -> {
-                manageLocalStoreAndAccountStore(accountStoreId, localStore, checkLoyaltyStatus(account))
+                manageLocalStoreAndAccountStore(accountStoreId, localStore, checkLoyaltyStatus(account), forceLoad)
             }
         }
     }
@@ -122,8 +123,8 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         else Single.just(UserShouldChoose)
     }
 
-    private fun manageGetAccountStore(storeId: String, loyaltyException: LoyaltyException?): Single<StoreStatus> {
-        return getStore(storeId).flatMap { store ->
+    private fun manageGetAccountStore(storeId: String, loyaltyException: LoyaltyException?, forceLoad: Boolean = false): Single<StoreStatus> {
+        return getStore(storeId, forceLoad).flatMap { store ->
             saveToLocalStorageIfNecessary(store = store)
             Single.just(StorePresent(store, loyaltyException))
         }
@@ -140,8 +141,8 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
     }
 
     // If 2 store different return userShouldChooseBetween
-    private fun manageLocalStoreAndAccountStore(accountStoreId: String, localStore: Store, loyaltyException: LoyaltyException?): Single<StoreStatus> {
-        return getStore(accountStoreId).flatMap { store: Store ->
+    private fun manageLocalStoreAndAccountStore(accountStoreId: String, localStore: Store, loyaltyException: LoyaltyException?, forceLoad: Boolean = false): Single<StoreStatus> {
+        return getStore(accountStoreId, forceLoad).flatMap { store: Store ->
             Single.just(UserShouldChooseBetween(listOf(localStore, store), loyaltyException))
         }
     }
@@ -155,9 +156,9 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         } ?: Completable.error(IllegalStateException("Auth should be present"))
     }
 
-    fun getStore(storeId: String): Single<Store> {
-        userLocalStoreRepository.getLocalStore()?.let { if (it.id == storeId) return Single.just(it) }
-        return storeRepository.getStoreDetails(storeId)
+    fun getStore(storeId: String, forceLoad: Boolean = false): Single<Store> {
+        if (!forceLoad) userLocalStoreRepository.getLocalStore()?.let { if (it.id == storeId) return Single.just(it) }
+        return storeRepository.getStoreDetails(storeId, forceLoad)
     }
 
     private fun saveToServerIfNecessary(store: Store): Completable {

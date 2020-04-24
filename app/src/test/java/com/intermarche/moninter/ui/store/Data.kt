@@ -22,7 +22,8 @@ class Data {
                           eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
                           openingDays = emptyList(),
                           distance = 1,
-                          geoIdentity = null)
+                          geoIdentity = null,
+                          exceptionalDates = null)
     }
 
 }

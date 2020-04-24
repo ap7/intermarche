@@ -3,12 +3,14 @@ package com.intermarche.moninter.ui.utils.databinding
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.os.Build
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
 import android.widget.EditText
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
@@ -127,3 +129,9 @@ fun setWordingHint(view: EditText, key: String) {
 
 }
 
+@RequiresApi(Build.VERSION_CODES.M)
+@BindingAdapter("styleResourceString")
+fun setStyleResource(view: TextView, resourceString : String){
+    view.setTextAppearance(view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
+
+}

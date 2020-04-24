@@ -136,7 +136,8 @@ class IntermarcheOnlinePreferencesTest {
                                                 modelLabel = "",
                                                 openingDays = emptyList(),
                                                 services = emptyList(),
-                                                tradeNameLabel = "")
+                                                tradeNameLabel = "",
+                                                exceptionalDates = null)
 
 
     open class MemoryPreferenceStorage : PreferencesStorage {

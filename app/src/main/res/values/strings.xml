@@ -786,14 +786,15 @@
     <string name="store_detail_service_full_time_slot">Complet pour les 7 prochains jours</string>
     <string name="store_detail_service_not_available_time_slot">Temporairement indisponible</string>
     <string name="store_detail_service_available_time_slot">%1$s • %2$s - %3$s</string>
+    <string name="store_detail_exceptional_date_text">*Horaires susceptibles de changer</string>
 
     <string name="store_locator_access_mode">MODE(S) D\'ACCÈS</string>
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
-    <string name="store_locator_cell_closed_will_open_msg">Fermé, ouvre à %s</string>
-    <string name="store_locator_cell_closed_will_open_msg_with_font"><![CDATA[<font color="#EF1033"><b>Fermé</b></font>, ouvre à %s]]></string>
-    <string name="store_locator_cell_closed_msg">Fermé</string>
-    <string name="store_locator_cell_closed_msg_with_font"><![CDATA[<font color="#EF1033"><b>Fermé</b></font>]]></string>
+    <string name="store_locator_cell_closed_will_open_same_day_msg">Fermé, ouvre à %s</string>
+    <string name="store_locator_cell_closed_will_open_same_day_msg_with_font"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font>, ouvre à %s]]></string>
+    <string name="store_locator_cell_closed_will_open_next_days_msg">Fermé, ouvre %s à %s</string>
+    <string name="store_locator_cell_closed_will_open_next_days_msg_with_font"><![CDATA[<font color="#f48a3a"><b>Fermé</b></font>, ouvre %s à %s]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à %s</string>
     <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<font color="#56A559"><b>Ouvert</b></font> jusqu\'à %s]]></string>

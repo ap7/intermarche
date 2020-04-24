@@ -11,12 +11,15 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import org.threeten.bp.Instant
-import org.threeten.bp.LocalTime
-import org.threeten.bp.ZonedDateTime
+import com.intermarche.moninter.utils.getLabel
+import org.threeten.bp.*
 import org.threeten.bp.format.DateTimeFormatter
+import org.threeten.bp.format.TextStyle
+import org.threeten.bp.temporal.WeekFields
+import java.util.*
 
 
 val Store.postCodeCity
@@ -57,20 +60,125 @@ val Store.decorateStoreNameWithBold: Spannable
     get() = SpannableStringBuilder(fullStoreName)
             .apply { setSpan(StyleSpan(Typeface.BOLD), 0, modelLabel.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
 
-private fun Store.openTimeSlot(currentTime: ZonedDateTime): TimeSlot? {
+private fun Store.openTimeSlot(currentTime: LocalDateTime): TimeSlot? {
 
     //check if it's an opening day.
-    val openingDay = openingDays.firstOrNull { it.day == currentTime.dayOfWeek } ?: return null
+    val openingDay = openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek } ?: return null
+
     //check latest closing time.
-    return openingDay.slots.find { it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
+    val timeSlotResult = openingDay.slots.find { it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
+    if (timeSlotResult == null) return null
+
+    // check if it's not a exceptional closing
+    val exceptionalClosing = this.getNextExceptionalClosing()?.firstOrNull()
+    if (exceptionalClosing != null && exceptionalClosing.date?.from != null && exceptionalClosing.date?.to != null) {
+        val dateFrom = exceptionalClosing.date?.from as LocalDate
+        val dateTo = exceptionalClosing.date?.to as LocalDate
+        if (currentTime.toLocalDate() in dateFrom..dateTo) {
+            return null
+        }
+    }
+
+    return timeSlotResult
 }
 
-private fun Store.nextOpenTimeSlot(currentTime: ZonedDateTime): TimeSlot? {
+fun Store.getNextOpeningDayAndDiff(currentDate: LocalDate, diffDaysArg: Long): Pair<Store.OpeningDay?, Long> {
+    var nextOpeningDay: Store.OpeningDay? = null
+    var diffDays = diffDaysArg + 1
+    var nextDayOfWeek = currentDate.dayOfWeek.plus(diffDays)
+
+    while (nextOpeningDay?.dayOfWeek == null && diffDays < 100) {
+        nextOpeningDay = openingDays.firstOrNull { it.dayOfWeek == nextDayOfWeek }
+        nextDayOfWeek = nextDayOfWeek.plus(diffDays++)
+    }
+
+    return Pair(nextOpeningDay, diffDays - 1)
+}
+
+data class Quadruple(val localDate: LocalDate, val timeSlot: TimeSlot?, val wording: String, val diffDays: Long)
+
+fun Store.getNextSlot(currentDate: LocalDate, diffDaysArg: Long): Quadruple {
+    val nextSlotDate: LocalDate
+    var nextTimeSlotResult: TimeSlot? = null
+    var wordingResult = ""
+
+    val (nextOpeningDay, diffDays) = getNextOpeningDayAndDiff(currentDate, diffDaysArg)
+
+    if (currentDate.dayOfWeek.plus(1) == nextOpeningDay?.dayOfWeek) {
+        // CASE 2 -> next opening is tomorrow
+        wordingResult = "demain"
+        nextSlotDate = currentDate.plusDays(1)
+    } else {
+        // CASE 3 -> next opening is after tomorrow, so we get the display name for the day of the week
+        if (nextOpeningDay != null) wordingResult = nextOpeningDay.dayOfWeek.getLabel()
+        nextSlotDate = currentDate.plusDays(diffDays)
+    }
+
+    nextOpeningDay?.slots?.minBy { it.from.toSecondOfDay() }?.let {
+        nextTimeSlotResult = it
+    }
+
+    return Quadruple(nextSlotDate, nextTimeSlotResult, wordingResult, diffDays)
+}
+
+private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, String> {
+    // returns opening hour for the current day if it's currently BEFORE opening (same day) -> CASE 1
+    // returns "tomorrow" + opening hour for tomorrow if the current hour is AFTER closing -> CASE 2
+    // returns "day name" + opening hour if the store does not open on the day + 1 -> CASE 3
+
+    var nextSlotDate: LocalDate
+    var nextTimeSlotResult: TimeSlot?
+    var wordingResult = ""
+    var diffDays = 0L
 
     //check if it's an opening day.
-    val openingDay = openingDays.firstOrNull { it.day == currentTime.dayOfWeek } ?: return null
+    val openingDayToday = openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek }
+    val timeSlotToday = openingDayToday?.slots?.filter { it.from.isAfter(currentTime.toLocalTime()) }?.minBy { it.from.toSecondOfDay() }
 
-    return openingDay.slots.filter { it.from.isAfter(currentTime.toLocalTime()) }.minBy { it.from.toSecondOfDay() }
+    if (openingDayToday != null && timeSlotToday != null) {
+        // CASE 1 -> before opening
+        nextTimeSlotResult = timeSlotToday
+        nextSlotDate = currentTime.toLocalDate()
+    } else {
+        val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
+        nextSlotDate = quadruple.localDate
+        nextTimeSlotResult = quadruple.timeSlot
+        wordingResult = quadruple.wording
+        diffDays = quadruple.diffDays
+    }
+
+    if (LocalFeatureFlipping.isExceptionalDatesEnabled()) {
+        // check if it's not an exceptional closing
+        val exceptionalClosing = this.getNextExceptionalClosing()?.firstOrNull()
+        if (exceptionalClosing != null && exceptionalClosing.date?.from != null && exceptionalClosing.date?.to != null) {
+            val dateFrom = exceptionalClosing.date?.from as LocalDate
+            val dateTo = exceptionalClosing.date?.to as LocalDate
+            while (nextSlotDate in dateFrom..dateTo) {
+                val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
+                nextSlotDate = quadruple.localDate
+                nextTimeSlotResult = quadruple.timeSlot
+                wordingResult = quadruple.wording
+                diffDays = quadruple.diffDays
+            }
+        }
+
+        // check if there's an exceptional opening before nextSlot
+        val exceptionalOpening = this.getNextExceptionalOpening()?.firstOrNull()
+        if (exceptionalOpening != null) {
+            val dateFrom = exceptionalOpening.date?.from
+            val dateTo = exceptionalOpening.date?.to
+            if (dateFrom != null && dateTo != null) {
+                val opening: LocalDate = dateFrom
+                if (opening.isBefore(nextSlotDate)) {
+                    val nextOpeningDay = Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
+                    wordingResult = if (currentTime.plusDays(1).toLocalDate() == opening) "demain" else nextOpeningDay.dayOfWeek.getLabel()
+                    nextOpeningDay.slots.minBy { it.from.toSecondOfDay() }?.let { nextTimeSlotResult = it }
+                }
+            }
+        }
+    }
+
+    return Pair(nextTimeSlotResult, wordingResult)
 
 }
 
@@ -88,23 +196,27 @@ fun Store.computeOpenTillMessage(context: Context, now: Long, withFont: Boolean 
 
     return when (state.first) {
         StoreState.OPEN -> context.getString(if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg, TimeFormatter.format(timeSlotCloseDate(state.second)))
-        StoreState.WILL_OPEN -> context.getString(if (withFont) R.string.store_locator_cell_closed_will_open_msg_with_font else R.string.store_locator_cell_closed_will_open_msg, TimeFormatter.format(timeSlotOpenDate(state.second)))
-        StoreState.CLOSED -> context.getString(if (withFont) R.string.store_locator_cell_closed_msg_with_font else R.string.store_locator_cell_closed_msg)
+        StoreState.CLOSED_WILL_OPEN_SAME_DAY -> context.getString(if (withFont) R.string.store_locator_cell_closed_will_open_same_day_msg_with_font else R.string.store_locator_cell_closed_will_open_same_day_msg, TimeFormatter.format(timeSlotOpenDate(state.second)))
+        StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> context.getString(if (withFont) R.string.store_locator_cell_closed_will_open_next_days_msg_with_font else R.string.store_locator_cell_closed_will_open_next_days_msg, state.third, TimeFormatter.format(timeSlotOpenDate(state.second)))
     }
 }
 
-fun Store.computeState(now: Long): Pair<StoreState, TimeSlot> {
-    val currentTime = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
+fun Store.computeState(now: Long): Triple<StoreState, TimeSlot, String> {
+    val currentTime = LocalDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
     openTimeSlot(currentTime)?.let {
-        return Pair(StoreState.OPEN, it)
-    } ?: nextOpenTimeSlot(currentTime)?.let {
-        return Pair(StoreState.WILL_OPEN, it)
+        return Triple(StoreState.OPEN, it, "")
+    } ?: nextOpenTimeSlot(currentTime).let { pair ->
+        val slotWording = pair.second
+        pair.first?.let {
+            if (slotWording.isEmpty()) return Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, it, slotWording)
+            else return Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, it, slotWording)
+        }
     }
-    ?: return Pair(StoreState.CLOSED, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT))
+    ?: return Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT), "")
 }
 
 enum class StoreState {
-    OPEN, WILL_OPEN, CLOSED
+    OPEN, CLOSED_WILL_OPEN_SAME_DAY, CLOSED_WILL_OPEN_NEXT_DAYS
 }
 
 fun Store.AccessMode.toLabel(androidResources: AndroidResources): String = when (this) {
@@ -120,4 +232,53 @@ fun Store.AccessMode.toImageRes(): Int = when (this) {
     Store.AccessMode.DRIVE24 -> R.drawable.ic_drive_24
     Store.AccessMode.PICKUP -> R.drawable.ic_pickup
     Store.AccessMode.SHIPPING -> R.drawable.ic_shipping
+}
+
+fun Store.OpeningDay.getLabel() = this.dayOfWeek?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.capitalize() ?: ""
+fun Store.DateSlot.getLabelFrom(showMonth: Boolean, canShowYear: Boolean) : String {
+    var monthLabel = ""
+    if (showMonth) monthLabel = this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)
+
+    var yearLabel = ""
+    if (canShowYear && this.from.year > ZonedDateTime.now().year) yearLabel = this.from.year.toString()
+
+  return "${this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.from.dayOfMonth} ${monthLabel} ${yearLabel}"
+}
+fun Store.DateSlot.getLabelTo(canShowYear: Boolean) : String {
+    var yearLabel = ""
+    if (canShowYear && this.to.year > ZonedDateTime.now().year) yearLabel = this.to.year.toString()
+    return "${this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.to.dayOfMonth} ${this.to.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)} ${yearLabel}"
+}
+fun Store.DateSlot.getLabel() : String {
+    var showMonthForFromDate = true
+    if (this.from.month == this.to.month) showMonthForFromDate = false
+
+    return "Du ${this.getLabelFrom(showMonthForFromDate, false).toLowerCase()} au ${this.getLabelTo(true).toLowerCase()}".replace("\\s+".toRegex(), " ")
+}
+
+fun Store.getExceptionalOpenings() = this.exceptionalDates?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING }
+fun Store.getExceptionalClosings() = this.exceptionalDates?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING }
+
+fun Store.getNextExceptionalOpening() = if (this.getExceptionalOpenings()?.size == 0) null else this.getExceptionalOpenings()?.subList(0, 1)
+fun Store.getNextExceptionalClosing() = if (this.getExceptionalClosings()?.size == 0) null else this.getExceptionalClosings()?.subList(0, 1)
+
+fun Store.hasExceptionalDates() = !this.exceptionalDates.isNullOrEmpty()
+
+fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
+    val exceptionalDayOfWeekList = mutableListOf<DayOfWeek>()
+
+    this.map {
+        var d = it.date?.from
+        while(d != it.date?.to?.plusDays(1)) {
+            d?.let { localDate ->
+                val weekFields = WeekFields.of(Locale.FRANCE)
+                val localDateWeek = localDate.get(weekFields.weekOfWeekBasedYear())
+                val currentWeek = LocalDate.now().get(weekFields.weekOfWeekBasedYear())
+                if (localDateWeek == currentWeek) exceptionalDayOfWeekList.add(localDate.dayOfWeek)
+            }
+            d = d?.plusDays(1)
+        }
+    }
+
+    return exceptionalDayOfWeekList
 }

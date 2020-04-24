@@ -23,4 +23,5 @@ object FeatureFlippingIds {
     const val MAX_ORDER_REACHED_ONLINE_FEATURE_ID = "max_payment_reached"
     const val MESSENGER_SAV_FEATURE_ID = "chatbot"
     const val QUEUE_IT_FEATURE_ID = "queueit"
+    const val EXCEPTIONAL_DATES_ID = "exceptional_dates"
 }

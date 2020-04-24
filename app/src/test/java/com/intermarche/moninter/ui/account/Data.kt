@@ -48,6 +48,7 @@ object Data {
                       listOf(Service("serviceCode", "serviceName")),
                       emptyList(),
                       emptyList(),
+                      null,
                       1,
                       isPrivate = false,
                       isEcommerceOnly = false)

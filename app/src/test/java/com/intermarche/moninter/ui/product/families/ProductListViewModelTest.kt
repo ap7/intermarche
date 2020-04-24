@@ -393,7 +393,8 @@ private val store = Store(id = "50302",
                           eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
                           openingDays = listOf(OpeningDay(MONDAY, mutableListOf(timeSlot("09:00", "20:00"))),
                                                OpeningDay(TUESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
-                                               OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))))
+                                               OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00")))),
+                          exceptionalDates = null
 )
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product

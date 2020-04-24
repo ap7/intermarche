@@ -24,7 +24,8 @@ object Data {
             services = emptyList(),
             eCommerceServices = emptyList(),
             openingDays = emptyList(),
-            distance = null
+            distance = null,
+            exceptionalDates = emptyList()
     )
 
     private val date1 = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE)

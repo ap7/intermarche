@@ -106,7 +106,8 @@ class GetHomeShopsUseCaseTest {
                                        services = listOf(Store.Service("serviceCode", "serviceName")),
                                        eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
                                        openingDays = emptyList(),
-                                       distance = 1)
+                                       distance = 1,
+                                       exceptionalDates = emptyList())
 
     private val noECommerceStore = eCommerceStore.copy(eCommerceServices = emptyList())
 }

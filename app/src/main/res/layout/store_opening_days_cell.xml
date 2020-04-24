@@ -12,30 +12,27 @@
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:weightSum="12"
         android:paddingRight="@dimen/value_16dp"
         android:paddingLeft="@dimen/value_16dp">
 
         <TextView
             android:id="@+id/store_opening_days_cell_day"
-            style="@style/AppTheme.TextAppearance.OpeningDay"
+			styleResourceString="@{model.textStyleResource}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="3"
+            android:layout_weight="2"
             android:ellipsize="end"
             tools:text="Lundi"
-            bold="@{model.isToday}"
-            android:text="@{model.openingDay}"/>
+            android:text="@{model.getOpeningDayLabel()}"/>
 
         <TextView
             android:id="@+id/store_opening_days_cell_hours"
-            style="@style/AppTheme.TextAppearance.OpeningDay"
+			styleResourceString="@{model.textStyleResource}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="9"
+            android:layout_weight="3"
             android:lineSpacingExtra="10sp"
             tools:text="09:00 - 20:00"
-            bold="@{model.isToday}"
             android:text="@{model.slots}"/>
     </LinearLayout>
 </layout>

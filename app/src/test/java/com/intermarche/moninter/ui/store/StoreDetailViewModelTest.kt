@@ -61,7 +61,8 @@ class StoreDetailViewModelTest {
             services = emptyList(),
             eCommerceServices = emptyList(),
             distance = 0,
-            openingDays = emptyList())
+            openingDays = emptyList(),
+            exceptionalDates = null)
 
     @Before
     fun setUp() {

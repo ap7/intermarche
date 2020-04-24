@@ -1,11 +1,12 @@
 package com.intermarche.moninter.data.network.datalayer
 
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
 
 
-fun DataLayerJson.toDomain(store: Store): DataLayer {
+fun DataLayerJson.toDomain(store: Store, account: Account?): DataLayer {
     return DataLayer(storeCity = storeCity,
                      storeName = store.fullStoreName,
                      storeEcommerceStatus = storeEcommerceStatus,
@@ -17,7 +18,7 @@ fun DataLayerJson.toDomain(store: Store): DataLayer {
                      storeOnlinePaymentServices = storeOnlinePaymentServices,
                      storeOrderServices = storeOrderServices,
                      storePostalcode = storePostalcode,
-                     storeVocation = storeVocation,
+                     storeVocation = storeVocation ?: store.modelLabel,
                      userAccountType = userAccountType,
                      userCardHolder = userCardHolder,
                      userContactChannelOptin = userContactChannelOptin,
@@ -25,6 +26,7 @@ fun DataLayerJson.toDomain(store: Store): DataLayer {
                      userId = userId,
                      userIdWeb = userIdWeb,
                      userLogin = userLogin,
+                     userEmail = account?.email,
                      userNewsletterSubscription = userNewsletterSubscription,
                      userSegRfm = userSegRfm)
 }

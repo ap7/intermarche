@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.Optional
+import io.reactivex.Observable
 import io.reactivex.Single
 
 class GetProductDetailsInteractor(private val productDetailsRepository: ProductDetailsRepository,

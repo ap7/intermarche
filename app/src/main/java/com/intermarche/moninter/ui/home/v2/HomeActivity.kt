@@ -49,9 +49,9 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFea
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.FlagShipBannerClickListener
+import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.StoFormatViewModelFactory
+import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity

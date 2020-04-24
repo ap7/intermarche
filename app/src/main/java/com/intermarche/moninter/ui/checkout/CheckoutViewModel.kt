@@ -227,11 +227,17 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             is BadRequestException -> {
                 if (LocalFeatureFlipping.isFeatureUnavailableSlotEnabled()) {
                     val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java)
-                    if (errorObject.code == OrderErrors.UnavailableTimeSlotException.VALUE) {
-                        Single.error(OrderErrors.UnavailableTimeSlotException())
+                    val errorCode = errorObject.code
+                    if (errorCode != null) {
+                        if (OrderErrors.UnavailableTimeSlotException.isUnavailableTimeSlotException(errorCode)) {
+                            Single.error(OrderErrors.UnavailableTimeSlotException(errorCode))
+                        } else {
+                            Single.error(OrderErrors.OrderException())
+                        }
                     } else {
                         Single.error(OrderErrors.OrderException())
                     }
+
                 } else {
                     Single.error(OrderErrors.OrderException())
                 }
@@ -295,7 +301,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     formatSlotTag(it)
                 },
                 orderServiceType = form.pickedDeliveryMethod?.accessMode?.value,
-                orderProductQuantity = shoppingCartSummary.itemCount,
+                orderProductQuantity = shoppingCart.getItems().size,
                 orderItemQuantity = shoppingCart.getItems(ITM).sumBy { item -> item.quantityIncrementCount }
         )
     }
@@ -395,7 +401,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     fun checkMaxAllowedOrderReached(): Pair<Boolean, String?> {
         return form.paymentMethod?.maxOrderAllowed?.let {
             Pair(cartAmount > it, PriceFormatter.format(Locale.FRANCE, currency, it))
-        }?: Pair(false,null)
+        } ?: Pair(false, null)
     }
 
     fun validatePaymentCard(): Either<Boolean, Int> {

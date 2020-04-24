@@ -24,8 +24,11 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersA
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
-import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.isLandscape
 import javax.inject.Inject
 
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true), Listener {
@@ -34,6 +37,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     //================================================
 
     companion object {
+        private const val LOYALTY_PENDING_SCREEN_NAME = "screen_loyalty_pending"
+        private const val LOYALTY_DETAILS_SCREEN_NAME = "screen_loyalty_detail"
+        private const val LOYALTY_EMPTY_SCREEN_NAME = "screen_loyalty_empty"
         private const val DELETE_REQUEST_CODE = 1
         private const val REQUEST_SIGN_IN = 2
         fun createIntent(source: Context) = source.intentFor<LoyaltyActivity>()
@@ -165,6 +171,16 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
     }
 
+    override fun sendLoyaltyScreenTag() {
+        screenName = viewModel.emptyState.get()?.let {
+            return@let when (it.titleRes) {
+                R.string.loyalty_state_waiting_association_title, R.string.loyalty_pending_title -> LOYALTY_PENDING_SCREEN_NAME
+                else -> LOYALTY_EMPTY_SCREEN_NAME
+            }
+        } ?: LOYALTY_DETAILS_SCREEN_NAME
+        tagManager.tagScreenView(this, screenName)
+    }
+
     /* *********************************************
      * Options menu
      * *********************************************/
@@ -242,4 +258,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     private fun showFullScreen() = goTo(FullScreenLoyaltyCardActivity.createIntent(this))
 
+    override fun sendScreenTag() {
+        //Send tag manually
+    }
 }

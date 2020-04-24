@@ -12,6 +12,7 @@ import kotlinx.android.parcel.Parcelize
 @Parcelize
 data class ProductJson(
         @SerializedName("idProduit") val productId: String,
+        @SerializedName("identifier") val productIdNtf: String?=null,
         @SerializedName("produitEan13") val ean13: String?,
         @SerializedName("marque") val brand: String?,
         @SerializedName("libelle") val label: String?,

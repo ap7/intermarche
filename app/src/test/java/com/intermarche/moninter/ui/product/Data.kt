@@ -43,7 +43,8 @@ class Data {
                               shelveId = 35,
                               isAvailableInStore = true,
                               collector = null,
-                              imageUrls = emptyList())
+                              imageUrls = emptyList(),
+                              idProduitNtf = "")
         val offerId = "091313"
         val marketPlace = ProductMarketPlace(
                 delivery = null,

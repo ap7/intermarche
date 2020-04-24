@@ -61,7 +61,7 @@ data class Store(
     data class ECommerceService(val accessMode: AccessMode, val nextSlot: String? = null) : Parcelable
 
     @Parcelize
-    data class OpeningDay(val dayOfWeek: DayOfWeek,
+    data class OpeningDay(val day: DayOfWeek?,
                           val slots: List<TimeSlot>) : Parcelable
 
     @Parcelize

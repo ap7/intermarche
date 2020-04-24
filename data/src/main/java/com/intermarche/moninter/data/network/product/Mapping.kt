@@ -39,6 +39,7 @@ internal fun ProductJson.toProduct(): Product {
     return Product(idProduit = productId,
                    brand = brand.nullIfEmpty(),
                    label = label ?: "",
+                   idProduitNtf = productIdNtf,
                    conditioning = packaging,
                    volume = weightVolume ?: 0,
                    initialPrice = initialPrice,

@@ -5,7 +5,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
-import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
@@ -25,25 +24,18 @@ import com.intermarche.moninter.utils.inflate
 
 
 abstract class BuildTypeActivity : AppCompatActivity() {
-    var shouldShowFeatureFlippingNavigation = true
     var appFeatures: List<Feature> = emptyList()
 
     override fun setContentView(view: View?) {
-        if (shouldShowFeatureFlippingNavigation) {
-            super.setContentView(initializeDebugDrawer(view))
-        } else super.setContentView(view)
+        super.setContentView(initializeDebugDrawer(view))
     }
 
     override fun setContentView(view: View?, params: ViewGroup.LayoutParams?) {
-        if (shouldShowFeatureFlippingNavigation) {
-            super.setContentView(initializeDebugDrawer(view), params)
-        } else super.setContentView(view, params)
+        super.setContentView(initializeDebugDrawer(view), params)
     }
 
     override fun setContentView(layoutResID: Int) {
-        if (shouldShowFeatureFlippingNavigation) {
-            super.setContentView(initializeDebugDrawer(inflate(layoutResID)))
-        } else super.setContentView(layoutResID)
+        super.setContentView(initializeDebugDrawer(inflate(layoutResID)))
     }
 
     private fun initializeDebugDrawer(nestedView: View?): View {
@@ -58,13 +50,17 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     private fun initializeFeatureToggleSection(debugContainerView: View, refreshList: Boolean = false) {
         var i = 0
         val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
-        val resetAllFeaturesButton = debugNavigationView.findViewById<Button>(R.id.reset_all_features_button)
-        resetAllFeaturesButton.setOnClickListener {
-            LocalFeatureFlipping.resetFeatureFlippingSharedPref()
-            initializeFeatureToggleSection(debugContainerView, true)
-        }
         if (!refreshList) {
             populateFeatureFlippingSubMenu(debugContainerView)
+        }
+        val resetAllButton = debugNavigationView.menu.findItem(R.id.reset_all_features_button)
+        resetAllButton.apply {
+            setOnMenuItemClickListener {
+                LocalFeatureFlipping.resetFeatureFlippingSharedPref()
+                initializeFeatureToggleSection(debugContainerView, true)
+                true
+            }
+            this.isVisible = BuildConfig.BUILD_TYPE != "rc"
         }
         while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)

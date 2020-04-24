@@ -61,7 +61,8 @@ class Data {
                                   isCollectorPartners = false,
                                   marketPlace = null,
                                   collectorPoint = 0,
-                                  catalog = PDV)
+                                  catalog = PDV,
+                                  productIdNtf = "")
     }
 
     class Domain {
@@ -105,7 +106,8 @@ class Data {
                                 offers = emptyList(),
                                 isMarketPlace = false,
                                 collector = null,
-                                imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"))
+                                imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"),
+                                idProduitNtf = "")
 
 
         val pviProduct = Product(idProduit = "3571492480010",
@@ -131,7 +133,8 @@ class Data {
                                  pictograms = listOf(qualityPictogram, pictogram),
                                  isAvailableInStore = true,
                                  collector = null,
-                                 imageUrls = emptyList())
+                                 imageUrls = emptyList(),
+                                 idProduitNtf = "")
     }
 }
 

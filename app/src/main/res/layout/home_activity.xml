@@ -24,7 +24,7 @@
         <variable name="productUniversesViewModel"
             type="com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel" />
 
-        <variable name="flagshipViewModel" type="com.intermarche.moninter.ui.FlagshipViewModel" />
+        <variable name="flagshipViewModel" type="com.intermarche.moninter.ui.criteo.FlagshipViewModel" />
 
     </data>
 

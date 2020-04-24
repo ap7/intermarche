@@ -191,7 +191,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         sendScreenTag()
         tagManager.setBatchDoNotDisturbMode(false)
         LocalBroadcastManager.getInstance(this).registerReceiver(ratingBroadcastReceiver, IntentFilter(MonInterApplication.SHOW_RATING_POPUP))
-
     }
 
     open fun sendScreenTag() {

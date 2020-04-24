@@ -22,5 +22,6 @@ data class DataLayer(
         val userIdWeb: Int? = null,
         val userLogin: String? = null,
         val userNewsletterSubscription: String? = null,
-        val userSegRfm: Int? = null
+        val userSegRfm: Int? = null,
+        val userEmail: String? = null
 )

@@ -127,6 +127,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onGotoVouchers(showLoadedVouchers: Boolean, isPressOnZone: Boolean)
         fun showAuthenticateOrSigintUp()
         fun showCreationLoyaltyFlow()
+        fun sendLoyaltyScreenTag()
     }
 
     fun isUserSignIn(): Boolean {
@@ -164,10 +165,12 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
         if (localPreferences.isLSUpdateRequested()) {
             setWaitingActivation()
+            listener?.sendLoyaltyScreenTag()
             return
         }
         if (!userSession.isSignedIn() && LocalFeatureFlipping.isFeatureLsCardEnabled()) {
             manageNoLoyalty()
+            listener?.sendLoyaltyScreenTag()
             return
         }
 
@@ -208,8 +211,12 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                    }
                                    else -> manageLoyalty(account, loyaltyCard, force)
                                }
+                               listener?.sendLoyaltyScreenTag()
                            },
-                           { t -> onError(t) })
+                           { t ->
+                               listener?.sendLoyaltyScreenTag()
+                               onError(t)
+                           })
     }
 
     init {
@@ -426,7 +433,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                             )
                     )
             ))
-        }else{
+        } else {
             emptyState.set(EmptyStateViewModel(
                     titleRes = R.string.loyalty_setup_title,
                     infoRes = R.string.loyalty_setup_text,

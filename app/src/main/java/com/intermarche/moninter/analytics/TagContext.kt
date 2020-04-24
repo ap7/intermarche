@@ -1,6 +1,5 @@
 package com.intermarche.moninter.analytics
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -55,6 +54,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.isTablet
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
+import java.security.MessageDigest
 import java.util.ArrayList
 import java.util.Locale
 
@@ -63,7 +63,6 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                  private val dataLayerRepository: DataLayerRepository) {
 
     init {
-        observeChangePdv()
         observeCategories()
     }
 
@@ -208,10 +207,6 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     // Private method
     //================================================
 
-    @SuppressLint("CheckResult")
-    private fun observeChangePdv() {
-    }
-
     private fun updateProperties(dataLayer: DataLayer) {
         pdvId = dataLayer.storeIdITM
         pdvZipCode = dataLayer.storePostalcode
@@ -234,8 +229,19 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         userProperties[USER_ACCOUNT_TYPE_KEY] = dataLayer.userAccountType
         userProperties[USER_ECUSTOMER_STAT_KEY] = dataLayer.userEcustomerStat
         userProperties[USER_NEWSLETTER_SUB_key] = dataLayer.userNewsletterSubscription
+        userProperties[USER_CONTACTCHAN_OPT_KEY] = dataLayer.userContactChannelOptin
         userProperties[USER_SEG_RFM_KEY] = dataLayer.userSegRfm
+        userProperties[USER_EMAIL_KEY] = dataLayer.userEmail?.toMD5()
         updateUserPropertiesListener?.onUpdateUserProperties()
+    }
+
+    private fun String.toMD5(): String {
+        val bytes = MessageDigest.getInstance(HASH_ALGORITHM).digest(this.toByteArray())
+        return bytes.toHex()
+    }
+
+    private fun ByteArray.toHex(): String {
+        return joinToString("") { "%02x".format(it) }
     }
 
 
@@ -253,6 +259,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
 
 
     companion object {
+        private const val HASH_ALGORITHM = "MD5"
+
         const val STORE_ID_ITM_KEY = "store_id_itm"
         const val STORE_ID_NTF_KEY = "store_id_ntf"
         const val STORE_ID_NTF_TECH_KEY = "store_id_ntf_tech"
@@ -343,8 +351,9 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val USER_ECUSTOMER_STAT_KEY = "user_ecustomer_stat"
         const val USER_ORDER_CHANNELS_KEY = "user_order_channels"
         const val USER_SEG_RFM_KEY = "user_seg_rfm"
+        const val USER_EMAIL_KEY = "user_email_md5"
         const val USER_NEWSLETTER_SUB_key = "user_newsletter_sub"
-        const val USER_CONTACTCHAN_OPT_KEY = "user_ana_cookie_opt"
+        const val USER_CONTACTCHAN_OPT_KEY = "user_contactchan_opt"
         const val USER_CARD_HOLDER_KEY = "user_card_holder"
         const val GALLERY_FROM_HOME = "homepage::slider"
         const val GALLERY_FROM_RAYON = "rayon::tuile"
@@ -392,8 +401,7 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     if (isMarketPlace) {
         bundle.putString(PRODUCT_DIMENSION_62, marketPlace?.seller?.name ?: "")
         bundle.putString(PRODUCT_DIMENSION_63, marketPlace?.seller?.ratings?.rate?.toString() ?: "")
-        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString()
-                ?: "")
+        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString() ?: "")
         bundle.putString(PRODUCT_DIMENSION_65, marketPlace?.offers?.size.toString())
     }
     acceptSubstitution?.let {

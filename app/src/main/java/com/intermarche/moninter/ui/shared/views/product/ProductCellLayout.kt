@@ -18,7 +18,7 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.StoButtonContentModel
+import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
@@ -236,7 +236,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private fun transitionName(model: CellProductModel, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
 
 
-    private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean, stoFormat: StoFormat? = null) {
+    private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean) {
         if (isAvailable) {
             unavailableProductTextView.visibility = View.GONE
             priceTextView.visibility = View.VISIBLE

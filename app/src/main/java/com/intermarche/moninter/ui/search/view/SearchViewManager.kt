@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -36,7 +37,8 @@ class SearchViewManager(rootView: View,
                         initalQuery: String = "",
                         firstSubmit: Boolean = true,
                         isUserConnected: Boolean,
-                        tagContext: TagContext) {
+                        tagContext: TagContext,
+                        criteoSdkManager: CriteoSdkManager) {
 
     private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -58,7 +60,8 @@ class SearchViewManager(rootView: View,
                                progressBar,
                                callbacks,
                                isUserConnected = isUserConnected,
-                               tagContext = tagContext)
+                               tagContext = tagContext,
+                               criteoSdkManager =criteoSdkManager)
     }
 
     private lateinit var sortOrderDrawerManager: SortOrderDrawerManager

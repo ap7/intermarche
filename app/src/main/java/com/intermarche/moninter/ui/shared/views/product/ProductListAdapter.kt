@@ -7,11 +7,16 @@ import android.os.CountDownTimer
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.constraintlayout.widget.ConstraintSet
+import androidx.constraintlayout.widget.Guideline
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DiffUtil.DiffResult
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.request.RequestOptions
 import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue.AbkBtn
 import com.criteo.storetailsdk.tracker.StoTracker
 import com.criteo.storetailsdk.view.StoFormatOptionType
@@ -23,7 +28,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.StoButtonContentModel
+import com.intermarche.moninter.tools.criteo.CriteoSdkManager
+import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
@@ -35,6 +41,7 @@ import com.intermarche.moninter.utils.toJavaArrayList
 import kotlinx.android.synthetic.main.binded_flash_sale.view.*
 import kotlinx.android.synthetic.main.butterfly_layout.view.*
 import org.threeten.bp.ZonedDateTime
+import timber.log.Timber
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -46,7 +53,8 @@ import java.util.concurrent.TimeUnit.SECONDS
 class ProductListAdapter(private val context: Context,
                          private var itemCallBacks: ItemCallBacks?,
                          private val isProductReplace: Boolean,
-                         private val isUserConnected: Boolean) : RecyclerView.Adapter<ViewHolder>() {
+                         private val isUserConnected: Boolean,
+                         private val criteoSdkManager: CriteoSdkManager) : RecyclerView.Adapter<ViewHolder>() {
 
     private enum class ViewType {
         PRODUCT, LUCKY_CART, BUTTERFLY
@@ -261,9 +269,13 @@ class ProductListAdapter(private val context: Context,
     }
 
     inner class ButterFlyViewHolder(val view: View, val isUserConnected: Boolean, private val itemClickListener: ItemCallBacks?) : ViewHolder(view) {
+        val tracker = criteoSdkManager.stoTracker
         private val productCellLayout: ProductCellLayout = view.product_list_item as ProductCellLayout
         private var currentStoButtonContent: StoButtonContentModel? = null
             set(value) {
+                butterFlyModel?.stoButterfly?.let {
+                    tracker.browse(it, value?.product?.getProductIdStoTracker() ?: "")
+                }
                 value?.product?.toCellModel(value.itemShoppingCart, Locale.FRANCE, AndroidResources(view.context))?.let { cellModel ->
                     productCellLayout.show()
                     productCellLayout.bind(model = cellModel, isProductReplace = false, isUserConnected = isUserConnected)
@@ -278,49 +290,66 @@ class ProductListAdapter(private val context: Context,
         fun bind(butterFlyModel: ButterFlyModel?) {
             val buttonsViews: Map<Int, Button> = mapOf(0 to view.button_top_start, 1 to view.button_top_end, 2 to view.button_bottom_start, 3 to view.button_bottom_end)
             butterFlyModel?.let { safeButterFlyModel ->
-                val backgroundBorder = GradientDrawable().apply {
-                    shape = GradientDrawable.RECTANGLE
-                    setStroke(view.context?.convertDpToPixel(2)
-                                      ?: 2, safeButterFlyModel.stoButterfly.borderColor)
-                    setColor(Color.WHITE)
-                }
-                view.background = backgroundBorder
+
+                butterFlyModel.stoButterfly.position = 0
+                tracker.view(butterFlyModel.stoButterfly)
+                tracker.imp(butterFlyModel.stoButterfly)
+                tracker.availability(butterFlyModel.stoButterfly, butterFlyModel.buttonsButterfly.size)
+
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.getBackgroundImageURL(false)).into(view.banner)
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.logoImageURL).into(view.logo_butterfly)
+
+
                 view.logo_butterfly.setOnClickListener {
                     val stoFormatOptionType = butterFlyModel.stoButterfly.option
                     val stoFormatOptionValue = butterFlyModel.stoButterfly.optionValue
                     if (stoFormatOptionType != null && stoFormatOptionValue != null) {
+                        tracker.openOption(safeButterFlyModel.stoButterfly, stoFormatOptionType)
                         itemClickListener?.openRedirectButterFly(stoFormatOptionValue, stoFormatOptionType)
                     }
                 }
+
                 if (safeButterFlyModel.buttonsButterfly.size == 1) {
+                    val rootConstraintLayout = (view.root as ConstraintLayout)
+                    val set = ConstraintSet()
+                    set.clone(rootConstraintLayout)
+                    set.connect(view.logo_butterfly.id, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
+                    set.applyTo(rootConstraintLayout)
                     currentStoButtonContent = safeButterFlyModel.buttonsButterfly[0]
                 } else {
-                    safeButterFlyModel.buttonsButterfly.filter { it.product != null }.forEachIndexed { index, stoButtonContent: StoButtonContentModel ->
-                        val currentButton: Button? = if (index > 3) null else buttonsViews[index]
-                        if (stoButtonContent.product != null) {
-                            currentButton?.show()
-                        }
+                    if (safeButterFlyModel.buttonsButterfly.size == 2) {
+                        val guidelineTop = (view.guideline_horizontal_top as Guideline)
+                        val guidelineBottom = (view.guideline_horizontal as Guideline)
+                        guidelineTop.setGuidelinePercent(0.25F)
+                        guidelineBottom.setGuidelinePercent(0.75F)
+                    }
+                    safeButterFlyModel.buttonsButterfly.filter { it.product != null }
+                            .forEachIndexed { index: Int, stoButtonContent: StoButtonContentModel ->
+                                stoButtonContent.stoButtonContent.position = index
+                                val currentButton: Button? = if (index > 3) null else buttonsViews[index]
+                                if (stoButtonContent.product != null) {
+                                    currentButton?.show()
+                                }
 
-                        currentButton?.text = stoButtonContent.label
-                        if (currentPostionButterFlyModel == -1) {
-                            currentStoButtonContent = stoButtonContent
-                            currentPostionButterFlyModel = 0
-                        } else if (index == currentPostionButterFlyModel) {
-                            currentStoButtonContent = stoButtonContent
-                        }
-                        currentButton?.select(stoButterfly = safeButterFlyModel.stoButterfly, isSelected = index == currentPostionButterFlyModel)
-                        currentButton?.setOnClickListener { _ ->
-                            currentPostionButterFlyModel = index
-                            currentStoButtonContent = stoButtonContent
-                            buttonsViews.forEach {
-                                if (it.value.visibility == View.VISIBLE) {
-                                    it.value.select(safeButterFlyModel.stoButterfly, it.key == currentPostionButterFlyModel)
+                                currentButton?.text = stoButtonContent.stoButtonContent.buttonName
+                                if (currentPostionButterFlyModel == -1) {
+                                    currentStoButtonContent = stoButtonContent
+                                    currentPostionButterFlyModel = 0
+                                } else if (index == currentPostionButterFlyModel) {
+                                    currentStoButtonContent = stoButtonContent
+                                }
+
+                                currentButton?.select(stoButterfly = safeButterFlyModel.stoButterfly, isSelected = index == currentPostionButterFlyModel)
+                                currentButton?.setOnClickListener { _ ->
+                                    currentPostionButterFlyModel = index
+                                    currentStoButtonContent = stoButtonContent
+                                    buttonsViews.forEach {
+                                        if (it.value.visibility == View.VISIBLE) {
+                                            it.value.select(safeButterFlyModel.stoButterfly, it.key == currentPostionButterFlyModel)
+                                        }
+                                    }
                                 }
                             }
-                        }
-                    }
                 }
             } ?: view.go()
 
@@ -366,6 +395,9 @@ class ProductListAdapter(private val context: Context,
         const val CRITEO_BANNER_POSITION = 3
         private fun addOnProductClickListener(itemClickListener: ItemCallBacks?, productCellLayout: ProductCellLayout, position: Int, stoFormat: StoFormat? = null, context: Context? = null): ProductClickListener {
             return object : ProductClickListener {
+
+
+                val stoTracker = StoTracker.getInstance(context)
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel) {
                     itemClickListener?.onShoppingCartQuantityClick(model)
 
@@ -373,26 +405,29 @@ class ProductListAdapter(private val context: Context,
 
                 override fun onShoppingCartClick(view: ProductCellLayout, model: CellProductModel) {
                     itemClickListener?.onShoppingCartClick(model)
+                    val productId = model.product.getProductIdStoTracker()
                     if (stoFormat != null) {
-                        context?.let {
-                            StoTracker.getInstance(it).basket(stoFormat, model.product.idProduit, AbkBtn)
-                        }
+                        stoTracker.basket(stoFormat, productId, AbkBtn)
+                    } else {
+                        stoTracker.nativeBasket(model.product.idProduit, model.product.label)
                     }
                 }
 
                 override fun onShowDetails(product: Product) {
                     itemClickListener?.onShowDetails(product, productCellLayout, position)
+                    val productId = product.getProductIdStoTracker()
                     if (stoFormat != null) {
-                        context?.let {
-                            StoTracker.getInstance(it).openProductPage(stoFormat, product.idProduit)
-                        }
+                        stoTracker.openProductPage(stoFormat, productId)
+                    } else {
+                        stoTracker.openNativeProductPage(productId, product.label)
                     }
+
                 }
 
                 override fun onAddToShoppingListClick(product: Product) {
                     itemClickListener?.onAddToShoppingListClick(product)
                     context?.let {
-                        StoTracker.getInstance(it).addToList(stoFormat, product.idProduit)
+                        StoTracker.getInstance(it).addToList(stoFormat, product.getProductIdStoTracker())
                     }
 
                 }
@@ -430,3 +465,4 @@ class ProductListAdapter(private val context: Context,
     }
 }
 
+fun Product.getProductIdStoTracker() = this.idProduitNtf ?: this.idProduit

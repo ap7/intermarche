@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import com.criteo.storetailsdk.tracker.StoTracker
 import com.criteo.storetailsdk.view.managing.StoPageType
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
@@ -59,7 +60,7 @@ import java.util.Locale
 class TagManager(private val tagLooper: TagLooper,
                  private val batchTagManager: BatchTagManager,
                  private val dynatraceTagManager: DynatraceTagManager,
-                 private val criteoSdkManager: CriteoSdkManager,
+                 val criteoSdkManager: CriteoSdkManager,
                  private val adjustTagManager: AdjustTagManager,
                  private val contentSquareTagManager: ContentSquareTagManager,
                  private val isDynatraceEnabled: Boolean,
@@ -229,6 +230,7 @@ class TagManager(private val tagLooper: TagLooper,
         withContentSquare {
             orderRecap(totalPrice.toFloat(), orderId)
         }
+        criteoSdkManager.trackOrderConfirmation(orderId)
     }
 
 
@@ -698,23 +700,23 @@ class TagManager(private val tagLooper: TagLooper,
     private fun sendScreenNameTag(appellant: String) {
         Timber.e("appellant $appellant")
         val screenTAG = getScreenTAG(appellant)
-        screenTAG?.value?.params?.firstOrNull {
-            it.key == PAGE_TYPE_KEY
-        }?.value.toString().let {
-            tagContext.screensVariables[PAGE_TYPE_KEY] = it
-        }
-        screenTAG?.name?.let {
-            tagContext.updateEventScreen(it)
-            tagContext.updatePageName(pageName = it)
-        } ?: kotlin.run {
-            tagContext.updateEventScreen(appellant)
-            tagContext.updatePageName(pageName = appellant)
-        }
-        withContentSquare {
-            contentSquareTagManager.sendScreenView(screenName = screenTAG?.name, technicalName = appellant)
-        }
-        withFireBaseAnalytics {
-            screenTAG?.let {
+        screenTAG?.let {
+            it.value.params.firstOrNull {
+                it.key == PAGE_TYPE_KEY
+            }?.value.toString().let {
+                tagContext.screensVariables[PAGE_TYPE_KEY] = it
+            }
+            it.name?.let {
+                tagContext.updateEventScreen(it)
+                tagContext.updatePageName(pageName = it)
+            } ?: kotlin.run {
+                tagContext.updateEventScreen(appellant)
+                tagContext.updatePageName(pageName = appellant)
+            }
+            withContentSquare {
+                contentSquareTagManager.sendScreenView(screenName = it.name, technicalName = appellant)
+            }
+            withFireBaseAnalytics {
                 fireBaseTagManager.sendScreenTag(it)
             }
         }

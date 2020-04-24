@@ -49,7 +49,8 @@ class GetProductDetailsInteractorTest {
                                   familyId = 13,
                                   isAvailableInStore = true,
                                   collector = null,
-                                  imageUrls = emptyList())
+                                  imageUrls = emptyList(),
+                                  idProduitNtf = "")
 
     @Before
     fun setUp() {

@@ -20,7 +20,7 @@ import com.intermarche.moninter.ui.account.loyalty.toMessageRes
 fun Throwable.toCommonErrorStringRes(isWriteOperation: Boolean = false, specificMessageRes: Int? = null) = when (this) {
     is NetworkUnavailableException -> R.string.error_no_network
     is ServiceUnavailableException -> R.string.error_no_network
-    is ServiceNotFoundException -> R.string.error_service_unavailable
+    is ServiceNotFoundException ->  R.string.error_service_unavailable
     is UnauthorizedException -> R.string.error_not_authorized
     is LoyaltyException -> this.toMessageRes()
     else -> specificMessageRes

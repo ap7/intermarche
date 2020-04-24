@@ -108,7 +108,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
-import com.intermarche.moninter.ui.StoFormatViewModelFactory
+import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
@@ -813,8 +813,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideStoRetrieverInterface(shoppingCart: ShoppingCart, getProductDetailsInteractor: GetProductDetailsInteractor): StoRetrieverInterface {
-        return StoRetrieverInterfaceImp(shoppingCart, getProductDetailsInteractor)
+    fun provideStoRetrieverInterface(shoppingCart: ShoppingCart): StoRetrieverInterface {
+        return StoRetrieverInterfaceImp(shoppingCart)
     }
 
     @Provides

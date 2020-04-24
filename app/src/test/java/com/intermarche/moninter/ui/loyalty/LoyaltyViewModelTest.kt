@@ -255,9 +255,10 @@ class LoyaltyViewModelTest {
         verify(listener, never()).onLinkLoyalty()
         emptyState.actions[1].onClick()
         verify(listener, once()).onLinkLoyalty()
-
+        verify(listener, once()).sendLoyaltyScreenTag()
         verifyNoMoreInteractions(listener)
     }
+
     fun should_show_create_emptyState_when_fidelity_is_absent_legacy() {
         // Given
         given(userProfile.getAuthProfile()).willReturn(authProfile)

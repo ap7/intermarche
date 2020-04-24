@@ -17,19 +17,14 @@ import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.domain.cart.CartType.ITM
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
-import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import io.reactivex.Observable
-import io.reactivex.android.schedulers.AndroidSchedulers
 import timber.log.Timber
 
 class CriteoSdkManager(val userStoresManager: UserStoresManager, val applicationContext: Context, val stoRetrieverInterface: StoRetrieverInterface, val tagContext: TagContext) {
@@ -41,7 +36,9 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val STORE_ID_KEY = "store_id"
     }
 
-    val stoTracker = StoTracker.getInstance(applicationContext)
+    val stoTracker = StoTracker.getInstance(applicationContext).apply {
+        if (BuildConfig.DEBUG) this.enableLogs() else this.disableLogs()
+    }
 
     init {
         stoTracker.enableGDPR(true)
@@ -61,46 +58,47 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         StoAppCommunicator.registerRetriever(stoRetrieverInterface)
     }
 
-    fun getTracker(): StoTracker {
-        return stoTracker
-    }
 
     fun trackScreen(stoPageType: StoPageType, availableProducts: Int, univers: String?, shelf: String?, family: String?, product: Product?) {
         when (stoPageType) {
-            StoHomePage -> getTracker().lodHomePage(availableProducts)
+            StoHomePage -> stoTracker.lodHomePage(availableProducts)
             StoCategoryPage -> {
                 if (univers != null) {
-                    val formattedName = if (shelf != null) StoTrackerUtils.getFormattedRetailPage(univers, shelf) else StoTrackerUtils.getFormattedRetailPage(univers)
-                    getTracker().lod(formattedName, StoProductsListPage, availableProducts, null)
+                    val formattedName = if (shelf != null) StoTrackerUtils.getFormattedRetailPage(univers.trim(), shelf.trim()) else StoTrackerUtils.getFormattedRetailPage(univers.trim())
+                    stoTracker.lod(formattedName, StoCategoryPage, availableProducts, null)
                 }
 
             }
             StoProductsListPage -> {
                 if (univers != null && shelf != null && family != null) {
-                    val formattedName = StoTrackerUtils.getFormattedRetailPage(univers, shelf)
-                    getTracker().lod(formattedName, StoProductsListPage, availableProducts, null)
+                    val formattedName = StoTrackerUtils.getFormattedRetailPage(univers.trim(), shelf.trim(), family.trim())
+                    stoTracker.lod(formattedName, StoProductsListPage, availableProducts, null)
                 }
             }
             StoSearchPage -> {
                 tagContext.getScreenVariable(TagContext.QUERY_SEARCH_KEY)?.let {
                     val searchResultNumber = tagContext.getScreenVariable(TagContext.SEARCH_RESULTS_NUMBER_KEY)
                     if (it is String && searchResultNumber is Int) {
-                        val formattedKeyWord = StoTrackerUtils.getFormattedRetailSearch(it)
-                        getTracker().lodSearch(formattedKeyWord, searchResultNumber)
+                        val formattedKeyWord = StoTrackerUtils.getFormattedRetailSearch(it.trim())
+                        stoTracker.lodSearch(formattedKeyWord, searchResultNumber)
                     }
                 }
             }
             StoProductPage -> {
                 if (product != null) {
-                    val formattedName = StoTrackerUtils.getFormattedProductLabel(product.label)
-                    getTracker().lodProductPage(formattedName, product.idProduit)
+                    val formattedName = StoTrackerUtils.getFormattedProductLabel(product.label.trim())
+                    stoTracker.lodProductPage(formattedName, product.getProductIdStoTracker())
                 }
 
             }
-            StoCheckoutPage -> getTracker().lodCheckout()
+            StoCheckoutPage -> stoTracker.lodCheckout()
             None -> {
             }
         }
+    }
+
+    fun trackOrderConfirmation(orderId: String) {
+        stoTracker.buy(orderId)
     }
 
     @SuppressLint("CheckResult")
@@ -156,78 +154,5 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         return stoRetrieverInterface.stoGetStoProductById(productId)
     }
 
-}
-
-class StoRetrieverInterfaceImp(private val shoppingCart: ShoppingCart, private val getProductDetailsInteractor: GetProductDetailsInteractor) : StoRetrieverInterface {
-    override fun stoGetBasketProducts(): MutableList<StoProduct> {
-        return shoppingCart.getItems(ITM)
-                .map {
-                    it.product.toStoProduct(quantity = it.quantityIncrementCount)
-                }.toMutableList()
-    }
-
-    @SuppressLint("CheckResult")
-    override fun stoGetStoProductsByIds(productIds: MutableList<String>): MutableList<StoProduct> {
-        var indexBlocking = productIds.size - 1
-        val stoProducts = mutableListOf<StoProduct>()
-        Observable.fromIterable(productIds)
-                .flatMapSingle {
-                    getProductDetailsInteractor.getProductById(it)
-                }
-                .subscribeOn(ItmSchedulers.io())
-                .map { optional ->
-                    optional.get()
-                }
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({ productDetails ->
-                               indexBlocking--
-                               stoProducts.add(productDetails.product.toStoProduct())
-                           }, {
-                               indexBlocking--
-                               stoProducts.add(StoProduct())
-
-                           })
-
-        while (indexBlocking > 0) {
-            Timber.e("is Fetching Products Details")
-        }
-        return stoProducts
-    }
-
-    @SuppressLint("CheckResult")
-    override fun stoGetStoProductById(productId: String): StoProduct? {
-        var stoProduct: StoProduct? = null
-        var blocking = true
-        getProductDetailsInteractor.getProductById(productId)
-                .subscribeOn(ItmSchedulers.io())
-                .map {
-                    it.get()
-                }
-
-                .subscribe({
-                               stoProduct = it.product.toStoProduct()
-                               blocking = false
-
-                           }, {
-                               blocking = false
-                           })
-
-        while (blocking) {
-            Timber.e("is Fetching Product Details")
-        }
-        return stoProduct
-    }
-
-    private fun Product.toStoProduct(quantity: Int? = null): StoProduct {
-        val stoProduct = StoProduct()
-        stoProduct.id = this.idProduit
-        stoProduct.price = this.price
-        stoProduct.name = this.label
-        stoProduct.isAvailable = this.isAvailable && this.isAvailableInStore ?: false
-        quantity?.let {
-            stoProduct.quantity = it
-        }
-        return stoProduct
-    }
 }
 

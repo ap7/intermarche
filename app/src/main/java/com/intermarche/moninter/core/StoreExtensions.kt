@@ -208,8 +208,8 @@ fun Store.computeState(now: Long): Triple<StoreState, TimeSlot, String> {
     } ?: nextOpenTimeSlot(currentTime).let { pair ->
         val slotWording = pair.second
         pair.first?.let {
-            if (slotWording.isEmpty()) return Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, it, slotWording)
-            else return Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, it, slotWording)
+            return if (slotWording == "") Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, it, slotWording)
+            else Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, it, slotWording)
         }
     }
     ?: return Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT), "")

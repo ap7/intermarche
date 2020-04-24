@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
@@ -242,6 +243,7 @@ class StoreExtensionsTest {
 
     @Test
     fun computeStateTest() {
+        LocalFeatureFlipping.init(RuntimeEnvironment.application)
 
         val store = data.domain.store.copy(
                 openingDays = listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00))))

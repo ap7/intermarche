@@ -119,6 +119,9 @@ android {
         buildConfigField "String", "APP_SCHEME", "\"${app_scheme}\""
 
 
+        buildConfigField "String", "QUEUE_CUSTOMER_ID", "\"intermarche\""
+
+
         buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
 
         buildConfigField "String", "TOO_GOOD_TO_GO_BASE_URL", "\"https://share.toogoodtogo.com/store/\""
@@ -179,6 +182,8 @@ android {
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "true"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_dev_site_key}\""
+
+            buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
 
             firebaseAppDistribution {
                 serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
@@ -241,6 +246,8 @@ android {
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher", "snapShotContentSquare": "false"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_live_site_key}\""
+
+            buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
 
             firebaseAppDistribution {
                 serviceCredentialsFile = "$projectDir/intermarche-production-b34b724821e8.json"
@@ -356,7 +363,6 @@ dependencies {
     implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')
 
 }
-
 
 private String generateVersion() {
     String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}";

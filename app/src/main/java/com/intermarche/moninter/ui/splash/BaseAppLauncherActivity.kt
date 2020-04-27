@@ -70,6 +70,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
             } catch (e: IllegalArgumentException) {
                 Timber.e(e, "Invalid deep links")
             } finally {
+                viewModel.deepLink = null
                 finish()
             }
         } ?: let {

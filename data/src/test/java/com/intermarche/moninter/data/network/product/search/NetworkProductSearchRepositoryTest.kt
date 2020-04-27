@@ -8,7 +8,11 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
 
+@RunWith(MockitoJUnitRunner::class)
 class NetworkProductSearchRepositoryTest {
     private lateinit var api: ProductSearchApi
     private lateinit var repository: NetworkProductSearchRepository

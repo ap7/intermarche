@@ -6,7 +6,6 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRespons
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
-import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.toJavaArrayList
@@ -17,6 +16,7 @@ import org.threeten.bp.ZonedDateTime
 import com.intermarche.moninter.data.network.cart.Data as CartData
 
 class MappingTest {
+
 
     private val product = Data().domain.puProduct
     private val cartItem = ShoppingCart.Item(product, 12, product.isSubstitutable,

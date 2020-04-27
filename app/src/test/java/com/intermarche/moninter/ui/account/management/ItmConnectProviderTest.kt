@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management
 
+import android.content.SharedPreferences
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.SyncAccountService
@@ -16,6 +17,7 @@ import org.junit.Assume
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -32,9 +34,11 @@ class ItmConnectProviderTest {
 
     private lateinit var itmConnectProvider: ItmConnectProvider
 
+     val mockPreferences: SharedPreferences = mock()
+
     @Before
     fun before() {
-        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         try {
             mock<AuthorizationService>()
         } catch (e: Exception) {

@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate

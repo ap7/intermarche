@@ -31,7 +31,8 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
                 .map { it.toHomeShops() }
                 .doOnSuccess { homeShopsCache.put(storeId, it) }
                 .onErrorReturn {
-                    (homeShopsCache.get(storeId) ?: HomeShops(emptyList())).apply { failedToRefresh = true }
+                    (homeShopsCache.get(storeId)
+                            ?: HomeShops(emptyList())).apply { failedToRefresh = true }
                 }
     }
 
@@ -80,7 +81,8 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
                 .map { it.toGallery() }
                 .doOnSuccess { galleryCache.put(cacheName, it) }
                 .onErrorResumeNext { t ->
-                    galleryCache.get(cacheName)?.let { cache -> Single.just(cache) } ?: Single.error(t)
+                    galleryCache.get(cacheName)?.let { cache -> Single.just(cache) }
+                            ?: Single.error(t)
                 }
     }
 
@@ -102,8 +104,10 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
         else productApi.shopGalleries(storeId)
                 .map { it.toGalleries() }
                 .doOnSuccess {
-                    it.promoGallery?.let { galleryCache.put(cachePromoName, it) } ?: galleryCache.drop(cachePromoName)
-                    it.homeGallery?.let { galleryCache.put(cacheHomeName, it) } ?: galleryCache.drop(cacheHomeName)
+                    it.promoGallery?.let { galleryCache.put(cachePromoName, it) }
+                            ?: galleryCache.drop(cachePromoName)
+                    it.homeGallery?.let { galleryCache.put(cacheHomeName, it) }
+                            ?: galleryCache.drop(cacheHomeName)
                 }
                 .onErrorResumeNext { t ->
                     val promoCache = galleryCache.get(cachePromoName)

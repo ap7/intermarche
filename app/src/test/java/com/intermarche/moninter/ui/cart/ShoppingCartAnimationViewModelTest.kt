@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -14,6 +15,7 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.robolectric.RobolectricTestRunner
@@ -24,10 +26,12 @@ import org.robolectric.annotation.Config
 @Config(application = TestApplication::class)
 class ShoppingCartAnimationViewModelTest {
 
+    @Mock  var mockPreferences: SharedPreferences = mock()
+
     @Test
     fun should_have_shop_cta_when_animation_has_an_action_with_type_SHOP() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         val listener: ShoppingCartAnimationsListener = mock()
 
         val animation = ShopAnimation(title = "Title",
@@ -62,7 +66,7 @@ class ShoppingCartAnimationViewModelTest {
     @Test
     fun should_have_web_cta_when_animation_has_an_action_with_type_URL() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         val listener: ShoppingCartAnimationsListener = mock()
 
         val animation = ShopAnimation(title = "Title",

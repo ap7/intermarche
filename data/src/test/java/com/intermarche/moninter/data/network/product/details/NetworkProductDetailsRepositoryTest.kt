@@ -26,6 +26,7 @@ class NetworkProductDetailsRepositoryTest {
     @Mock private lateinit var api: ProductSearchApi
     private lateinit var repository: NetworkProductDetailsRepository
 
+
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()

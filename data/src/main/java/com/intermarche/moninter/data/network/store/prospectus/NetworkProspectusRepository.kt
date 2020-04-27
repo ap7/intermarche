@@ -43,7 +43,8 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                 .map { it.toProspectus() }
                 .doOnSuccess { cacheProspectus.put(prospectusId.toString(), it) }
                 .onErrorResumeNext {
-                    cacheProspectus.get(prospectusId.toString())?.let { Single.just(it) } ?: Single.error(it)
+                    cacheProspectus.get(prospectusId.toString())?.let { Single.just(it) }
+                            ?: Single.error(it)
                 }
     }
 

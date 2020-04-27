@@ -3,6 +3,8 @@ package com.intermarche.moninter.data.network.product
 import com.intermarche.moninter.data.network.product.details.toDomain
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -15,6 +17,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import timber.log.Timber
@@ -135,7 +138,8 @@ internal fun ProductJson.BenefitJson.toBenefit() = when (category) {
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction()
     BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit()
     BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount()
-    BENEFIT_CATEGORY_PROSPECTUS -> toProspectusBenefit()
+    BENEFIT_CATEGORY_PROSPECTUS -> if (LocalFeatureFlipping.isCurrentlyBenefitEnabled()) toCurrentlyBenefit() else toProspectusBenefit()
+    BENEFIT_CATEGORY_GOOD_DEAL -> if (LocalFeatureFlipping.isGoodDealBenefitEnabled()) toGOODDEALBenefit() else throw IllegalArgumentException("Benefit type not known $this")
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
@@ -166,6 +170,9 @@ private fun ProductJson.BenefitJson.toBundleDiscount() = BundleDiscount(type = t
 private fun ProductJson.BenefitJson.toProspectusBenefit() = ProspectusBenefit(maxAllowedCount = maxAllowedCount,
                                                                               expirationDate = endDate?.toZonedDateTime())
 
+private fun ProductJson.BenefitJson.toCurrentlyBenefit() = CurrentlyBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime())
+private fun ProductJson.BenefitJson.toGOODDEALBenefit() = GoodDealBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime())
+
 internal fun String.toBenefitType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT
     BENEFIT_TYPE_PERCENTAGE -> BenefitType.PERCENTAGE
@@ -183,6 +190,7 @@ const val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = "RI"
 const val BENEFIT_CATEGORY_LOYALTY = "AC"
 const val BENEFIT_CATEGORY_BUNDLE = "LV"
 const val BENEFIT_CATEGORY_PROSPECTUS = "PROSPECTUS"
+const val BENEFIT_CATEGORY_GOOD_DEAL = "BON_PLAN"
 
 const val BENEFIT_TYPE_PERCENTAGE = "PCT"
 const val BENEFIT_TYPE_AMOUNT = "DEVISE"

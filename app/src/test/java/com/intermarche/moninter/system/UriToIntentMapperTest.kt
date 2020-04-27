@@ -2,6 +2,7 @@ package com.intermarche.moninter.system
 
 import android.app.Activity
 import android.content.Intent
+import android.content.SharedPreferences
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
@@ -22,12 +23,13 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
@@ -51,7 +53,6 @@ import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 
@@ -69,6 +70,7 @@ internal class UriToIntentMapperTest {
     @Mock private lateinit var productCateRepository: ProductCategoryRepository
     @Mock private lateinit var favouriteListsRepository: FavouriteListsRepository
     @Mock private lateinit var userProfile: UserProfile
+    @Mock private lateinit var mockPreferences: SharedPreferences
 
     private val store = Data().domain.store
 
@@ -96,7 +98,7 @@ internal class UriToIntentMapperTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         LocalFeatureFlipping.appFeatures = listOf(Feature(featureId = MARKET_PLACE_FEATURE_ID, featureName = "", isEnabled = true))
         DidomiFeatureFlipping.adjustEnabled = false
         intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock())
@@ -105,7 +107,7 @@ internal class UriToIntentMapperTest {
     @Test
     fun should_dispatch_link_to_home() {
         //given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(homeLink))
         //when
         intentMapper.dispatchIntent(intent)
@@ -117,11 +119,12 @@ internal class UriToIntentMapperTest {
     @Test
     fun should_dispatch_link_to_cart() {
         //given
+        given(mockPreferences.getBoolean(FeatureFlippingIds.MARKET_PLACE_FEATURE_ID, false)).willAnswer { false }
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(cartLink))
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(activity).startActivity(argThat { it.component.className == TwoShoppingCartActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == ShoppingCartActivity::class.java.canonicalName })
     }
 
     @Test
@@ -132,7 +135,7 @@ internal class UriToIntentMapperTest {
         //when
         intentMapper.dispatchIntent(intent)
         //then
-        verify(activity).startActivity(argThat { it.component.className == TwoShoppingCartActivity::class.java.canonicalName })
+        verify(activity).startActivity(argThat { it.component.className == ShoppingCartActivity::class.java.canonicalName })
     }
 
     @Test

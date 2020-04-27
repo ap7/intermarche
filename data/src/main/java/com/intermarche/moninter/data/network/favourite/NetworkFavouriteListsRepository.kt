@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import io.reactivex.Completable
 import io.reactivex.Single
 import timber.log.Timber
@@ -23,7 +24,7 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
         const val FAVOURITE_SHOPPING_LISTS_CACHE_KEY = "FAVOURITE_SHOPPING_LISTS_CACHE_KEY"
     }
 
-    override fun getFavouriteShoppingLists(force:Boolean): Single<List<ShoppingListItem>> {
+    override fun getFavouriteShoppingLists(force: Boolean): Single<List<ShoppingListItem>> {
         val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
         return if (favouriteLists != null && !force) {
@@ -44,7 +45,7 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
                 .flatMap {
                     favouriteListsApi.getShoppingListDetails(rcId = rcId, listId = listId, pdvId = it.id, body = query.toJson(true))
                 }.map { category ->
-                    category.toProductList(withFilter = false).products
+                    category.toProductList(withFilter = false, isCurrentBenefitEnabled = LocalFeatureFlipping.isCurrentlyBenefitEnabled(), isGoodDealEnabled = LocalFeatureFlipping.isGoodDealBenefitEnabled()).products
                 }
     }
 

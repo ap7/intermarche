@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.home
 
 import android.content.Context
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -102,6 +103,7 @@ class HomeViewModelTest {
     @Mock private lateinit var tagContext: TagContext
     @Mock private lateinit var remoteHomeRowRepo: RemoteHomeRowRepo
     @Mock private lateinit var remoteAssetsRepo: RemoteAssetsRepo
+    @Mock private lateinit var mockPrefs: SharedPreferences
 
     @Before
     fun before() {
@@ -247,7 +249,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_pending_orders() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
@@ -288,7 +290,7 @@ class HomeViewModelTest {
     @Test
     fun should_retry_pending_orders() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))

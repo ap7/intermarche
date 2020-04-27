@@ -2,6 +2,7 @@ package com.intermarche.moninter.app
 
 import android.app.Activity
 import android.app.Application.ActivityLifecycleCallbacks
+import android.content.Context
 import android.content.Intent
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
@@ -46,6 +47,7 @@ import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
@@ -85,7 +87,7 @@ class MonInterApplication : BuildTypeApplication() {
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
-        LocalFeatureFlipping.init(this)
+        LocalFeatureFlipping.init(getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE))
 
 
         try {

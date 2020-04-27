@@ -1,38 +1,40 @@
 package com.intermarche.moninter.tools.featureflipping
 
-import android.app.Application
-import android.content.Context
 import android.content.SharedPreferences
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.CRITEO_FLAGSHIP_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.DATA_DOME_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.DATA_DOME_USER_AGENT_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.DIDOMI_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.EXCEPTIONAL_DATES_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.FID_ORDER_DATE_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.HOME_EDITO_REMOTE_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.HOME_HEADER_REMOTE_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.ITM_MIGRATION_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.JACKPOT_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.LS_CARD_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.LUCKY_CART_GAME_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.MAX_ORDER_REACHED_ONLINE_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.MESSENGER_SAV_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.NOTIFICATION_CENTER_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.QUEUE_IT_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.RATING_POPUP_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.TGTG_REMOTE_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.TOO_GOOD_TO_GO_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.UNAVAILABLE_SLOT_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.FeatureFlippingIds.ZOOM_IMAGE_PRODUCT_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CRITEO_FLAGSHIP_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DATA_DOME_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DATA_DOME_USER_AGENT_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DIDOMI_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.EXCEPTIONAL_DATES_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.FID_ORDER_DATE_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.GOOD_DEAL_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.HOME_EDITO_REMOTE_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.HOME_HEADER_REMOTE_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.ITM_MIGRATION_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.JACKPOT_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.LS_CARD_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.LUCKY_CART_GAME_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MAX_ORDER_REACHED_ONLINE_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MESSENGER_SAV_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NOTIFICATION_CENTER_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_IT_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.RATING_POPUP_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TGTG_REMOTE_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TOO_GOOD_TO_GO_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.UNAVAILABLE_SLOT_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.ZOOM_IMAGE_PRODUCT_FEATURE_ID
 
 object LocalFeatureFlipping : FeatureFlipping {
+
 
     private lateinit var sharedPreferences: SharedPreferences
     var appFeatures: List<com.intermarche.moninter.domain.featureflipping.Feature> = emptyList()
 
-    fun init(application: Application) {
-        sharedPreferences = application.getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE)
+    fun init(sharedPreferences: SharedPreferences) {
+        this.sharedPreferences = sharedPreferences
     }
 
     fun initAppFeaturesList(features: List<com.intermarche.moninter.domain.featureflipping.Feature>) {
@@ -69,6 +71,8 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isMaxOnlinePaymentEnabled() = isFeatureActivated(MAX_ORDER_REACHED_ONLINE_FEATURE_ID)
     fun isFeatureMessengerEnabled() = isFeatureActivated(MESSENGER_SAV_FEATURE_ID)
     fun isQueueItEnabled() = isFeatureActivated(QUEUE_IT_FEATURE_ID)
+    fun isCurrentlyBenefitEnabled() = isFeatureActivated(CURRENTLY_BENEFIT_FEATURE_ID)
+    fun isGoodDealBenefitEnabled() = isFeatureActivated(GOOD_DEAL_FEATURE_ID)
     fun isExceptionalDatesEnabled() = isFeatureActivated(EXCEPTIONAL_DATES_ID)
 }
 

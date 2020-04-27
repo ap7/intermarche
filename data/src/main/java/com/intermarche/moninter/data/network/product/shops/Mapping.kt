@@ -26,24 +26,25 @@ fun ShopLightJson.toHomeShop() = HomeShop(shopId = shopId,
                                           description = if (description.isNullOrBlank()) null else description,
                                           images = ShopImages(imageUrls?.shopMain, imageUrls?.shopHeader))
 
-fun ShopJson.toShop(imageUrl: String?) = Shop(shopId = shopId,
-                                              title = title,
-                                              imageUrl = imageUrl,
-                                              categories = categories.map { it.toCategory() },
-                                              defaultCategoryProducts = defaultCategoryProducts.toShopProducts(),
-                                              images = ShopImg(imageUrls?.shopMain, imageUrls?.shopHeader))
+fun ShopJson.toShop(imageUrl: String?, isCurrentBenefitEnabled: Boolean = false, isGoodDealEnabled: Boolean = false) = Shop(shopId = shopId,
+                                                                                                                            title = title,
+                                                                                                                            imageUrl = imageUrl,
+                                                                                                                            categories = categories.map { it.toCategory() },
+                                                                                                                            defaultCategoryProducts = defaultCategoryProducts.toShopProducts(isCurrentBenefitEnabled = isCurrentBenefitEnabled, isGoodDealEnabled = isGoodDealEnabled),
+                                                                                                                            images = ShopImg(imageUrls?.shopMain, imageUrls?.shopHeader))
 
 
 fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title, productsCount = productsCount)
 
-fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int = 0, currentPage: Int = 0, withFilter: Boolean = true) =
+fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int = 0, currentPage: Int = 0, withFilter: Boolean = false, isCurrentBenefitEnabled: Boolean = false,isGoodDealEnabled: Boolean=false) =
         ProductList(totalCount = metadata?.totalProductCount ?: newTotalCountProduct,
                     lastPageIndex = metadata?.currentPage ?: currentPage,
                     totalPageCount = metadata?.totalPages ?: 1,
-                    products = products?.toShopProducts(withFilter) ?: emptyList(),
+                    products = products?.toShopProducts(withFilter, isCurrentBenefitEnabled, isGoodDealEnabled = isGoodDealEnabled)
+                            ?: emptyList(),
                     filters = filters?.map { it.toFilter() } ?: emptyList())
 
-private fun List<ProductJson>.toShopProducts(withFilter: Boolean = true): List<Product> {
+private fun List<ProductJson>.toShopProducts(withFilter: Boolean = true, isCurrentBenefitEnabled: Boolean, isGoodDealEnabled: Boolean): List<Product> {
     return if (withFilter) {
         asSequence()
                 .map { it.toProduct() }

@@ -135,8 +135,7 @@ class CheckoutViewModelTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        given(application.getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE)).willReturn(mockPrefs)
-        LocalFeatureFlipping.init(application)
+        LocalFeatureFlipping.init(mockPrefs)
         given(userProfile.getAccount()).willAnswer { userAccount }
         given(userAccount.cellPhone).willReturn(null)
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
@@ -381,7 +380,7 @@ class CheckoutViewModelTest {
         given(deliveryMethod.paymentsList).willAnswer { listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(60.0)) }
         val deliveryMethod2 = mock<DeliveryMethod>()
         given(deliveryMethod2.minAmount).willAnswer { 30.0 }
-        given(deliveryMethod2.paymentsList).willAnswer { listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(40.0),deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL))}
+        given(deliveryMethod2.paymentsList).willAnswer { listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(40.0), deliveryMethodsData.payment.copy(type = PaymentOption.Type.TERMINAL)) }
 
         //when
         val isAvailable1 = deliveryMethod.isAvailable(45.0)
@@ -391,6 +390,7 @@ class CheckoutViewModelTest {
         Truth.assertThat(isAvailable2).isInstanceOf(DeliveryMethodAvailable::class.java)
         //given
     }
+
     @Test
     fun should_delivery_method_be_available_legacy() {
         //given
@@ -720,7 +720,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_observe_placing_order_with_payment() {
         //given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
         given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
 
         val orderPaymentRedirection = OrderPaymentRedirection("url", shoppingCart.getItems().toList(), shoppingCart.cartId)

@@ -5,6 +5,6 @@ import android.graphics.Color
 import android.text.Spanned
 
 data class UiBenefit(val backgroundTint: Int,
-                     val leftText: Spanned,
+                     val leftText: Spanned?,
                      val rightText: Spanned,
                      val leftTextWidth: Int)

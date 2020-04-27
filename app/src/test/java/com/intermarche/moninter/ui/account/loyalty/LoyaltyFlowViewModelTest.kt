@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 
+import android.content.SharedPreferences
 import com.google.android.gms.vision.barcode.Barcode
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
@@ -77,13 +78,15 @@ class LoyaltyFlowViewModelTest {
     private lateinit var verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase
     private lateinit var form: FullFormModel
     private lateinit var loyaltyRepository: LoyaltyRepository
+    @Mock private lateinit var mockPreferences: SharedPreferences
+
 
     private val account = onlineAccount
 
     @Before
     fun before() {
         ItmSchedulers.initForTests()
-        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         barcodeViewModel = BarCodeViewModeSearch(barcodeEmitter, mock())
         verifyLoyaltyCardUseCase = mock()

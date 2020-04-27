@@ -129,7 +129,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                    }
                                }
                            }, {
-                               Timber.e(it)
+                               Timber.i(it)
                            })
     }
 

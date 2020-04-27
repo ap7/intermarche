@@ -4,6 +4,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.ProspectusBenefit
@@ -41,6 +43,10 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
                                       leftText = resources.getString(R.string.benefit_prospectus_text_left).toHtmlSpanned(),
                                       rightText = resources.getString(R.string.benefit_prospectus_text_right).toHtmlSpanned(),
                                       leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_prospectus))
+    is CurrentlyBenefit, is GoodDealBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_currently),
+                                                         leftText = null,
+                                                         rightText = resources.getString(R.string.benefit_currently_text_right).toHtmlSpanned(),
+                                                         leftTextWidth = 0)
     else -> throw IllegalArgumentException("Unknown benefit $this")
 }
 

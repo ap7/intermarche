@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.home
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -7,9 +8,12 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.order.Data
+import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.Mockito
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -18,12 +22,13 @@ import java.util.Locale
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
 class UiPendingOrderTest {
+    val mockPrefs: SharedPreferences = mock()
 
     private val androidResources = AndroidResources(RuntimeEnvironment.application)
 
     @Before
     fun setUp() {
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
     }
 
     private val data = Data()

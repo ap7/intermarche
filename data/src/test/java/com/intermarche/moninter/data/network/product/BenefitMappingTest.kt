@@ -1,16 +1,25 @@
 package com.intermarche.moninter.data.network.product
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.utils.given
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
 
+@RunWith(MockitoJUnitRunner::class)
 class BenefitMappingTest {
 
     private lateinit var data: Data
-
+    @Mock private lateinit var mockPreferences: SharedPreferences
     @Before
     fun before() {
         data = Data()
+        LocalFeatureFlipping.init(mockPreferences)
     }
 
     @Test
@@ -55,7 +64,17 @@ class BenefitMappingTest {
 
     @Test
     fun should_map_prospectus_benefit() {
+        given(mockPreferences.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { true }
+        Truth.assertThat(data.json.prospectusBenefit.toBenefit()).isEqualTo(data.domain.currentlyBenefit)
+        given(mockPreferences.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { false }
+
         Truth.assertThat(data.json.prospectusBenefit.toBenefit()).isEqualTo(data.domain.prospectusBenefit)
+    }
+
+    @Test
+    fun should_map_good_deal_benefit() {
+        given(mockPreferences.getBoolean(FeatureFlippingIds.GOOD_DEAL_FEATURE_ID, false)).willAnswer { true }
+        Truth.assertThat(data.json.goodDealBenefit.toBenefit()).isEqualTo(data.domain.goodDealBenefit)
     }
 
     @Test(expected = Exception::class)

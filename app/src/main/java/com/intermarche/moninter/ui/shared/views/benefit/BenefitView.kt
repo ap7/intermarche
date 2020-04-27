@@ -2,7 +2,10 @@ package com.intermarche.moninter.ui.shared.views.benefit
 
 import android.content.Context
 import android.os.Build
+import android.os.Build.VERSION
+import android.os.Build.VERSION_CODES
 import android.util.AttributeSet
+import android.view.ViewGroup.LayoutParams
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
@@ -13,6 +16,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.utils.toColorStateList
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
 import java.util.Locale
 
 open class BenefitView : LinearLayout {
@@ -23,18 +27,44 @@ open class BenefitView : LinearLayout {
 
     private val leftView by bindView<TextView>(R.id.benefit_left)
     private val rightView by bindView<TextView>(R.id.benefit_right)
-
-    fun bindBenefit(benefit: UiBenefit) {
+    private fun bindBenefitBackground(benefit: UiBenefit) {
         if (Build.VERSION.SDK_INT > 21) {
             backgroundTintList = benefit.backgroundTint.toColorStateList()
         } else {
             setBackgroundColor(benefit.backgroundTint)
         }
-        leftView.apply {
-            text = benefit.leftText
-            layoutParams = layoutParams.apply { width = benefit.leftTextWidth }
+    }
+
+    open fun bindBenefit(benefit: UiBenefit) {
+        bindBenefitBackground(benefit)
+        if (benefit.leftText == null) {
+            leftView.go()
+            updateWidth()
+            changeStyleRightView()
+        } else {
+            leftView.apply {
+                text = benefit.leftText
+                layoutParams = layoutParams.apply { width = benefit.leftTextWidth }
+            }
         }
         rightView.text = benefit.rightText
+    }
+
+    private fun updateWidth() {
+        val updateLayoutParams = this.layoutParams
+        updateLayoutParams.width = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+        this.layoutParams = updateLayoutParams
+        requestLayout()
+    }
+
+    private fun changeStyleRightView() {
+        if (VERSION.SDK_INT >= VERSION_CODES.M) {
+            rightView.setTextAppearance(R.style.AppTheme_Benefit_Text_OneText)
+        } else {
+
+            rightView.setTextAppearance(rightView.context, R.style.AppTheme_Benefit_Text_OneText)
+        }
+
     }
 }
 

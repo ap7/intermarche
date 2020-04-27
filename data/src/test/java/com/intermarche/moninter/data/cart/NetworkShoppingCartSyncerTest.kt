@@ -37,17 +37,14 @@ import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import org.apache.maven.artifact.ant.shaded.cli.Commandline.Argument
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentCaptor
-import org.mockito.ArgumentMatcher
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.Mockito.atMost
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
@@ -67,6 +64,7 @@ class NetworkShoppingCartSyncerTest {
     private lateinit var onlinePreferences: OnlinePreferences
     @Mock
     private lateinit var storesManager: UserStoresManager
+
     private val listCatalog = listOf("MKP", "PDV")
     private val productData = Data().domain
     private val shoppingCartData = CartData()
@@ -84,6 +82,7 @@ class NetworkShoppingCartSyncerTest {
         given(networkInfoStream.observeNetworkInfo()).willReturn(networkState.map { NetworkInfo(it) })
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         syncer.initialize()
+
     }
 
     @After
@@ -446,7 +445,7 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         verify(shoppingCartAPI).synchronize(any(), any(), any(), eq(listCatalog))
-        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(),ArgumentMatchers.isNull())
+        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -466,7 +465,7 @@ class NetworkShoppingCartSyncerTest {
 
         // Then
         verify(shoppingCartAPI).synchronize(any(), any(), any(), eq(listCatalog))
-        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(),ArgumentMatchers.isNull())
+        verify(shoppingCartRepository).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
     }
 
     @Test
@@ -507,7 +506,7 @@ class NetworkShoppingCartSyncerTest {
         inOrder(shoppingCartAPI, shoppingCartRepository) {
             verify(shoppingCartAPI).clear(eq("accountId"))
             verify(shoppingCartAPI).synchronize(eq(store.id), any(), captor.kapture(), eq(listCatalog))
-            verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>(), any(),ArgumentMatchers.isNull())// Check that ALL events are validated, and not only events that were effectively sent for synchro
+            verify(shoppingCartRepository).setSnapshotAfterSync(eq(events), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())// Check that ALL events are validated, and not only events that were effectively sent for synchro
         }
         assertThat(captor.value.events).hasSize(1)
         assertThat(captor.value.shoppingCart).isNull()
@@ -520,7 +519,7 @@ class NetworkShoppingCartSyncerTest {
     fun should_send_an_event_without_quantity_when_it_is_substitution() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
-         given(shoppingCartRepository.getElementsForSync(true)).willReturn(Single.just(
+        given(shoppingCartRepository.getElementsForSync(true)).willReturn(Single.just(
                 ElementsForSync(
                         snapshot = null,
                         events = listOf(CartEvent(0, "productId", "privateData", 1, false, false, now(), SUBSTITUTION, comment = ""))
@@ -565,7 +564,7 @@ class NetworkShoppingCartSyncerTest {
         // Then
         inOrder(shoppingCartRepository, shoppingCartAPI) {
             verify(shoppingCartAPI, once()).synchronize(eq(store.id), any(), argThat { it.events.size == 2 }, eq(listCatalog))
-            verify(shoppingCartRepository, once()).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(),ArgumentMatchers.isNull())
+            verify(shoppingCartRepository, once()).setSnapshotAfterSync(any(), any<FilledSynchronizedItems>(), any(), ArgumentMatchers.isNull())
             verify(shoppingCartAPI, never()).clear(any())
         }
     }

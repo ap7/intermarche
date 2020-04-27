@@ -3,6 +3,8 @@ package com.intermarche.moninter.data.network.product
 import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -29,6 +31,7 @@ class Data {
         val amountBundleDiscount = ProductJson.BenefitJson("LV", "DEVISE", 1.0, 1.0, expirationDate, 3, 12)
         val unitBundleDiscount = ProductJson.BenefitJson("LV", "UNITE", 1.0, 2.5, expirationDate, 3, 12)
         val prospectusBenefit = ProductJson.BenefitJson("PROSPECTUS", "", 0.0, 0.0, expirationDate, null, 4)
+        val goodDealBenefit = ProductJson.BenefitJson("BON_PLAN", "", 0.0, 0.0, expirationDate, null, 4)
 
         val qualityPictogram = ProductJson.PictogramJson(10946, 6, "Qualité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png", 1, "100% Lait Français")
         val pictogram = ProductJson.PictogramJson(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
@@ -75,6 +78,8 @@ class Data {
         val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 1.0, 1.0, 3, 4, expirationDate)
         val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 4, expirationDate)
         val prospectusBenefit = ProspectusBenefit(4, expirationDate)
+        val currentlyBenefit = CurrentlyBenefit(4, expirationDate)
+        val goodDealBenefit = GoodDealBenefit(4, expirationDate)
 
         val qualityPictogram = Product.Pictogram(10946, 6, "Qualité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png", 1, "100% Lait Français")
         val pictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
@@ -174,7 +175,7 @@ class Data {
                 conditioning = "Avec plein de déchets plastique",
                 thumbnailUrl = "http://thumb.url",
                 zoomImageUrl = "http://zoom.url",
-                advantage = ProspectusBenefit(null, "2018-12-16T23:55:17+01:00".toZonedDateTime()),
+                advantage = CurrentlyBenefit(null, "2018-12-16T23:55:17+01:00".toZonedDateTime()),
                 mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni)."
         )
 

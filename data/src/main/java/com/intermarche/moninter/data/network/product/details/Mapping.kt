@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo

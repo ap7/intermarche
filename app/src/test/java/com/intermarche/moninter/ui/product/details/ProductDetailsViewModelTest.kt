@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.details
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
@@ -54,6 +55,7 @@ class ProductDetailsViewModelTest {
     private val productDetails = Data.Domain().productDetails
 
     private val mockCartObservable = BehaviorSubject.create<Collection<Item>>()
+    @Mock private lateinit var mockPrefs: SharedPreferences
 
     @Before
     fun setUp() {
@@ -205,7 +207,7 @@ class ProductDetailsViewModelTest {
     @Test
     fun should_product_have_important_picto() {
         //given
-        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
@@ -219,7 +221,7 @@ class ProductDetailsViewModelTest {
     @Test
     fun should_not_have_collector() {
         //given
-        LocalFeatureFlipping.init(application = RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
         val product = product.copy(collector = null)
         val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock())
         viewModel.initViewModel()

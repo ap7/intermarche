@@ -50,6 +50,25 @@ data class ProspectusBenefit(private val maxAllowedCount: Int?,
         get() = maxAllowedCount
 }
 
+// EN CE MOMENT
+@Parcelize
+data class CurrentlyBenefit(private val maxAllowedCount: Int?,
+                            override val expirationDate: ZonedDateTime?,
+                            override val flashSale: FlashSale? = null) : Benefit {
+
+    override val maxAllowedProductCount: Int?
+        get() = maxAllowedCount
+}
+
+@Parcelize
+data class GoodDealBenefit(private val maxAllowedCount: Int?,
+                           override val expirationDate: ZonedDateTime?,
+                           override val flashSale: FlashSale? = null) : Benefit {
+
+    override val maxAllowedProductCount: Int?
+        get() = maxAllowedCount
+}
+
 // Réduction Immédiate
 @Parcelize
 data class ImmediateReduction(val type: BenefitType,

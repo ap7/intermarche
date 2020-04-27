@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.search
 
 import android.accounts.NetworkErrorException
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -37,6 +38,8 @@ class ProductSearchAutocompleteViewModelTest {
     @Mock private lateinit var productSearchRepository: ProductSearchRepository
     @Mock private lateinit var storesManager: UserStoresManager
     private lateinit var viewModel: ProductSearchAutocompleteViewModel
+    @Mock lateinit var mockPrefs: SharedPreferences
+
 
     @Before
     fun setUp() {
@@ -62,7 +65,7 @@ class ProductSearchAutocompleteViewModelTest {
     fun should_get_suggestion_list_when_more_than_2_chars() {
         // Given
         val terms = "poi"
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(id = "storeId"))))
         given(productSearchRepository.autocomplete(eq("storeId"), eq("poi"))).willReturn(Single.just(listOf("poisson", "pois", "point")))
         viewModel.init()
@@ -88,7 +91,7 @@ class ProductSearchAutocompleteViewModelTest {
     @Test
     fun should_invoke_service_only_once_when_terms_are_typed_fast() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(id = "storeId"))))
         given(productSearchRepository.autocomplete(eq("storeId"), eq("poisson frais"))).willReturn(Single.just(listOf("poisson frais", "sushi")))
         viewModel.init()
@@ -117,7 +120,7 @@ class ProductSearchAutocompleteViewModelTest {
     @Test
     fun should_not_search_on_WS_but_return_empty_list_when_store_is_absent_for_any_reason() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StoreStatusUnknown(RuntimeException("Test error"))))
         viewModel.init()
 
@@ -135,7 +138,7 @@ class ProductSearchAutocompleteViewModelTest {
     @Test
     fun should_not_crash_and_not_break_feature_when_an_unexpected_error_happens() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPrefs)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
         given(productSearchRepository.autocomplete(any(), eq("Oups"))).willReturn(
                 Single.error(NetworkErrorException("Test error"))

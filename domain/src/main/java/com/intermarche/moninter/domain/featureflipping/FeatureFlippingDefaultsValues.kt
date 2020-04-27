@@ -1,4 +1,4 @@
-package com.intermarche.moninter.tools.featureflipping
+package com.intermarche.moninter.domain.featureflipping
 
 
 object FeatureFlippingIds {
@@ -24,4 +24,6 @@ object FeatureFlippingIds {
     const val MESSENGER_SAV_FEATURE_ID = "chatbot"
     const val QUEUE_IT_FEATURE_ID = "queueit"
     const val EXCEPTIONAL_DATES_ID = "exceptional_dates"
+    const val CURRENTLY_BENEFIT_FEATURE_ID = "en_ce_moment"
+    const val GOOD_DEAL_FEATURE_ID = "bon_plan"
 }

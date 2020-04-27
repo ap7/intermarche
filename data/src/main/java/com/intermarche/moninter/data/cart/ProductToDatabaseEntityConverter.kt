@@ -3,17 +3,18 @@ package com.intermarche.moninter.data.cart
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.cart.BenefitCategoryEntity.BUNDLE_DISCOUNT
+import com.intermarche.moninter.data.cart.BenefitCategoryEntity.GOOD_DEAL
 import com.intermarche.moninter.data.cart.BenefitCategoryEntity.IMMEDIATE_REDUCTION
 import com.intermarche.moninter.data.cart.BenefitCategoryEntity.LOYALTY_CARD_BENEFIT
 import com.intermarche.moninter.data.cart.BenefitCategoryEntity.PROSPECTUS_BENEFIT
 import com.intermarche.moninter.data.cart.BenefitTypeEntity.AMOUNT
-import com.intermarche.moninter.data.network.cart.Catalogue
-import com.intermarche.moninter.data.network.product.CatalogProduct
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.BundleDiscount.Type
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.Delivery
+import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -24,20 +25,21 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import org.threeten.bp.ZonedDateTime
 
 class ProductToDatabaseEntityConverter(private val gson: Gson) {
     fun toJson(product: Product): String = gson.toJson(product.asEntity())
 
-    fun fromJson(productJson: String): Product = gson.fromJson(productJson, ProductEntity::class.java).asDomain()
+    fun fromJson(productJson: String): Product = gson.fromJson(productJson, ProductEntity::class.java).asDomain(LocalFeatureFlipping.isCurrentlyBenefitEnabled())
 }
 
-private fun ProductEntity.asDomain() = Product(
+private fun ProductEntity.asDomain(isCurrentBenefitEnabled: Boolean = false) = Product(
         idProduit = ean13,
         idProduitNtf = idProductNtf,
         privateData = privateData,
         type = type,
-        benefits = benefits.map { it.fromBenefitEntity() },
+        benefits = benefits.map { it.fromBenefitEntity(isCurrentBenefitEnabled) },
         brand = brand,
         collector = collector?.fromCollectorEntity(),
         conditioning = conditioning,
@@ -61,7 +63,7 @@ private fun ProductEntity.asDomain() = Product(
         volume = volume,
         productOrigin = productOrigin,
         offers = offers,
-        isMarketPlace = marketPlace!=null,
+        isMarketPlace = marketPlace != null,
         marketPlace = marketPlace?.asDomaine()
 )
 
@@ -94,42 +96,48 @@ private fun Product.asEntity() = ProductEntity(
         volume = volume,
         productOrigin = productOrigin,
         offers = offers,
-        catalog = if (marketPlace!=null) "MKP" else "PDV",
+        catalog = if (marketPlace != null) "MKP" else "PDV",
         marketPlace = marketPlace?.asEntity()
 
 )
-data class SimilarOfferEntity (val bestOffer: Boolean,
-                               val delivery: Delivery?,
-                               val offerId: String?,
-                               val price: Double,
-                               val amount:Double?,
-                               val state: String?,
-                               val seller: Vendeur?,
-                               val prixBarre: Double?,
-                               val quantity: Int = 0,
-                               val stock: Int?,
-                               val benefits: List<BenefitEntity>?)
-data class ProductMarketPlaceEntity( val delivery: Delivery?,
-                                     val offerId: String?,
-                                     val offers: List<SimilarOfferEntity>?,
-                                     val state: String?,
-                                     val benefits: List<BenefitEntity>?,
-                                     val seller: Vendeur?)
 
-fun SimilarOffer.asEntity():SimilarOfferEntity{
-    return SimilarOfferEntity(bestOffer,delivery,offerId,price,amount,state,seller,prixBarre,quantity,stock,benefits?.map { it.toBenefitEntity() })
+data class SimilarOfferEntity(val bestOffer: Boolean,
+                              val delivery: Delivery?,
+                              val offerId: String?,
+                              val price: Double,
+                              val amount: Double?,
+                              val state: String?,
+                              val seller: Vendeur?,
+                              val prixBarre: Double?,
+                              val quantity: Int = 0,
+                              val stock: Int?,
+                              val benefits: List<BenefitEntity>?)
+
+data class ProductMarketPlaceEntity(val delivery: Delivery?,
+                                    val offerId: String?,
+                                    val offers: List<SimilarOfferEntity>?,
+                                    val state: String?,
+                                    val benefits: List<BenefitEntity>?,
+                                    val seller: Vendeur?)
+
+fun SimilarOffer.asEntity(): SimilarOfferEntity {
+    return SimilarOfferEntity(bestOffer, delivery, offerId, price, amount, state, seller, prixBarre, quantity, stock, benefits?.map { it.toBenefitEntity() })
 }
-fun ProductMarketPlace.asEntity():ProductMarketPlaceEntity{
-    return ProductMarketPlaceEntity(delivery, offerId, offers=offers?.map { it.asEntity() }, seller = seller,state = state,benefits = benefits?.map { it.toBenefitEntity() })
+
+fun ProductMarketPlace.asEntity(): ProductMarketPlaceEntity {
+    return ProductMarketPlaceEntity(delivery, offerId, offers = offers?.map { it.asEntity() }, seller = seller, state = state, benefits = benefits?.map { it.toBenefitEntity() })
 }
-fun SimilarOfferEntity.asDomaine():SimilarOffer{
-    return SimilarOffer(bestOffer,delivery,offerId,price,amount,state,seller,prixBarre,quantity,stock,benefits?.map { it.fromBenefitEntity() })
+
+fun SimilarOfferEntity.asDomaine(): SimilarOffer {
+    return SimilarOffer(bestOffer, delivery, offerId, price, amount, state, seller, prixBarre, quantity, stock, benefits?.map { it.fromBenefitEntity() })
 
 }
-fun ProductMarketPlaceEntity.asDomaine ():ProductMarketPlace{
-    return ProductMarketPlace(delivery, offerId, offers=offers?.map { it.asDomaine() }, seller = seller,state = state,benefits = benefits?.map { it.fromBenefitEntity() })
+
+fun ProductMarketPlaceEntity.asDomaine(): ProductMarketPlace {
+    return ProductMarketPlace(delivery, offerId, offers = offers?.map { it.asDomaine() }, seller = seller, state = state, benefits = benefits?.map { it.fromBenefitEntity() })
 
 }
+
 private fun Pictogram.toPictogramEntity() = PictogramEntity(
         id = id,
         imageUrl = imageUrl,
@@ -163,12 +171,16 @@ private fun CollectorEntity.fromCollectorEntity() = Collector(
 
 private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
 
-    is ProspectusBenefit -> BenefitEntity(
+    is ProspectusBenefit, is CurrentlyBenefit -> BenefitEntity(
             category = PROSPECTUS_BENEFIT,
             maxAllowedProductCount = this.maxAllowedProductCount,
             expirationDate = expirationDate
     )
-
+    is GoodDealBenefit -> BenefitEntity(
+            category = GOOD_DEAL,
+            maxAllowedProductCount = this.maxAllowedProductCount,
+            expirationDate = expirationDate
+    )
     is LoyaltyCardBenefit -> BenefitEntity(
             category = LOYALTY_CARD_BENEFIT,
             type = type.toEntity(),
@@ -196,14 +208,17 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
             value = value
     )
 
+
     else -> throw IllegalStateException("Unmapped benefit class")
 }
 
-private fun BenefitEntity.fromBenefitEntity(): Benefit = when (this.category) {
-    PROSPECTUS_BENEFIT -> ProspectusBenefit(maxAllowedProductCount, expirationDate)
+private fun BenefitEntity.fromBenefitEntity(isCurrentBenefitEnabled: Boolean = false): Benefit = when (this.category) {
+    PROSPECTUS_BENEFIT -> if (isCurrentBenefitEnabled) CurrentlyBenefit(maxAllowedProductCount, expirationDate) else ProspectusBenefit(maxAllowedProductCount, expirationDate)
     LOYALTY_CARD_BENEFIT -> LoyaltyCardBenefit(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate)
     IMMEDIATE_REDUCTION -> ImmediateReduction(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate)
     BUNDLE_DISCOUNT -> BundleDiscount(type.toBundleDomain(), value, amount, bundleSize, maxAllowedProductCount, expirationDate)
+    GOOD_DEAL -> GoodDealBenefit(maxAllowedProductCount, expirationDate)
+
 }
 
 private fun BenefitType.toEntity(): BenefitTypeEntity = when (this) {
@@ -233,7 +248,7 @@ private fun Type.toEntity(): BenefitTypeEntity = when (this) {
 
 data class ProductEntity(
         @SerializedName("idProduit") val ean13: String,
-        @SerializedName("identifier") val idProductNtf:String?,
+        @SerializedName("identifier") val idProductNtf: String?,
         @SerializedName("brand") val brand: String?,
         @SerializedName("label") val label: String,
         @SerializedName("conditioning") val conditioning: String?,
@@ -260,7 +275,7 @@ data class ProductEntity(
         @SerializedName("collector") val collector: CollectorEntity?,
         @SerializedName("productOrigin") val productOrigin: String?,
         @SerializedName("offers") val offers: List<SimilarOffer>? = emptyList(),
-        @SerializedName("catalog") val catalog : String,
+        @SerializedName("catalog") val catalog: String,
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceEntity?)
 
 data class CollectorEntity(
@@ -292,7 +307,8 @@ enum class BenefitCategoryEntity {
     PROSPECTUS_BENEFIT,
     LOYALTY_CARD_BENEFIT,
     IMMEDIATE_REDUCTION,
-    BUNDLE_DISCOUNT
+    BUNDLE_DISCOUNT,
+    GOOD_DEAL
 }
 
 enum class BenefitTypeEntity {

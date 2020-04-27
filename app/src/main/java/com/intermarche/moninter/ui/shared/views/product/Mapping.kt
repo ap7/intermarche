@@ -14,7 +14,9 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.Delivery
+import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -99,6 +101,17 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
         resources.getString(R.string.benefit_prospectus_description,
                             DateFormatter.format(it))
     } ?: ""
+    is CurrentlyBenefit -> {
+        expirationDate?.let {
+            resources.getString(R.string.benefit_prospectus_description,
+                                DateFormatter.format(it))
+        } ?: ""
+    }
+    is GoodDealBenefit -> {
+        expirationDate?.let {
+            resources.getString(R.string.benefit_immediate_reduction_amount_description)
+        } ?: ""
+    }
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
 }
 

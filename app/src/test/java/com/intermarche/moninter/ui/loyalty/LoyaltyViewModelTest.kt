@@ -64,7 +64,7 @@ class LoyaltyViewModelTest {
     @Mock lateinit var localPreferences: LocalPreferences
     @Mock lateinit var userSession: UserSession
     @Mock lateinit var mockPrefs: SharedPreferences
-    @Mock lateinit var application: MonInterApplication
+
     lateinit var viewModel: LoyaltyViewModel
 
     @Before
@@ -73,8 +73,7 @@ class LoyaltyViewModelTest {
         ItmSchedulers.initForTests()
         Locale.setDefault(Locale.FRANCE)
         val account = mock<Account>()
-        given(application.getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE)).willReturn(mockPrefs)
-        LocalFeatureFlipping.init(application)
+        LocalFeatureFlipping.init(mockPrefs)
         given(userProfile.getAccount()).willReturn(account)
         given(storeRepository.getStoreDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
         given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
@@ -134,7 +133,7 @@ class LoyaltyViewModelTest {
                                               balance = 5010)
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount)
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(),any(), any(now), any(), eq(false))).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any(now), any(), eq(false))).willReturn(Single.just(loyaltyState))
         given(userSession.isSignedIn()).willReturn(true)
         viewModel.refresh()
 
@@ -288,6 +287,7 @@ class LoyaltyViewModelTest {
 
         verifyNoMoreInteractions(listener)
     }
+
     @Test
     fun should_have_a_storeSummary_when_loyaltyStore_exists() {
         // Given

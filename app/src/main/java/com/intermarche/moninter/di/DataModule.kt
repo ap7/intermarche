@@ -586,7 +586,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender, tagContext)
+    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender)
 
 
     @Provides

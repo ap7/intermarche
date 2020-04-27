@@ -258,11 +258,9 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendShoppingCartDisplay(cartType: CartType) {
-        withBatch { tagShoppingCartView(cartType) }
     }
 
     fun sendAddToCartFromProductDetails(product: Product) {
-        withBatch { addToCartFromProductDetails(product) }
     }
 
     /**
@@ -281,45 +279,32 @@ class TagManager(private val tagLooper: TagLooper,
                                    shelfName: String,
                                    familyName: String) {
         withBatch {
-            addToCartFromUniverse(universeName, shelfName, familyName, product)
         }
     }
 
     fun sendAddToCartFromSearch(product: Product) {
-        withBatch {
-            addToCartFromSearch(product)
-        }
+
     }
 
     fun sendAddToCartFromShop(product: Product) {
-        withBatch {
-            addToCartFromShop(product)
-        }
+
     }
 
 
     fun sendAddToCartFromShoppingList(product: Product) {
-        withBatch {
-            addToCartFromShoppingList(product.label, product.brand)
-        }
+
     }
 
     fun sendShoppingListViewDisplayTag() {
-        withBatch {
-            tagShoppingListView()
-        }
+
     }
 
     fun sendMarkerPlaceTunnelDisplayTag() {
-        withBatch {
-            marketPlaceTunnelView()
-        }
+
     }
 
     fun sendSuccessMarketPlaceRecapDisplayTag() {
-        withBatch {
-            recapMkpView()
-        }
+
     }
 
     fun sendUsedQuantityPicker() {
@@ -392,7 +377,6 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendSignupSuccessFromCheckout() = withBatch { signupSuccessFromCheckout() }
 
     fun sendAddToCartFromFavourites(product: Product) {
-        withBatch { addToCartFromFavourites(product) }
     }
 
     fun sendFilterTypesUsage(usedTypes: Set<Filter>) {

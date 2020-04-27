@@ -22,7 +22,7 @@ class OrdersListSavActivity : NavigableActivity(R.layout.orders_list_activity, T
 
     companion object {
         private const val EXTRA_SAV_THEME = "sav_theme"
-        const val REQUEST_SEND_SAV_COMMEND = 1223
+        const val REQUEST_SEND_SAV_ORDER = 1223
         fun createIntent(source: Context, savTheme: SavTheme) =
                 source.intentFor<OrdersListSavActivity>().apply {
                     putExtra(EXTRA_SAV_THEME, savTheme)
@@ -57,7 +57,7 @@ class OrdersListSavActivity : NavigableActivity(R.layout.orders_list_activity, T
         bindings.model?.listener = object : AccountOrdersViewModel.Listener {
             override fun onClick(order: OrderPlaced) {
                 savTheme?.let {
-                    goTo(SendMessageSavActivity.createIntent(this@OrdersListSavActivity, savTheme = it, command = order.orderNumber), SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITH_COMMENT)
+                    goTo(SendMessageSavActivity.createIntent(this@OrdersListSavActivity, savTheme = it, command = order.orderNumber), SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITH_ORDER)
                 }
             }
 
@@ -84,7 +84,7 @@ class OrdersListSavActivity : NavigableActivity(R.layout.orders_list_activity, T
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if ((requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITH_COMMENT) && (resultCode == Activity.RESULT_OK)) {
+        if ((requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITH_ORDER) && (resultCode == Activity.RESULT_OK)) {
             setResult(Activity.RESULT_OK)
             finish()
         }

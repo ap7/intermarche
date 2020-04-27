@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui
 
+import android.app.Activity
 import android.app.Dialog
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -36,6 +37,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
+import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companion.REQUEST_SHOW_SAV
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
@@ -68,6 +70,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     companion object {
         private const val SPLASH_DELAY: Long = 2
         private const val REQUEST_SIGN_OUT = 3
+        private const val REQUEST_SEND_REVIEW_MESSAGE = 4
         var shouldShowDidomi: Boolean = false
     }
 
@@ -143,10 +146,29 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
             setMessage(getString(string.rating_sav_dialog_message))
             setPositiveButton(getString(string.rating_sav_dialog_positive_button)) { dialogInterface, _ ->
                 dialogInterface.dismiss()
-                goTo(AccountSavThemesActivity.createIntent(this@BaseActivity, true))
+                goTo(AccountSavThemesActivity.createIntent(this@BaseActivity, true), REQUEST_SHOW_SAV)
             }
             setNegativeButton(getString(string.rating_sav_dialog_negative_button)) { dialogInterface, _ ->
                 dialogInterface.dismiss()
+            }
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if ((requestCode == REQUEST_SHOW_SAV) && (resultCode == Activity.RESULT_OK)) {
+            showPopUpSucceedMessageSent()
+        }
+
+    }
+
+    private fun showPopUpSucceedMessageSent() {
+        dialog = showAlertDialog {
+            setIcon(R.drawable.ic_message_sent_sav)
+            setTitle(getString(R.string.pop_up_title_message_sent))
+            setMessage(getString(R.string.pop_up_message_sent_message))
+            setPositiveButton("OK") { _, _ ->
+                dialog?.dismiss()
             }
         }
     }

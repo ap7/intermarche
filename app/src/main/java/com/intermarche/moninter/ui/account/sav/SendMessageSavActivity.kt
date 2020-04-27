@@ -43,8 +43,8 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
     }
 
     companion object {
-        const val REQUEST_SEND_MESSAGE_SAV_WITHOUT_COMMENT = 1222
-        const val REQUEST_SEND_MESSAGE_SAV_WITH_COMMENT = 1225
+        const val REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER = 1222
+        const val REQUEST_SEND_MESSAGE_SAV_WITH_ORDER = 1225
         const val SAV_THEME = "sav theme"
         const val COMMAND_NUMBER = "command_number"
         fun createIntent(source: Context, savTheme: SavTheme, command: String? = null) = source.intentFor<SendMessageSavActivity>().apply {

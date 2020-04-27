@@ -39,12 +39,9 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
         viewModel = getViewModel {
             factory.supply(openAppSavTheme = openAppSav ?: false, onSavThemeClick = { savTheme ->
                 if (savTheme.commande) {
-                    goTo(OrdersListSavActivity.createIntent(this, savTheme), OrdersListSavActivity.REQUEST_SEND_SAV_COMMEND)
+                    goTo(OrdersListSavActivity.createIntent(this, savTheme), OrdersListSavActivity.REQUEST_SEND_SAV_ORDER)
                 } else {
-                    goTo(SendMessageSavActivity.createIntent(this, savTheme = savTheme), SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_COMMENT)
-                }
-                if (openAppSav==true) {
-                    finish()
+                    goTo(SendMessageSavActivity.createIntent(this, savTheme = savTheme), SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER)
                 }
             })
         }
@@ -54,7 +51,7 @@ class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_a
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
-        if ((requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_COMMENT || requestCode == OrdersListSavActivity.REQUEST_SEND_SAV_COMMEND) && (resultCode == Activity.RESULT_OK)) {
+        if ((requestCode == SendMessageSavActivity.REQUEST_SEND_MESSAGE_SAV_WITHOUT_ORDER || requestCode == OrdersListSavActivity.REQUEST_SEND_SAV_ORDER) && (resultCode == Activity.RESULT_OK)) {
             setResult(Activity.RESULT_OK)
             finish()
         }

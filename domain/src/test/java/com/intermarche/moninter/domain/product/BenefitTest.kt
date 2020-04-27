@@ -1,7 +1,10 @@
 package com.intermarche.moninter.domain.product
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.product.details.FlashSale
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.utils.mock
 import kotlinx.android.parcel.Parcelize
 import org.junit.Before
 import org.junit.Test
@@ -10,10 +13,12 @@ import org.threeten.bp.ZonedDateTime
 class BenefitTest {
 
     private lateinit var data: Data
+    private val mockPreferences = mock<SharedPreferences>()
 
     @Before
     fun before() {
         data = Data()
+        LocalFeatureFlipping.init(mockPreferences)
     }
 
     @Test

@@ -416,11 +416,7 @@ class ProductListAdapter(private val context: Context,
                 override fun onShowDetails(product: Product) {
                     itemClickListener?.onShowDetails(product, productCellLayout, position)
                     val productId = product.getProductIdStoTracker()
-                    if (stoFormat != null) {
-                        stoTracker.openProductPage(stoFormat, productId)
-                    } else {
-                        stoTracker.openNativeProductPage(productId, product.label)
-                    }
+
 
                 }
 

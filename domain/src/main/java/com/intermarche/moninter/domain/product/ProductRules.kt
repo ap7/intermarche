@@ -7,10 +7,11 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 
 val Product.isAvailable: Boolean
     get() = if (isMarketPlace) marketPlace?.offerId != null else {
-        !stockFlag ||(stock > 0 && isAvailableInStore?:false)
+        !stockFlag || (stock > 0 && isAvailableInStore ?: false)
     }
 
 fun Product.computePrice(quantity: Int): Double = (computeRawPrice(quantity) - computeDiscount(quantity)).round()
@@ -38,13 +39,33 @@ val Product.benefit: Benefit?
         return getBenefit(offerId = this.marketPlace?.offerId, product = this)
     }
 
-fun getBenefit(offerId: String?, product: Product): Benefit? {
+val Product.benefitList: List<Benefit>
+    get() {
+        return getBenefitList(this.marketPlace?.offerId, product = this)
+    }
+
+
+fun getBenefitList(offerId: String?, product: Product): List<Benefit> {
     val benefits = if (product.isMarketPlace) {
         product.marketPlace?.benefits ?: run {
             product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.benefits
+                    ?: emptyList()
         }
     } else product.benefits
-    return benefits?.firstOrNull()
+
+    return if (LocalFeatureFlipping.isTwoBenefitsEnabled()) {
+        when (benefits.size) {
+            0 -> benefits
+            1 -> benefits.subList(0, 1)
+            else -> benefits.subList(0, 2)
+        }
+    } else {
+        if (benefits.isEmpty()) benefits else benefits.subList(0, 1)
+    }
+}
+
+fun getBenefit(offerId: String?, product: Product): Benefit? {
+    return getBenefitList(offerId, product)?.firstOrNull()
 }
 
 fun Item.getBenefit() = getBenefit(offerId = this.offerId, product = product)

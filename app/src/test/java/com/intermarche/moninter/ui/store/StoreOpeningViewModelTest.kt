@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store
 
 import android.content.Context
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -31,11 +32,11 @@ class StoreOpeningViewModelTest {
     // TODO REVIEW THIS
 
     private val context = mock<Context>()
-
+    private val mockPreferences = mock<SharedPreferences>()
     @Test
     fun should_get_null_when_no_store_openings() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
         val openings = emptyList<OpeningDay>()
         val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), openings, null, distance = 1)
@@ -50,7 +51,7 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_get_open_message_from_context_when_opening_exist_and_is_opened() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         val dateTime = ZonedDateTime.of(2017, 3, 1, 14, 30, 0, 0, ZONE_ID_PARIS)
         val openingHour = dateTime.toLocalTime().minusHours(1)
         val closingHour = dateTime.toLocalTime().plusHours(1)
@@ -73,7 +74,7 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_get_closed_message_from_context_when_opening_exist_and_is_closed() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         val dateTime = ZonedDateTime.of(2017, 3, 1, 14, 30, 0, 0, ZONE_ID_PARIS)
         val openingHour = dateTime.toLocalTime().minusHours(2)
         val closingHour = dateTime.toLocalTime().minusHours(1)
@@ -96,7 +97,7 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_store_be_open_when_closing_time_after_midnight() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         val dateTime = ZonedDateTime.of(2017, 3, 1, 23, 30, 0, 0, ZONE_ID_PARIS)
         val openingHour = dateTime.toLocalTime().minusHours(1)
         val closingHour = dateTime.toLocalTime().plusHours(1)
@@ -120,7 +121,7 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_store_be_closed_when_closing_time_after_midnight() {
         // Given
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
         val dateTime = ZonedDateTime.of(2017, 3, 1, 23, 30, 0, 0, ZONE_ID_PARIS)
         val openingHour = dateTime.toLocalTime().minusHours(1)
         val closingHour = dateTime.toLocalTime().plusHours(1)

@@ -35,9 +35,10 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
-import com.intermarche.moninter.domain.product.benefit
+import com.intermarche.moninter.domain.product.benefitList
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -119,34 +120,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     override fun onTransitionStart(transition: android.transition.Transition?) {
     }
 
-    fun initViewModel() {
-        bindBenefit(product)
-        updateMarketPlaceDelivery(product.marketPlace?.delivery)
-        countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
-            onFinishedFlashSaleCountDown()
-        })
-        compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
-                .subscribe({ cart ->
-                               val myProductInCart = cart.firstOrNull {
-                                   return@firstOrNull if (isMarketPlace) {
-                                       it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
-                                   } else {
-                                       it.product.idProduit == this.product.idProduit
-                                   }
-                               }
-                               updateQuantity(myProductInCart)
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
-                           })
-
-        if (productDetails != null) {
-            setDetails(productDetails, false)
-        } else {
-            loadDetails()
-        }
-    }
-
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
@@ -190,8 +163,41 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val visibilityPictos = ObservableField<Boolean>(false)
     val price = ObservableField<Spannable>()
     val flashSaleViewModel = FlashSaleViewModel()
-    private var currentPrixBarreMarketPlace: Double? = product.marketPlace?.offers?.firstOrNull { it.bestOffer }?.prixBarre
 
+
+    val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
+
+    val pricePerUnit = if (product.isMarketPlace) null else product.toPricePerUnitLabel(Locale.getDefault())
+
+
+    private var benefits = emptyList<Benefit>()
+    var hasBenefit: ObservableBoolean = ObservableBoolean(false)
+    val benefitUi: ObservableArrayList<UiBenefit> = ObservableArrayList()
+    val benefitConditions: ObservableArrayList<ProductBenefitDescriptionViewModel> = ObservableArrayList()
+
+
+    var isAddToListVisible = !product.isMarketPlace && userSession.isSignedIn()
+
+    // Shopping cart (for toolbar)
+    val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
+
+
+    private fun updateQuantity(myProductInCart: Item?) {
+        if (myProductInCart == null) {
+            isInCart.set(false)
+            currentQuantity.set(null)
+        } else {
+            isInCart.set(true)
+            currentQuantity.set(myProductInCart.getQuantityLabel())
+        }
+    }
+
+
+    /* ****************************************
+    * private   vals and function
+    * ***************************************/
+
+    private var countDownTimerFlashSale: CountDownTimer? = null
 
     private fun getOriginPriceSpannable(): Spannable? {
         return if (isMarketPlace) {
@@ -209,170 +215,50 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     }
 
-    fun onAddToListCLickListener() {
-        listener?.onAddToShoppingListClick(product)
-    }
+    private fun getBenefitUi() = benefits.map { it.toUiBenefit(resources, Locale.getDefault(), currency) }
+    private fun getBenefitConditions() = benefits.map { ProductBenefitDescriptionViewModel(it.toDescription(Locale.getDefault(), resources)) }
 
-    val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
-
-    val pricePerUnit = if (product.isMarketPlace) null else product.toPricePerUnitLabel(Locale.getDefault())
-
-    fun openEcoTaxInfoPopup() {
-        listener?.onEcoTaxClick()
-    }
-
-    private var benefit = product.benefit
-    var hasBenefit: ObservableBoolean = ObservableBoolean(false)
-    val benefitUi: ObservableField<UiBenefit> = ObservableField()
-    val benefitCondition: ObservableField<String> = ObservableField()
-    fun getBenefitUi() = benefit?.toUiBenefit(resources, Locale.getDefault(), currency)
-    fun getBenefitConditions() = benefit?.toDescription(Locale.getDefault(), resources)
-
-    var isAddToListVisible = !product.isMarketPlace && userSession.isSignedIn()
-
-    // Shopping cart (for toolbar)
-    val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
 
     /* ****************************************
-     * marketPlace
-     * ****************************************/
-    private fun getStateSpanned(): Spanned {
-        return stateLabel?.let {
-            resources.getString(R.string.marketplace_state, it).toHtmlSpanned()
-        } ?: "".toHtmlSpanned()
-
-    }
-
-    val isMarketPlace = product.isMarketPlace
-
-    var stateLabel: String? = product.marketPlace?.state
-    val state: ObservableField<Spanned?> = ObservableField(getStateSpanned())
-
-    val hasMarketPlaceSeller = product.marketPlace?.let {
-        it.seller != null
-    } ?: false
-    val sellerName = ObservableField<String>(product.marketPlace?.seller?.name ?: "")
-    val sellerRate = ObservableField<Float>(product.marketPlace?.seller?.ratings?.rate ?: 0.0F)
-
-    val sellerReviewCount = ObservableField<String>(resources.getString(R.string.count_reviews, product.marketPlace?.seller?.ratings?.reviewsCount
-            ?: 0))
-    val deliveryModesMarketPlaceViewModel = ObservableArrayList<AutobindedViewModel>()
-    val hasModesDelivery = ObservableField<Boolean>(product.marketPlace?.delivery?.let {
-        !it.modes.isNullOrEmpty()
-    } ?: false)
-    val hasSimilarOffer = ObservableBoolean(false)
-    val similarOfferCountTitle = ObservableString("")
-
-    val similarOfferViewModels = ObservableArrayList<SimilarOffersItemViewModel>()
-
-    private fun updateMarketPlaceDelivery(delivery: Delivery?) {
-        hasModesDelivery.set(delivery?.let {
-            !it.modes.isNullOrEmpty()
-        } ?: false)
-        deliveryModesMarketPlaceViewModel.clear()
-        deliveryModesMarketPlaceViewModel.add(DeliveryModeSeparatorItemView())
-        delivery?.modes?.filter {
-            it.code == delivery.shippingMode
-        }?.map {
-            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, shippingPrice = delivery.shippingPrice, shippingMode = delivery.shippingMode, androidResources = resources))
-        }
-        delivery?.modes?.filterNot {
-            it.code == delivery.shippingMode
-        }?.map {
-            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, shippingPrice = delivery.shippingPrice, shippingMode = delivery.shippingMode, androidResources = resources))
-        }
-
-    }
-
-    var marketPlaceSeller: Vendeur? = product.marketPlace?.seller
-    var marketPlaceDelivery: Delivery? = product.marketPlace?.delivery
-    var marketPlaceProductPrice: Double = product.price
-    var similarOffers = ArrayList<SimilarOffer?>()
-    private val bestOfferId = product.marketPlace?.offerId
-    var currentOfferId = bestOfferId
-
-    fun onDetailSellerClick() {
-        listener?.onDetailSellerClick(marketPlaceSeller?.detailSeller)
-    }
-
-    private fun onSimilarOfferClicked(similarOffer: SimilarOffer) {
-        product.pricePerUnit = similarOffer.price
-        price.set(decoratePriceMkp(price = similarOffer.amount
-                ?: 0.0, locale = Locale.getDefault(), resources = resources, hasDiscount = similarOffer.prixBarre != null))
-        val similarOfferToAdd = product.marketPlace?.offers?.firstOrNull { it.offerId == currentOfferId }
-        ecoTaxPrice.set(similarOffer.ecoparticipationDeee)
-        stateLabel = similarOffer.state
-        currentPrixBarreMarketPlace = similarOffer.prixBarre
-        benefit = similarOffer.benefits?.firstOrNull()
-        hasBenefit.set(benefit != null)
-        benefitUi.set(getBenefitUi())
-        originPrice.set(getOriginPriceSpannable())
-        benefitCondition.set(getBenefitConditions())
-        state.set(getStateSpanned())
-        sellerName.set(similarOffer.seller?.name ?: "")
-        sellerRate.set(similarOffer.seller?.ratings?.rate ?: 0.0F)
-        sellerReviewCount.set(resources.getString(R.string.count_reviews, similarOffer.seller?.ratings?.reviewsCount
-                ?: 0))
-        updateMarketPlaceDelivery(delivery = similarOffer.delivery)
-        marketPlaceSeller = similarOffer.seller
-        marketPlaceDelivery = similarOffer.delivery
-        marketPlaceProductPrice = similarOffer.amount ?: similarOffer.price
-        val indexToRemove = similarOffers.indexOfFirst { t ->
-            t?.seller?.name == similarOffer.seller?.name
-        }
-        if (indexToRemove != -1) {
-            similarOffers.removeAt(indexToRemove)
-        }
-        similarOffers.add(similarOfferToAdd)
-        currentOfferId = similarOffer.offerId
-        currentOfferId?.let {
-            updateQuantity(shoppingCart[product.idProduit, it])
-        }
-        updateSimilarOfferViewModels()
-        listener?.onSimilarOfferUpdated(currentOfferId)
-
-    }
-
-    private fun updateQuantity(myProductInCart: Item?) {
-        if (myProductInCart == null) {
-            isInCart.set(false)
-            currentQuantity.set(null)
-        } else {
-            isInCart.set(true)
-            currentQuantity.set(myProductInCart.getQuantityLabel())
-        }
-    }
-
-    private fun updateSimilarOfferViewModels() {
-        similarOfferViewModels.clear()
-        similarOffers.forEach { similarOffer ->
-            if (similarOffer != null) {
-                similarOfferViewModels.add(SimilarOffersItemViewModel(androidResources = resources,
-                                                                      similarOffer = similarOffer,
-                                                                      onSimilarOfferClicked = {
-                                                                          onSimilarOfferClicked(it)
-                                                                      }))
-            }
-        }
-    }
-    /* ****************************************
- * private dynamic vals
- * ****************************************/
-
-    private var countDownTimerFlashSale: CountDownTimer? = null
-
-/* ****************************************
- * Exposed dynamic vals
- * ****************************************/
+     * Exposed dynamic vals
+    * ****************************************/
 
     val isInCart = ObservableBoolean(false)
     val currentQuantity = ObservableField<CharSequence>()
     val storeId = productDetailsInteractor.getStoreId()
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
-/* ****************************************
- * Exposed events (user interactions)
- * ****************************************/
+    /* ****************************************
+     * Exposed events (user interactions)
+     * ****************************************/
+    fun initViewModel() {
+        bindBenefits(product.benefitList)
+        price.set(product.decoratePrice(resources, Locale.getDefault()))
+        updateMarketPlaceDelivery(product.marketPlace?.delivery)
+        countDownTimerFlashSale = benefits.firstOrNull { it.flashSale != null }.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
+            onFinishedFlashSaleCountDown()
+        })
+        compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
+                .subscribe({ cart ->
+                               val myProductInCart = cart.firstOrNull {
+                                   return@firstOrNull if (isMarketPlace) {
+                                       it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+                                   } else {
+                                       it.product.idProduit == this.product.idProduit
+                                   }
+                               }
+                               updateQuantity(myProductInCart)
+                           }, {
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
+                           })
+
+        if (productDetails != null) {
+            setDetails(productDetails)
+        } else {
+            loadDetails()
+        }
+    }
 
     fun addToCart() {
         listener?.onAddToCart(currentOfferId)
@@ -406,6 +292,14 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         listener?.onShowStatePopup()
     }
 
+    fun onAddToListCLickListener() {
+        listener?.onAddToShoppingListClick(product)
+    }
+
+    fun openEcoTaxInfoPopup() {
+        listener?.onEcoTaxClick()
+    }
+
     /* ****************************************
      * Async fetched productInfo
      * ****************************************/
@@ -428,9 +322,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val hasProductsHeterogeneous = ObservableBoolean(false)
 
 
-/* ****************************************
- * Lifecycle
- * ****************************************/
+    /* ****************************************
+     * Lifecycle
+     * ****************************************/
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -445,15 +339,19 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
 
-    private fun bindBenefit(product: Product) {
-        benefit = product.benefit
-        price.set(product.decoratePrice(resources, Locale.getDefault()))
-        benefitUi.set(getBenefitUi())
-        hasBenefit.set(benefit != null)
-        benefitCondition.set(getBenefitConditions())
+    private fun bindBenefits(listBenefits: List<Benefit>) {
+        if (benefits == listBenefits) return
+        benefits = listBenefits
+        hasBenefit.set(benefits.isNotEmpty())
+
+        benefitConditions.clear()
+        benefitConditions.addAll(getBenefitConditions())
+        benefitUi.clear()
+        benefitUi.addAll(getBenefitUi())
     }
 
-    private fun loadDetails(forceBenefit: Boolean = false) {
+
+    private fun loadDetails() {
         compositeDisposable += productDetailsInteractor.get(product)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -463,7 +361,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                     }
                 }.subscribe({
                                 handler.post {
-                                    setDetails(it, forceBenefit)
+                                    setDetails(it)
                                     isLoading.set(false)
                                 }
                             }, { error ->
@@ -477,21 +375,20 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun onFinishedFlashSaleCountDown() {
         countDownTimerFlashSale = null
         removeFlashSaleFromShoppingCart(productId = product.idProduit)
-        loadDetails(forceBenefit = true)
+        loadDetails()
     }
 
-    private fun setDetails(productDetails: ProductDetails, forceBenefit: Boolean) {
+    private fun setDetails(productDetails: ProductDetails) {
         product.privateData = productDetails.product.privateData
+        price.set(productDetails.product.decoratePrice(resources, Locale.getDefault()))
         if (countDownTimerFlashSale == null) {
-            countDownTimerFlashSale = productDetails.product.benefits.firstOrNull()?.getCountDownTimerFlashSale(flashSaleViewModel, resources = resources, product = productDetails.product, onFinished = {
-                countDownTimerFlashSale = benefit?.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
+            countDownTimerFlashSale = productDetails.product.benefits.firstOrNull { it.flashSale != null }?.getCountDownTimerFlashSale(flashSaleViewModel, resources = resources, product = productDetails.product, onFinished = {
+                countDownTimerFlashSale = benefits.firstOrNull { it.flashSale != null }.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
                     onFinishedFlashSaleCountDown()
                 })
             })
         }
-        if (forceBenefit) {
-            bindBenefit(productDetails.product)
-        }
+        bindBenefits(productDetails.product.benefitList)
         productDetails.productHeterogeneous.map {
             FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
                                            resources = resources,
@@ -574,6 +471,120 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
     }
 
+
+    private fun getStateSpanned(): Spanned {
+        return stateLabel?.let {
+            resources.getString(R.string.marketplace_state, it).toHtmlSpanned()
+        } ?: "".toHtmlSpanned()
+
+    }
+
+    /* ****************************************
+     * marketPlace
+     * ****************************************/
+    val isMarketPlace = product.isMarketPlace
+    private var currentPrixBarreMarketPlace: Double? = product.marketPlace?.offers?.firstOrNull { it.bestOffer }?.prixBarre
+
+
+    var stateLabel: String? = product.marketPlace?.state
+    val state: ObservableField<Spanned?> = ObservableField(getStateSpanned())
+
+    val hasMarketPlaceSeller = product.marketPlace?.let {
+        it.seller != null
+    } ?: false
+    val sellerName = ObservableField<String>(product.marketPlace?.seller?.name ?: "")
+    val sellerRate = ObservableField<Float>(product.marketPlace?.seller?.ratings?.rate ?: 0.0F)
+
+    val sellerReviewCount = ObservableField<String>(resources.getString(R.string.count_reviews, product.marketPlace?.seller?.ratings?.reviewsCount
+            ?: 0))
+    val deliveryModesMarketPlaceViewModel = ObservableArrayList<AutobindedViewModel>()
+    val hasModesDelivery = ObservableField<Boolean>(product.marketPlace?.delivery?.let {
+        !it.modes.isNullOrEmpty()
+    } ?: false)
+    val hasSimilarOffer = ObservableBoolean(false)
+    val similarOfferCountTitle = ObservableString("")
+
+    val similarOfferViewModels = ObservableArrayList<SimilarOffersItemViewModel>()
+
+    private fun updateMarketPlaceDelivery(delivery: Delivery?) {
+        hasModesDelivery.set(delivery?.let {
+            !it.modes.isNullOrEmpty()
+        } ?: false)
+        deliveryModesMarketPlaceViewModel.clear()
+        deliveryModesMarketPlaceViewModel.add(DeliveryModeSeparatorItemView())
+        delivery?.modes?.filter {
+            it.code == delivery.shippingMode
+        }?.map {
+            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, shippingPrice = delivery.shippingPrice, shippingMode = delivery.shippingMode, androidResources = resources))
+        }
+        delivery?.modes?.filterNot {
+            it.code == delivery.shippingMode
+        }?.map {
+            deliveryModesMarketPlaceViewModel.add(DeliveryModeItemViewModel(it, shippingPrice = delivery.shippingPrice, shippingMode = delivery.shippingMode, androidResources = resources))
+        }
+
+    }
+
+
+    var marketPlaceSeller: Vendeur? = product.marketPlace?.seller
+    var marketPlaceDelivery: Delivery? = product.marketPlace?.delivery
+    var marketPlaceProductPrice: Double = product.price
+    var similarOffers = ArrayList<SimilarOffer?>()
+    private val bestOfferId = product.marketPlace?.offerId
+    var currentOfferId = bestOfferId
+
+    fun onDetailSellerClick() {
+        listener?.onDetailSellerClick(marketPlaceSeller?.detailSeller)
+    }
+
+    private fun onSimilarOfferClicked(similarOffer: SimilarOffer) {
+        product.pricePerUnit = similarOffer.price
+        price.set(decoratePriceMkp(price = similarOffer.amount
+                ?: 0.0, locale = Locale.getDefault(), resources = resources, hasDiscount = similarOffer.prixBarre != null))
+        val similarOfferToAdd = product.marketPlace?.offers?.firstOrNull { it.offerId == currentOfferId }
+        ecoTaxPrice.set(similarOffer.ecoparticipationDeee)
+        stateLabel = similarOffer.state
+        currentPrixBarreMarketPlace = similarOffer.prixBarre
+        bindBenefits(getBenefitList(similarOffer.offerId, product) ?: emptyList())
+        originPrice.set(getOriginPriceSpannable())
+        state.set(getStateSpanned())
+        sellerName.set(similarOffer.seller?.name ?: "")
+        sellerRate.set(similarOffer.seller?.ratings?.rate ?: 0.0F)
+        sellerReviewCount.set(resources.getString(R.string.count_reviews, similarOffer.seller?.ratings?.reviewsCount
+                ?: 0))
+        updateMarketPlaceDelivery(delivery = similarOffer.delivery)
+        marketPlaceSeller = similarOffer.seller
+        marketPlaceDelivery = similarOffer.delivery
+        marketPlaceProductPrice = similarOffer.amount ?: similarOffer.price
+        val indexToRemove = similarOffers.indexOfFirst { t ->
+            t?.seller?.name == similarOffer.seller?.name
+        }
+        if (indexToRemove != -1) {
+            similarOffers.removeAt(indexToRemove)
+        }
+        similarOffers.add(similarOfferToAdd)
+        currentOfferId = similarOffer.offerId
+        currentOfferId?.let {
+            updateQuantity(shoppingCart[product.idProduit, it])
+        }
+        updateSimilarOfferViewModels()
+        listener?.onSimilarOfferUpdated(currentOfferId)
+
+    }
+
+    private fun updateSimilarOfferViewModels() {
+        similarOfferViewModels.clear()
+        similarOffers.forEach { similarOffer ->
+            if (similarOffer != null) {
+                similarOfferViewModels.add(SimilarOffersItemViewModel(androidResources = resources,
+                                                                      similarOffer = similarOffer,
+                                                                      onSimilarOfferClicked = {
+                                                                          onSimilarOfferClicked(it)
+                                                                      }))
+            }
+        }
+    }
+
     override fun onCleared() {
         super.onCleared()
         countDownTimerFlashSale?.cancel()
@@ -607,6 +618,7 @@ class DeliveryModeItemViewModel(val mode: Mode, val shippingPrice: Double?, val 
             null
         }
     }
+
 }
 
 class SimilarOffersItemViewModel(private val androidResources: AndroidResources, val similarOffer: SimilarOffer, override val layout: Int = R.layout.similar_offer_market_place_item_view, override val variable: Int = BR.model, val onSimilarOfferClicked: (similarOffer: SimilarOffer) -> Unit) : AutobindedViewModel {

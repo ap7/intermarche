@@ -13,27 +13,29 @@
     <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipChildren="false"
-        android:paddingBottom="@dimen/value_8dp"
-        android:paddingEnd="@dimen/value_16dp"
-        android:paddingStart="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_8dp"
         android:paddingTop="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_8dp"
         android:transitionGroup="false">
 
-        <include android:id="@+id/product_details_benefit"
-            style="@style/AppTheme.Benefit"
-            layout="@layout/benefit_view"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            bind:benefitView="@{model.benefitUi}"
-            bind:hasBenefit="@{model.hasBenefit}"
-            bind:transitionName="@{@string/shared_elt_benefit}" />
 
         <!-- Shopping Cart Button -->
+        <LinearLayout bind_benefits="@{model.benefitUi}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:transitionName="@string/shared_elt_benefit"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </LinearLayout>
+
+
         <ImageButton android:id="@+id/product_details_shopping_cart"
             visible="@{!model.isInCart}"
             whenNotVisible='@{"invisible"}'
-            android:visibility="invisible"
             android:layout_width="44dp"
             android:layout_height="40dp"
             android:background="@drawable/cart_button_shape"
@@ -41,6 +43,7 @@
             android:foreground="?attr/selectableItemBackground"
             android:onClick="@{() -> model.addToCart()}"
             android:transitionName="@string/shared_elt_cart_button"
+            android:visibility="invisible"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -51,7 +54,6 @@
         <Button android:id="@+id/product_details_quantity"
             style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
             visible="@{model.isInCart}"
-            android:visibility="invisible"
             android:layout_width="44dp"
             android:layout_height="40dp"
             android:background="@drawable/cart_textview_shape"
@@ -64,6 +66,7 @@
             android:padding="@dimen/value_4dp"
             android:text="@{model.currentQuantity}"
             android:transitionName="@string/shared_elt_picker_button"
+            android:visibility="invisible"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"

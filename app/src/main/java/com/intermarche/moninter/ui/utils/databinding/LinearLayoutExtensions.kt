@@ -6,7 +6,13 @@ import androidx.annotation.LayoutRes
 import androidx.databinding.BindingAdapter
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
-import com.intermarche.moninter.BR
+import androidx.databinding.library.baseAdapters.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
+import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.go
+import kotlinx.android.synthetic.main.order_recap_activity.view.*
+import timber.log.Timber
 
 /**
  * Inject a list of views inside a LinearLayout.
@@ -59,4 +65,27 @@ fun autobindViewModels(linearLayout: LinearLayout, contentModels: List<Autobinde
             addView(bindings.root)
         }
     }
+}
+
+@BindingAdapter("bind_benefits")
+fun bindBenefit(linearLayout: LinearLayout, uiBenefits: List<UiBenefit>?) {
+    uiBenefits?.let { list ->
+        linearLayout.removeAllViews()
+        Timber.d("${list.size}")
+
+        list.forEachIndexed { index, uiBenefit ->
+            val binding = DataBindingUtil.inflate<ViewDataBinding>(LayoutInflater.from(linearLayout.context), R.layout.benefit_view, linearLayout, false)
+            binding.setVariable(BR.benefitView, uiBenefit)
+            binding.setVariable(BR.hasBenefit, true)
+
+            linearLayout.addView(binding.root)
+            if (index > 0) {
+                val layoutParams = binding.root.layoutParams as LinearLayout.LayoutParams
+                layoutParams.marginStart = linearLayout.context?.convertDpToPixel(8) ?: 8
+                binding.root.layoutParams = layoutParams
+            }
+        }
+
+    } ?: linearLayout.go()
+
 }

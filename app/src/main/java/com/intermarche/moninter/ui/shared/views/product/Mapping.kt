@@ -109,7 +109,7 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
     }
     is GoodDealBenefit -> {
         expirationDate?.let {
-            resources.getString(R.string.benefit_immediate_reduction_amount_description)
+            resources.getString(R.string.benefit_immediate_reduction_amount_description,DateFormatter.format(it))
         } ?: ""
     }
     else -> throw IllegalArgumentException("Unknown Benefit type $this")

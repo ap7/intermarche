@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.RATING_POPUP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TGTG_REMOTE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TOO_GOOD_TO_GO_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TWO_BENEFIT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.UNAVAILABLE_SLOT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.ZOOM_IMAGE_PRODUCT_FEATURE_ID
 
@@ -74,6 +75,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isCurrentlyBenefitEnabled() = isFeatureActivated(CURRENTLY_BENEFIT_FEATURE_ID)
     fun isGoodDealBenefitEnabled() = isFeatureActivated(GOOD_DEAL_FEATURE_ID)
     fun isExceptionalDatesEnabled() = isFeatureActivated(EXCEPTIONAL_DATES_ID)
+    fun isTwoBenefitsEnabled() = isFeatureActivated(TWO_BENEFIT_FEATURE_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

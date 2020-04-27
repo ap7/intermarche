@@ -1,6 +1,7 @@
 package com.intermarche.moninter.core
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.text.style.StyleSpan
 import com.google.common.truth.Truth
@@ -15,6 +16,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -34,6 +36,7 @@ class StoreExtensionsTest {
     private val stringResource = AndroidResources(context)
 
     private val data = Data()
+    private val mockPreferences = mock<SharedPreferences>()
 
     @Test
     fun should_format_post_code_city_properly() {
@@ -243,7 +246,7 @@ class StoreExtensionsTest {
 
     @Test
     fun computeStateTest() {
-        LocalFeatureFlipping.init(RuntimeEnvironment.application)
+        LocalFeatureFlipping.init(mockPreferences)
 
         val store = data.domain.store.copy(
                 openingDays = listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _20_00))))

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductBenefitDescriptionViewModel" />
+    </data>
+    <TextView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_8dp"
+        android:text="@{model.description}"
+        tools:text="-60% sur le 2ème : pour la livraison d'un produit avant le 1 janvier 1970" />
+</layout>

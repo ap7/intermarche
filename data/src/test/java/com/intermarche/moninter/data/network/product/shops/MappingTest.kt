@@ -1,7 +1,10 @@
 package com.intermarche.moninter.data.network.product.shops
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.utils.mock
 import org.junit.Test
 
 class MappingTest {
@@ -33,6 +36,8 @@ class MappingTest {
     @Test
     fun should_filter_out_unavailable_products_from_shop_if_they_have_promo() {
         //given
+        val mockPreferences = mock<SharedPreferences>()
+        LocalFeatureFlipping.init(mockPreferences)
         val product = data.json.product
         val unavailableProductWithPromo = data.json.product.copy(stock = 0)
         val expectedProducts = listOf(data.domain.product)
@@ -47,6 +52,8 @@ class MappingTest {
     @Test
     fun should_not_filter_out_unavailable_products_from_shop_if_they_dont_have_promo() {
         //given
+        val mockPreferences = mock<SharedPreferences>()
+        LocalFeatureFlipping.init(mockPreferences)
         val productResponse = data.json.product
         val unavailableProductWithoutPromoResponse = data.json.product.copy(stock = 0, benefits = emptyList(), price = 3.0)
 

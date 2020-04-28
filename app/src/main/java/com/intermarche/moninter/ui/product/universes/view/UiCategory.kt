@@ -7,6 +7,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 data class UiCategory(val category: ProductCategory) : MixedDelegate.Item {
     val name: String = category.name
     val imageResId: Int? = category.localImageResId
+    val imageUrl: String? = category.imageUrl
     override val viewType = R.id.type_universe_regular
 }
 

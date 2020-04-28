@@ -12,6 +12,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.product.universes.UiShop
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadResource
+import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -123,8 +124,11 @@ class ProductUniversesViewManager(view: View,
         override fun bindItem(item: UiCategory) {
             item.apply {
                 nameView.text = name
-                imageView.loadResource(imageResId,
-                                       ImageOption.placeholder(R.drawable.bg_universe_placeholder))
+                imageView.apply {
+                    imageUrl?.let { url ->
+                        loadUrl(imageUrl, ImageOption.error(imageResId ?: R.drawable.bg_universe_placeholder))
+                    } ?: loadResource(imageResId, ImageOption.placeholder(R.drawable.bg_universe_placeholder))
+                }
                 view.setOnClickListener { onClick(this) }
             }
         }

@@ -227,17 +227,12 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             is BadRequestException -> {
                 if (LocalFeatureFlipping.isFeatureUnavailableSlotEnabled()) {
                     val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java)
-                    val errorCode = errorObject.code
-                    if (errorCode != null) {
-                        if (OrderErrors.UnavailableTimeSlotException.isUnavailableTimeSlotException(errorCode)) {
-                            Single.error(OrderErrors.UnavailableTimeSlotException(errorCode))
-                        } else {
-                            Single.error(OrderErrors.OrderException())
-                        }
+                    val unavailableTimeSlotException = errorObject.errors?.firstOrNull { OrderErrors.UnavailableTimeSlotException.isUnavailableTimeSlotException(code = it.code) }
+                    if (unavailableTimeSlotException != null) {
+                        Single.error(OrderErrors.UnavailableTimeSlotException(unavailableTimeSlotException.code))
                     } else {
                         Single.error(OrderErrors.OrderException())
                     }
-
                 } else {
                     Single.error(OrderErrors.OrderException())
                 }

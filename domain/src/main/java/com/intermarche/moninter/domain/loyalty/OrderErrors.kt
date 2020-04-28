@@ -4,10 +4,10 @@ import java.lang.Exception
 
 sealed class OrderErrors(message:String?):Exception(message) {
 
-    class UnavailableTimeSlotException(code: String) : Exception(code) {
+    class UnavailableTimeSlotException(code: String?) : Exception(code) {
         companion object {
             private val POSSIBLE_VALUES = listOf("UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND")
-            fun isUnavailableTimeSlotException(code: String): Boolean = code in POSSIBLE_VALUES
+            fun isUnavailableTimeSlotException(code: String?): Boolean = code in POSSIBLE_VALUES
 
         }
 

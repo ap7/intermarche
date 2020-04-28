@@ -213,7 +213,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     private fun goHomeAndFinish() {
         injector.releaseSignUpComponent()
-        if (isTaskRoot) {
+        if (isTaskRoot || isFirstStartup) {
             goTo(HomeActivity.createIntent(this))
             finish()
         } else {

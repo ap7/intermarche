@@ -22,9 +22,9 @@
         android:layout_height="wrap_content"
         android:contentDescription="@null"
         android:tint="@color/intermarche_black"
-        app:layout_constraintBottom_toBottomOf="@+id/home_store_schedules"
+        app:layout_constraintBottom_toBottomOf="@id/home_store_schedules"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/home_store_name"
+        app:layout_constraintTop_toTopOf="@id/home_store_name"
         app:srcCompat="@drawable/ic_store"/>
 
     <TextView
@@ -37,7 +37,7 @@
         android:ellipsize="end"
         android:maxLines="2"
         app:layout_constraintEnd_toStartOf="@id/home_store_more"
-        app:layout_constraintStart_toEndOf="@+id/home_store_image"
+        app:layout_constraintStart_toEndOf="@id/home_store_image"
         tools:text="Express Intermarché Paris"/>
 
     <TextView
@@ -46,12 +46,22 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/value_4dp"
-        android:maxLines="1"
-        android:ellipsize="end"
         app:layout_constraintEnd_toStartOf="@id/home_store_more"
-        app:layout_constraintStart_toStartOf="@+id/home_store_name"
-        app:layout_constraintTop_toBottomOf="@+id/home_store_name"
+        app:layout_constraintStart_toStartOf="@id/home_store_name"
+        app:layout_constraintTop_toBottomOf="@id/home_store_name"
         tools:text="Ouvert jusqu'à 20h"/>
+
+	<TextView
+		android:id="@+id/home_store_schedules_exceptional"
+		style="@style/AppTheme.TextAppearance"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/value_4dp"
+		android:layout_marginBottom="@dimen/value_4dp"
+		app:layout_constraintEnd_toStartOf="@id/home_store_more"
+		app:layout_constraintStart_toStartOf="@id/home_store_name"
+		app:layout_constraintTop_toBottomOf="@id/home_store_schedules"
+		tools:text="Ouvert jusqu'à 20h"/>
 
     <ImageView
         android:id="@+id/home_store_more"
@@ -59,7 +69,7 @@
         android:layout_height="wrap_content"
         android:contentDescription="@null"
         android:src="@drawable/ic_more"
-        app:layout_constraintBottom_toBottomOf="@id/home_store_schedules"
+        app:layout_constraintBottom_toBottomOf="@id/home_store_schedules_exceptional"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>
 
@@ -69,10 +79,10 @@
         android:layout_height="wrap_content"
         android:contentDescription="@null"
         android:tint="@color/intermarche_black"
-        app:layout_constraintBottom_toBottomOf="@+id/next_time_slot"
+        app:layout_constraintBottom_toBottomOf="@id/next_time_slot"
         app:layout_constraintEnd_toEndOf="@id/home_store_image"
         app:layout_constraintStart_toStartOf="@id/home_store_image"
-        app:layout_constraintTop_toTopOf="@+id/next_time_slot_title"
+        app:layout_constraintTop_toTopOf="@id/next_time_slot_title"
         app:srcCompat="@drawable/ic_store"/>
 
     <TextView
@@ -85,9 +95,9 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:text="@string/home_next_timeslot"
-        app:layout_constraintEnd_toEndOf="@+id/home_store_name"
-        app:layout_constraintStart_toStartOf="@+id/home_store_name"
-        app:layout_constraintTop_toBottomOf="@id/home_store_schedules"/>
+        app:layout_constraintEnd_toEndOf="@id/home_store_name"
+        app:layout_constraintStart_toStartOf="@id/home_store_name"
+        app:layout_constraintTop_toBottomOf="@id/home_store_schedules_exceptional"/>
 
     <TextView
         android:id="@+id/next_time_slot"
@@ -98,8 +108,8 @@
         android:maxLines="1"
         android:ellipsize="end"
         app:layout_constraintEnd_toEndOf="@id/home_store_name"
-        app:layout_constraintStart_toStartOf="@+id/home_store_name"
-        app:layout_constraintTop_toBottomOf="@+id/next_time_slot_title"
+        app:layout_constraintStart_toStartOf="@id/home_store_name"
+        app:layout_constraintTop_toBottomOf="@id/next_time_slot_title"
         tools:text="Lundi 03/12 à 09:00"/>
 
     <androidx.constraintlayout.widget.Group

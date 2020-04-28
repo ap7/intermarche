@@ -5,7 +5,7 @@
           android:background="@drawable/ac_warrning_background"
           android:drawablePadding="@dimen/value_16dp"
           android:drawableStart="@drawable/ic_ac_warning_date"
-          android:fontFamily="@font/opensans_regular"
+          android:fontFamily="@font/opensans"
           android:orientation="vertical"
           android:paddingBottom="@dimen/value_12dp"
           android:paddingEnd="@dimen/value_16dp"

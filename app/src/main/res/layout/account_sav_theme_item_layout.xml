@@ -34,7 +34,7 @@
             android:layout_height="@dimen/value_40dp"
             android:layout_margin="@dimen/value_8dp"
             android:layout_marginTop="@dimen/value_8dp"
-            android:fontFamily="@font/opensans_regular"
+            android:fontFamily="@font/opensans"
             android:gravity="center"
             android:text="@{model.label}"
             tools:text="Réclamation/remarque sur ma commande"/>

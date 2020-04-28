@@ -3,7 +3,7 @@
     <style name="AppTheme.TextAppearance" parent="@style/TextAppearance.AppCompat">
         <item name="android:textColor">?android:attr/colorPrimaryDark</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Warning">
@@ -27,23 +27,25 @@
     </style>
 
     <style name="AppTheme.TextAppearance.Black.Bold">
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.grey">
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textColor">@color/text_normal_shade</item>
     </style>
 
     <style name="AppTheme.TextAppearance.White">
         <item name="android:textColor">@color/white</item>
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
+		<item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Red">
         <item name="android:textColor">@color/soft_red</item>
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
+		<item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.EditText">
@@ -52,12 +54,13 @@
     </style>
 
     <style name="AppTheme.TextAppearance.Button" parent="@style/TextAppearance.AppCompat.Button">
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title">
         <item name="android:textColor">@color/text_strong</item>
-        <item name="android:fontFamily">@font/intermarche_bold</item>
+        <item name="android:fontFamily">@font/intermarche</item>
+		<item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title.Bold">
@@ -78,35 +81,37 @@
 
     <style name="AppTheme.TextAppearance.Title.H3.Bold">
         <item name="android:textSize">16sp</item>
-        <item name="android:fontFamily">@font/intermarche_bold</item>
+        <item name="android:fontFamily">@font/intermarche</item>
+		<item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title.H3.Regular">
-        <item name="android:fontFamily">@font/intermarche_regular</item>
+        <item name="android:fontFamily">@font/intermarche</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title.H3.OpenSansBold" parent="AppTheme.TextAppearance.Title.H3">
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
+		<item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title.H4.Regular.intermarche">
         <item name="android:textSize">13sp</item>
-        <item name="android:fontFamily">@font/intermarche_regular</item>
+        <item name="android:fontFamily">@font/intermarche</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title.H4">
         <item name="android:textSize">13sp</item>
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title.H4.Regular">
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">normal</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title.H4.Regular.grey">
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/text_disabled</item>
         <item name="android:textStyle">normal</item>
@@ -114,7 +119,8 @@
 
 
     <style name="AppTheme.TextAppearance.Title.H5">
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
+		<item name="android:textStyle">bold</item>
         <item name="android:textSize">11sp</item>
         <item name="android:textColor">@color/text_normal</item>
         <item name="android:textAllCaps">true</item>
@@ -126,18 +132,18 @@
     </style>
 
     <style name="AppTheme.TextAppearance.Title.H5.Regular">
-        <item name="android:fontFamily">@font/opensans_regular</item>
-        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">@font/opensans</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Link">
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
+		<item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/intermarche_red</item>
     </style>
 
     <style name="AppTheme.TextAppearance.ActionMenu">
         <item name="android:textColor">?colorAccent</item>
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
     </style>
 
@@ -147,22 +153,23 @@
     </style>
 
     <style name="AppTheme.TextAppearance.Grey.Bold">
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Bold">
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.ItemFilter">
         <item name="android:textColor">@color/filter_item</item>
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
     </style>
 
     <style name="AppTheme.TextAppearance.IntermarcheBoldTitle">
-        <item name="android:fontFamily">@font/intermarche_bold</item>
+        <item name="android:fontFamily">@font/intermarche</item>
+		<item name="android:textStyle">bold</item>
         <item name="android:textSize">14sp</item>
     </style>
 
@@ -172,7 +179,7 @@
         <item name="android:textStyle">bold</item>
         <item name="android:minHeight">@dimen/min_touch</item>
         <item name="android:minWidth">@dimen/min_touch</item>
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
     </style>
 
 
@@ -182,7 +189,7 @@
         <item name="android:textStyle">bold</item>
         <item name="android:minHeight">@dimen/min_touch</item>
         <item name="android:minWidth">@dimen/min_touch</item>
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
     </style>
 
     <style name="AppTheme.Button.Borderless.NoPadding">
@@ -264,28 +271,28 @@
     <style name="AppTheme.TabLayout.Text" parent="@android:style/TextAppearance.Widget.TabWidget">
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
     </style>
 
     <style name="AppTheme.TabLayout.Text.AllCaps" parent="@android:style/TextAppearance.Widget.TabWidget">
         <item name="android:textAllCaps">true</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
     </style>
 
     <style name="AppTheme.TextAppearance.opensans_small">
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textSize">11sp</item>
     </style>
 
     <style name="AppTheme.TextAppearance.black">
-        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textColor">@color/black</item>
     </style>
 
     <style name="AppTheme.TextAppearance.grey.Bold">
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textColor">@color/text_normal_shade</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -293,8 +300,7 @@
 
     <style name="AppTheme.TextAppearance.hintSearchHome">
         <item name="android:textColor">@color/hint_search</item>
-        <item name="android:fontFamily">@font/opensans_regular</item>
-        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textSize">13sp</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -303,7 +309,8 @@
 
     <style name="AppTheme.TextAppearance.userNameHome">
         <item name="android:textColor">@color/white</item>
-        <item name="android:fontFamily">@font/intermarche_bold</item>
+        <item name="android:fontFamily">@font/intermarche</item>
+		<item name="android:textStyle">bold</item>
         <item name="android:textSize">20sp</item>
         <item name="android:layout_marginStart">@dimen/value_16dp</item>
         <item name="android:layout_marginTop">@dimen/value_8dp</item>
@@ -311,7 +318,8 @@
 
     <style name="AppTheme.TextAppearance.labelCommandeHome">
         <item name="android:textColor">@color/white</item>
-        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
+		<item name="android:textStyle">bold</item>
         <item name="android:textSize">14sp</item>
         <item name="android:layout_marginStart">@dimen/value_16dp</item>
         <item name="android:layout_marginTop">@dimen/value_8dp</item>

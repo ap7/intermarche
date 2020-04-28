@@ -383,7 +383,7 @@
                         android:layout_gravity="center"
                         android:layout_marginBottom="@dimen/value_8dp"
                         android:layout_marginTop="@dimen/value_8dp"
-                        android:fontFamily="@font/opensans_bold"
+                        android:fontFamily="@font/opensans"
                         android:text="@string/signup_rgpd_see_more"
                         android:textColor="@color/color_accent_state_list"
                         android:textSize="14sp"

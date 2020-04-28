@@ -55,7 +55,7 @@
             android:lines="6"
             android:ellipsize="end"
             android:layout_marginStart="@dimen/value_8dp"
-            android:fontFamily="@font/opensans_regular"
+            android:fontFamily="@font/opensans"
             android:text="@{model.text}"
             app:autoSizeMaxTextSize="16sp"
             app:autoSizeMinTextSize="13sp"

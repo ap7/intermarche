@@ -9,6 +9,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
+import com.intermarche.moninter.core.getNextExceptionalDateLabel
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
@@ -28,12 +29,12 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
 
     private val storeNameView by bindView<TextView>(R.id.home_store_name)
     private val storeSchedulesView by bindView<TextView>(R.id.home_store_schedules)
+    private val storeSchedulesExceptionalView by bindView<TextView>(R.id.home_store_schedules_exceptional)
     private val homeStoreMore by bindView<View>(R.id.home_store_more)
     private val nextTimeSlotGroup by bindView<Group>(R.id.next_time_slot_group)
     private val nextTimeSlotTitle by bindView<TextView>(R.id.next_time_slot_title)
     private val nextTimeSlotView by bindView<TextView>(R.id.next_time_slot)
     private val nextTimeSlotImageView by bindView<ImageView>(R.id.next_time_slot_image)
-
 
     fun bindStore(store: Store,
                   onChangeStoreClickListener: () -> Unit,
@@ -48,6 +49,15 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
             } else {
                 storeSchedulesView.text = it.toHtmlSpanned()
                 storeSchedulesView.show()
+            }
+        }
+
+        store.getNextExceptionalDateLabel(context).let {
+            if (it.isNullOrBlank()) {
+                storeSchedulesExceptionalView.go()
+            } else {
+                storeSchedulesExceptionalView.text = it.toHtmlSpanned()
+                storeSchedulesExceptionalView.show()
             }
         }
 

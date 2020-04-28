@@ -15,6 +15,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.getLabel
+import com.intermarche.moninter.utils.uiFormat
 import org.threeten.bp.*
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
@@ -219,6 +220,35 @@ enum class StoreState {
     OPEN, CLOSED_WILL_OPEN_SAME_DAY, CLOSED_WILL_OPEN_NEXT_DAYS
 }
 
+fun Store.getNextExceptionalDateLabel(context: Context): String? {
+    var result = ""
+
+    if (LocalFeatureFlipping.isExceptionalDatesEnabled()) {
+        this.exceptionalDates?.firstOrNull()?.let {
+            val dateLabel = (if (it.date?.from == it.date?.to) it.date?.getLabelFrom(true, true, forceShowYear = true)
+            else it.date?.getLabel(forceShowYear = true)).toString()
+
+            var slotLabel = it.slots
+                    ?.filterNotNull()
+                    ?.sortedBy { s -> s.from }
+                    ?.joinToString(
+                            separator = ", ",
+                            transform = { s -> "${s.from.uiFormat()} - ${s.to.uiFormat()}" }
+                    ).toString()
+            if (!slotLabel.isBlank()) slotLabel = "<br>$slotLabel"
+
+            result = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING){
+                context.getString(R.string.store_detail_exceptional_opening, dateLabel, slotLabel)
+            }
+            else {
+                context.getString(R.string.store_detail_exceptional_closing, dateLabel, slotLabel)
+            }
+        }
+    }
+
+    return result
+}
+
 fun Store.AccessMode.toLabel(androidResources: AndroidResources): String = when (this) {
     Store.AccessMode.DRIVE -> androidResources.getString(R.string.delivery_access_mode_drive)
     Store.AccessMode.DRIVE24 -> androidResources.getString(R.string.delivery_access_mode_drive24)
@@ -235,25 +265,28 @@ fun Store.AccessMode.toImageRes(): Int = when (this) {
 }
 
 fun Store.OpeningDay.getLabel() = this.dayOfWeek?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.capitalize() ?: ""
-fun Store.DateSlot.getLabelFrom(showMonth: Boolean, canShowYear: Boolean) : String {
+fun Store.DateSlot.getLabelFrom(showMonth: Boolean, canShowYear: Boolean, forceShowYear: Boolean = false) : String {
     var monthLabel = ""
     if (showMonth) monthLabel = this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)
 
     var yearLabel = ""
-    if (canShowYear && this.from.year > ZonedDateTime.now().year) yearLabel = this.from.year.toString()
+    if ((canShowYear && this.from.year > ZonedDateTime.now().year) || forceShowYear) yearLabel = this.from.year.toString()
 
   return "${this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.from.dayOfMonth} ${monthLabel} ${yearLabel}"
 }
-fun Store.DateSlot.getLabelTo(canShowYear: Boolean) : String {
+fun Store.DateSlot.getLabelTo(canShowYear: Boolean, forceShowYear: Boolean = false) : String {
     var yearLabel = ""
-    if (canShowYear && this.to.year > ZonedDateTime.now().year) yearLabel = this.to.year.toString()
+    if ((canShowYear && this.to.year > ZonedDateTime.now().year) || forceShowYear) yearLabel = this.to.year.toString()
     return "${this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.to.dayOfMonth} ${this.to.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)} ${yearLabel}"
 }
-fun Store.DateSlot.getLabel() : String {
+fun Store.DateSlot.getLabel(forceShowYear: Boolean = false) : String {
     var showMonthForFromDate = true
     if (this.from.month == this.to.month) showMonthForFromDate = false
 
-    return "Du ${this.getLabelFrom(showMonthForFromDate, false).toLowerCase()} au ${this.getLabelTo(true).toLowerCase()}".replace("\\s+".toRegex(), " ")
+    var fromLabel = "Du"
+    if (forceShowYear) fromLabel = "du"
+
+    return "$fromLabel ${this.getLabelFrom(showMonthForFromDate, false).toLowerCase()} au ${this.getLabelTo(true, forceShowYear).toLowerCase()}".replace("\\s+".toRegex(), " ")
 }
 
 fun Store.getExceptionalOpenings() = this.exceptionalDates?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING }

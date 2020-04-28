@@ -32,7 +32,7 @@
             android:layout_gravity="center"
             android:drawablePadding="4dp"
             android:drawableTop="@drawable/ic_cart_summary"
-            android:fontFamily="@font/intermarche_bold"
+            android:fontFamily="@font/intermarche"
             android:gravity="center_horizontal"
             android:textColor="@color/white"
             android:textSize="12sp"

@@ -19,6 +19,7 @@ import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
@@ -250,6 +251,11 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     private fun showBirthDatePicker(listener: OnDateSetListener) {
         val birthDate = viewModel.form.birthDate
         datePickerDialog = showLegalBirthDatePicker(listener, birthDate)
+    }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+         if (LocalFeatureFlipping.isFeatureLsCardEnabled()) injector.releaseSignUpComponent()
     }
 
 }

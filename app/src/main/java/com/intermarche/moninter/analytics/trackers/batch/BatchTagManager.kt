@@ -8,7 +8,9 @@ class BatchTagManager(private val sender: BatchTagSender) {
 
 
     fun appLaunch() {
-    }
+        sender.sendUserPushOptin()
+     }
+
 
     private fun otherPageView(pageName: String) = sender.logEvent(id = "visited_page", tagLabel = pageName)
 

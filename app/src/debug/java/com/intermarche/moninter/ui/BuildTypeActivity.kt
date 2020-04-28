@@ -8,6 +8,8 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
+import com.batch.android.Batch
+import com.batch.android.Batch.Debug.startDebugActivity
 import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -62,6 +64,13 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             }
             this.isVisible = BuildConfig.BUILD_TYPE != "rc"
         }
+        val batchDebuggerButton= debugNavigationView.menu.findItem(R.id.batch_debugger_button)
+        batchDebuggerButton.apply {
+            setOnMenuItemClickListener {
+                startDebugActivity(this@BuildTypeActivity)
+                true
+            }
+         }
         while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)
             if (menuItem.groupId == R.id.env_group) {

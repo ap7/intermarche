@@ -1572,6 +1572,7 @@
 
     <!-- Navigation Drawer -->
     <string name="drawer_reset_all_button_text">Reset all features</string>
+    <string name="drawer_batch_debugger">Batch debugger</string>
 
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>

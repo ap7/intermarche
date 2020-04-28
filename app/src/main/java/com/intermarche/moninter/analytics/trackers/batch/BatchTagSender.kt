@@ -10,7 +10,7 @@ import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Date
 
-class BatchTagSender(private val locationSource: LocationSource, isNotificationEnabled: Boolean) {
+class BatchTagSender(private val locationSource: LocationSource, val isNotificationEnabled: Boolean) {
     companion object {
         const val BATCH_PUSH_OPTIN = "is_optin_push"
         fun saveAttribute(attributeId: String,
@@ -39,7 +39,7 @@ class BatchTagSender(private val locationSource: LocationSource, isNotificationE
         }
     }
 
-    init {
+    fun sendUserPushOptin() {
         saveAttribute(BATCH_PUSH_OPTIN, isNotificationEnabled)
     }
 

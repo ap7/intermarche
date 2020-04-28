@@ -21,7 +21,10 @@
         <item android:id="@+id/reset_all_features_button"
             android:title="@string/drawer_reset_all_button_text" />
     </group>
-
+    <group>
+        <item android:id="@+id/batch_debugger_button"
+            android:title="@string/drawer_batch_debugger" />
+    </group>
     <group android:id="@+id/features_flipping_group">
 
     </group>

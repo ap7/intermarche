@@ -167,7 +167,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
 
-    val pricePerUnit = if (product.isMarketPlace) null else product.toPricePerUnitLabel(Locale.getDefault())
+    val pricePerUnit = product.toPricePerUnitLabel(Locale.getDefault())
 
 
     private var benefits = emptyList<Benefit>()

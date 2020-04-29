@@ -1,7 +1,5 @@
 package com.intermarche.moninter.domain.wording
 
-import io.reactivex.Observable
-
 
 interface WordingRepository {
     fun syncWording()

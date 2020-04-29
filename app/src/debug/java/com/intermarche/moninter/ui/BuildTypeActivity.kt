@@ -49,17 +49,16 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         return debugContainerView
     }
 
-    private fun initializeFeatureToggleSection(debugContainerView: View, refreshList: Boolean = false) {
+    private fun initializeFeatureToggleSection(debugContainerView: View) {
         var i = 0
         val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
-        if (!refreshList) {
-            populateFeatureFlippingSubMenu(debugContainerView)
-        }
+        populateFeatureFlippingSubMenu(debugContainerView)
         val resetAllButton = debugNavigationView.menu.findItem(R.id.reset_all_features_button)
         resetAllButton.apply {
             setOnMenuItemClickListener {
                 LocalFeatureFlipping.resetFeatureFlippingSharedPref()
-                initializeFeatureToggleSection(debugContainerView, true)
+                debugNavigationView.menu.removeGroup(R.id.features_flipping_group)
+                initializeFeatureToggleSection(debugContainerView)
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE != "rc"

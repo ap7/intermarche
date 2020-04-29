@@ -7,7 +7,6 @@ import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.computeInitialPrice
 import com.intermarche.moninter.domain.product.discount
@@ -15,7 +14,6 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.android.setSpan
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withColor
 import com.intermarche.moninter.utils.android.withStrikethrough
@@ -93,7 +91,7 @@ fun decorateTotalCartPrice(price: Double?, locale: Locale, currency: Currency = 
 }
 
 fun Product.toPricePerUnitLabel(locale: Locale): String? {
-    return if (isMarketPlace) null else "${PriceFormatter.format(locale, pricePerUnit)} $priceUnitLabel"
+    return "${PriceFormatter.format(locale, pricePerUnit)} $priceUnitLabel"
 }
 
 fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {

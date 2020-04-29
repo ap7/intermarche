@@ -27,7 +27,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
-import com.intermarche.moninter.domain.versioning.AppVersionInfos.Status.NOT_FOUND
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
@@ -45,9 +44,10 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.didomi.sdk.Didomi
-import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
@@ -66,6 +66,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     var screenName: String = javaClass.simpleName
     var dialogLoyaltyCanceled: AlertDialog? = null
+
+    val baseCompositeDisposable = CompositeDisposable()
 
     companion object {
         private const val SPLASH_DELAY: Long = 2
@@ -213,6 +215,32 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         sendScreenTag()
         tagManager.setBatchDoNotDisturbMode(false)
         LocalBroadcastManager.getInstance(this).registerReceiver(ratingBroadcastReceiver, IntentFilter(MonInterApplication.SHOW_RATING_POPUP))
+        observeOnRemoteConfig()
+    }
+
+    private fun observeOnRemoteConfig() {
+        WordingServiceImp.init(injector)
+        baseCompositeDisposable += remoteConfigContract.fetchRemoteConfigData()
+                .flatMap {
+                    WordingServiceImp.syncWording()
+                    featureFlippingRepository.fetchAppFeatures()
+                }
+                .map {
+                    LocalFeatureFlipping.initAppFeaturesList(it)
+                }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe({
+
+                           }, {
+                               Timber.e(it)
+                           })
+
+    }
+
+    override fun onStop() {
+        super.onStop()
+        baseCompositeDisposable.clear()
     }
 
     open fun sendScreenTag() {
@@ -279,52 +307,34 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         supportActionBar?.setDisplayShowTitleEnabled(isEnabled)
     }
 
-    protected fun prepareApplicationData(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable =
-            Single.timer(SPLASH_DELAY, SECONDS)
-                    .flatMapObservable {
-                        remoteConfigContract.fetchRemoteConfigData()
-                    }.flatMap {
-                        featureFlippingRepository.fetchAppFeatures()
-                    }
-                    .map {
-                        LocalFeatureFlipping.initAppFeaturesList(it)
-                    }
-                    .flatMap {
-                        appVersionManager.observeAppVersionInfo().toObservable()
-                                .subscribeOn(ItmSchedulers.io())
-                                .onErrorResumeNext { throwable: Throwable ->
-                                    Timber.e(throwable)
-                                    Observable.just(AppVersionInfos(NOT_FOUND, null, "", null))
-                                }
-                    }
-                    .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe(
-                            { appVersionInfo ->
-                                prepareRemainingRemoteFiles()
-                                when (appVersionInfo.status) {
-                                    AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
-                                    AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                                                                                          appVersionInfo.lastAppUrl,
-                                                                                                          appAvailableAction)
-                                    AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                                                                                            appVersionInfo.lastAppUrl)
-                                    else -> appAvailableAction.invoke()
-                                }
-                            },
-                            { error ->
-                                prepareRemainingRemoteFiles()
-                                Timber.w(error)
-                                failureAction.invoke()
+    protected fun prepareApplicationData(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable {
+        return Single.timer(SPLASH_DELAY, SECONDS)
+                .flatMap {
+                    appVersionManager.observeAppVersionInfo()
+                            .subscribeOn(ItmSchedulers.io())
+                }
+                .doOnSubscribe { isCheckVersionServiceEmitting = true }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe(
+                        { appVersionInfo ->
+                            isCheckVersionServiceEmitting = false
+                            when (appVersionInfo.status) {
+                                AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
+                                AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
+                                                                                                      appVersionInfo.lastAppUrl,
+                                                                                                      appAvailableAction)
+                                AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
+                                                                                                        appVersionInfo.lastAppUrl)
+                                else -> appAvailableAction.invoke()
                             }
-                    )
-
-    private fun prepareRemainingRemoteFiles() {
-        isCheckVersionServiceEmitting = false
-        WordingServiceImp.init(injector)
-        //Launch New async Fetch with 1 minute timeout
-        remoteConfigContract.changeFetchTimeOut(60L)
-        remoteConfigContract.fetchRemoteConfigData()
+                        },
+                        { error ->
+                            isCheckVersionServiceEmitting = false
+                            Timber.w(error)
+                            failureAction.invoke()
+                        }
+                )
     }
 
     private fun displayOptionalUpdateDialog(message: AppVersionInfos.Message, updateUrl: String, action: () -> Unit) = showAlertDialog {

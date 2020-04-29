@@ -18,6 +18,9 @@ abstract class WordingService {
     @Inject lateinit var wordingRepository: WordingRepository
     fun init(injector: DaggerComponentInjector) {
         injector.appComponent().inject(this)
+    }
+
+    fun syncWording() {
         wordingRepository.syncWording()
     }
 }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.order
 
+import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.text.Spannable
 import android.text.style.ForegroundColorSpan
@@ -11,8 +12,10 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -32,6 +35,13 @@ class UiOrderDetailsProductTest {
     private val currency = Currency.getInstance("EUR")
 
     private val orderProductItem = data.domain.orderProductItem.copy(product = productData.domain.product)
+
+    private val mockPreferences = mock<SharedPreferences>()
+
+    @Before
+    fun setup(){
+        LocalFeatureFlipping.init(mockPreferences)
+    }
 
     @Test
     fun should_format_product_description() {

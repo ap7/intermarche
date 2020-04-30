@@ -64,7 +64,7 @@ class StoreOpeningViewModelTest {
         val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
         val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), storeOpening, null, distance = 1)
 
-        given(context.getString(eq(R.string.store_locator_cell_closed_will_open_same_day_msg), any())).willReturn("Open next day sentence")
+        given(context.getString(eq(R.string.store_locator_cell_closed_will_open_next_days_msg), any(), any())).willReturn("Open next day sentence")
 
         val clock = Clock.fixed(dateTime.toInstant(), ZoneId.of("Europe/Paris"))
 
@@ -86,7 +86,7 @@ class StoreOpeningViewModelTest {
         val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
         val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), storeOpening, null, distance = 1)
 
-        given(context.getString(eq(R.string.store_locator_cell_closed_will_open_same_day_msg), any())).willReturn("Open next day sentence")
+        given(context.getString(eq(R.string.store_locator_cell_closed_will_open_next_days_msg), any(), any())).willReturn("Open next day sentence")
 
         val clock = Clock.fixed(dateTime.toInstant(), ZoneId.of("Europe/Paris"))
         // When
@@ -108,7 +108,7 @@ class StoreOpeningViewModelTest {
         val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
         val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), storeOpening, null, distance = 1)
 
-        given(context.getString(eq(R.string.store_locator_cell_closed_will_open_same_day_msg), any())).willReturn("Open next day sentence")
+        given(context.getString(eq(R.string.store_locator_cell_closed_will_open_next_days_msg), any(), any())).willReturn("Open next day sentence")
 
         val clock = Clock.fixed(dateTime.toInstant(), ZoneId.of("Europe/Paris"))
 
@@ -131,7 +131,7 @@ class StoreOpeningViewModelTest {
         val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
         val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), storeOpening, null, distance = 1)
 
-        given(context.getString(eq(R.string.store_locator_cell_closed_will_open_same_day_msg), any())).willReturn("Open next day sentence")
+        given(context.getString(eq(R.string.store_locator_cell_closed_will_open_next_days_msg), any(), any())).willReturn("Open next day sentence")
 
         val clock = Clock.fixed(dateTime.toInstant(), ZoneId.of("Europe/Paris"))
 

@@ -27,4 +27,5 @@ object FeatureFlippingIds {
     const val CURRENTLY_BENEFIT_FEATURE_ID = "en_ce_moment"
     const val GOOD_DEAL_FEATURE_ID = "bon_plan"
     const val TWO_BENEFIT_FEATURE_ID ="two_benefits"
+    const val UNIVERSES_IMAGES_FEATURE_ID = "universes_images"
 }

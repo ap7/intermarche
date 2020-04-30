@@ -9,6 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isUniversesImagesEnabled
 import com.intermarche.moninter.ui.product.universes.UiShop
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadResource
@@ -125,9 +126,11 @@ class ProductUniversesViewManager(view: View,
             item.apply {
                 nameView.text = name
                 imageView.apply {
-                    imageUrl?.let { url ->
-                        loadUrl(imageUrl, ImageOption.error(imageResId ?: R.drawable.bg_universe_placeholder))
-                    } ?: loadResource(imageResId, ImageOption.placeholder(R.drawable.bg_universe_placeholder))
+                    if (isUniversesImagesEnabled()) {
+                        imageUrl?.let { url ->
+                            loadUrl(imageUrl, ImageOption.error(imageResId ?: R.drawable.bg_universe_placeholder))
+                        } ?: loadResource(imageResId, ImageOption.placeholder(R.drawable.bg_universe_placeholder))
+                    } else loadResource(imageResId, ImageOption.placeholder(R.drawable.bg_universe_placeholder))
                 }
                 view.setOnClickListener { onClick(this) }
             }

@@ -130,7 +130,11 @@ internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
         }
 
         val exDate = ExceptionalDate(type, dateSlot, mapSlots[dates.startDateISO8601], dates.isRecurring )
-        if (!parsedDates.contains(exDate) && dateSlot != null && dateSlot.to.isAfter(LocalDate.now())) parsedDates.add(exDate)
+
+        if (!parsedDates.contains(exDate)
+                && dateSlot != null
+                && (dateSlot.to.isAfter(LocalDate.now()) || dateSlot.to.isEqual(LocalDate.now())))
+            parsedDates.add(exDate)
     }
 
     return parsedDates.sortedBy { it.date?.from?.toEpochDay() }

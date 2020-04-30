@@ -30,106 +30,114 @@
 			android:id="@+id/store_opening_days"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:background="@color/white"
-			android:orientation="vertical"
-			contentModels="@{parentOpening.regularOpeningSlots}"
-			contentViewLayout="@{@layout/store_opening_days_cell}"
-			android:showDividers="middle"
-			android:divider="@drawable/divider_vertical_transparent_8dp"
-			/>
+			android:orientation="vertical">
 
-		<TextView
-			android:id="@+id/store_exceptional_date_indicator"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:text="@string/store_detail_exceptional_date_text"
-			style="@style/AppTheme.TextAppearance.OpeningDayExceptionalLabel"
-			android:paddingTop="@dimen/value_8dp"
-			android:paddingLeft="@dimen/value_16dp"
-			android:textStyle="italic"
-			visible="@{parentOpening.currentWeekHasExceptionalDates}"
-			/>
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:background="@color/white"
+				android:orientation="vertical"
+				contentModels="@{parentOpening.regularOpeningSlots}"
+				contentViewLayout="@{@layout/store_opening_days_cell}"
+				android:showDividers="middle"
+				android:divider="@drawable/divider_vertical_transparent_8dp"
+				/>
 
-		<TextView
-			android:id="@+id/store_exceptional_opening_up_title"
-			style="@style/AppTheme.TextAppearance.ExceptionalDate"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:text="Ouvert exceptionnellement"
-			android:textColor="@color/green_open"
-			tools:text="Bla"
-			android:paddingTop="@dimen/value_24dp"
-			android:paddingRight="@dimen/value_16dp"
-			android:paddingLeft="@dimen/value_16dp"
-			android:paddingBottom="@dimen/value_8dp"
-			visible="@{parentOpening.showUpperOpening}"/>
+			<TextView
+				android:id="@+id/store_exceptional_date_indicator"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="@string/store_detail_exceptional_date_text"
+				style="@style/AppTheme.TextAppearance.OpeningDayExceptionalLabel"
+				android:paddingTop="@dimen/value_8dp"
+				android:paddingLeft="@dimen/value_16dp"
+				android:textStyle="italic"
+				visible="@{parentOpening.currentWeekHasExceptionalDates}"
+				/>
 
-		<LinearLayout
-			android:id="@+id/store_exceptional_up_openings"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:background="@color/white"
-			android:orientation="vertical"
-			contentModels="@{parentOpening.exceptionalOpeningsViewModel}"
-			contentViewLayout="@{@layout/store_exceptional_opening_cell}"
-			android:visibility="visible"
-			android:showDividers="middle"
-			android:divider="@drawable/divider_vertical_transparent_8dp"
-			visible="@{parentOpening.showUpperOpening}"/>
+			<TextView
+				android:id="@+id/store_exceptional_opening_up_title"
+				style="@style/AppTheme.TextAppearance.ExceptionalDate"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Ouvert exceptionnellement"
+				android:textColor="@color/green_open"
+				tools:text="Bla"
+				android:paddingTop="@dimen/value_24dp"
+				android:paddingRight="@dimen/value_16dp"
+				android:paddingLeft="@dimen/value_16dp"
+				android:paddingBottom="@dimen/value_8dp"
+				visible="@{parentOpening.showUpperOpening}"/>
 
-		<TextView
-			android:id="@+id/store_exceptional_closing_title"
-			style="@style/AppTheme.TextAppearance.ExceptionalDate"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:text="Fermé exceptionnellement"
-			android:textColor="@color/orange_closed"
-			tools:text="Bla"
-			android:paddingTop="@dimen/value_24dp"
-			android:paddingRight="@dimen/value_16dp"
-			android:paddingLeft="@dimen/value_16dp"
-			android:paddingBottom="@dimen/value_8dp"
-			visible="@{parentOpening.showClosingBlock}"/>
+			<LinearLayout
+				android:id="@+id/store_exceptional_up_openings"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:background="@color/white"
+				android:orientation="vertical"
+				contentModels="@{parentOpening.exceptionalOpeningsViewModel}"
+				contentViewLayout="@{@layout/store_exceptional_opening_cell}"
+				android:visibility="visible"
+				android:showDividers="middle"
+				android:divider="@drawable/divider_vertical_transparent_8dp"
+				visible="@{parentOpening.showUpperOpening}"/>
 
-		<LinearLayout
-			android:id="@+id/store_exceptional_closings"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:background="@color/white"
-			android:orientation="vertical"
-			contentModels="@{parentOpening.exceptionalClosingsViewModel}"
-			contentViewLayout="@{@layout/store_exceptional_closing_cell}"
-			android:visibility="visible"
-			android:showDividers="middle"
-			android:divider="@drawable/divider_vertical_transparent_8dp"
-			visible="@{parentOpening.showClosingBlock}"/>
+			<TextView
+				android:id="@+id/store_exceptional_closing_title"
+				style="@style/AppTheme.TextAppearance.ExceptionalDate"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Fermé exceptionnellement"
+				android:textColor="@color/orange_closed"
+				tools:text="Bla"
+				android:paddingTop="@dimen/value_24dp"
+				android:paddingRight="@dimen/value_16dp"
+				android:paddingLeft="@dimen/value_16dp"
+				android:paddingBottom="@dimen/value_8dp"
+				visible="@{parentOpening.showClosingBlock}"/>
 
-		<TextView
-			android:id="@+id/store_exceptional_opening_down_title"
-			style="@style/AppTheme.TextAppearance.ExceptionalDate"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:text="Ouvert exceptionnellement"
-			android:textColor="@color/green_open"
-			tools:text="Bla"
-			android:paddingTop="@dimen/value_24dp"
-			android:paddingRight="@dimen/value_16dp"
-			android:paddingLeft="@dimen/value_16dp"
-			android:paddingBottom="@dimen/value_8dp"
-			visible="@{parentOpening.showLowerOpening}"/>
+			<LinearLayout
+				android:id="@+id/store_exceptional_closings"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:background="@color/white"
+				android:orientation="vertical"
+				contentModels="@{parentOpening.exceptionalClosingsViewModel}"
+				contentViewLayout="@{@layout/store_exceptional_closing_cell}"
+				android:visibility="visible"
+				android:showDividers="middle"
+				android:divider="@drawable/divider_vertical_transparent_8dp"
+				visible="@{parentOpening.showClosingBlock}"/>
 
-		<LinearLayout
-			android:id="@+id/store_exceptional_down_openings"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:background="@color/white"
-			android:orientation="vertical"
-			contentModels="@{parentOpening.exceptionalOpeningsViewModel}"
-			contentViewLayout="@{@layout/store_exceptional_opening_cell}"
-			android:visibility="visible"
-			android:showDividers="middle"
-			android:divider="@drawable/divider_vertical_transparent_8dp"
-			visible="@{parentOpening.showLowerOpening}"/>
+			<TextView
+				android:id="@+id/store_exceptional_opening_down_title"
+				style="@style/AppTheme.TextAppearance.ExceptionalDate"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Ouvert exceptionnellement"
+				android:textColor="@color/green_open"
+				tools:text="Bla"
+				android:paddingTop="@dimen/value_24dp"
+				android:paddingRight="@dimen/value_16dp"
+				android:paddingLeft="@dimen/value_16dp"
+				android:paddingBottom="@dimen/value_8dp"
+				visible="@{parentOpening.showLowerOpening}"/>
+
+			<LinearLayout
+				android:id="@+id/store_exceptional_down_openings"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:background="@color/white"
+				android:orientation="vertical"
+				contentModels="@{parentOpening.exceptionalOpeningsViewModel}"
+				contentViewLayout="@{@layout/store_exceptional_opening_cell}"
+				android:visibility="visible"
+				android:showDividers="middle"
+				android:divider="@drawable/divider_vertical_transparent_8dp"
+				visible="@{parentOpening.showLowerOpening}"/>
+
+		</LinearLayout>
+
 	</LinearLayout>
 
 </layout>

@@ -14,7 +14,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
-import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
@@ -181,10 +180,10 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
         emailInput.apply {
             text = if (viewModel.newEmail != null) {
-                isEnabled=false
+                isEnabled = false
                 viewModel.newEmail
             } else {
-                isEnabled=true
+                isEnabled = true
                 viewModel.form.email
             }
             validator = EmailField::validate
@@ -243,6 +242,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
     private fun attemptNext() {
         if (formValidator.validateForm()) {
+            tagManager.sendAdjustFidCreationEvent()
             tagManager.tagEvent(this, eventLabel = getString(R.string.event_label_succes), appellant = getString(R.string.interaction_loyalty_create_validate))
             goTo(LoyaltyTosActivity.createIntent(this))
         }

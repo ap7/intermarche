@@ -13,7 +13,6 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
-import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManagerConfig
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
@@ -575,13 +574,13 @@ class DataModule {
     @Provides
     @Singleton
     fun provideAdjustTagManager(onlinePreferences: OnlinePreferences): AdjustTagManager {
-        return AdjustTagManager(AdjustTagManagerConfig(BuildConfig.ADJUST_ORDER_RECAP_EVENT, BuildConfig.ADJUST_REVENUE_EVENT, BuildConfig.ADJUST_SIGN_UP_EVENT, BuildConfig.ADJUST_SIGN_IN_EVENT, BuildConfig.ADJUST_ADD_TO_CART_EVENT), onlinePreferences)
+        return AdjustTagManager(onlinePreferences, BuildConfig.DEBUG)
     }
 
     @Provides
     @Singleton
-    fun provideBatchTagSender(locationSource: LocationSource,mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
-        return BatchTagSender(locationSource,mobileNotificationsManager.isNotificationOptin())
+    fun provideBatchTagSender(locationSource: LocationSource, mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
+        return BatchTagSender(locationSource, mobileNotificationsManager.isNotificationOptin())
     }
 
     @Provides
@@ -686,7 +685,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNotificationRepository(batchInboxFetcher: BatchInboxFetcher, context: Context) : NotificationRepository = NotificationRepositoryImpl(batchInboxFetcher, context)
+    fun provideNotificationRepository(batchInboxFetcher: BatchInboxFetcher, context: Context): NotificationRepository = NotificationRepositoryImpl(batchInboxFetcher, context)
 
     @Provides
     @Singleton

@@ -15,6 +15,7 @@
         android:layout_height="match_parent">
 
         <com.intermarche.moninter.ui.widget.fresco.ImageViewerView
+            android:id="@+id/prospectus_pager"
             current="@={model.uniquePageShown}"
             pages="@{model.prospectusPages}"
             android:layout_width="match_parent"

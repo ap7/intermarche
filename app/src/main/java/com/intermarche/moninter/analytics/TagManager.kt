@@ -274,6 +274,22 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
+    fun sendAdjustProspectusEvent() {
+        withAdjust { adjustProspectusTag() }
+    }
+
+    fun sendAdjustFidCreationEvent() {
+        withAdjust { adjustFidCreationTag() }
+    }
+
+    fun sendAdjustFidLinkingEvent() {
+        withAdjust { adjustFidLinkingTag() }
+    }
+
+    fun sendAdjustFirstOrderEvent() {
+        withAdjust { adjustFirstOrderTag() }
+    }
+
     fun sendAddToCartFromUniverses(product: Product,
                                    universeName: String,
                                    shelfName: String,

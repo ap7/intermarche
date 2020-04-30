@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProspectusPagesFragmentBinding
 import com.intermarche.moninter.ui.BaseFragment
@@ -53,6 +54,18 @@ class ProspectusPagesFragment : BaseFragment() {
         val prospectusName = arguments?.getString(PROSPECTUS_NAME_EXTRA, "") ?: ""
         viewModel = getActivityViewModel { viewModelFactory.supply(prospectusName, prospectusId) }
         bindings.model = viewModel
+        bindings.prospectusPager.addOnPageChangeListener(object : OnPageChangeListener {
+            override fun onPageScrollStateChanged(state: Int) {
+            }
+
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+            }
+
+            override fun onPageSelected(position: Int) {
+                tagManager.sendAdjustProspectusEvent()
+            }
+
+        })
     }
 
 

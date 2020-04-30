@@ -148,6 +148,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                     .subscribe(
                             {
                                 val isCardOperational = it.infos?.operational ?: false
+                                tagManager.sendAdjustFidLinkingEvent()
                                 tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_loyalty_link_validate), eventLabel = getString(R.string.event_label_succes))
                                 if (!isCardOperational) {
                                     val flowAccountCreation = viewModel.flowType.withAccountCreation

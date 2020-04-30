@@ -11,6 +11,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.transition.TransitionManager
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.data.advertisement.AdClickAction
@@ -84,6 +85,10 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         supportActionBar?.setDisplayShowTitleEnabled(true)
         order_recap_price_list.go()
         tagManager.openOrderSummary()
+        (tagContext.userProperties[TagContext.USER_ECUSTOMER_STAT_KEY] as? Int)?.let {
+            if (it == 1) return
+            tagManager.sendAdjustFirstOrderEvent()
+        }
         disposable += viewModel.orderSummary({ url -> openCustomTab(url) })
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -102,7 +107,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                                                                          }
                                                                      }
                                                                  })
-                                                                 luckyCartContainer.addView(banner.getView(rootView,false))
+                                                                 luckyCartContainer.addView(banner.getView(rootView, false))
                                                              }, {
                                                                  luckyCartContainer.removeAllViews()
                                                                  luckyCartContainer.go()

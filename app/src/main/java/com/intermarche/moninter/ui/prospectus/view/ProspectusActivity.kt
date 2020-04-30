@@ -97,6 +97,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
     override fun onGridPageChosen() {
         if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_GRID) == null) {
+            tagManager.sendAdjustProspectusEvent()
             prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             supportFragmentManager.beginTransaction()
                     .replace(R.id.fragment_placeholder, prospectusGridFragment, TAG_PROSPECTUS_GRID)
@@ -106,6 +107,7 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
 
     override fun onSortedListChosen() {
         if (supportFragmentManager.findFragmentByTag(TAG_PROSPECTUS_LIST) == null) {
+            tagManager.sendAdjustProspectusEvent()
             prospectus_drawer_filter_layout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
             supportFragmentManager.beginTransaction()
                     .replace(R.id.fragment_placeholder, prospectusListFragment, TAG_PROSPECTUS_LIST)

@@ -86,8 +86,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         order_recap_price_list.go()
         tagManager.openOrderSummary()
         (tagContext.userProperties[TagContext.USER_ECUSTOMER_STAT_KEY] as? Int)?.let {
-            if (it == 1) return
-            tagManager.sendAdjustFirstOrderEvent()
+            if (it != 1) tagManager.sendAdjustFirstOrderEvent()
         }
         disposable += viewModel.orderSummary({ url -> openCustomTab(url) })
                 .subscribeOn(ItmSchedulers.io())

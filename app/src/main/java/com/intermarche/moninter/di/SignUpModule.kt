@@ -17,7 +17,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
-import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
+import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModelFactory
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileViewModelFactory
 import com.intermarche.moninter.ui.account.signup.FullFormModel
@@ -68,8 +68,8 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideAccountCredientialsViewModel(accountService: AccountService,
-                                            userProfile: UserProfile): AccountCredentialsViewModel = AccountCredentialsViewModel(accountService, userProfile)
+    fun provideAccountCredentialsViewModelFactory(accountService: AccountService,
+                                                  userProfile: UserProfile): AccountCredentialsViewModelFactory = AccountCredentialsViewModelFactory(accountService, userProfile)
 
     @SignUpScope
     @Provides

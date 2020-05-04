@@ -16,14 +16,7 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.SnackbarType
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hideKeyboard
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -38,7 +31,8 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     // Fields
     //================================================
 
-    @Inject lateinit var viewModel: AccountCredentialsViewModel
+    @Inject lateinit var factory: AccountCredentialsViewModelFactory
+    lateinit var viewModel: AccountCredentialsViewModel
 
     private val modifyEmailButton by bindView<LoadingButton>(R.id.account_credentials_email_submit)
     private val emailLayout by bindView<FormTextInputLayout>(R.id.account_credentials_email_input_layout)
@@ -58,10 +52,12 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
+        injector.signUpComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        viewModel = getViewModel { factory.supply() }
         initViews()
     }
 

@@ -38,7 +38,6 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable

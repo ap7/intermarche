@@ -24,7 +24,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity

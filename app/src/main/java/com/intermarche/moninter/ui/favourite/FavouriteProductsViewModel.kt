@@ -317,6 +317,19 @@ class FavouriteProductsViewModel(
                            })
     }
 
+    fun filterAddAllProducts(): List<Product> {
+        return allShoppingListProducts.toList()
+                .filter { product ->
+                    if (!product.isAvailable) {
+                        true
+                    } else {
+                        shoppingCart[product.idProduit]?.let { item ->
+                            item.quantityIncrementCount + 1 <= minOf(product.maxQuantityIncrementCount, product.stock)
+                        } ?: true
+                    }
+                }
+    }
+
     private fun fetchUsualProducts(noCache: Boolean = false): Observable<List<CellProductModel>> {
         return storesManager
                 .getStoreSafe()

@@ -6,7 +6,7 @@ import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
@@ -17,10 +17,8 @@ import org.junit.Assume
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)

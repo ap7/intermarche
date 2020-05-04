@@ -1,8 +1,8 @@
 package com.intermarche.moninter.tools.environmentswitch
 
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureLsCardEnabled
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureLsCardEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 
 class UrlEnvConfig private constructor(
         val signInApiBaseUrl: String,
@@ -90,7 +90,7 @@ class UrlEnvConfig private constructor(
                             itmConnectDiscoveryUrl = if (LocalFeatureFlipping.isFeatureItmConnectMigrationEnabled()) "https://itmconnect.intermarche.com/auth/realms/red-mobile/.well-known/openid-configuration" else "https://itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                            loyaltyBasePath = if (isFeatureLsCardEnabled()) "/cartefidelite/v1/" else "/cartefidelite/ReferentielMetaService/card/v1/" ,
+                            loyaltyBasePath = if (isFeatureLsCardEnabled()) "/cartefidelite/v1/" else "/cartefidelite/ReferentielMetaService/card/v1/",
                             catalinaUrl = "https://www.bons.intermarche.com",
                             catalinaKey = "1320686422602744",
                             mkpStep1Cart = "https://www.intermarche-shopping.fr/op/order/delivery?connect=true",

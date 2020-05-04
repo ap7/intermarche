@@ -17,7 +17,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import timber.log.Timber

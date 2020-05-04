@@ -25,7 +25,7 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity

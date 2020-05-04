@@ -97,13 +97,12 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
-import com.intermarche.moninter.system.UriToIntentMapper
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.favourite
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -11,11 +12,13 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -23,13 +26,13 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
@@ -72,6 +75,9 @@ class FavouriteProductsViewModelTest {
     @Mock
     private lateinit var favouriteListsRepository: FavouriteListsRepository
 
+    @Mock
+    private lateinit var mockPreferences: SharedPreferences
+
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
     private lateinit var shoppingCart: ShoppingCart
@@ -85,6 +91,7 @@ class FavouriteProductsViewModelTest {
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
+        LocalFeatureFlipping.init(mockPreferences)
         ItmSchedulers.initForTests()
         shoppingCart = mock()
         given(storesManager.getStoreSafe()).willReturn(Single.just(Optional(store)))
@@ -345,5 +352,6 @@ class FavouriteProductsViewModelTest {
                                           favouriteListsRepository = favouriteListsRepository,
                                           tagContext = mock())
     }
+
 
 }

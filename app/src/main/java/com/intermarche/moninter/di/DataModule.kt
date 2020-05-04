@@ -160,8 +160,8 @@ import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureTgtgRemoteEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureTgtgRemoteEnabled
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides

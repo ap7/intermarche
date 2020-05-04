@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
 import com.intermarche.moninter.domain.store.delivery.unavailableSlots
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFidOrderDateEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFidOrderDateEnabled
 import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter

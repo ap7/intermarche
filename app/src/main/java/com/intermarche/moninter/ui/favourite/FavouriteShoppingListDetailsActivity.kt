@@ -10,12 +10,11 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
@@ -134,20 +133,35 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
     override fun onAddAllItems() {
-        val availableProducts = viewModel.availableShoppingListProducts
-        val totalAmount = availableProducts.map { it.price }.sum()
-        dialog = showAlertDialog {
-            setTitle(R.string.add_all_items_popup_title)
-            setMessage(if (availableProducts.isEmpty()) getString(R.string.add_all_items_popup_value_only_unavailable_products)
-                       else getString(if (availableProducts.size == viewModel.allShoppingListProducts.size) R.string.add_all_items_popup_value_only_available_products else R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
-            setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
-                dialog.dismiss()
-                viewModel.allShoppingListProducts.map {
-                    viewModel.updateItemQuantity(it, 1)
+        val filteredProducts = viewModel.filterAddAllProducts()
+        if (filteredProducts.isEmpty()) {
+            dialog = showAlertDialog {
+                setTitle(R.string.information)
+                setMessage(getString(R.string.add_all_items_popup_no_products))
+                setPositiveButton(R.string.ok) { dialog, _ ->
+                    dialog.dismiss()
                 }
             }
-            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+        } else {
+            val totalAmount = filteredProducts.map { it.price }.sum()
+            dialog = showAlertDialog {
+                setTitle(R.string.add_all_items_popup_title)
+                setMessage(if (filteredProducts.all { !it.isAvailable })
+                               getString(R.string.add_all_items_popup_value_only_unavailable_products)
+                           else getString(if (filteredProducts.none { !it.isAvailable })
+                                              R.string.add_all_items_popup_value_only_available_products
+                                          else
+                                              R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
+                setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
+                    dialog.dismiss()
+                    filteredProducts.forEach {
+                        viewModel.updateItemQuantity(it, 1)
+                    }
+                }
+                setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+            }
         }
+
     }
 
     override fun onGoToUniverseClick(universe: ProductCategory) {

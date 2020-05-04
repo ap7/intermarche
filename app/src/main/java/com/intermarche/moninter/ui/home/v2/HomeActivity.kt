@@ -8,7 +8,6 @@ import android.view.View
 import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.bumptech.glide.Glide
-import com.criteo.storetailsdk.extras.StoEventCommunicator
 import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
@@ -43,10 +42,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureCriteoFlagShipEnabled
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureCriteoFlagShipEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener

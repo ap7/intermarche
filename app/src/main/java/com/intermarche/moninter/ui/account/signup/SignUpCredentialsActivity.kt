@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.account.signup
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 

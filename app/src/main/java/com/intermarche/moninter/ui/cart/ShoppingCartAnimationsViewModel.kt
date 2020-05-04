@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.UR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL_JACKPOT
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isJackpotEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isJackpotEnabled
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import timber.log.Timber

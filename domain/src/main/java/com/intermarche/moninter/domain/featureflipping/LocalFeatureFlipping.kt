@@ -1,7 +1,6 @@
-package com.intermarche.moninter.tools.featureflipping
+package com.intermarche.moninter.domain.featureflipping
 
 import android.content.SharedPreferences
-import com.intermarche.moninter.domain.featureflipping.FeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CRITEO_FLAGSHIP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DATA_DOME_FEATURE_ID
@@ -33,13 +32,13 @@ object LocalFeatureFlipping : FeatureFlipping {
 
 
     private lateinit var sharedPreferences: SharedPreferences
-    var appFeatures: List<com.intermarche.moninter.domain.featureflipping.Feature> = emptyList()
+    var appFeatures: List<Feature> = emptyList()
 
     fun init(sharedPreferences: SharedPreferences) {
-        this.sharedPreferences = sharedPreferences
+        LocalFeatureFlipping.sharedPreferences = sharedPreferences
     }
 
-    fun initAppFeaturesList(features: List<com.intermarche.moninter.domain.featureflipping.Feature>) {
+    fun initAppFeaturesList(features: List<Feature>) {
         appFeatures = features
     }
 

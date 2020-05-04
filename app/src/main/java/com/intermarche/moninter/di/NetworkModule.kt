@@ -45,8 +45,8 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isDataDomeForced
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeForced
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService

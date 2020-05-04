@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import io.reactivex.Completable
 import io.reactivex.Single
 import timber.log.Timber

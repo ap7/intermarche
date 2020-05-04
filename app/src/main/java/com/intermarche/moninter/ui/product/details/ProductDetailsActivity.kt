@@ -16,7 +16,7 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_L
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isImageProductZoomEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isImageProductZoomEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity

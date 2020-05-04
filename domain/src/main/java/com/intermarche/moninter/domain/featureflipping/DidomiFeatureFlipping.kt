@@ -1,5 +1,6 @@
 package com.intermarche.moninter.tools.featureflipping
 
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import kotlin.properties.Delegates
 
 object DidomiFeatureFlipping {

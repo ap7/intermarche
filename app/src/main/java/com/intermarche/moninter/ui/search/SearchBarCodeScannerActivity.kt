@@ -7,6 +7,7 @@ import com.google.android.material.snackbar.Snackbar.Callback
 import com.google.android.material.snackbar.Snackbar.LENGTH_LONG
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.BadRequestException
+import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
@@ -87,7 +88,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                } else {
                                    val throwable = it.third
                                    if (throwable != null) {
-                                       if (throwable is BadRequestException) {
+                                       if (throwable is BadRequestException || throwable is ServiceNotFoundException) {
                                            gotoEmptyState(it.first)
                                        } else {
                                            if (snackbarError == null) {

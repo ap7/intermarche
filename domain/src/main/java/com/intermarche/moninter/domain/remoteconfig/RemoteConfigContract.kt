@@ -4,7 +4,7 @@ import io.reactivex.Observable
 
 interface RemoteConfigContract {
 
-    fun fetchRemoteConfigData(): Observable<Unit>
+    fun fetchRemoteConfigData(): Observable<Boolean>
 
     fun getRemoteConfigString(remoteKey: String): Observable<String>
 

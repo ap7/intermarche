@@ -4,7 +4,6 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import io.reactivex.Observable
-import io.reactivex.subjects.PublishSubject
 
 class RemoteConfigApi(private val refreshIntervalSec: Long, private val isDebugVersion: Boolean) : RemoteConfigContract {
 
@@ -16,15 +15,14 @@ class RemoteConfigApi(private val refreshIntervalSec: Long, private val isDebugV
         setDefaultsAsync(if (isDebugVersion) DEBUG_DEFAULT_VALUES else RELEASE_DEFAULT_VALUES)
     }
 
-    override fun fetchRemoteConfigData(): Observable<Unit> {
-
-        val publisher = PublishSubject.create<Unit>()
-
-        remoteConfig.fetchAndActivate().addOnCompleteListener {
-            publisher.onNext(Unit)
+    override fun fetchRemoteConfigData(): Observable<Boolean> {
+        return Observable.create { emitter ->
+            remoteConfig.fetchAndActivate().addOnCompleteListener {
+                it.exception?.let { exception ->
+                    emitter.onError(exception)
+                } ?: emitter.onNext(it.isSuccessful)
+            }
         }
-
-        return publisher
     }
 
     override fun getRemoteConfigString(remoteKey: String): Observable<String> {

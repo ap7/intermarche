@@ -25,12 +25,13 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.createIntent
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
@@ -44,6 +45,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.didomi.sdk.Didomi
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
@@ -221,6 +223,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     private fun observeOnRemoteConfig() {
         WordingServiceImp.init(injector)
         baseCompositeDisposable += remoteConfigContract.fetchRemoteConfigData()
+                .onErrorResumeNext { it: Throwable ->
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "Failed to fetch remote config !! rcId : ${onlinePreferences.getAuthProfile()?.accountId} ${this::class.java.simpleName}.observeOnRemoteConfig()")
+                    return@onErrorResumeNext Observable.just(false)
+                }
                 .flatMap {
                     WordingServiceImp.syncWording()
                     featureFlippingRepository.fetchAppFeatures()

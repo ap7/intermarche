@@ -204,10 +204,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         binding.flagshipViewModel = if (isFeatureCriteoFlagShipEnabled()) {
             getViewModel {
                 stoFormatViewModelFactory.supplyFlagship(flagShipProductListener = object : ProductRegularListener {
-                    override fun onShoppingCartClick(model: CellProductModel) {
+                    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
                         addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                             viewModel.updateItemQuantity(model.product, quantity)
-                            tagManager.sendAddToCartFromShoppingList(model.product)
+                            tagManager.sendProductAddBasketCriteo(model.product, stoFormat)
                         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))?.show()
 
                     }
@@ -217,14 +217,16 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
                     }
 
-                    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+                    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
+                        tagManager.sendOpenProductCriteo(product, stoFormat)
                         goTo(ProductDetailsActivity.createIntent(this@HomeActivity, product, FROM_FLAGSHIP))
                     }
-                }, resources = AndroidResources(this), bannerClickListener = this)
+                }, resources = AndroidResources(this), bannerClickListener = this, tagManager = tagManager)
             }
         } else {
             null
         }
+
         productUniversesViewModel.listener = object : HomeCategoryClickListener {
             override fun onPromoGalleryClicked(gallery: Gallery) {
                 goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
@@ -316,7 +318,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         super.onResume()
         updateItemsPositions()
         loadEditoRemoteConfig()
-
         loadHeaderRemoteImage()
         tagManager.trackScreenCriteo(StoHomePage)
         disposables += viewModel.requestAccountSync()
@@ -617,7 +618,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private fun displayBanner(banner: Banner) {
         removeBanner()
         addLuckyCartClick(banner)
-        luckyCartBanner.addView(banner.getView(rootView,false))
+        luckyCartBanner.addView(banner.getView(rootView, false))
         luckyCartBanner.show()
     }
 

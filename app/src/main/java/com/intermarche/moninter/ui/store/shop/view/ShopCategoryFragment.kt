@@ -114,7 +114,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         headerEnabled = true,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext,
-                                                        criteoSdkManager = tagManager.criteoSdkManager)
+                                                        tagManager = tagManager)
 
     }
 

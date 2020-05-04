@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
@@ -178,13 +179,14 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
         override fun onQuickViewClose(productId: String) {
         }
 
-        override fun onShoppingCartClick(model: CellProductModel) {
+        override fun onShoppingCartClick(model: CellProductModel,stoFormat: StoFormat?) {
             dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                 viewModel.updateItemQuantity(model.product, quantity)
 
             }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
             tagManager.sendAddToCartFromFavourites(model.product)
             tagManager.sendAdjustAddToCartEvent()
+            tagManager.sendProductAddBasketCriteo(model.product,stoFormat = null)
         }
 
         override fun onShoppingCartQuantityClick(model: CellProductModel) {
@@ -196,7 +198,8 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
             goTo(StoreLocatorActivity.createIntent(this@FavouriteProductsActivity))
         }
 
-        override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+        override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout,stoFormat: StoFormat?) {
+            tagManager.sendOpenProductCriteo(product,stoFormat = null)
             val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout, toolbar!!)
             this@FavouriteProductsActivity.window.applyDefaultTransitions()
             startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity, product, FROM_FAVOURITE), activityOptions.toBundle())

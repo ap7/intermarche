@@ -76,6 +76,7 @@ class ProductFamiliesViewManager(private val view: View,
         tagManager.trackScreenCriteo(StoProductsListPage, items[viewPager.currentItem].category.productCount, univers = universe.name, shelf = shelf.name,family = items[viewPager.currentItem].name )
         tagManager.sendFamilyVisited(items[viewPager.currentItem].name)
     }
+   fun getCurrentFamilyName():String = familiesAdapter.families[viewPager.currentItem].name
 
 
     /* ***************** */

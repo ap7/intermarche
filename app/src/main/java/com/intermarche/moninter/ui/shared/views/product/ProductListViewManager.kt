@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
@@ -40,7 +41,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              sortOrderEnabled: Boolean = true,
                              private val headerEnabled: Boolean = true,
                              private val tagContext: TagContext,
-                             private val criteoSdkManager: CriteoSdkManager,
+                             private val tagManager: TagManager,
                              private val isProductReplace: Boolean = false,
                              private val isUserConnected: Boolean) : ProductListAdapter.ItemCallBacks, RefreshCallbacks {
 
@@ -63,7 +64,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     private val productsAdapter by unsafeLazy {
-        ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected, criteoSdkManager)
+        ProductListAdapter(recyclerView.context, this, isProductReplace, isUserConnected, tagManager = tagManager)
     }
 
     fun addCriteoButterFly(butterFlyModel: ButterFlyModel?) {

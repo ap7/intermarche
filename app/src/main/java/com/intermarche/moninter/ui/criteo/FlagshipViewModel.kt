@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.criteo
 import android.content.Context
 import android.graphics.Rect
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import com.criteo.storetailsdk.view.StoFormatOptionType
@@ -13,6 +14,7 @@ import com.criteo.storetailsdk.view.models.StoButtonContent
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.criteo.storetailsdk.view.models.StoFormatCustom
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -23,22 +25,30 @@ import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
+import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.convertDpToPixel
+import io.reactivex.Observable
+import io.reactivex.Scheduler
 import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 import java.lang.Exception
 import java.util.Locale
+import java.util.Random
 
 class FlagshipViewModel(shoppingCart: ShoppingCart,
                         storesManager: UserStoresManager,
                         productSearchRepository: ProductSearchRepository,
                         private val resources: AndroidResources,
                         private val productListener: ProductRegularListener,
-                        private val flagShipBannerClickListener: FlagShipBannerClickListener?) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository) {
+                        private val flagShipBannerClickListener: FlagShipBannerClickListener?,
+                        private val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository) {
     val productsViewModelList = ObservableArrayList<FavouriteProductsItemViewModel>()
     val productsList = mutableListOf<Product>()
-    var lastFormat: StoFormatCustom? = null
+    var visible: ObservableBoolean = ObservableBoolean(false)
+    var stoFormatCustom: StoFormatCustom? = null
+
     var optionValue: String? = null
     var optionType: String? = null
     val banner = ObservableString("")
@@ -52,6 +62,7 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                                            expandedViews = mutableSetOf(),
                                            resources = resources,
                                            layout = R.layout.flagship_product_item,
+                                           stoFormat = stoFormatCustom,
                                            listener = productListener)
         })
 
@@ -66,12 +77,14 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                     "video" -> VIDEO
                     else -> NONE
                 }
+                val stoFormat = stoFormatCustom
+                if (stoFormat != null) tagManager.sendOpenOptionTagCriteo(stoFormat, stoFormatType)
                 flagShipBannerClickListener?.onFlagShipBannerClick(optionValue, stoFormatType)
             }
         }
     }
 
-    private fun buildStoButtonContents(listAny: Any): ArrayList<StoButtonContent> {
+    private fun buildStoButtonContents(listAny: Any): List<StoButtonContent> {
         val stoButtonContents = ArrayList<StoButtonContent>()
         if (listAny is List<*>) {
             listAny.forEach {
@@ -85,8 +98,10 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                         stoButtonContent.position = position.toInt()
                         stoButtonContent.buttonName = buttonName
                         stoButtonContent.isMandatory = isMandatory
-                        stoButtonContent.productIds = (productIds as List<*>).filterIsInstance(String::class.java)
-                        stoButtonContents.add(stoButtonContent)
+                        stoButtonContent.productIds = (productIds as? List<*>)?.filterIsInstance(String::class.java)?.filter { productId -> productId.toIntOrNull() != null }
+                        if (stoButtonContent.productIds.isNotEmpty()) {
+                            stoButtonContents.add(stoButtonContent)
+                        }
                     }
                 }
             }
@@ -94,19 +109,15 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
         return stoButtonContents
     }
 
+
     override fun handleSotFormatsReceived(formats: MutableList<StoFormat>?) {
         formats?.filterIsInstance(StoFormatCustom::class.java)?.firstOrNull()?.let { stoFormat ->
-            try {
-                if (lastFormat?.compareTo(stoFormat) != 0) {
-                    if (lastFormat == null) lastFormat = stoFormat
+            if (stoFormatCustom == null || stoFormatCustom?.uniqueID != stoFormat.uniqueID) {
+                try {
                     val stoButtonContents = stoFormat.getValues()["products"]
                     val bannerBg = stoFormat.getValues()["bg_img_mobile"]
                     optionValue = stoFormat.getValues()["option_redirection_url"] as String?
                     optionType = stoFormat.getValues()["option"] as String?
-                    bannerBg?.let {
-                        banner.set(stoFormat.getPath() + stoFormat.getValues()["bg_img_mobile"])
-                        Timber.e("bg_img ${banner.get()}")
-                    }
                     if (stoButtonContents is List<*>) {
                         mapProductToButton(buildStoButtonContents(stoButtonContents))
                                 .map {
@@ -116,27 +127,39 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                                         it
                                     }
                                 }
-                                .observeOn(AndroidSchedulers.mainThread())
-                                .doOnSubscribe {
-                                    clearFormat()
+                                .toSortedList { button1, button2 ->
+                                    button1.stoButtonContent.position.compareTo(button2.stoButtonContent.position)
                                 }
-                                .toList()
-                                .subscribe({ stoButtonContentModels ->
-                                               itemsCount = stoButtonContentModels.size
-                                               stoButtonContentModels.forEach { stoButtonContentModel ->
-                                                   val product = stoButtonContentModel.product
-                                                   if (product != null) {
-                                                       productsList.add(product)
-                                                       productsViewModelList.add(FavouriteProductsItemViewModel(cellModel = stoButtonContentModel.product.toCellModel(stoButtonContentModel.itemShoppingCart, locale = Locale.FRANCE, resources = resources),
-                                                                                                                expandedViews = mutableSetOf(),
-                                                                                                                resources = resources,
-                                                                                                                layout = R.layout.flagship_product_item,
-                                                                                                                isMatchParent = stoButtonContentModels.size < 3,
-                                                                                                                listener = productListener
-                                                       ))
-                                                   }
+                                .map { list ->
+                                    val filtedList = list.filterNotNull().filter {
+                                        it.product != null
+                                    }
+                                    productsList.clear()
+                                    productsList.addAll(filtedList.mapNotNull { it.product })
+                                    filtedList.map {
+                                        FavouriteProductsItemViewModel(cellModel = it.product!!.toCellModel(it.itemShoppingCart, locale = Locale.FRANCE, resources = resources),
+                                                                       expandedViews = mutableSetOf(),
+                                                                       resources = resources,
+                                                                       layout = R.layout.flagship_product_item,
+                                                                       isMatchParent = filtedList.size < 3,
+                                                                       listener = productListener
+                                        )
+                                    }
+                                }
 
+                                .subscribeOn(Schedulers.io())
+                                .observeOn(AndroidSchedulers.mainThread())
+                                .subscribe({
+                                               productsViewModelList.clear()
+                                               productsViewModelList.addAll(it)
+                                               bannerBg?.let {
+                                                   banner.set(stoFormat.getPath() + stoFormat.getValues()["bg_img_mobile"])
+                                                   Timber.e("bg_img ${banner.get()}")
                                                }
+                                               stoFormatCustom = stoFormat
+                                               stoFormatCustom?.position = 0
+                                               visible.set(true)
+
 
                                            },
                                            {
@@ -144,23 +167,24 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                                            })
                     }
 
+                } catch (e: Exception) {
+                    Timber.e(e.toString())
+                    CrashlyticsExceptionReporter.reportNotFatalException(e, "handleSotFormatsReceived")
                 }
-            } catch (e: Exception) {
-                Timber.e(e.toString())
-                CrashlyticsExceptionReporter.reportNotFatalException(e, "handleSotFormatsReceived")
-            }
 
+            }
         }
     }
 
     override fun clearFormat() {
         productsViewModelList.clear()
+        stoFormatCustom = null
 
     }
 
 
     fun getItemDecoration(context: Context): List<ItemDecoration> {
-        val space = context.convertDpToPixel(8)
+        val space = context.convertDpToPixel(4)
         return listOf<ItemDecoration>(object : RecyclerView.ItemDecoration() {
             override fun getItemOffsets(outRect: Rect, itemPosition: Int, parent: RecyclerView) {
                 with(outRect) {

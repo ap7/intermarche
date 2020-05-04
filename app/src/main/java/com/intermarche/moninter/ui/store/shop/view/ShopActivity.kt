@@ -295,6 +295,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
      * Details
      * ****************************************/
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
+        tagManager.sendOpenProductCriteo(product,null)
         tagManager.sendProductClickECom(product = product, context = this, quantity = viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount
                 ?: 0)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)

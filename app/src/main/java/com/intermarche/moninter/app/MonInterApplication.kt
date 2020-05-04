@@ -49,6 +49,8 @@ import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.didomi.sdk.Didomi
@@ -81,6 +83,8 @@ class MonInterApplication : BuildTypeApplication() {
                                     .build()
                     ).build())
         initBatch()
+        WordingServiceImp.init(injector)
+
 
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
         placesClient = Places.createClient(this)

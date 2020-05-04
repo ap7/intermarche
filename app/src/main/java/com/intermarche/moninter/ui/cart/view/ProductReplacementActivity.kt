@@ -98,7 +98,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                                         isProductReplace = true,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext,
-                                                        criteoSdkManager = tagManager.criteoSdkManager).apply { onLoading() }
+                                                        tagManager = tagManager).apply { onLoading() }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 

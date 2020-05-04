@@ -2,11 +2,13 @@ package com.intermarche.moninter.tools.criteo
 
 import android.annotation.SuppressLint
 import android.content.Context
+import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue.AbkBtn
 import com.criteo.storetailsdk.extras.StoAppCommunicator
 import com.criteo.storetailsdk.extras.interfaces.StoRetrieverInterface
 import com.criteo.storetailsdk.extras.models.StoProduct
 import com.criteo.storetailsdk.tracker.StoTracker
 import com.criteo.storetailsdk.tracker.utils.StoTrackerUtils
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType
 import com.criteo.storetailsdk.view.managing.StoPageType.None
 import com.criteo.storetailsdk.view.managing.StoPageType.StoCategoryPage
@@ -15,6 +17,8 @@ import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
+import com.criteo.storetailsdk.view.models.StoButterfly
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.product.Product
@@ -23,6 +27,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import io.reactivex.Observable
 import timber.log.Timber
@@ -34,6 +39,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val LAT_KEY = "lat"
         const val LON_KEY = "lon"
         const val STORE_ID_KEY = "store_id"
+        const val SHOP_TRACK_UNIVERS = "BOUTIQUE"
     }
 
     val stoTracker = StoTracker.getInstance(applicationContext).apply {
@@ -86,7 +92,8 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
             }
             StoProductPage -> {
                 if (product != null) {
-                    val formattedName = StoTrackerUtils.getFormattedProductLabel(product.label.trim())
+                    val productName = product.label.trim()
+                    val formattedName = if (univers != null && shelf != null && family != null) StoTrackerUtils.getFormattedRetailPage(univers.trim(), shelf.trim(), family.trim(), productName) else StoTrackerUtils.getFormattedProductLabel(productName)
                     stoTracker.lodProductPage(formattedName, product.getProductIdStoTracker())
                 }
 
@@ -97,9 +104,50 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         }
     }
 
+    fun lodHome() {
+        stoTracker.lodHomePage(0)
+    }
+
     fun trackOrderConfirmation(orderId: String) {
         stoTracker.buy(orderId)
     }
+
+    fun sendBasket(productId: String, stoFormat: StoFormat) {
+        stoTracker.basket(stoFormat, productId, AbkBtn)
+    }
+
+    fun sednNativeBasket(productId: String, productName: String) {
+        stoTracker.nativeBasket(productId, productName)
+    }
+
+    fun openProductPage(stoFormat: StoFormat, productId: String) {
+        stoTracker.openProductPage(stoFormat, productId)
+    }
+
+    fun openNativeProductPage(productId: String, productName: String) {
+        stoTracker.openNativeProductPage(productId, productName)
+    }
+
+    fun addToList(stoFormat: StoFormat, productId: String) {
+        stoTracker.addToList(stoFormat, productId)
+    }
+
+    fun onBindStoFormatTags(stoFormat: StoFormat, availability: Int) {
+        stoTracker.view(stoFormat)
+        stoTracker.imp(stoFormat)
+        stoTracker.availability(stoFormat, availability)
+    }
+
+    fun openOptionTag(stoFormat: StoFormat, stoFormatOptionType: StoFormatOptionType) {
+        stoTracker.openOption(stoFormat, stoFormatOptionType)
+
+    }
+
+    fun browseTag(stoFormat: StoFormat, productId: String) {
+        stoTracker.browse(stoFormat, productId)
+
+    }
+
 
     @SuppressLint("CheckResult")
     fun setStore() {
@@ -141,6 +189,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
                             }
                             stoTracker.setApplicationVersion(BuildConfig.HEADER_VERSION)
                             isCriteoEnabled = true
+                            lodHome()
 
                         },
                         {

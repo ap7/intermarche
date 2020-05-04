@@ -221,7 +221,6 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     private fun observeOnRemoteConfig() {
-        WordingServiceImp.init(injector)
         baseCompositeDisposable += remoteConfigContract.fetchRemoteConfigData()
                 .onErrorResumeNext { it: Throwable ->
                     CrashlyticsExceptionReporter.reportNotFatalException(it, "Failed to fetch remote config !! rcId : ${onlinePreferences.getAuthProfile()?.accountId} ${this::class.java.simpleName}.observeOnRemoteConfig()")

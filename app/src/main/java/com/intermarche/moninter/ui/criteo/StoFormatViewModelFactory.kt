@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.criteo
 
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -14,7 +15,7 @@ class StoFormatViewModelFactory(
         return ButterflyViewModel(shoppingCart, storesManager, productSearchRepository)
     }
 
-    fun supplyFlagship(flagShipProductListener: ProductRegularListener, resources: AndroidResources, bannerClickListener: FlagShipBannerClickListener?): FlagshipViewModel {
-        return FlagshipViewModel(shoppingCart, storesManager, productSearchRepository, resources, flagShipProductListener, bannerClickListener)
+    fun supplyFlagship(flagShipProductListener: ProductRegularListener, resources: AndroidResources, bannerClickListener: FlagShipBannerClickListener?,tagManager: TagManager): FlagshipViewModel {
+        return FlagshipViewModel(shoppingCart, storesManager, productSearchRepository, resources, flagShipProductListener, bannerClickListener,tagManager)
     }
 }

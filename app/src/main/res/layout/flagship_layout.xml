@@ -9,7 +9,7 @@
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
-        visible="@{model!=null}"
+        visible="@{model.visible}"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginBottom="@dimen/value_16dp"
@@ -30,9 +30,9 @@
             <ImageView imageUrl="@{model.banner}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:adjustViewBounds="true"
                 android:onClick="@{() -> model.onBannerClick()}"
                 android:scaleType="fitXY"
-                android:adjustViewBounds="true"
                 tools:src="@color/red" />
         </androidx.cardview.widget.CardView>
 

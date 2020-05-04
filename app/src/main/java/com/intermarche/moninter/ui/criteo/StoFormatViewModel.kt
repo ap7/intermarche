@@ -15,12 +15,15 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.criteo.CriteoProductFetched
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
 abstract class StoFormatViewModel(
@@ -31,6 +34,7 @@ abstract class StoFormatViewModel(
 
     @OnLifecycleEvent(ON_CREATE)
     fun observeShoppingCartChange() {
+        Timber.d("StoFormatViewModel init")
         compositeDisposable.add(shoppingCart.observeChanges(ITM)
                                         .distinctUntilChanged()
                                         .observeOn(AndroidSchedulers.mainThread())
@@ -45,6 +49,7 @@ abstract class StoFormatViewModel(
     abstract fun onShoppingCartChanged(items: Collection<Item>)
     @OnLifecycleEvent(ON_RESUME)
     fun addSotFormatsListener() {
+        Timber.d("StoFormatViewModel add listener")
         StoEventCommunicator.addStoFormatsListener(this)
     }
 
@@ -59,24 +64,32 @@ abstract class StoFormatViewModel(
     }
 
     fun mapProductToButton(listButtonContent: List<StoButtonContent>): Observable<StoButtonContentModel> {
+
+        var safeStore: Store? = null
         return storesManager.getStoreOrError()
                 .flatMapObservable { store ->
+                    safeStore = store
                     Observable.fromIterable(listButtonContent)
-                            .flatMapSingle { button ->
-                                productSearchRepository.getProductsByIdsNtf(storeId = store.id, productsIds = button.productIds)
-                                        .map {
-                                            CriteoProductFetched.addList(it)
-                                            val productButton = it.firstOrNull { product -> product.isAvailable }
-                                             StoButtonContentModel(itemShoppingCart = if (productButton != null) shoppingCart[productButton.idProduit] else null, product = productButton, stoButtonContent = button)
-
-                                        }
-                            }
                 }
+                .flatMapSingle { button ->
+                  return@flatMapSingle  safeStore?.let {store ->
+                        productSearchRepository.getProductsByIdsNtf(storeId = store.id, productsIds = button.productIds)
+                                .map {
+                                    CriteoProductFetched.addList(it)
+                                    val productButton = it.firstOrNull { product -> product.isAvailable }
+                                    StoButtonContentModel(itemShoppingCart = if (productButton != null) shoppingCart[productButton.idProduit] else null, product = productButton, stoButtonContent = button)
+
+                                }.subscribeOn(Schedulers.io())
+                    }?:Single.error(Throwable("No store"))
+
+                }
+                .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
     }
 
     abstract fun handleSotFormatsReceived(formats: MutableList<StoFormat>?)
     override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {
+        Timber.d("onStoFormatsReceived")
         handleSotFormatsReceived(formats)
     }
 

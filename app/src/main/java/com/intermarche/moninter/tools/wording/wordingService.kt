@@ -5,7 +5,6 @@ import com.intermarche.moninter.domain.wording.WordingRepository
 import javax.inject.Inject
 
 object WordingServiceImp : WordingService() {
-
     fun getStringByName(name: String): String {
         return wordingRepository.getStringByName(name) ?: ""
 

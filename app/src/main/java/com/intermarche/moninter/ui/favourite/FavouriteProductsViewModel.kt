@@ -12,6 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.recyclerview.widget.DividerItemDecoration
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -116,7 +117,7 @@ class FavouriteProductsViewModel(
     }
 
     interface ProductRegularListener : BaseProductsListListener {
-        fun onShoppingCartClick(model: CellProductModel)
+        fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat? = null)
         fun onShoppingCartQuantityClick(model: CellProductModel)
     }
 
@@ -125,7 +126,7 @@ class FavouriteProductsViewModel(
     }
 
     interface BaseProductsListListener {
-        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
+        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout,stoFormat: StoFormat?)
 
 
     }
@@ -715,7 +716,8 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
                                      val checkedStateListener: FavoriteCheckListener? = null,
                                      val isMatchParent: Boolean = false,
                                      override val layout: Int = R.layout.binded_product_list_item,
-                                     override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
+                                     override val variable: Int = BR.model,
+                                     val stoFormat: StoFormat? = null) : AutobindedViewModel, BaseObservable() {
 
     //================================================
     // Exposed data
@@ -808,13 +810,13 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
 
     fun onShoppingCartClick(view: View? = null) {
         if (listener is ProductRegularListener) {
-            listener.onShoppingCartClick(cellModel)
+            listener.onShoppingCartClick(cellModel,stoFormat)
         }
     }
 
     fun onProductClicked(view: View) {
         if (!isAvailable) return
-        listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
+        listener?.onShowDetails(cellModel.product, view as ProductCellLayout,stoFormat)
     }
 
     override fun onCleared() {

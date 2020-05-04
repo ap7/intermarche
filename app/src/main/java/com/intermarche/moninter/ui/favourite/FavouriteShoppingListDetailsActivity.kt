@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
@@ -110,7 +111,8 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
-    override fun onShoppingCartClick(model: CellProductModel) {
+    override fun onShoppingCartClick(model: CellProductModel,stoFormat: StoFormat?) {
+        tagManager.sendProductAddBasketCriteo(model.product,null)
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
             tagManager.sendAddToCartFromShoppingList(model.product)
@@ -122,7 +124,8 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
 
-    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout,stoFormat: StoFormat?) {
+        tagManager.sendOpenProductCriteo(product,null)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!)
         this.window.applyDefaultTransitions()
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE), activityOptions.toBundle())

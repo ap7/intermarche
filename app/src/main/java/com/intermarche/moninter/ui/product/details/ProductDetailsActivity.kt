@@ -59,11 +59,20 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         private const val EXTRA_PRODUCT = "EXTRA_PRODUCT"
         private const val EXTRA_PRODUCTDETAILS = "EXTRA_PRODUCTDETAILS"
         private const val OPENED_FROM = "OPENED_FROM"
+        private const val EXTRA_UNIVERSE_NAME = "universe_name"
+        private const val EXTRA_SHELF_NAME = "shelf_name"
+        private const val EXTRA_FAMILY_NAME = "family_name"
 
-        fun createIntent(context: Context, product: Product, from: OpenedFrom?): Intent =
+        fun createIntent(context: Context, product: Product, from: OpenedFrom?, universeName: String? = null, shelfName: String? = null, familyName: String? = null): Intent =
                 context.intentFor<ProductDetailsActivity>()
-                        .putExtra(EXTRA_PRODUCT, product)
-                        .putExtra(OPENED_FROM, from)
+                        .apply {
+                            putExtra(EXTRA_PRODUCT, product)
+                            putExtra(OPENED_FROM, from)
+                            if (universeName != null) putExtra(EXTRA_UNIVERSE_NAME, universeName)
+                            if (shelfName != null) putExtra(EXTRA_SHELF_NAME, shelfName)
+                            if (familyName != null) putExtra(EXTRA_FAMILY_NAME, familyName)
+                        }
+
 
         fun createIntent(context: Context, productDetails: ProductDetails): Intent =
                 context.intentFor<ProductDetailsActivity>()
@@ -103,7 +112,9 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     var productDetails: ProductDetails? = null
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
-
+    private var universeName: String? = null
+    private var shelfName: String? = null
+    private var familyName: String? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
@@ -112,6 +123,15 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         if (intent.hasExtra(EXTRA_PRODUCTDETAILS)) {
             productDetails = intent.getParcelableExtra(EXTRA_PRODUCTDETAILS)
 
+        }
+        if (intent.hasExtra(EXTRA_UNIVERSE_NAME)) {
+            universeName = intent.getStringExtra(EXTRA_UNIVERSE_NAME)
+        }
+        if (intent.hasExtra(EXTRA_SHELF_NAME)) {
+            shelfName = intent.getStringExtra(EXTRA_SHELF_NAME)
+        }
+        if (intent.hasExtra(EXTRA_FAMILY_NAME)) {
+            familyName = intent.getStringExtra(EXTRA_FAMILY_NAME)
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
         tagContext.updatePageBrand(product.brand)
@@ -149,9 +169,10 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
     override fun onResume() {
         super.onResume()
-        tagManager.trackScreenCriteo(StoProductPage, product = product)
+        tagManager.trackScreenCriteo(StoProductPage, product = product, univers = universeName, shelf = universeName, family = familyName)
         viewModel.listener = this
-        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull() ?: 0)
+        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
+                ?: 0)
     }
 
     override fun onPause() {

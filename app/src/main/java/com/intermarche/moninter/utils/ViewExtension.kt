@@ -390,6 +390,8 @@ fun isTakeAllPlace(productCellLayout: ProductCellLayout, takeAllPlace: Boolean?)
         val layoutParams = productCellLayout.layoutParams
         if (it) {
             layoutParams.width = LayoutParams.MATCH_PARENT
+        } else {
+            if (layoutParams.width == LayoutParams.MATCH_PARENT) layoutParams.width = productCellLayout.context.convertDpToPixel(150)
         }
     }
 }

@@ -131,7 +131,7 @@
                 android:padding="@dimen/value_4dp"
                 android:text="@{model.quantityLabel}"
 
-                tools:text="10" />
+                tools:text="10 kg" />
 
             <ImageButton android:id="@+id/search_result_cell_cart_button"
                 visible="@{!model.isProductInCart &amp;&amp; !model.isEditMode &amp;&amp; !model.readOnly}"
@@ -145,7 +145,7 @@
                 android:onClick="@{model::onShoppingCartClick}"
                 app:layout_constraintTop_toTopOf="@+id/search_result_cell_quantity"
                 app:srcCompat="@drawable/ic_cart_add"
-                tools:visibility="visible" />
+                tools:visibility="gone" />
 
         </FrameLayout>
 

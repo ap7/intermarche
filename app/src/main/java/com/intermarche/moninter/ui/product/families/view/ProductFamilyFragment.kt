@@ -135,7 +135,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                         this,
                                                         isUserConnected = viewModel.userSession.isSignedIn(),
                                                         tagContext = tagContext,
-                                                        criteoSdkManager = tagManager.criteoSdkManager).apply { onLoading() }
+                                                        tagManager = tagManager).apply { onLoading() }
 
 
     }

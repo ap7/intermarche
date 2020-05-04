@@ -199,9 +199,14 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[QUERY_SEARCH_KEY] = query
     }
 
+
     fun updateBoutiquePageName(pageName: String) {
         screensVariables[PAGE_BOUTIQUE_NAME_KEY] = pageName
     }
+
+    fun getUniversName() = screensVariables[PAGE_CATEGORY_KEY]
+    fun getShelfName() = screensVariables[PAGE_SUB_CATEGORY_KEY]
+    fun getFamilyName() = screensVariables[PAGE_SUB_SUB_CATEGORY_KEY]
 
     //================================================
     // Private method
@@ -401,7 +406,8 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     if (isMarketPlace) {
         bundle.putString(PRODUCT_DIMENSION_62, marketPlace?.seller?.name ?: "")
         bundle.putString(PRODUCT_DIMENSION_63, marketPlace?.seller?.ratings?.rate?.toString() ?: "")
-        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString() ?: "")
+        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString()
+                ?: "")
         bundle.putString(PRODUCT_DIMENSION_65, marketPlace?.offers?.size.toString())
     }
     acceptSubstitution?.let {

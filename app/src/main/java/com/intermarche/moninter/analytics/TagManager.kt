@@ -4,8 +4,11 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue.AbkBtn
 import com.criteo.storetailsdk.tracker.StoTracker
+import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
@@ -50,6 +53,8 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
+import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
+import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Observable
 import org.json.JSONObject
@@ -96,13 +101,6 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun withFireBaseAnalytics(closure: FireBaseTagManager.() -> Unit) {
         tagLooper.sendTag { fireBaseTagManager.closure() }
-    }
-
-
-    fun trackScreenCriteo(stoPageType: StoPageType, availableProducts: Int = 0, univers: String? = null, shelf: String? = null, family: String? = null, product: Product? = null) {
-        if (criteoSdkManager.isCriteoEnabled) {
-            criteoSdkManager.trackScreen(stoPageType, availableProducts, univers, shelf, family, product)
-        }
     }
 
 
@@ -1048,6 +1046,49 @@ class TagManager(private val tagLooper: TagLooper,
             }
         }
 
+    }
+
+    fun trackScreenCriteo(stoPageType: StoPageType, availableProducts: Int = 0, univers: String? = null, shelf: String? = null, family: String? = null, product: Product? = null) {
+        criteoSdkManager.trackScreen(stoPageType, availableProducts, univers, shelf, family, product)
+
+    }
+
+    fun sendProductAddBasketCriteo(product: Product, stoFormat: StoFormat?) {
+        val productId = product.getProductIdStoTracker()
+        if (stoFormat != null) {
+            criteoSdkManager.sendBasket(productId, stoFormat)
+        } else {
+            criteoSdkManager.sednNativeBasket(productId, product.label)
+        }
+    }
+
+    fun sendOpenProductCriteo(product: Product, stoFormat: StoFormat?) {
+        val productId = product.getProductIdStoTracker()
+        if (stoFormat != null) {
+            criteoSdkManager.openProductPage(stoFormat, productId)
+        } else {
+            criteoSdkManager.openNativeProductPage(productId, product.label)
+        }
+    }
+
+    fun sendAddToListCriteo(stoFormat: StoFormat?, product: Product) {
+        if (stoFormat != null) {
+            criteoSdkManager.addToList(stoFormat, product.getProductIdStoTracker())
+
+        }
+    }
+
+    fun sendStoFormatBind(stoFormat: StoFormat, availability: Int) {
+        criteoSdkManager.onBindStoFormatTags(stoFormat = stoFormat, availability = availability)
+    }
+
+    fun sendOpenOptionTagCriteo(stoFormat: StoFormat, stoFormatOptionType: StoFormatOptionType) {
+        criteoSdkManager.openOptionTag(stoFormat, stoFormatOptionType)
+    }
+
+    fun sendBrowseTagCriteo(stoFormat: StoFormat, product: Product) {
+        val productId = product.getProductIdStoTracker()
+        criteoSdkManager.browseTag(stoFormat = stoFormat, productId = productId)
     }
 
     private fun updatePageProperties(context: Context) {

@@ -12,6 +12,7 @@ import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -396,7 +397,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                            readOnly = true,
                                            expandedViews = mutableSetOf(),
                                            listener = object : FavouriteProductsViewModel.BaseProductsListListener {
-                                               override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+                                               override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout,stoFormat: StoFormat?) {
+                                                   tagManager.sendOpenProductCriteo(product,null)
                                                    listener?.onGoToProductHeterogeneous(product)
                                                }
                                            })

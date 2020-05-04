@@ -149,7 +149,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
         }
-        searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext,criteoSdkManager = tagManager.criteoSdkManager)
+        searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext, tagManager = tagManager)
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 
@@ -312,6 +312,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                        state.error -> handleError(state.asError())
                                        state.loading -> searchViewManager.onLoading()
                                    }
+                                   tagManager.trackScreenCriteo(StoSearchPage)
                                    tagManager.tagScreenView(this, screenName)
                                }, {
                                    tagContext.updateSearchResult(null, null)
@@ -451,7 +452,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                forceReload: Boolean = true) {
         butterFlyViewModel.clearFormat()
         tagContext.updateQuerySearch(currentTerms)
-        tagManager.trackScreenCriteo(StoSearchPage)
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
             searchViewManager.clearContent()
             viewModel.setSearchQuery(currentTerms, filters)

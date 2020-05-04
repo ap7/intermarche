@@ -152,6 +152,7 @@
                 android:layout_height="@dimen/value_40dp"
                 android:text="@{model.quantityLabel}"
                 app:layout_constraintEnd_toEndOf="@+id/search_result_cell_cart_button"
+                tools:visibility="gone"
                 tools:text="10" />
 
         </RelativeLayout>

@@ -98,8 +98,7 @@
         <item name="autoSizeTextType">uniform</item>
         <item name="autoSizeMinTextSize">10sp</item>
         <item name="autoSizeMaxTextSize">13sp</item>
-        <item name="android:maxLines">1</item>
-    </style>
+     </style>
 
     <style name="AppTheme.TextAppearence.splash.version" parent="AppTheme">
         <item name="android:textColor">@color/black</item>

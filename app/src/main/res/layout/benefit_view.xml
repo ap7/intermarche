@@ -1,34 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
-        tools:showIn="@layout/product_list_item">
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="@layout/product_list_item">
 
     <data>
 
-        <variable
-            name="benefitView"
-            type="com.intermarche.moninter.ui.shared.views.benefit.UiBenefit"/>
+        <variable name="benefitView"
+            type="com.intermarche.moninter.ui.shared.views.benefit.UiBenefit" />
 
-        <variable
-            name="hasBenefit"
-            type="Boolean"/>
+        <variable name="hasBenefit" type="Boolean" />
 
-        <variable
-            name="transitionName"
-            type="String"/>
+        <variable name="transitionName" type="String" />
     </data>
 
-    <com.intermarche.moninter.ui.shared.views.benefit.BenefitView
-        style="@style/AppTheme.Benefit"
+    <com.intermarche.moninter.ui.shared.views.benefit.BenefitView style="@style/AppTheme.Benefit"
         benefitView="@{benefitView}"
         visible="@{hasBenefit}"
         whenNotVisible='@{"invisible"}'
-        android:layout_width="match_parent"
+        android:layout_width="@dimen/value_96dp"
         android:layout_height="match_parent"
         android:orientation="horizontal"
         android:transitionName="@{transitionName}"
         tools:background="@color/benefit_immediate_reduction">
-        <include layout="@layout/benefit_view_contents"/>
+
+        <include layout="@layout/benefit_view_contents" />
     </com.intermarche.moninter.ui.shared.views.benefit.BenefitView>
 
 </layout>

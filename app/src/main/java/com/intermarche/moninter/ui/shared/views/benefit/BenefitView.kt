@@ -16,7 +16,9 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.utils.toColorStateList
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.show
 import java.util.Locale
 
 open class BenefitView : LinearLayout {
@@ -39,9 +41,12 @@ open class BenefitView : LinearLayout {
         bindBenefitBackground(benefit)
         if (benefit.leftText == null) {
             leftView.go()
-            updateWidth()
-            changeStyleRightView()
+            updateWidth(true)
+            changeStyleRightView(true)
         } else {
+            leftView.show()
+            updateWidth(false)
+            changeStyleRightView(false)
             leftView.apply {
                 text = benefit.leftText
                 layoutParams = layoutParams.apply { width = benefit.leftTextWidth }
@@ -50,19 +55,22 @@ open class BenefitView : LinearLayout {
         rightView.text = benefit.rightText
     }
 
-    private fun updateWidth() {
+    private fun updateWidth(oneText: Boolean) {
         val updateLayoutParams = this.layoutParams
-        updateLayoutParams.width = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+        if (oneText) {
+            updateLayoutParams.width = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+        }else{
+            updateLayoutParams.width=this.context.convertDpToPixel(96)
+        }
         this.layoutParams = updateLayoutParams
         requestLayout()
     }
 
-    private fun changeStyleRightView() {
+    private fun changeStyleRightView(oneText: Boolean) {
         if (VERSION.SDK_INT >= VERSION_CODES.M) {
-            rightView.setTextAppearance(R.style.AppTheme_Benefit_Text_OneText)
+            rightView.setTextAppearance( if (oneText) R.style.AppTheme_Benefit_Text_OneText else R.style.AppTheme_Benefit_Text_Right)
         } else {
-
-            rightView.setTextAppearance(rightView.context, R.style.AppTheme_Benefit_Text_OneText)
+            rightView.setTextAppearance(rightView.context,if (oneText) R.style.AppTheme_Benefit_Text_OneText else R.style.AppTheme_Benefit_Text_Right)
         }
 
     }

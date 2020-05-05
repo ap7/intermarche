@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.ItemTouchHelper.Callback
 import androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.dimen
 
@@ -17,7 +18,8 @@ class SwipeLeftRightCallbacks(context: Context,
                               private val leftImageRes: Int,
                               private val rightImageRes: Int,
                               private val onLeftSwipe: (Int) -> Unit,
-                              private val onRightSwipe: (Int) -> Unit) : Callback() {
+                              private val onRightSwipe: (Int) -> Unit,
+                              private val swipeRefreshLayout: SwipeRefreshLayout? = null) : Callback() {
     private val iconLeft = context.getDrawable(leftImageRes)
     private val iconRight = context.getDrawable(rightImageRes)
     private val drawableHeight = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_height)
@@ -77,5 +79,10 @@ class SwipeLeftRightCallbacks(context: Context,
             this.iconLeft?.draw(c)
         }
         super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
+    }
+
+    override fun onSelectedChanged(viewHolder: ViewHolder?, actionState: Int) {
+        super.onSelectedChanged(viewHolder, actionState);
+        swipeRefreshLayout?.isEnabled = actionState != ItemTouchHelper.ACTION_STATE_SWIPE
     }
 }

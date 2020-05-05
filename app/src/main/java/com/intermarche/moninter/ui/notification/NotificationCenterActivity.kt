@@ -37,7 +37,7 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         }, onRightSwipe = {
             viewModel.markNotificationAsRead(it)
             notification_center_list.adapter?.notifyItemChanged(it)
-        }))
+        }, swipeRefreshLayout = notification_swipe_refresh))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

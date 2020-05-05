@@ -77,7 +77,7 @@ class ShoppingCartExtensionsTest {
                                    quantityIncrement = 250)
         val quantity = 1500
         //then
-        Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("1,5kg")
+        Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("1,5 kg")
     }
 
     @Test
@@ -88,7 +88,7 @@ class ShoppingCartExtensionsTest {
                                    quantityIncrement = 250)
         val quantity = 500
         //then
-        Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("500g")
+        Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("500 g")
     }
 
     @Test
@@ -99,7 +99,7 @@ class ShoppingCartExtensionsTest {
                                    quantityIncrement = 250)
         val quantity = 1000
         //then
-        Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("1kg")
+        Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("1 kg")
     }
 
     @Test
@@ -157,7 +157,7 @@ class ShoppingCartExtensionsTest {
                         acceptsSubstitution = false,
                         isSynced = true)
         //then
-        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5 kg")
     }
 
     @Test
@@ -171,7 +171,7 @@ class ShoppingCartExtensionsTest {
                         acceptsSubstitution = false,
                         isSynced = true)
         //then
-        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500 g")
     }
 
     @Test
@@ -185,6 +185,6 @@ class ShoppingCartExtensionsTest {
                         acceptsSubstitution = false,
                         isSynced = true)
         //then
-        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1 kg")
     }
 }

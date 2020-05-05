@@ -68,9 +68,9 @@ class QuantityContentTest {
         Truth.assertThat(list.size).isEqualTo(11)
         Truth.assertThat(list[0]).isSameAs(Item.DeleteItem)
         Truth.assertThat(list[0].units).isEqualTo(0)
-        Truth.assertThat(list[1].label).isEqualTo("500g")
+        Truth.assertThat(list[1].label).isEqualTo("500 g")
         Truth.assertThat(list[1].units).isEqualTo(1)
-        Truth.assertThat(list.last().label).isEqualTo("5kg")
+        Truth.assertThat(list.last().label).isEqualTo("5 kg")
         Truth.assertThat(list.last().units).isEqualTo(10)
     }
 

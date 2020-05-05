@@ -132,7 +132,7 @@ class UiOrderDetailsProductTest {
                                          quantityIncrement = 250,
                                          quantityIncrementCount = 5)
         //then
-        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5 kg")
     }
 
     @Test
@@ -143,7 +143,7 @@ class UiOrderDetailsProductTest {
                                          quantityIncrement = 250,
                                          quantityIncrementCount = 1)
         //then
-        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500 g")
     }
 
     @Test
@@ -154,7 +154,7 @@ class UiOrderDetailsProductTest {
                                          quantityIncrement = 250,
                                          quantityIncrementCount = 3)
         //then
-        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1 kg")
     }
 
     @Test

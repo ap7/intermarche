@@ -13,6 +13,7 @@ import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.featureflipping.Feature
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
@@ -20,7 +21,6 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.inflate
 
 
@@ -55,6 +55,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         val resetAllButton = debugNavigationView.menu.findItem(R.id.reset_all_features_button)
         resetAllButton.apply {
             setOnMenuItemClickListener {
+                appFeatures = LocalFeatureFlipping.appFeatures
                 LocalFeatureFlipping.resetFeatureFlippingSharedPref()
                 debugNavigationView.menu.removeGroup(R.id.features_flipping_group)
                 initializeFeatureToggleSection(debugContainerView)
@@ -62,13 +63,13 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             }
             this.isVisible = BuildConfig.BUILD_TYPE != "rc"
         }
-        val batchDebuggerButton= debugNavigationView.menu.findItem(R.id.batch_debugger_button)
+        val batchDebuggerButton = debugNavigationView.menu.findItem(R.id.batch_debugger_button)
         batchDebuggerButton.apply {
             setOnMenuItemClickListener {
                 startDebugActivity(this@BuildTypeActivity)
                 true
             }
-         }
+        }
         while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)
             if (menuItem.groupId == R.id.env_group) {

@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq

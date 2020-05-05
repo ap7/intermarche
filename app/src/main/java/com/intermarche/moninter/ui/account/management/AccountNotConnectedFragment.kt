@@ -46,6 +46,7 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
 
     private val signInButton by bindView<Button>(R.id.sign_in_button)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
+    private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
 
     //================================================
     // Lifecycle
@@ -87,6 +88,7 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
             launchSignInFragment()
         }
         signUpButton.setOnClickListener { context?.run { goTo(SignUpCredentialsActivity.createIntent(this)) } }
+        goToHelpButton.setOnClickListener { context?.run { goTo(AccountHelpActivity.createIntent(this, true)) } }
     }
 
     //================================================

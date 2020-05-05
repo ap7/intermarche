@@ -995,6 +995,8 @@
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
     <string name="account_login_description">Connectez-vous à votre compte pour accéder à l’ensemble des fonctionnalités de votre application !</string>
     <string name="account_login_connect">Me connecter</string>
+	<string name="account_login_help">Besoin d\'aide\u00a0?</string>
+	<string name="account_login_go_to_help">Accéder au SAV</string>
 
     <string name="account_register_title">Nouveau client\u00a0?</string>
     <string name="account_register_description">Enregistrez-vous pour bénéficier de tous les avantages Intermarché. C\'est rapide et gratuit.</string>

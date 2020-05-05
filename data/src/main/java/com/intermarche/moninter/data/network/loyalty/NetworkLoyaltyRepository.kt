@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.SingleSource

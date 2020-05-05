@@ -57,7 +57,7 @@ sealed class Field<T> {
             return validateRequired(value, required) {
                 when {
                     it.length > 64 -> Either(false, R.string.signup_error_email_too_long)
-                    !Patterns.EMAIL_ADDRESS.matcher(it).matches() -> Either(false, R.string.signup_error_invalid_email)
+                    !Patterns.EMAIL_ADDRESS.matcher(it).matches() or it.contains(".@") -> Either(false, R.string.signup_error_invalid_email)
                     else -> Either.OK
                 }
             }

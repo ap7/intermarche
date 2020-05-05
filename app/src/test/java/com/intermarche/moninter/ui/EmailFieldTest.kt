@@ -22,5 +22,6 @@ class EmailFieldTest {
     @Test
     fun should_email_be_invalid() {
         Truth.assertThat(EmailField.validate("test@intermarche", true)).isEqualTo(Either(false, string.signup_error_invalid_email))
+        Truth.assertThat(EmailField.validate("test.@intermarche", true)).isEqualTo(Either(false, string.signup_error_invalid_email))
     }
 }

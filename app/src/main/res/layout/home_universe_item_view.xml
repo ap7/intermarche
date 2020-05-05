@@ -30,7 +30,7 @@
                     android:layout_height="match_parent"
                     android:adjustViewBounds="true"
                     android:scaleType="fitXY"
-                    bind:imageCategoryHomeRes="@{model.image}"
+                    bind:imageCategoryHomeRes="@{model.productCategory.id}"
                     tools:src="@drawable/bg_rayon_tout_le_bio_small"/>
 
                 <TextView android:layout_width="match_parent"

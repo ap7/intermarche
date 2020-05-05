@@ -56,7 +56,6 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
     fun setHomeUniverse(onSuccessHomeGalleries: ((HomeGalleries) -> Unit)? = null, onFailureHomeGalleries: ((Throwable) -> Unit)? = null) {
         getUniverses.execute(forceLoad = true, onSuccessHomeGalleries = onSuccessHomeGalleries, onFailureHomeGalleries = onFailureHomeGalleries)
                 .subscribeOn(ItmSchedulers.io())
-                .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .first(Triple(null, emptyList(), false))
                 .subscribe({ triple ->
@@ -72,7 +71,6 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
                                } else {
                                    visibilityInHomeListener?.hide()
                                }
-
 
                            }, {
                                homeUniverseItemViewModels.clear()

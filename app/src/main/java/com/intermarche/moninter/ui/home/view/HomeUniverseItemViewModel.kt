@@ -11,14 +11,13 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
-import com.intermarche.moninter.ui.product.universes.view.localSmallImageResId
+import com.intermarche.moninter.ui.product.universes.view.getHomeImageUniverse
 
 
 class HomeUniverseItemViewModel(val productCategory: ProductCategory, val listener: HomeCategoryClickListener?) : AutobindedViewModel {
     override val layout = R.layout.home_universe_item_view
     override val variable = BR.model
     val title = productCategory.name
-    val image = productCategory.localSmallImageResId
     fun onCategoryClicked(v: View) {
         listener?.onCategoryClicked(productCategory = productCategory)
     }
@@ -35,12 +34,10 @@ class HomePromoGalleryItemViewModel(val gallery: Gallery, val listener: HomeCate
     }
 }
 
-@BindingAdapter("bind:imageCategoryHomeUrl")
-fun loadImage(view: ImageView, url: String) {
-    Glide.with(view.context).load(url).apply(RequestOptions().override(view.context.resources.getDimensionPixelSize(R.dimen.width_home_category), view.context.resources.getDimensionPixelSize(R.dimen.height_home_category)).centerCrop()).into(view)
-}
 
 @BindingAdapter("bind:imageCategoryHomeRes")
-fun loadImage(view: ImageView, res: Int) {
-    Glide.with(view.context).load(res).apply(RequestOptions().override(view.context.resources.getDimensionPixelSize(R.dimen.width_home_category), view.context.resources.getDimensionPixelSize(R.dimen.height_home_category)).centerCrop()).into(view)
+fun loadImage(view: ImageView, idCategory: Int) {
+    val drawable = getHomeImageUniverse(view.context, idCategory)
+    view.setImageDrawable(drawable)
 }
+

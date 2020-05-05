@@ -128,9 +128,13 @@ class ProductUniversesViewManager(view: View,
                 imageView.apply {
                     if (isUniversesImagesEnabled()) {
                         imageUrl?.let { url ->
-                            loadUrl(imageUrl, ImageOption.error(imageResId ?: R.drawable.bg_universe_placeholder))
-                        } ?: loadResource(imageResId, ImageOption.placeholder(R.drawable.bg_universe_placeholder))
-                    } else loadResource(imageResId, ImageOption.placeholder(R.drawable.bg_universe_placeholder))
+                            loadUrl(imageUrl, ImageOption.error(imageResId
+                                                                        ?: R.drawable.bg_universe_placeholder))
+                        }
+                                ?: this.setImageDrawable(this.context.getDrawable(imageResId))
+                    } else {
+                        this.setImageDrawable(this.context.getDrawable(imageResId))
+                    }
                 }
                 view.setOnClickListener { onClick(this) }
             }

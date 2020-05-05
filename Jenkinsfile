@@ -6,6 +6,11 @@ pipeline {
         choice(name: 'type', choices: ['Auto', 'Sprint', 'Release'], description: 'Type of build')
         string(defaultValue: "", description: 'The number of the sub version (Integer) => S1, S2, RC1, RC2, ...', name: 'subversion')
     }
+    options {
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '20'))
+        ansiColor('xterm')
+    }
     stages {
         stage('Init') {
             agent {

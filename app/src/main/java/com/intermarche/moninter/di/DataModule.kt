@@ -467,7 +467,7 @@ class DataModule {
                                  accountService: AccountService,
                                  cache: Cache<LoyaltyState>,
                                  localPreferences: LocalPreferences): LoyaltyRepository {
-        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, cache, LocalFeatureFlipping.isFeatureLsCardEnabled(), localPreferences)
+        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, cache, localPreferences)
     }
 
     @Provides

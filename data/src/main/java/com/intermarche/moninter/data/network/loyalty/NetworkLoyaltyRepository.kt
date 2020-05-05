@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.SingleSource
@@ -24,7 +25,6 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                                private val gson: Gson,
                                private val accountService: AccountService,
                                private val cache: Cache<LoyaltyState>,
-                               private val isFeatureLsCardEnabled: Boolean,
                                private val localPreferences: LocalPreferences) : LoyaltyRepository {
 
     companion object {
@@ -40,9 +40,9 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
             }
         }
 
-        return Single.fromCallable { createLoyaltyQuery(isFeatureLsCardEnabled, loyaltyNumber, firstName, lastName, birthDate, dateTime) }
+        return Single.fromCallable { createLoyaltyQuery(LocalFeatureFlipping.isFeatureLsCardEnabled(), loyaltyNumber, firstName, lastName, birthDate, dateTime) }
                 .flatMap { request ->
-                    if (isFeatureLsCardEnabled) if (verifyCardStatus) loyaltyApi.checkCardStatus(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request) else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
+                    if (LocalFeatureFlipping.isFeatureLsCardEnabled()) if (verifyCardStatus) loyaltyApi.checkCardStatus(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request) else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
                     else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_LEGACY, request)
                 }
                 .map { response ->
@@ -68,12 +68,12 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     private fun handleLoyaltyStateResponse(response: Response<out LoyaltyResponse>): LoyaltyState {
         return when {
             response.isSuccessful -> {
-                response.body()?.toLoyaltyState(isFeatureLsCardEnabled)
+                response.body()?.toLoyaltyState(LocalFeatureFlipping.isFeatureLsCardEnabled())
                         ?: throw UnexpectedException("Body null")
             }
             response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
             else -> {
-                if (isFeatureLsCardEnabled) {
+                if (LocalFeatureFlipping.isFeatureLsCardEnabled()) {
                     throw response.parseError(gson).toException()
                 } else {
                     throw response.parseErrorLegacy(gson).toException()

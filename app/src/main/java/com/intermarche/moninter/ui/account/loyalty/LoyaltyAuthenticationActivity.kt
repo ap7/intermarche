@@ -42,7 +42,6 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
     private val singInButton by bindView<Button>(R.id.sign_in_button)
     private val registerButton by bindView<Button>(R.id.sign_up_button)
     private val signUpDescText by bindView<TextView>(R.id.sign_up_description)
-    private val signInDescText by bindView<TextView>(R.id.sign_in_description)
 
     private var userWantsNewCard: Boolean = false
     //================================================
@@ -66,10 +65,10 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
     private fun initViews() {
         signUpImage.setImageDrawable(getDrawable(R.drawable.img_loyalty))
         signUpDescText.text = getString(R.string.loyalty_signup_desc)
-        signInDescText.text = getString(R.string.loyalty_signin_desc)
         singInButton.setOnClickListener {
             launchSignInFragment()
         }
+
         registerButton.setOnClickListener {
             goTo(SignUpCredentialsActivity.createIntent(this, isFromLoyalty = true), CREDENTIAL_REQUEST_CODE)
         }

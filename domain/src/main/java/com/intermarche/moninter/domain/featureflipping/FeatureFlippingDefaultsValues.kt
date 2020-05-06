@@ -11,7 +11,7 @@ object FeatureFlippingIds {
     const val DATA_DOME_FEATURE_ID = "datadome"
     const val DATA_DOME_USER_AGENT_FEATURE_ID = "datadome_user_agent"
     const val CRITEO_FLAGSHIP_FEATURE_ID = "criteo_flagship"
-    const val LS_CARD_FEATURE_ID = "ss_card"
+    const val LS_CARD_FEATURE_ID = "ls_card"
     const val ITM_MIGRATION_FEATURE_ID = "new_itm_connect"
     const val TGTG_REMOTE_FEATURE_ID = "too_good_to_go_remote"
     const val HOME_EDITO_REMOTE_FEATURE_ID = "home_edito_remote"

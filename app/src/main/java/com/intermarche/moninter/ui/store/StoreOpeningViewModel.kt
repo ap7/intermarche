@@ -19,7 +19,7 @@ class StoreOpeningViewModel(private val store: Store,
                             private val clock: Clock = Clock.system(ZONE_ID_PARIS)) {
 
     private val lineBreak = if(store.hasExceptionalDates()) "<br>" else ""
-    fun getCurrentOpenings(context: Context, withFont: Boolean = false) = store.computeOpenTillMessage(context, System.currentTimeMillis(), withFont)
+    fun getCurrentOpenings(context: Context, withFont: Boolean = false, now: Long = System.currentTimeMillis()) = store.computeOpenTillMessage(context, now, withFont)
     fun getCurrentOpeningsWithFont(context: Context) = (getCurrentOpenings(context, true) + lineBreak + store.getNextExceptionalDateLabel(context)).run { toHtmlSpanned() }
 
     val isShown = store.openingDays.isNotEmpty()

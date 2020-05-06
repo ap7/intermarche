@@ -9,6 +9,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
 
@@ -36,7 +38,7 @@ class ButterflyViewModel(shoppingCart: ShoppingCart,
                     val button = oldStoButton.copy(itemShoppingCart = items.firstOrNull { item -> item.product.idProduit == oldStoButton.product?.idProduit })
                     buttons.add(button)
                 }
-                stoFormat.value = currentButterfly.copy(buttonsButterfly = buttons.toList())
+                stoFormat.value = currentButterfly.copy(buttonsButterfly = buttons)
             }
         }
     }
@@ -46,34 +48,38 @@ class ButterflyViewModel(shoppingCart: ShoppingCart,
         val needUpdate = if (oldButterflyFormat == null) true else oldButterflyFormat.stoButterfly.uniqueID != butterflyFormat.uniqueID
 
         if (needUpdate) {
-            val newButtons = ArrayList<StoButtonContentModel>()
+            val newButtons = mutableListOf<StoButtonContentModel>()
             compositeDisposable.add(mapProductToButton(butterflyFormat.getButtonContentList())
+                                            .subscribeOn(Schedulers.io())
+                                            .map {
+                                                if (it.product == null && it.stoButtonContent.isMandatory)
+                                                    throw NoMandatoryProductAvailable()
+                                                else it
+                                            }
+                                            .filter {
+                                                it.product != null
+                                            }
+                                            .observeOn(AndroidSchedulers.mainThread())
                                             .subscribe({
                                                            newButtons.add(it)
                                                        },
                                                        {
                                                            Timber.e(it.toString())
-                                                           stoFormat.value = ButterFlyModel(butterflyFormat, emptyList())
+                                                           stoFormat.value = null
                                                        },
                                                        {
 
                                                            if (newButtons.isNotEmpty()) {
-                                                               if (newButtons.none {
-                                                                           it.product == null && it.stoButtonContent.isMandatory
-                                                                       } && newButtons.all { it.product != null }) {
 
-                                                                   newButtons.sortBy { it.stoButtonContent.position }
-                                                                   stoFormat.value = ButterFlyModel(butterflyFormat, newButtons.toList())
-                                                               } else {
-                                                                   stoFormat.value = null
-                                                               }
+                                                               newButtons.sortBy { it.stoButtonContent.position }
+                                                               stoFormat.value = ButterFlyModel(butterflyFormat, newButtons)
                                                            } else {
                                                                stoFormat.value = null
-                                                           }
-                                                       })
-            )
-        }
 
+                                                           }
+                                                       }))
+
+        }
     }
 
     override fun clearFormat() {

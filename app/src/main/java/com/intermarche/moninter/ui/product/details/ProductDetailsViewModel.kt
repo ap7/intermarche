@@ -29,6 +29,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
@@ -47,7 +48,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -217,7 +217,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun getBenefitUi() = benefits.map { it.toUiBenefit(resources, Locale.getDefault(), currency) }
-    private fun getBenefitConditions() = benefits.map { ProductBenefitDescriptionViewModel(it.toDescription(Locale.getDefault(), resources)) }
+    private fun getBenefitConditions() = benefits.map { ProductBenefitDescriptionViewModel(it.toDescription(Locale.getDefault())) }
 
 
     /* ****************************************

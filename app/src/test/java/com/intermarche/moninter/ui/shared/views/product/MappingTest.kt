@@ -7,12 +7,20 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.ProspectusBenefit
-import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_AMOUNT_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_PERCENTAGE_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_UNIT_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_LOYALTY_CARD_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_PROSPECTUS_DESCRIPTION
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
@@ -22,13 +30,19 @@ import java.util.Locale
 @Config(application = TestApplication::class)
 class MappingTest {
 
-    private lateinit var resources: AndroidResources
     private lateinit var locale: Locale
 
     @Before
     fun before() {
         locale = Locale.FRANCE
-        resources = AndroidResources(RuntimeEnvironment.application)
+        WordingServiceImp.wordingRepository = mock()
+        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION)).willReturn("Soit %1\$s de remise immédiate jusqu'au %2\$s. Le prix affiché tient compte de la réduction.")
+        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION)).willReturn("Pour l'achat de ce produit jusqu'au %1\$s. Le prix affiché tient compte de la réduction.")
+        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_LOYALTY_CARD_DESCRIPTION)).willReturn("Soit %1\$s en avantage carte pour une commande récupérée avant le %2\$s.")
+        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_BUNDLE_DISCOUNT_PERCENTAGE_DESCRIPTION)).willReturn("Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.")
+        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_BUNDLE_DISCOUNT_AMOUNT_DESCRIPTION)).willReturn("Pour l'achat de %1\$d produits jusqu'au %2\$s.")
+        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_BUNDLE_DISCOUNT_UNIT_DESCRIPTION)).willReturn("Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.")
+        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_PROSPECTUS_DESCRIPTION)).willReturn("Offre valable jusqu'au %s.")
     }
 
     @Test
@@ -38,7 +52,7 @@ class MappingTest {
                                           ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Soit 2,00 € de remise immédiate jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
         // When
-        val description = discount.toDescription(locale, resources)
+        val description = discount.toDescription(locale)
         // Then
         Truth.assertThat(description).isEqualTo(expected)
     }
@@ -50,7 +64,7 @@ class MappingTest {
                                           ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Pour l'achat de ce produit jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
         // When
-        val description = discount.toDescription(locale, resources)
+        val description = discount.toDescription(locale)
         // Then
         Truth.assertThat(description).isEqualTo(expected)
     }
@@ -62,7 +76,7 @@ class MappingTest {
                                           ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Soit 2,20 € en avantage carte pour une commande récupérée avant le 12/05/2017."
         // When
-        val description = discount.toDescription(locale, resources)
+        val description = discount.toDescription(locale)
         // Then
         Truth.assertThat(description).isEqualTo(expected)
     }
@@ -74,7 +88,7 @@ class MappingTest {
                                           ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Soit 2,20 € en avantage carte pour une commande récupérée avant le 12/05/2017."
         // When
-        val description = discount.toDescription(locale, resources)
+        val description = discount.toDescription(locale)
         // Then
         Truth.assertThat(description).isEqualTo(expected)
     }
@@ -86,7 +100,7 @@ class MappingTest {
                                       3, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Soit 2,20 € de remise pour l'achat de 3 produits jusqu'au 12/05/2017."
         // When
-        val description = discount.toDescription(locale, resources)
+        val description = discount.toDescription(locale)
         // Then
         Truth.assertThat(description).isEqualTo(expected)
     }
@@ -98,7 +112,7 @@ class MappingTest {
                                       ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Pour l'achat de 3 produits jusqu'au 12/05/2017."
         // When
-        val description = discount.toDescription(locale, resources)
+        val description = discount.toDescription(locale)
         // Then
         Truth.assertThat(description).isEqualTo(expected)
     }
@@ -110,7 +124,7 @@ class MappingTest {
                                       ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Soit 2,20 € de remise pour l'achat de 3 produits jusqu'au 12/05/2017."
         // When
-        val description = discount.toDescription(locale, resources)
+        val description = discount.toDescription(locale)
         // Then
         Truth.assertThat(description).isEqualTo(expected)
     }
@@ -121,7 +135,7 @@ class MappingTest {
         val discount = ProspectusBenefit(4, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Offre valable jusqu'au 12/05/2017."
         // When
-        val description = discount.toDescription(locale, resources)
+        val description = discount.toDescription(locale)
         // Then
         Truth.assertThat(description).isEqualTo(expected)
     }

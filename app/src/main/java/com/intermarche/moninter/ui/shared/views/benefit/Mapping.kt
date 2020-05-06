@@ -12,7 +12,9 @@ import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.freeUnits
 import com.intermarche.moninter.domain.product.paidUnits
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.utils.toColorStateList
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_TEXT
+import com.intermarche.moninter.ui.BENEFIT_LOYALTY_CARD_TEXT
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
@@ -26,12 +28,12 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
                         currency: Currency): UiBenefit = when (this) {
     is ImmediateReduction -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
-                                       rightText = resources.getString(R.string.benefit_immediate_reduction_text).toSpannable(),
+                                       rightText = WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_TEXT).toSpannable(),
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction))
 
     is LoyaltyCardBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_loyalty_card),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
-                                       rightText = resources.getPluralString(R.plurals.benefit_loyalty_card_text, amount.toInt()).toSpannable(),
+                                       rightText = WordingServiceImp.getStringByName(BENEFIT_LOYALTY_CARD_TEXT).format(amount.toInt()).toSpannable(),
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_loyalty_card))
 
     is BundleDiscount -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_bundle_discount),

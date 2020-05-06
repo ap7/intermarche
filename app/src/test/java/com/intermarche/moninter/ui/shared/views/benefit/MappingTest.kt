@@ -5,6 +5,11 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_TEXT
+import com.intermarche.moninter.ui.BENEFIT_LOYALTY_CARD_TEXT
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,6 +31,9 @@ class MappingTest {
     @Before
     fun before() {
         resources = AndroidResources(RuntimeEnvironment.application)
+        WordingServiceImp.wordingRepository = mock()
+        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_TEXT)).willReturn("DE REMISE\nIMMÉDIATE")
+        given(WordingServiceImp.wordingRepository.getStringByName(BENEFIT_LOYALTY_CARD_TEXT)).willReturn("EN AVANTAGE CARTE")
         locale = Locale.FRANCE
         currency = Currency.getInstance("EUR")
         data = Data()

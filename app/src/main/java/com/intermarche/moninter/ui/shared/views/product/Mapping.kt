@@ -25,6 +25,17 @@ import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_AMOUNT_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_PERCENTAGE_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_UNIT_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION_WITHOUT_END_DATE
+import com.intermarche.moninter.ui.BENEFIT_LOYALTY_CARD_DESCRIPTION
+import com.intermarche.moninter.ui.BENEFIT_PROSPECTUS_DESCRIPTION
+import com.intermarche.moninter.ui.CURRENTLY_BENEFIT_DESCRIPTION
+import com.intermarche.moninter.ui.GOOD_DEAL_BENEFIT_DESCRIPTION
 import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.FiftyYearsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -60,56 +71,55 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
             }
 }
 
-fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String = when (this) {
+fun Benefit.toDescription(locale: Locale): String = when (this) {
     is ImmediateReduction ->
         when (type) {
             BenefitType.PERCENTAGE -> expirationDate?.let {
-                resources.getString(R.string.benefit_immediate_reduction_percentage_description,
-                                    PriceFormatter.format(locale, currency, unitAmount),
-                                    DateFormatter.format(it))
-            }
-                    ?: resources.getString(R.string.benefit_immediate_reduction_percentage_description_without_end_date,
-                                           PriceFormatter.format(locale, currency, unitAmount))
+                WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION).format(PriceFormatter.format(locale, currency, unitAmount),
+                                                                                                             DateFormatter.format(it))
+            } ?: WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION_WITHOUT_END_DATE)
+                            .format(PriceFormatter.format(locale, currency, unitAmount))
             BenefitType.AMOUNT -> expirationDate?.let {
-                resources.getString(R.string.benefit_immediate_reduction_amount_description,
-                                    DateFormatter.format(it))
+                WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION)
+                        .format(DateFormatter.format(it))
             } ?: ""
         }
 
     is LoyaltyCardBenefit -> expirationDate?.let {
-        resources.getString(R.string.benefit_loyalty_card_description,
-                            PriceFormatter.format(locale, currency, amount),
-                            DateFormatter.format(it))
+        WordingServiceImp.getStringByName(BENEFIT_LOYALTY_CARD_DESCRIPTION)
+                .format(PriceFormatter.format(locale, currency, amount),
+                        DateFormatter.format(it))
     } ?: ""
     is BundleDiscount -> expirationDate?.let {
         when (type) {
-            BundleDiscount.Type.PERCENTAGE -> resources.getString(R.string.benefit_bundle_discount_percentage_description,
-                                                                  PriceFormatter.format(locale, currency, amount),
-                                                                  bundleSize,
-                                                                  DateFormatter.format(it))
-            BundleDiscount.Type.AMOUNT -> resources.getString(R.string.benefit_bundle_discount_amount_description,
-                                                              bundleSize,
-                                                              DateFormatter.format(it))
-            BundleDiscount.Type.UNIT -> resources.getString(R.string.benefit_bundle_discount_unit_description,
-                                                            PriceFormatter.format(locale, currency, amount),
-                                                            bundleSize,
-                                                            DateFormatter.format(it))
+            BundleDiscount.Type.PERCENTAGE -> WordingServiceImp.getStringByName(BENEFIT_BUNDLE_DISCOUNT_PERCENTAGE_DESCRIPTION)
+                    .format(PriceFormatter.format(locale, currency, amount),
+                            bundleSize,
+                            DateFormatter.format(it))
+            BundleDiscount.Type.AMOUNT -> WordingServiceImp.getStringByName(BENEFIT_BUNDLE_DISCOUNT_AMOUNT_DESCRIPTION)
+                    .format(bundleSize,
+                            DateFormatter.format(it))
+            BundleDiscount.Type.UNIT -> WordingServiceImp.getStringByName(BENEFIT_BUNDLE_DISCOUNT_UNIT_DESCRIPTION)
+                    .format(PriceFormatter.format(locale, currency, amount),
+                            bundleSize,
+                            DateFormatter.format(it))
         }
     } ?: ""
 
     is ProspectusBenefit -> expirationDate?.let {
-        resources.getString(R.string.benefit_prospectus_description,
-                            DateFormatter.format(it))
+        WordingServiceImp.getStringByName(BENEFIT_PROSPECTUS_DESCRIPTION)
+                .format(DateFormatter.format(it))
     } ?: ""
     is CurrentlyBenefit -> {
         expirationDate?.let {
-            resources.getString(R.string.benefit_prospectus_description,
-                                DateFormatter.format(it))
+            WordingServiceImp.getStringByName(CURRENTLY_BENEFIT_DESCRIPTION)
+                    .format(DateFormatter.format(it))
         } ?: ""
     }
     is GoodDealBenefit -> {
         expirationDate?.let {
-            resources.getString(R.string.benefit_immediate_reduction_amount_description,DateFormatter.format(it))
+            WordingServiceImp.getStringByName(GOOD_DEAL_BENEFIT_DESCRIPTION)
+                    .format(DateFormatter.format(it))
         } ?: ""
     }
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
@@ -125,7 +135,7 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                             priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(locale, currency, 1) else null,
                             pricePerUnit = toPricePerUnitLabel(locale),
                             benefit = benefit?.toUiBenefit(resources, locale, currency),
-                            benefitDescription = benefit?.toDescription(locale, resources),
+                            benefitDescription = benefit?.toDescription(locale),
                             pictogramsToQuickView = pictosToQuickView(),
                             importantPictoViewModel = chooseImportantPictoAsViewModel(),
                             productOrigin = productOrigin,
@@ -142,7 +152,7 @@ fun productHeterogeneousToCellModel(product: Product, locale: Locale, resources:
                             priceOrigin = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale, currency, 1) else null,
                             pricePerUnit = product.toPricePerUnitLabel(locale),
                             benefit = product.benefit?.toUiBenefit(resources, locale, currency),
-                            benefitDescription = product.benefit?.toDescription(locale, resources),
+                            benefitDescription = product.benefit?.toDescription(locale),
                             pictogramsToQuickView = product.pictosToQuickView(),
                             importantPictoViewModel = product.chooseImportantPictoAsViewModel(),
                             productOrigin = product.productOrigin,

@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DIDOMI
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.EXCEPTIONAL_DATES_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.FID_ORDER_DATE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.GOOD_DEAL_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.HELP_CENTER_V_2_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.HOME_EDITO_REMOTE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.HOME_HEADER_REMOTE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.ITM_MIGRATION_FEATURE_ID
@@ -83,6 +84,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isExceptionalDatesEnabled() = isFeatureActivated(EXCEPTIONAL_DATES_ID)
     fun isTwoBenefitsEnabled() = isFeatureActivated(TWO_BENEFIT_FEATURE_ID)
     fun isUniversesImagesEnabled() = isFeatureActivated(UNIVERSES_IMAGES_FEATURE_ID)
+    fun isHelpCenterV2Enabled() = isFeatureActivated(HELP_CENTER_V_2_FEATURE_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

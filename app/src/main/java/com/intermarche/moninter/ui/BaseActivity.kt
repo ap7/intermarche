@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui
 
 import android.app.Activity
 import android.app.Dialog
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.DialogInterface
@@ -34,6 +35,8 @@ import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity.Companion
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
@@ -76,6 +79,8 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         private const val REQUEST_SIGN_OUT = 3
         private const val REQUEST_SEND_REVIEW_MESSAGE = 4
         var shouldShowDidomi: Boolean = false
+        private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
+
     }
 
     var toolbar: Toolbar? = null
@@ -399,6 +404,15 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         }
         setNegativeButton(R.string.cancel) { dialog, _ ->
             dialog.dismiss()
+        }
+    }
+
+    fun openMessenger() {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, INTER_MARCHE_MESSENGER))
+        } catch (e: ActivityNotFoundException) {
+            openCustomTab(INTER_MARCHE_MESSENGER)
+
         }
     }
 }

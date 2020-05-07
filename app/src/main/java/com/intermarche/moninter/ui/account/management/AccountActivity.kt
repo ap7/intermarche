@@ -39,9 +39,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         private const val TAG_FRAGMENT_CONNECTED = "TAG_FRAGMENT_CONNECTED"
         private const val TAG_FRAGMENT_NOT_CONNECTED = "TAG_FRAGMENT_NOT_CONNECTED"
 
-        private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
-
-
         fun createIntent(source: Context, openOrdersActivityAfterSignIn: Boolean = false) =
                 source.intentFor<AccountActivity>().apply {
                     putExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, openOrdersActivityAfterSignIn)
@@ -68,12 +65,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         if (LocalFeatureFlipping.isFeatureMessengerEnabled()) {
             messenger?.show(true)
             messenger?.setOnClickListener {
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, INTER_MARCHE_MESSENGER))
-                } catch (e: ActivityNotFoundException) {
-                    openCustomTab(INTER_MARCHE_MESSENGER)
-
-                }
+               openMessenger()
             }
         }
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)

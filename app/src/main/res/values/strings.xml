@@ -1071,8 +1071,13 @@
     <string name="account_help_write">Écrire</string>
     <string name="account_help_call_back">Retour</string>
     <string name="account_help_call_phone_number">0805101115</string>
-    <string name="account_help_call_us">Nous appeler</string>
-    <string name="account_help_message_us">Nous écrire</string>
+    <string name="account_help_call_us_legacy">Nous appeler</string>
+    <string name="account_help_call_us">téléphone</string>
+    <string name="account_help_contact_title">ou nous contacter par</string>
+    <string name="account_help_message_us_legacy">Nous écrire</string>
+    <string name="account_help_message_us">courrier</string>
+    <string name="account_help_messenger">Messenger</string>
+    <string name="account_help_form">formulaire</string>
     <string name="account_sav_choose_theme">Choisissez une thématique</string>
 
     <string name="account_credentials_title">Changer mes identifiants</string>

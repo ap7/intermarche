@@ -12,6 +12,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.bindView
@@ -45,10 +46,10 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
     //================================================
 
     private val signInButton by bindView<Button>(R.id.sign_in_button)
-    private val signInDescription by bindView<TextView>(R.id.sign_in_description)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
     private val signUpDescription by bindView<TextView>(R.id.sign_up_description)
     private val toolbarVisibility by bindView<AppBarLayout>(R.id.account_not_connected_toolbar)
+    private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
 
     @Inject lateinit var viewModel: CheckoutAuthenticationViewModel
 
@@ -82,7 +83,6 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
     //================================================
 
     private fun initViews() {
-        signInDescription.setText(R.string.checkout_authentication_sign_in_description)
         signUpDescription.setText(R.string.checkout_authentication_sign_up_description)
         signInButton.setOnClickListener {
             launchSignInFragment()
@@ -91,6 +91,8 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
             goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
             finish()
         }
+        goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
+
     }
 
 

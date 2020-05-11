@@ -9,6 +9,7 @@ import android.widget.TextView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.bindView
@@ -42,6 +43,8 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
     private val singInButton by bindView<Button>(R.id.sign_in_button)
     private val registerButton by bindView<Button>(R.id.sign_up_button)
     private val signUpDescText by bindView<TextView>(R.id.sign_up_description)
+    private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
+
 
     private var userWantsNewCard: Boolean = false
     //================================================
@@ -72,6 +75,8 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.loyalty_authent
         registerButton.setOnClickListener {
             goTo(SignUpCredentialsActivity.createIntent(this, isFromLoyalty = true), CREDENTIAL_REQUEST_CODE)
         }
+        goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

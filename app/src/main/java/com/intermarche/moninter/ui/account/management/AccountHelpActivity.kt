@@ -56,7 +56,7 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
                     setIcon(R.drawable.ic_img_help)
                     setTitle(WordingServiceImp.getStringByName("post_address_intermarche_title"))
                     setMessage(WordingServiceImp.getStringByName("post_address_intermarche"))
-                    setPositiveButton(getString(R.string.close_dialog)) { dialogInterface, _ ->
+                    setPositiveButton(getString(R.string.ok)) { dialogInterface, _ ->
                         dialogInterface.dismiss()
                     }
                 }

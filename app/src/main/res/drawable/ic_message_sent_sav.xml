@@ -78,7 +78,9 @@
                     android:translateX="63"
                     android:translateY="24.3">
                     <path
-                        android:fillColor="#040505"
+                        android:strokeColor="#000000"
+                        android:strokeWidth="1"
+                        android:fillColor="#1E8939"
                         android:pathData="M36.6 18.3A18.3 18.3 0 0 1 0 18.3A18.3 18.3 0 0 1 36.6 18.3Z"/>
                     <path
                         android:pathData="M0 0H36.6V36.6H0V0Z"/>

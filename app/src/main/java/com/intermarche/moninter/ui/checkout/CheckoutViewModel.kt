@@ -220,7 +220,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     private fun mapOrderError(throwable: Throwable): SingleSource<out Unit> {
         return when (throwable) {
             is ShoppingCartConflictFoundException -> {
-                Single.error(OrderErrors.UnavailableProductException())
+                Single.error(OrderErrors.UnavailableProductException(throwable))
             }
 
             is BadRequestException -> {
@@ -228,17 +228,17 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java)
                     val unavailableTimeSlotException = errorObject.errors?.firstOrNull { OrderErrors.UnavailableTimeSlotException.isUnavailableTimeSlotException(code = it.code) }
                     if (unavailableTimeSlotException != null) {
-                        Single.error(OrderErrors.UnavailableTimeSlotException(unavailableTimeSlotException.code))
+                        Single.error(OrderErrors.UnavailableTimeSlotException(unavailableTimeSlotException.code, throwable))
                     } else {
-                        Single.error(OrderErrors.OrderException())
+                        Single.error(OrderErrors.OrderException(throwable))
                     }
                 } else {
-                    Single.error(OrderErrors.OrderException())
+                    Single.error(OrderErrors.OrderException(throwable))
                 }
             }
 
             else -> {
-                Single.error(OrderErrors.OrderException())
+                Single.error(OrderErrors.OrderException(throwable))
             }
         }
     }

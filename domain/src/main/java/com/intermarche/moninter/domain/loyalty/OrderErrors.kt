@@ -2,9 +2,9 @@ package com.intermarche.moninter.domain.loyalty
 
 import java.lang.Exception
 
-sealed class OrderErrors(message:String?):Exception(message) {
+sealed class OrderErrors(message:String?, throwable: Throwable?):Exception(message, throwable) {
 
-    class UnavailableTimeSlotException(code: String?) : Exception(code) {
+    class UnavailableTimeSlotException(code: String?, throwable: Throwable) : Exception(code, throwable) {
         companion object {
             private val POSSIBLE_VALUES = listOf("UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND")
             fun isUnavailableTimeSlotException(code: String?): Boolean = code in POSSIBLE_VALUES
@@ -13,13 +13,13 @@ sealed class OrderErrors(message:String?):Exception(message) {
 
     }
 
-    class UnavailableProductException : Exception(VALUE) {
+    class UnavailableProductException(throwable: Throwable) : Exception(VALUE, throwable) {
         companion object {
             const val VALUE = "UNAVAILABLE_PRODUCTS"
         }
     }
 
-    class OrderException : Exception(VALUE) {
+    class OrderException (throwable: Throwable) : Exception(VALUE, throwable) {
         companion object {
             const val VALUE = "COMMON_ERROR"
         }

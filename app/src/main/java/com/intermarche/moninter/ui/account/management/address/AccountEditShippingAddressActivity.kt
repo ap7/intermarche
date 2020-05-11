@@ -17,7 +17,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -88,7 +88,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
     }
 
     override fun onSaveFailed(throwable: Throwable) {
-        displaySnackbar(throwable.toCommonErrorStringRes(isWriteOperation = true), Snackbar.LENGTH_LONG)
+        displaySnackbar(throwable.toCommonErrorString(resources = resources, isWriteOperation = true), Snackbar.LENGTH_LONG)
     }
 
     override fun onAddressSaved() {
@@ -104,7 +104,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
     }
 
     override fun onDeleteFailed(throwable: Throwable) {
-        displaySnackbar(throwable.toCommonErrorStringRes(isWriteOperation = true), Snackbar.LENGTH_LONG)
+        displaySnackbar(throwable.toCommonErrorString(resources, isWriteOperation = true), Snackbar.LENGTH_LONG)
     }
 
 

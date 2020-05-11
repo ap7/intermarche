@@ -2,6 +2,14 @@ package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import java.lang.RuntimeException
+
+open class NetworkBaseException : Exception {
+    constructor()
+    constructor(t: Throwable) : super(t)
+    constructor(message: String) : super(message)
+    constructor(message: String, t: Throwable) : super(message, t)
+}
 
 class NetworkUnavailableException : Exception {
     constructor(t: Throwable) : super(t)
@@ -15,14 +23,14 @@ class UnexpectedException : RuntimeException {
     constructor(message: String, t: Throwable) : super(message, t)
 }
 
-open class BusinessException : Exception {
+open class BusinessException : NetworkBaseException {
     constructor(t: Throwable) : super(t)
     constructor(message: String) : super(message)
     constructor(message: String, t: Throwable) : super(message, t)
     constructor() : super()
 }
 
-abstract class ApiException(val errorBody: String?, throwable: Throwable, message: String = "") : Exception(message, throwable)
+abstract class ApiException(val errorBody: String?, throwable: Throwable, message: String = "") : NetworkBaseException(message, throwable)
 
 class ServiceNotFoundException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
@@ -42,6 +50,6 @@ open class CommonConflictFoundException(errorBody: String?, throwable: Throwable
 
 class NotModifiedException : Exception()
 
-class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") : Exception(message, throwable)
+class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") : NetworkBaseException(message, throwable)
 
 class ShoppingCartNotSynced():BusinessException("Shopping cart never synced")

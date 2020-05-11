@@ -54,7 +54,7 @@ import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFavoriteClickLi
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -396,7 +396,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += viewModel.observeErrors().subscribe({ error ->
                                                                        Timber.e(error, "error happened during communication with server ")
-                                                                       val message = error.toCommonErrorStringRes()
+                                                                       val message = error.toCommonErrorString(resources)
                                                                        displaySnackbar(message, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
                                                                    }, {
                                                                        Timber.e(it)
@@ -501,7 +501,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 Timber.e("Store failed to update: $throwable")
                 showAlertDialog {
                     setTitle(getString(R.string.error_ws))
-                    setMessage(throwable.toCommonErrorStringRes(isWriteOperation = true))
+                    setMessage(throwable.toCommonErrorString(resources = resources, isWriteOperation = true))
                     setPositiveButton(getString(R.string.ok)) { dialogInterface, _ -> dialogInterface.dismiss() }
                 }
             }

@@ -18,7 +18,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel.UserVouchersListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -225,8 +225,8 @@ class DownloadableVouchersActivity : BaseActivity(R.layout.vouchers_activity), U
 
     override fun onLoadError(throwable: Throwable) {
         val message = when (throwable) {
-            is PartialLoadException -> R.string.voucher_partial_load
-            else -> throwable.toCommonErrorStringRes(true)
+            is PartialLoadException -> resources.getString(R.string.voucher_partial_load)
+            else -> throwable.toCommonErrorString(resources,true)
         }
         showAlertDialog {
             setCancelable(false)

@@ -29,7 +29,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManag
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -119,7 +119,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                                                       selectedFilters = selectedFilters,
                                                                       items = productList.products)
                                    }
-                                   state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                                   state.error -> state.asError().throwable.let { error -> productListViewManager.onError(error.toCommonErrorString(resources)) }
                                }
                            }, {
                                Timber.e(it)

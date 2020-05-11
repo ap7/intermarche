@@ -8,7 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.utils.bindTitleToFragment
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -95,6 +95,6 @@ class AccountDiscountsActivity : NavigableActivity(layoutId = R.layout.account_d
     }
 
     override fun onGlobalError(throwable: Throwable) {
-        displaySnackbar(throwable.toCommonErrorStringRes(true), Snackbar.LENGTH_LONG, coordinator)
+        displaySnackbar(message = throwable.toCommonErrorString(resources, true), duration = Snackbar.LENGTH_LONG, view = coordinator)
     }
 }

@@ -21,7 +21,7 @@ import com.intermarche.moninter.ui.createAlertDialog
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import com.intermarche.moninter.ui.store.status.GotoStoreLocatorDialogFragment
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.rootView
 
@@ -65,6 +65,6 @@ private fun showChooserDialog(supportFragmentManager: FragmentManager, storeStat
 }
 
 private fun AppCompatActivity.showErrorSnackbar(snackbarLocation: View, storeStatus: StoreStatusUnknown) {
-    displaySnackbar(storeStatus.throwable.toCommonErrorStringRes(), com.google.android.material.snackbar.Snackbar.LENGTH_LONG, snackbarLocation)
+    displaySnackbar(message = storeStatus.throwable.toCommonErrorString(resources), duration = com.google.android.material.snackbar.Snackbar.LENGTH_LONG, view = snackbarLocation)
 }
 

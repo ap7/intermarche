@@ -14,7 +14,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
@@ -176,7 +176,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
                                     setTitle(getString(R.string.account_credentials_password_fail))
                                     when (throwable) {
                                         is UpdateAccountException -> setMessage(throwable.apiErrorMessage)
-                                        else -> setMessage(throwable.toCommonErrorStringRes(true))
+                                        else -> setMessage(throwable.toCommonErrorString(resources, true))
                                     }
                                     setPositiveButton(getString(R.string.ok)) { dialog, _ -> dialog.dismiss() }
                                 }

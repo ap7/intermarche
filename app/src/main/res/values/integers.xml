@@ -2,4 +2,5 @@
 <resources>
     <integer name="delivery_address_message_max_length">256</integer>
     <integer name="delivery_address_message_max_height">6</integer>
+	<integer name="design_snackbar_text_max_lines">5</integer>
 </resources>

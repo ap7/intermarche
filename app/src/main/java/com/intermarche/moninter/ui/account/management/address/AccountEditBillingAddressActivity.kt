@@ -20,7 +20,7 @@ import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -130,7 +130,7 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
 
         override fun onSaveError(throwable: Throwable) {
             Timber.w(throwable, "Save billing address failed")
-            displaySnackbar(throwable.toCommonErrorStringRes(isWriteOperation = true), Snackbar.LENGTH_LONG)
+            displaySnackbar(throwable.toCommonErrorString(resources = resources, isWriteOperation = true), Snackbar.LENGTH_LONG)
         }
     }
 

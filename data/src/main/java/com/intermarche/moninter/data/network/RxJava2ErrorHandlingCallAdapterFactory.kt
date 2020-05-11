@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network
 
-import com.google.gson.Gson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
@@ -10,6 +9,9 @@ import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Maybe
 import io.reactivex.Single
+import okhttp3.ResponseBody
+import org.json.JSONException
+import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.CallAdapter
 import retrofit2.HttpException
@@ -49,38 +51,57 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
 
         private fun handleError(t: Throwable): Throwable = when (t) {
             is SocketTimeoutException, is ConnectException -> NetworkUnavailableException(t)
-            is HttpException -> when (t.code()) {
-                500 -> {
-                    try {
-                        val error = Gson().fromJson(t.response().errorBody()!!.charStream(), HttpErrorJson::class.java)
-                        BusinessException(error.response.errorMessage)
-                    } catch (e: Exception) {
-                        UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
-                    }
-                }
-                400 -> BadRequestException(t.response().errorBody()?.string(), t, "Bad Request")
-                401, 403 -> UnauthorizedException(t.response().errorBody()?.string(), t, "Unauthorized")
-                404 -> ServiceNotFoundException(t.response().errorBody()?.string(), t, "Not Found")
-                409 -> {
-                    val errorBody = t.response().errorBody()?.string()
-                    try {
-                        val error = buildGson().fromJson(errorBody, ShoppingCartJson::class.java)
-                        ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, "Conflict")
-                    } catch (e: Exception) {
+            is HttpException -> {
+                val traceId = t.response()?.headers()?.get(ItmInterceptor.TRACE_ID)
+                val errorBody = t.response()?.errorBody()?.string()
+                when (t.code()) {
+                    500 -> BusinessException(formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                    400 -> BadRequestException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                    401, 403 -> UnauthorizedException(errorBody, t,formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                    404 -> ServiceNotFoundException(errorBody, t,formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                    409 -> {
                         try {
-                            val error = buildGson().fromJson(errorBody, StoreDeliveryJson::class.java)
-                            ValidationShoppingCartConflictFoundException(error.toCheckoutMethods(), errorBody, t, "Conflict")
+                            val error = buildGson().fromJson(errorBody, ShoppingCartJson::class.java)
+                            ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                         } catch (e: Exception) {
-                            CommonConflictFoundException(errorBody, t, t.message())
+                            try {
+                                val error = buildGson().fromJson(errorBody, StoreDeliveryJson::class.java)
+                                ValidationShoppingCartConflictFoundException(error.toCheckoutMethods(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                            } catch (e: Exception) {
+                                CommonConflictFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
 
+                            }
                         }
                     }
+                    else -> UnexpectedHttpException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                 }
-                else -> UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
             }
             is UnknownHostException -> ServiceUnavailableException(t)
             else -> UnexpectedException(t)
         }
+
+        private fun getErrorCode(errorBody: String?): String? {
+            return errorBody?.let {
+                val mainObj = JSONObject(it)
+                try {
+                    //Try with old json format
+                    mainObj.getString("code")
+                } catch (e: JSONException) {
+                    //Try with new Json format
+                    try {
+                        val errorList = mainObj.getJSONArray("errors")
+                        (errorList.get(0) as JSONObject).getString("code")
+                    } catch (e2: Exception) {
+                        null
+                    }
+                }
+            }
+        }
+
+        private fun formatErrorCode(code: Int, message: String?, traceId: String?): String =
+                "(code $code" +
+                        ":${message ?: "Unknown Error"}" +
+                        "${traceId?.let { ":$it" } ?: ""})"
 
         override fun responseType(): Type {
             return wrapped.responseType()

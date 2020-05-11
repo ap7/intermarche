@@ -18,7 +18,7 @@ import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.Popup
 import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.RENAME_LIST
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -130,7 +130,7 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
 
     override fun displayErrorSnackBar(it: Throwable) {
         displaySnackbar(view = shopping_list_layout,
-                        messageResId = it.toCommonErrorStringRes(),
+                        message = it.toCommonErrorString(resources),
                         actionResId = R.string.retry,
                         snackbarType = ERROR,
                         duration = Snackbar.LENGTH_LONG) { favouriteListsViewModel.deleteShoppingList(listIdToDelete) }

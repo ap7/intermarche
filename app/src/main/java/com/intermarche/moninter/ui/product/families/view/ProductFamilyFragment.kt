@@ -27,7 +27,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
@@ -155,7 +155,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                                                       selectedFilters = selectedFilters,
                                                                       items = productList.products)
                                    }
-                                   state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                                   state.error -> state.asError().throwable.let { error -> productListViewManager.onError(error.toCommonErrorString(resources)) }
                                }
                            }, {
                                Timber.e(it.toString())

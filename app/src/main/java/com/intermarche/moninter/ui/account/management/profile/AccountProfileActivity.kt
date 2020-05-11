@@ -11,7 +11,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.injector
@@ -145,7 +145,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                                 else -> {
                                     alertDialog = showAlertDialog {
                                         setTitle(R.string.account_profile_error_dialog_unkown_msg)
-                                        setMessage(t.toCommonErrorStringRes(true))
+                                        setMessage(t.toCommonErrorString(resources, true))
                                         setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                                         setPositiveButton(R.string.retry) { dialog, _ ->
                                             dialog.dismiss()

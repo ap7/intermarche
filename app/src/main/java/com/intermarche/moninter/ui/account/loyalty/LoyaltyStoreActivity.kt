@@ -23,7 +23,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity.Companion.EXTRA_STORE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -211,7 +211,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         if (throwable is ShouldPassToTosActivityException) {
             nextStep(true)
         }
-        displaySnackbar(throwable.toCommonErrorStringRes(), Snackbar.LENGTH_LONG)
+        displaySnackbar(throwable.toCommonErrorString(resources), Snackbar.LENGTH_LONG)
     }
 
     override fun onPause() {

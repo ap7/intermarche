@@ -24,6 +24,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
@@ -34,6 +35,7 @@ import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -207,22 +209,32 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             }
 
             else -> {
-                handleCommonError(throwable)
+                handleCommonError(throwable.cause ?: throwable)
             }
         }
     }
 
     private fun handleCommonError(throwable: Throwable) {
+        if (isNetworkErrorCodeDisplayEnabled()){
+            displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
+                    message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
+                    duration = Snackbar.LENGTH_SHORT)
+        } else {
+            legacyMessage(throwable)
+        }
+    }
+
+    private fun legacyMessage(throwable: Throwable) {
         val message = throwable.toCommonErrorStringRes(true)
         displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                        messageResId = message,
-                        duration = Snackbar.LENGTH_SHORT)
+                messageResId = message,
+                duration = Snackbar.LENGTH_SHORT)
     }
 
     private fun handleUnavailableTimeSlot() {
         dialog = showAlertDialog {
             setTitle(R.string.payment_slot_error_dialog_title)
-            setMessage(R.string.payment_slot_error_dialog_msg)
+            setMessage(resources.getString(R.string.payment_slot_error_dialog_msg))
             setPositiveButton(R.string.payment_slot_error_dialog_positive) { dialog, _ ->
                 dialog.dismiss()
                 goTo(Intent(this@PaymentActivity, DeliveryMethodsActivity::class.java).apply {
@@ -240,7 +252,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun handleUnavailableProducts() {
         dialog = showAlertDialog {
             setTitle(R.string.checkout_conflict_dialog_tunel2_title)
-            setMessage(R.string.checkout_conflict_dialog_tunel2_msg)
+            setMessage(resources.getString(R.string.checkout_conflict_dialog_tunel2_msg))
             setPositiveButton(R.string.checkout_conflict_dialog_tunel2_cta) { dialog, _ ->
                 dialog.dismiss()
                 leaveFlow(LEAVE_FLOW_RESULT_CODE)

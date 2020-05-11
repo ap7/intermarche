@@ -66,7 +66,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -330,7 +330,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                            }, {
 
                                Timber.e(it)
-                               displaySnackbar(it.toCommonErrorStringRes())
+                               displaySnackbar(it.toCommonErrorString(resources))
                            })
     }
 
@@ -631,9 +631,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             }
 
             else -> {
-                val message = throwable.toCommonErrorStringRes()
+                val message = throwable.toCommonErrorString(resources)
                 displaySnackbar(view = shopping_cart_snackbar_container,
-                                messageResId = message,
+                                message = message,
                                 duration = Snackbar.LENGTH_SHORT)
             }
         }

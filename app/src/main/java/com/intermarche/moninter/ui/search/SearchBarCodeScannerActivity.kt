@@ -13,7 +13,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.displaySnackbar
@@ -92,7 +92,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                            gotoEmptyState(it.first)
                                        } else {
                                            if (snackbarError == null) {
-                                               snackbarError = Snackbar.make(rootView, throwable.toCommonErrorStringRes(), LENGTH_LONG).apply {
+                                               snackbarError = Snackbar.make(rootView, throwable.toCommonErrorString(resources), LENGTH_LONG).apply {
                                                    addCallback(object : Callback() {
                                                        override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
                                                            super.onDismissed(transientBottomBar, event)
@@ -113,7 +113,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                }
 
                            }, {
-                               displaySnackbar(it.toCommonErrorStringRes(), duration = Snackbar.LENGTH_SHORT)
+                               displaySnackbar(it.toCommonErrorString(resources), duration = Snackbar.LENGTH_SHORT)
                                Timber.e(it.toString())
 
                            })

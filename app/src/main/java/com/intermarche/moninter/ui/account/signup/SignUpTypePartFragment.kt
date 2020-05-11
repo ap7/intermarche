@@ -22,7 +22,7 @@ import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -132,7 +132,7 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
         if (isAdded) {
             tagManager.tagEvent(activity, eventLabel = getString(R.string.event_label_fail), appellant = getString(R.string.interaction_account_creation_identity_create))
         }
-        activity.displaySnackbar(error.toCommonErrorStringRes(true))
+        activity.displaySnackbar(error.toCommonErrorString(resources,true))
     }
 
     override fun onMissingMandatoryInfoError() {

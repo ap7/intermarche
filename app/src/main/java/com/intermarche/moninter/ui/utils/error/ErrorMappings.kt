@@ -1,15 +1,11 @@
 package com.intermarche.moninter.ui.utils.error
 
+import android.content.res.Resources
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
-import com.intermarche.moninter.data.network.ServiceUnavailableException
-import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.data.network.*
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
-import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.BAD_MATCHING
-import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CANCELED
-import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.UNKNOWN_CARD
-import com.intermarche.moninter.ui.account.loyalty.toMessage
+import com.intermarche.moninter.domain.loyalty.OrderErrors
 import com.intermarche.moninter.ui.account.loyalty.toMessageRes
 
 
@@ -25,6 +21,17 @@ fun Throwable.toCommonErrorStringRes(isWriteOperation: Boolean = false, specific
     is LoyaltyException -> this.toMessageRes()
     else -> specificMessageRes
             ?: if (isWriteOperation) R.string.error_operation_failed else R.string.error_unexpected
+}
+
+fun Throwable.toCommonErrorString(resources: Resources, isWriteOperation: Boolean = false, specificMessageRes: Int? = null): String {
+    if (isNetworkErrorCodeDisplayEnabled()) {
+        return when (this) {
+            is NetworkBaseException -> "${resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))}\n$message"
+            else -> resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
+        }
+    } else {
+        return resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
+    }
 }
 
 fun Throwable.toTitleErrorDialog(): Int {

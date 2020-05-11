@@ -47,7 +47,7 @@ pipeline {
                     steps {
                         sh './gradlew assembleAuto -P build_number=$BUILD_NUMBER --info --stacktrace'
                         script {
-                            UPLOAD_COMMAND = "appDistributionUploadAuto crashlyticsUploadDistributionAuto"
+                            UPLOAD_COMMAND = "appDistributionUploadAuto"
                         }
                     }
                 }
@@ -61,7 +61,7 @@ pipeline {
                     steps {
                         sh './gradlew assembleRc -P rc_number=$BUILD_NUMBER --info --stacktrace'
                         script {
-                            UPLOAD_COMMAND = "appDistributionUploadRc crashlyticsUploadDistributionRc"
+                            UPLOAD_COMMAND = "appDistributionUploadRc"
                         }
                     }
                 }
@@ -75,7 +75,7 @@ pipeline {
                     steps {
                         sh "./gradlew assembleSprint -P sprint_number=${params.subversion} --info --stacktrace"
                         script {
-                            UPLOAD_COMMAND = "appDistributionUploadSprint crashlyticsUploadDistributionSprint"
+                            UPLOAD_COMMAND = "appDistributionUploadSprint"
                         }
                     }
                 }

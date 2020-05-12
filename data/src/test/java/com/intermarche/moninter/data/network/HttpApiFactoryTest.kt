@@ -73,7 +73,7 @@ class HttpApiFactoryTest {
         val observer = TestObserver<String>()
         httpApiFactory.createHttpAPi<TestService>().query().subscribe(observer)
         observer.assertError(BusinessException::class.java)
-        observer.assertError { error -> error.message == "error.message.somerror" }
+        observer.assertError { error -> error.message == "(code 500:Unknown Error)" }
     }
 
     @Test

@@ -57,8 +57,8 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                 when (t.code()) {
                     500 -> BusinessException(formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                     400 -> BadRequestException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
-                    401, 403 -> UnauthorizedException(errorBody, t,formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
-                    404 -> ServiceNotFoundException(errorBody, t,formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                    401, 403 -> UnauthorizedException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                    404 -> ServiceNotFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                     409 -> {
                         try {
                             val error = buildGson().fromJson(errorBody, ShoppingCartJson::class.java)
@@ -82,7 +82,12 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
 
         private fun getErrorCode(errorBody: String?): String? {
             return errorBody?.let {
-                val mainObj = JSONObject(it)
+                if (it.isEmpty()) return null
+                val mainObj = try {
+                    JSONObject(it)
+                } catch (e: JSONException) {
+                    return null
+                }
                 try {
                     //Try with old json format
                     mainObj.getString("code")

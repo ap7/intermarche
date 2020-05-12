@@ -18,7 +18,6 @@
         visible="@{hasBenefit}"
         whenNotVisible='@{"invisible"}'
         android:layout_width="@dimen/value_96dp"
-        android:layout_height="match_parent"
         android:orientation="horizontal"
         android:transitionName="@{transitionName}"
         tools:background="@color/benefit_immediate_reduction">

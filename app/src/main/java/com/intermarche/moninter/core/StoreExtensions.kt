@@ -12,15 +12,13 @@ import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.utils.TimeFormatter
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import com.intermarche.moninter.utils.getLabel
-import com.intermarche.moninter.utils.uiFormat
+import com.intermarche.moninter.utils.*
 import org.threeten.bp.*
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
 import org.threeten.bp.temporal.WeekFields
 import java.util.*
+import kotlin.collections.isNullOrEmpty
 
 
 val Store.postCodeCity
@@ -224,26 +222,27 @@ fun Store.getNextExceptionalDateLabel(context: Context): String? {
     var result = ""
 
     if (LocalFeatureFlipping.isExceptionalDatesEnabled()) {
-        this.exceptionalDates?.firstOrNull()?.let {
-            val dateLabel = (if (it.date?.from == it.date?.to) it.date?.getLabelFrom(true, true, forceShowYear = true)
-            else it.date?.getLabel(forceShowYear = true)).toString()
+        this.exceptionalDates?.firstOrNull { it.date?.from?.month == now().month && it.date?.from?.year == now().year}
+                ?.let {
+                    val dateLabel = (if (it.date?.from == it.date?.to) it.date?.getLabelFrom(true, true, forceShowYear = true)
+                    else it.date?.getLabel(forceShowYear = true)).toString()
 
-            var slotLabel = it.slots
-                    ?.filterNotNull()
-                    ?.sortedBy { s -> s.from }
-                    ?.joinToString(
-                            separator = ", ",
-                            transform = { s -> "${s.from.uiFormat()} - ${s.to.uiFormat()}" }
-                    ).toString()
-            if (!slotLabel.isBlank()) slotLabel = "<br>$slotLabel"
+                    var slotLabel = it.slots
+                            ?.filterNotNull()
+                            ?.sortedBy { s -> s.from }
+                            ?.joinToString(
+                                    separator = ", ",
+                                    transform = { s -> "${s.from.uiFormat()} - ${s.to.uiFormat()}" }
+                            ).toString()
+                    if (!slotLabel.isBlank()) slotLabel = "<br>$slotLabel"
 
-            result = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING){
-                context.getString(R.string.store_detail_exceptional_opening, dateLabel, slotLabel)
-            }
-            else {
-                context.getString(R.string.store_detail_exceptional_closing, dateLabel, slotLabel)
-            }
-        }
+                    result = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING){
+                        context.getString(R.string.store_detail_exceptional_opening, dateLabel, slotLabel)
+                    }
+                    else {
+                        context.getString(R.string.store_detail_exceptional_closing, dateLabel, slotLabel)
+                    }
+                }
     }
 
     return result

@@ -77,6 +77,20 @@ class HttpApiFactoryTest {
     }
 
     @Test
+    fun should_throw_business_exception_with_formatted_code_when_http_error_500() {
+        mockServer.setDispatcher {
+            MockResponse()
+                    .setResponseCode(500)
+                    .setBody("{\"errors\":[{\"code\":\"ERROR_CODE\",\"message\":\"ERROR_MESSAGE\"}]}")
+                    .addHeader(ItmInterceptor.TRACE_ID, "TRACE_ID")
+        }
+        val observer = TestObserver<String>()
+        httpApiFactory.createHttpAPi<TestService>().query().subscribe(observer)
+        observer.assertError(BusinessException::class.java)
+        observer.assertError { error -> error.message == "(code 500:ERROR_CODE:TRACE_ID)" }
+    }
+
+    @Test
     fun should_throw_bad_request_exception() {
         mockServer.setDispatcher { MockResponse().setResponseCode(400) }
         val observer = TestObserver<String>()

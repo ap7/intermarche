@@ -82,20 +82,18 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
 
         private fun getErrorCode(errorBody: String?): String? {
             return errorBody?.let {
-                if (it.isEmpty()) return null
-                val mainObj = try {
-                    JSONObject(it)
-                } catch (e: JSONException) {
-                    return null
-                }
+                var mainObj : JSONObject? = null
                 try {
+                    mainObj = JSONObject(it)
                     //Try with old json format
                     mainObj.getString("code")
                 } catch (e: JSONException) {
                     //Try with new Json format
                     try {
-                        val errorList = mainObj.getJSONArray("errors")
-                        (errorList.get(0) as JSONObject).getString("code")
+                        mainObj?.let {
+                            val errorList = mainObj.getJSONArray("errors")
+                            (errorList.get(0) as JSONObject).getString("code")
+                        }
                     } catch (e2: Exception) {
                         null
                     }

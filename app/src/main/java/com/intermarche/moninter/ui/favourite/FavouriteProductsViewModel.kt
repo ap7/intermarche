@@ -126,7 +126,7 @@ class FavouriteProductsViewModel(
     }
 
     interface BaseProductsListListener {
-        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout,stoFormat: StoFormat?)
+        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?)
 
 
     }
@@ -318,8 +318,8 @@ class FavouriteProductsViewModel(
                            })
     }
 
-    fun filterAddAllProducts(): List<Product> {
-        return allShoppingListProducts.toList()
+    fun filterAddAllProducts(): Pair<List<Product>, Boolean> {
+        val filteredList = allShoppingListProducts.toList()
                 .filter { product ->
                     if (!product.isAvailable) {
                         true
@@ -329,6 +329,7 @@ class FavouriteProductsViewModel(
                         } ?: true
                     }
                 }
+        return Pair(filteredList, filteredList.size == allShoppingListProducts.size)
     }
 
     private fun fetchUsualProducts(noCache: Boolean = false): Observable<List<CellProductModel>> {
@@ -810,13 +811,13 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
 
     fun onShoppingCartClick(view: View? = null) {
         if (listener is ProductRegularListener) {
-            listener.onShoppingCartClick(cellModel,stoFormat)
+            listener.onShoppingCartClick(cellModel, stoFormat)
         }
     }
 
     fun onProductClicked(view: View) {
         if (!isAvailable) return
-        listener?.onShowDetails(cellModel.product, view as ProductCellLayout,stoFormat)
+        listener?.onShowDetails(cellModel.product, view as ProductCellLayout, stoFormat)
     }
 
     override fun onCleared() {

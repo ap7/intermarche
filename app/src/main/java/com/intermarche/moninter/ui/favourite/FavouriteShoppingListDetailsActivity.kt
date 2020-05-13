@@ -111,8 +111,8 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
     }
 
-    override fun onShoppingCartClick(model: CellProductModel,stoFormat: StoFormat?) {
-        tagManager.sendProductAddBasketCriteo(model.product,null)
+    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+        tagManager.sendProductAddBasketCriteo(model.product, null)
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity)
             tagManager.sendAddToCartFromShoppingList(model.product)
@@ -124,8 +124,8 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
 
-    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout,stoFormat: StoFormat?) {
-        tagManager.sendOpenProductCriteo(product,null)
+    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
+        tagManager.sendOpenProductCriteo(product, null)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!)
         this.window.applyDefaultTransitions()
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE), activityOptions.toBundle())
@@ -136,7 +136,8 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     }
 
     override fun onAddAllItems() {
-        val filteredProducts = viewModel.filterAddAllProducts()
+        val filteredProductsPair = viewModel.filterAddAllProducts()
+        val filteredProducts = filteredProductsPair.first
         if (filteredProducts.isEmpty()) {
             dialog = showAlertDialog {
                 setTitle(R.string.information)
@@ -151,10 +152,11 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
                 setTitle(R.string.add_all_items_popup_title)
                 setMessage(if (filteredProducts.all { !it.isAvailable })
                                getString(R.string.add_all_items_popup_value_only_unavailable_products)
-                           else getString(if (filteredProducts.none { !it.isAvailable })
-                                              R.string.add_all_items_popup_value_only_available_products
-                                          else
-                                              R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
+                           else getString(
+                        if (filteredProducts.none { !it.isAvailable }) {
+                            if (filteredProductsPair.second) R.string.add_all_items_popup_value_only_available_products_clean else R.string.add_all_items_popup_value_only_available_products
+                        } else
+                            R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
                 setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
                     dialog.dismiss()
                     filteredProducts.forEach {

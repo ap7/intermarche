@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CHECK
+import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.DateTimeException
 import org.threeten.bp.LocalDate
@@ -107,8 +108,8 @@ internal fun ErrorJson.toException() = when (code) {
     else -> Exception()
 }
 
-internal fun createLoyaltyActivationRequest(attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?,email:String?): LoyaltyActivationRequest {
-    return LoyaltyActivationRequest(attachCard, activeCard, optins?.toOptinsJson(), birthDate?.toJson(false), firstName, lastName, pdvId, fidNumber,email)
+internal fun createLoyaltyActivationRequest(attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?, email:String?, gender: Int?, address1: String?, address2: String?, address3: String?, address4: String?, tel: String?, mob: String?, tosData: List<LoyaltyTosData>?): LoyaltyActivationRequest {
+    return LoyaltyActivationRequest(attachCard, activeCard, optins?.toOptinsJson(), birthDate?.toJson(false), firstName, lastName, pdvId, fidNumber, email, gender, address1, address2, address3, address4, tel, mob, tosData?.map { it.toJson() })
 }
 
 internal fun LoyaltyActivationOptin.toOptinsJson(): List<LoyaltyActivationRequest.OptinJson> = mutableListOf<LoyaltyActivationRequest.OptinJson>().apply {
@@ -120,4 +121,7 @@ internal fun LoyaltyActivationOptin.toOptinsJson(): List<LoyaltyActivationReques
     phone?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_PHONE, it)) }
 }
 
+internal fun LoyaltyTosData.toJson(): LoyaltyActivationRequest.TosDataJson {
+    return LoyaltyActivationRequest.TosDataJson(code = code, dateAcceptation = dateOfAcceptation, version = version)
+}
 

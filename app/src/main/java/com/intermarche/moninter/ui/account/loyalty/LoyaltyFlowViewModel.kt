@@ -3,16 +3,8 @@ package com.intermarche.moninter.ui.account.loyalty
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.AccountRequest
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.isMobilePhone
-import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
-import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
-import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.domain.loyalty.Quadruplet
-import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
+import com.intermarche.moninter.domain.account.*
+import com.intermarche.moninter.domain.loyalty.*
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatusException
@@ -207,7 +199,19 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                                                   lastName = userAccount?.lastName,
                                                   pdvId = form.loyaltyStoreId ?: lsCardPdvId ?: userAccount?.storeId,
                                                   fidNumber = form.loyaltyCardNumber,
-                                                  email = form.email ?:userAccount?.email)
+                                                  email = form.email ?:userAccount?.email,
+                                                  gender = form.gender?.value ?: userAccount?.gender?.value,
+                                                  address1 = userAccount?.address?.floor?.serverValue,
+                                                  address2 = form.address ?: userAccount?.address?.address,
+                                                  address3 = form.building ?: userAccount?.address?.building,
+                                                  address4 = form.sublocality ?: userAccount?.address?.sublocality,
+                                                  mob = form.phone?.takeIf { it.isMobilePhone(form.country) } ?: userAccount?.cellPhone,
+                                                  tel = form.phone?.takeIf { !it.isMobilePhone(form.country) } ?: userAccount?.phone,
+                                                  tosData = tosCode?.let { code ->
+                                                      tosVersion?.let { version ->
+                                                          listOf(LoyaltyTosData(code = code, version = version))
+                                                      } ?: emptyList()
+                                                  } ?: emptyList())
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
         } ?: Completable.error(UserNotConnectedException())
@@ -289,3 +293,18 @@ internal fun formToQuadruplet(form: FullFormModel) = Quadruplet(form.loyaltyCard
 
 
 class UserNotConnectedException : Throwable("User not connected.")
+
+private val Floor.serverValue: String?
+    get() = when (this) {
+        Floor.GROUND -> "rez de chaussée"
+        Floor.FLOOR_1 -> "1er étage"
+        Floor.FLOOR_2 -> "2ème étage"
+        Floor.FLOOR_3 -> "3ème étage"
+        Floor.FLOOR_4 -> "4ème étage"
+        Floor.FLOOR_5 -> "5ème étage"
+        Floor.FLOOR_6 -> "6ème étage"
+        Floor.FLOOR_7 -> "7ème étage"
+        Floor.FLOOR_8 -> "8ème étage"
+        Floor.FLOOR_9 -> "9ème étage"
+        Floor.FLOOR_10_PLUS -> "10ème étage"
+    }

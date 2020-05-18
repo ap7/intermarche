@@ -50,7 +50,8 @@ data class DeliveryMethodJson(
         @SerializedName("montantSurcoutVolume") val volumeExtraCostAmount: Double?,
         @SerializedName("jours") val daysList: List<DayJson>?,
         @SerializedName("paiementsDisponibles") val paymentsList: List<PaymentOptionJson>?,
-        @SerializedName("parkingMobileActif") val hasMobileParking: Boolean?) {
+        @SerializedName("parkingMobileActif") val hasMobileParking: Boolean?,
+        @SerializedName("carrierMetaData") val serviceProviderMetaDataJson: List<ServiceProvideMetaDataJson>?=null) {
 
 
     data class PaymentOptionJson(@SerializedName("moyenDePaiement") val paymentMethod: String,
@@ -77,10 +78,17 @@ data class DeliveryMethodJson(
                             @SerializedName("rayons") val rayonJson: List<RayonJson> = emptyList(),
                             @SerializedName("fraisOfferts") val freeShipping: Boolean?)
 
-    data class ServiceProviderJson (
-            @SerializedName("id") val id : String,
-            @SerializedName("frais") val fees : Double,
-            @SerializedName("privateData") val privateData : String?)
+    data class ServiceProviderJson(
+            @SerializedName("id") val id: String,
+            @SerializedName("frais") val fees: Double,
+            @SerializedName("privateData") val privateData: String?)
+
+    data class ServiceProvideMetaDataJson(
+            @SerializedName("id") val idServiceProvider: String,
+            @SerializedName("logoUrl") val image: String?,
+            @SerializedName("libelleMobile") val label: String?,
+            @SerializedName("descriptionMobile") val description: String?
+    )
 
     data class RayonJson(@SerializedName("id") val id: Int,
                          @SerializedName("libelle") val labelRayon: String?,

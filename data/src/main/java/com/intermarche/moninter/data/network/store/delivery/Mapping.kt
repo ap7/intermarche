@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.RayonTimeSlot
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -63,7 +64,8 @@ internal fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode) = Deliv
         volumeExtraCostAmount = volumeExtraCostAmount ?: 0.0,
         daysList = daysList?.map { it.toDay() } ?: listOf(),
         paymentsList = paymentsList?.map { it.toPaymentOption() } ?: listOf(),
-        hasMobileParking = hasMobileParking ?: false
+        hasMobileParking = hasMobileParking ?: false,
+        serviceProvidersMetaData = serviceProviderMetaDataJson?.map { ServiceProviderMetaData(idServiceProvider = it.idServiceProvider, description = it.description, image = it.image, label = it.label) }
 )
 
 

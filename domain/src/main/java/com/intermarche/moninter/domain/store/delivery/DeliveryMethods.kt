@@ -43,7 +43,8 @@ data class DeliveryMethod(
         val volumeExtraCostAmount: Double,
         val daysList: List<Day>,
         val paymentsList: List<PaymentOption>,
-        val hasMobileParking: Boolean) : Parcelable {
+        val hasMobileParking: Boolean,
+        val serviceProvidersMetaData: List<ServiceProviderMetaData>? = null) : Parcelable {
 
     enum class ServiceStatus { ACTIVE, TEMPORARILY_UNAVAILABLE, IS_NOT_SERVED }
 
@@ -95,6 +96,12 @@ data class DeliveryMethod(
 
     @Parcelize
     data class ServiceProvider(val id: String, val fees: Double, val privateData: String?) : Parcelable
+
+    @Parcelize
+    data class ServiceProviderMetaData(val idServiceProvider: String,
+                                       val image: String?,
+                                       val label: String?,
+                                       val description: String?) : Parcelable
 
     @Parcelize
     data class RayonTimeSlot(val id: Int,

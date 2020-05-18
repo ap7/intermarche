@@ -41,16 +41,20 @@ private fun UiFilterGroup.computeGroupWithSelection(selectedFilters: List<Filter
 
 fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }.sortedByDescending { it.lastUpdateTimeStamp }
 
-data class ProductListResult(val products: List<CellProductModel>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex: Int)
+data class ProductListResult(val products: List<CellProductModel>,
+                             val filters: List<UiFilterGroup>,
+                             val totalProductCount: Int,
+                             val lastPageIndex: Int,
+                             val recalculatedTotalItemCount: Int = totalProductCount)
 
 fun ProductList.addPage(newPage: ProductList,
                         exceptionReporter: ExceptionReporter?): ProductList {
-    val (_, previousPageIndex, _, previousProducts, _) = this
+    val (_, previousPageIndex, totalPageCount, previousProducts, _) = this
     val (_, newPageIndex, _, newProducts, _) = newPage
 
-    return when (newPageIndex) {
-        1 -> newPage
-        previousPageIndex + 1 -> newPage.copy(products = previousProducts + newProducts)
+    return when {
+        newPageIndex == 1 -> newPage
+        (newPageIndex == previousPageIndex + 1) && (newPageIndex <= totalPageCount) -> newPage.copy(products = previousProducts + newProducts)
         else -> {
             exceptionReporter?.reportError("Paging problem, requested $newPageIndex when previous page was $previousPageIndex.")
             if (this == ProductList.EMPTY_PRODUCT_LIST) newPage else this

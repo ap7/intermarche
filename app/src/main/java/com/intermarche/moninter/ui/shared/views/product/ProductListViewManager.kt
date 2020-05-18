@@ -88,7 +88,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     fun setData(totalItemCount: Int,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
-                items: List<CellProductModel>) {
+                items: List<CellProductModel>,
+                recalculatedTotalItemCount: Int = totalItemCount) {
         progressBar.hide()
         val filteredItems = items.toMutableList()
                 .filterNot {
@@ -104,7 +105,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
             recyclerView.scrollToPosition(0)
             shouldResetRecyclerPosition.set(false)
         }
-        pagingAdapter.maxItems = totalItemCount
+        pagingAdapter.maxItems = recalculatedTotalItemCount
         if (items.isEmpty()) {
             headerViewManager.hide()
             emptyView.show(true)

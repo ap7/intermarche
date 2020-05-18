@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.search
 
+import android.content.SharedPreferences
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.network.NetworkUnavailableException
@@ -8,6 +9,7 @@ import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -69,6 +71,7 @@ class SearchViewModelTest {
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var resources: AndroidResources
+    private val mockPreferences = mock<SharedPreferences>()
 
     @Before
     fun before() {
@@ -85,6 +88,7 @@ class SearchViewModelTest {
                                           Locale.FRANCE,
                                           resources,
                                           errorReporter, userSession = mock(),tagContext = mock())
+        LocalFeatureFlipping.init(mockPreferences)
     }
 
     @Test
@@ -126,7 +130,8 @@ class SearchViewModelTest {
                                                   lastPageIndex = 1,
                                                   totalPageCount = 1,
                                                   products = defaultList1,
-                                                  filters = listOf()))
+                                                  filters = listOf(),
+                                                  itemsByPage = 20))
                 }
         )
         given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING }, any())).willReturn(
@@ -135,7 +140,8 @@ class SearchViewModelTest {
                                                   lastPageIndex = 1,
                                                   totalPageCount = 1,
                                                   products = priceAscList2,
-                                                  filters = listOf()))
+                                                  filters = listOf(),
+                                                  itemsByPage = 20))
                 }
         )
         given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING }, any())).willReturn(
@@ -144,7 +150,8 @@ class SearchViewModelTest {
                                                   lastPageIndex = 1,
                                                   totalPageCount = 1,
                                                   products = capDescList3,
-                                                  filters = listOf()))
+                                                  filters = listOf(),
+                                                  itemsByPage = 20))
                 }
         )
         val observer = searchViewModel.searchResults.test()
@@ -221,7 +228,8 @@ class SearchViewModelTest {
                                               lastPageIndex = 1,
                                               totalPageCount = 1,
                                               products = listOf(product),
-                                              filters = listOf()))
+                                              filters = listOf(),
+                                              itemsByPage = 20))
             }
         }
 
@@ -322,11 +330,11 @@ class SearchViewModelTest {
         val product2 = product.copy(idProduit = "secondProduct")
         val product3 = product.copy(idProduit = "thirdProduct")
         given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 1 }, any()))
-                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 1, filters = emptyList(), totalPageCount = 3, products = listOf(product1))))
+                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 1, filters = emptyList(), totalPageCount = 3, products = listOf(product1), itemsByPage = 20)))
         given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 2 }, any()))
-                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 2, filters = emptyList(), totalPageCount = 3, products = listOf(product2))))
+                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 2, filters = emptyList(), totalPageCount = 3, products = listOf(product2), itemsByPage = 20)))
         given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 3 }, any()))
-                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 3, filters = emptyList(), totalPageCount = 3, products = listOf(product3))))
+                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 3, filters = emptyList(), totalPageCount = 3, products = listOf(product3), itemsByPage = 20)))
 
         val observer = searchViewModel.searchResults.test()
         // When
@@ -346,30 +354,6 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun should_succeed_with_latest_page_and_report_bug_silently_when_a_page_error_happens() {
-        // Given
-        given(productSearchRepository.searchProduct(any(), argThat { it.text == "query" }, any())).willReturn(Single.just(
-                ProductList(
-                        totalCount = 1,
-                        lastPageIndex = 2,
-                        totalPageCount = 1,
-                        products = listOf(productData.domain.product),
-                        filters = emptyList()
-                ))
-        )
-        val observer = searchViewModel.searchResults.test()
-        // When
-        searchViewModel.setSearchQuery("query", emptyList())
-        // Then
-        observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(2)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.products[0].product == productData.domain.product }
-        verify(errorReporter, once()).reportError(any())
-    }
-
-    @Test
     fun should_reset_paging_when_new_query_text() {
         // Given
         val product = productData.domain.product
@@ -377,18 +361,20 @@ class SearchViewModelTest {
                 ProductList(
                         totalCount = 1,
                         lastPageIndex = 1,
-                        totalPageCount = 1,
+                        totalPageCount = 2,
                         products = listOf(product),
-                        filters = emptyList()
+                        filters = emptyList(),
+                        itemsByPage = 20
                 ))
         )
         given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(
                 ProductList(
                         totalCount = 1,
                         lastPageIndex = 2,
-                        totalPageCount = 1,
+                        totalPageCount = 2,
                         products = listOf(product),
-                        filters = emptyList()
+                        filters = emptyList(),
+                        itemsByPage = 20
                 ))
         )
         val observer = searchViewModel.searchResults.test()

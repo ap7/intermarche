@@ -305,7 +305,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                            searchViewManager.setData(totalItemCount = productList.totalProductCount,
                                                                      filterCount = productList.filters.size,
                                                                      selectedFilters = selectedFilters,
-                                                                     items = productList.products)
+                                                                     items = productList.products,
+                                                                     recalculatedTotalItemCount = productList.recalculatedTotalItemCount)
                                            tagManager.sendFinishDisplayProductsBySearch()
 
                                        }

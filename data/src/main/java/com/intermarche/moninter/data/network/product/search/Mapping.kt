@@ -53,6 +53,7 @@ internal fun ProductsSearchResponseJson.toProductList() = ProductList(metadata.t
                                                                       metadata.currentPage,
                                                                       metadata.totalPages,
                                                                       products.map { it.toProduct() },
-                                                                      filters.map { it.toFilter() })
+                                                                      filters.map { it.toFilter() },
+                                                                      metadata.resultsPerPage)
 
 internal fun ProductSearchFilterJson.toFilter() = Query.Filter(id, type.toFilterType(), name, productCount)

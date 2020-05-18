@@ -131,16 +131,18 @@ class SearchViewManager(rootView: View,
     fun setData(totalItemCount: Int,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
-                items: List<CellProductModel>) {
+                items: List<CellProductModel>,
+                recalculatedTotalItemCount: Int) {
         productListViewManager.setData(totalItemCount = totalItemCount,
                                        filterCount = filterCount,
                                        selectedFilters = selectedFilters,
-                                       items = items)
+                                       items = items,
+                                       recalculatedTotalItemCount = recalculatedTotalItemCount)
     }
 
     fun showEmptyStateScan(barCodeText: String) {
         updateResultMode(barCodeText)
-        setData(0, 0, emptyList(), emptyList())
+        setData(0, 0, emptyList(), emptyList(), 0)
     }
 
     fun onLoading() = productListViewManager.onLoading()

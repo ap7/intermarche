@@ -33,6 +33,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
+import kotlin.math.max
 
 class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val productSearchRepository: ProductSearchRepository,
@@ -61,7 +62,8 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                                   pageIndex = query.page,
                                   sortCriteria = query.sort.criteria,
                                   sortOrder = query.sort.order,
-                                  filters = query.filters)
+                                  filters = query.filters,
+                                  totalPages = query.totalPages)
                         }
                         .switchMap { query ->
                             storesManager.getStoreOrError().flatMap {
@@ -69,8 +71,12 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                             }.toObservable()
                                     .subscribeOn(ItmSchedulers.io())
                                     .map {
-                                        tagContext.updateSearchResult(totalPageNumber = it.lastPageIndex, totalResult = it.totalCount)
-                                        lastResults.addPage(it, exceptionReporter)
+                                        if (it.lastPageIndex <= it.totalPageCount) {
+                                            tagContext.updateSearchResult(totalPageNumber = it.lastPageIndex, totalResult = it.totalCount)
+                                            lastResults.addPage(it, exceptionReporter)
+                                        } else {
+                                            ProductList.EMPTY_PRODUCT_LIST
+                                        }
                                     }
                                     .doOnNext { productList -> lastResults = productList }
                                     .switchMap { productList ->
@@ -81,7 +87,8 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                                                                       filters = productList.filters.toUiModel(Mode.SEARCH)
                                                                               .applySelections(query.filters),
                                                                       totalProductCount = productList.totalCount,
-                                                                      lastPageIndex = productList.lastPageIndex)
+                                                                      lastPageIndex = productList.lastPageIndex,
+                                                                      recalculatedTotalItemCount = productList.totalPageCount * productList.itemsByPage - (productList.itemsByPage - 1))
                                                 }
                                     }
                                     .mapStateWithRetry(retry)
@@ -100,7 +107,8 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         queryParams.apply {
             onNext(value.copy(page = 1,
                               searchText = query,
-                              filters = filters))
+                              filters = filters,
+                              totalPages = max(lastResults.totalPageCount, 1)))
         }
     }
 
@@ -117,23 +125,23 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun setSort(sort: Sort) {
         withSearchCache.set(false)
-        queryParams.onNext(queryParams.value.copy(sort = sort, page = 1))
+        queryParams.onNext(queryParams.value.copy(sort = sort, page = 1, totalPages = max(lastResults.totalPageCount, 1)))
     }
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
     fun getMKPCartItem(idPdrouct: String, offerId: String): ShoppingCart.Item? = shoppingCart[idPdrouct, offerId]
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun nextPage(): Unit = queryParams.onNext(queryParams.value.copy(page = lastResults.lastPageIndex + 1))
+    fun nextPage(): Unit = queryParams.onNext(queryParams.value.copy(page = lastResults.lastPageIndex + 1, totalPages = max(lastResults.totalPageCount, 1)))
 
     fun setFilters(filters: List<UiFilterGroup>) {
         withSearchCache.set(false)
-        queryParams.onNext(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
+        queryParams.onNext(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1, totalPages = max(lastResults.totalPageCount, 1)))
     }
 
     fun removeFilter(filter: Query.Filter) {
         withSearchCache.set(false)
-        queryParams.onNext(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
+        queryParams.onNext(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1, totalPages = max(lastResults.totalPageCount, 1)))
     }
 
     fun observeEcommerceAvailability() = observeSearchAvailability(storesManager)
@@ -142,9 +150,10 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 data class QueryParams(val page: Int = 1,
                        val filters: List<Query.Filter> = emptyList(),
                        val sort: Sort = Sort.DEFAULT,
-                       val searchText: String = "") {
+                       val searchText: String = "",
+                       val totalPages: Int = 1) {
 
-    val isValid: Boolean = searchText.isNotEmpty()
+    val isValid: Boolean = searchText.isNotEmpty() && page <= totalPages
 
     companion object {
         val INVALID = QueryParams()

@@ -11,7 +11,8 @@ data class Query(val text: String? = null,
                  val pageSize: Int = DEFAULT_PAGE_SIZE,
                  val sortCriteria: SortCriteria = SortCriteria.RELEVANCE,
                  val sortOrder: SortOrder = SortOrder.DESCENDING,
-                 val filters: List<Filter> = listOf()) {
+                 val filters: List<Filter> = listOf(),
+                 val totalPages: Int = 1) {
 
     enum class SortCriteria(val value: String) {
         FAVOURITES("favourites"),

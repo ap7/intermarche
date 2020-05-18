@@ -70,10 +70,17 @@ data class DeliveryMethodJson(
                             @SerializedName("heureFin") val end: String?,
                             @SerializedName("idCreneau") val id: Int,
                             @SerializedName("frais") val fees: Double?,
+                            @SerializedName("fraisMin") val feesMin: Double? = null,
+                            @SerializedName("prestataires") val serviceProviderJson: List<ServiceProviderJson>? = null,
                             @SerializedName("typePeriode") val type: String?,
                             @SerializedName("statut") val status: String?,
                             @SerializedName("rayons") val rayonJson: List<RayonJson> = emptyList(),
                             @SerializedName("fraisOfferts") val freeShipping: Boolean?)
+
+    data class ServiceProviderJson (
+            @SerializedName("id") val id : String,
+            @SerializedName("frais") val fees : Double,
+            @SerializedName("privateData") val privateData : String?)
 
     data class RayonJson(@SerializedName("id") val id: Int,
                          @SerializedName("libelle") val labelRayon: String?,

@@ -365,6 +365,8 @@ class MappingTest {
                                                end = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),
                                                id = 1223,
                                                fees = 0.0,
+                                               minFees = 0.0,
+                                               serviceProviders = emptyList(),
                                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                                status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                                                freeShipping = false)

@@ -384,7 +384,7 @@ class Data {
                           , geoIdentity = GeoIdentity(region = "Nord", departmentCode = "1", department = "002", countryCode = "FR"), exceptionalDates = emptyList())
 
         val date = LocalDate.of(2018, 1, 1)
-        val nextSlot: NextTimeSlot = NextTimeSlot(TimeSlot(date.atTime(11, 0).atZone(ZONE_ID_PARIS), date.atTime(12, 0).atZone(ZONE_ID_PARIS), 1, 0.0, NORMAL, AVAILABLE, emptyList(), true), SHIPPING)
+        val nextSlot: NextTimeSlot = NextTimeSlot(TimeSlot(date.atTime(11, 0).atZone(ZONE_ID_PARIS), date.atTime(12, 0).atZone(ZONE_ID_PARIS), 1, 0.0, 0.0, emptyList(), NORMAL, AVAILABLE, emptyList(), true), SHIPPING)
 
     }
 }

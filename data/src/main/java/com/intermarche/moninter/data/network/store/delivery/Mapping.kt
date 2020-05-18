@@ -107,12 +107,16 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
             end = ZonedDateTime.of(date, LocalTime.parse(endSlot, timeFormatter), ZONE_ID_PARIS),
             id = id,
             fees = fees ?: 0.0,
+            minFees = feesMin ?: 0.0,
+            serviceProviders = serviceProviderJson?.map { it.toServiceProvider() } ?: emptyList(),
             type = type.toSlotType(),
             status = slotStatus,
             freeShipping = freeShipping ?: false,
             rayonTimeSlots = rayonJson?.map { it.toRayonTimeSlot() } ?: emptyList())
 
 }
+
+internal fun DeliveryMethodJson.ServiceProviderJson.toServiceProvider() = DeliveryMethod.ServiceProvider(id, fees, privateData)
 
 internal fun NextTimeSlotJson.toNextTimeSlot(): NextTimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)

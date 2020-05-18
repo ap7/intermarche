@@ -83,6 +83,8 @@ data class DeliveryMethod(
                         val end: ZonedDateTime,
                         val id: Int,
                         val fees: Double,
+                        val minFees: Double = 0.0,
+                        val serviceProviders: List<ServiceProvider> = emptyList(),
                         val type: PeriodType,
                         val status: Status,
                         val rayonTimeSlots: List<RayonTimeSlot> = emptyList(),
@@ -90,6 +92,9 @@ data class DeliveryMethod(
         enum class PeriodType { NORMAL, INCREASED, PROMO }
         enum class Status { AVAILABLE, UNAVAILABLE, FULL, HOLIDAY }
     }
+
+    @Parcelize
+    data class ServiceProvider(val id: String, val fees: Double, val privateData: String?) : Parcelable
 
     @Parcelize
     data class RayonTimeSlot(val id: Int,

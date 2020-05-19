@@ -39,6 +39,7 @@ class PaymentViewManager(val view: View,
     private val paymentTypeDesc by view.bindView<TextView>(R.id.payment_type_desc)
     private val paymentMethodDesc by view.bindView<TextView>(R.id.payment_method_desc)
     private val paymentCardError by view.bindView<TextView>(R.id.payment_card_error)
+    private val paymentCashBack by view.bindView<View>(R.id.payment_cashback)
 
     private val cardsView = mutableListOf<ImageView>()
 
@@ -92,6 +93,10 @@ class PaymentViewManager(val view: View,
 
     private fun scrollToTopOfPaymentCards() {
         paymentScrollView.post({ paymentScrollView.smoothScrollTo(0, paymentMethodView.bottom - 50) })
+    }
+
+    fun scrollToCashBack() {
+        paymentScrollView.post { paymentScrollView.smoothScrollTo(0, paymentCashBack.top) }
     }
 
     private fun handlePaymentCardsDisplay(paymentOptions: List<UiPaymentOption>) {

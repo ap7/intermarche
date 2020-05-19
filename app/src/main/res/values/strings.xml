@@ -593,6 +593,8 @@
     <string name="payment_slot_error_dialog_negative">@string/cancel</string>
 
 
+
+
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
         <item quantity="one">%d produit</item>

@@ -31,8 +31,10 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.setSpan
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
@@ -177,7 +179,8 @@ class CashbackViewModel(private val userProfile: UserProfile,
                     firstName = account.firstName!!,
                     lastName = account.lastName!!,
                     birthDate = account.birthDate,
-                    forceLoad = true
+                    forceLoad = true,
+                    withCacheFallBack = false
             ).map { account to it }
         }
     }
@@ -205,17 +208,8 @@ class CashbackViewModel(private val userProfile: UserProfile,
                 }
             }
 
-    /* ****************************************
-     * Lifecycle
-     * ****************************************/
-
-    private val compositeDisposable = CompositeDisposable()
-
-    init {
-        compositeDisposable += userProfile.observeAccount()
-                .filter { it.isPresent }
-                .map { it.get() }
-                .flatMapSingle(::getLoyaltyCardInfo)
+    private fun displayLoyaltyInfo(loyaltyCardInfo: Observable<Pair<Account, LoyaltyState?>>) {
+        compositeDisposable += loyaltyCardInfo
                 .mapState()
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe({ state ->
@@ -228,6 +222,20 @@ class CashbackViewModel(private val userProfile: UserProfile,
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")
                            })
+    }
+
+    /* ****************************************
+     * Lifecycle
+     * ****************************************/
+
+    private val compositeDisposable = CompositeDisposable()
+
+
+    init {
+        displayLoyaltyInfo(userProfile.observeAccount()
+                                   .filter { it.isPresent }
+                                   .map { it.get() }
+                                   .flatMapSingle(::getLoyaltyCardInfo))
         compositeDisposable += Observables.combineLatest(usedAmount.observe(), isCashbackActive.observe())
                 .subscribeOn(ItmSchedulers.io())
                 .distinctUntilChanged()
@@ -236,6 +244,15 @@ class CashbackViewModel(private val userProfile: UserProfile,
                     amountError.set(errMessage)
                     validatedAmount.onNext(value ?: .0)
                 }
+    }
+
+    fun reset() {
+        usedAmount.set("")
+        error.set(0)
+        isLoading.set(true)
+        userProfile.getAccount()?.let {
+            displayLoyaltyInfo(getLoyaltyCardInfo(it).toObservable())
+        }
     }
 
     public override fun onCleared() {

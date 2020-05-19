@@ -5,7 +5,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.*
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
-import com.intermarche.moninter.domain.loyalty.OrderErrors
 import com.intermarche.moninter.ui.account.loyalty.toMessageRes
 
 

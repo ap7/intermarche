@@ -40,7 +40,6 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
-import com.intermarche.moninter.domain.loyalty.OrderErrors
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
@@ -65,6 +64,11 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
+import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException.Companion
+import com.intermarche.moninter.domain.loyalty.OrderException
+import com.intermarche.moninter.domain.loyalty.UnavailableProductException
+import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
@@ -212,33 +216,34 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     onlinePreferences.removeConsentAnimation()
                 }
                 .onErrorResumeNext {
-                    mapOrderError(it)
+                    Single.error(mapOrderError(it))
                 }
                 .toCompletable()
     }
 
-    private fun mapOrderError(throwable: Throwable): SingleSource<out Unit> {
+    private fun mapOrderError(throwable: Throwable) :Throwable {
         return when (throwable) {
             is ShoppingCartConflictFoundException -> {
-                Single.error(OrderErrors.UnavailableProductException(throwable))
+                UnavailableProductException(throwable)
             }
 
             is BadRequestException -> {
-                if (LocalFeatureFlipping.isFeatureUnavailableSlotEnabled()) {
-                    val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java)
-                    val unavailableTimeSlotException = errorObject.errors?.firstOrNull { OrderErrors.UnavailableTimeSlotException.isUnavailableTimeSlotException(code = it.code) }
-                    if (unavailableTimeSlotException != null) {
-                        Single.error(OrderErrors.UnavailableTimeSlotException(unavailableTimeSlotException.code, throwable))
+                val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
+                return if (errorObject != null) {
+                    if (LocalFeatureFlipping.isFeatureUnavailableSlotEnabled() && UnavailableTimeSlotException.isUnavailableTimeSlotException(errorObject.code)) {
+                        UnavailableTimeSlotException(errorObject.code, throwable)
+                    } else if (LoyaltyBalanceExceededException.isLoyaltyBalanceExceededException(errorObject.code)) {
+                        LoyaltyBalanceExceededException(throwable)
                     } else {
-                        Single.error(OrderErrors.OrderException(throwable))
+                        OrderException(throwable)
                     }
                 } else {
-                    Single.error(OrderErrors.OrderException(throwable))
+                    OrderException(throwable)
+
                 }
             }
-
             else -> {
-                Single.error(OrderErrors.OrderException(throwable))
+                OrderException(throwable)
             }
         }
     }
@@ -255,6 +260,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 .flatMap {
                     placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted))
                 }
+                .onErrorResumeNext {
+                    Single.error(mapOrderError(it))
+                }
                 .doOnSuccess {
                     orderPaymentRedirection = it
                     orderTag = OrderTag(
@@ -265,7 +273,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     )
                     buildOrderPurchaseTag(null, true)
                 }
+
                 .toCompletable()
+
     }
 
     //TODO: Test

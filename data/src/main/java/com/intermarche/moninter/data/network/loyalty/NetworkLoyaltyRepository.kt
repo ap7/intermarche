@@ -29,7 +29,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
         private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "loyalty_card/infos"
     }
 
-    override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime, forceLoad: Boolean, verifyCardStatus: Boolean): Single<LoyaltyState> {
+    override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime, forceLoad: Boolean, verifyCardStatus: Boolean, withCacheFallBack: Boolean): Single<LoyaltyState> {
         val cacheKey = buildCacheKey(firstName, lastName, cardNumber = loyaltyNumber)
         if (!forceLoad && !verifyCardStatus) {
             cache.get(cacheKey)?.let {
@@ -45,20 +45,25 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                 .map { response ->
                     handleLoyaltyStateResponse(response)
                 }.onErrorResumeNext {
-                    handleLoyaltyStateError(it, cacheKey)
+                    handleLoyaltyStateError(it, if (!withCacheFallBack) cacheKey else null)
                 }
                 .doOnSuccess {
                     cache.put(cacheKey, it)
                 }
     }
 
-    private fun handleLoyaltyStateError(it: Throwable, cacheKey: String): SingleSource<out LoyaltyState> {
+    private fun handleLoyaltyStateError(it: Throwable, cacheKey: String?): SingleSource<out LoyaltyState> {
         return if (it is LoyaltyException) {
             Single.error<LoyaltyState>(it)
         } else {
-            cache.get(cacheKey)?.let {
-                Single.just(it)
-            } ?: Single.error(it)
+            if (cacheKey == null) {
+                Single.error(it)
+            } else {
+                cache.get(cacheKey)?.let {
+                    Single.just(it)
+                } ?: Single.error(it)
+            }
+
         }
     }
 
@@ -93,8 +98,8 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     }
 
 
-    override fun activateLoyaltyCard(accountNumber: String, attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?, email:String?, gender: Int?, address1: String?, address2: String?, address3: String?, address4: String?, tel: String?, mob: String?, tosData: List<LoyaltyTosData>?): Completable {
-        return loyaltyApi.activateLoyaltyCard(accountNumber, createLoyaltyActivationRequest(attachCard, activeCard, optins, birthDate, firstName, lastName, pdvId, fidNumber,email, gender, address1, address2, address3, address4, tel, mob, tosData)).map {
+    override fun activateLoyaltyCard(accountNumber: String, attachCard: Boolean, activeCard: Boolean, optins: LoyaltyActivationOptin?, birthDate: LocalDate?, firstName: String?, lastName: String?, pdvId: String?, fidNumber: String?, email: String?, gender: Int?, address1: String?, address2: String?, address3: String?, address4: String?, tel: String?, mob: String?, tosData: List<LoyaltyTosData>?): Completable {
+        return loyaltyApi.activateLoyaltyCard(accountNumber, createLoyaltyActivationRequest(attachCard, activeCard, optins, birthDate, firstName, lastName, pdvId, fidNumber, email, gender, address1, address2, address3, address4, tel, mob, tosData)).map {
             if (it.isSuccessful) {
                 if (attachCard) localPreferences.requestLSCardUpdate()
             } else {

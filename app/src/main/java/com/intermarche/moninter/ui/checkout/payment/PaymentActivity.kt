@@ -19,13 +19,16 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
-import com.intermarche.moninter.domain.loyalty.OrderErrors
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNetworkErrorCodeDisplayEnabled
+import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
+import com.intermarche.moninter.domain.loyalty.UnavailableProductException
+import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -200,14 +203,17 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun handleError(throwable: Throwable) {
 
         when (throwable) {
-            is OrderErrors.UnavailableProductException -> {
+            is UnavailableProductException -> {
                 handleUnavailableProducts()
             }
 
-            is OrderErrors.UnavailableTimeSlotException -> {
+            is UnavailableTimeSlotException -> {
                 handleUnavailableTimeSlot()
             }
 
+            is LoyaltyBalanceExceededException -> {
+                handelLoyaltyExceedError()
+            }
             else -> {
                 handleCommonError(throwable.cause ?: throwable)
             }
@@ -215,10 +221,10 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     }
 
     private fun handleCommonError(throwable: Throwable) {
-        if (isNetworkErrorCodeDisplayEnabled()){
+        if (isNetworkErrorCodeDisplayEnabled()) {
             displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                    message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
-                    duration = Snackbar.LENGTH_SHORT)
+                            message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
+                            duration = Snackbar.LENGTH_SHORT)
         } else {
             legacyMessage(throwable)
         }
@@ -227,8 +233,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun legacyMessage(throwable: Throwable) {
         val message = throwable.toCommonErrorStringRes(true)
         displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                messageResId = message,
-                duration = Snackbar.LENGTH_SHORT)
+                        messageResId = message,
+                        duration = Snackbar.LENGTH_SHORT)
     }
 
     private fun handleUnavailableTimeSlot() {
@@ -256,6 +262,19 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             setPositiveButton(R.string.checkout_conflict_dialog_tunel2_cta) { dialog, _ ->
                 dialog.dismiss()
                 leaveFlow(LEAVE_FLOW_RESULT_CODE)
+            }
+        }
+    }
+
+    private fun handelLoyaltyExceedError() {
+        dialog = showAlertDialog {
+            setTitle(R.string.information)
+            setMessage(WordingServiceImp.getStringByName("loyalty_exceed_error_dialog_message"))
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                dialog.dismiss()
+                paymentViewModel.resetCashback()
+                viewManager.scrollToCashBack()
+
             }
         }
     }

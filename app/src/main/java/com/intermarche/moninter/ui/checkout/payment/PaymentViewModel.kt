@@ -37,7 +37,7 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
 class PaymentViewModel(
         @Deprecated("Bridge parameter to avoid doing complete refactoring") private var checkoutViewModel: CheckoutViewModel,
         private val userProfile: UserProfile,
-        loyaltyRepository: LoyaltyRepository,
+        val loyaltyRepository: LoyaltyRepository,
         discountRepository: DiscountCodeRepository,
         couponInteractor: ComputeAvailableCouponsAmountInteractor,
         resources: AndroidResources,
@@ -48,7 +48,7 @@ class PaymentViewModel(
      * *********************************************/
     val billingAddress = ObservableField<BillingUserAddressViewModel>()
 
-    val cashback = CashbackViewModel(userProfile, loyaltyRepository)
+    var cashback = CashbackViewModel(userProfile, loyaltyRepository)
 
     val discount = DiscountViewModel(userProfile = userProfile,
                                      discountCodeRepository = discountRepository,
@@ -84,6 +84,11 @@ class PaymentViewModel(
         }
         return testValidate
     }
+
+    fun resetCashback() {
+        cashback.reset()
+    }
+
 
     /* *********************************************
      * Internal
@@ -136,6 +141,7 @@ class PaymentViewModel(
                                                                      CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.coupons.validatedAmount()")
                                                                  })
     }
+
 
     /* *********************************************
      * Lifecycle

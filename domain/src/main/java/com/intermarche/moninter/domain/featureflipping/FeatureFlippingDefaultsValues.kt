@@ -26,8 +26,8 @@ object FeatureFlippingIds {
     const val EXCEPTIONAL_DATES_ID = "exceptional_dates"
     const val CURRENTLY_BENEFIT_FEATURE_ID = "en_ce_moment"
     const val GOOD_DEAL_FEATURE_ID = "bon_plan"
-    const val TWO_BENEFIT_FEATURE_ID ="two_benefits"
+    const val TWO_BENEFIT_FEATURE_ID = "two_benefits"
     const val UNIVERSES_IMAGES_FEATURE_ID = "universes_images"
-    const val NETWORK_ERROR_CODE_DISPLAY ="network_error_code_display"
-    const val HELP_CENTER_V_2_FEATURE_ID="help_center_v_2"
+    const val NETWORK_ERROR_CODE_DISPLAY = "network_error_code_display"
+    const val HELP_CENTER_V_2_FEATURE_ID = "help_center_v_2"
 }

@@ -359,6 +359,9 @@ dependencies {
     implementation "co.datadome.sdk:sdk:$data_dome_version"
     implementation "com.queue_it.androidsdk:library:$queue_it_version"
 
+    implementation "com.jcminarro:Philology:$philology_version"
+    implementation "io.github.inflationx:viewpump:$viewpump_version"
+
     implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
     implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')
 

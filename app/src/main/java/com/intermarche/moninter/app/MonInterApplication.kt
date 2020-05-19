@@ -50,17 +50,22 @@ import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
+import com.jcminarro.philology.Philology
+import com.jcminarro.philology.PhilologyInterceptor
+import com.jcminarro.philology.PhilologyRepository
+import com.jcminarro.philology.PhilologyRepositoryFactory
 import io.didomi.sdk.Didomi
 import io.didomi.sdk.events.ConsentChangedEvent
 import io.didomi.sdk.events.EventListener
 import io.fabric.sdk.android.Fabric
+import io.github.inflationx.viewpump.ViewPump
 import io.reactivex.android.schedulers.AndroidSchedulers
 import org.json.JSONObject
 import timber.log.Timber
 import timber.log.Timber.DebugTree
+import java.util.Locale
 import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication() {
@@ -101,6 +106,23 @@ class MonInterApplication : BuildTypeApplication() {
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
+        Philology.init(object : PhilologyRepositoryFactory {
+            override fun getPhilologyRepository(locale: Locale): PhilologyRepository? {
+                return PhilologyRepositoryImp
+            }
+
+        })
+
+        ViewPump.init(ViewPump.builder().addInterceptor(PhilologyInterceptor).build())
+
+    }
+
+    object PhilologyRepositoryImp : PhilologyRepository {
+        override fun getText(key: String): CharSequence? {
+            val remoteWording = WordingServiceImp.getStringByName(key)
+            return if (remoteWording.isEmpty()) null else remoteWording
+        }
+
     }
 
     fun initApp() {

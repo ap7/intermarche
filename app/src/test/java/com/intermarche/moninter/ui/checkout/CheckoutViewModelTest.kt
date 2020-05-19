@@ -121,7 +121,6 @@ class CheckoutViewModelTest {
     private lateinit var storesManager: UserStoresManager
 
     @Mock lateinit var mockPrefs: SharedPreferences
-    @Mock lateinit var application: MonInterApplication
     private val stringResource = AndroidResources(RuntimeEnvironment.application)
     private val franceCountry = Account.Country("FRA", "France")
 

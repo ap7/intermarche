@@ -389,6 +389,8 @@
         <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationLegacyActivity" />
         <activity android:name="com.queue_it.androidsdk.QueueActivity" />
         <activity android:name=".ui.splash.QueueActivity" />
+        <activity android:name=".ui.checkout.DeliveryServicesProvidersActivity"
+            android:label="@string/delivery_service_provider_title" />
 
     </application>
 

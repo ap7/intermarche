@@ -69,6 +69,11 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException.C
 import com.intermarche.moninter.domain.loyalty.OrderException
 import com.intermarche.moninter.domain.loyalty.UnavailableProductException
 import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.Amount
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
@@ -166,6 +171,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var paymentDetailsViewModel: PaymentDetailsViewModel? = null
 
+    var deliveryServiceProviderPicked: Pair<ServiceProvider, ServiceProviderMetaData>? = null
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
@@ -195,6 +201,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     //================================================
     // Operations
     //================================================
+
 
     fun observeDriveStore(): Single<Store> = storesManager.getStoreOrError()
 
@@ -534,9 +541,30 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         }
     }
 
+    fun getDeliveryServicesProvidersMetaDatas(): List<ServiceProviderMetaData> {
+        return checkoutMethods.deliveryMethods[SHIPPING]?.serviceProvidersMetaData ?: emptyList()
+    }
 
-    fun removeStartTime() {
-        userProfile.removeTimeStartTunnel()
+    fun getDeliveryServiceProvidersOfSlotPicked(): List<ServiceProvider> {
+        return form.pickedSlot?.timeSlot?.serviceProviders ?: emptyList()
+    }
+
+    fun setDeliveryServiceProviderPicked(id: String?) {
+        id?.let {
+            val serviceProvider = form.pickedSlot?.timeSlot?.serviceProviders?.firstOrNull { t -> t.id == id }
+            val serviceProviderMetaData = checkoutMethods.deliveryMethods[SHIPPING]?.serviceProvidersMetaData?.firstOrNull { t -> t.idServiceProvider == id }
+            if (serviceProvider != null && serviceProviderMetaData != null) {
+                deliveryServiceProviderPicked = Pair(serviceProvider, serviceProviderMetaData)
+            }
+        }
+    }
+
+    fun getVolumeFeeAmount(): Amount? {
+        return fees.firstOrNull { it.type == VOLUME }?.amount
+    }
+
+    fun getLocationFeeAmount(): Amount? {
+        return fees.firstOrNull { it.type == LOCATION }?.amount
     }
 
     fun getLuckyCartGame(): Single<Banner> {

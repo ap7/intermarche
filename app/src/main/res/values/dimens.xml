@@ -88,4 +88,5 @@
 	<dimen name="animation_margin_horizontal">6dp</dimen>
 	<dimen name="height_criteo_butterfly">120dp</dimen>
     <dimen name="width_criteo_butterfly">200dp</dimen>
+    <dimen name="delivery_service_provider_image_height">26dp</dimen>
 </resources>

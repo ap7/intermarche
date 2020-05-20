@@ -6,11 +6,12 @@ import io.reactivex.Single
 import retrofit2.http.Body
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Query
 
 interface CheckoutApi {
 
     @POST("tunnelachat/v1/tunnelAchat/etape1RecuperationCreneaux")
-    fun getDeliveryMethods(@Body request: CheckoutRequestJson): Single<StoreDeliveryJson>
+    fun getDeliveryMethods(@Body request: CheckoutRequestJson,@Query("externalLad")lad:Boolean=true): Single<StoreDeliveryJson>
 
     @PUT("tunnelachat/v1/tunnelAchat/etape2TransformationPanierCommande")
     fun placeOrder(@Body request: OrderRequestJson): Single<OrderResponseJson>

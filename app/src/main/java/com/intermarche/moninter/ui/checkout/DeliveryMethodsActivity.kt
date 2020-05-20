@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFidOrderDateEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isLadEnabled
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
@@ -44,7 +45,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_CHECKOUT_DRIVE_STEP, SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP, SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP)
 
     companion object {
-        private const val INSTRUCTIONS_REQUEST_CODE = 1601
+        const val INSTRUCTIONS_REQUEST_CODE = 1601
         const val CUMBERSOME_DELETION_RESULT_CODE = 600
         const val DELETE_CLOSED_RAYON_RESULT_CODE = 1606
         const val DELETE_CLOSED_RAYON_RESULT_PARAM = "Delete_closed_rayon_param"
@@ -158,7 +159,12 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         val deliveryMethod = viewModel.sortedDeliveryMethodList[viewManager.activeTabIndex]
         viewModel.updateSlot(deliveryMethod, slot)
         tagManager.sendTimeSlotChosen()
-        goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
+
+        if (viewModel.getDeliveryServiceProvidersOfSlotPicked().size > 1 && isLadEnabled()) {
+            goTo(DeliveryServicesProvidersActivity.createIntent(this))
+        } else {
+            goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
+        }
     }
 
     private fun validateBenefitExpiration(item: UiTimeSlotItem): Boolean {
@@ -180,7 +186,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
-        if (intent?.action == ACTION_REFRESH_STEP_ONE){
+        if (intent?.action == ACTION_REFRESH_STEP_ONE) {
             stepOne()
         }
     }
@@ -192,12 +198,12 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                 .doOnSubscribe { progress_deleting.show(true) }
                 .doFinally { progress_deleting.go(true) }
                 .subscribe({
-                    val currentPositionViewPager = delivery_methods_viewpager?.currentItem
-                    setData()
-                    stayInSamePosition(currentPositionViewPager)
-                }, {
-                    Timber.e(it)
-                })
+                               val currentPositionViewPager = delivery_methods_viewpager?.currentItem
+                               setData()
+                               stayInSamePosition(currentPositionViewPager)
+                           }, {
+                               Timber.e(it)
+                           })
     }
 
     private fun showBenefitExpirationDialog(item: UiTimeSlotItem) {

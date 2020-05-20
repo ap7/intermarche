@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.HOME_E
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.HOME_HEADER_REMOTE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.ITM_MIGRATION_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.JACKPOT_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.LAD_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.LS_CARD_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.LUCKY_CART_GAME_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
@@ -87,6 +88,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isUniversesImagesEnabled() = isFeatureActivated(UNIVERSES_IMAGES_FEATURE_ID)
     fun isNetworkErrorCodeDisplayEnabled() = isFeatureActivated(NETWORK_ERROR_CODE_DISPLAY)
     fun isHelpCenterV2Enabled() = isFeatureActivated(HELP_CENTER_V_2_FEATURE_ID)
+    fun isLadEnabled()= isFeatureActivated(LAD_FEATURE_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

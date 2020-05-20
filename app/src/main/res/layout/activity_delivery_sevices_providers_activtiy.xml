@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout>
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.checkout.DeliveryServicesProvidersViewModel" />
+    </data>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/service_provider_root_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        tools:context="com.intermarche.moninter.ui.checkout.DeliveryServicesProvidersActivity">
+
+        <include android:id="@+id/toolbar" layout="@layout/toolbar" />
+
+        <androidx.recyclerview.widget.RecyclerView autobind="@{model.items}"
+            horizontalSpaceDp="@{16}"
+            verticalSapceDp="@{16}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </LinearLayout>
+</layout>
+

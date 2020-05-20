@@ -16,13 +16,16 @@ import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.setTextUrlSpan
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.containsHtml
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.getColorCompat
-import timber.log.Timber
+import java.util.Locale
 
 
 @BindingAdapter("bold")
@@ -131,7 +134,18 @@ fun setWordingHint(view: EditText, key: String) {
 
 @RequiresApi(Build.VERSION_CODES.M)
 @BindingAdapter("styleResourceString")
-fun setStyleResource(view: TextView, resourceString : String){
+fun setStyleResource(view: TextView, resourceString: String) {
     view.setTextAppearance(view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
+}
 
+@BindingAdapter("formatPrice", "sepcialMention")
+fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
+    var priceText: String = ""
+    if (price != null) {
+        priceText = if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(Locale.FRANCE, currency = currency, price = price)
+    }
+    if (specialMention != null && specialMention) {
+        priceText= "$priceText*"
+    }
+    view.text=priceText
 }

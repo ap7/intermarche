@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.checkout.DeliveryServicesProviderItemViewModel" />
+    </data>
+
+    <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/value_2dp"
+        android:foreground="?selectableItemBackgroundBorderless"
+        android:onClick="@{()->model.onDeliveryServiceProviderPicked()}"
+        android:orientation="vertical"
+        app:cardCornerRadius="@dimen/value_4dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/value_16dp">
+
+            <ImageView android:id="@+id/image"
+                imageUrl="@{model.providerMetaData.image}"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/delivery_service_provider_image_height"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/ic_logo_intermarche_signle_ligne" />
+
+            <TextView android:id="@+id/fee"
+                formatPrice="@{model.totalFees}"
+                sepcialMention="@{model.hasSpecialMention}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/intermarche"
+                android:gravity="end"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/image"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="12,90€*" />
+
+            <TextView android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:fontFamily="@font/opensans"
+                android:text="@{model.providerMetaData.description}"
+                android:textColor="@color/black"
+                android:lines="4"
+                android:ellipsize="end"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/description"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/fee"
+                tools:text="Un service pro avec le sourire en prime !
+Confiez la livraison de vos courses aux employés de votre magasin Intermarché." />
+
+            <TextView android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_8dp"
+                app:layout_constraintTop_toBottomOf="@id/description"
+                android:textSize="12sp"
+                android:textColor="@color/grey_text"
+                visible="@{model.hasSpecialMention}"
+                tools:text="*dont 1€ de frais d’étage et 2€ de frais de liquides lourds"
+                android:text="@{model.getSpecialMentionText(context)}" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+</layout>

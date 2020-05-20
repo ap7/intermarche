@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.content.Context
+import android.graphics.Rect
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.LayoutRes
 import androidx.databinding.BindingAdapter
@@ -16,10 +18,12 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener
+import androidx.recyclerview.widget.RecyclerView.State
 import androidx.recyclerview.widget.RecyclerView.VERTICAL
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.convertDpToPixel
 import timber.log.Timber
 
 
@@ -41,7 +45,9 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
     }
 }
 
-@BindingAdapter("autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", requireAll = false)
+
+
+@BindingAdapter("autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate","verticalSapceDp", "horizontalSpaceDp", requireAll = false)
 fun autobind(recycler: RecyclerView,
              autobindedViewModels: List<AutobindedViewModel>?,
              layoutManager: LayoutManager?,
@@ -50,7 +56,9 @@ fun autobind(recycler: RecyclerView,
              firstPositionChangedEvent: InverseBindingListener?,
              lastPositionChangedEvent: InverseBindingListener?,
              lastPositionReachedEvent: InverseBindingListener?,
-             adaptPagingUpdate: Boolean?) {
+             adaptPagingUpdate: Boolean?,
+             verticalSapceDp: Int?,
+             horizontalSpaceDp: Int?) {
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.layoutManager = layoutManager
@@ -69,6 +77,24 @@ fun autobind(recycler: RecyclerView,
             lastPositionChangedEvent = lastPositionChangedEvent,
             lastPositionReached = lastPositionReachedEvent
     )
+    if (verticalSapceDp!=null || horizontalSpaceDp!=null){
+        val marginVertical = recycler.context.convertDpToPixel(verticalSapceDp?:0)
+        val marginHorizontal = recycler.context.convertDpToPixel(horizontalSpaceDp?:0)
+        recycler.addItemDecoration(object : ItemDecoration() {
+
+            override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: State) {
+                super.getItemOffsets(outRect, view, parent, state)
+                with(outRect) {
+                    val position = parent.getChildAdapterPosition(view)
+                    left = marginHorizontal
+                    right = marginHorizontal
+                    top = if (position==0) marginVertical else marginVertical/2
+                    bottom = marginVertical
+                }
+
+            }
+        })
+    }
 }
 
 @BindingAdapter("flagShipAutoBind")
@@ -147,7 +173,6 @@ fun captureLastPosition(view: RecyclerView): Int {
         else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager?.javaClass}") }
     }
 }
-
 
 class GenericViewModelAdapter(context: Context) : RecyclerView.Adapter<GenericViewHolder>() {
 

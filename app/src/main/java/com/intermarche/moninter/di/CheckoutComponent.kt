@@ -5,6 +5,7 @@ import com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialog
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.DeliveryServicesProvidersActivity
 import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
 import com.intermarche.moninter.ui.checkout.DeliverySlotsShippingFragment
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
@@ -24,6 +25,7 @@ interface CheckoutComponent {
     fun inject(activity: PaymentActivity)
     fun inject(activity: OrderRecapActivity)
     fun inject(activity: PaymentWebViewActivity)
+    fun inject(activity: DeliveryServicesProvidersActivity)
 
     fun inject(fragment: CheckoutRecapFragment)
     fun inject(fragment: CheckoutRecapShippingFragment)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.DeliveryServiceProviderHeaderViewModel"/>
+    </data>
+    <TextView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:fontFamily="@font/intermarche"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:text="@string/delivery_services_provider_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </TextView>
+</layout>

@@ -30,4 +30,5 @@ object FeatureFlippingIds {
     const val UNIVERSES_IMAGES_FEATURE_ID = "universes_images"
     const val NETWORK_ERROR_CODE_DISPLAY = "network_error_code_display"
     const val HELP_CENTER_V_2_FEATURE_ID = "help_center_v_2"
+    const val LAD_FEATURE_ID="lad"
 }

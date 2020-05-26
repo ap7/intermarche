@@ -61,11 +61,24 @@ val Store.decorateStoreNameWithBold: Spannable
 
 private fun Store.openTimeSlot(currentTime: LocalDateTime): TimeSlot? {
 
+    var timeSlotResult: TimeSlot?
+
+    // check if it's an exceptional opening
+    val exceptionalOpening = this.getNextExceptionalOpening()?.firstOrNull()
+    if (exceptionalOpening != null && exceptionalOpening.date?.from != null && exceptionalOpening.date?.to != null) {
+        val dateFrom = exceptionalOpening.date?.from as LocalDate
+        val dateTo = exceptionalOpening.date?.to as LocalDate
+        if (currentTime.toLocalDate() in dateFrom..dateTo) {
+            timeSlotResult = exceptionalOpening.slots?.find { it != null && it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
+            if (timeSlotResult != null) return timeSlotResult
+        }
+    }
+
     //check if it's an opening day.
     val openingDay = openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek } ?: return null
 
     //check latest closing time.
-    val timeSlotResult = openingDay.slots.find { it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
+    timeSlotResult = openingDay.slots.find { it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
     if (timeSlotResult == null) return null
 
     // check if it's not a exceptional closing
@@ -148,17 +161,21 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
 
     if (LocalFeatureFlipping.isExceptionalDatesEnabled()) {
         // check if it's not an exceptional closing
-        val exceptionalClosing = this.getNextExceptionalClosing()?.firstOrNull()
-        if (exceptionalClosing != null && exceptionalClosing.date?.from != null && exceptionalClosing.date?.to != null) {
-            val dateFrom = exceptionalClosing.date?.from as LocalDate
-            val dateTo = exceptionalClosing.date?.to as LocalDate
-            while (nextSlotDate in dateFrom..dateTo) {
-                val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
-                nextSlotDate = quadruple.localDate
-                nextTimeSlotResult = quadruple.timeSlot
-                wordingResult = quadruple.wording
-                diffDays = quadruple.diffDays
-            }
+        val closings = this.getExceptionalClosings()
+        if (closings != null) {
+            for (exceptionalClosing in closings) {
+                if (exceptionalClosing.date?.from != null && exceptionalClosing.date?.to != null) {
+                    val dateFrom = exceptionalClosing.date?.from as LocalDate
+                    val dateTo = exceptionalClosing.date?.to as LocalDate
+                    while (nextSlotDate in dateFrom..dateTo) {
+                        val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
+                        nextSlotDate = quadruple.localDate
+                        nextTimeSlotResult = quadruple.timeSlot
+                        wordingResult = quadruple.wording
+                        diffDays = quadruple.diffDays
+                    }
+                }
+            }   
         }
 
         // check if there's an exceptional opening before nextSlot

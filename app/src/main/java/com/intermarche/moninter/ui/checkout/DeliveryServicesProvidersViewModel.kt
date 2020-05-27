@@ -74,9 +74,9 @@ class DeliverServiceProviderFooterViewModel(override val layout: Int = R.layout.
 }
 
 fun Context.getFeeInfoDeliveryServices(volumeFee: Double?, locationFee: Double?): String {
-    return if (volumeFee != null) {
-        if (locationFee != null) getString(R.string.delivery_services_provider_fees_description_all_fees, PriceFormatter.format(Locale.FRANCE, currency, locationFee), PriceFormatter.format(Locale.FRANCE, currency, volumeFee)) else getString(R.string.delivery_services_provider_fees_description_volume_fees_only, PriceFormatter.format(Locale.FRANCE, currency, volumeFee))
+    return if (volumeFee != null && volumeFee != 0.0) {
+        if (locationFee != null && locationFee != 0.0) getString(R.string.delivery_services_provider_fees_description_all_fees, PriceFormatter.format(Locale.FRANCE, currency, locationFee), PriceFormatter.format(Locale.FRANCE, currency, volumeFee)) else getString(R.string.delivery_services_provider_fees_description_volume_fees_only, PriceFormatter.format(Locale.FRANCE, currency, volumeFee))
     } else {
-        if (locationFee != null) getString(R.string.delivery_services_provider_fees_description_location_fees_only, PriceFormatter.format(Locale.FRANCE, currency, locationFee)) else ""
+        if (locationFee != null && locationFee != 0.0) getString(R.string.delivery_services_provider_fees_description_location_fees_only, PriceFormatter.format(Locale.FRANCE, currency, locationFee)) else ""
     }
 }

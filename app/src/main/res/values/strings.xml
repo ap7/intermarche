@@ -238,9 +238,15 @@
     <string name="delivery_shipping_address_selected">Sélectionnée</string>
     <string name="delivery_shipping_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_shipping_empty_state_title">@string/delivery_empty_state_title</string>
-    <string name="delivery_shipping_fragment_desc">Vos courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
-    <string name="delivery_shipping_fragment_subtitle">Confort\u00a0!</string>
+    <string name="delivery_shipping_fragment_desc_legacy">Vos courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
+    <string name="delivery_shipping_fragment_desc">Profiter de la livraison à domicile avec votre panier de %1$s.</string>
+    <string name="delivery_shipping_fragment_subtitle_legacy">Confort\u00a0!</string>
+    <string name="delivery_shipping_fragment_subtitle">Le plus confort\u00a0!</string>
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
+    <string name="delivery_shipping_slots_from_price">à partir de +%1$s</string>
+    <string name="delivery_shipping_slots_left">Créneaux restants :\u00a0</string>
+    <string name="today">Aujourd\'hui</string>
+    <string name="tomorrow">Demain</string>
 
     <string name="delivery_slot_picker_list_header_count">(%1$d/%2$d)</string>
     <string name="delivery_slot_picker_list_header_full">Complet</string>

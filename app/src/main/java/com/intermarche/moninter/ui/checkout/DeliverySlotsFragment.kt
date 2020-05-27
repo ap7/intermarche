@@ -90,7 +90,10 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                                 onDeliverySlotSelected = { timeSlot ->
                                                                                     callbacks?.onTimeSlotPicked(timeSlot, accessMode = deliveryMethod.accessMode)
                                                                                 },
-                                                                                isInSingleMode = isInSingleMode),
+                                                                                isInSingleMode = isInSingleMode,
+                                                                                volumeFees = deliveryMethod.volumeFees,
+                                                                                locationFees = deliveryMethod.locationFees,
+                                                                                price = cartSummary.price),
                                                    emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
                                                                                  deliveryMethod.toImage(),
                                                                                  deliveryMethodAvailabilityStatus))

@@ -47,7 +47,9 @@ class TimeSlotsFragment : BaseFragment() {
         TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
                       accessMode = deliveryMethod.accessMode,
                       isInSingleMode = isInSingleMode,
-                      days = deliveryMethod.daysList
+                      days = deliveryMethod.daysList,
+                      volumeFees = deliveryMethod.volumeFees,
+                      locationFees = deliveryMethod.locationFees
         )
     }
 

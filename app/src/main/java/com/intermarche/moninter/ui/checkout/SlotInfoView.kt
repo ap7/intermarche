@@ -1,21 +1,31 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
-class SlotInfoView(view: View, accessMode: AccessMode, timeSlot: TimeSlot) {
+class SlotInfoView(view: View, accessMode: AccessMode, timeSlot: TimeSlot, val pickedPartner: DeliveryMethod.ServiceProviderMetaData?, private val showPartnerDescDialog: (() -> Unit)) {
 
     private val pickedSlotView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_picked_slot) }
+    private val partnerImage by unsafeLazy { view.findViewById<ImageView>(R.id.partner_image) }
+    private val partnerSection by unsafeLazy { view.findViewById<Group>(R.id.partner_section) }
+    private val partnerShowDescButton by unsafeLazy { view.findViewById<Button>(R.id.partner_desc_button) }
 
     init {
         view.apply {
@@ -25,5 +35,27 @@ class SlotInfoView(view: View, accessMode: AccessMode, timeSlot: TimeSlot) {
         pickedSlotView.text = pickedSlotView.context.getString(R.string.checkout_recap_slots_picked_slot,
                                                                timeSlot.start.formatDay(),
                                                                timeSlot.formattedSlot)
+        managePartnerSection()
+    }
+
+    private fun managePartnerSection() {
+        if (!LocalFeatureFlipping.isLadEnabled()) {
+            partnerSection.go()
+            return
+        }
+        pickedPartner?.let {
+            it.image?.let { imageUrl ->
+                partnerImage.loadUrl(imageUrl)
+            } ?: partnerImage.go()
+
+            it.description?.let {
+                partnerShowDescButton.show()
+                partnerShowDescButton.setOnClickListener {
+                    showPartnerDescDialog.invoke()
+                }
+            } ?: partnerShowDescButton.go()
+
+            partnerSection.show()
+        } ?: partnerSection.go()
     }
 }

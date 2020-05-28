@@ -101,7 +101,8 @@ data class DeliveryMethod(
     data class ServiceProviderMetaData(val idServiceProvider: String,
                                        val image: String?,
                                        val label: String?,
-                                       val description: String?) : Parcelable
+                                       val description: String?,
+                                       val partnerType : PartnerType?) : Parcelable
 
     @Parcelize
     data class RayonTimeSlot(val id: Int,
@@ -120,3 +121,8 @@ data class Fee(val type: Type, val amount: Amount) {
 }
 
 data class Amount(val value: Double, val isFree: Boolean = false)
+
+
+enum class PartnerType {
+    INTERNE, COLLABORATIF, PROFESSIONEL
+}

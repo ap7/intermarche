@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.system.AndroidResources
@@ -14,7 +15,7 @@ fun UiFee.hasLegend() = legend != null
 
 fun Fee.toUiFee(androidResources: AndroidResources, locale: Locale = Locale.getDefault()): UiFee = when (type) {
     Fee.Type.PREPARATION -> UiFee(androidResources.getString(R.string.delivery_methods_fee_preparation_label), amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale))
-    Fee.Type.DELIVERY -> UiFee(androidResources.getString(R.string.delivery_methods_fee_delivery_label), amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale))
+    Fee.Type.DELIVERY -> UiFee(androidResources.getString(if (LocalFeatureFlipping.isLadEnabled()) R.string.delivery_methods_fee_delivery_label else R.string.delivery_methods_fee_delivery_label_legacy), amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale))
     Fee.Type.VOLUME -> UiFee(androidResources.getString(R.string.delivery_methods_fee_volume_label), amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale), androidResources.getString(R.string.delivery_methods_fee_volume_legend))
     Fee.Type.LOCATION -> UiFee(androidResources.getString(R.string.delivery_methods_fee_location_label), amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale), androidResources.getString(R.string.delivery_methods_fee_location_legend))
 }

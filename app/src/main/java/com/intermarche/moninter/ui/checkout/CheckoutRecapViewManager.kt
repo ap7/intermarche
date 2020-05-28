@@ -7,6 +7,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
@@ -19,11 +22,13 @@ import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.unsafeLazy
 
 open class CheckoutRecapViewManager(private val view: View,
-                                    accessMode: Store.AccessMode,
+                                    accessMode: AccessMode,
                                     timeSlotInfo: TimeSlotInfo,
                                     private val country: Country,
                                     private val storeInfoViewManager: StoreInfoViewManager? = null,
-                                    val tagManager: TagManager) {
+                                    val tagManager: TagManager,
+                                    pickedDeliveryPartner: Pair<ServiceProvider, ServiceProviderMetaData>?,
+                                    showPartnerDescDialog: (() -> Unit)) {
 
     private val phoneInputLayout by unsafeLazy { view.findViewById<FormTextInputLayout>(R.id.checkout_recap_tel_input_layout) }
     private val smsPhoneNotificationSwitch by unsafeLazy { view.findViewById<Switch>(R.id.checkout_recap_phone_notification_switch) }
@@ -33,7 +38,9 @@ open class CheckoutRecapViewManager(private val view: View,
     init {
         SlotInfoView(view = view.findViewById(R.id.delivery_time_slot_detail),
                      accessMode = accessMode,
-                     timeSlot = timeSlotInfo.timeSlot)
+                     timeSlot = timeSlotInfo.timeSlot,
+                     pickedPartner = pickedDeliveryPartner?.second,
+                     showPartnerDescDialog = { showPartnerDescDialog.invoke() })
         SlotFeesView(view = view.findViewById(R.id.delivery_time_slot_fees),
                      fees = timeSlotInfo.fees)
     }

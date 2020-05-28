@@ -115,6 +115,7 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@+id/checkout_recap_address_header"
                 bind:isLoading="@{shipping.isLoading}"
+                bind:isShippingPartnerSelected="@{shipping.isShippingPartnerSelected}"
                 bind:model="@{shipping.deliveryAddress}"
                 bind:onClick="@{() -> shipping.onEditShippingAddress()}"
                 />

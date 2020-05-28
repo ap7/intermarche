@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRespons
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.MetaDataJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.TimeSlotJson
+import com.intermarche.moninter.domain.store.delivery.PartnerType
 
 data class StoreDeliveryJson(
         @SerializedName("fidActive") val isLoyaltyActive: Boolean?,
@@ -51,7 +52,7 @@ data class DeliveryMethodJson(
         @SerializedName("jours") val daysList: List<DayJson>?,
         @SerializedName("paiementsDisponibles") val paymentsList: List<PaymentOptionJson>?,
         @SerializedName("parkingMobileActif") val hasMobileParking: Boolean?,
-        @SerializedName("carrierMetaData") val serviceProviderMetaDataJson: List<ServiceProvideMetaDataJson>?=null) {
+        @SerializedName("carrierMetaData") val serviceProviderMetaDataJson: List<ServiceProvideMetaDataJson>? = null) {
 
 
     data class PaymentOptionJson(@SerializedName("moyenDePaiement") val paymentMethod: String,
@@ -87,7 +88,8 @@ data class DeliveryMethodJson(
             @SerializedName("id") val idServiceProvider: String,
             @SerializedName("logoUrl") val image: String?,
             @SerializedName("libelleMobile") val label: String?,
-            @SerializedName("descriptionMobile") val description: String?
+            @SerializedName("descriptionMobile") val description: String?,
+            @SerializedName("typePrestataire") val partnerType: PartnerType?
     )
 
     data class RayonJson(@SerializedName("id") val id: Int,

@@ -7,7 +7,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:paddingBottom="@dimen/value_16dp"
-    android:paddingTop="@dimen/value_16dp">
+    android:paddingTop="@dimen/value_16dp"
+    android:paddingEnd="@dimen/value_16dp"
+    android:paddingStart="@dimen/zero">
 
     <ImageView
         android:id="@+id/delivery_access_mode_icon"
@@ -17,7 +19,6 @@
         android:paddingEnd="@dimen/value_24dp"
         android:paddingStart="@dimen/value_24dp"
         android:tint="@color/intermarche_black"
-        app:layout_constraintBottom_toBottomOf="@id/delivery_picked_slot"
         app:layout_constraintEnd_toStartOf="@id/delivery_access_mode_title"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/delivery_access_mode_title"
@@ -29,7 +30,6 @@
         style="@style/AppTheme.TextAppearance.Title.H4"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/value_16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/delivery_access_mode_icon"
         app:layout_constraintTop_toTopOf="parent"
@@ -45,6 +45,62 @@
         app:layout_constraintTop_toBottomOf="@id/delivery_access_mode_title"
         tools:text="lundi 24 septembre à 15:30 - 16:00"
         tools:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/partner_image"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_8dp"
+        app:layout_constraintStart_toStartOf="@id/delivery_access_mode_title"
+        app:layout_constraintTop_toBottomOf="@id/delivery_picked_slot"
+        tools:visibility="visible"
+        android:scaleType="fitStart"
+        tools:src="@drawable/ic_logo_intermarche_signle_ligne"
+        android:contentDescription="@null"/>
+
+    <ImageView
+        android:id="@+id/partner_info_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_info"
+        android:drawablePadding="@dimen/value_4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/delivery_access_mode_title"
+        app:layout_constraintTop_toTopOf="@+id/partner_image"
+        app:layout_constraintBottom_toBottomOf="@id/partner_image"
+        android:contentDescription="@null"
+        />
+
+    <TextView
+        android:id="@+id/partner_desc_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/checkout_recap_slots_partner_desc"
+        app:layout_constraintEnd_toEndOf="@id/delivery_access_mode_title"
+        app:layout_constraintStart_toStartOf="@+id/delivery_access_mode_title"
+        app:layout_constraintTop_toBottomOf="@+id/partner_image"
+        android:layout_marginTop="@dimen/value_4dp"/>
+
+    <Button
+        android:id="@+id/partner_desc_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/AppTheme.Button.Borderless.NoPadding"
+        android:text="@string/checkout_recap_slots_partner_desc_button_text"
+        android:minHeight="@dimen/zero"
+        android:layout_marginTop="@dimen/value_4dp"
+        android:paddingTop="@dimen/zero"
+        android:paddingBottom="@dimen/zero"
+        app:layout_constraintTop_toBottomOf="@+id/partner_desc_text"
+        app:layout_constraintStart_toStartOf="@+id/delivery_access_mode_title" />
+
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/partner_section"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:constraint_referenced_ids="partner_info_image,partner_image,partner_desc_text,partner_desc_button" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

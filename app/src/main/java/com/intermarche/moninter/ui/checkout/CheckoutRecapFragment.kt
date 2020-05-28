@@ -8,6 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity.OnValidationListener
+import com.intermarche.moninter.ui.checkout.DeliveryPartnerDescriptionDialogFragment.Companion.TAG_DELIVERY_PARTNER_DESC_DIALOG
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.go
@@ -48,7 +49,9 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
                                                timeSlotInfo = viewModel.form.pickedSlot!!,
                                                storeInfoViewManager = StoreInfoViewManager(view),
                                                country = viewModel.form.country,
-                                               tagManager = tagManager)
+                                               tagManager = tagManager,
+                                               pickedDeliveryPartner = viewModel.deliveryServiceProviderPicked,
+                                               showPartnerDescDialog = ::showPartnerPopup)
 
         viewModel.form.apply {
             viewManager.bindPhone(phoneNumber = orderPhoneNumber,
@@ -93,4 +96,10 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
     }
 
     override fun isFormValid() = formValidator.validateForm()
+
+    private fun showPartnerPopup() {
+        viewModel.deliveryServiceProviderPicked?.second?.let {
+            DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = it, deliveryRule = context?.getFeeInfoDeliveryServices(locationFee = viewModel.getLocationFeeAmount()?.value, volumeFee = viewModel.getVolumeFeeAmount()?.value)).show(fragmentManager, TAG_DELIVERY_PARTNER_DESC_DIALOG)
+        }
+    }
 }

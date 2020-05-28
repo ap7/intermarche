@@ -177,6 +177,9 @@
 
     <string name="checkout_recap_slots_picked_slot">%1$s • %2$s</string>
     <string name="checkout_recap_slots_title">Mode de retrait</string>
+    <string name="checkout_recap_slots_partner_desc">s\'occupera de votre livraison.</string>
+    <string name="checkout_recap_slots_partner_desc_button_text">En savoir plus sur mon livreur</string>
+    <string name="partner_description_dialog_title">Livraison effectuée par : </string>
     <string name="checkout_recap_store_title">Point de vente</string>
     <string name="checkout_recap_tel_hint">Numéro de téléphone portable</string>
     <string name="checkout_recap_title">Récapitulatif</string>
@@ -220,7 +223,8 @@
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
     <string name="delivery_fragment_validation_err_dialog_title">Pas si vite\u00a0!</string>
     <string name="delivery_fragment_validation_err_cumbersome">@string/delivery_drive24_cumbersome_recap_description</string>
-    <string name="delivery_methods_fee_delivery_label">Livraison</string>
+    <string name="delivery_methods_fee_delivery_label_legacy">Livraison</string>
+    <string name="delivery_methods_fee_delivery_label">Frais de livraison</string>
     <string name="delivery_methods_fee_expand_description_open">Affiche la description</string>
     <string name="delivery_methods_fee_expand_description_close">Cache la description</string>
     <string name="delivery_methods_fee_location_label">Étages</string>

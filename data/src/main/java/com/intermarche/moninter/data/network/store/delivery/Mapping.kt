@@ -65,7 +65,7 @@ internal fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode) = Deliv
         daysList = daysList?.map { it.toDay() } ?: listOf(),
         paymentsList = paymentsList?.map { it.toPaymentOption() } ?: listOf(),
         hasMobileParking = hasMobileParking ?: false,
-        serviceProvidersMetaData = serviceProviderMetaDataJson?.map { ServiceProviderMetaData(idServiceProvider = it.idServiceProvider, description = it.description, image = it.image, label = it.label) }
+        serviceProvidersMetaData = serviceProviderMetaDataJson?.map { ServiceProviderMetaData(idServiceProvider = it.idServiceProvider, description = it.description, image = it.image, label = it.label, partnerType = it.partnerType) }
 )
 
 

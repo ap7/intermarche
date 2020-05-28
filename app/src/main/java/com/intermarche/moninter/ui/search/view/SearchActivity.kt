@@ -88,10 +88,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
         }
 
-        fun createIntent(source: Activity, options: DeepLinkOptions, showScan: Boolean = true): Intent {
+        fun createIntent(source: Activity, options: DeepLinkOptions): Intent {
             return createIntent(source).apply {
                 putExtra(PARAM_SEARCH_DEEP_LINK_OPTIONS, options)
-                putExtra(PARAM_SHOULD_SHOW_SCAN_BAR, showScan)
+                putExtra(PARAM_SHOULD_SHOW_SCAN_BAR, false)
             }
         }
 
@@ -149,6 +149,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
             showScan = intent.getBooleanExtra(PARAM_SHOULD_SHOW_SCAN_BAR, true)
         }
+
         searchViewManager = SearchViewManager(rootView, this, initialQuery, isUserConnected = viewModel.userSession.isSignedIn(), tagContext = tagContext, tagManager = tagManager)
 
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }

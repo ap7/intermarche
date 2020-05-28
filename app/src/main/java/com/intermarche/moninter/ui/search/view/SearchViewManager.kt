@@ -82,6 +82,8 @@ class SearchViewManager(rootView: View,
         searchButton.setOnClickListener { setSearchMode() }
         if (initalQuery.isNotEmpty()) {
             searchView.setQuery(initalQuery, firstSubmit)
+        } else {
+            searchView.requestFocus()
         }
     }
 

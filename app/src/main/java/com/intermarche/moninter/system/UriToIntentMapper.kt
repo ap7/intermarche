@@ -169,7 +169,7 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath(emitter)
                 uri.encodedPath.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(uri, emitter)
                 uri.encodedPath.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri, emitter)
-                uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri, !isInternalLink))
+                uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
                 uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
                 uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
                 uri.encodedPath.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))
@@ -419,7 +419,7 @@ class UriToIntentMapper(private val activity: Activity,
                                    },
                                    {
                                        Timber.e(it, "get details products by ID failed")
-                                       emitter.onSuccess(searchIntent(uri, false))
+                                       emitter.onSuccess(searchIntent(uri))
                                    })
             }
 
@@ -464,7 +464,7 @@ class UriToIntentMapper(private val activity: Activity,
 
     }
 
-    private fun searchIntent(uri: Uri, showScan: Boolean = true): Intent {
+    private fun searchIntent(uri: Uri): Intent {
         var keyword = uri.lastPathSegment
         val filters = mutableListOf<Int>()
 
@@ -473,7 +473,7 @@ class UriToIntentMapper(private val activity: Activity,
             uri.pathSegments[2].split("-").map { filters.add(it.toInt()) }
         }
 
-        return SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(keyword, filters), showScan)
+        return SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(keyword, filters))
     }
 
     @SuppressLint("CheckResult")

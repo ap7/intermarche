@@ -159,8 +159,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         val deliveryMethod = viewModel.sortedDeliveryMethodList[viewManager.activeTabIndex]
         viewModel.updateSlot(deliveryMethod, slot)
         tagManager.sendTimeSlotChosen()
-
-        if (viewModel.getDeliveryServiceProvidersOfSlotPicked().size > 1 && isLadEnabled()) {
+        val servicesProviders = slot.serviceProviders
+        if (servicesProviders.size> 1 && isLadEnabled()) {
             goTo(DeliveryServicesProvidersActivity.createIntent(this))
         } else {
             goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)

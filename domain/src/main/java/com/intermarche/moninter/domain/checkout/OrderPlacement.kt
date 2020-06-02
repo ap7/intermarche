@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.checkout
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 
 data class OrderPlacement(val storeId: String,
                           val useCoupons: Boolean = false,
@@ -15,9 +16,10 @@ data class OrderPlacement(val storeId: String,
                           val nif: String? = null,
                           val deliveryMethod: String,
                           val orderTypeId: String = "COMMANDE",
-                          val idJackpotAccepted :List<Int>? = null,
+                          val idJackpotAccepted: List<Int>? = null,
                           val paymentType: DeliveryMethod.PaymentOption.Type,
-                          var paymentCard: PaymentCard? = null) {
+                          var paymentCard: PaymentCard? = null,
+                          var serviceProvider: ServiceProvider? = null) {
     data class SmsInfos(val optin: Boolean, val phoneNumber: String?)
 }
 

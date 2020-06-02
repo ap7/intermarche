@@ -65,7 +65,6 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
-import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException.Companion
 import com.intermarche.moninter.domain.loyalty.OrderException
 import com.intermarche.moninter.domain.loyalty.UnavailableProductException
 import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
@@ -171,7 +170,9 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var paymentDetailsViewModel: PaymentDetailsViewModel? = null
 
-    var deliveryServiceProviderPicked: Pair<ServiceProvider, ServiceProviderMetaData>? = null
+    var deliveryServiceProviderPicked: Pair<ServiceProvider, ServiceProviderMetaData?>? = null
+
+    var blockRefreshTimeSlot = true
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
@@ -209,7 +210,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
         return storesManager.getStoreOrError()
                 .flatMap {
-                    placeOrderService.placeOrder(form.toOrderPlacement(it.id, idJackPotAccepted))
+                    placeOrderService.placeOrder(form.toOrderPlacement(it.id, idJackPotAccepted, serviceProvider = deliveryServiceProviderPicked?.first))
                 }.map {
                     orderRecap = it
                     orderTag = OrderTag(orderId = it.orderId,
@@ -228,7 +229,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 .toCompletable()
     }
 
-    private fun mapOrderError(throwable: Throwable) :Throwable {
+    private fun mapOrderError(throwable: Throwable): Throwable {
         return when (throwable) {
             is ShoppingCartConflictFoundException -> {
                 UnavailableProductException(throwable)
@@ -265,7 +266,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
         return storesManager.getStoreOrError()
                 .flatMap {
-                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted))
+                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted, deliveryServiceProviderPicked?.first))
                 }
                 .onErrorResumeNext {
                     Single.error(mapOrderError(it))
@@ -326,13 +327,14 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         fees = method.getFees(timeSlot)
         form.pickedSlot = TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) })
         form.pickedDeliveryMethod = method
+        if (timeSlot.serviceProviders.size == 1) deliveryServiceProviderPicked = Pair(timeSlot.serviceProviders[0], method.serviceProvidersMetaData?.firstOrNull { it.idServiceProvider == timeSlot.serviceProviders[0].id })
     }
 
     fun updateLocalShippingAddress(address: UserAddress?) {
         val lastAddressId = pickedShippingAddress?.id
         pickedShippingAddress = address
-
-        if (address != null && lastAddressId != address.id) {
+        if (address != null && lastAddressId != address.id && !blockRefreshTimeSlot) {
+            blockRefreshTimeSlot=false
             compositeDisposable +=
                     storesManager.getStoreOrError().flatMap { storeRepository.storeTimeSlots(it.id) }
                             .subscribeOn(ItmSchedulers.io())
@@ -378,7 +380,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                            totalFees = fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value },
                            totalPayable = totalPayable,
                            orderRecap = recap,
-                           orderPlacement = form.toOrderPlacement(store.id, null),
+                           orderPlacement = form.toOrderPlacement(store.id, null, deliveryServiceProviderPicked?.first),
                            shopAnimations = animations.toShopAnimationsViewModel(onAnimationClick))
         }).toMaybe()
     } ?: Maybe.empty<UiOrderSummary>()
@@ -441,7 +443,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         var useCoupons: Boolean = false
     }
 
-    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: List<Int>?) = OrderPlacement(
+    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: List<Int>?, serviceProvider: ServiceProvider?) = OrderPlacement(
             storeId = driveStoreId,
             slotId = pickedSlot!!.timeSlot.id,
             smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it }
@@ -452,7 +454,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             discountCode = currentBenefitCode?.code,
             paymentCard = paymentCard,
             idJackpotAccepted = idJackPotAccepted,
-            useCoupons = useCoupons)
+            useCoupons = useCoupons,
+            serviceProvider = serviceProvider)
 
     //TODO: Test
     private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount() ?: .0)

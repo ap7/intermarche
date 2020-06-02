@@ -49,8 +49,11 @@ data class OrderRequestJson(@SerializedName("panier") val shoppingCart: Shopping
                             @SerializedName("idTypeCommande") val orderTypeId: String,
                             @SerializedName("typePaiement") val paymentOptionId: String,
                             @SerializedName("identifiantsJeux") val idJackpotAccepted: List<Int>? = null,
-                            @SerializedName("typeCarte") val paymentCard: String? = null) {
+                            @SerializedName("typeCarte") val paymentCard: String? = null,
+                            @SerializedName("livraisonADomicile") val deliveryServiceProviderRequestJson: DeliveryServiceProviderRequestJson? = null) {
 
     data class SmsInfosJson(@SerializedName("optinSMS") val optin: Boolean,
                             @SerializedName("numeroTelephoneSms") val phoneNumber: String?)
+
+    data class DeliveryServiceProviderRequestJson(@SerializedName("identifiantPrestataire") val id: String, @SerializedName("privateData") val privateData: String)
 }

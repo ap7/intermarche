@@ -32,6 +32,18 @@ def releaseCandidate = project.properties['rc_number'] ?: 1
 def app_scheme = "monintermarche"
 def app_host = "intermarche.com"
 
+def releaseCommits = { ->
+    def result = new ByteArrayOutputStream()
+
+    exec {
+        commandLine 'bash', '-c', 'git log `git describe --tags --abbrev=0`..HEAD --grep=\'Merge pull\' --grep=\'Merged\' --pretty=\'%b\' | grep -E \'ECITM|ITMRED|PITM\' | awk \'{$1=$1};1\''
+        standardOutput = result
+    }
+
+
+    return result.toString().trim()
+}
+
 buildscript {
     ext.firebase_appdistribution_version = "1.0.0"
 
@@ -186,6 +198,7 @@ android {
             buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
 
             firebaseAppDistribution {
+                releaseNotes = releaseCommits()
                 serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
                 groups = "team-mobile"
             }
@@ -197,6 +210,7 @@ android {
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
 
             firebaseAppDistribution {
+                releaseNotes = releaseCommits()
                 serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
                 groups = "team-mobile"
             }
@@ -207,6 +221,7 @@ android {
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
 
             firebaseAppDistribution {
+                releaseNotes = releaseCommits()
                 serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
                 groups = "team-mobile"
             }
@@ -218,6 +233,7 @@ android {
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
 
             firebaseAppDistribution {
+                releaseNotes = releaseCommits()
                 serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
                 groups = "team-mobile, homologateurs-tnr"
             }
@@ -250,6 +266,7 @@ android {
             buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
 
             firebaseAppDistribution {
+                releaseNotes = releaseCommits()
                 serviceCredentialsFile = "$projectDir/intermarche-production-b34b724821e8.json"
                 groups = "team-mobile"
             }

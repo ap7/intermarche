@@ -27,7 +27,7 @@ open class CheckoutRecapViewManager(private val view: View,
                                     private val country: Country,
                                     private val storeInfoViewManager: StoreInfoViewManager? = null,
                                     val tagManager: TagManager,
-                                    pickedDeliveryPartner: Pair<ServiceProvider, ServiceProviderMetaData>?,
+                                    pickedDeliveryPartner: Pair<ServiceProvider, ServiceProviderMetaData?>?,
                                     showPartnerDescDialog: (() -> Unit)) {
 
     private val phoneInputLayout by unsafeLazy { view.findViewById<FormTextInputLayout>(R.id.checkout_recap_tel_input_layout) }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.noCache
@@ -7,6 +8,7 @@ import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
@@ -14,11 +16,13 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
+import org.mockito.ArgumentMatchers.isNull
 import org.threeten.bp.DayOfWeek.FRIDAY
 import org.threeten.bp.DayOfWeek.MONDAY
 import org.threeten.bp.DayOfWeek.SATURDAY
@@ -165,10 +169,15 @@ class MappingTest {
         //given
         val storeApi = mock<StoreApi>()
         val accountApi = mock<AccountApi>()
+
+        val mockPreferences= mock<SharedPreferences>()
         val onlinePreferences = mock<OnlinePreferences>()
         val repository = NetworkStoreRepository(storeApi, accountApi, noCache(), noCache(), onlinePreferences, mock())
         val responseCheckout = DeliveryMethodsData().json.responseCheckout
-        given(storeApi.storeTimeSlots(any())).willReturn(Single.just(responseCheckout))
+        LocalFeatureFlipping.init(sharedPreferences = mockPreferences)
+        LocalFeatureFlipping.isTesting=true
+        given(mockPreferences.getBoolean("lad",false)).willAnswer { false }
+        given(storeApi.storeTimeSlots(any(),lad = isNull())).willReturn(Single.just(responseCheckout))
 
         //when
         val observer = repository.storeTimeSlots("storeId").test()

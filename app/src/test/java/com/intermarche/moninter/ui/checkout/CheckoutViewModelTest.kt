@@ -879,6 +879,7 @@ class CheckoutViewModelTest {
     fun should_refresh_slots_when_delivery_address_changed() {
         // Given
         val deliveryMethod = deliveryMethodsData.shippingOption
+        viewModel.blockRefreshTimeSlot=false
 
         given(storeRepository.storeTimeSlots(eq(store.id)))
                 .willReturn(Single.just(DeliveryMethods(isLoyaltyActive = true,

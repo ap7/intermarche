@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.loyalty
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
@@ -8,6 +9,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
@@ -18,7 +20,9 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.LOYALTY_CTA_CREATE_CARD
+import com.intermarche.moninter.ui.LOYALTY_SETUP_LINKING_CTA
 import com.intermarche.moninter.ui.account.Data.authProfile
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
@@ -47,7 +51,6 @@ import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
-import android.content.SharedPreferences
 
 
 @RunWith(MockitoJUnitRunner.Silent::class)
@@ -75,6 +78,9 @@ class LoyaltyViewModelTest {
         given(storeRepository.getStoreDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
         given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
         given(localPreferences.isLSUpdateRequested()).willReturn(false)
+        WordingServiceImp.wordingRepository = mock()
+        given(WordingServiceImp.wordingRepository.getStringByName(LOYALTY_CTA_CREATE_CARD)).willReturn("Créer ma carte")
+        given(WordingServiceImp.wordingRepository.getStringByName(LOYALTY_SETUP_LINKING_CTA)).willReturn("Activer ma carte")
         viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession)
     }
 
@@ -90,8 +96,8 @@ class LoyaltyViewModelTest {
         assertThat(emptyState).isNotNull()
         assertThat(viewModel.hasData.get()).isFalse()
         assertThat(emptyState?.actions?.size).isEqualTo(2)
-        assertThat(emptyState?.actions?.get(0)?.actionRes).isEqualTo(R.string.loyalty_cta_create_card)
-        assertThat(emptyState?.actions?.get(1)?.actionRes).isEqualTo(R.string.loyalty_setup_linking_cta)
+        assertThat(emptyState?.actions?.get(0)?.actionString).isEqualTo("Créer ma carte")
+        assertThat(emptyState?.actions?.get(1)?.actionString).isEqualTo("Activer ma carte")
     }
 
     @Test

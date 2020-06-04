@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.featureflipping
 
 import android.annotation.SuppressLint
 import com.google.gson.GsonBuilder
+import com.intermarche.moninter.domain.FEATURE_FLIPPING_REMOTE_KEY
 import com.intermarche.moninter.domain.featureflipping.AppFeatures
 import com.intermarche.moninter.domain.featureflipping.Feature
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
@@ -9,9 +10,6 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import io.reactivex.Observable
 
 class FeatureFlippingRepositoryImp(private val remoteConfigContract: RemoteConfigContract) : FeatureFlippingRepository {
-    companion object {
-        const val FEATURE_FLIPPING_REMOTE_KEY = "FeatureFlipping"
-    }
 
     var appFeatures: List<Feature> = emptyList()
 

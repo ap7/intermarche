@@ -242,12 +242,10 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
                 }
                 .map {
                     LocalFeatureFlipping.initAppFeaturesList(it)
-                    it
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe({
-                               LocalFeatureFlipping.syncLocalFeatureFlipping(it)
                            }, {
                                Timber.e(it)
                            })

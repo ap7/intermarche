@@ -233,8 +233,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun legacyMessage(throwable: Throwable) {
         val message = throwable.toCommonErrorStringRes(true)
         displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                        messageResId = message,
-                        duration = Snackbar.LENGTH_SHORT)
+                messageResId = message,
+                duration = Snackbar.LENGTH_SHORT)
     }
 
     private fun handleUnavailableTimeSlot() {

@@ -83,6 +83,7 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_data_from_cache_when_cache_has_prospectus() {
         // Given
+        LocalFeatureFlipping.isTesting=true
         given(homeProspectusCache.get(eq("12345"))).willReturn(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3))
 
         // When
@@ -99,6 +100,7 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_not_get_data_from_cache_when_forceLoad_is_specified() {
         // Given
+        LocalFeatureFlipping.isTesting=true
         given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
 
         // When
@@ -259,6 +261,7 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_prospectus_from_cache_when_it_has_data() {
         // Given
+        LocalFeatureFlipping.isTesting=true
         val p1 = Data.Domain().prospectusProduct1
         val products = listOf(p1).toProducts()
         given(prospectusListCache.get(any())).willReturn(Data.Json().prospectusProductListResponse)

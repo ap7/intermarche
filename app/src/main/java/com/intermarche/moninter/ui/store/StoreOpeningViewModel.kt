@@ -24,14 +24,14 @@ class StoreOpeningViewModel(private val store: Store,
 
     val isShown = store.openingDays.isNotEmpty()
 
-    val regularOpeningSlots = store.openingDays.map { StoreOpeningDayViewModel(it, LocalDateTime.now(clock), store.exceptionalDates) }
+    val regularOpeningSlots = store.openingDays.map { StoreOpeningDayViewModel(it, LocalDateTime.now(clock), store.nextExceptionalDates()) }
 
     val currentWeekHasExceptionalDates = isExceptionalDatesEnabled() && regularOpeningSlots.count { it.getOpeningDayLabel().contains("*") } > 0
 
     val exceptionalOpeningsViewModel = store.getExceptionalOpenings()?.map { StoreExceptionalDateViewModel(it) }
     val exceptionalClosingsViewModel = store.getExceptionalClosings()?.map { StoreExceptionalDateViewModel(it) }
 
-    private val showClosingFirst: Boolean = store.hasExceptionalDates() && store.exceptionalDates?.first()?.type == ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING
+    private val showClosingFirst: Boolean = store.hasExceptionalDates() && store.nextExceptionalDates()?.first()?.type == ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING
 
     val showClosingBlock: Boolean = isExceptionalDatesEnabled() && exceptionalClosingsViewModel != null && exceptionalClosingsViewModel.isNotEmpty()
     val showUpperOpening: Boolean = isExceptionalDatesEnabled() && exceptionalOpeningsViewModel != null && exceptionalOpeningsViewModel.isNotEmpty() && !showClosingFirst

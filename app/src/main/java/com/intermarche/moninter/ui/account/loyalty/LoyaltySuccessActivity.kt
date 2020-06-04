@@ -7,8 +7,19 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.LOYALTY_LS_ACTIVATION_SUCCESS_BUTTON
+import com.intermarche.moninter.ui.LOYALTY_LS_ATTACH_SUCCESS_BUTTON
+import com.intermarche.moninter.ui.LOYALTY_SUCCESS_ACCOUNT_CREATION_CARD_ATTACH_MESSAGE
+import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ACTIVATION_MESSAGE
+import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ACTIVATION_PAGE_TITLE
+import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ACTIVATION_TITLE
+import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ATTACH_MESSAGE
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -21,7 +32,7 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
     private val button by bindView<Button>(R.id.loyalty_success_button)
     private val image by bindView<ImageView>(R.id.activity_success_image)
 
-    private var loyaltyReceiver : LoyaltyCardActivationReceiver? = null
+    private var loyaltyReceiver: LoyaltyCardActivationReceiver? = null
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<LoyaltySuccessActivity>()
@@ -48,9 +59,10 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
                 btnText = getString(R.string.loyalty_success_button)
             }
             is FlowType.LS_CARD_FLOW -> {
-                titleText = getString(R.string.loyalty_success_card_activation_title)
-                msgText = getString(if (flowType.isActivationOnly) R.string.loyalty_success_card_activation_message else R.string.loyalty_success_card_attach_message)
-                btnText = getString(if (flowType.isActivationOnly) R.string.loyalty_ls_activation_success_button else R.string.loyalty_ls_attach_success_button)
+                setTitle(WordingServiceImp.getStringByName(LOYALTY_SUCCESS_CARD_ACTIVATION_PAGE_TITLE))
+                titleText = WordingServiceImp.getStringByName(LOYALTY_SUCCESS_CARD_ACTIVATION_TITLE)
+                msgText = WordingServiceImp.getStringByName(if (flowType.isActivationOnly) LOYALTY_SUCCESS_CARD_ACTIVATION_MESSAGE else LOYALTY_SUCCESS_CARD_ATTACH_MESSAGE)
+                btnText = WordingServiceImp.getStringByName((if (flowType.isActivationOnly) LOYALTY_LS_ACTIVATION_SUCCESS_BUTTON else LOYALTY_LS_ATTACH_SUCCESS_BUTTON))
                 if (!flowType.isActivationOnly) image.setImageResource(R.drawable.ic_ls_waiting_association)
             }
         }

@@ -142,7 +142,6 @@
             android:label="@string/loyalty_form_title"/>
         <activity
             android:name=".ui.account.loyalty.LoyaltyLinkingActivity"
-            android:label="@string/associate_loyalty_card_title"
             android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
         <activity
             android:name=".ui.account.loyalty.LoyaltyStoreActivity"

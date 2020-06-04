@@ -12,7 +12,9 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_ALREAD
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CONFIRMATION
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_SUCCESS
 import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.LOYALTY_SUCCESS_ACCOUNT_CREATION_CARD_ATTACH_MESSAGE
 import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivatedErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.OtherErrorCase
@@ -35,8 +37,12 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
 
     companion object {
         const val EMAIL_EXTRAT = "newEmail"
-        fun createFirstStepIntent(source: Activity, email: String): Intent {
-            return source.intentFor<EmailActivationActivity>().putExtra(EMAIL_EXTRAT, email)
+        private const val IS_LS_FLOW_KEY = "isLsFlow"
+        fun createFirstStepIntent(source: Activity, email: String, isLsFLowWithCreation: Boolean = false): Intent {
+            return source.intentFor<EmailActivationActivity>().apply {
+                putExtra(EMAIL_EXTRAT, email)
+                putExtra(IS_LS_FLOW_KEY, isLsFLowWithCreation)
+            }
         }
 
         fun createIntentWithUri(source: Activity, uri: Uri): Intent {
@@ -52,6 +58,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
     var email: String = ""
     var token: String = ""
     val compositeDisposable = CompositeDisposable()
+    var isLsFLowWithCreation: Boolean = false
 
     private var step by Delegates.observable<Step>(FirstStep) { _, _, newValue ->
         when (newValue) {
@@ -59,9 +66,9 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 setTitle(R.string.email_activation_activity_lablel_step_1)
                 image.setImageResource(R.drawable.img_mail_step_1)
                 header.setText(R.string.signup_success_header)
-                body.text = getString(R.string.signup_success_body, email).toHtmlSpanned()
-                principal_action.eventName=null
-                principal_action.eventLabel=null
+                body.text = if (isLsFLowWithCreation) WordingServiceImp.getStringByName(LOYALTY_SUCCESS_ACCOUNT_CREATION_CARD_ATTACH_MESSAGE).format(email).toHtmlSpanned() else getString(R.string.signup_success_body, email).toHtmlSpanned()
+                principal_action.eventName = null
+                principal_action.eventLabel = null
                 with(principal_action) {
                     setText(R.string.go_to_mail_button_label)
                     setOnClickListener(showEmailClients)
@@ -77,7 +84,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 image.setImageResource(R.drawable.img_mail_step_2)
                 header.setText(R.string.email_activation_header_account_already_activated)
                 body.text = getString(R.string.email_activation_body_already_activated)
-                principal_action.eventName=getString(string.interaction_create_account_activate)
+                principal_action.eventName = getString(string.interaction_create_account_activate)
                 principal_action.eventLabel = getString(string.event_label_succes)
                 with(principal_action) {
                     setText(R.string.email_acitvation_siginup)
@@ -91,7 +98,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 setTitle(R.string.email_activation_activity_lablel_error)
                 header.text = getString(R.string.email_activation_error_header)
                 body.text = getString(R.string.email_activation_error_body)
-                principal_action.eventName=getString(string.interaction_create_account_activate)
+                principal_action.eventName = getString(string.interaction_create_account_activate)
                 principal_action.eventLabel = getString(string.event_label_succes)
                 with(principal_action) {
                     setText(R.string.email_error_rety)
@@ -201,6 +208,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         intent?.let {
             if (it.hasExtra(EMAIL_EXTRAT)) {
                 email = it.getStringExtra(EMAIL_EXTRAT)
+                isLsFLowWithCreation = it.getBooleanExtra(IS_LS_FLOW_KEY, false)
                 body.text = getString(R.string.signup_success_body, email)
                 EmailActivationManager.isUserHasValidateFormActivation = true
                 step = FirstStep

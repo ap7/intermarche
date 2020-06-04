@@ -8,7 +8,6 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
-import com.criteo.storetailsdk.view.managing.StoPageType.StoCategoryPage
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
@@ -26,7 +25,7 @@ class ProductFamiliesViewManager(private val view: View,
                                  private val universe: ProductCategory,
                                  private val tagContext: TagContext) {
     companion object {
-    const val SCREEN_NAME_FAMILIES="ProductFamiliesViewManager"
+    const val SCREEN_NAME_FAMILIES="ProductFamiliesActivity"
     }
 
     private val tabs by view.bindView<TabLayout>(R.id.families_tabs)
@@ -72,7 +71,6 @@ class ProductFamiliesViewManager(private val view: View,
         }
 
         tagContext.updatePageSubSubCategory(items[viewPager.currentItem].name)
-        tagManager.tagScreenView(context = view.context, appellant = SCREEN_NAME_FAMILIES)
         tagManager.trackScreenCriteo(StoProductsListPage, items[viewPager.currentItem].category.productCount, univers = universe.name, shelf = shelf.name,family = items[viewPager.currentItem].name )
         tagManager.sendFamilyVisited(items[viewPager.currentItem].name)
     }

@@ -38,6 +38,9 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeForced
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
@@ -45,8 +48,6 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeForced
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService
@@ -248,10 +249,9 @@ class NetworkModule {
     }
 
     @Provides
-    @Singleton
     fun provideLoyaltyApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): LoyaltyApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.loyaltyApiBaseUrl,
+                             baseUrl = if (LocalFeatureFlipping.isFeatureLsCardEnabled()) urlEnvConfig.loyaltyApiBaseUrl else urlEnvConfig.loyaltyApiBaseUrlLegacy,
                              gsonConverterFactory = gsonConverterFactory).create(LoyaltyApi::class.java)
     }
 
@@ -383,6 +383,6 @@ class NetworkModule {
     @Singleton
     fun provideRemoteConfigContract(): RemoteConfigContract {
         val isDebugMode = BuildConfig.DEBUG
-        return RemoteConfigApi(if (isDebugMode) 60 else 60 * 15, isDebugMode)// 1 minute for debug and for users the refresh will be every 15 minutes.
+        return RemoteConfigApi(if (isDebugMode) 60 else (60 * 15).toLong(), isDebugMode)// 1 minute for debug and for users the refresh will be every 15 minutes.
     }
 }

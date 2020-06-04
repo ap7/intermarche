@@ -461,7 +461,6 @@ class DataModule {
     }
 
     @Provides
-    @Singleton
     fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi,
                                  gson: Gson,
                                  accountService: AccountService,

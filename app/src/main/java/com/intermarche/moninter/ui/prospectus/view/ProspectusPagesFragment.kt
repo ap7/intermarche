@@ -63,6 +63,7 @@ class ProspectusPagesFragment : BaseFragment() {
 
             override fun onPageSelected(position: Int) {
                 tagManager.sendAdjustProspectusEvent()
+                sendScreenTag()
             }
 
         })

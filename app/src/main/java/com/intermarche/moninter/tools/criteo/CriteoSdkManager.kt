@@ -40,6 +40,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val LON_KEY = "lon"
         const val STORE_ID_KEY = "store_id"
         const val SHOP_TRACK_UNIVERS = "BOUTIQUE"
+        const val DEBOUNCE_SEARCH_QUERY_DELAY = 500
     }
 
     val stoTracker = StoTracker.getInstance(applicationContext).apply {
@@ -56,6 +57,8 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         enableSdk()
         setStore()
     }
+
+    var lastSearchQueryTimeStamp: Long = -1
 
 
     @SuppressLint("CheckResult")
@@ -82,11 +85,15 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
                 }
             }
             StoSearchPage -> {
+
                 tagContext.getScreenVariable(TagContext.QUERY_SEARCH_KEY)?.let {
-                    val searchResultNumber = tagContext.getScreenVariable(TagContext.SEARCH_RESULTS_NUMBER_KEY)
-                    if (it is String && searchResultNumber is Int) {
-                        val formattedKeyWord = StoTrackerUtils.getFormattedRetailSearch(it.trim())
-                        stoTracker.lodSearch(formattedKeyWord, searchResultNumber)
+                    if (lastSearchQueryTimeStamp == -1L || System.currentTimeMillis() - lastSearchQueryTimeStamp > DEBOUNCE_SEARCH_QUERY_DELAY) {
+                        val searchResultNumber = tagContext.getScreenVariable(TagContext.SEARCH_RESULTS_NUMBER_KEY)
+                        if (it is String && searchResultNumber is Int) {
+                            val formattedKeyWord = StoTrackerUtils.getFormattedRetailSearch(it.trim())
+                            stoTracker.lodSearch(formattedKeyWord, searchResultNumber)
+                        }
+                        lastSearchQueryTimeStamp = System.currentTimeMillis()
                     }
                 }
             }

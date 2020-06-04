@@ -7,10 +7,7 @@ import javax.inject.Inject
 object WordingServiceImp : WordingService() {
     fun getStringByName(name: String): String {
         return wordingRepository.getStringByName(name) ?: ""
-
     }
-
-
 }
 
 abstract class WordingService {

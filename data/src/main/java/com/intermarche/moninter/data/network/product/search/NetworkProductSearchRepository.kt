@@ -17,23 +17,16 @@ import io.reactivex.schedulers.Schedulers
 
 
 class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi, private val cacheSearch: Cache<ProductsSearchResponseJson>, private val cacheUsualProducts: Cache<Array<ProductJson>>) : ProductSearchRepository {
-    override fun getProductsByIdsNtf(storeId: String, productsIds: List<String>): Single<List<Product>> {
-        val ids = productsIds.mapNotNull {
-            it.toIntOrNull()
-        }.toIntArray()
-        return if (ids.isEmpty()) {
-            Single.error(Throwable("empty array"))
-        } else {
-            productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = ids)
-                    .subscribeOn(Schedulers.io())
-                    .flatMapObservable {
-                        Observable.fromIterable(it.products)
-                    }.map {
-                        it.toProduct()
-                    }.toList()
+    override fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>> {
+        return productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = productsIds)
+                .subscribeOn(Schedulers.io())
+                .flatMapObservable {
+                    Observable.fromIterable(it.products)
+                }.map {
+                    it.toProduct()
+                }.toList()
 
 
-        }
     }
 
 

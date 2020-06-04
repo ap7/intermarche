@@ -189,14 +189,14 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     override fun onShoppingCartClick(model: CellProductModel) {
         dialog = activity!!.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
-            viewModel.updateItemQuantity(model.product, quantity)
+            viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
         tagManager.sendAddToCartFromShop(model.product)
         tagManager.sendAdjustAddToCartEvent()
     }
 
     override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        delegate!!.showQuantityPicker(model.product)
+        delegate!!.showQuantityPicker(model.product,model.offerId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromShop(model.product)
     }
@@ -269,7 +269,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     interface Delegate {
-        fun showQuantityPicker(product: Product)
+        fun showQuantityPicker(product: Product,offerId:String?)
         fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>)
         fun showSort()
         fun onShowDetails(product: Product, view: ProductCellLayout)

@@ -1,6 +1,11 @@
 package com.intermarche.moninter.domain.featureflipping
 
 import android.content.SharedPreferences
+import com.google.gson.Gson
+import com.intermarche.moninter.domain.BuildConfig
+import com.intermarche.moninter.domain.DEBUG_DEFAULT_VALUES
+import com.intermarche.moninter.domain.FEATURE_FLIPPING_REMOTE_KEY
+import com.intermarche.moninter.domain.RELEASE_DEFAULT_VALUES
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CRITEO_FLAGSHIP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DATA_DOME_FEATURE_ID
@@ -36,29 +41,49 @@ object LocalFeatureFlipping : FeatureFlipping {
 
     private lateinit var sharedPreferences: SharedPreferences
     var appFeatures: List<Feature> = emptyList()
+    var defaultFeatures: List<Feature> = emptyList()
+    var isTesting: Boolean = false
 
     fun init(sharedPreferences: SharedPreferences) {
         LocalFeatureFlipping.sharedPreferences = sharedPreferences
+        if (BuildConfig.BUILD_TYPE == "rc") {
+            resetFeatureFlippingSharedPref()
+        }
     }
 
     fun initAppFeaturesList(features: List<Feature>) {
         appFeatures = features
-    }
-
-    fun syncLocalFeatureFlipping(features: List<Feature>) {
-        features.filter { it.isEnabled && !sharedPreferences.contains(it.featureId) }.forEach {
-            sharedPreferences.edit().putBoolean(it.featureId, true).apply()
-        }
+        syncSharedPreferences()
     }
 
     fun resetFeatureFlippingSharedPref() {
         sharedPreferences.edit().clear().apply()
     }
 
+    private fun getDefaultFeatureValue(featureId: String): Boolean? {
+        if (defaultFeatures.isEmpty()) {
+            val map = if (BuildConfig.DEBUG) DEBUG_DEFAULT_VALUES else RELEASE_DEFAULT_VALUES
+            map.get(FEATURE_FLIPPING_REMOTE_KEY)?.let {
+                val defautlAppFeatures = Gson().fromJson(it, AppFeatures::class.java)
+                defaultFeatures = defautlAppFeatures.featureList
+            }
+        }
+        return defaultFeatures.firstOrNull { it.featureId == featureId }?.isEnabled
+
+    }
+
+    private fun syncSharedPreferences() {
+        if (!BuildConfig.DEBUG || BuildConfig.BUILD_TYPE == "rc") {
+            appFeatures.forEach {
+                updateFeature(it.featureId, it.isEnabled)
+            }
+        }
+    }
+
     override fun updateFeature(featureId: String, isEnabled: Boolean) = sharedPreferences.edit().putBoolean(featureId, isEnabled).apply()
 
     override fun isFeatureActivated(featureId: String): Boolean = sharedPreferences.getBoolean(featureId, appFeatures.firstOrNull { it.featureId == featureId }?.isEnabled
-            ?: false)
+            ?: if (!isTesting) getDefaultFeatureValue(featureId)?:false else false)
 
     fun isMarketPlaceEnabled() = isFeatureActivated(MARKET_PLACE_FEATURE_ID)
     fun isFidOrderDateEnabled() = isFeatureActivated(FID_ORDER_DATE_FEATURE_ID)

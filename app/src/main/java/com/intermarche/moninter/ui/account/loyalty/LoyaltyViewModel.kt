@@ -31,6 +31,9 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.LOYALTY_CTA_CREATE_CARD
+import com.intermarche.moninter.ui.LOYALTY_SETUP_LINKING_CTA
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.observe
@@ -88,6 +91,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     val loyaltyWarningSectionVisibility = ObservableBoolean(true)
     val updateDate = ObservableField<String>()
     val updateTime = ObservableField<String>()
+    var isWaitingForActivation = false
 
     val reset = ObservableField<ResetViewModel>()
 
@@ -163,11 +167,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     fun refreshData(force: Boolean) {
 
-        if (localPreferences.isLSUpdateRequested()) {
-            setWaitingActivation()
-            listener?.sendLoyaltyScreenTag()
-            return
-        }
+
         if (!userSession.isSignedIn() && LocalFeatureFlipping.isFeatureLsCardEnabled()) {
             manageNoLoyalty()
             listener?.sendLoyaltyScreenTag()
@@ -180,6 +180,10 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         if (localAccount == null || accountId == null) {
             manageNoAccount()
             return
+        }
+        if (localPreferences.isLSUpdateRequested()) {
+            setWaitingActivation()
+            listener?.sendLoyaltyScreenTag()
         }
 
         val getAccount = if (localAccount.isLoyaltyPending) {
@@ -195,18 +199,20 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                val loyaltyCard = account.loyaltyCard
                                when {
                                    account.isPro -> managePro()
-                                   account.isLoyaltyPending -> manageLoyaltyPending(account)
+                                   account.isLoyaltyPending -> if (!isWaitingForActivation) manageLoyaltyPending(account)
                                    loyaltyCard == null -> {
-                                       when {
-                                           cardCreationRequestNotAuth == true -> {
-                                               listener?.onCreateLoyalty()
-                                               cardCreationRequestNotAuth = null
+                                       if (!isWaitingForActivation) {
+                                           when {
+                                               cardCreationRequestNotAuth == true -> {
+                                                   listener?.onCreateLoyalty()
+                                                   cardCreationRequestNotAuth = null
+                                               }
+                                               cardAssociationRequestNotAuth == true -> {
+                                                   listener?.onLinkLoyalty()
+                                                   cardAssociationRequestNotAuth = null
+                                               }
+                                               else -> manageNoLoyalty()
                                            }
-                                           cardAssociationRequestNotAuth == true -> {
-                                               listener?.onLinkLoyalty()
-                                               cardAssociationRequestNotAuth = null
-                                           }
-                                           else -> manageNoLoyalty()
                                        }
                                    }
                                    else -> manageLoyalty(account, loyaltyCard, force)
@@ -215,7 +221,9 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                            },
                            { t ->
                                listener?.sendLoyaltyScreenTag()
-                               onError(t)
+                               if (!isWaitingForActivation) {
+                                   onError(t)
+                               }
                            })
     }
 
@@ -242,6 +250,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard, force: Boolean) {
         localAccount = account
         loadVouchers(force)
+        isWaitingForActivation = false
         compositeDisposable += loyaltyRepository.getLoyaltyInfos(
                 loyaltyNumber = loyaltyCard.cardNumber,
                 firstName = account.firstName!!,
@@ -404,7 +413,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                     imageRes = R.drawable.img_loyalty,
                     actions = listOf(
                             ActionViewModel(
-                                    actionRes = R.string.loyalty_cta_create_card,
+                                    actionString = WordingServiceImp.getStringByName(LOYALTY_CTA_CREATE_CARD),
                                     isPrimary = true,
                                     onClick = {
                                         if (userSession.isSignedIn()) {
@@ -417,7 +426,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                         }
                                     }),
                             ActionViewModel(
-                                    actionRes = R.string.loyalty_setup_linking_cta,
+                                    actionString = WordingServiceImp.getStringByName(LOYALTY_SETUP_LINKING_CTA),
                                     isPrimary = false,
                                     onClick = {
                                         if (userSession.isSignedIn()) {
@@ -495,7 +504,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         return null
     }
 
-    fun setWaitingActivation() {
+    private fun setWaitingActivation() {
+        isWaitingForActivation = true
         emptyState.set(EmptyStateViewModel(titleRes = R.string.loyalty_state_waiting_association_title,
                                            imageRes = R.drawable.img_loyalty,
                                            infoRes = R.string.loyalty_state_waiting_association_message))

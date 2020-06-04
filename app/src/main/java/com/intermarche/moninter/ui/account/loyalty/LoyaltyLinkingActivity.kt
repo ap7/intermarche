@@ -20,6 +20,9 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.ACTIVATE_LOYALTY_CARD_TITLE
+import com.intermarche.moninter.ui.ASSOCIATE_LOYALTY_CARD_TITLE
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
@@ -104,9 +107,16 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         }
         viewModel.shouldResetLoyaltyFlow = false
         super.onCreate(savedInstanceState)
-
+        initTitle()
         initFormFields()
         button.setOnClickListener { attemptIdentification() }
+    }
+
+    private fun initTitle() {
+        val title = if (viewModel.flowType == LINKING(false)) {
+            WordingServiceImp.getStringByName(ACTIVATE_LOYALTY_CARD_TITLE)
+        } else WordingServiceImp.getStringByName(ASSOCIATE_LOYALTY_CARD_TITLE)
+        setTitle(title)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -150,15 +160,15 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                 val isCardOperational = it.infos?.operational ?: false
                                 tagManager.sendAdjustFidLinkingEvent()
                                 tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_loyalty_link_validate), eventLabel = getString(R.string.event_label_succes))
+                                val flowAccountCreation = viewModel.flowType.withAccountCreation
                                 if (!isCardOperational) {
-                                    val flowAccountCreation = viewModel.flowType.withAccountCreation
                                     viewModel.flowType = LS_CARD_FLOW(flowAccountCreation)
                                     viewModel.lsCardPdvId = it.infos?.storeId
                                 } else {
                                     viewModel.operationalCardStoreId = it.infos?.storeId
                                 }
 
-                                if (viewModel.isAccountMinimal()) {
+                                if (viewModel.isAccountMinimal() && !flowAccountCreation) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
                                 } else {
                                     if (viewModel.flowType is LS_CARD_FLOW) goTo(LoyaltyStoreActivity.createIntent(this)) else goTo(LoyaltyTosActivity.createIntent(this))
@@ -256,7 +266,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     override fun onBackPressed() {
         super.onBackPressed()
-         if (LocalFeatureFlipping.isFeatureLsCardEnabled()) injector.releaseSignUpComponent()
+        if (LocalFeatureFlipping.isFeatureLsCardEnabled()) injector.releaseSignUpComponent()
     }
 
 }

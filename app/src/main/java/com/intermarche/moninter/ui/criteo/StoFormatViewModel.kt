@@ -64,23 +64,30 @@ abstract class StoFormatViewModel(
     }
 
     fun mapProductToButton(listButtonContent: List<StoButtonContent>): Observable<StoButtonContentModel> {
-
         var safeStore: Store? = null
         return storesManager.getStoreOrError()
                 .flatMapObservable { store ->
                     safeStore = store
                     Observable.fromIterable(listButtonContent)
                 }
+                .map { stoButtonContent ->
+                    Pair<StoButtonContent, IntArray>(stoButtonContent, stoButtonContent.productIds.mapNotNull {
+                        it.toIntOrNull()
+                    }.toIntArray())
+                }
+                .filter {
+                    it.second.isNotEmpty()
+                }
                 .flatMapSingle { button ->
-                  return@flatMapSingle  safeStore?.let {store ->
-                        productSearchRepository.getProductsByIdsNtf(storeId = store.id, productsIds = button.productIds)
+                    return@flatMapSingle safeStore?.let { store ->
+                        productSearchRepository.getProductsByIdsNtf(storeId = store.id, productsIds = button.second)
                                 .map {
                                     CriteoProductFetched.addList(it)
                                     val productButton = it.firstOrNull { product -> product.isAvailable }
-                                    StoButtonContentModel(itemShoppingCart = if (productButton != null) shoppingCart[productButton.idProduit] else null, product = productButton, stoButtonContent = button)
+                                    StoButtonContentModel(itemShoppingCart = if (productButton != null) shoppingCart[productButton.idProduit] else null, product = productButton, stoButtonContent = button.first)
 
                                 }.subscribeOn(Schedulers.io())
-                    }?:Single.error(Throwable("No store"))
+                    } ?: Single.error(Throwable("No store"))
 
                 }
                 .subscribeOn(Schedulers.io())
@@ -101,3 +108,4 @@ abstract class StoFormatViewModel(
     abstract fun clearFormat()
 
 }
+

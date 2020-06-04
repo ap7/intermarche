@@ -31,10 +31,6 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
 
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
-
-    fun getShoppingCartItem(ean13: String, offerId: String?): Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId]
-
-
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()

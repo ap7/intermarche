@@ -239,7 +239,10 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     }
 
     fun isAccountMinimal(): Boolean {
-        return userProfile.getAccount()?.address == null ?: false
+        val account = userProfile.getAccount()
+        return account?.let {
+            it.address == null
+        } ?: false
     }
 
     private fun getOrCreateLoyaltyStore(): Single<Store> {

@@ -68,8 +68,6 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
 
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
-    fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
-
     /**
      * True if Store proposes Ecommerce services else False for "carrelage"
      */

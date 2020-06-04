@@ -64,6 +64,7 @@ class BenefitMappingTest {
 
     @Test
     fun should_map_prospectus_benefit() {
+        LocalFeatureFlipping.isTesting=true
         given(mockPreferences.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { true }
         Truth.assertThat(data.json.prospectusBenefit.toBenefit()).isEqualTo(data.domain.currentlyBenefit)
         given(mockPreferences.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { false }
@@ -73,6 +74,7 @@ class BenefitMappingTest {
 
     @Test
     fun should_map_good_deal_benefit() {
+        LocalFeatureFlipping.isTesting=true
         given(mockPreferences.getBoolean(FeatureFlippingIds.GOOD_DEAL_FEATURE_ID, false)).willAnswer { true }
         Truth.assertThat(data.json.goodDealBenefit.toBenefit()).isEqualTo(data.domain.goodDealBenefit)
     }

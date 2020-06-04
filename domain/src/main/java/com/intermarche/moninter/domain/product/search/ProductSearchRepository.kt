@@ -13,6 +13,6 @@ interface ProductSearchRepository {
     fun autocomplete(storeId: String, keyword: String): Single<List<String>>
     fun invalidateCacheUsualProducts(accountId: String, store: Optional<Store>): Observable<Unit>
     fun deleteUsualProducts(accountId: String, products: List<String>): Completable
-    fun getProductsByIdsNtf(storeId: String, productsIds: List<String>): Single<List<Product>>
+    fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>>
 }
 

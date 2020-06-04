@@ -157,7 +157,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
                             if (filteredProductsPair.second) R.string.add_all_items_popup_value_only_available_products_clean else R.string.add_all_items_popup_value_only_available_products
                         } else
                             R.string.add_all_items_popup_value, PriceFormatter.format(locale = Locale.getDefault(), currency = Currency.getInstance("EUR"), price = totalAmount)))
-                setPositiveButton(R.string.add_all_items_popup_button_add) { dialog, _ ->
+                setPositiveButton(if (filteredProductsPair.second) R.string.add_all_items_popup_button_add else R.string.ok) { dialog, _ ->
                     dialog.dismiss()
                     filteredProducts.forEach {
                         viewModel.updateItemQuantity(it, 1)

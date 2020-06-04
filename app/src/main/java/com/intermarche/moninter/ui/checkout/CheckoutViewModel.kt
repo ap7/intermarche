@@ -281,9 +281,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     )
                     buildOrderPurchaseTag(null, true)
                 }
-
                 .toCompletable()
-
     }
 
     //TODO: Test
@@ -334,7 +332,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val lastAddressId = pickedShippingAddress?.id
         pickedShippingAddress = address
         if (address != null && lastAddressId != address.id && !blockRefreshTimeSlot) {
-            blockRefreshTimeSlot=false
+            blockRefreshTimeSlot = false
             compositeDisposable +=
                     storesManager.getStoreOrError().flatMap { storeRepository.storeTimeSlots(it.id) }
                             .subscribeOn(ItmSchedulers.io())

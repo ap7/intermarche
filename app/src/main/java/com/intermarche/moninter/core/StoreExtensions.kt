@@ -175,7 +175,7 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
                         diffDays = quadruple.diffDays
                     }
                 }
-            }   
+            }
         }
 
         // check if there's an exceptional opening before nextSlot
@@ -305,13 +305,24 @@ fun Store.DateSlot.getLabel(forceShowYear: Boolean = false) : String {
     return "$fromLabel ${this.getLabelFrom(showMonthForFromDate, false).toLowerCase()} au ${this.getLabelTo(true, forceShowYear).toLowerCase()}".replace("\\s+".toRegex(), " ")
 }
 
-fun Store.getExceptionalOpenings() = this.exceptionalDates?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING }
-fun Store.getExceptionalClosings() = this.exceptionalDates?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING }
+fun Store.getExceptionalOpenings() = this.nextExceptionalDates()?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING }
+fun Store.getExceptionalClosings() = this.nextExceptionalDates()?.filter { it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_CLOSING }
 
 fun Store.getNextExceptionalOpening() = if (this.getExceptionalOpenings()?.size == 0) null else this.getExceptionalOpenings()?.subList(0, 1)
 fun Store.getNextExceptionalClosing() = if (this.getExceptionalClosings()?.size == 0) null else this.getExceptionalClosings()?.subList(0, 1)
 
-fun Store.hasExceptionalDates() = !this.exceptionalDates.isNullOrEmpty()
+fun Store.hasExceptionalDates() = !this.nextExceptionalDates().isNullOrEmpty()
+
+fun Store.nextExceptionalDates(): List<Store.ExceptionalDate>? {
+    return this.exceptionalDates?.filter {
+        if (it.date != null) {
+            val dateTo = it.date?.to
+            dateTo != null && (dateTo.isAfter(LocalDate.now()) || dateTo.isEqual(LocalDate.now()))
+        } else {
+            false
+        }
+    }
+}
 
 fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
     val exceptionalDayOfWeekList = mutableListOf<DayOfWeek>()

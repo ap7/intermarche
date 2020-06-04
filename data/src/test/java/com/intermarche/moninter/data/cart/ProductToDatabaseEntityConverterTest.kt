@@ -67,6 +67,7 @@ class ProductToDatabaseEntityConverterTest {
     @Test
     fun should_succeed_when_data_has_benefits_of_all_kinds_legacy() {
         // Given
+        LocalFeatureFlipping.isTesting=true
         given(mockPrefs.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { false }
         val expirationDate = ZonedDateTime.now().withNano(0).withFixedOffsetZone() // To prevent mismatches due to nanoseconds or ZONE ID
         val product = data.puProduct.copy(benefits = listOf(
@@ -91,6 +92,7 @@ class ProductToDatabaseEntityConverterTest {
     @Test
     fun should_succeed_when_data_has_benefits_of_all_kinds() {
         // Given
+        LocalFeatureFlipping.isTesting=true
         given(mockPrefs.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { true }
         val expirationDate = ZonedDateTime.now().withNano(0).withFixedOffsetZone() // To prevent mismatches due to nanoseconds or ZONE ID
         val product = data.puProduct.copy(benefits = listOf(

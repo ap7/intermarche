@@ -34,12 +34,12 @@ fun setBold(view: TextView, bold: Boolean) {
     view.setTypeface(typeface, if (bold) Typeface.BOLD else Typeface.NORMAL)
 }
 
-@BindingAdapter(value = ["textRes", "textArgs", "isPlural"], requireAll = false)
-fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlural: Boolean?) {
+@BindingAdapter(value = ["textRes", "textArgs", "isPlural", "textString"], requireAll = false)
+fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlural: Boolean?, textStringValue: String?) {
     val stringRes = stringRes ?: 0
     val isPlural = isPlural ?: false
     val text = if (stringRes == 0) {
-        ""
+        textStringValue ?: ""
     } else {
         if (args == null) {
             if (isPlural) {

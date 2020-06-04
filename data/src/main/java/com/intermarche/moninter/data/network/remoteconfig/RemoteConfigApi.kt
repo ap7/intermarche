@@ -2,6 +2,8 @@ package com.intermarche.moninter.data.network.remoteconfig
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
+import com.intermarche.moninter.domain.DEBUG_DEFAULT_VALUES
+import com.intermarche.moninter.domain.RELEASE_DEFAULT_VALUES
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import io.reactivex.Observable
 
@@ -17,10 +19,10 @@ class RemoteConfigApi(private val refreshIntervalSec: Long, private val isDebugV
 
     override fun fetchRemoteConfigData(): Observable<Boolean> {
         return Observable.create { emitter ->
-            remoteConfig.fetchAndActivate().addOnCompleteListener {
-                it.exception?.let { exception ->
-                    emitter.onError(exception)
-                } ?: emitter.onNext(it.isSuccessful)
+            remoteConfig.fetchAndActivate().addOnSuccessListener {
+                emitter.onNext(it)
+            }.addOnFailureListener {
+                emitter.onError(it)
             }
         }
     }

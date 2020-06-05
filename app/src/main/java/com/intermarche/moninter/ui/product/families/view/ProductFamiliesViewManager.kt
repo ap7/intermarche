@@ -25,7 +25,7 @@ class ProductFamiliesViewManager(private val view: View,
                                  private val universe: ProductCategory,
                                  private val tagContext: TagContext) {
     companion object {
-    const val SCREEN_NAME_FAMILIES="ProductFamiliesActivity"
+        const val SCREEN_NAME_FAMILIES = "ProductFamiliesActivity"
     }
 
     private val tabs by view.bindView<TabLayout>(R.id.families_tabs)
@@ -44,7 +44,7 @@ class ProductFamiliesViewManager(private val view: View,
                             val family = familiesAdapter.families[position]
                             tagContext.updatePageSubSubCategory(family.name)
                             tagManager.tagScreenView(context = view.context, appellant = SCREEN_NAME_FAMILIES)
-                            tagManager.trackScreenCriteo(StoProductsListPage, family.category.productCount, univers = universe.name, shelf = shelf.name,family = family.name )
+                            tagManager.trackScreenCriteo(StoProductsListPage, family.category.productCount, univers = universe.name, shelf = shelf.name, family = family.name)
                             tagManager.sendFamilyVisited(familiesAdapter.families[position].name)
                         }
                     })
@@ -71,10 +71,12 @@ class ProductFamiliesViewManager(private val view: View,
         }
 
         tagContext.updatePageSubSubCategory(items[viewPager.currentItem].name)
-        tagManager.trackScreenCriteo(StoProductsListPage, items[viewPager.currentItem].category.productCount, univers = universe.name, shelf = shelf.name,family = items[viewPager.currentItem].name )
+        tagManager.trackScreenCriteo(StoProductsListPage, items[viewPager.currentItem].category.productCount, univers = universe.name, shelf = shelf.name, family = items[viewPager.currentItem].name)
         tagManager.sendFamilyVisited(items[viewPager.currentItem].name)
     }
-   fun getCurrentFamilyName():String = familiesAdapter.families[viewPager.currentItem].name
+
+    fun getCurrentFamilyName(): String = familiesAdapter.families[viewPager.currentItem].name
+    fun getCurrentFamily() =if(familiesAdapter.families.isNotEmpty()) familiesAdapter.families[viewPager.currentItem] else null
 
 
     /* ***************** */

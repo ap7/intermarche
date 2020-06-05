@@ -23,7 +23,7 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                         private val cartSyncer: ShoppingCartSyncer) {
 
 
-    fun placeOrder(order: OrderPlacement): Single<OrderRecap> =
+    fun placeOrder(order: OrderPlacement,onOrderPlaced:((String)->Unit)?=null): Single<OrderRecap> =
             shoppingCartRepository.getElementsForSync(true)
                     .flatMap { (snapshot) ->
                         when (snapshot) {
@@ -34,6 +34,10 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                                         orderResponse.toOrderRecap(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList())
                                     }
                         }
+                    }
+                    .map {
+                        onOrderPlaced?.invoke(it.orderId)
+                        it
                     }
                     .flatMap { orderRecap ->
                         cartSyncer.clearData(ITM)

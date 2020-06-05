@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.product.families.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
+import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.domain.product.Product
@@ -145,6 +146,11 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
                            { error -> Timber.w(error) })
+        viewManager.getCurrentFamily()?.let {
+            tagManager.trackScreenCriteo(StoProductsListPage, it.category.productCount, univers = universe.name, shelf = shelf.name, family = it.name )
+
+        }
+
     }
 
     override fun onPause() {

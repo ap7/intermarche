@@ -2,6 +2,7 @@ package com.intermarche.moninter.tools.criteo
 
 import android.annotation.SuppressLint
 import android.content.Context
+import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue
 import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue.AbkBtn
 import com.criteo.storetailsdk.extras.StoAppCommunicator
 import com.criteo.storetailsdk.extras.interfaces.StoRetrieverInterface
@@ -40,7 +41,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         const val LON_KEY = "lon"
         const val STORE_ID_KEY = "store_id"
         const val SHOP_TRACK_UNIVERS = "BOUTIQUE"
-        const val DEBOUNCE_SEARCH_QUERY_DELAY = 500
+        const val DEBOUNCE_SEARCH_QUERY_DELAY = 1000
     }
 
     val stoTracker = StoTracker.getInstance(applicationContext).apply {
@@ -58,6 +59,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         setStore()
     }
 
+    var lastQuerString = ""
     var lastSearchQueryTimeStamp: Long = -1
 
 
@@ -85,15 +87,18 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
                 }
             }
             StoSearchPage -> {
-
-                tagContext.getScreenVariable(TagContext.QUERY_SEARCH_KEY)?.let {
-                    if (lastSearchQueryTimeStamp == -1L || System.currentTimeMillis() - lastSearchQueryTimeStamp > DEBOUNCE_SEARCH_QUERY_DELAY) {
+                if (lastSearchQueryTimeStamp == -1L || System.currentTimeMillis() - lastSearchQueryTimeStamp > DEBOUNCE_SEARCH_QUERY_DELAY) {
+                    lastQuerString = ""
+                    lastSearchQueryTimeStamp = System.currentTimeMillis()
+                }
+                (tagContext.getScreenVariable(TagContext.QUERY_SEARCH_KEY) as? String)?.let {
+                    if (lastQuerString.isEmpty() || lastQuerString != it) {
                         val searchResultNumber = tagContext.getScreenVariable(TagContext.SEARCH_RESULTS_NUMBER_KEY)
-                        if (it is String && searchResultNumber is Int) {
+                        if (searchResultNumber is Int) {
                             val formattedKeyWord = StoTrackerUtils.getFormattedRetailSearch(it.trim())
                             stoTracker.lodSearch(formattedKeyWord, searchResultNumber)
                         }
-                        lastSearchQueryTimeStamp = System.currentTimeMillis()
+                        lastQuerString = it
                     }
                 }
             }
@@ -123,7 +128,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         stoTracker.basket(stoFormat, productId, AbkBtn)
     }
 
-    fun sednNativeBasket(productId: String, productName: String) {
+    fun sendNativeBasket(productId: String, productName: String) {
         stoTracker.nativeBasket(productId, productName)
     }
 
@@ -140,8 +145,10 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
     }
 
     fun onBindStoFormatTags(stoFormat: StoFormat, availability: Int) {
-        stoTracker.view(stoFormat)
-        stoTracker.imp(stoFormat)
+        if (availability > 0) {
+            stoTracker.view(stoFormat)
+            stoTracker.imp(stoFormat)
+        }
         stoTracker.availability(stoFormat, availability)
     }
 

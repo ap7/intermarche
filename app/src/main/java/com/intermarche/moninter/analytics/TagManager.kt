@@ -4,8 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
-import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue.AbkBtn
-import com.criteo.storetailsdk.tracker.StoTracker
+import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -53,7 +52,6 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
-import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Observable
@@ -1058,7 +1056,7 @@ class TagManager(private val tagLooper: TagLooper,
         if (stoFormat != null) {
             criteoSdkManager.sendBasket(productId, stoFormat)
         } else {
-            criteoSdkManager.sednNativeBasket(productId, product.label)
+            criteoSdkManager.sendNativeBasket(productId, product.label)
         }
     }
 

@@ -66,7 +66,9 @@ import org.junit.Before
 import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -645,7 +647,7 @@ class CheckoutViewModelTest {
                                            orderTypeId = "COMMANDE",
                                            paymentType = PaymentOption.Type.TERMINAL)
 
-        given(placeOrderService.placeOrder(orderExpected)).will {
+        given(placeOrderService.placeOrder(orderExpected,viewModel.onOrderPlaced)).will {
             Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
         //when
@@ -685,7 +687,7 @@ class CheckoutViewModelTest {
                                            orderTypeId = "COMMANDE",
                                            paymentType = PaymentOption.Type.TERMINAL)
 
-        given(placeOrderService.placeOrder(orderExpected)).will {
+        given(placeOrderService.placeOrder(orderExpected,viewModel.onOrderPlaced)).will {
             Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
         //when
@@ -703,7 +705,7 @@ class CheckoutViewModelTest {
         viewModel.form.pickedSlot = fullMock()
         viewModel.form.pickedDeliveryMethod = fullMock()
 
-        given(placeOrderService.placeOrder(any())).will {
+        given(placeOrderService.placeOrder(any(), eq(viewModel.onOrderPlaced))).will {
             Single.create<OrderRecap> { emitter -> emitter.onError(Exception()) }
         }
         //when
@@ -1002,7 +1004,8 @@ class CheckoutViewModelTest {
                                  userSession = mock(),
                                  onlinePreferences = mock(),
                                  tagContext = mock(),
-                                 adsFactory = mock())
+                                 adsFactory = mock(),
+                                 tagManager = mock())
     }
 
     private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())

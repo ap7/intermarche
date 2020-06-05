@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.FrameLayout
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.bumptech.glide.Glide
+import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue
 import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
@@ -119,7 +120,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
-
     }
 
     override fun onStoFormatsReceived(formats: MutableList<StoFormat>?, identifier: String?) {

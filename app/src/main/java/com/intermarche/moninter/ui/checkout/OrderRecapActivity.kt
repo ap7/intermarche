@@ -157,9 +157,6 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                                      couponWasUsed = viewModel.userCoupons.isNotEmpty(),
                                      paymentMethod = viewModel.form.paymentMethod?.value)
         }
-        tagManager.sendOrderConfirmation(orderId = orderSummary.orderRecap.orderId,
-                                         totalPrice = orderSummary.totalPayable
-        )
         show_more.setOnClickListener {
             val currentVisibility = order_recap_price_list.visibility
             TransitionManager.beginDelayedTransition(rootView)

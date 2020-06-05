@@ -1,10 +1,12 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
+import android.graphics.drawable.GradientDrawable
 import android.os.CountDownTimer
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.FrameLayout
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.constraintlayout.widget.Guideline
@@ -24,6 +26,7 @@ import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
+import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.milliSecondsToTime
@@ -262,14 +265,15 @@ class ProductListAdapter(private val context: Context,
 
     inner class ButterFlyViewHolder(val view: View, val isUserConnected: Boolean, private val itemClickListener: ItemCallBacks?) : ViewHolder(view) {
         private val productCellLayout: ProductCellLayout = view.product_list_item as ProductCellLayout
+        private var sendBrowseTag: Boolean = false
         private var currentStoButtonContentModel: StoButtonContentModel? = null
             set(value) {
                 butterFlyModel?.stoButterfly?.let {
                     val productBrowsed = value?.product
-                    if (productBrowsed != null) {
+                    if (productBrowsed != null && sendBrowseTag) {
                         tagManager.sendBrowseTagCriteo(it, productBrowsed)
-
                     }
+                    sendBrowseTag=true
                 }
                 value?.product?.toCellModel(value.itemShoppingCart, Locale.FRANCE, AndroidResources(view.context))?.let { cellModel ->
                     productCellLayout.show()
@@ -292,6 +296,12 @@ class ProductListAdapter(private val context: Context,
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.getBackgroundImageURL(false)).into(view.banner)
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.logoImageURL).into(view.logo_butterfly)
 
+                val foreground = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    setStroke(view.context?.convertDpToPixel(2)
+                                      ?: 2, safeButterFlyModel.stoButterfly.borderColor)
+                }
+                (view.frame_foreground as FrameLayout).foreground = foreground
 
                 view.logo_butterfly.setOnClickListener {
                     val stoFormatOptionType = butterFlyModel.stoButterfly.option

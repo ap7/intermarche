@@ -10,6 +10,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.OrderPurchaseTag
 import com.intermarche.moninter.analytics.OrderTag
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
@@ -107,6 +108,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         deliveryMethodsRepository: DeliveryMethodsRepository,
                         val onlinePreferences: OnlinePreferences,
                         tagContext: TagContext,
+                        val tagManager: TagManager,
                         val adsFactory: AdsFactory) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
@@ -174,6 +176,12 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var blockRefreshTimeSlot = true
 
+    var onOrderPlaced:(String)->Unit = {
+        tagManager.sendOrderConfirmation(orderId = it,
+                                         totalPrice = paymentDetailsViewModel?.totalPriceWithoutLoyalty?:cartAmount
+        )
+    }
+
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
                 .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.min()
@@ -210,7 +218,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
         return storesManager.getStoreOrError()
                 .flatMap {
-                    placeOrderService.placeOrder(form.toOrderPlacement(it.id, idJackPotAccepted, serviceProvider = deliveryServiceProviderPicked?.first))
+                    placeOrderService.placeOrder(form.toOrderPlacement(it.id, idJackPotAccepted, serviceProvider = deliveryServiceProviderPicked?.first),onOrderPlaced)
+
                 }.map {
                     orderRecap = it
                     orderTag = OrderTag(orderId = it.orderId,

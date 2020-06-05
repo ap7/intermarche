@@ -62,6 +62,7 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                                            expandedViews = mutableSetOf(),
                                            resources = resources,
                                            layout = R.layout.flagship_product_item,
+                                           isMatchParent = productsViewModelList.size < 3,
                                            stoFormat = stoFormatCustom,
                                            listener = productListener)
         })
@@ -142,7 +143,8 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                                                                        resources = resources,
                                                                        layout = R.layout.flagship_product_item,
                                                                        isMatchParent = filtedList.size < 3,
-                                                                       listener = productListener
+                                                                       listener = productListener,
+                                                                       stoFormat = stoFormat
                                         )
                                     }
                                 }
@@ -152,17 +154,25 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                                 .subscribe({
                                                productsViewModelList.clear()
                                                productsViewModelList.addAll(it)
-                                               bannerBg?.let {
-                                                   banner.set(stoFormat.getPath() + stoFormat.getValues()["bg_img_mobile"])
-                                                   Timber.e("bg_img ${banner.get()}")
+
+                                               if (it.isEmpty()) {
+                                                   visible.set(false)
+                                               } else {
+                                                   bannerBg?.let {
+                                                       banner.set(stoFormat.getPath() + stoFormat.getValues()["bg_img_mobile"])
+                                                       Timber.e("bg_img ${banner.get()}")
+                                                   }
+                                                   stoFormatCustom = stoFormat
+                                                   stoFormatCustom?.position = 0
+                                                   visible.set(true)
+                                                   tagManager.sendStoFormatBind(stoFormat, availability = it.size)
                                                }
-                                               stoFormatCustom = stoFormat
-                                               stoFormatCustom?.position = 0
-                                               visible.set(true)
 
 
                                            },
                                            {
+                                               visible.set(false)
+                                               if (it is NoMandatoryProductAvailable) tagManager.sendStoFormatBind(stoFormat, availability = 0)
                                                Timber.e(it.toString())
                                            })
                     }

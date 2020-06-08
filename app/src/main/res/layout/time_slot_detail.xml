@@ -94,14 +94,5 @@
         app:layout_constraintTop_toBottomOf="@+id/partner_desc_text"
         app:layout_constraintStart_toStartOf="@+id/delivery_access_mode_title" />
 
-    <androidx.constraintlayout.widget.Group
-        android:id="@+id/partner_section"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        tools:visibility="visible"
-        app:constraint_referenced_ids="partner_info_image,partner_image,partner_desc_text,partner_desc_button" />
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>
 

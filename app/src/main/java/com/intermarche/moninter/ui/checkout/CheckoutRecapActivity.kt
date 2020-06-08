@@ -78,9 +78,10 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
 
     override fun onResume() {
         tagContext.updateCheckoutStep(RECAP)
+        tagContext.updateUserDeliveryPartnerProperties(viewModel.deliveryServiceProviderPicked?.second?.label)
         super.onResume()
-
     }
+
     override fun onSupportNavigateUp(): Boolean {
         tagManager.sendCancelValidationCheckout()
         return finish().let { true }

@@ -41,6 +41,11 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
+import com.intermarche.moninter.domain.loyalty.OrderException
+import com.intermarche.moninter.domain.loyalty.UnavailableProductException
+import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
@@ -49,13 +54,18 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.UR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.domain.store.delivery.getFees
@@ -64,16 +74,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
-import com.intermarche.moninter.domain.loyalty.OrderException
-import com.intermarche.moninter.domain.loyalty.UnavailableProductException
-import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
-import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
-import com.intermarche.moninter.domain.store.delivery.Amount
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
@@ -84,7 +84,10 @@ import com.intermarche.moninter.utils.DateFormatter.formatSlotTag
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import io.reactivex.*
+import io.reactivex.Completable
+import io.reactivex.Maybe
+import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
@@ -321,7 +324,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 },
                 orderServiceType = form.pickedDeliveryMethod?.accessMode?.value,
                 orderProductQuantity = shoppingCart.getItems().size,
-                orderItemQuantity = shoppingCart.getItems(ITM).sumBy { item -> item.quantityIncrementCount }
+                orderItemQuantity = shoppingCart.getItems(ITM).sumBy { item -> item.quantityIncrementCount },
+                pickedDeliveryPartner = deliveryServiceProviderPicked?.second?.label
         )
     }
 
@@ -347,6 +351,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                             .subscribeOn(ItmSchedulers.io())
                             .subscribe({ newCheckoutMethods ->
                                            checkoutMethods = newCheckoutMethods
+                                           val deliveryPartners = getDeliveryServicesProvidersMetaDatas()
+                                           tagContext.updateStoreDeliveryPartners(deliveryPartners)
                                            reinitValues()
                                        },
                                        Timber::e)
@@ -507,6 +513,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return shoppingCart.retryStepOne(items)
                 .map {
                     checkoutMethods = it
+                    val deliveryPartners = getDeliveryServicesProvidersMetaDatas()
+                    tagContext.updateStoreDeliveryPartners(deliveryPartners)
                     shoppingCartSummary = getCartSummary(ITM)
                     reinitValues()
                     validateCart(it, accessMode)

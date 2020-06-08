@@ -17,10 +17,10 @@ import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -210,6 +210,14 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
 
     override fun onResume() {
         super.onResume()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        //Reset tag variables
+        tagContext.updateUserDeliveryPartnerProperties(null)
+        tagContext.updateStoreDeliveryPartners()
+        tagContext.updateStoreSelectedSlotDeliveryPartners()
     }
 
     private fun gotToHomeActivity() {

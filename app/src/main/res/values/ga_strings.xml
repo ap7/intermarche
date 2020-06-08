@@ -49,4 +49,6 @@
     <string name="interaction_cart_validate_mkp">interaction_cart_validate_mkp</string>
     <string name="interaction_create_shopping_list">interaction_create_shopping_list</string>
     <string name="interaction_cancel_order">interaction_cancel_order</string>
+    <string name="interaction_show_lad_partner_info_popup">interaction_show_lad_partner_info_popup</string>
+    <string name="interaction_choose_partner_click">interaction_choose_partner_click</string>
 </resources>

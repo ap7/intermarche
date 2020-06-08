@@ -7,6 +7,7 @@ import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_COUPON_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_DELIVERY_EXTRACOST_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_DELIVERY_PARTNER_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_DELIVERY_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_ID_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_ITEM_QUANTITY_KEY
@@ -47,6 +48,8 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -115,6 +118,10 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[PRODUCT_LIST_POSITION_KEY] = position
     }
 
+    fun updateUserDeliveryPartnerProperties(deliveryPartnerLabel: String?) {
+        userProperties[USER_DELIVERY_PARTNER_KEY] = deliveryPartnerLabel
+        updateUserPropertiesListener?.onUpdateUserProperties()
+    }
 
     fun updateShopProprieties(shop: HomeShop, postion: Int, fromHome: Boolean) {
         screensVariables[AUTOPROMO_NAME_KEY] = shop.title
@@ -193,6 +200,17 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         } else {
             screensVariables[key]
         }
+    }
+
+    fun updateStoreDeliveryPartners(deliveryPartners: List<ServiceProviderMetaData>? = null) {
+        screensVariables[STORE_DELIVERY_PARTNER_KEY] = deliveryPartners?.map { it.label }?.joinToString(separator = "::")
+    }
+
+    fun updateStoreSelectedSlotDeliveryPartners(deliveryPartners: List<ServiceProviderMetaData>? = null, deliveryPartnersInTimeslot: List<ServiceProvider>? = null) {
+        val partnersInSlot = deliveryPartnersInTimeslot?.map { it.id }
+        screensVariables[STORE_TIMESLOT_DELIVERY_PARTNER_KEY] = deliveryPartners?.filter {
+            partnersInSlot?.contains(it.idServiceProvider) ?: false
+        }?.map { it.label }?.joinToString(separator = "::")
     }
 
     fun updateQuerySearch(query: String) {
@@ -331,6 +349,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val ORDER_SLOT_TIME_KEY = "order_slot_time"
         const val ORDER_SERVICE_TYPE_KEY = "order_service_type"
         const val ORDER_DELIVERY_PARTNER_KEY = "order_delivery_partner"
+        const val STORE_DELIVERY_PARTNER_KEY = "store_delivery_partner"
+        const val STORE_TIMESLOT_DELIVERY_PARTNER_KEY = "store_timeslot_delivery_partner"
         const val ORDER_PRODUCT_QUANTITY_KEY = "order_product_quantity"
         const val ORDER_ITEM_QUANTITY_KEY = "order_item_quantity"
         const val ORDER_RANK_KEY = "order_rank"
@@ -360,6 +380,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val USER_NEWSLETTER_SUB_key = "user_newsletter_sub"
         const val USER_CONTACTCHAN_OPT_KEY = "user_contactchan_opt"
         const val USER_CARD_HOLDER_KEY = "user_card_holder"
+        const val USER_DELIVERY_PARTNER_KEY = "user_delivery_partner"
         const val GALLERY_FROM_HOME = "homepage::slider"
         const val GALLERY_FROM_RAYON = "rayon::tuile"
         const val MARKETPLACE = "marketplace"
@@ -367,6 +388,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val LIST_NAME_KEY = "list_name"
         const val BASKET_ID_KEY = "basket_id"
         const val QUERY_SEARCH_KEY = "QUERY_SEARCH"
+
         //Dimension Variables
         const val PRODUCT_DIMENSION_57 = "dimension57"
         const val PRODUCT_DIMENSION_58 = "dimension58"
@@ -459,11 +481,14 @@ fun OrderPurchaseTag.toBundlePurchase(): Bundle = Bundle().apply {
     putString(ORDER_SERVICE_TYPE_KEY, orderServiceType.toString())
     putString(ORDER_PRODUCT_QUANTITY_KEY, orderProductQuantity.toString())
     putString(ORDER_ITEM_QUANTITY_KEY, orderItemQuantity.toString())
+    pickedDeliveryPartner?.let {
+        putString(ORDER_DELIVERY_PARTNER_KEY, it)
+    }
 }
 
 
 data class OrderTag(var orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
-data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderVoucherCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int)
+data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderVoucherCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int, val pickedDeliveryPartner: String? = null)
 
 fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
     val bundle = Bundle()

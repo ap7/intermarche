@@ -78,6 +78,11 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
     abstract fun injectAndInit(savedInstanceState: Bundle?)
 
     protected fun leaveFlow(resultCode: Int = RESULT_CANCELED) {
+        //Reset tag variables
+        tagContext.updateUserDeliveryPartnerProperties(null)
+        tagContext.updateStoreDeliveryPartners()
+        tagContext.updateStoreSelectedSlotDeliveryPartners()
+
         viewModel.tearDown()
         injector.releaseCheckoutComponent()
         setResult(resultCode)

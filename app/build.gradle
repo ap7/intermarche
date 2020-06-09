@@ -33,15 +33,21 @@ def app_scheme = "monintermarche"
 def app_host = "intermarche.com"
 
 def releaseCommits = { ->
-    def result = new ByteArrayOutputStream()
+    def os = System.properties['os.name']
 
-    exec {
-        commandLine 'bash', '-c', 'git log `git describe --tags --abbrev=0`..HEAD --grep=\'Merge pull\' --grep=\'Merged\' --pretty=\'%b\' | grep -E \'ECITM|ITMRED|PITM\' | awk \'{$1=$1};1\''
-        standardOutput = result
+    println "Current Operating system : $os"
+
+    if (os.toLowerCase().contains('windows')) {
+        return ""
+    } else {
+        def result = new ByteArrayOutputStream()
+        exec {
+            commandLine 'bash', '-c', 'git log `git describe --tags --abbrev=0`..HEAD --grep=\'Merge pull\' --grep=\'Merged\' --pretty=\'%b\' | grep -E \'ECITM|ITMRED|PITM\' | awk \'{$1=$1};1\''
+            standardOutput = result
+        }
+
+        return result.toString().trim()
     }
-
-
-    return result.toString().trim()
 }
 
 buildscript {

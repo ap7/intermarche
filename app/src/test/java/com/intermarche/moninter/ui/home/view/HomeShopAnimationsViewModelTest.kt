@@ -148,7 +148,7 @@ class HomeShopAnimationsViewModelTest {
                     && viewModel.animation == shopAnimation
                     && viewModel.backgroundUrl == urlBackground
                     && viewModel.foregroundUrl == urlForeground
-                    && viewModel.wording == text
+                    && viewModel.text == text
                     && viewModel.currentAction != null
                     && viewModel.currentAction?.value == urlCTA
                     && viewModel.currentAction?.type == actionType
@@ -191,7 +191,7 @@ class HomeShopAnimationsViewModelTest {
                     && viewModel.animation == shopAnimation
                     && viewModel.backgroundUrl == urlBackground
                     && viewModel.foregroundUrl == urlForeground
-                    && viewModel.wording == text
+                    && viewModel.text == text
                     && viewModel.currentAction != null
                     && viewModel.currentAction?.value == valueCTA
                     && viewModel.currentAction?.type == actionType

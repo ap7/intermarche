@@ -11,6 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import io.reactivex.rxkotlin.plusAssign
@@ -28,7 +29,7 @@ class HomeRemoteContainer(val homeActivity: HomeActivity, val remoteRowModel: Ho
 
 
         findViewById<TextView>(R.id.rc_config_button).apply {
-            text = remoteRowModel.cta
+            wording = remoteRowModel.cta
             setOnClickListener { remoteRowModel.link?.let { homeActivity.openCustomTab(it) } }
         }
 
@@ -50,7 +51,7 @@ class HomeRemoteContainer(val homeActivity: HomeActivity, val remoteRowModel: Ho
 
 
     fun setText(view: TextView, chars: String?, color: Int) {
-        chars?.let { view.text = it } ?: kotlin.run { view.text = "" }
+        chars?.let { view.wording = it } ?: kotlin.run { view.wording = "" }
         view.setTextColor(color)
 
         remoteRowModel.textColor?.let { view.setTextColor(Color.parseColor("#$it")) }

@@ -18,12 +18,7 @@ import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hideKeyboard
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
@@ -89,7 +84,7 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
     }
 
     private fun attemptSignIn() {
-        disposable += viewModel.signIn(emailInputLayout.text!!, passwordInputLayout.text!!)
+        disposable += viewModel.signIn(emailInputLayout.wording!!, passwordInputLayout.wording!!)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { signInNextButton.startAnimation() }

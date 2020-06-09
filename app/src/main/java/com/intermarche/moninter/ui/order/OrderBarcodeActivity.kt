@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.BarcodeView
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.setLocalBrightness
 
@@ -28,7 +29,7 @@ class OrderBarcodeActivity : AppCompatActivity() {
         val orderNumber = intent.getStringExtra(EXTRA_ORDER_NUMBER)
 
         findViewById<BarcodeView>(R.id.order_detail_barcode).code = orderNumber
-        findViewById<TextView>(R.id.order_detail_code).text = orderNumber
+        findViewById<TextView>(R.id.order_detail_code).wording = orderNumber
         findViewById<View>(R.id.close_button).setOnClickListener { finish() }
     }
 

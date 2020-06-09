@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
@@ -41,13 +42,13 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                   onStoreDetailsClickListener: () -> Unit,
                   onTimeSlotsClickListener: () -> Unit) {
 
-        storeNameView.text = store.fullStoreName
+        storeNameView.wording = store.fullStoreName
 
         store.computeOpenTillMessage(context, currentTimeMillis(), true).let {
             if (it == null) {
                 storeSchedulesView.go()
             } else {
-                storeSchedulesView.text = it.toHtmlSpanned()
+                storeSchedulesView.wording = it.toHtmlSpanned()
                 storeSchedulesView.show()
             }
         }
@@ -56,7 +57,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
             if (it.isNullOrBlank()) {
                 storeSchedulesExceptionalView.go()
             } else {
-                storeSchedulesExceptionalView.text = it.toHtmlSpanned()
+                storeSchedulesExceptionalView.wording = it.toHtmlSpanned()
                 storeSchedulesExceptionalView.show()
             }
         }
@@ -75,20 +76,20 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     }
 
     fun updateNextTimeSlot(nextTimeSlot: NextTimeSlot) {
-        nextTimeSlotView.text = nextTimeSlot.timeSlot.formatSlotDate()
+        nextTimeSlotView.wording = nextTimeSlot.timeSlot.formatSlotDate()
         nextTimeSlotImageView.setImageResource(nextTimeSlot.accessMode.toImageRes())
         nextTimeSlotGroup.show(true)
     }
 
     fun hideNextTimeSlot() {
         nextTimeSlotGroup.go(true)
-        nextTimeSlotView.text = ""
+        nextTimeSlotView.wording = ""
         nextTimeSlotImageView.setImageResource(0)
     }
 
     fun displayTimeSlotErrorValues() {
-        nextTimeSlotTitle.text = context.resources.getString(R.string.home_next_timeslot_error_title)
-        nextTimeSlotView.text = context.resources.getString(R.string.home_next_timeslot_error_message)
+        nextTimeSlotTitle.wording = context.resources.getString(R.string.home_next_timeslot_error_title)
+        nextTimeSlotView.wording = context.resources.getString(R.string.home_next_timeslot_error_message)
         nextTimeSlotImageView.setImageResource(0)
         nextTimeSlotGroup.show(true)
     }

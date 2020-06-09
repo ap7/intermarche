@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
@@ -48,7 +49,7 @@ class FilterChip : LinearLayout {
     }
 
     fun setText(text: CharSequence) {
-        chipText.text = text
+        chipText.wording = text
     }
 
     fun setChipColor(@ColorRes color: Int) {

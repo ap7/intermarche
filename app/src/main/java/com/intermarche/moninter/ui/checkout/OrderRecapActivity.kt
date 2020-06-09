@@ -26,6 +26,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -125,15 +126,15 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         binding.paymentDetails = viewModel.paymentDetailsViewModel
         binding.model = orderSummary.shopAnimations
         binding.checkoutModel = viewModel
-        title_cart_total.text = orderSummary.cartItemCountLabel
-        orderNumberView.text = orderSummary.orderNumber
-        cartAmountView.text = orderSummary.totalPayableLabel
-        slotLabelView.text = orderSummary.slotLabel
-        accessModeView.text = orderSummary.accessModeLabel
+        title_cart_total.wording = orderSummary.cartItemCountLabel
+        orderNumberView.wording = orderSummary.orderNumber
+        cartAmountView.wording = orderSummary.totalPayableLabel
+        slotLabelView.wording = orderSummary.slotLabel
+        accessModeView.wording = orderSummary.accessModeLabel
         accessModeImageView.setImageResource(orderSummary.accesModeImageRes)
-        storeLabelView.text = orderSummary.store.fullStoreName
-        storeAddressView.text = orderSummary.storeAddressLabel
-        paymentMethodView.text = orderSummary.paymentOptionLabel
+        storeLabelView.wording = orderSummary.store.fullStoreName
+        storeAddressView.wording = orderSummary.storeAddressLabel
+        paymentMethodView.wording = orderSummary.paymentOptionLabel
         addReminderButton.setOnClickListener {
             addEventToCalendar(title = getString(R.string.order_reminder_event_title),
                                startDate = viewModel.form.pickedSlot!!.startTime,
@@ -186,7 +187,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
                                    val total = listOfItems.sumByDouble { item ->
                                        item.price
                                    }
-                                   remaining_cart_total.text = this.getString(R.string.order_recap_remaining_cart_details, numberOfProducts.toString(), PriceFormatter.format(Locale.getDefault(), currency = currency, price = total)).toHtmlSpanned()
+                                   remaining_cart_total.wording = this.getString(R.string.order_recap_remaining_cart_details, numberOfProducts.toString(), PriceFormatter.format(Locale.getDefault(), currency = currency, price = total)).toHtmlSpanned()
                                } else {
                                    remainingOrderSection.apply {
                                        go()

@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagCardView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableBottom
@@ -52,11 +53,11 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
 
         model.storeLabel.let {
             val storeName = it.toString().replace(resources.getString(R.string.label_to_remove_from_store_name), "").trim()
-            storeNameTextView.text = storeName
+            storeNameTextView.wording = storeName
         }
 
 
-        storeDetail.text = model.store.computeOpenTillMessage(context, currentTimeMillis()).let {
+        storeDetail.wording = model.store.computeOpenTillMessage(context, currentTimeMillis()).let {
             if (it == null) {
                 model.storeDetail
             } else {
@@ -64,7 +65,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
             }
         }
         val pdvAdress = model.store.address.address + " " + model.store.address.postCode + " " + model.store.address.townLabel
-        storeAdress.text = pdvAdress
+        storeAdress.wording = pdvAdress
 
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
         if (!model.isUserStore) {
@@ -87,11 +88,11 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
         }
 
         if (model.store.isEcommerceOnly) {
-            online_course.text = resources.getString(R.string.store_locator_ecommerce_only)
+            online_course.wording = resources.getString(R.string.store_locator_ecommerce_only)
             online_course.setDrawableLeft(R.drawable.ic_course_enligne)
             online_course.show()
         } else if (model.store.isPhysical() && !model.store.eCommerceIsAvailable()) {
-            online_course.text = resources.getString(R.string.store_locator_ecommerce_not_available)
+            online_course.wording = resources.getString(R.string.store_locator_ecommerce_not_available)
             online_course.setDrawableLeft(R.drawable.ic_course_magasin)
             online_course.show()
         }
@@ -145,7 +146,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
 
 internal fun TextView.formatStoreAccessModeIcon(accessMode: Store.AccessMode, storeCanBeDelivered: Boolean = true) {
     show()
-    text = accessMode.toLabel(AndroidResources(context))
+    wording = accessMode.toLabel(AndroidResources(context))
     setDrawableTop(accessMode.toImageRes())
     if (accessMode == SHIPPING && !storeCanBeDelivered) setDrawableTopAlpha(70)
 }

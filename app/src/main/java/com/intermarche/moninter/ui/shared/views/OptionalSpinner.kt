@@ -17,6 +17,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.RequiredField
 import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
@@ -36,7 +37,7 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
     var hint: String? = null
         set(value) {
             field = value + if (isRequired) "*" else ""
-            hintView.text = field
+            hintView.wording = field
             contentDescription = context.getString(if (isRequired) R.string.optional_spinner_required_content_desc else R.string.optional_spinner_content_desc, value)
         }
     var isEmptyAllowed = true
@@ -46,7 +47,7 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
     var error: String? = null
         set(value) {
             field = value
-            errorView.text = value
+            errorView.wording = value
             refreshErrorState()
         }
 

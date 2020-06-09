@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.injector
@@ -45,10 +46,10 @@ class OnboardingFragment : BaseFragment() {
         val view = inflater.inflate(R.layout.onboarding_step, container, false)
         viewModel?.let {
             view.onboarding_text?.apply {
-                text = getString(it.text).toHtmlSpanned()
+                wording = getString(it.text).toHtmlSpanned()
                 movementMethod = LinkMovementMethod.getInstance()
             }
-            view.onboarding_title?.text = getString(it.title)
+            view.onboarding_title?.wording = getString(it.title)
             view.onboarding_image?.setImageResource(it.image)
         }
 

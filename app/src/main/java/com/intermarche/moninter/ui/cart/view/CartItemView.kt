@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagButtonView
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toOriginFormat
@@ -68,12 +69,12 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
 
 
             descriptionView.apply {
-                text = description
+                wording = description
                 isEnabled = isAvailable
             }
-            conditioningView.text = conditioning
+            conditioningView.wording = conditioning
             volumeView.apply {
-                text = volume
+                wording = volume
                 if (volume == null) go() else show()
             }
             imageView.apply {
@@ -86,7 +87,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
             productOriginView.apply {
                 productOrigin?.let {
-                    text = it.toOriginFormat(this.context)
+                    wording = it.toOriginFormat(this.context)
                     show()
                 } ?: go()
             }
@@ -124,17 +125,17 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                     if (importantPicto.points.isNullOrBlank()) {
                         go()
                     } else {
-                        text = importantPicto.points
+                        wording = importantPicto.points
                         show()
                     }
                 }
-                importantPictoLabel.text = importantPicto.label
+                importantPictoLabel.wording = importantPicto.label
                 importantPictoContainer.show()
             }
 
             if (isAvailable) {
                 productPrice?.let {
-                    productPriceView.text = if (productPrice.trim() == "null") "" else productPrice.replace("null", "")
+                    productPriceView.wording = if (productPrice.trim() == "null") "" else productPrice.replace("null", "")
                 } ?: kotlin.run {
                     productPriceView.go()
                 }
@@ -146,16 +147,16 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                 benefitView.show()
 
 
-                totalPriceView.text = totalPrice
+                totalPriceView.wording = totalPrice
                 quantityView.apply {
-                    text = quantity
+                    wording = quantity
                     setOnClickListener { callbacks.onQuantityClick(cartItem) }
                 }
             } else {
                 if (typeCart == ITM) {
                     moreMenuCartPictoIcon.go()
                 }
-                quantityReadOnlyView.text = quantity
+                quantityReadOnlyView.wording = quantity
                 availableView.hide()
                 benefitView.go()
                 unavailableView.show()
@@ -170,10 +171,10 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
             totalInitialPriceView.apply {
                 if (totalInitialPrice == null) {
-                    text = ""
+                    wording = ""
                     go()
                 } else {
-                    text = totalInitialPrice
+                    wording = totalInitialPrice
                     show()
                 }
             }
@@ -198,14 +199,14 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
 
             marketPlaceDelivery?.let {
-                marketPlaceDeliveryView.text = it
+                marketPlaceDeliveryView.wording = it
                 marketPlaceDeliveryView.show()
             } ?: run {
                 marketPlaceDeliveryView.hide()
             }
 
             marketPlaceSeller?.let {
-                marketPlaceSellerView.text = view.context.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned()
+                marketPlaceSellerView.wording = view.context.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned()
                 marketPlaceSellerView.show()
             } ?: run {
                 marketPlaceSellerView.hide()

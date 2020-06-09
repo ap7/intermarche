@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType.OPENSANS
 import com.intermarche.moninter.utils.inflate
@@ -87,7 +88,7 @@ class AlertDialogHelper(private val context: Context) {
     fun show() = create().apply { show() }
 
     private fun configureTitle() = inflateTitle().apply {
-        title?.let { inflateStub<TextView>(R.id.text_stub).text = it }
+        title?.let { inflateStub<TextView>(R.id.text_stub).wording = it }
         icon?.let { inflateStub<ImageView>(R.id.icon_stub).setImageResource(it) }
         builder.setCustomTitle(this)
     }

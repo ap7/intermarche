@@ -90,6 +90,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.empty
@@ -262,7 +263,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
         handleScanProduct()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
-        home_pending_order_title.text = getString(R.string.my_order_home_title)
+        home_pending_order_title.wording = getString(R.string.my_order_home_title)
 
         binding.homeGalleriesViewModel = viewModel.homeGalleries.apply {
             listener = this@HomeActivity
@@ -325,7 +326,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
-                               binding.txtUserName.text = welcomeMsg
+                               binding.txtUserName.wording = welcomeMsg
                            },
                            { Timber.e(it, "Account sync failed") })
 
@@ -437,7 +438,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     })
 
         val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
-        binding.txtUserName.text = welcomeMsg
+        binding.txtUserName.wording = welcomeMsg
     }
 
     private fun loadHeaderRemoteImage() {

@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.wording
 import com.intermarche.moninter.utils.unsafeLazy
 
 open class CheckoutRecapViewManager(private val view: View,
@@ -51,7 +51,7 @@ open class CheckoutRecapViewManager(private val view: View,
 
     fun bindPhone(phoneNumber: String?, onPhoneTextChange: (String?) -> Unit) {
         phoneInputLayout.apply {
-            text = phoneNumber
+            wording = phoneNumber
             textChangeListener = onPhoneTextChange
         }
     }

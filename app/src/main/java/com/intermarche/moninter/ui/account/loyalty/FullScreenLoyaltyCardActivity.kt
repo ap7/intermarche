@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.shared.views.BarcodeView
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.setLocalBrightness
@@ -34,9 +35,9 @@ class FullScreenLoyaltyCardActivity : BaseActivity() {
         val card = account.loyaltyCard ?: return finish()
 
         findViewById<BarcodeView>(R.id.kiwi_barcode).code = card.cardNumber
-        findViewById<TextView>(R.id.kiwi_code).text = card.cardNumber
-        findViewById<TextView>(R.id.kiwi_firstname).text = account.firstName
-        findViewById<TextView>(R.id.kiwi_lastname).text = account.lastName
+        findViewById<TextView>(R.id.kiwi_code).wording = card.cardNumber
+        findViewById<TextView>(R.id.kiwi_firstname).wording = account.firstName
+        findViewById<TextView>(R.id.kiwi_lastname).wording = account.lastName
         findViewById<View>(R.id.close_button).setOnClickListener { finish() }
     }
 

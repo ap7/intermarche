@@ -11,6 +11,7 @@ import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.removeOnClickListener
@@ -46,7 +47,7 @@ class ProductShelvesViewManager(view: View, onCategoryClick: (UiCategory) -> Uni
         private val imageView by view.bindView<ImageView>(R.id.shelve_image)
 
         override fun bindItem(item: UiCategory) {
-            nameView.text = item.name
+            nameView.wording = item.name
             imageView.loadUrl(item.imageUrl)
             view.setOnClickListener { onClick(item) }
         }

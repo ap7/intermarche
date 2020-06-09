@@ -4,6 +4,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
@@ -19,8 +20,8 @@ class EmptyCartView(private val isUserConnected: Boolean, view: View, onEmptyCar
     }
 
     private fun manageTextDisplayed() {
-        descriptionText.text = getEmptyDescription()
-        buttonText.text = getButtonText()
+        descriptionText.wording = getEmptyDescription()
+        buttonText.wording = getButtonText()
     }
 
     private fun getButtonText(): String {

@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView.Adapter
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.ERROR
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.FINISHED
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.IDLE
@@ -208,6 +209,6 @@ class ErrorHolder(itemView: View, onRetry: (ErrorHolder) -> Unit) : ViewHolder(i
     }
 
     fun setErrorMessage(message: CharSequence?) {
-        errorTextView.text = message
+        errorTextView.wording = message
     }
 }

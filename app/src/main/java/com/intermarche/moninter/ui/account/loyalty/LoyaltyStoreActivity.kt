@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity.Companion.EXTRA_STORE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
@@ -127,7 +128,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         builder.setView(R.layout.ls_card_loyalty_store_change_dialog_layout)
         dialog = builder.show()
         dialog?.apply {
-            findViewById<TextView>(R.id.ls_dialog_body).text = getString(R.string.loyalty_store_change_dialog_body, lsStore?.fullStoreName).toHtmlSpanned()
+            findViewById<TextView>(R.id.ls_dialog_body).wording = getString(R.string.loyalty_store_change_dialog_body, lsStore?.fullStoreName).toHtmlSpanned()
             findViewById<Button>(R.id.keep_ls_loyalty_pdv_Button).setOnClickListener {
                 this.dismiss()
                 nextStep()

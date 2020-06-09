@@ -13,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.toColorStateList
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.bindView
@@ -48,11 +49,11 @@ open class BenefitView : LinearLayout {
             updateWidth(false)
             changeStyleRightView(false)
             leftView.apply {
-                text = benefit.leftText
+                wording = benefit.leftText
                 layoutParams = layoutParams.apply { width = benefit.leftTextWidth }
             }
         }
-        rightView.text = benefit.rightText
+        rightView.wording = benefit.rightText
     }
 
     private fun updateWidth(oneText: Boolean) {

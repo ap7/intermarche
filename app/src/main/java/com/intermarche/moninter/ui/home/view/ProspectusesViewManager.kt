@@ -8,6 +8,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.home.UiHomeProspectus
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagConstraintLayout
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.expand
@@ -108,8 +109,8 @@ private class ProspectusViewManager(val view: View,
             view.eventLabel = uiHomeProspectus.name
         }
         Glide.with(thumbnailView.context).load(uiHomeProspectus.thumbnailUrl).into(thumbnailView)
-        validityView.text = uiHomeProspectus.validity
-        nameView.text = uiHomeProspectus.name
+        validityView.wording = uiHomeProspectus.validity
+        nameView.wording = uiHomeProspectus.name
         if (view is GATagConstraintLayout) {
             view.eventLabel = uiHomeProspectus.homeProspectus.name
         }

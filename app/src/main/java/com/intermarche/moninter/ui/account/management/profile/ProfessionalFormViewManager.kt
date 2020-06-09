@@ -7,7 +7,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.utils.applyWithoutHintAnimation
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.wording
 
 class ProfessionalFormViewManager(view: View,
                                   form: AccountProfileViewModel.FormModel,
@@ -23,7 +23,7 @@ class ProfessionalFormViewManager(view: View,
     init {
         companyNameView.applyWithoutHintAnimation {
             validator = Field.CompanyNameField::validate
-            text = form.companyName
+            wording = form.companyName
             textChangeListener = { text ->
                 form.companyName = text
                 showSubmitButton()
@@ -32,7 +32,7 @@ class ProfessionalFormViewManager(view: View,
 
         companyIdView.applyWithoutHintAnimation {
             validator = Field.SirenField::validate
-            text = form.companyId
+            wording = form.companyId
             textChangeListener = { text ->
                 form.companyId = text
                 showSubmitButton()

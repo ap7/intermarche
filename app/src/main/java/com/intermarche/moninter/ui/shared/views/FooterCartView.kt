@@ -5,6 +5,7 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.Group
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
@@ -45,7 +46,7 @@ class FooterCartView(private val view: ViewGroup,
     }
 
     fun update(price: String, count: String) {
-        itemCountView.text = count
-        priceView.text = price
+        itemCountView.wording = count
+        priceView.wording = price
     }
 }

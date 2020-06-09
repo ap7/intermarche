@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CANCELED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
@@ -49,66 +50,66 @@ class LoyaltyViewManager(private val loyaltyView: View,
 
         val visitsInProgress = loyaltyState.infos?.visitsInProgress
         if (shouldShowName && firstName != null) {
-            loyaltyTitleView.text = context.getString(R.string.home_loyltiy_title)
+            loyaltyTitleView.wording = context.getString(R.string.home_loyltiy_title)
             when (visitsInProgress) {
                 0, 1, 2 -> {
                     loyaltyDescView.apply {
                         val desc = SpannableString(context.resources.getQuantityString(R.plurals.home_loyalty_desc_remaining_visits, remainingVisits(visitsInProgress), remainingVisits(visitsInProgress)))
                         desc.setSpan(ForegroundColorSpan(context.getColorCompat(R.color.home_loyalty)), 9, 18, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
                         desc.setSpan(StyleSpan(Typeface.BOLD), 9, 18, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
-                        text = desc
+                        wording = desc
                     }
-                    loyaltyStatusView.text = context.getString(R.string.home_loyalty_percentage_format, 5)
+                    loyaltyStatusView.wording = context.getString(R.string.home_loyalty_percentage_format, 5)
                 }
                 3 -> {
                     loyaltyDescView.apply {
                         val desc = SpannableString(context.getString(R.string.home_loyalty_desc_remaining_one_visit))
                         desc.setSpan(ForegroundColorSpan(context.getColorCompat(R.color.home_loyalty)), 15, 31, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
                         desc.setSpan(StyleSpan(Typeface.BOLD), 15, 31, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
-                        text = desc
+                        wording = desc
                     }
-                    loyaltyStatusView.text = context.getString(R.string.home_loyalty_percentage_format, 10)
+                    loyaltyStatusView.wording = context.getString(R.string.home_loyalty_percentage_format, 10)
                 }
                 else -> {
-                    loyaltyTitleView.text = context.getString(R.string.home_loyalty_title_completed_with_name, firstName)
+                    loyaltyTitleView.wording = context.getString(R.string.home_loyalty_title_completed_with_name, firstName)
                     loyaltyDescView.apply {
                         val desc = SpannableString(context.getString(R.string.home_loyalty_desc_completed))
                         desc.setSpan(ForegroundColorSpan(context.getColorCompat(R.color.home_loyalty)), 0, desc.length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
                         desc.setSpan(StyleSpan(Typeface.BOLD), 0, desc.length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
-                        text = desc
+                        wording = desc
                     }
-                    loyaltyStatusView.text = context.getString(R.string.home_loyalty_percentage_format, 10)
+                    loyaltyStatusView.wording = context.getString(R.string.home_loyalty_percentage_format, 10)
                 }
             }
         } else {
             when (visitsInProgress) {
                 0, 1, 2 -> {
-                    loyaltyTitleView.text = context.resources.getString(R.string.home_loyalty_title, remainingVisits(visitsInProgress))
+                    loyaltyTitleView.wording = context.resources.getString(R.string.home_loyalty_title, remainingVisits(visitsInProgress))
                     loyaltyDescView.apply {
-                        text = context.getString(R.string.home_loyalty_desc)
+                        wording = context.getString(R.string.home_loyalty_desc)
                     }
-                    loyaltyStatusView.text = context.getString(R.string.home_loyalty_percentage_format, 5)
+                    loyaltyStatusView.wording = context.getString(R.string.home_loyalty_percentage_format, 5)
                 }
                 3 -> {
-                    loyaltyTitleView.text = context.getString(R.string.home_loyalty_title_bravo)
+                    loyaltyTitleView.wording = context.getString(R.string.home_loyalty_title_bravo)
                     loyaltyDescView.apply {
                         val desc = SpannableString(context.getString(R.string.home_loyalty_desc_remaining_one_visit))
                         desc.setSpan(ForegroundColorSpan(context.getColorCompat(R.color.home_loyalty)), 15, 31, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
                         desc.setSpan(StyleSpan(Typeface.BOLD), 15, 31, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
-                        text = desc
+                        wording = desc
 
                     }
-                    loyaltyStatusView.text = context.getString(R.string.home_loyalty_percentage_format, 10)
+                    loyaltyStatusView.wording = context.getString(R.string.home_loyalty_percentage_format, 10)
                 }
                 else -> {
-                    loyaltyTitleView.text = context.getString(R.string.home_loyalty_title_bravo)
+                    loyaltyTitleView.wording = context.getString(R.string.home_loyalty_title_bravo)
                     loyaltyDescView.apply {
                         val desc = SpannableString(context.getString(R.string.home_loyalty_desc_completed))
                         desc.setSpan(ForegroundColorSpan(context.getColorCompat(R.color.home_loyalty)), 0, desc.length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
                         desc.setSpan(StyleSpan(Typeface.BOLD), 0, desc.length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
-                        text = desc
+                        wording = desc
                     }
-                    loyaltyStatusView.text = context.getString(R.string.home_loyalty_percentage_format, 10)
+                    loyaltyStatusView.wording = context.getString(R.string.home_loyalty_percentage_format, 10)
                 }
             }
         }
@@ -123,9 +124,9 @@ class LoyaltyViewManager(private val loyaltyView: View,
             val desc = SpannableString(context.getString(R.string.home_no_loyalty_desc))
             desc.setSpan(StyleSpan(Typeface.BOLD), 0, 45, 0)
             desc.setSpan(StyleSpan(Typeface.NORMAL), 45, desc.length, 0)
-            noLoyaltyDescView.text = desc
+            noLoyaltyDescView.wording = desc
         } else {
-            noLoyaltyDescView.text = context.getString(R.string.home_no_loyalty_desc)
+            noLoyaltyDescView.wording = context.getString(R.string.home_no_loyalty_desc)
         }
         noLoyaltyView.setOnClickListener { onClickListener() }
     }

@@ -5,6 +5,7 @@ import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 
 abstract class SignUpSuccessBaseActivity(private val signUpMessageRes: Int, private val actionLabel: Int) : BaseActivity(R.layout.signup_success_activity) {
@@ -16,7 +17,7 @@ abstract class SignUpSuccessBaseActivity(private val signUpMessageRes: Int, priv
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         findViewById<TextView>(R.id.signup_success_body).apply {
-            text = getString(R.string.signup_success_body, intent.getStringExtra("email"))
+            wording = getString(R.string.signup_success_body, intent.getStringExtra("email"))
         }
 
         findViewById<TextView>(R.id.sign_up_success_message).setText(signUpMessageRes)

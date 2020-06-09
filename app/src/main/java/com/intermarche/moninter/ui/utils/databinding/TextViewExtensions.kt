@@ -5,8 +5,8 @@ import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.text.SpannableStringBuilder
+import android.text.TextUtils
 import android.text.style.ImageSpan
-import android.widget.EditText
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
@@ -18,15 +18,15 @@ import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.containsHtml
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.getStringResourceId
 import java.util.Locale
-
 
 @BindingAdapter("bold")
 fun setBold(view: TextView, bold: Boolean) {
@@ -58,22 +58,22 @@ fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlura
         }
     }
 
-    if (text.containsHtml()) view.setTextUrlSpan(text) else view.text = text
+    if (text.containsHtml()) view.setTextUrlSpan(text) else view.wording = text
 }
 
 
 @BindingAdapter("numericText")
 fun setNumericText(view: TextView, number: Number?) {
-    view.text = number?.toString()
+    view.wording = number?.toString()
 }
 
 @BindingAdapter("imagesAsText")
 fun setImagesAsText(view: TextView, images: List<Int>?) {
     if (images == null) {
-        view.text = null
+        view.wording = null
         return
     }
-    view.text = images.joinTo(buffer = SpannableStringBuilder(), separator = " ") { drawableRes ->
+    view.wording = images.joinTo(buffer = SpannableStringBuilder(), separator = " ") { drawableRes ->
         " ".toSpannable().withSpan(ImageSpan(view.context, drawableRes))
     }
 }
@@ -119,19 +119,6 @@ fun setTextViewFlags(view: TextView, strikeThrough: Boolean) {
 @BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))
 class TextViewExtensionsExtensions
 
-@BindingAdapter("wording")
-fun setWordingText(view: TextView, key: String) {
-    val text = WordingServiceImp.getStringByName(key)
-    view.text = text
-}
-
-@BindingAdapter("wordingHint")
-fun setWordingHint(view: EditText, key: String) {
-    val text = WordingServiceImp.getStringByName(key)
-    view.hint = text
-
-}
-
 @RequiresApi(Build.VERSION_CODES.M)
 @BindingAdapter("styleResourceString")
 fun setStyleResource(view: TextView, resourceString: String) {
@@ -145,7 +132,18 @@ fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
         priceText = if (price == 0.0) view.context.getString(R.string.gratuit) else PriceFormatter.format(Locale.FRANCE, currency = currency, price = price)
     }
     if (specialMention != null && specialMention) {
-        priceText= "$priceText*"
+        priceText = "$priceText*"
     }
-    view.text=priceText
+    view.wording = priceText
 }
+
+var TextView.wording: CharSequence?
+    get() = this.text
+    set(value) {
+        if (LocalFeatureFlipping.isDisplayWordingIdEnabled()) {
+            this.ellipsize = TextUtils.TruncateAt.MIDDLE
+            this.text = context.getStringResourceId(this.text, this.id)
+        } else {
+            this.text = value
+        }
+    }

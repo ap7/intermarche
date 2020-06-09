@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CURREN
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DATA_DOME_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DATA_DOME_USER_AGENT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DIDOMI_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DISPLAY_WORDING_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.EXCEPTIONAL_DATES_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.FID_ORDER_DATE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.GOOD_DEAL_FEATURE_ID
@@ -114,6 +115,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isNetworkErrorCodeDisplayEnabled() = isFeatureActivated(NETWORK_ERROR_CODE_DISPLAY)
     fun isHelpCenterV2Enabled() = isFeatureActivated(HELP_CENTER_V_2_FEATURE_ID)
     fun isLadEnabled()= isFeatureActivated(LAD_FEATURE_ID)
+    fun isDisplayWordingIdEnabled()= isFeatureActivated(DISPLAY_WORDING_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

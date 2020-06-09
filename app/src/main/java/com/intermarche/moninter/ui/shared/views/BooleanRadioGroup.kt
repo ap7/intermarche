@@ -16,6 +16,7 @@ import com.intermarche.moninter.R.styleable
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
@@ -68,7 +69,7 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
                 titleView.hide()
             } else {
                 titleView.show()
-                titleView.text = value
+                titleView.wording = value
             }
         }
 
@@ -107,7 +108,7 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
         }
         validator.validate(value, true).let { (success, error) ->
             if (success) {
-                errorView.text = null
+                errorView.wording = null
                 errorView.hide()
             } else {
                 errorView.setText(error)

@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
@@ -155,14 +156,14 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
 
         if (item.typeConflict.readOnly) {
             quantityReadOnlyView?.apply {
-                text = item.quantity
+                wording = item.quantity
             }
             quantityPicker?.apply {
-                text = item.quantity
+                wording = item.quantity
                 setOnClickListener { callbacks.onQuantityClick(item.cartItem) }
             }
-            productPriceView?.text = item.productPrice
-            totalPriceView?.text = item.totalPrice
+            productPriceView?.wording = item.productPrice
+            totalPriceView?.wording = item.totalPrice
 
             imageView?.apply {
                 loadUrl(item.imageUrl, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_error))
@@ -179,9 +180,9 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
             availableProductsView?.show()
             unavailableProductsView?.hide()
         } else {
-            conflictLabel?.text = context.resources.getString(R.string.checkout_conflict_no_stock_header, nbrIndipoProducts.toString())
+            conflictLabel?.wording = context.resources.getString(R.string.checkout_conflict_no_stock_header, nbrIndipoProducts.toString())
             quantityReadOnlyView?.apply {
-                text = item.quantity
+                wording = item.quantity
             }
 
             imageView?.apply {
@@ -193,12 +194,12 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
         }
 
         descriptionView?.apply {
-            text = item.description
+            wording = item.description
             isEnabled = isInvalidAdvantage
         }
 
         volumeView?.apply {
-            text = item.volume
+            wording = item.volume
             if (item.volume == null) {
                 go()
             } else {
@@ -207,7 +208,7 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
         }
         productOriginView?.apply {
             item.productOrigin?.let {
-                text = it.toOriginFormat(this.context)
+                wording = it.toOriginFormat(this.context)
                 show()
             } ?: go()
         }
@@ -249,15 +250,15 @@ class CheckoutConflictHeaderViewHolder(inflater: LayoutInflater, parent: ViewGro
     fun bind(item: UiConflictCartHeaderItem, callbacks: CheckOutConflictCallbacks, nbrIndipoProducts: Int) {
 
         if (item.typeConflict == INVALID_ADVANTAGE) {
-            conflictLabel?.text = androidResources.getString(R.string.checkout_conflict_advantage_header)
-            infoLabel?.text = androidResources.getString(R.string.checkout_conflict_advantage_info)
+            conflictLabel?.wording = androidResources.getString(R.string.checkout_conflict_advantage_header)
+            infoLabel?.wording = androidResources.getString(R.string.checkout_conflict_advantage_info)
         } else if (item.typeConflict == STOCK_CHANGED) {
-            conflictLabel?.text = androidResources.getString(R.string.partial_stock_checkout_title)
-            infoLabel?.text = androidResources.getString(R.string.partial_stock_checkout_message)
+            conflictLabel?.wording = androidResources.getString(R.string.partial_stock_checkout_title)
+            infoLabel?.wording = androidResources.getString(R.string.partial_stock_checkout_message)
 
         } else {
-            conflictLabel?.text = androidResources.getString(R.string.checkout_conflict_no_stock_header, nbrIndipoProducts.toString())
-            infoLabel?.text = androidResources.getString(R.string.checkout_conflict_no_stock_info)
+            conflictLabel?.wording = androidResources.getString(R.string.checkout_conflict_no_stock_header, nbrIndipoProducts.toString())
+            infoLabel?.wording = androidResources.getString(R.string.checkout_conflict_no_stock_info)
         }
         deleteAllBtn?.apply {
             visibility = if (item.typeConflict.readOnly) View.GONE else View.VISIBLE

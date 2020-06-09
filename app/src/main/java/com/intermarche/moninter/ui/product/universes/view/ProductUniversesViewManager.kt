@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide
@@ -124,7 +125,7 @@ class ProductUniversesViewManager(view: View,
 
         override fun bindItem(item: UiCategory) {
             item.apply {
-                nameView.text = name
+                nameView.wording = name
                 imageView.apply {
                     if (isUniversesImagesEnabled()) {
                         imageUrl?.let { url ->

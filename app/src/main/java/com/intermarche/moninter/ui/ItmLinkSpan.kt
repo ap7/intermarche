@@ -6,6 +6,7 @@ import android.text.method.LinkMovementMethod
 import android.text.style.URLSpan
 import android.text.style.UnderlineSpan
 import android.widget.TextView
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.show
 
@@ -32,5 +33,5 @@ fun TextView.setTextUrlSpan(string: String) {
         spannable.setSpan(ItmLinkSpan(), spannable.getSpanStart(urlSpan), spannable.getSpanEnd(urlSpan), 0)
     }
     movementMethod = LinkMovementMethod.getInstance()
-    text = spannable
+    wording = spannable
 }

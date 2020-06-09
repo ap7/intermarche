@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
@@ -229,7 +230,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                  totalFilterCount: Int,
                  selectedFilters: List<Query.Filter>) {
             view.show()
-            countView.text = countView.context.resources.getQuantityString(R.plurals.product_list_header_results_nbr, resultsCount, resultsCount)
+            countView.wording = countView.context.resources.getQuantityString(R.plurals.product_list_header_results_nbr, resultsCount, resultsCount)
             val shouldShowSortView = resultsCount >= 2 && onSortClick != null
             val shouldShowFilterView = totalFilterCount > 0 && onFilterClick != null
             if (shouldShowSortView) {
@@ -252,7 +253,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                     if (selectedFilters.isEmpty()) {
                         go()
                     } else {
-                        text = "${selectedFilters.size}"
+                        wording = "${selectedFilters.size}"
                         show()
                     }
                 }

@@ -24,6 +24,7 @@ import timber.log.Timber
 import javax.inject.Inject
 import android.R.string
 import android.view.inputmethod.InputMethodManager
+import com.intermarche.moninter.ui.utils.databinding.wording
 
 
 class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_message_sav) {
@@ -107,13 +108,13 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
         savTheme = intent.getParcelableExtra(SAV_THEME)
         command = intent.getStringExtra(COMMAND_NUMBER)
         command?.let {
-            objet_field.text = getString(R.string.object_patteren_with_commend, savTheme?.label, it).toHtmlSpanned()
+            objet_field.wording = getString(R.string.object_patteren_with_commend, savTheme?.label, it).toHtmlSpanned()
 
         } ?: kotlin.run {
-            objet_field.text = getString(R.string.object_patteren_without_commend, savTheme?.label).toHtmlSpanned()
+            objet_field.wording = getString(R.string.object_patteren_without_commend, savTheme?.label).toHtmlSpanned()
         }
-        error_length.text = getString(R.string.limit_caracters)
-        validate.text = getString(R.string.send_message_sav_button)
+        error_length.wording = getString(R.string.limit_caracters)
+        validate.wording = getString(R.string.send_message_sav_button)
         initToolbar()
         displayUpAsBack(true)
         init()
@@ -124,8 +125,8 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
         val alertDialogBuilder = AlertDialog.Builder(this)
         val view = layoutInflater.inflate(R.layout.error_send_message_dialog, null, false)
         alertDialogBuilder.setView(view)
-        view?.title?.text = getString(throwable.toTitleErrorDialog())
-        view?.message?.text = getString(throwable.toMessageErrorDialog())
+        view?.title?.wording = getString(throwable.toTitleErrorDialog())
+        view?.message?.wording = getString(throwable.toMessageErrorDialog())
         alertDialogError = alertDialogBuilder.show()
         view?.cancel?.setOnClickListener {
             alertDialogError?.dismiss()

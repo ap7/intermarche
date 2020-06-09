@@ -19,6 +19,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.di.DaggerAppComponent
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton.State.IDLE
 import com.intermarche.moninter.ui.widget.LoadingButton.State.PROGRESS
 import com.intermarche.moninter.ui.widget.LoadingButton.State.STOPPED
@@ -65,7 +66,7 @@ class LoadingButton : GATagButtonView {
             }
             context
         }
-        params.text = this.text.toString()
+        params.wording = this.wording.toString()
         params.drawables = this.compoundDrawables
     }
 
@@ -118,13 +119,13 @@ class LoadingButton : GATagButtonView {
         if (spinnerDrawable != null && spinnerDrawable!!.isRunning) {
             stopAnimation()
         }
-        text = params.text
+        wording = params.wording
         params.drawables?.let { setCompoundDrawablesWithIntrinsicBounds(it[0], it[1], it[2], it[3]) }
         isClickable = true
     }
 
     private fun catchParams() {
-        params.text = text
+        params.wording = wording
         params.drawables = compoundDrawables
     }
 
@@ -135,7 +136,7 @@ class LoadingButton : GATagButtonView {
         idleViewWidth = measuredWidth
         state = State.PROGRESS
         setCompoundDrawables(null, null, null, null)
-        text = null
+        wording = null
         isClickable = false
         invalidate()
     }
@@ -149,7 +150,7 @@ class LoadingButton : GATagButtonView {
         var spinningBarWidth: Float = 0f
         var spinningBarColor: Int = 0
         var paddingProgress: Float = 0f
-        var text: CharSequence? = null
+        var wording: CharSequence? = null
         var drawables: Array<Drawable>? = null
     }
 

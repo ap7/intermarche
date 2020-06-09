@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import com.intermarche.moninter.R.layout
+import com.intermarche.moninter.ui.utils.databinding.wording
 
 class OptionalSpinnerAdapter(context: Context, val possibleValues: List<Pair<Any, String>>, var isEmptyAllowed: Boolean, var hint: String) : BaseAdapter() {
 
@@ -50,10 +51,10 @@ class OptionalSpinnerAdapter(context: Context, val possibleValues: List<Pair<Any
 
     private fun bind(view: TextView, position: Int) {
         if (position < offset) {
-            view.text = hint
+            view.wording = hint
             view.setTextColor(Color.GRAY)
         } else {
-            view.text = currentValues[position - offset].second
+            view.wording = currentValues[position - offset].second
             view.setTextColor(Color.BLACK)
         }
     }

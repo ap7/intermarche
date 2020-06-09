@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getViewModel
@@ -232,7 +233,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         alertDialogBuilder.setNegativeButton(getString(R.string.close_dialog)) { dialog, which ->
             dialog.dismiss()
         }
-        dialogView.message.text = getString(R.string.marketplace_state_guide).toHtmlSpanned()
+        dialogView.message.wording = getString(R.string.marketplace_state_guide).toHtmlSpanned()
         alertDialogBuilder.setCancelable(true)
         alertDialogBuilder.show()
     }

@@ -109,5 +109,5 @@ private class BackgroundTarget(private val view: View) : SimpleTarget<Drawable>(
 
 @BindingAdapter("html_spanned_text")
 fun setHtmlSpannedText(textView: TextView, htmlSpannedText : String){
-    textView.text = htmlSpannedText.toHtmlSpanned()
+    textView.wording = htmlSpannedText.toHtmlSpanned()
 }

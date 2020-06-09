@@ -8,6 +8,7 @@ import com.intermarche.moninter.core.postCodeCity
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.store.formatStoreAccessModeIcon
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.unsafeLazy
 import java.util.LinkedList
@@ -25,9 +26,9 @@ class StoreInfoViewManager(private val view: View) {
 
     fun bindStore(store: Store) {
 
-        storeName.text = store.fullStoreName
-        storeAddress.text = store.longAddress
-        storeCity.text = store.postCodeCity
+        storeName.wording = store.fullStoreName
+        storeAddress.wording = store.longAddress
+        storeCity.wording = store.postCodeCity
         accessModeViews = LinkedList(mutableListOf(storeAccessMode1.apply { hide() },
                                                    storeAccessMode2.apply { hide() },
                                                    storeAccessMode3.apply { hide() }))

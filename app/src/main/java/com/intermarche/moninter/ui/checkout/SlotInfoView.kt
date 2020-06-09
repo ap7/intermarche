@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
@@ -30,7 +31,7 @@ class SlotInfoView(val view: View, accessMode: AccessMode, timeSlot: TimeSlot, v
             findViewById<TextView>(R.id.delivery_access_mode_title).text = accessMode.toLabel(AndroidResources(view.context))
             view.findViewById<ImageView>(R.id.delivery_access_mode_icon).setImageResource(accessMode.toImageRes())
         }
-        pickedSlotView.text = pickedSlotView.context.getString(R.string.checkout_recap_slots_picked_slot,
+        pickedSlotView.wording = pickedSlotView.context.getString(R.string.checkout_recap_slots_picked_slot,
                                                                timeSlot.start.formatDay(),
                                                                timeSlot.formattedSlot)
         managePartnerSection()

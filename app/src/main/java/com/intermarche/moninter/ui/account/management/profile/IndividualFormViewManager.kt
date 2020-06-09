@@ -5,11 +5,7 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-import com.intermarche.moninter.utils.DateFormatter
-import com.intermarche.moninter.utils.applyWithoutHintAnimation
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.hideKeyboard
-import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.*
 import org.threeten.bp.LocalDate
 import java.util.Locale
 
@@ -26,7 +22,7 @@ class IndividualFormViewManager(view: View,
     private val birthDateView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_birthdate)
 
     init {
-        birthDateView.applyWithoutHintAnimation { text = form.birthDate?.let { DateFormatter.format(it) } }
+        birthDateView.applyWithoutHintAnimation { wording = form.birthDate?.let { DateFormatter.format(it) } }
         birthDateView.editText?.apply {
             keyListener = null
             setOnClickListener { view ->
@@ -48,7 +44,7 @@ class IndividualFormViewManager(view: View,
                             DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
                                 LocalDate.of(year, monthOfYear + 1, dayOfMonth).let { date ->
                                     form.birthDate = date
-                                    birthDateView.text = DateFormatter.format(date)
+                                    birthDateView.wording = DateFormatter.format(date)
                                 }
                             })
     }

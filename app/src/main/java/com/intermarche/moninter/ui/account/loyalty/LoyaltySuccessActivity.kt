@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ACTIVATION_PAGE_TITLE
 import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ACTIVATION_TITLE
 import com.intermarche.moninter.ui.LOYALTY_SUCCESS_CARD_ATTACH_MESSAGE
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -66,9 +67,9 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
                 if (!flowType.isActivationOnly) image.setImageResource(R.drawable.ic_ls_waiting_association)
             }
         }
-        title.text = titleText
-        msg.text = msgText
-        button.text = btnText
+        title.wording = titleText
+        msg.wording = msgText
+        button.wording = btnText
 
         button.setOnClickListener {
             leaveFlow()

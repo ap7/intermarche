@@ -70,8 +70,8 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         return super.onCreateOptionsMenu(menu)
     }
 
-    override fun onPrepareOptionsMenu(menu: Menu?): Boolean {
-        menu?.run {
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.run {
 
             findItem(R.id.mark_all_read)?.apply {
                 this.isVisible = viewModel.hasNotification

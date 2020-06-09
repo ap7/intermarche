@@ -83,7 +83,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     private fun initViews() {
         modifyEmailButton.setOnClickListener { submitEmailChange() }
         emailLayout.apply {
-            text = viewModel.email
+            wording = viewModel.email
             validator = Field.EmailField::validate
             textChangeListener = { viewModel.newEmail = it }
         }
@@ -120,7 +120,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
 
     private fun submitEmailChange() {
         if (emailLayout.validate()) {
-            if (emailLayout.text == viewModel.email) {
+            if (emailLayout.wording == viewModel.email) {
                 emailLayout.isErrorEnabled = true
                 emailLayout.error = getString(R.string.account_credentials_error_same_email)
             } else {
@@ -186,9 +186,9 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     }
 
     private fun clearPasswordInputs() {
-        newPasswordLayout.text = ""
+        newPasswordLayout.wording = ""
         newPasswordLayout.clearFocus()
-        currentPasswordLayout.text = ""
+        currentPasswordLayout.wording = ""
         currentPasswordLayout.clearFocus()
     }
 }

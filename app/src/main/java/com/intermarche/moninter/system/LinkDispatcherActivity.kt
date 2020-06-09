@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.injector
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import timber.log.Timber
@@ -33,7 +34,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         viewModel.deepLink = intent.data
-        splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
+        splash_app_version_text.wording = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         prepareApplicationData(appAvailableAction = ::onAppVersionChecked)
 
     }

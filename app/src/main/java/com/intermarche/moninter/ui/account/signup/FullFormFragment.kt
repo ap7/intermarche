@@ -28,12 +28,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.SnackbarType
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.findView
-import com.intermarche.moninter.utils.text
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -152,25 +147,25 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
         }
 
         lastNameInput.apply {
-            text = form.lastName
+            wording = form.lastName
             validator = Field.LastNameField::validate
             textChangeListener = form::lastName::set
         }
 
         firstNameInput.apply {
-            text = form.firstName
+            wording = form.firstName
             validator = Field.FirstNameField::validate
             textChangeListener = form::firstName::set
         }
 
         emailInput.apply {
-            text = form.email
+            wording = form.email
             validator = Field.EmailField::validate
             textChangeListener = form::email::set
         }
 
         phoneInput.apply {
-            text = form.phone
+            wording = form.phone
             textChangeListener = {
                 form.phone = it
                 optinSms.validate(checkIfEmpty = false)
@@ -178,24 +173,24 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             validator = { value, required -> Field.PhoneField(ANY, { form.country }).validate(value, required) }
         }
         buildingInput.apply {
-            text = form.building
+            wording = form.building
             textChangeListener = form::building::set
             validator = Field.BuildingField::validate
         }
         sublocalityInput.apply {
-            text = form.sublocality
+            wording = form.sublocality
             textChangeListener = form::sublocality::set
             validator = Field.SublocalityField::validate
         }
 
         postCodeInput.apply {
-            text = form.postCode
+            wording = form.postCode
             textChangeListener = form::postCode::set
             validator = { value, required -> Field.PostCodeField({ form.country }).validate(value, required) }
         }
 
         cityInput.apply {
-            text = form.city
+            wording = form.city
             textChangeListener = form::city::set
             validator = Field.CityField::validate
         }
@@ -246,8 +241,8 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     override fun onAddressResolved(address: Address) {
         form.postCode = address.postalCode ?: ""
         form.city = address.locality ?: ""
-        cityInput.text = form.city
-        postCodeInput.text = form.postCode
+        cityInput.wording = form.city
+        postCodeInput.wording = form.postCode
     }
 
     override fun updateAddressFieldInViewModel(text: String) {

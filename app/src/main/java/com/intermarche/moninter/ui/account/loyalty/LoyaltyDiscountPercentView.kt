@@ -6,6 +6,7 @@ import android.util.AttributeSet
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 
 class LoyaltyDiscountPercentView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0)
@@ -20,7 +21,7 @@ class LoyaltyDiscountPercentView @JvmOverloads constructor(context: Context, att
     var percentValue: Int = 0
         set(value) {
             field = value
-            percentValueView.text = value.toString()
+            percentValueView.wording = value.toString()
             contentDescription = resources.getString(R.string.loyalty_discount_value_content_desc, value)
         }
 

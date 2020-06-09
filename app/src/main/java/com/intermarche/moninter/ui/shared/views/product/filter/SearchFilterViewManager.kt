@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.blink
@@ -217,7 +218,7 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
         override fun bindItem(item: UiFilterGroup) {
             nameView.setText(item.name)
             badgeView.background.tint(view.context.getColorCompat(item.color))
-            selectedSummaryView.text = item.selectedFilters
+            selectedSummaryView.wording = item.selectedFilters
             view.setOnClickListener { onClick(item) }
         }
 
@@ -259,7 +260,7 @@ class FilterView(private val onFilterSelectionChange: () -> Unit, val view: View
     private val checkBox by view.bindView<CheckBox>(R.id.search_filter_checkbox)
 
     fun bindItem(item: UiFilter) {
-        nameView.text = SpannableStringBuilder()
+        nameView.wording = SpannableStringBuilder()
                 .append(item.name)
                 .append(' ')
                 .append(SpannableString(item.quantityLabel).apply {

@@ -32,6 +32,7 @@ import com.criteo.storetailsdk.view.StoFormatOptionType.VIDEO
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.data.wording.WordingRepositoryImp.Companion.RESID_PREFIX
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.system.SHOPS_PATH_PATTERN
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -43,6 +44,7 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
+import java.lang.Exception
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -304,4 +306,20 @@ fun FragmentActivity.openRedirectCriteo(stoFormatOptionValue: String, stoFormatO
 
     }
 
+}
+
+fun Context.getStringResourceId(c: CharSequence?, id: Int): String {
+    return if (c != null && !c.contains("$RESID_PREFIX")) {
+        getResourceIdName(id)
+    } else c?.toString() ?: getResourceIdName(id)
+}
+
+fun Context.getResourceIdName(id: Int): String {
+    return try {
+        // view id
+        resources.getResourceEntryName(id)
+    } catch (e: Exception) {
+        // fallback
+        "no_id"
+    }
 }

@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsA
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
@@ -131,7 +132,7 @@ class AccountConnectedFragment : BaseFragment() {
                 .observeOn(ItmSchedulers.mainThread())
                 .filter { it.isPresent }
                 .map { it.get() }
-                .subscribe({ account -> nameView.text = account.fullName }, {
+                .subscribe({ account -> nameView.wording = account.fullName }, {
                     Timber.e(it)
                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")
                 })

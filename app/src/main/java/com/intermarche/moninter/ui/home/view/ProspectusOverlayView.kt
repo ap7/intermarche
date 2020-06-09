@@ -8,6 +8,7 @@ import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.tint
 
@@ -34,6 +35,6 @@ class ProspectusOverlayView @JvmOverloads constructor(context: Context, attrs: A
     }
 
     fun updatePosition(position: String) {
-        findViewById<TextView>(R.id.prospectus_position).text = position
+        findViewById<TextView>(R.id.prospectus_position).wording = position
     }
 }

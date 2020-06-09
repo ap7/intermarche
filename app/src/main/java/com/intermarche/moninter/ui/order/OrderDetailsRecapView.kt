@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ui.shared.views.BarcodeView
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
@@ -43,30 +44,30 @@ class OrderDetailsRecapView(override val view: View,
     private val storeIcon = view.findViewById<ImageView>(R.id.order_detail_store_ic)
 
     override fun bindItem(item: UiOrderDetailsRecap) {
-        pickupDateTimeView.text = item.pickUpDateTime
+        pickupDateTimeView.wording = item.pickUpDateTime
         accessModeImageView.setImageResource(item.accessModeImageRes)
-        accessModeLabelView.text = item.accessModeLabel
+        accessModeLabelView.wording = item.accessModeLabel
         storeLabelView.apply {
             if (item.storeLabel.trim().isEmpty()) {
                 go()
                 storeAddressView.go()
                 storeIcon.go()
-            } else text = item.storeLabel
+            } else wording = item.storeLabel
         }
-        storeAddressView.text = item.storeAddress
-        paymentLabelView.text = item.paymentLabel
-        cartRecapView.text = item.cartDetails
+        storeAddressView.wording = item.storeAddress
+        paymentLabelView.wording = item.paymentLabel
+        cartRecapView.wording = item.cartDetails
         if (item.canDisplayBarcode) {
             barcodeGroup.show()
             barcodeView.code = item.orderNumber
-            codeView.text = item.orderNumber
+            codeView.wording = item.orderNumber
         } else {
             barcodeGroup.go()
         }
         statusView.apply {
             compoundDrawablesRelative[0].tint(view.context.getColorCompat(R.color.white))
             setBackgroundResource(item.statusColorRes)
-            text = item.statusLabel
+            wording = item.statusLabel
         }
         if (item.shouldShowCancellationStatus) {
             if (item.isCancelable) {

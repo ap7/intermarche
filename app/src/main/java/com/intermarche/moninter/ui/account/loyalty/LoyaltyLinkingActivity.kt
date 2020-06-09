@@ -34,14 +34,7 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.DateFormatter
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hideKeyboard
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.showLegalBirthDatePicker
-import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.LocalDate
 import timber.log.Timber
@@ -127,7 +120,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == BARCODE_REQUEST_CODE && resultCode == RESULT_OK) {
-            fidNumberInput.text = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE)
+            fidNumberInput.wording = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE)
         }
     }
 
@@ -196,7 +189,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
             viewModel.form.birthDate = LocalDate.of(year, monthOfYear + 1, dayOfMonth)
-            birthDate.text = viewModel.form.birthDate?.let { DateFormatter.format(it) }
+            birthDate.wording = viewModel.form.birthDate?.let { DateFormatter.format(it) }
         }
 
         birthDate.editText?.apply {
@@ -214,20 +207,20 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         }
 
         viewModel.form.birthDate?.let {
-            birthDate.text = DateFormatter.format(it)
-            birthDate.isEnabled = birthDate.text.isNullOrEmpty() || viewModel.flowType == LINKING(true)
+            birthDate.wording = DateFormatter.format(it)
+            birthDate.isEnabled = birthDate.wording.isNullOrEmpty() || viewModel.flowType == LINKING(true)
         }
 
         lastNameInput.apply {
-            text = viewModel.form.lastName
-            this.isEnabled = text.isNullOrEmpty()
+            wording = viewModel.form.lastName
+            this.isEnabled = wording.isNullOrEmpty()
             validator = LastNameField::validate
             textChangeListener = viewModel.form::lastName::set
         }
 
         firstNameInput.apply {
-            text = viewModel.form.firstName
-            isEnabled = text.isNullOrEmpty()
+            wording = viewModel.form.firstName
+            isEnabled = wording.isNullOrEmpty()
             validator = FirstNameField::validate
             textChangeListener = viewModel.form::firstName::set
         }

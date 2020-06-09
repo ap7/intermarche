@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.TimeSlotDividerItemDecoration
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
@@ -133,20 +134,20 @@ class TimeSlotsView(private val view: RecyclerView,
                 dayOfWeek.apply {
                     if (item.dayOfWeek.isEmpty()){
                         dayNewFormat.go()
-                        text = item.day
+                        wording = item.day
                     } else {
                         dayNewFormat.show()
-                        text = item.dayOfWeek
-                        dayNewFormat.text = "(${item.day})"
+                        wording = item.dayOfWeek
+                        dayNewFormat.wording = "(${item.day})"
                     }
                 }
-                countNewFormat.text = item.newCount.toString()
+                countNewFormat.wording = item.newCount.toString()
 
             } else {
                 newContainer.go()
                 oldContainer.show()
-                day.text = item.day
-                count.text = item.count
+                day.wording = item.day
+                count.wording = item.count
             }
         }
     }

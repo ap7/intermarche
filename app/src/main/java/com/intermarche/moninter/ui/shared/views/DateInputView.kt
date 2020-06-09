@@ -20,6 +20,7 @@ import com.intermarche.moninter.R.style
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.hideKeyboard
@@ -49,7 +50,7 @@ class DateInputView @JvmOverloads constructor(context: Context, attrs: Attribute
         set(value) {
             field = value
             if (value == null) {
-                date_text_field.text = null
+                date_text_field.wording = null
             } else {
                 date_text_field.setText(DateFormatter.format(value))
             }

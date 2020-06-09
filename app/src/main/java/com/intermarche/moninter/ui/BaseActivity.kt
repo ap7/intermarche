@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.view.Menu
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.DialogFragment
@@ -44,6 +45,7 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companio
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.utils.getStringResourceId
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -228,6 +230,17 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         tagManager.setBatchDoNotDisturbMode(false)
         LocalBroadcastManager.getInstance(this).registerReceiver(ratingBroadcastReceiver, IntentFilter(MonInterApplication.SHOW_RATING_POPUP))
         observeOnRemoteConfig()
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        if (LocalFeatureFlipping.isDisplayWordingIdEnabled()) {
+            for (i in 0 until menu.size()) {
+                val menuItem = menu.getItem(i)
+                menuItem.title = getStringResourceId(menuItem.title, menuItem.itemId)
+            }
+        }
+
+        return super.onPrepareOptionsMenu(menu)
     }
 
     private fun observeOnRemoteConfig() {

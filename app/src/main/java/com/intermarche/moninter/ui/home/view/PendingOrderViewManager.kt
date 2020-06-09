@@ -6,6 +6,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ui.home.UiPendingOrder
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
@@ -18,9 +19,9 @@ class PendingOrderViewManager(private val view: View,
     private val accessModeImageView by view.bindView<ImageView>(R.id.home_pending_order_image)
 
     fun bindOrder(uiOrder: UiPendingOrder) {
-        pickupTimeView.text = uiOrder.pickUpDateTime
+        pickupTimeView.wording = uiOrder.pickUpDateTime
         orderStatusView.apply {
-            text = uiOrder.status
+            wording = uiOrder.status
             setBackgroundResource(uiOrder.statusColorRes)
         }
         view.setOnClickListener { onOrderClicked(uiOrder.order) }

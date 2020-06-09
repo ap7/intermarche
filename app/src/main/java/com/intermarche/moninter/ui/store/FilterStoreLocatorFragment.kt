@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.PICKUP
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 
@@ -143,19 +144,19 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
         checkBoxFuel = fuelFilterItem.findViewById(R.id.checkboxFilter)
         icnFilterFuel = fuelFilterItem.findViewById(R.id.icono_filter)
 
-        txtDrive.text = resources.getString(R.string.store_locator_drive)
+        txtDrive.wording = resources.getString(R.string.store_locator_drive)
         icnFilterDrive.setImageResource(R.drawable.ic_drive)
 
-        txtDrivePieton.text = resources.getString(R.string.store_locator_pickup)
+        txtDrivePieton.wording = resources.getString(R.string.store_locator_pickup)
         icnFilterDrivePieton.setImageResource(R.drawable.ic_pickup)
 
-        labelDelivrey.text = resources.getString(R.string.store_locator_shipping)
+        labelDelivrey.wording = resources.getString(R.string.store_locator_shipping)
         icnFilterDelivrey.setImageResource(R.drawable.ic_shipping)
 
-        labelDrive24.text = resources.getString(R.string.store_locator_drive_24)
+        labelDrive24.wording = resources.getString(R.string.store_locator_drive_24)
         icnDrive24.setImageResource(R.drawable.ic_drive_24)
 
-        txtFuel.text = resources.getString(R.string.store_locator_fuel)
+        txtFuel.wording = resources.getString(R.string.store_locator_fuel)
         icnFilterFuel.setImageResource(R.drawable.ic_service_station)
 
         checkBoxDrive.visibility = View.GONE

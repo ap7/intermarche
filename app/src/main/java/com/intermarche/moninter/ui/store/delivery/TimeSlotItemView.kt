@@ -5,6 +5,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagLinearLayout
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.go
@@ -20,15 +21,15 @@ class TimeSlotItemView(override val view: View,
         if (view is GATagLinearLayout){
             view.eventLabel=DateFormatter.formatSlotTag(item.slot.start)
         }
-        timeSlotView.text = item.label
+        timeSlotView.wording = item.label
         if (LocalFeatureFlipping.isLadEnabled()) {
             if (item.slot.minFees > 0 && !item.slot.freeShipping) {
                 item.multipleFees?.let {
                     timeSlotFeesView.show()
-                    timeSlotFeesView.text = view.context.getString(R.string.delivery_shipping_slots_from_price, item.multipleFees)
+                    timeSlotFeesView.wording = view.context.getString(R.string.delivery_shipping_slots_from_price, item.multipleFees)
                 } ?: run {
                     timeSlotFeesView.show()
-                    timeSlotFeesView.text = item.fees
+                    timeSlotFeesView.wording = item.fees
                 }
             } else {
                 timeSlotFeesView.go()
@@ -36,7 +37,7 @@ class TimeSlotItemView(override val view: View,
         } else {
             if (item.slot.fees > 0 && !item.slot.freeShipping) {
                 timeSlotFeesView.apply {
-                    text = item.fees
+                    wording = item.fees
                     show()
                 }
             } else {

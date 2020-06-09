@@ -124,7 +124,7 @@ class SearchViewModelTest {
         val priceAscList2 = listOf(mockedRandomProductFixedEan(2))
         val capDescList3 = listOf(mockedRandomProductFixedEan(3))
 
-        given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.text == "query" }, any())).willReturn(
+        given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.wording == "query" }, any())).willReturn(
                 Single.create<ProductList> { emitter ->
                     emitter.onSuccess(ProductList(totalCount = 0,
                                                   lastPageIndex = 1,
@@ -134,7 +134,7 @@ class SearchViewModelTest {
                                                   itemsByPage = 20))
                 }
         )
-        given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING }, any())).willReturn(
+        given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.wording == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING }, any())).willReturn(
                 Single.create<ProductList> { emitter ->
                     emitter.onSuccess(ProductList(totalCount = 0,
                                                   lastPageIndex = 1,
@@ -144,7 +144,7 @@ class SearchViewModelTest {
                                                   itemsByPage = 20))
                 }
         )
-        given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING }, any())).willReturn(
+        given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.wording == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING }, any())).willReturn(
                 Single.create<ProductList> { emitter ->
                     emitter.onSuccess(ProductList(totalCount = 0,
                                                   lastPageIndex = 1,
@@ -394,9 +394,9 @@ class SearchViewModelTest {
                 .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product) }
 
         inOrder(productSearchRepository) {
-            verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.text == "query" }, any())
-            verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 2 && it.text == "query" }, any())
-            verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.text == "other" }, any())
+            verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.wording == "query" }, any())
+            verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 2 && it.wording == "query" }, any())
+            verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.wording == "other" }, any())
             verifyNoMoreInteractions()
         }
         verify(errorReporter, never()).reportError(any())
@@ -459,7 +459,7 @@ class SearchViewModelTest {
                 .assertNoErrors()
                 .assertValueCount(2)
 
-        verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.text == "query" && it.filters == listOf(filterData.domain.filter11) }, any())
+        verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.wording == "query" && it.filters == listOf(filterData.domain.filter11) }, any())
 
     }
 

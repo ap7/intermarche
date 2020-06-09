@@ -31,15 +31,9 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.text
-import com.intermarche.moninter.utils.unsafeLazy
 import javax.inject.Inject
 
 
@@ -156,7 +150,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         adressInput.apply {
-            text = viewModel.form.address
+            wording = viewModel.form.address
             textChangeListener = viewModel.form::address::set
             validator = AddressField::validate
         }
@@ -167,19 +161,19 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         lastNameInput.apply {
-            text = viewModel.form.lastName
+            wording = viewModel.form.lastName
             validator = LastNameField::validate
             textChangeListener = viewModel.form::lastName::set
         }
 
         firstNameInput.apply {
-            text = viewModel.form.firstName
+            wording = viewModel.form.firstName
             validator = FirstNameField::validate
             textChangeListener = viewModel.form::firstName::set
         }
 
         emailInput.apply {
-            text = if (viewModel.newEmail != null) {
+            wording = if (viewModel.newEmail != null) {
                 isEnabled = false
                 viewModel.newEmail
             } else {
@@ -191,7 +185,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         phoneInput.apply {
-            text = viewModel.form.phone
+            wording = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it
                 optinSms.validate()
@@ -200,24 +194,24 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         buildingInput.apply {
-            text = viewModel.form.building
+            wording = viewModel.form.building
             textChangeListener = viewModel.form::building::set
             validator = BuildingField::validate
         }
         sublocalityInput.apply {
-            text = viewModel.form.sublocality
+            wording = viewModel.form.sublocality
             textChangeListener = viewModel.form::sublocality::set
             validator = SublocalityField::validate
         }
 
         postCodeInput.apply {
-            text = viewModel.form.postCode
+            wording = viewModel.form.postCode
             textChangeListener = viewModel.form::postCode::set
             validator = { value, required -> Field.PostCodeField({ viewModel.form.country }).validate(value, required) }
         }
 
         cityInput.apply {
-            text = viewModel.form.city
+            wording = viewModel.form.city
             textChangeListener = viewModel.form::city::set
             validator = CityField::validate
         }
@@ -227,7 +221,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         tosAgeTextView.go()
         tosLayout.show()
         tosTextView.apply {
-            text = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
+            wording = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
             movementMethod = LinkMovementMethod.getInstance()
         }
 

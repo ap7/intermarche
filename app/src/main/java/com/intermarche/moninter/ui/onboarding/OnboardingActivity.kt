@@ -13,6 +13,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_O
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_THREE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_TWO
 import com.intermarche.moninter.ui.PagerViewBaseActivity
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
@@ -61,7 +62,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
                     if (isLastElement(position)) {
                         skipButton.hide(true)
                         actionButton.apply {
-                            text = getString(R.string.onboarding_cta_done)
+                            wording = getString(R.string.onboarding_cta_done)
                             setOnClickListener {
                                 finish()
                             }
@@ -69,7 +70,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
                     } else {
                         skipButton.show(true)
                         actionButton.apply {
-                            text = getString(R.string.onboarding_cta_next)
+                            wording = getString(R.string.onboarding_cta_next)
                             setOnClickListener {
                                 pagerView?.let {
                                     it.currentItem++

@@ -10,6 +10,7 @@ import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -73,7 +74,7 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
             }
         }
 
-        help_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
+        help_version_text.wording = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
     }
 
     override fun onResume() {

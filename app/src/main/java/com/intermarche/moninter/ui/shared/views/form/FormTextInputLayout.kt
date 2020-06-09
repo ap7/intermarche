@@ -9,8 +9,8 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.form.Field.RequiredField
 import com.intermarche.moninter.utils.Either
-import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.use
+import com.intermarche.moninter.utils.wording
 
 
 class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextInputLayout(context, attrs), FormInputValidator {
@@ -40,7 +40,7 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
     }
 
     override fun validate(checkIfEmpty: Boolean): Boolean {
-        return (!checkIfEmpty && isEmpty()) || validator.invoke(text!!, isRequired).let { result ->
+        return (!checkIfEmpty && isEmpty()) || validator.invoke(wording!!, isRequired).let { result ->
             error = if (result.value == true) null else context.getString(result.message)
             result.value
         }
@@ -70,6 +70,6 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
     }
 
     override fun isEmpty(): Boolean {
-        return text!!.isBlank()
+        return wording!!.isBlank()
     }
 }

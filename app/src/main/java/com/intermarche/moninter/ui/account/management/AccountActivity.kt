@@ -20,6 +20,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.account_activity.*
@@ -99,7 +100,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                 toolbar_notification_count.go()
             } else {
                 toolbar_notification_count.show()
-                toolbar_notification_count.text = unreadNotificationCount.toString()
+                toolbar_notification_count.wording = unreadNotificationCount.toString()
             }
             toolbar_notification.setOnClickListener {
                 goTo(Intent(this@AccountActivity, NotificationCenterActivity::class.java))

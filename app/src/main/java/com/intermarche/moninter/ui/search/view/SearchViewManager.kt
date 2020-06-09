@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManag
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
@@ -111,7 +112,7 @@ class SearchViewManager(rootView: View,
         searchTerms = currentTerms
         completionLayout.go()
         searchView.clearFocus()
-        searchTermsView.text = "\"$currentTerms\""
+        searchTermsView.wording = "\"$currentTerms\""
         searchView.go()
         searchTermsView.show()
         shoppingCartView.show()

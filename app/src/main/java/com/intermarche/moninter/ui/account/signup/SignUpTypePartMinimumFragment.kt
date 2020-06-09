@@ -32,7 +32,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.wording
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -109,7 +109,7 @@ class SignUpTypePartMinimumFragment : Fragment() {
 
         phoneInput.apply {
             validator = { value, required -> PhoneField(ANY, { france }).validate(value, required) }
-            text = viewModel.form.phone
+            wording = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it
                 optinSms.validate(checkIfEmpty = false)
@@ -117,12 +117,12 @@ class SignUpTypePartMinimumFragment : Fragment() {
         }
         lastNameInput.apply {
             validator = LastNameField::validate
-            text = viewModel.form.lastName
+            wording = viewModel.form.lastName
             textChangeListener = viewModel.form::lastName::set
         }
         firstNameInput.apply {
             validator = FirstNameField::validate
-            text = viewModel.form.firstName
+            wording = viewModel.form.firstName
             textChangeListener = viewModel.form::firstName::set
         }
 

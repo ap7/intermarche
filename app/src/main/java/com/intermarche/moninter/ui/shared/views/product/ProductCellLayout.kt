@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.bindView
@@ -66,7 +67,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
         (tag as CellProductModel).apply {
-            quantityTextView.text = quantityLabel
+            quantityTextView.wording = quantityLabel
         }
         when {
             new > old && old == 0 -> {
@@ -87,14 +88,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         model.apply {
             if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
                 marketPlaceSeller?.let {
-                    marketPlaceSellerView.text = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
+                    marketPlaceSellerView.wording = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
                     marketPlaceSellerView.show()
                 } ?: run {
                     marketPlaceSellerView.hide()
 
                 }
                 marketPlaceDelivery?.let {
-                    marketPlaceDeliveryView.text = it
+                    marketPlaceDeliveryView.wording = it
                     marketPlaceDeliveryView.show()
                 } ?: run {
                     marketPlaceDeliveryView.hide()
@@ -105,23 +106,23 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
             tag = this
             this@ProductCellLayout.quantity = quantity
-            descriptionTextView.text = description
-            conditioningTextView.text = product.conditioning
-            priceTextView.text = price
+            descriptionTextView.wording = description
+            conditioningTextView.wording = product.conditioning
+            priceTextView.wording = price
             if (pricePerUnit != null) {
-                volumePriceTextView.text = pricePerUnit
+                volumePriceTextView.wording = pricePerUnit
             } else {
                 volumePriceTextView.go()
             }
             product.toVolumeLabel()?.let {
                 volumeTextView.apply {
-                    text = it
+                    wording = it
                     show()
                 }
             } ?: volumeTextView.go()
             productOriginTextView.apply {
                 productOrigin?.let {
-                    text = it.toOriginFormat(this.context)
+                    wording = it.toOriginFormat(this.context)
                     show()
                 } ?: go()
             }
@@ -135,7 +136,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
             originPriceTextView.apply {
                 priceOrigin?.let {
-                    text = it
+                    wording = it
                     show()
                 } ?: go()
             }
@@ -202,11 +203,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 show()
             }
             importantPictoPointNbr.apply {
-                text = it.points
+                wording = it.points
                 if (it.points == null) go() else show()
             }
             importantPictoLabel.apply {
-                text = it.label
+                wording = it.label
                 if (it.label == null) go() else show()
             }
             importantPictoForAnimations.apply {
@@ -252,7 +253,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
         } else {
             unavailableProductTextView.visibility = VISIBLE
-            unavailableProductTextView.text = context.getString(R.string.search_product_unavailable)
+            unavailableProductTextView.wording = context.getString(R.string.search_product_unavailable)
             priceTextView.visibility = View.GONE
             this@ProductCellLayout.isEnabled = false
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_light))

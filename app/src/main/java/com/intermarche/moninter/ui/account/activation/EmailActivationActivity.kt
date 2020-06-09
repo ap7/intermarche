@@ -20,6 +20,7 @@ import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.OtherErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.SecondStep
 import com.intermarche.moninter.ui.splash.view.SignInDialog
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
@@ -66,7 +67,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
                 setTitle(R.string.email_activation_activity_lablel_step_1)
                 image.setImageResource(R.drawable.img_mail_step_1)
                 header.setText(R.string.signup_success_header)
-                body.text = if (isLsFLowWithCreation) WordingServiceImp.getStringByName(LOYALTY_SUCCESS_ACCOUNT_CREATION_CARD_ATTACH_MESSAGE).format(email).toHtmlSpanned() else getString(R.string.signup_success_body, email).toHtmlSpanned()
+                body.wording = if (isLsFLowWithCreation) WordingServiceImp.getStringByName(LOYALTY_SUCCESS_ACCOUNT_CREATION_CARD_ATTACH_MESSAGE).format(email).toHtmlSpanned() else getString(R.string.signup_success_body, email).toHtmlSpanned()
                 principal_action.eventName = null
                 principal_action.eventLabel = null
                 with(principal_action) {
@@ -96,8 +97,8 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
             is OtherErrorCase -> {
                 image.setImageResource(R.drawable.img_error_email)
                 setTitle(R.string.email_activation_activity_lablel_error)
-                header.text = getString(R.string.email_activation_error_header)
-                body.text = getString(R.string.email_activation_error_body)
+                header.wording = getString(R.string.email_activation_error_header)
+                body.wording = getString(R.string.email_activation_error_body)
                 principal_action.eventName = getString(string.interaction_create_account_activate)
                 principal_action.eventLabel = getString(string.event_label_succes)
                 with(principal_action) {
@@ -197,7 +198,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
         setTitle(R.string.email_activation_activity_lablel_step_2)
         image.setImageResource(R.drawable.img_mail_step_2)
         header.setText(R.string.email_activation_header_sucess)
-        body.text = getString(R.string.email_activation_body_sucess)
+        body.wording = getString(R.string.email_activation_body_sucess)
         with(principal_action) {
             setText(R.string.email_acitvation_siginup)
             setOnClickListener(connectAction)
@@ -209,7 +210,7 @@ class EmailActivationActivity : BaseActivity(R.layout.email_activation_activity)
             if (it.hasExtra(EMAIL_EXTRAT)) {
                 email = it.getStringExtra(EMAIL_EXTRAT)
                 isLsFLowWithCreation = it.getBooleanExtra(IS_LS_FLOW_KEY, false)
-                body.text = getString(R.string.signup_success_body, email)
+                body.wording = getString(R.string.signup_success_body, email)
                 EmailActivationManager.isUserHasValidateFormActivation = true
                 step = FirstStep
             } else {

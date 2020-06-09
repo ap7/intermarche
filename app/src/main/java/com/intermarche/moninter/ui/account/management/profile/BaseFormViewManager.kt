@@ -11,7 +11,7 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.applyWithoutHintAnimation
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.wording
 
 abstract class BaseFormViewManager(view: View,
                                    private val form: AccountProfileViewModel.FormModel,
@@ -37,7 +37,7 @@ abstract class BaseFormViewManager(view: View,
 
         firstNameView.applyWithoutHintAnimation {
             validator = Field.FirstNameField::validate
-            text = form.firstName
+            wording = form.firstName
             textChangeListener = { text ->
                 form.firstName = text
                 showSubmitButton()
@@ -46,7 +46,7 @@ abstract class BaseFormViewManager(view: View,
 
         lastNameView.applyWithoutHintAnimation {
             validator = Field.LastNameField::validate
-            text = form.lastName
+            wording = form.lastName
             textChangeListener = { text ->
                 form.lastName = text
                 showSubmitButton()
@@ -60,7 +60,7 @@ abstract class BaseFormViewManager(view: View,
                                      phonesValidation,
                                      R.string.account_profile_error_field_phones).validate(value, required)
             }
-            text = form.phone
+            wording = form.phone
             textChangeListener = {
                 form.phone = it
                 cellPhoneView.validate(checkIfEmpty = true)
@@ -78,7 +78,7 @@ abstract class BaseFormViewManager(view: View,
                                      phonesValidation,
                                      R.string.account_profile_error_field_phones).validate(value, required)
             }
-            text = form.cellPhone
+            wording = form.cellPhone
             textChangeListener = {
                 form.cellPhone = it
                 phoneView.validate(checkIfEmpty = true)

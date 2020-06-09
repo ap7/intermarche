@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -65,11 +66,11 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
         }
 
     fun bind(resultsCount: Int) {
-        nbResultsTextView.text = context.resources.getQuantityString(R.plurals.store_locator_list_header_nb_results, resultsCount, resultsCount)
+        nbResultsTextView.wording = context.resources.getQuantityString(R.plurals.store_locator_list_header_nb_results, resultsCount, resultsCount)
         if (resultsCount >= 1) {
             filterTextView.apply {
                 visibility = View.VISIBLE
-                text = context.resources.getQuantityString(R.plurals.store_locator_filters_nb, 1)
+                wording = context.resources.getQuantityString(R.plurals.store_locator_filters_nb, 1)
                 setOnClickListener { onFilterClickListener?.onFilterClick() }
             }
         }
@@ -78,7 +79,7 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
             numberFilterTextView.visibility = View.INVISIBLE
         } else {
             numberFilterTextView.visibility = View.VISIBLE
-            numberFilterTextView.text = nbrSelectedFilter.toString()
+            numberFilterTextView.wording = nbrSelectedFilter.toString()
         }
     }
 

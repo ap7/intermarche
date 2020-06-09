@@ -52,10 +52,7 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
-import com.jcminarro.philology.Philology
-import com.jcminarro.philology.PhilologyInterceptor
-import com.jcminarro.philology.PhilologyRepository
-import com.jcminarro.philology.PhilologyRepositoryFactory
+import com.jcminarro.philology.*
 import io.didomi.sdk.Didomi
 import io.didomi.sdk.events.ConsentChangedEvent
 import io.didomi.sdk.events.EventListener
@@ -90,7 +87,6 @@ class MonInterApplication : BuildTypeApplication() {
         initBatch()
         WordingServiceImp.init(injector)
 
-
         Places.initialize(this, BuildConfig.GOOGLE_PLACES_KEY)
         placesClient = Places.createClient(this)
         AndroidThreeTen.init(this)
@@ -106,11 +102,11 @@ class MonInterApplication : BuildTypeApplication() {
         } catch (e: Exception) {
             Timber.e(e.toString())
         }
+
         Philology.init(object : PhilologyRepositoryFactory {
             override fun getPhilologyRepository(locale: Locale): PhilologyRepository? {
                 return PhilologyRepositoryImp
             }
-
         })
 
         ViewPump.init(ViewPump.builder().addInterceptor(PhilologyInterceptor).build())
@@ -118,11 +114,12 @@ class MonInterApplication : BuildTypeApplication() {
     }
 
     object PhilologyRepositoryImp : PhilologyRepository {
+
         override fun getText(key: String): CharSequence? {
+            if (key == "config_inputEventCompatProcessorOverrideClassName") return null // fix for Android 10
             val remoteWording = WordingServiceImp.getStringByName(key)
             return if (remoteWording.isEmpty()) null else remoteWording
         }
-
     }
 
     fun initApp() {

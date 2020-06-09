@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
@@ -28,16 +29,16 @@ class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = fa
 
     override fun bindItem(item: UiReadOnlyProduct) {
         item.apply {
-            descriptionView.text = description
-            conditioningView.text = conditioning
-            quantityView.text = quantityLabel
+            descriptionView.wording = description
+            conditioningView.wording = conditioning
+            quantityView.wording = quantityLabel
             imageView.apply { loadUrl(imageUrl) }
-            productPriceView.text = productPrice
-            totalPriceView.text = totalPriceLabel
-            totalInitialPriceView.text = totalInitialPriceLabel
+            productPriceView.wording = productPrice
+            totalPriceView.wording = totalPriceLabel
+            totalInitialPriceView.wording = totalInitialPriceLabel
 
             volumeView.apply {
-                text = volume
+                wording = volume
                 if (volume == null) go() else show()
             }
 
@@ -59,7 +60,7 @@ class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = fa
 
             productOriginView.apply {
                 product?.productOrigin?.let {
-                    text = it.toOriginFormat(this.context)
+                    wording = it.toOriginFormat(this.context)
                     show()
                 } ?: go()
             }

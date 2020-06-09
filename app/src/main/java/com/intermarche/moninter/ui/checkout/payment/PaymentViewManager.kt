@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.ui.checkout.UiPaymentOption
 import com.intermarche.moninter.ui.checkout.UiPaymentSummary
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
@@ -125,7 +126,7 @@ class PaymentViewManager(val view: View,
     }
 
     private fun updatePaymentInfoDescription() {
-        paymentTypeDesc.text = when (selectedPaymentType) {
+        paymentTypeDesc.wording = when (selectedPaymentType) {
             PaymentOption.Type.ONLINE -> view.resources.getString(R.string.payment_type_desc_online).toHtmlSpanned()
             PaymentOption.Type.TERMINAL -> view.resources.getString(R.string.payment_type_desc_terminal).toHtmlSpanned()
             PaymentOption.Type.PICKUP -> view.resources.getString(R.string.payment_type_desc_pickup).toHtmlSpanned()
@@ -134,7 +135,7 @@ class PaymentViewManager(val view: View,
         }
 
         if (selectedPaymentType != null && selectedPaymentType != PaymentOption.Type.ONLINE) {
-            paymentMethodDesc.text = when {
+            paymentMethodDesc.wording = when {
                 selectedPaymentMethods.containsAll(listOf(PaymentOption.Method.CARD, PaymentOption.Method.CHECK)) -> view.resources.getString(R.string.payment_method_desc_payment_card_check).toHtmlSpanned()
                 selectedPaymentMethods.contains(PaymentOption.Method.CARD) -> view.resources.getString(R.string.payment_method_desc_payment_card).toHtmlSpanned()
                 selectedPaymentMethods.contains(PaymentOption.Method.CHECK) -> view.resources.getString(R.string.payment_method_desc_check).toHtmlSpanned()

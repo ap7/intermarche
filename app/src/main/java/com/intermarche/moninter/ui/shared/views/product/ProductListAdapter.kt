@@ -26,6 +26,7 @@ import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
@@ -114,7 +115,7 @@ class ProductListAdapter(private val context: Context,
                                 holder.countDownTimer = bindFlashSale(hide =
                                                                       {
                                                                           flashSaleContainer.go()
-                                                                          flashSaleContainer.flash_sale_number.text = ""
+                                                                          flashSaleContainer.flash_sale_number.wording = ""
                                                                       },
                                                                       onFinished = {
                                                                           models.removeAt(getItemPosition(position))
@@ -125,16 +126,16 @@ class ProductListAdapter(private val context: Context,
                                                                       flashSale = it,
                                                                       show = {
                                                                           flashSaleContainer.show(true)
-                                                                          flashSaleContainer.flash_sale_number.text = resources?.getString(R.string.flash_sale_stock, model.product.stock)
+                                                                          flashSaleContainer.flash_sale_number.wording = resources?.getString(R.string.flash_sale_stock, model.product.stock)
                                                                                   ?: ""
                                                                       },
                                                                       exprationDate = benefit.expirationDate,
                                                                       update = { remainingTime, needDay ->
                                                                           if (needDay) {
-                                                                              flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                              flashSaleContainer.flash_sale_chronometer.wording = resources?.getString(R.string.flash_chrono_withDay, remainingTime[DAYS], remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
                                                                                       ?: ""
                                                                           } else {
-                                                                              flashSaleContainer.flash_sale_chronometer.text = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
+                                                                              flashSaleContainer.flash_sale_chronometer.wording = resources?.getString(R.string.flash_chrono_withoutDay, remainingTime[HOURS], remainingTime[MINUTES], remainingTime[SECONDS])
                                                                                       ?: ""
                                                                           }
 
@@ -344,7 +345,7 @@ class ProductListAdapter(private val context: Context,
                             view.show()
                             val stoButtonContentModel = filteredList[index]
                             stoButtonContentModel.stoButtonContent.position = index
-                            view.text = stoButtonContentModel.stoButtonContent.buttonName
+                            view.wording = stoButtonContentModel.stoButtonContent.buttonName
                             if (currentPostionButterFlyModel == -1) {
                                 currentStoButtonContentModel = stoButtonContentModel
                                 currentPostionButterFlyModel = 0

@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -55,8 +56,8 @@ class LoyaltyAuthenticationLegacyActivity : NavigableActivity(R.layout.loyalty_a
 
     private fun initViews() {
         signUpImage.setImageDrawable(getDrawable(R.drawable.img_loyalty))
-        signUpDescText.text = getString(R.string.loyalty_signup_desc)
-        signInDescText.text = getString(R.string.loyalty_signin_desc)
+        signUpDescText.wording = getString(R.string.loyalty_signup_desc)
+        signInDescText.wording = getString(R.string.loyalty_signin_desc)
         singInButton.setOnClickListener {
             launchSignInFragment()
         }

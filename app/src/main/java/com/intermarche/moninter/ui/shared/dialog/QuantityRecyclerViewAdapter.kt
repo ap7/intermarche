@@ -11,6 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.getColorCompat
@@ -58,7 +59,7 @@ class QuantityRecyclerViewAdapter(private val context: Context,
                     if (item.benefit == null) {
                         hide()
                     } else {
-                        text = item.benefit.text
+                        wording = item.benefit.text
                         show()
                     }
                 }
@@ -68,7 +69,7 @@ class QuantityRecyclerViewAdapter(private val context: Context,
             } else {
                 itemView.isEnabled = false
                 unitView.apply {
-                    text = items[position].label
+                    wording = items[position].label
                     typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD) ?: typeface
                 }
                 discountView.hide()
@@ -82,7 +83,7 @@ class QuantityRecyclerViewAdapter(private val context: Context,
             setText(string.delete)
             setCompoundDrawablesWithIntrinsicBounds(0, 0, drawable.ic_trash_query, 0)
         } else {
-            text = item.label
+            wording = item.label
             setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)
         }
     }

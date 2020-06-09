@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
+import com.intermarche.moninter.ui.utils.databinding.wording
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.splash_screen_layout.*
@@ -40,7 +41,7 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
-        splash_app_version_text.text = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
+        splash_app_version_text.wording = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         disposables += prepareApplicationData(appAvailableAction = ::onAppVersionChecked)
         tagManager.sendAppLaunchTag()
     }

@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
@@ -112,7 +113,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         }
 
         tosTextView.apply {
-            text = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
+            wording = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
             movementMethod = LinkMovementMethod.getInstance()
         }
         seeMore.setOnClickListener {

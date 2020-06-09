@@ -30,7 +30,9 @@ import androidx.appcompat.widget.Toolbar
 import androidx.constraintlayout.widget.Group
 import androidx.databinding.BindingAdapter
 import com.google.android.material.textfield.TextInputLayout
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
 import io.reactivex.Observable
@@ -142,6 +144,14 @@ fun View.showPopupMenu(resId: Int, onMenuItemClickListener: (MenuItem) -> Unit) 
         onMenuItemClickListener(item)
         true
     }
+
+    if (LocalFeatureFlipping.isDisplayWordingIdEnabled()) {
+        for (i in 0 until popup.menu.size()) {
+            val menuItem = popup.menu.getItem(i)
+            menuItem.title = context.getStringResourceId(menuItem.title, menuItem.itemId)
+        }
+    }
+
     popup.show()
 }
 
@@ -221,10 +231,12 @@ val View.locationOnScreen: Point
 
 
 // TextView
-var TextInputLayout.text: String?
+var TextInputLayout.wording: String?
     get() = editText?.text?.toString()
     set(value) {
-        value?.let { editText?.text?.set(value) }
+        value?.let {
+            editText?.text?.set(value)
+        }
     }
 
 fun Editable.set(text: CharSequence) {
@@ -340,7 +352,7 @@ var TextView.drawableBottom: Drawable?
  * @param quantity the quantity to apply to the plurals
  */
 fun TextView.setQuantityText(@PluralsRes resId: Int, @StringRes zeroResId: Int? = null, quantity: Int, vararg args: Any) {
-    text = if (quantity == 0 && zeroResId != null) {
+    wording = if (quantity == 0 && zeroResId != null) {
         resources.getString(zeroResId, *args)
     } else {
         resources.getQuantityString(resId, quantity, *args)
@@ -348,7 +360,7 @@ fun TextView.setQuantityText(@PluralsRes resId: Int, @StringRes zeroResId: Int? 
 }
 
 fun TextView.clear() {
-    text = ""
+    wording = ""
 }
 
 

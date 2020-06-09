@@ -4,6 +4,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.setContentDescription
@@ -26,6 +27,6 @@ class ExpandableFeeViewManager(view: View) {
 
     fun bindFee(fee: UiFee) {
         feeViewManager.bindFee(fee)
-        legendView.text = fee.legend
+        legendView.wording = fee.legend
     }
 }

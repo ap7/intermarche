@@ -1,5 +1,11 @@
 package com.intermarche.moninter.ui
 
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -13,6 +19,7 @@ import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.featureflipping.Feature
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DISPLAY_WORDING_ID
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
@@ -22,10 +29,56 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.utils.inflate
+import timber.log.Timber
+import java.util.*
+import kotlin.math.sqrt
 
 
 abstract class BuildTypeActivity : AppCompatActivity() {
     var appFeatures: List<Feature> = emptyList()
+    lateinit var sensorManager: SensorManager
+    var accel = 10F
+    var currentAccel = SensorManager.GRAVITY_EARTH
+    var lastAccel = SensorManager.GRAVITY_EARTH
+    val sensorListener = object : SensorEventListener {
+        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) { }
+
+        override fun onSensorChanged(event: SensorEvent) {
+            val x = event.values[0]
+            val y = event.values[1]
+            val z = event.values[2]
+            lastAccel = currentAccel
+            currentAccel = sqrt((x*x + y*y + z*z).toDouble()).toFloat()
+            val delta = currentAccel - lastAccel
+            accel = accel * 0.9F + delta
+            if (accel > 15) {
+                Timber.d("shake! $accel $delta")
+                val isChecked = LocalFeatureFlipping.isFeatureActivated(DISPLAY_WORDING_ID)
+                LocalFeatureFlipping.updateFeature(DISPLAY_WORDING_ID, !isChecked)
+
+                // restart activity
+                finish()
+                overridePendingTransition(0, 0)
+                startActivity(intent)
+                overridePendingTransition(0, 0);
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
+    }
+
+    override fun onResume() {
+        sensorManager.registerListener(sensorListener, sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER), SensorManager.SENSOR_DELAY_NORMAL)
+        super.onResume()
+    }
+
+    override fun onPause() {
+        sensorManager.unregisterListener(sensorListener)
+        super.onPause()
+    }
 
     override fun setContentView(view: View?) {
         super.setContentView(initializeDebugDrawer(view))

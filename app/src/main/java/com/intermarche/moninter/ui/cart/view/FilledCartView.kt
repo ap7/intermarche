@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
+import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagTextView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
@@ -281,12 +282,12 @@ class SubstitutionView(override val view: View,
     override fun bindItem(item: UiSubstitution) {
         if (!item.hasASubstitutableItem) {
             updateButton.hide()
-            labelView.text = view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
+            labelView.wording = view.context.getString(R.string.shopping_cart_list_not_availble_substitution)
         } else {
             if (item.isAvailable) {
-                labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.numberOfChosenItems)
+                labelView.wording = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.numberOfChosenItems)
             } else {
-                labelView.text = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
+                labelView.wording = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
             }
             updateButton.show()
             updateButton.setOnClickListener {
@@ -318,8 +319,8 @@ class HeaderView(override val view: View, val callbacks: Callbacks?) : ViewHolde
     private val labelHeader = view.findViewById<TextView>(R.id.label_header)
     private val action = view.findViewById<GATagTextView>(R.id.action_header)
     override fun bindItem(item: Header) {
-        labelHeader.text = item.text
-        action.text = item.actionLabel
+        labelHeader.wording = item.text
+        action.wording = item.actionLabel
         action.eventLabel = item.eventLabel
         if (!item.isAvailable) {
             action.eventName = action?.context?.getString(R.string.interaction_cart_delete_all_unavailable_products)

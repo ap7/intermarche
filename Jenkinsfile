@@ -1,15 +1,19 @@
 UPLOAD_COMMAND = ""
+APK_PATH = "app/build/outputs/apk/auto/app-auto.apk"
 
 pipeline {
     agent none
     parameters {
-        choice(name: 'type', choices: ['Auto', 'Sprint', 'Release'], description: 'Type of build')
+        choice(name: 'type', choices: ['Auto', 'Sprint', 'Release', 'Test Lab RC'], description: 'Type of build')
         string(defaultValue: "", description: 'The number of the sub version (Integer) => S1, S2, RC1, RC2, ...', name: 'subversion')
     }
     options {
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '20'))
         ansiColor('xterm')
+    }
+    triggers {
+            cron('0 6 * * 1-5')
     }
     stages {
         stage('Init') {
@@ -39,9 +43,10 @@ pipeline {
                 }
                 stage('Build Auto') {
                     when {
-                        allOf {
-                            branch 'develop'
+                        branch 'develop'
+                        anyOf {
                             expression { params.type == 'Auto' }
+                            triggeredBy 'TimerTrigger'
                         }
                     }
                     steps {
@@ -56,11 +61,13 @@ pipeline {
                         anyOf {
                             branch 'release/*'
                             expression { params.type == 'Release' }
+                            expression { params.type == 'Test Lab RC' }
                         }
                     }
                     steps {
                         sh './gradlew assembleRc -P rc_number=$BUILD_NUMBER --info --stacktrace'
                         script {
+                            APK_PATH = "app/build/outputs/apk/rc/app-rc.apk"
                             UPLOAD_COMMAND = "appDistributionUploadRc"
                         }
                     }
@@ -80,8 +87,56 @@ pipeline {
                     }
                 }
                 stage('App Distribution Upload') {
+                    when {
+                        not {
+                            anyOf {
+                                triggeredBy 'TimerTrigger'
+                                branch 'release/testlab'
+                                expression { params.type == 'Test Lab RC' }
+                            }
+                        }
+                    }
                     steps {
                         sh """./gradlew ${UPLOAD_COMMAND} --stacktrace"""
+                    }
+                }
+                stage('Test Lab') {
+                    when {
+                        anyOf {
+                            allOf {
+                                branch 'develop'
+                                triggeredBy 'TimerTrigger'
+                            }
+                            allOf {
+                                branch 'release/*'
+                                expression { params.type == 'Test Lab RC' }
+                            }
+                        }
+                    }
+                    steps {
+                        sh """
+                            #!/bin/bash
+                            wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
+                            mkdir GoogleCloudSDK;
+                            tar -xvf google-cloud-sdk.tar.gz -C ./GoogleCloudSDK/;
+                            ./GoogleCloudSDK/google-cloud-sdk/install.sh -q;
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud config set project intermarche-development;
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud firebase test android run \
+                            --type robo \
+                            --app ${APK_PATH} \
+                            --device model=Nexus5,version=23,locale=fr,orientation=portrait \
+                            --device model=Nexus5X,version=24,locale=fr,orientation=portrait \
+                            --device model=Nexus6P,version=26,locale=fr,orientation=portrait \
+                            --device model=Pixel2,version=28,locale=fr,orientation=portrait \
+                            --device model=Pixel2,version=29,locale=fr,orientation=portrait \
+                            --device model=zeroflte,version=23,locale=fr,orientation=portrait \
+                            --device model=HWMHA,version=24,locale=fr,orientation=portrait \
+                            --device model=starlte,version=26,locale=fr,orientation=portrait \
+                            --device model=beyond1,version=28,locale=fr,orientation=portrait \
+                            --device model=flame,version=29,locale=fr,orientation=portrait \
+                            --timeout 2700s;
+                        """
                     }
                 }
             }

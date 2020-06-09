@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "intermarche-development",
+  "private_key_id": "e1829529608b006aeef3809f7b7a54966fbb89ed",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCfQoMnR488n7rv\njRYPx9NacKW6wfHKUAQa0q1VMSdguKJLhHpjh62NLDpHwcI08Z5UhE9FdvJgl93L\n8JvtMKRebULHaPh4HKl/CM0cYCL9HfbKNufAT62CaV/e4b3zRORBGtAEcMKPQyd6\npWUX8o8Za+Ct8boJcodMt7SrfNWSeMglV9PYmxES9SaO8uIlWDyMn8yEQ/6wK1n2\nKkWBsH9khvgM7X05jey7cArhuBZG/DEO2hICL5xFSf3PudKkAatghb8ccDLGdi8V\njvbcQs2yQYuJ8PKWz0fD3ewzsc8NOoUVMSjWEkk3hANtl7n6IsRUf87CMLr5OGQ6\n8SPptBD1AgMBAAECggEAJO9wyekRefKkkN6UdYP3S0QRV6MXv783eH4QV4/vDUI8\n141JsjAbCsDtYkt4Tj2UJg9KcDaSJ19JP/1VOFj94e1unZ9FctvY3n6szS4ppzDu\nFb9Ol74S5Eoqgx8xJcx+MHA2urTpFn8xVoMp0zg8wl1Pzh+f8QV4Bg2b7+KjiJSv\nFX5Axmee+5XB7v5KcpMqIZ5yi7w//3/R4R3IvWKzu83yoeRnJzK5MZbMENBCXpHV\nvUWb6WLc5Jx/jB1ePdoQ/LYyEMLMTbBsFJTwxBGge7WWJCQmFr/yh49ZFApVCNAg\nfT9WeDJOPEDi5zi02s1ddUtAPUKXL0F/Gc7qR86q2QKBgQDZBd356dIoLJmdEjzm\nk9VU7Wm/ZyHAaKO/6AHe1GCuZJCu+ia4tExMTiUEQMVIge0EQjdiVO4ATEX5yuUg\nCb/wmDWne3A4PZV/4ajDEH9y+/ZoWb0d9RxcKWq8uZh9xLw5HcHBDtEIs3KB6oGL\nIIsy0PqKHmdoORvo5xLio8giqQKBgQC73NovJZ1RY9MxdAzBGKCxNubJHJCFzqJY\noDM9728VU8tyTaePpy8vezn+vXmT8C6i+MiLywE0oiEHeVbNqDOkqbs/IWq+tF7p\n12KEtZH0AJ2yFHYjKd1xrEe+xSX4Mbki/E9WRP/nDs9dgiq3rGUBeGRtlKBdyhM0\nJgAZb5M3bQKBgGUcrK0xWW7KSM+7nZA4NF6bNneszzbcCd7xc12kSV83D4nWlo/b\nwOiUR/7RRplfn1Qqna88rp6I6tlUxKfGoxyvbeAYTNKHLs4kDwLC/v5NkiJQHSKF\n/q6ZxVckiX2fWaqqyIjwJEgPgzwwTCbMBM6qOvB69ebDJNPARTY+5JHxAoGAZMLF\nJ8qGAZSIPxseiCc8cTCgQjgW8B3vh5eNRGf67bZ/BXTPLcafEVmHtrFL12RYr0K+\n1fPxVpirHIYhX7ca0/PRob+7sEOwML48ci+s8/Gso0pEPwICayjbZl/5yJBq22/2\n4a+qjfSsllvtq4xEtLAtNXUlOojbGfpTzVDB5lUCgYBrbQxfyp+LNBhJkfsgpX1r\nOU328tAy9wP+f6nVEcU33Z58vWt7INXkDUEMg2iOEOCfH6DlZBcEOvSkPJfn/W4K\nMQ7DrUPI9ykvM5PJtrqQUY2pRpiAgI1Fp6Hih5avNYuCldegzC7x/78CDf1lEo9b\nToyhkjJi09/pPz0pUlkgjw==\n-----END PRIVATE KEY-----\n",
+  "client_email": "jenkins-testlab@intermarche-development.iam.gserviceaccount.com",
+  "client_id": "112639041561543407542",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/jenkins-testlab%40intermarche-development.iam.gserviceaccount.com"
+}

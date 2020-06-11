@@ -41,7 +41,6 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
      * *********************************************/
     val deliveryAddress = ObservableField<UserAddressViewModel>()
     val isLoading = ObservableBoolean(false)
-    val isShippingPartnerSelected = ObservableBoolean(false)
     val emptyState = ObservableField<EmptyStateViewModel>()
 
     /**

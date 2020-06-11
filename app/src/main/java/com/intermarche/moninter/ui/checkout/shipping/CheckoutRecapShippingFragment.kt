@@ -10,7 +10,6 @@ import androidx.databinding.DataBindingUtil
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.CheckoutRecapFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
@@ -46,12 +45,6 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         bindings.shipping = shippingViewModel
-        viewModel.deliveryServiceProviderPicked?.second?.partnerType?.let {
-            if (it != INTERNE) {
-                shippingViewModel.updateInstructionsSwitch(false)
-                shippingViewModel.isShippingPartnerSelected.set(true)
-            } else shippingViewModel.isShippingPartnerSelected.set(false)
-        } ?: shippingViewModel.isShippingPartnerSelected.set(false)
     }
 
     override fun onResume() {

@@ -29,11 +29,7 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
-import com.intermarche.moninter.data.cart.LocalShoppingCartDao
-import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
-import com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer
-import com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter
-import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
+import com.intermarche.moninter.data.cart.*
 import com.intermarche.moninter.data.featureflipping.FeatureFlippingRepositoryImp
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.MonInterDatabase
@@ -119,6 +115,7 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureTgtgRemoteEnabled
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -134,6 +131,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
+import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.sav.SavTheme
@@ -160,8 +158,6 @@ import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureTgtgRemoteEnabled
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -302,6 +298,12 @@ class DataModule {
     @Singleton
     fun provideSavThemesCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<SavTheme>> {
         return LRUPersistentCache(gson, Array<SavTheme>::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
+
+    @Provides
+    @Singleton
+    fun provideContactFormCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<ContactFormTheme>> {
+        return LRUPersistentCache(gson, Array<ContactFormTheme>::class.java, diskLruCache, TTL.expiringTomorrow())
     }
 
     @Provides
@@ -516,8 +518,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideSavRepository(savApi: SavApi, cache: Cache<Array<SavTheme>>): SavRepository {
-        return NetworkSavRepository(savApi, cache)
+    fun provideSavRepository(savApi: SavApi, cache: Cache<Array<SavTheme>>, contactFormCache: Cache<Array<ContactFormTheme>>): SavRepository {
+        return NetworkSavRepository(savApi, cache, contactFormCache)
     }
 
     @Provides

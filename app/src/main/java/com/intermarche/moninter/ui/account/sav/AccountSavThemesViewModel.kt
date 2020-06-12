@@ -80,7 +80,7 @@ class AccountSavThemesViewModel(private val savRepository: SavRepository, privat
     private fun onErrorResponse(throwable: Throwable) {
         Timber.e(throwable)
         emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = drawable.img_warning_connect, actions = listOf(
-                ActionViewModel(actionRes = string.retry, onClick = ::onResume, isPrimary = false)
+                ActionViewModel(actionRes = string.retry, onClick = ::onResume)
         )))
     }
 }

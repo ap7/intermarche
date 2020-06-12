@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isHe
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -51,6 +52,9 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
             phone.setOnClickListener { makeCall() }
             messenger.setOnClickListener {
                 openMessenger()
+            }
+            form.setOnClickListener {
+                goTo(AccountContactFormThemesActivity.createIntent(this))
             }
             post.setOnClickListener {
                 showAlertDialog {

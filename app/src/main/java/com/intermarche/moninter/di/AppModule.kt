@@ -121,6 +121,7 @@ import com.intermarche.moninter.ui.account.management.address.EditShippingAddres
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
+import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -847,4 +848,7 @@ class AppModule(private val application: Application) {
                                         notificationsManager,
                                         tagManager)
     }
+
+    @Provides
+    fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository) : AccountSavContactFormThemesViewModelFactory = AccountSavContactFormThemesViewModelFactory(savRepository)
 }

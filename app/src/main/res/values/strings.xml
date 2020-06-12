@@ -1088,6 +1088,7 @@
     <string name="account_help_call_us">Téléphone</string>
     <string name="account_help_contact_title">ou nous contacter par</string>
     <string name="account_help_message_us_legacy">Nous écrire</string>
+    <string name="account_contact_form_title">Nous écrire</string>
     <string name="account_help_message_us">Courrier</string>
     <string name="account_help_messenger">Messenger</string>
     <string name="account_help_form">Formulaire</string>

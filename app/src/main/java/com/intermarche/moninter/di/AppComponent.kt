@@ -43,6 +43,7 @@ import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneD
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.PlaceholderMarketPlaceOrdersListFragment
+import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
 import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
@@ -206,7 +207,7 @@ interface AppComponent {
     fun inject(signInDialog: SignInDialog)
     fun inject(activity: ProductImageZoomActivity)
     fun inject(wordingService: WordingService)
-
+    fun inject(accountContactFormThemesActivity: AccountContactFormThemesActivity)
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
     fun inject(queueActivity: QueueActivity)

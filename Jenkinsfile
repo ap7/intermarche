@@ -12,6 +12,9 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '20'))
         ansiColor('xterm')
     }
+	environment {
+        NEXUS_CREDENTIALS = credentials('credentials-nexus') 
+    }
     triggers {
             cron('0 6 * * 1-5')
     }

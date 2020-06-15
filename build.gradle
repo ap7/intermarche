@@ -19,6 +19,8 @@ buildscript {
         maven { url 'https://maven.fabric.io/public' }
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url "https://plugins.gradle.org/m2/" }
+		
+		
     }
 
     dependencies {
@@ -34,6 +36,7 @@ buildscript {
 }
 
 apply plugin: "io.gitlab.arturbosch.detekt"
+
 
 detekt {
     toolVersion = "$detekt_version"
@@ -103,23 +106,26 @@ ext {
 
 allprojects {
     repositories {
-        google()
-        jcenter()
-        maven { url 'https://maven.fabric.io/public' }
-        maven {
-            url "https://dl.bintray.com/atinternet/maven/"
-        }
-        maven {
-            url 'https://dl.bintray.com/datadome-org/datadome/'
-        }
+       
+        maven { 
+			url   "http://nexus.red.mousquetaires.com/repository/red-public/"
+		    credentials {
+               username = System.getenv('NEXUS_CREDENTIALS_USR')
+               password = System.getenv('NEXUS_CREDENTIALS_PSW')
+            }
+		}
+		
         flatDir {
             dirs 'libs'
         }
+		
     }
+	
+	   
 }
 
 
-task clean(type: Delete) {
+task cleanTest(type: Delete) {
     delete rootProject.buildDir
 }
 

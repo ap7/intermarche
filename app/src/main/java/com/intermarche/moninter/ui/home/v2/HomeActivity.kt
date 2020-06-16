@@ -720,6 +720,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
+            retryStoreLoad()
             retryGalleries(onSuccessListener = { homeGalleries ->
                 homeGalleries.homeGallery?.shops?.let {
                     tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)

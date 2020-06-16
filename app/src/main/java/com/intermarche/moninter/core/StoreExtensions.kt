@@ -214,6 +214,7 @@ fun Store.computeOpenTillMessage(context: Context, now: Long, withFont: Boolean 
         StoreState.OPEN -> context.getString(if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg, TimeFormatter.format(timeSlotCloseDate(state.second)))
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> context.getString(if (withFont) R.string.store_locator_cell_closed_will_open_same_day_msg_with_font else R.string.store_locator_cell_closed_will_open_same_day_msg, TimeFormatter.format(timeSlotOpenDate(state.second)))
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> context.getString(if (withFont) R.string.store_locator_cell_closed_will_open_next_days_msg_with_font else R.string.store_locator_cell_closed_will_open_next_days_msg, state.third, TimeFormatter.format(timeSlotOpenDate(state.second)))
+        StoreState.UNDEFINED -> context.getString(R.string.home_next_timeslot_error_message)
     }
 }
 
@@ -228,11 +229,11 @@ fun Store.computeState(now: Long): Triple<StoreState, TimeSlot, String> {
             else Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, it, slotWording)
         }
     }
-    ?: return Triple(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT), "")
+    ?: return Triple(StoreState.UNDEFINED, TimeSlot(LocalTime.MIDNIGHT, LocalTime.MIDNIGHT), "")
 }
 
 enum class StoreState {
-    OPEN, CLOSED_WILL_OPEN_SAME_DAY, CLOSED_WILL_OPEN_NEXT_DAYS
+    OPEN, CLOSED_WILL_OPEN_SAME_DAY, CLOSED_WILL_OPEN_NEXT_DAYS, UNDEFINED
 }
 
 fun Store.getNextExceptionalDateLabel(context: Context): String? {

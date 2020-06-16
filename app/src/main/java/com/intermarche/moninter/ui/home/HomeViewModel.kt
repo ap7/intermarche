@@ -35,12 +35,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
-import com.intermarche.moninter.domain.store.user.StorePresent
-import com.intermarche.moninter.domain.store.user.StoreStatus
-import com.intermarche.moninter.domain.store.user.StoreStatusException
-import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.domain.store.user.toStoreOrException
+import com.intermarche.moninter.domain.store.user.*
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
@@ -88,6 +83,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     private val loyaltyRetry = BehaviorSubject.create<Boolean>()
     private val pendingOrdersRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
+    private val storeRetry = PublishSubject.create<Unit>()
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
@@ -105,6 +101,10 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
     fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus(true)
+            .replayWhen(storeRetry)
+            .switchMap { (_, _) ->
+                storesManager.observeStoreStatus(true)
+            }
 
     fun observeProspectuses(): Observable<State<List<UiHomeProspectus>>> = storesManager.observeStoreStatus()
             .replayWhen(prospectusesRetry)
@@ -223,6 +223,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
     fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
     fun retryShopAnimationsLoad(): Unit = shopAnimationRetry.onNext(Unit)
+    fun retryStoreLoad(): Unit = storeRetry.onNext(Unit)
     fun retryGalleries(onSuccessListener: ((HomeGalleries) -> Unit)?, forceLoad: Boolean = true): Unit = homeGalleries.loadGalleries(onSuccessListener = onSuccessListener, forceLoad = forceLoad)
 
     var previousLuckyCartParams: Bundle? = null

@@ -6,7 +6,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingBottom="@dimen/value_16dp"
     android:paddingTop="@dimen/value_16dp"
     android:paddingEnd="@dimen/value_16dp"
     android:paddingStart="@dimen/zero">
@@ -86,6 +85,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         style="@style/AppTheme.Button.Borderless.NoPadding"
+        android:textSize="13sp"
         android:text="@string/checkout_recap_slots_partner_desc_button_text"
         android:minHeight="@dimen/zero"
         android:layout_marginTop="@dimen/value_4dp"

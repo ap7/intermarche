@@ -246,7 +246,7 @@
     <string name="delivery_shipping_fragment_subtitle">Le plus confort\u00a0!</string>
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
     <string name="delivery_shipping_slots_from_price">à partir de +%1$s</string>
-    <string name="delivery_shipping_slots_left">Créneaux restants :\u00a0</string>
+    <string name="delivery_shipping_slots_left">Créneaux restants : %1$d</string>
     <string name="today">Aujourd\'hui</string>
     <string name="tomorrow">Demain</string>
 

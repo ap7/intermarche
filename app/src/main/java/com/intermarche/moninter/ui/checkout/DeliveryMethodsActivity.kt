@@ -162,7 +162,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         val servicesProviders = slot.serviceProviders
         tagContext.updateStoreSelectedSlotDeliveryPartners(viewModel.getDeliveryServicesProvidersMetaDatas(), servicesProviders)
         if (servicesProviders.size> 1 && isLadEnabled()) {
-            goTo(DeliveryServicesProvidersActivity.createIntent(this))
+            goTo(DeliveryServicesProvidersActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
         } else {
             goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
         }
@@ -178,9 +178,10 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (resultCode == SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE) {
 
-            stepOne()
+        when(resultCode){
+            SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE -> stepOne()
+            LEAVE_FLOW_RESULT_CODE -> finish()
         }
         super.onActivityResult(requestCode, resultCode, data)
     }

@@ -53,24 +53,12 @@
 			android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular.grey"
 			tools:text="MARDI 28 SEPTEMBRE"/>
 
-		<LinearLayout
+		<TextView
+			android:id="@+id/delivery_slot_picker_slots_count_new_format"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_alignParentEnd="true"
-			android:gravity="end"
-			android:orientation="horizontal">
-
-			<TextView
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:textAppearance="@style/AppTheme.TextAppearance.Legend"
-				android:text="@string/delivery_shipping_slots_left"/>
-			<TextView
-				android:id="@+id/delivery_slot_picker_slots_count_new_format"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:textAppearance="@style/AppTheme.TextAppearance.Legend"
-				tools:text="2"/>
-		</LinearLayout>
+			android:textAppearance="@style/AppTheme.TextAppearance.Legend"
+			tools:text="2"/>
 	</RelativeLayout>
 </FrameLayout>

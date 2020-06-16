@@ -61,7 +61,7 @@ class DeliveryServicesProviderItemViewModel(val providerMetaData: ServiceProvide
     }
 
     val hasSpecialMention = (volumeFee != null && !volumeFee.isFree) || (locationFee != null && !locationFee.isFree)
-
+    val hasDescription = providerMetaData.description?.isNotEmpty() ?: false
 }
 
 class DeliveryServiceProviderHeaderViewModel(override val layout: Int = R.layout.delivery_service_provider_header_view, override val variable: Int = BR.model) : AutobindedViewModel

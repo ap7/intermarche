@@ -43,14 +43,15 @@
             <!-- STORE DESCRIPTION -->
             <TextView
                 android:id="@+id/delivery_store_header"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/value_48dp"
                 android:background="@drawable/bg_section"
+                android:layout_height="@dimen/value_48dp"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:layout_width="0dp"
                 android:text="@string/checkout_recap_store_title"
                 android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/delivery_time_slot_detail"/>
+                app:layout_constraintTop_toBottomOf="@id/delivery_time_slot_detail" />
 
 
             <ImageView

@@ -44,6 +44,5 @@
         android:layout_height="wrap_content"
         style="@style/AppTheme.Button.Borderless.NoPadding"
         android:text="@string/close_dialog"
-        android:layout_gravity="end"
-        android:layout_marginTop="@dimen/value_32dp"/>
+        android:layout_gravity="end"/>
 </LinearLayout>

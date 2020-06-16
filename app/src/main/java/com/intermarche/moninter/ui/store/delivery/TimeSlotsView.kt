@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.store.delivery.unavailableSlots
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFidOrderDateEnabled
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isLadEnabled
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
 import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.MoreInfo
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
@@ -95,7 +96,7 @@ class TimeSlotsView(private val view: RecyclerView,
                         }
                     }
                 }
-                add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context)), day.availableSlots.size, day.toDayOfWeek(AndroidResources(view.context))))
+                add(Header(day))
                 val closedRayons = day.getClosedRayons()
                 if (!closedRayons.isEmpty() && day.availableSlots.isNotEmpty()) {
                     add(ClosedRayonErrorMessage())
@@ -113,7 +114,7 @@ class TimeSlotsView(private val view: RecyclerView,
     /*       VIEWS      */
     /* ***************** */
 
-    data class Header(val day: CharSequence, val count: CharSequence, val newCount : Int, val dayOfWeek: CharSequence) : Item {
+    data class Header(val day: Day) : Item {
         override val viewType = R.id.type_delivery_slot_header
     }
 
@@ -132,22 +133,23 @@ class TimeSlotsView(private val view: RecyclerView,
                 newContainer.show()
                 oldContainer.go()
                 dayOfWeek.apply {
-                    if (item.dayOfWeek.isEmpty()){
+                    val dayOfWeek = item.day.toDayOfWeek(AndroidResources(view.context))
+                    if (dayOfWeek.isEmpty()){
                         dayNewFormat.go()
-                        wording = item.day
+                        wording = item.day.format()
                     } else {
                         dayNewFormat.show()
-                        wording = item.dayOfWeek
-                        dayNewFormat.wording = "(${item.day})"
+                        wording = dayOfWeek
+                        dayNewFormat.wording = "(${item.day.format()})"
                     }
                 }
-                countNewFormat.wording = item.newCount.toString()
+                countNewFormat.wording = item.day.toSlotsAvailableCount(AndroidResources(view.context))
 
             } else {
                 newContainer.go()
                 oldContainer.show()
-                day.wording = item.day
-                count.wording = item.count
+                day.wording = item.day.format()
+                count.wording = item.day.toSlotsAvailableCount(AndroidResources(view.context))
             }
         }
     }
@@ -176,7 +178,11 @@ class TimeSlotsView(private val view: RecyclerView,
 fun DeliveryMethod.Day.toSlotsAvailableCount(resources: AndroidResources) = when {
     unavailableSlots.size == timeSlots.size -> resources.getString(R.string.delivery_slot_picker_list_header_unavailable)
     availableSlots.isEmpty() -> resources.getString(R.string.delivery_slot_picker_list_header_full)
-    else -> resources.getString(R.string.delivery_slot_picker_list_header_count, availableSlots.size, timeSlots.size)
+    else -> if (!isLadEnabled()){
+        resources.getString(R.string.delivery_slot_picker_list_header_count, availableSlots.size, timeSlots.size)
+    } else {
+        resources.getString(R.string.delivery_shipping_slots_left, availableSlots.size)
+    }
 }
 
 fun DeliveryMethod.Day.toDayOfWeek(resources: AndroidResources) : String {

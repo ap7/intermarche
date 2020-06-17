@@ -32,52 +32,15 @@ def releaseCandidate = project.properties['rc_number'] ?: 1
 def app_scheme = "monintermarche"
 def app_host = "intermarche.com"
 
-String releaseCommitMessages
-
-
 def releaseCommits = { ->
-    if (releaseCommitMessages == null) {
-        def os = System.properties['os.name']
-
-        println "Current Operating system : $os"
-
-        if (os.toLowerCase().contains('windows')) {
-            releaseCommitMessages = ""
-        } else {
-            def currentBranch = new ByteArrayOutputStream()
-            exec {
-                commandLine 'git', 'rev-parse', '--abbrev-ref', 'HEAD'
-                standardOutput = currentBranch
-            }
-
-            def lastReleaseBranch = new ByteArrayOutputStream()
-            exec {
-                commandLine 'bash', '-c', 'git branch --remotes | grep \'origin/release/\\d.\\d.\\d\' | sort -rn | head -n 1'
-                standardOutput = lastReleaseBranch
-            }
-
-            if (lastReleaseBranch.toString().contains(currentBranch.toString())) {
-                lastReleaseBranch.reset()
-                exec {
-                    commandLine 'bash', '-c', 'git branch --remotes | grep \'origin/release/\\d.\\d.\\d\' | sort -rn | head -n 2 | awk \'{i++}i==2\''
-                    standardOutput = lastReleaseBranch
-                }
-            }
-
-            println "Current branch: ${currentBranch.toString()}"
-            println "Last release branch: ${lastReleaseBranch.toString()}"
-
-            def result = new ByteArrayOutputStream()
-            exec {
-                commandLine 'bash', '-c', "git log ${currentBranch.toString().trim()}..${lastReleaseBranch.toString().trim()} --pretty='%b' | grep -E '\\['"
-                standardOutput = result
-            }
-            releaseCommitMessages = result.toString().trim()
-        }
-        println "Release Notes :\n$releaseCommitMessages"
+    def result = new ByteArrayOutputStream()
+    exec {
+        commandLine 'bash', '-c', 'git log `git describe --tags --abbrev=0`..HEAD --grep=\'Merge pull\' --grep=\'Merged\' --pretty=\'%b\' | grep -E \'ECITM|ITMRED|PITM\' | awk \'{$1=$1};1\''
+        standardOutput = result
     }
 
-    return releaseCommitMessages
+    return result.toString().trim()
+
 }
 
 buildscript {

@@ -28,7 +28,25 @@ pipeline {
                     args '-u root'
                 }
             }
+
             stages {
+                stage('install git') {
+                    when {
+                        anyOf {
+                            branch 'develop'
+                            branch 'release/*'
+
+                        }
+                    }
+                    steps {
+                        sh 'apt-get update && apt-get install git -y -qq'
+                        withCredentials([usernamePassword(credentialsId: 'bitbucket-api-credentials', passwordVariable: 'password', usernameVariable: 'username')]) {
+                            sh """git remote set-url origin  https://$username:$password@bitbucket.org/Stime_EDC/app-android-moninter.git/"""
+                        }
+                        sh 'git fetch'
+
+                    }
+                }
                 stage('Unit Tests') {
                     steps {
                         sh './gradlew clean testDebugUnitTest --stacktrace'
@@ -146,6 +164,8 @@ pipeline {
             post {
                 always {
                     sh 'rm -rf .gradle *'
+                    sh 'rm -rf .git'
+
                 }
                 success {
                     junit testResults: 'app/build/test-results/testAutoUnitTest/TEST-*.xml', allowEmptyResults: true

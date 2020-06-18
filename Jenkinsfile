@@ -12,11 +12,12 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '20'))
         ansiColor('xterm')
     }
-	environment {
-        NEXUS_CREDENTIALS = credentials('credentials-nexus') 
+    environment {
+        NEXUS_CREDENTIALS = credentials('credentials-nexus')
+        TEAMS_WEBHOOK = "https://outlook.office.com/webhook/23c1a09a-845a-4208-887d-453f02808def@ebaeb74c-eeae-40f8-b755-10b0e2bf7528/JenkinsCI/e6bfb815f87d483bad4169f9c551afd7/c1083a02-4421-47c5-a4e3-c3d324c03713"
     }
     triggers {
-            cron('0 6 * * 1-5')
+        cron('0 6 * * 1-5')
     }
     stages {
         stage('Init') {
@@ -177,13 +178,15 @@ pipeline {
                             exclusionPattern: '**/R.class,**/R$*.class,**/*$ViewInjector*.*,**/*$ViewBinder*.*,**/BuildConfig.*,**/Manifest*.*,**/*$Lambda$*.*,**/*Module.*,**/*Dagger*.*,**/*MembersInjector*.*,**/*_Provide*Factory*.*,**/*_Factory.*,**/*$*$*.*,**/*Activity.*,**/*ActivityKt.*,**/*Activity$Companion.class,**/*View.*,**/*ViewManager.*,**/*ViewExtension.*,**/*ViewHolder.*,**/*Layout*.*,**/*Adapter*.*,**/*Intent*.*,**/*Fragment*.*,**/com/intermarche/moninter/*.class,**/com/intermarche/moninter/data/model/*.class,**/com/intermarche/moninter/data/database,**/com/intermarche/moninter/data/constants,**/com/intermarche/moninter/extensions/android,**/com/intermarche/moninter/extensions/view,**/com/intermarche/moninter/scan,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/ui,**/com/intermarche/moninter/auth,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/network/json/*.class,**/com/intermarche/moninter/network/service,**/com/intermarche/moninter/network/error,**/com/intermarche/moninter/network/exception,**/com/intermarche/moninter/util/ProductTypeConverter.class',
                             sourceExclusionPattern: '**/R.class,**/R$*.class,**/*$ViewInjector*.*,**/*$ViewBinder*.*,**/BuildConfig.*,**/Manifest*.*,**/*$Lambda$*.*,**/*Module.*,**/*Dagger*.*,**/*MembersInjector*.*,**/*_Provide*Factory*.*,**/*_Factory.*,**/*$*$*.*,**/*Activity.*,**/*ActivityKt.*,**/*Activity$Companion.class,**/*View.*,**/*ViewManager.*,**/*ViewExtension.*,**/*ViewHolder.*,**/*Layout*.*,**/*Adapter*.*,**/*Intent*.*,**/*Fragment*.*,**/com/intermarche/moninter/*.class,**/com/intermarche/moninter/data/model/*.class,**/com/intermarche/moninter/data/database,**/com/intermarche/moninter/data/constants,**/com/intermarche/moninter/extensions/android,**/com/intermarche/moninter/extensions/view,**/com/intermarche/moninter/scan,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/ui,**/com/intermarche/moninter/auth,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/network/json/*.class,**/com/intermarche/moninter/network/service,**/com/intermarche/moninter/network/error,**/com/intermarche/moninter/network/exception,**/com/intermarche/moninter/util/ProductTypeConverter.class'
                     )
-
+                    office365ConnectorSend(message: "[${env.JOB_NAME}][${env.BUILD_NUMBER}] Build succeeded... Please check the report at ${env.RUN_DISPLAY_URL}", status: "Success", color: "#00ff00", webhookUrl: env.TEAMS_WEBHOOK)
                     recordIssues enabledForFailure: true, tools: [
                             androidLintParser(pattern: 'app/build/reports/lint-results*.xml'),
                             checkStyle(pattern: 'build/reports/detekt/detekt.xml'),
                             java()]
                 }
-
+                regression {
+                    office365ConnectorSend(message: "[${env.JOB_NAME}][${env.BUILD_NUMBER}] Build has failed... Please check the report at ${env.RUN_DISPLAY_URL}", status: "Failure", color: "#ff0000", webhookUrl: env.TEAMS_WEBHOOK)
+                }
             }
         }
     }

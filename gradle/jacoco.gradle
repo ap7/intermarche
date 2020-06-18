@@ -1,14 +1,5 @@
 apply plugin: 'jacoco'
 
-if (System.getenv('NEXUS_CREDENTIALS_USR') != null) {
-    jacoco {
-        toolVersion = "0.8.1-kotlin-patch-itm-1"
-    }
-} else {
-    logger.warn('=================================================================')
-    logger.warn('!!! Nexus not configured. Fallback to standard jacoco version !!!')
-    logger.warn('=================================================================')
-}
 
 android {
     testOptions {

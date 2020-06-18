@@ -2,8 +2,6 @@
 
 
 buildscript {
-    apply from: 'gradle/itm-nexus.gradle' // Load user (or CI) config for nexus
-
     ext.kotlin_version = '1.3.61'
     ext.dynatrace_version = "7.2.4.1262"
     ext.detekt_version = "1.0.1"
@@ -19,8 +17,8 @@ buildscript {
         maven { url 'https://maven.fabric.io/public' }
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url "https://plugins.gradle.org/m2/" }
-		
-		
+
+
     }
 
     dependencies {
@@ -106,22 +104,32 @@ ext {
 
 allprojects {
     repositories {
-       
-        maven { 
+
+        maven {
 			url   "http://nexus.red.mousquetaires.com/repository/red-public/"
 		    credentials {
                username = System.getenv('NEXUS_CREDENTIALS_USR')
                password = System.getenv('NEXUS_CREDENTIALS_PSW')
             }
 		}
-		
+
+        google()
+        jcenter()
+        maven { url 'https://maven.fabric.io/public' }
+        maven {
+            url "https://dl.bintray.com/atinternet/maven/"
+        }
+        maven {
+            url 'https://dl.bintray.com/datadome-org/datadome/'
+        }
+
         flatDir {
             dirs 'libs'
         }
-		
+
     }
-	
-	   
+
+
 }
 
 

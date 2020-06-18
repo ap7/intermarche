@@ -1,6 +1,6 @@
 apply plugin: 'jacoco'
 
-if (nexusIsConfigured) {
+if (System.getenv('NEXUS_CREDENTIALS_USR') != null) {
     jacoco {
         toolVersion = "0.8.1-kotlin-patch-itm-1"
     }

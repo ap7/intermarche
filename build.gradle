@@ -93,34 +93,38 @@ ext {
     installreferer_version = '1.0'
     contentsquare_version = '3.1.0'
     lottie_version = '3.0.1'
-    google_tag_manager_version='17.0.0'
-    didomi_version='1.11.0'
-    data_dome_version='1.5.2'
+    google_tag_manager_version = '17.0.0'
+    didomi_version = '1.11.0'
+    data_dome_version = '1.5.2'
     detekt_version = "1.0.1"
-    queue_it_version="2.0.19"
-    philology_version="2.1.0"
-    viewpump_version="2.0.3"
+    queue_it_version = "2.0.19"
+    philology_version = "2.1.0"
+    viewpump_version = "2.0.3"
 }
 
 allprojects {
     repositories {
-
-        maven {
-			url   "http://nexus.red.mousquetaires.com/repository/red-public/"
-		    credentials {
-               username = System.getenv('NEXUS_CREDENTIALS_USR')
-               password = System.getenv('NEXUS_CREDENTIALS_PSW')
+        def nexusUserName = getLocalVariable('NEXUS_CREDENTIALS_USR')
+        def nexusPassWord = getLocalVariable('NEXUS_CREDENTIALS_PSW')
+        if (nexusUserName != null && nexusPassWord != null) {
+            maven {
+                url "http://nexus.red.mousquetaires.com/repository/red-public/"
+                credentials {
+                    username = nexusUserName
+                    password = nexusPassWord
+                }
             }
-		}
+        } else {
+            google()
+            jcenter()
+            maven { url 'https://maven.fabric.io/public' }
+            maven {
+                url "https://dl.bintray.com/atinternet/maven/"
+            }
+            maven {
+                url 'https://dl.bintray.com/datadome-org/datadome/'
+            }
 
-        google()
-        jcenter()
-        maven { url 'https://maven.fabric.io/public' }
-        maven {
-            url "https://dl.bintray.com/atinternet/maven/"
-        }
-        maven {
-            url 'https://dl.bintray.com/datadome-org/datadome/'
         }
 
         flatDir {
@@ -132,6 +136,21 @@ allprojects {
 
 }
 
+private String getLocalVariable(key) {
+    def env = System.getenv(key)
+    if (env == null) {
+        def properties = new Properties()
+        try {
+            properties.load(project.file("local.properties").newDataInputStream())
+        } catch (ignored) {
+            return null
+        }
+
+        return properties.getProperty(key)
+    } else {
+        return env
+    }
+}
 
 task cleanTest(type: Delete) {
     delete rootProject.buildDir

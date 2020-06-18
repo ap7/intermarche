@@ -128,6 +128,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             if (viewModel.userHasCardNumber()) {
                 showConflictLoyatyDialog()
             } else {
+                var eventLabel = getString(R.string.op_card)
                 when (val localFlowType = viewModel.flowType) {
                     is CREATION -> {
                         updateAccount()
@@ -136,6 +137,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                         updateAccount()
                     }
                     is LS_CARD_FLOW -> {
+                        eventLabel = getString(R.string.ls_card)
                         if (localFlowType.withAccountCreation) {
                             updateAccount()
                         } else {
@@ -143,6 +145,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                         }
                     }
                 }
+                tagManager.tagEvent(this, getString(R.string.interaction_loyalty_cgu_validate), eventLabel)
 
             }
         }
@@ -228,6 +231,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                             .observeOn(ItmSchedulers.mainThread())
                             .andThen(viewModel.activateLsCard(true))
                             .subscribe({
+                                           tagManager.tagEvent(this@LoyaltyTosActivity, getString(R.string.interaction_loyalty_new_card), if (isCardOperational) getString(R.string.op_card) else getString(R.string.ls_card),eventPageName = getString(R.string.screen_sscard_has_card_choice))
                                            onActivateCard(true)
                                        }, {
                                            onErrorLinkingCard(it)
@@ -236,6 +240,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
             }
             setNegativeButton(R.string.card_conflit_keep_card) { dialogInterface, _ ->
+                tagManager.tagEvent(this@LoyaltyTosActivity, getString(R.string.interaction_loyalty_new_card), if (isCardOperational) getString(R.string.op_card) else getString(R.string.ls_card))
                 if (isCardOperational) {
                     dialogInterface.dismiss()
                     leaveFlow()

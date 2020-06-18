@@ -51,4 +51,18 @@
     <string name="interaction_cancel_order">interaction_cancel_order</string>
     <string name="interaction_show_lad_partner_info_popup">interaction_show_lad_partner_info_popup</string>
     <string name="interaction_choose_partner_click">interaction_choose_partner_click</string>
-</resources>
+    <string name="interaction_start_chatbot">interaction_start_chatbot</string>
+    <string name="interaction_finish_chatbot">interaction_finish_chatbot</string>
+    <string name="interaction_chatbot_duration">interaction_chatbot_duration</string>
+    <string name="interaction_sscard_activate">activate_other_card</string>
+    <string name="interaction_loyalty_has_card_association">interaction_loyalty_has_card_association</string>
+    <string name="interaction_ss_card_activate_card">interaction_ss_card_activate_card</string>
+    <string name="interaction_loyalty_cgu_validate">interaction_loyalty_cgu_validate</string>
+    <string name="interaction_loyalty_keep_card">interaction_loyalty_keep_card</string>
+    <string name="interaction_loyalty_new_card">interaction_loyalty_new_card</string>
+    <string name="interaction_loyalty_update_pdv">interaction_loyalty_update_pdv</string>
+    <string name="interaction_loyalty_pdv_popup">interaction_loyalty_pdv_popup</string>
+    <string name="screen_sscard_has_card_choice">screen_sscard_hasCard_choice</string>
+    <string name="ls_card">carte_ls</string>
+    <string name="op_card">carrelage</string>
+ </resources>

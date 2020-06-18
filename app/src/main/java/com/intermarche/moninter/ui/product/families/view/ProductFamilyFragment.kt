@@ -263,6 +263,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     fun applyFilters(filters: List<UiFilterGroup>) {
+        sendScreenTag()
         productListViewManager.onLoading()
         viewModel.setFilters(filters)
     }
@@ -277,6 +278,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
      * *********************************************/
 
     fun applySort(sort: Sort) {
+        tagContext.updatePageSort(sort)
         productListViewManager.onLoading()
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)

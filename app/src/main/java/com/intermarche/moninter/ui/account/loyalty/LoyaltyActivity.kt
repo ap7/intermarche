@@ -208,6 +208,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                 true
             }
             R.id.loyalty_activate_new_card -> {
+                tagManager.tagEvent(this, getString(R.string.interaction_sscard_activate), eventLabel = null)
                 startActivity(LoyaltyLinkingActivity.createIntent(this))
                 true
             }
@@ -223,7 +224,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onLinkLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) = goTo(LoyaltyLinkingActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
 
-    override fun onCreateLoyalty(credentialsBundle: Bundle?, flowAccountCreation: Boolean) = goTo(LoyaltyStoreActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
+    override fun onCreateLoyalty(credentialsBundle: Bundle?, flowAccountCreation: Boolean) {
+        tagManager.tagEvent(this, getString(R.string.interaction_loyalty_has_card_association), null)
+        goTo(LoyaltyStoreActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
+    }
 
     override fun onGotoStoreSummary(store: Store) = goTo(StoreDetailActivity.createIntent(this, store, LOYALTY))
 

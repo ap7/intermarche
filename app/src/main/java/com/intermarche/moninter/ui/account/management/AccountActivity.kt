@@ -66,7 +66,9 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         if (LocalFeatureFlipping.isFeatureMessengerEnabled()) {
             messenger?.show(true)
             messenger?.setOnClickListener {
-               openMessenger()
+                tagManager.tagEvent(this, getString(R.string.interaction_start_chatbot), eventLabel = null)
+                tagManager.setStartTimeChatBot()
+                openMessenger()
             }
         }
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
@@ -75,6 +77,10 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     override fun onResume() {
         super.onResume()
+        if (tagManager.isUserInChatBot()) {
+            tagManager.tagEvent(this, getString(R.string.interaction_finish_chatbot), eventLabel = null)
+            tagManager.tagEvent(this, getString(R.string.interaction_chatbot_duration), eventLabel = tagManager.getDurationChatBot().toString())
+        }
 
         updateNotificationBell()
 

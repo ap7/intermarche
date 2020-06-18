@@ -99,13 +99,19 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
                             navigationDrawerContentView,
-                            onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) },
+                            onFiltersSelectionUpdate = {
+                                tagContext.updatePageFilter(it)
+                                tagManager.tagScreenView(this,screenName)
+                                viewManager.currentFragment?.applyFilters(it) },
                             onFilterClosed = ::onFilterClosed)
     }
 
     private val sortDrawerManager by unsafeLazy {
         SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
-            onSortChangedListener = { sort -> viewManager.currentFragment?.applySort(sort) }
+            onSortChangedListener = { sort ->
+                tagContext.updatePageSort(sort)
+                tagManager.tagScreenView(this@ShopActivity,screenName)
+                viewManager.currentFragment?.applySort(sort) }
         }
     }
 

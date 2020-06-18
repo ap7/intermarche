@@ -197,6 +197,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         navigationDrawerContentView.addView(R.layout.search_sort)
         searchViewManager.setSortOrderDrawer(SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
+                tagContext.updatePageSort(it)
+                tagManager.tagScreenView(this@SearchActivity,screenName)
                 searchViewManager.productListViewManager.shouldResetRecyclerPosition.set(true)
                 viewModel.setSort(it)
             }
@@ -204,7 +206,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         searchViewManager.setFilterDrawer(FilterDrawerManager(drawerLayout,
                                                               navigationDrawerContentView,
-                                                              onFiltersSelectionUpdate = { viewModel.setFilters(it) },
+                                                              onFiltersSelectionUpdate = {
+                                                                  tagContext.updatePageFilter(it)
+                                                                  tagManager.tagScreenView(this,screenName)
+                                                                  viewModel.setFilters(it) },
                                                               onFilterClosed = ::onFilterClosed))
 
         setUpDisplayMode(savedInstanceState)
@@ -413,6 +418,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onDestroy()
         tagContext.updateSearchKeyword(null)
         tagContext.updateSearchResult(null, null)
+        tagContext.updatePageFilter(null)
+        tagContext.updatePageSort(null)
     }
 
     override fun onBackPressed() {

@@ -91,6 +91,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
+            tagManager.tagEvent(this@LoyaltyStoreActivity, getString(R.string.interaction_loyalty_update_pdv), getString(if (viewModel.flowType is LS_CARD_FLOW) R.string.ls_card else R.string.op_card))
             setOnClickListener { goTo(StoreLocatorActivity.createIntent(this@LoyaltyStoreActivity, StoreType.LOYALTY), STORE_REQUEST_CODE) }
         }
 
@@ -126,6 +127,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     private fun showKeepOrChangeLoyaltyPdvDialog() {
         val builder = AlertDialog.Builder(this)
         builder.setView(R.layout.ls_card_loyalty_store_change_dialog_layout)
+        tagManager.tagEvent(this,getString(R.string.interaction_loyalty_pdv_popup),eventLabel = null)
         dialog = builder.show()
         dialog?.apply {
             findViewById<TextView>(R.id.ls_dialog_body).wording = getString(R.string.loyalty_store_change_dialog_body, lsStore?.fullStoreName).toHtmlSpanned()

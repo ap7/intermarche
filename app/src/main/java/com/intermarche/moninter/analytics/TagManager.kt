@@ -75,6 +75,22 @@ class TagManager(private val tagLooper: TagLooper,
         tagContext.updateUserPropertiesListener = this
     }
 
+    private var startTimeChatBot: Long? = null
+
+    fun setStartTimeChatBot() {
+        startTimeChatBot = System.currentTimeMillis()
+    }
+
+    fun isUserInChatBot(): Boolean = startTimeChatBot != null
+    fun getDurationChatBot(): Long {
+        return startTimeChatBot?.let {
+            val duration = (System.currentTimeMillis() - it) / 1000
+            startTimeChatBot = null
+            return duration
+
+        } ?: 0
+    }
+
     fun initDataLayer() {
         tagContext.getDataLayer()
     }
@@ -684,8 +700,8 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    private fun sendEventTag(appellant: String, eventLabel: String?) {
-        val eventTag = getEventTag(appellant, eventLabel)
+    private fun sendEventTag(appellant: String, eventLabel: String?, eventPageName: String? = null) {
+        val eventTag = getEventTag(appellant, eventLabel, eventPageName)
         withFireBaseAnalytics {
             eventTag?.let {
                 fireBaseTagManager.sendEventTag(it)
@@ -740,16 +756,16 @@ class TagManager(private val tagLooper: TagLooper,
 
 
     @SuppressLint("CheckResult")
-    fun tagEvent(context: Context, appellant: String, eventLabel: String?) {
+    fun tagEvent(context: Context, appellant: String, eventLabel: String?, eventPageName: String? = null) {
         if (!isPdmParsed) {
             initPDMData(context)
                     .subscribe({
-                                   sendEventTag(appellant, eventLabel)
+                                   sendEventTag(appellant, eventLabel, eventPageName)
                                }, {
                                    Timber.e(it.toString())
                                })
         } else {
-            sendEventTag(appellant, eventLabel)
+            sendEventTag(appellant, eventLabel, eventPageName)
         }
     }
 
@@ -852,7 +868,7 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    private fun getEventTag(name: String, eventLabel: String?): EventTag? {
+    private fun getEventTag(name: String, eventLabel: String?, eventPageName: String?): EventTag? {
         val eventTag = eventsTagList.firstOrNull {
             it.technicalName == name
         }
@@ -864,14 +880,17 @@ class TagManager(private val tagLooper: TagLooper,
                                                                value = eventLabel?.toSlugify()
                                                                        ?: defineValue(it.value as String)
                                                                        ?: UNDEFINED, values = null))
-                    EVENT_SCREEN_KEY -> newParams.add(FieldJson(it.key, value =
-                    if (it.value.toString().startsWith(PREFIX_GA)) {
-                        tagContext.screensVariables[EVENT_SCREEN_KEY]
-                                ?: UNDEFINED
-                    } else {
-                        it.value
-                    }, values = null))
+                    EVENT_SCREEN_KEY -> if (eventPageName != null) eventPageName else {
+                        newParams.add(FieldJson(it.key, value =
+                        if (it.value.toString().startsWith(PREFIX_GA)) {
+                            tagContext.screensVariables[EVENT_SCREEN_KEY]
+                                    ?: UNDEFINED
+                        } else {
+                            it.value
+                        }, values = null))
+                    }
                     else -> newParams.add(FieldJson(key = it.key, value = it.value, values = null))
+
                 }
 
             }
@@ -1017,7 +1036,7 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendAlertTag(alertName: String) {
-        val eventTag = getEventTag(INTERACTION_ALERT, alertName)
+        val eventTag = getEventTag(INTERACTION_ALERT, alertName, eventPageName = null)
         eventTag?.let {
             fireBaseTagManager.sendEventTag(eventTag)
         }

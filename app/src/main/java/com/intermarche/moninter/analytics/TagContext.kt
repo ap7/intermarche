@@ -33,6 +33,7 @@ import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
+import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
@@ -54,6 +55,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.utils.isTablet
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
@@ -215,6 +217,28 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
 
     fun updateQuerySearch(query: String) {
         screensVariables[QUERY_SEARCH_KEY] = query
+    }
+
+    fun updatePageFilter(filter: List<UiFilterGroup>?) {
+        filter?.let {
+            val selectedFilters = it.flatMap { filterGroup -> filterGroup.filters.filter { it.isSelected } }
+            if (selectedFilters.isNotEmpty()) {
+                screensVariables[PAGE_FILTER_KEY] = it.flatMap { filterGroup -> filterGroup.filters.filter { it.isSelected } }.joinToString("::") { it.name }
+             } else {
+                screensVariables.remove(PAGE_FILTER_KEY)
+            }
+
+        } ?: kotlin.run {
+            screensVariables.remove(PAGE_FILTER_KEY)
+        }
+    }
+
+    fun updatePageSort(sort: Sort?) {
+        sort?.criteria?.value?.let {
+            screensVariables[PAGE_SORT_KEY] = it
+        } ?: kotlin.run {
+            screensVariables.remove(PAGE_SORT_KEY)
+        }
     }
 
 
@@ -388,6 +412,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val LIST_NAME_KEY = "list_name"
         const val BASKET_ID_KEY = "basket_id"
         const val QUERY_SEARCH_KEY = "QUERY_SEARCH"
+        const val PAGE_FILTER_KEY = "page_filter"
+        const val PAGE_SORT_KEY = "page_sort"
 
         //Dimension Variables
         const val PRODUCT_DIMENSION_57 = "dimension57"

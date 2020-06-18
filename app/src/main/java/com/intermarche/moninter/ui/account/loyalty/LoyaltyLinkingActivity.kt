@@ -152,7 +152,6 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             {
                                 val isCardOperational = it.infos?.operational ?: false
                                 tagManager.sendAdjustFidLinkingEvent()
-                                tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_loyalty_link_validate), eventLabel = getString(R.string.event_label_succes))
                                 val flowAccountCreation = viewModel.flowType.withAccountCreation
                                 if (!isCardOperational) {
                                     viewModel.flowType = LS_CARD_FLOW(flowAccountCreation)
@@ -166,11 +165,12 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                 } else {
                                     if (viewModel.flowType is LS_CARD_FLOW) goTo(LoyaltyStoreActivity.createIntent(this)) else goTo(LoyaltyTosActivity.createIntent(this))
                                 }
+                                tagManager.tagEvent(this, if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.interaction_ss_card_activate_card) else getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_succes))
 
 
                             },
                             { error ->
-                                tagManager.tagEvent(this, getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_fail))
+                                tagManager.tagEvent(this, if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.interaction_ss_card_activate_card) else getString(R.string.interaction_loyalty_link_validate), getString(R.string.event_label_fail))
                                 Timber.e(error)
                                 alertDialog = showAlertDialog {
                                     setTitle(R.string.loyalty_form_error_dialog_unkown_title)

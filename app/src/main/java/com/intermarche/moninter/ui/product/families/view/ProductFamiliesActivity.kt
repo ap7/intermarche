@@ -76,13 +76,21 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
                             navigationDrawerContentView,
-                            onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) },
+                            onFiltersSelectionUpdate = {
+                                tagContext.updatePageFilter(it)
+                                tagManager.tagScreenView(this,screenName)
+                                viewManager.currentFragment?.applyFilters(it)
+                            },
                             onFilterClosed = ::onFilterClosed)
     }
 
     private val sortDrawerManager by unsafeLazy {
         SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
-            onSortChangedListener = { sort -> viewManager.currentFragment?.applySort(sort) }
+            onSortChangedListener = { sort ->
+                tagContext.updatePageSort(sort)
+                tagManager.tagScreenView(this@ProductFamiliesActivity,screenName)
+                viewManager.currentFragment?.applySort(sort)
+            }
         }
     }
 
@@ -147,7 +155,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
                 .subscribe({ isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
                            { error -> Timber.w(error) })
         viewManager.getCurrentFamily()?.let {
-            tagManager.trackScreenCriteo(StoProductsListPage, it.category.productCount, univers = universe.name, shelf = shelf.name, family = it.name )
+            tagManager.trackScreenCriteo(StoProductsListPage, it.category.productCount, univers = universe.name, shelf = shelf.name, family = it.name)
 
         }
 
@@ -176,6 +184,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
 
     override fun onDestroy() {
         tagContext.updatePageSubSubCategory("")
+        tagContext.updatePageFilter(null)
+        tagContext.updatePageSort(null)
         super.onDestroy()
     }
 

@@ -439,3 +439,9 @@ def checkVersionNumber(prefix, versionNumber) {
         // return generateVersionName() + "#" + prefix + versionNumber
     }
 }
+
+task apkName {
+    doLast {
+        new File("version.txt").text = "${generateVersion()}"
+    }
+}

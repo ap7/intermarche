@@ -122,6 +122,52 @@ pipeline {
                         sh """./gradlew ${UPLOAD_COMMAND} --stacktrace"""
                     }
                 }
+                stage('install Test Lab') {
+                    when {
+                        anyOf {
+                            allOf {
+                                branch 'develop'
+                            }
+                            allOf {
+                                branch 'release/*'
+                            }
+                        }
+                    }
+                    steps {
+                        sh """
+                          #!/bin/bash
+                            wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
+                            mkdir GoogleCloudSDK;
+                            tar -xvf google-cloud-sdk.tar.gz -C ./GoogleCloudSDK/;
+                            ./GoogleCloudSDK/google-cloud-sdk/install.sh -q;
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud config set project intermarche-development;
+                          """
+                    }
+                }
+                stage('upload apk') {
+                    when {
+                        anyOf {
+
+                            allOf {
+                                branch 'release/*'
+                            }
+                        }
+                    }
+                    steps {
+                        script {
+                            sh """./gradlew -q apkName  """
+                            apkName = readFile("${WORKSPACE}/version.txt")
+                            sh """./GoogleCloudSDK/google-cloud-sdk/bin/gsutil cp ${
+                                APK_PATH
+                            } gs://intermarche-development.appspot.com/apk/intermarche_${
+                                apkName
+                            }_rc${BUILD_NUMBER}.apk"""
+
+
+                        }
+                    }
+                }
                 stage('Test Lab') {
                     when {
                         anyOf {
@@ -138,12 +184,6 @@ pipeline {
                     steps {
                         sh """
                             #!/bin/bash
-                            wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
-                            mkdir GoogleCloudSDK;
-                            tar -xvf google-cloud-sdk.tar.gz -C ./GoogleCloudSDK/;
-                            ./GoogleCloudSDK/google-cloud-sdk/install.sh -q;
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud config set project intermarche-development;
                             ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud firebase test android run \
                             --type robo \
                             --app ${APK_PATH} \

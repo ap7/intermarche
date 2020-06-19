@@ -31,7 +31,7 @@ pipeline {
             }
 
             stages {
-                stage('install git') {
+                stage('install utils') {
                     when {
                         anyOf {
                             branch 'develop'
@@ -46,6 +46,7 @@ pipeline {
                         }
                         sh 'git fetch'
 
+                        sh 'apt-get update && apt-get install curl -y'
                     }
                 }
                 stage('Unit Tests') {
@@ -122,6 +123,33 @@ pipeline {
                         sh """./gradlew ${UPLOAD_COMMAND} --stacktrace"""
                     }
                 }
+                stage('Jira update') {
+                    when {
+                        anyOf {
+                            branch 'develop'
+                            branch 'release/*'
+                            }
+                        }
+
+
+                    steps {
+                        catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                            sh '''
+                            RESULT=$(git log --no-merges -n 1 | grep "\\[")
+                            data="{\\"update\\":{\\"labels\\":[{\\"add\\":\\"build_$BUILD_NUMBER\\"}]}}"
+                            echo $RESULT | awk -v RS="[" -v FS="]" 'NR>1{ print $1 }' | while read jira; do curl \
+                            -v \
+                            -u 'mathieu.lecoupeur-ext@mousquetaires.com:nFU8opH7lLqXSEROaGxT27AA' \
+                            -X PUT \
+                            --data ${data} \
+                            -H 'Content-Type: application/json' \
+                            https://mousquetaires.atlassian.net/rest/api/3/issue/${jira}
+                            done
+                            '''
+                            }
+                        }
+                    }
+
                 stage('install Test Lab') {
                     when {
                         anyOf {

@@ -15,6 +15,7 @@ class SplashViewModel(private val appVersionManager: AppVersionManager,
 
 
     var deepLink: Uri? = null
+    var shortcut: String? = null
 
     val isFreshVisitor: Boolean
         get() = !userSession.isSignedIn() && !userLocalStoreRepository.hasLocalStore()

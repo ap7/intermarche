@@ -75,10 +75,12 @@ class MonInterApplication : BuildTypeApplication() {
     lateinit var placesClient: PlacesClient
 
     private lateinit var appInitializer: AppInitializer
+    private val lifecycleInterceptor = LifeCycleInterceptor()
 
     val vendors = enumValues<Vendors>()
     override fun onCreate() {
         super.onCreate()
+        registerActivityLifecycleCallbacks(lifecycleInterceptor)
         Fabric.with(this,
                     Crashlytics.Builder().core(
                             CrashlyticsCore.Builder()
@@ -340,7 +342,7 @@ class MonInterApplication : BuildTypeApplication() {
             }
 
             Adjust.onCreate(config)
-            registerActivityLifecycleCallbacks(AdjustLifecycleCallbacks())
+            lifecycleInterceptor.addAdjustCycles()
             adjustInitialized = true
         }
 
@@ -355,26 +357,53 @@ class MonInterApplication : BuildTypeApplication() {
         ViewTarget.setTagId(R.id.glide_tag)
     }
 
+    fun getRunningActivitiesNumber() : Int {
+        return lifecycleInterceptor.runningActivities
+    }
+
+    fun isAppRunning(source: Context): Boolean {
+        return if (source is Activity) {
+            getRunningActivitiesNumber() > 1
+        } else {
+            getRunningActivitiesNumber() > 0
+        }
+    }
 
 }
 
-private class AdjustLifecycleCallbacks : ActivityLifecycleCallbacks {
+private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
+
+    private var isAdjustCyclesEnabled = false
+    var runningActivities : Int = 0
+
+    fun addAdjustCycles(){
+        isAdjustCyclesEnabled = true
+    }
+
     override fun onActivityStarted(p0: Activity?) {}
 
-    override fun onActivityDestroyed(p0: Activity?) {}
+    override fun onActivityDestroyed(p0: Activity?) {
+        runningActivities --
+    }
 
     override fun onActivitySaveInstanceState(p0: Activity?, p1: Bundle?) {}
 
     override fun onActivityStopped(p0: Activity?) {}
 
-    override fun onActivityCreated(p0: Activity?, p1: Bundle?) {}
+    override fun onActivityCreated(p0: Activity?, p1: Bundle?) {
+        runningActivities ++
+    }
 
     override fun onActivityResumed(activity: Activity) {
-        Adjust.onResume()
+        if (isAdjustCyclesEnabled) {
+            Adjust.onResume()
+        }
     }
 
     override fun onActivityPaused(activity: Activity) {
-        Adjust.onPause()
+        if (isAdjustCyclesEnabled) {
+            Adjust.onPause()
+        }
     }
 }
 

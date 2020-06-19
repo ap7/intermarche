@@ -1678,4 +1678,15 @@
     <string name="delivery_services_provider_fees_remak_location_fees_only">*dont %s de frais d’étage</string>
     <string name="delivery_service_provider_title">Prestataire de livraison</string>
 
+    <!--App Shortcuts-->
+    <string name="shortcut_fid_label_short">Fidélité</string>
+    <string name="shortcut_fid_label_long">Acceder à ma fidelité</string>
+    <string name="shortcut_shelf_label_short">Rayons</string>
+    <string name="shortcut_shelf_label_long">Acceder aux rayons</string>
+    <string name="shortcut_promo_label_short">Promotions</string>
+    <string name="shortcut_promo_label_long">Voir mes promotions</string>
+    <string name="shortcut_search_label_short">Recherche</string>
+    <string name="shortcut_search_label_long">Chercher un produit</string>
+    <string name="shortcut_basket_label_short">Panier</string>
+    <string name="shortcut_basket_label_long">Ouvrir mon panier</string>
 </resources>

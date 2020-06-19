@@ -34,6 +34,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         viewModel.deepLink = intent.data
+        viewModel.shortcut = intent.action
         splash_app_version_text.wording = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         prepareApplicationData(appAvailableAction = ::onAppVersionChecked)
 

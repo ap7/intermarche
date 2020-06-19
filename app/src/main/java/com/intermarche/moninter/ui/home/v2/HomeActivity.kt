@@ -47,6 +47,7 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFe
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
+import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener
@@ -198,6 +199,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        ShortcutFactory().createShortcuts(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)

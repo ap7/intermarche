@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.system.ShortcutToIntentMapper
 import com.intermarche.moninter.system.UriToIntentMapper
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -73,6 +74,14 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
                 viewModel.deepLink = null
                 finish()
             }
+        } ?: viewModel.shortcut?.let {
+
+            ShortcutToIntentMapper(this, it).redirectionIntent?.let { redirectionIntent ->
+                goTo(redirectionIntent)
+            }
+            viewModel.shortcut = null
+            finish()
+
         } ?: let {
             if (viewModel.shouldShowOnBoarding()) {
                 goTo(OnboardingActivity.createIntent(this), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)

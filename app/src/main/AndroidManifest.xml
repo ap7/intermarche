@@ -188,7 +188,7 @@
         <activity
             android:name=".ui.checkout.CheckoutRecapActivity"
             android:label="@string/checkout_recap_title"
-            android:theme="@style/AppTheme.ColorAccent"
+            android:theme="@style/ToolbarLowerCase"
             android:windowSoftInputMode="adjustPan"/>
         <activity
             android:name=".ui.checkout.OrderRecapActivity"

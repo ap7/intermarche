@@ -150,6 +150,12 @@
         <item name="android:actionMenuTextColor">@color/accent</item>
     </style>
 
+    <!-- Lowercase Toolbar titles-->
+    <style name="ToolbarLowerCase" parent="AppTheme">
+        <item name="textAllCaps">false</item>
+        <item name="android:actionMenuTextColor">@color/accent</item>
+    </style>
+
     <!-- Substitution -->
     <style name="AppTheme.Substitution">
         <item name="android:actionMenuTextColor">@color/accent</item>

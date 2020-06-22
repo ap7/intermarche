@@ -226,6 +226,7 @@
 
     <style name="AppTheme.TextAppearance.Checkout.Slot.Fees" parent="AppTheme.TextAppearance.Link">
         <item name="android:fontFamily">@font/opensans</item>
+        <item name="android:textStyle">normal</item>
     </style>
 
     <style name="AppTheme.TextAppearance.OpeningDay">

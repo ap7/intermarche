@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
 import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.system.AndroidResources
@@ -32,8 +33,8 @@ class SlotInfoView(val view: View, accessMode: AccessMode, timeSlot: TimeSlot, v
             view.findViewById<ImageView>(R.id.delivery_access_mode_icon).setImageResource(accessMode.toImageRes())
         }
         pickedSlotView.wording = pickedSlotView.context.getString(R.string.checkout_recap_slots_picked_slot,
-                                                               timeSlot.start.formatDay(),
-                                                               timeSlot.formattedSlot)
+                                                                  timeSlot.start.formatDay(),
+                                                                  timeSlot.formattedSlot)
         managePartnerSection()
     }
 
@@ -43,21 +44,25 @@ class SlotInfoView(val view: View, accessMode: AccessMode, timeSlot: TimeSlot, v
             return
         }
         pickedPartner?.let {
-            showPartnerSection()
-            it.image?.let { imageUrl ->
-                partnerImage.loadUrl(imageUrl)
-            } ?: partnerImage.go()
+            if (it.partnerType == INTERNE) {
+                hidePartnerSection()
+            } else {
+                showPartnerSection()
+                it.image?.let { imageUrl ->
+                    partnerImage.loadUrl(imageUrl)
+                } ?: partnerImage.go()
 
-            it.description?.let { desc ->
-                if (desc.isEmpty()) {
-                    partnerShowDescButton.go()
-                } else {
-                    partnerShowDescButton.show()
-                    partnerShowDescButton.setOnClickListener {
-                        showPartnerDescDialog.invoke()
+                it.description?.let { desc ->
+                    if (desc.isEmpty()) {
+                        partnerShowDescButton.go()
+                    } else {
+                        partnerShowDescButton.show()
+                        partnerShowDescButton.setOnClickListener {
+                            showPartnerDescDialog.invoke()
+                        }
                     }
-                }
-            } ?: partnerShowDescButton.go()
+                } ?: partnerShowDescButton.go()
+            }
         } ?: hidePartnerSection()
     }
 

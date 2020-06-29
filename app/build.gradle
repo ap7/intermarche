@@ -35,7 +35,7 @@ def app_host = "intermarche.com"
 def releaseCommits = { ->
     def result = new ByteArrayOutputStream()
     exec {
-        commandLine 'bash', '-c', 'git log `git describe --tags --abbrev=0`..HEAD --grep=\'Merge pull\' --grep=\'Merged\' --pretty=\'%b\' | grep -E \'ECITM|ITMRED|PITM\' | awk \'{$1=$1};1\''
+        commandLine 'bash', '-c', 'git log `git describe --tags --abbrev=0`..HEAD --pretty="%B" | grep -E "\\["'
         standardOutput = result
     }
 

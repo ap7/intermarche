@@ -37,7 +37,7 @@ import java.lang.Exception
 import java.util.Locale
 import java.util.Random
 
-class FlagshipViewModel(shoppingCart: ShoppingCart,
+class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                         storesManager: UserStoresManager,
                         productSearchRepository: ProductSearchRepository,
                         private val resources: AndroidResources,
@@ -58,7 +58,8 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
         productsViewModelList.addAll(productsList.map {
             FavouriteProductsItemViewModel(cellModel = it.toCellModel(item = items.firstOrNull { item -> it.idProduit == item.product.idProduit },
                                                                       locale = Locale.FRANCE,
-                                                                      resources = resources),
+                                                                      resources = resources,
+                                                                      lotListProducts = shoppingCart.lotListProducts),
                                            expandedViews = mutableSetOf(),
                                            resources = resources,
                                            layout = R.layout.flagship_product_item,
@@ -138,7 +139,7 @@ class FlagshipViewModel(shoppingCart: ShoppingCart,
                                     productsList.clear()
                                     productsList.addAll(filtedList.mapNotNull { it.product })
                                     filtedList.map {
-                                        FavouriteProductsItemViewModel(cellModel = it.product!!.toCellModel(it.itemShoppingCart, locale = Locale.FRANCE, resources = resources),
+                                        FavouriteProductsItemViewModel(cellModel = it.product!!.toCellModel(it.itemShoppingCart, locale = Locale.FRANCE, resources = resources, lotListProducts = shoppingCart.lotListProducts),
                                                                        expandedViews = mutableSetOf(),
                                                                        resources = resources,
                                                                        layout = R.layout.flagship_product_item,

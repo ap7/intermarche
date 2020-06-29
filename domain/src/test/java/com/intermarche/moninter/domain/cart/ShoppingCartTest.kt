@@ -13,6 +13,8 @@ import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -280,12 +282,12 @@ class ShoppingCartTest {
                 itemsFromRepository,                            // First call : items from repo
                 itemsFromRepository + laterAddedProduct  // Second call : items + added product
         )
-        val changes = PublishSubject.create<Unit>()
+        val changes = PublishSubject.create<Optional<SynchronizedItems>>()
         given(cartRepository.changes).willReturn(changes)
 
         // When
         val test = localShoppingCart.observeItems(ITM).test()
-        changes.onNext(Unit)
+        changes.onNext(empty())
 
         // Then
         test.assertValueCount(2)
@@ -305,12 +307,12 @@ class ShoppingCartTest {
                 itemsFromRepository,    // First call : items from repo
                 itemsFromRepository     // Second call : same items
         )
-        val changes = PublishSubject.create<Unit>()
+        val changes = PublishSubject.create<Optional<SynchronizedItems>>()
         given(cartRepository.changes).willReturn(changes)
 
         // When
         val test = localShoppingCart.observeItems(ITM).test()
-        changes.onNext(Unit)
+        changes.onNext(empty())
 
         // Then
         test.assertValueCount(1)

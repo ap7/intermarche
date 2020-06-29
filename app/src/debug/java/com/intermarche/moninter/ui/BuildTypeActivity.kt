@@ -19,7 +19,7 @@ import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.featureflipping.Feature
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DISPLAY_WORDING_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DISPLAY_WORDING_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
@@ -30,7 +30,6 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.utils.inflate
 import timber.log.Timber
-import java.util.*
 import kotlin.math.sqrt
 
 
@@ -53,8 +52,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             accel = accel * 0.9F + delta
             if (accel > 15) {
                 Timber.d("shake! $accel $delta")
-                val isChecked = LocalFeatureFlipping.isFeatureActivated(DISPLAY_WORDING_ID)
-                LocalFeatureFlipping.updateFeature(DISPLAY_WORDING_ID, !isChecked)
+                val isChecked = LocalFeatureFlipping.isFeatureActivated(DISPLAY_WORDING_FEATURE_ID)
+                LocalFeatureFlipping.updateFeature(DISPLAY_WORDING_FEATURE_ID, !isChecked)
 
                 // restart activity
                 finish()

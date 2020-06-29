@@ -39,7 +39,7 @@ internal fun ProductJson.toProduct(): Product {
 
     val productType = type?.toType()
     val quantityIncrement = if (productType != PVI) 1 else (pviIncrement ?: 0)
-    return Product(idProduit = productId,
+    return Product(idProduit = productId ?: ean13 ?: "",
                    brand = brand.nullIfEmpty(),
                    label = label ?: "",
                    idProduitNtf = productIdNtf,
@@ -55,7 +55,7 @@ internal fun ProductJson.toProduct(): Product {
                    isSubstitutable = isSubstitutable ?: false,
                    type = productType,
                    priceUnitLabel = unitSalesPriceType?.value,
-                   imageUrl = imageUrls?.firstOrNull(),
+                   imageUrl = imageUrls?.firstOrNull() ?: image,
                    imageUrls = imageUrls,
                    benefits = benefits,
                    productOrigin = productOrigin,
@@ -71,8 +71,13 @@ internal fun ProductJson.toProduct(): Product {
                                                    ?: 0, collectorIcon),
                    offers = offers?.map { it.toDomaine() } ?: emptyList(),
                    isMarketPlace = marketPlace != null,
-                   marketPlace = marketPlace?.toDomaine())
-
+                   marketPlace = marketPlace?.toDomaine(),
+                   typeLot = typeLot,
+                   lotItemQuantity = lotItemQuantity,
+                   lotId = idLot,
+                   productsLotList = lotListProductsJson?.map {
+                       it.toProduct()
+                   } ?: emptyList())
 }
 
 private fun Double?.nullIfZero(): Double? = when (this) {

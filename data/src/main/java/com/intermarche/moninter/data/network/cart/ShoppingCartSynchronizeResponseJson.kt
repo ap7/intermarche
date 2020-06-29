@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.cart
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationJson
+import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.product.Vendeur
 import org.threeten.bp.ZonedDateTime
 
@@ -17,7 +18,8 @@ class ShoppingCartSynchronizeResponseJson {
             @SerializedName("montantPanierTotal") val totalPrice: Double?,
             @SerializedName("detailPaniers") val detailPaniers: DetailsPaniersJson? = null,
             @SerializedName("identifiantPanier") val cartId: String? = null,
-            @SerializedName("metaData") val metaData: MetaDataJson? = null) {
+            @SerializedName("metaData") val metaData: MetaDataJson? = null,
+            @SerializedName("lots") val lotProductsList: List<ItemLotJson>? = null) {
 
         data class ItemJson(
                 @SerializedName("product") val product: ProductJson,
@@ -25,6 +27,12 @@ class ShoppingCartSynchronizeResponseJson {
                 @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean,
                 @SerializedName("montant") val price: Double?,
                 @SerializedName("commentaire") val comment: String?)
+
+        data class ItemLotJson(
+                @SerializedName("quantity") val quantity: Int,
+                @SerializedName("produitEan13") val productId: String,
+                @SerializedName("typeLot") val typeLot: LotType
+        )
 
         data class ValorizationJson(
                 @SerializedName("montantTotalBRI") val totalDiscount: Double,

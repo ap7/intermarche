@@ -140,7 +140,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
         viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
         val transition = window.sharedElementEnterTransition
-        if (openedFrom?.hasTransition == false) {
+        if (openedFrom?.hasTransition != true) {
             viewModel.initViewModel()
         } else {
             transition.addListener(viewModel)
@@ -198,8 +198,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
      * ViewModel listeners
      * ****************************************/
     override fun onAddToCart(offerId: String?) {
-        addToShoppingCart(product, tagManager = tagManager, action = {
-            viewModel.updateItemQuantity(product, it, offerId = offerId)
+        addToShoppingCart(product, tagManager = tagManager, action = { quantity ->
+            viewModel.updateItemQuantity(product, quantity, offerId = offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(product)))
         tagManager.sendAddToCartFromProductDetails(product)
     }
@@ -213,7 +213,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     }
 
     override fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int, offerId: String?) {
-        QuantityPickerDialog.show(this, product, quantityIncrementCount, offerId = offerId)
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.lotListProducts?.firstOrNull { product.idProduit == it.productId }?.quantity ?: quantityIncrementCount, offerId = offerId)
     }
 
     override fun onEcoTaxClick() {
@@ -276,7 +276,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         displayConfirmationSnackBar(this@ProductDetailsActivity, shoppingListItem)
     }
 
-    override fun onGoToProductHeterogeneous(product: Product) {
+    override fun onLotProductCompositionClick(product: Product) {
         goTo(createIntent(this, product = product, from = null))
     }
 

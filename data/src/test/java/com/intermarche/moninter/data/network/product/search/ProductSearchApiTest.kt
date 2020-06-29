@@ -83,7 +83,8 @@ class ProductSearchApiTest {
                                                      offers = null,
                                                      collectorPoint = 0,
                                                      marketPlace = null,
-                                                     catalog = PDV
+                                                     catalog = PDV,
+                                                     lotListProductsJson = null
                     )
                 }.assertComplete()
     }
@@ -141,7 +142,8 @@ class ProductSearchApiTest {
                             offers = null,
                             collectorPoint = 0,
                             marketPlace = null,
-                            catalog = PDV
+                            catalog = PDV,
+                            lotListProductsJson = null
                     )
 
                 }

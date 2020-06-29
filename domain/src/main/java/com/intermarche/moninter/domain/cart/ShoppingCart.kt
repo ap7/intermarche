@@ -2,13 +2,13 @@ package com.intermarche.moninter.domain.cart
 
 import android.os.Parcelable
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
-import com.intermarche.moninter.domain.NeedReLoggingException
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.computePrice
@@ -125,12 +125,19 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
 
     var detailsPaniers: DetailsPaniers? = null
+    var lotListProducts: MutableList<LotProductItem>? = mutableListOf()
+
+    fun getShoppingCartItemQuantity(productId: String, offerId: String? = null): Int? {
+        return lotListProducts?.firstOrNull { productId == it.productId }?.quantity ?:
+                offerId?.let { this[productId, it]?.quantityIncrementCount } ?: this[productId]?.quantityIncrementCount
+    }
 
     fun reinitDetailsPaniers() {
         detailsPaniers = null
     }
 
     fun clearItm() {
+        lotListProducts?.clear()
         shoppingCartRepository.clearBasketItm(isUserConnected = userSession.isSignedIn())
         if (userSession.isSignedIn()) {
             syncCart()
@@ -147,22 +154,40 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     fun observeItems(cartType: CartType): Observable<Collection<Item>> =
             shoppingCartRepository
                     .changes
-                    .map { getItems(cartType = cartType) }
+                    .map {
+                        storeLotList(it)
+                        getItems(cartType = cartType)
+                    }
                     .startWith(getItems(cartType))
                     .distinctUntilChanged()
                     .subscribeOn(ItmSchedulers.computation())
+
+    private fun storeLotList(syncedItems: Optional<SynchronizedItems>) {
+        syncedItems.value?.let { synchronizedItems ->
+            if (synchronizedItems is FilledSynchronizedItems) {
+                synchronizedItems.lotProductsList?.let {
+                    lotListProducts?.clear()
+                    lotListProducts?.addAll(it)
+                }
+            }
+        }
+    }
 
 
     fun observeChanges(cartType: CartType): Observable<Collection<Item>> =
             shoppingCartRepository
                     .changes
-                    .map { getItems(cartType = cartType) }
+                    .map {
+                        storeLotList(it)
+                        getItems(cartType = cartType)
+                    }
                     .distinctUntilChanged()
                     .subscribeOn(ItmSchedulers.computation())
 
     fun observeToolbar(): Observable<Int> = shoppingCartRepository
             .changes
             .map {
+                storeLotList(it)
                 shoppingCartRepository.getTotalItems()
             }
             .startWith(shoppingCartRepository.getTotalItems())
@@ -264,6 +289,10 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
                         detailsPaniers = syncedItems.detailPaniers
+                        syncedItems.lotProductsList?.let {
+                            lotListProducts?.clear()
+                            lotListProducts?.addAll(it)
+                        }
                         updateValorisationValue(syncedItems)
                     } else {
                         throw EmptyShoppingCartException()
@@ -296,6 +325,10 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 .map { syncedItems ->
                     if (syncedItems is FilledSynchronizedItems) {
                         detailsPaniers = syncedItems.detailPaniers
+                        syncedItems.lotProductsList?.let {
+                            lotListProducts?.clear()
+                            lotListProducts?.addAll(it)
+                        }
                         updateValorisationValue(syncedItems)
                     } else {
                         throw EmptyShoppingCartException()

@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
+import com.intermarche.moninter.data.network.product.toProduct
 
 data class ProductDetailsJson(
         @SerializedName("categories") val categories: ProductCategoriesJson?,
@@ -44,6 +45,7 @@ data class ProductDetailsJson(
         @SerializedName("idUnivers") val universeId: Int?,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean = true,
         @SerializedName("produitsHeterogenes") val productsHeterogeneous: List<ProductJson>? = emptyList(),
+        @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null)
 
@@ -154,6 +156,7 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             universeId = universeId,
             weightVolume = weightVolume,
             marketPlace = marketPlace,
-            catalog = marketPlace?.let { MKP } ?: PDV
+            catalog = marketPlace?.let { MKP } ?: PDV,
+            lotListProductsJson = lotListProductsJson
      )
 }

@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.domain.product.details.FlashSale
+import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
 import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 
@@ -38,7 +38,16 @@ data class Product(
         val collector: Collector?,
         var marketPlace: ProductMarketPlace? = null,
         var isMarketPlace: Boolean = false,
-        var offers: List<SimilarOffer>? = emptyList()) : Parcelable {
+        var offers: List<SimilarOffer>? = emptyList(),
+        val typeLot: LotType? = null,
+        val lotItemQuantity: Int? = null,
+        val lotId: Int? = null,
+        val productsLotList: List<Product>? = emptyList()) : Parcelable {
+
+    enum class LotType {
+        PICNIC,
+        VIRTUEL
+    }
 
     @IgnoredOnParcel
     @Transient
@@ -153,3 +162,5 @@ data class States(
         val description: List<Description>?,
         val title: String?
 ) : Parcelable
+
+fun Product.hasPicnicLotProducts(): Boolean = this.typeLot == PICNIC && !this.productsLotList.isNullOrEmpty()

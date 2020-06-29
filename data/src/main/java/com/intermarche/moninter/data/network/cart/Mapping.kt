@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRespons
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.CollectorJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.DetailsPaniersJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ItemJson
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ItemLotJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -16,6 +17,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartInfo
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartValorization
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -70,7 +72,12 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
             it.toCollector()
         } ?: emptyList(),
         cartId = this.cartId,
-        detailPaniers = detailPaniers?.toDomain())
+        detailPaniers = detailPaniers?.toDomain(),
+        lotProductsList = lotProductsList?.map {
+            it.toDomain()
+        } ?: emptyList())
+
+private fun ItemLotJson.toDomain(): LotProductItem = LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
 
 
 private fun DetailsPaniersJson.toDomain(): DetailsPaniers = DetailsPaniers(markertPlaceCart = markertPlaceCart?.toDomain(), pdvCar = pdvCartJson?.toDomain())

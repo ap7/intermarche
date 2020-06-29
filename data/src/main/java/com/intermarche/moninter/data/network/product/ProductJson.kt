@@ -5,14 +5,15 @@ import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.data.network.product.details.FlashSaleJson
 import com.intermarche.moninter.domain.product.Delivery
+import com.intermarche.moninter.domain.product.Product.LotType
 
 import com.intermarche.moninter.domain.product.Vendeur
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
 data class ProductJson(
-        @SerializedName("idProduit") val productId: String,
-        @SerializedName("identifier") val productIdNtf: String?=null,
+        @SerializedName("idProduit") val productId: String? = null,
+        @SerializedName("identifier") val productIdNtf: String? = null,
         @SerializedName("produitEan13") val ean13: String?,
         @SerializedName("marque") val brand: String?,
         @SerializedName("libelle") val label: String?,
@@ -27,6 +28,8 @@ data class ProductJson(
         @SerializedName("typeProduit") val type: ProductTypeJson?,
         @SerializedName("unitePrixVente") val unitSalesPriceType: UnitSalesPriceTypeJson?,
         @SerializedName("images") val imageUrls: List<String>?,
+        @SerializedName("image") val image: String? = null,
+        @SerializedName("quantite") val lotItemQuantity: Int? = null,
         @SerializedName("stock") val stock: Int?,
         @SerializedName("substituable") val isSubstitutable: Boolean?,
         @SerializedName("privateData") val privateData: String? = null,
@@ -44,7 +47,10 @@ data class ProductJson(
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean?,
         @SerializedName("catalog") val catalog: CatalogProduct?,
         @SerializedName("offers") val offers: List<SimilarOfferJson>? = emptyList(),
-        @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson? = null) : Parcelable {
+        @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson? = null,
+        @SerializedName("typeLot") val typeLot: LotType? = null,
+        @SerializedName("idLot") val idLot: Int? = null,
+        @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList()) : Parcelable {
 
     @Parcelize
     data class ProductTypeJson(val code: String, val value: String) : Parcelable

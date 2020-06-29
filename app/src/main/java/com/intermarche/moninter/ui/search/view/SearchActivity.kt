@@ -490,7 +490,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.idProduit, offerId = offerId)?.quantityIncrementCount, offerId = it.offerId)
             }
         } ?: kotlin.run {
-            QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount, offerId = null)
+            QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.idProduit), offerId = null)
         }
     }
 

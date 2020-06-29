@@ -271,13 +271,13 @@
                     android:orientation="vertical" />
 
                 <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                    visible="@{model.hasProductsHeterogeneous}"
+                    visible="@{model.hasLotProduct}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/products_heterogeneous_header_title" />
 
-                <LinearLayout autobind="@{model.productHeterogeneousViewModels}"
-                    visible="@{model.hasProductsHeterogeneous}"
+                <LinearLayout autobind="@{model.lotProductsViewModelList}"
+                    visible="@{model.hasLotProduct}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:divider="@drawable/divider_grey"

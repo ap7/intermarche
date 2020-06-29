@@ -31,5 +31,6 @@ object FeatureFlippingIds {
     const val NETWORK_ERROR_CODE_DISPLAY = "network_error_code_display"
     const val HELP_CENTER_V_2_FEATURE_ID = "help_center_v_2"
     const val LAD_FEATURE_ID="lad"
-    const val DISPLAY_WORDING_ID = "display_wording_id"
+    const val DISPLAY_WORDING_FEATURE_ID = "display_wording_id"
+    const val LOT_PICNIC_FEATURE_ID = "lot_picnic"
 }

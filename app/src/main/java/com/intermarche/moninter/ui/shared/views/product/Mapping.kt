@@ -11,6 +11,7 @@ import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
@@ -55,17 +56,16 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
                 it.toList()
             }
     return Observables.combineLatest(shoppingCartObservable, Observable.just(this))
-            .flatMap { (shoppingCart, products) ->
+            .flatMap { (cart, products) ->
                 val models = products.map { product ->
-                    val item = shoppingCart.firstOrNull {
+                    val item = cart.firstOrNull {
                         if (product.isMarketPlace) {
                             product.idProduit == it.product.idProduit && product.marketPlace?.offerId == it.offerId
                         } else {
                             product.idProduit == it.product.idProduit
                         }
                     }
-                    val offerId = product.marketPlace?.offerId
-                    product.toCellModel(item, locale = locale, resources = resources)
+                    product.toCellModel(item, locale = locale, resources = resources, lotListProducts = shoppingCart.lotListProducts)
                 }
                 Observable.just(models)
             }
@@ -126,10 +126,10 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
 }
 
 //TODO test
-fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resources: AndroidResources): CellProductModel {
+fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resources: AndroidResources, lotListProducts: List<LotProductItem>? = null): CellProductModel {
     return CellProductModel(this,
-                            quantity = item?.quantityIncrementCount ?: 0,
-                            quantityLabel = item?.getQuantityLabel(locale) ?: "",
+                            quantity = item?.quantityIncrementCount ?: lotListProducts?.firstOrNull{it.productId == this.idProduit}?.quantity ?: 0,
+                            quantityLabel = item?.getQuantityLabel(locale) ?: lotListProducts?.firstOrNull{it.productId == this.idProduit}?.quantity?.toString() ?: "",
                             description = decorateLabel,
                             price = decoratePrice(resources, locale),
                             priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(locale, currency, 1) else null,
@@ -144,10 +144,11 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                             marketPlaceDelivery = getDeliveryLabel(resources))
 }
 
-fun productHeterogeneousToCellModel(product: Product, locale: Locale, resources: AndroidResources): CellProductModel {
+fun lotProductToCellModel(product: Product, locale: Locale, resources: AndroidResources): CellProductModel {
     return CellProductModel(product,
-                            quantity = 1,
-                            quantityLabel = quantityLabel(product, locale = locale, quantityIncrementCount = 1),
+                            quantity = product.lotItemQuantity ?: 1,
+                            quantityLabel = quantityLabel(product, locale = locale, quantityIncrementCount = product.lotItemQuantity
+                                    ?: 1),
                             price = product.decoratePrice(resources, locale),
                             priceOrigin = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale, currency, 1) else null,
                             pricePerUnit = product.toPricePerUnitLabel(locale),

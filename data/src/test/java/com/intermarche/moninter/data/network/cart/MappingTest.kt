@@ -95,7 +95,8 @@ class MappingTest {
                                                totalDiscount = 2.02,
                                                acceptsSubstitution = true,
                                                amount = 7.43,
-                                               animations = emptyList())
+                                               animations = emptyList(),
+                                               lotProductsList = emptyList())
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then
@@ -180,7 +181,8 @@ class MappingTest {
                                                totalDiscount = null,
                                                acceptsSubstitution = true,
                                                amount = 7.43,
-                                               animations = null)
+                                               animations = null,
+                                               lotProductsList = emptyList())
         // When
         val synchronizedItems = response.toSynchronizedItems()
         // Then

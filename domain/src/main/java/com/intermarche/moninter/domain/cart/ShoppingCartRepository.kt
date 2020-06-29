@@ -3,9 +3,10 @@ package com.intermarche.moninter.domain.cart
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
-import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.subjects.PublishSubject
 
 /**
  * This interface is the aggregation of both usages of the shopping cart :
@@ -19,7 +20,7 @@ interface UserShoppingCartRepository {
     /**
      * An observable that emits events whenever something changed on basket representation
      */
-    val changes: Observable<Unit>
+    val changes: PublishSubject<Optional<SynchronizedItems>>
 
     /**
      * Get the current contents of the snapshot (the contents of the basket that are currently

@@ -4,6 +4,7 @@ import android.os.Parcelable
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.ZonedDateTime
@@ -21,14 +22,22 @@ sealed class SynchronizedItems {
             val amount: Double,
             val animations: List<ShopAnimation>?,
             val collectors: List<Collector> = emptyList(),
-            val conflict: CheckoutConflicts? = null,
             val cartId: String? = null,
-            val detailPaniers: DetailsPaniers? = null) : SynchronizedItems(), Parcelable
+            val conflict: CheckoutConflicts? = null,
+            val detailPaniers: DetailsPaniers? = null,
+            val lotProductsList: List<LotProductItem>? = null) : SynchronizedItems(), Parcelable
 
     @Parcelize
     data class DetailsPaniers(
             val markertPlaceCart: CartInfo?,
             val pdvCar: CartInfo?
+    ) : Parcelable
+
+    @Parcelize
+    data class LotProductItem(
+            val quantity: Int,
+            val productId: String,
+            val lotType: LotType
     ) : Parcelable
 
     @Parcelize

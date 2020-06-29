@@ -27,12 +27,14 @@ import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.utils.tuple
 import io.reactivex.Completable
 import io.reactivex.Flowable
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
@@ -54,13 +56,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     private val cart: MutableMap<String, Item> = ConcurrentHashMap()
     private val cartMkp: MutableMap<String, Item> = ConcurrentHashMap()
 
-    private val onChange = PublishSubject.create<Unit>()
+    private val onChange = PublishSubject.create<Optional<SynchronizedItems>>()
     private var lastStateOfUser = isUserConnectedInit
     private var firstInit = true
     /**
      * Subscribe to this observable to be notified when data changed
      */
-    override val changes: Observable<Unit> = onChange
+    override val changes: PublishSubject<Optional<SynchronizedItems>> = onChange
 
     /**
      * Reference to a snapshot
@@ -233,7 +235,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         compositeDisposable += Completable.concat(toComplete)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe({
-                               onChange.onNext(Unit)
+                               onChange.onNext(empty())
                                onSuccess?.invoke()
                            }, {
                                Timber.e(it)
@@ -263,7 +265,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         compositeDisposable += Completable.concat(toComplete)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe({
-                               onChange.onNext(Unit)
+                               onChange.onNext(empty())
                                onSuccess?.invoke()
                            }, {
                                Timber.e(it)
@@ -293,7 +295,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         compositeDisposable += Completable.concat(toComplete)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe({
-                               onChange.onNext(Unit)
+                               onChange.onNext(empty())
                                onSuccess?.invoke()
                            }, {
                                Timber.e(it)
@@ -365,7 +367,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 date = System.currentTimeMillis()))
         compositeDisposable += Completable.concat(toComplete)
                 .subscribeOn(ItmSchedulers.computation())
-                .subscribe({ onChange.onNext(Unit) }, {
+                .subscribe({ onChange.onNext(empty()) }, {
                     Timber.e(it)
                 })
         Item(product, currentCartItemQuantity, currentSubstitution, false, comment = comment).let {
@@ -458,7 +460,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  detailsPaniers = detailsPanier,
                                  cartId = cartId)
                 .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
-                .doOnComplete { onChange.onNext(Unit) }
+                .doOnComplete { onChange.onNext(some(synchronizedItems)) }
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe({}, {
                     Timber.e(it)
@@ -491,7 +493,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                  cartId = cartId
                 )
                 .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
-                .doOnComplete { onChange.onNext(Unit) }
+                .doOnComplete { onChange.onNext(some(synchronizedItems)) }
                 .subscribeOn(ItmSchedulers.computation())
     }
 
@@ -523,7 +525,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                             cart.clear()
                         }
                     }
-                    onChange.onNext(Unit)
+                    onChange.onNext(empty())
                 }
     }
 
@@ -538,7 +540,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                         dao.removeQuantityEvents()
                     }
                     cart.clear()
-                    onChange.onNext(Unit)
+                    onChange.onNext(empty())
                 }
                 .subscribe({}, {
                     Timber.e(it)

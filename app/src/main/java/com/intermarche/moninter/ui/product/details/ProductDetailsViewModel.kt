@@ -21,6 +21,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.decoratePriceMkp
+import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
@@ -30,6 +31,7 @@ import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureLotPicnicEnabled
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
@@ -64,7 +66,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.Compa
 import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.getLabel
-import com.intermarche.moninter.ui.shared.views.product.productHeterogeneousToCellModel
+import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
@@ -121,6 +123,30 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     override fun onTransitionStart(transition: android.transition.Transition?) {
     }
 
+    private fun manageLotProductsDisplay(productDetails: ProductDetails) {
+        val lotProductsList = if (productDetails.product.productsLotList.isNullOrEmpty() || !isFeatureLotPicnicEnabled()) productDetails.productHeterogeneous else productDetails.product.productsLotList
+        if (lotProductsList.isNullOrEmpty()) {
+            hasLotProduct.set(false)
+            return
+        }
+        lotProductsList?.map {
+            FavouriteProductsItemViewModel(cellModel = lotProductToCellModel(it, locale = Locale.getDefault(), resources = resources),
+                                           resources = resources,
+                                           isEditable = false,
+                                           readOnly = true,
+                                           expandedViews = mutableSetOf(),
+                                           listener = object : FavouriteProductsViewModel.BaseProductsListListener {
+                                               override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
+                                                   tagManager.sendOpenProductCriteo(product, null)
+                                                   listener?.onLotProductCompositionClick(product)
+                                               }
+                                           })
+        }?.map {
+            it.isAddToListVisible = false
+            lotProductsViewModelList.add(it)
+        } ?: hasLotProduct.set(false)
+        hasLotProduct.set(lotProductsViewModelList.isNotEmpty())
+    }
 
     companion object {
         const val NUMBER_OF_PICTOGRAM_TO_SHOW = 6
@@ -140,7 +166,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onEcoTaxClick()
         fun onAddToCart(offerId: String?)
         fun onAddToShoppingListClick(product: Product)
-        fun onGoToProductHeterogeneous(product: Product)
+        fun onLotProductCompositionClick(product: Product)
     }
 
 
@@ -241,14 +267,25 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         })
         compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
                 .subscribe({ cart ->
-                               val myProductInCart = cart.firstOrNull {
-                                   return@firstOrNull if (isMarketPlace) {
-                                       it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+                               shoppingCart.lotListProducts?.firstOrNull { it.productId == product.idProduit }?.let { lotProductItem ->
+                                   val quantity = lotProductItem.quantity
+                                   if (quantity == 0) {
+                                       currentQuantity.set(null)
+                                       isInCart.set(false)
                                    } else {
-                                       it.product.idProduit == this.product.idProduit
+                                       currentQuantity.set(product.formatQuantity(quantity))
+                                       isInCart.set(true)
                                    }
+                               } ?: kotlin.run {
+                                   val myProductInCart = cart.firstOrNull {
+                                       return@firstOrNull if (isMarketPlace) {
+                                           it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+                                       } else {
+                                           it.product.idProduit == this.product.idProduit
+                                       }
+                                   }
+                                   updateQuantity(myProductInCart)
                                }
-                               updateQuantity(myProductInCart)
                            }, {
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
@@ -314,13 +351,15 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val nutritionGroupLabel = ObservableField<String>()
     val productDetailsInfoVisibility = ObservableBoolean(false)
     val ecoTaxPrice = ObservableField<Double>()
+
     //Brand Section
     val brandImageUrl = ObservableField<String>()
     val brandImageVisibility = ObservableBoolean(false)
+
     //Picto Section
     val layoutWeightSum = ObservableField<Float>()
-    val productHeterogeneousViewModels = ObservableArrayList<FavouriteProductsItemViewModel>()
-    val hasProductsHeterogeneous = ObservableBoolean(false)
+    val lotProductsViewModelList = ObservableArrayList<FavouriteProductsItemViewModel>()
+    val hasLotProduct = ObservableBoolean(false)
 
 
     /* ****************************************
@@ -390,23 +429,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             })
         }
         bindBenefits(productDetails.product.benefitList)
-        productDetails.productHeterogeneous.map {
-            FavouriteProductsItemViewModel(cellModel = productHeterogeneousToCellModel(it, locale = Locale.getDefault(), resources = resources),
-                                           resources = resources,
-                                           isEditable = false,
-                                           readOnly = true,
-                                           expandedViews = mutableSetOf(),
-                                           listener = object : FavouriteProductsViewModel.BaseProductsListListener {
-                                               override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout,stoFormat: StoFormat?) {
-                                                   tagManager.sendOpenProductCriteo(product,null)
-                                                   listener?.onGoToProductHeterogeneous(product)
-                                               }
-                                           })
-        }.map {
-            it.isAddToListVisible = false
-            productHeterogeneousViewModels.add(it)
-        }
-        hasProductsHeterogeneous.set(productHeterogeneousViewModels.isNotEmpty())
+        manageLotProductsDisplay(productDetails)
         hasSimilarOffer.set(productDetails.product.marketPlace?.offers?.any { !it.bestOffer }?.let {
             it
         } ?: false)

@@ -68,7 +68,8 @@ class Data {
                 collectorPoint = 0,
                 marketPlace = null,
                 catalog = PDV,
-                productIdNtf = "")
+                productIdNtf = "",
+                lotListProductsJson = null)
 
 
         val benefits = ShopLightJson(shopId = "PROMOTIONS",

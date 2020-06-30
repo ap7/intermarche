@@ -18,18 +18,19 @@ class ProductInfoViewModel(val productInfo: ProductInformations, val origin: Pro
 
     fun getOrigin(context: Context) = StringBuilder().run {
         origin?.origin?.let {
-            append(context.getString(R.string.product_details_origin_country, it))
+            appendln(context.getString(R.string.product_details_origin_country, it))
         }
         origin?.specie?.let {
-            append(context.getString(R.string.product_details_origin_specie, it))
+            appendln(context.getString(R.string.product_details_origin_specie, it))
         }
         origin?.raisedAt?.let {
-            append(context.getString(R.string.product_details_origin_raised_at, it))
+            appendln(context.getString(R.string.product_details_origin_raised_at, it))
         }
         origin?.killedAt?.let {
-            append(context.getString(R.string.product_details_origin_killed_at, it))
+            appendln(context.getString(R.string.product_details_origin_killed_at, it))
         }
-        toString()
+
+        removeSuffix("\n").toString()
 
     }
 

@@ -5,6 +5,7 @@ import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
 
 @Parcelize
 data class Store(
@@ -20,7 +21,8 @@ data class Store(
         val distance: Int?,
         val isPrivate: Boolean = false,
         val isEcommerceOnly: Boolean = false,
-        val geoIdentity: GeoIdentity? = null) : Parcelable {
+        val geoIdentity: GeoIdentity? = null,
+        var storeNewsList: List<StoreNews>? = emptyList()) : Parcelable {
     @Parcelize
     enum class AccessMode(val value: String) : Parcelable {
         DRIVE("drive"),
@@ -95,5 +97,16 @@ data class Store(
                            val departmentCode: String,
                            val department: String,
                            val countryCode: String) : Parcelable
+
+    fun getStoreNews(): String? {
+        return storeNewsList?.filter { it.beginDate.isBefore(ZonedDateTime.now()) && it.endDate.isAfter(ZonedDateTime.now()) && it.isActive }?.run {
+            (this.firstOrNull { it.highestPriority }
+                    ?: this.firstOrNull())?.message
+        }
+
+    }
+
 }
 
+@Parcelize
+data class StoreNews(val beginDate: ZonedDateTime, val endDate: ZonedDateTime, val isActive: Boolean, val message: String, val highestPriority: Boolean) : Parcelable

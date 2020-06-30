@@ -4,6 +4,7 @@ import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.ServiceJson
+import com.intermarche.moninter.data.network.store.StoreJson.StoreNewsJson
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -20,6 +21,7 @@ import com.intermarche.moninter.domain.store.Store.ExceptionalDate.ExceptionalDa
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toLocalDate
 import com.intermarche.moninter.utils.toZonedDateTime
+import com.intermarche.moninter.domain.store.StoreNews
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -34,7 +36,7 @@ internal fun StoreJson.toStore(): Store {
 
     return Store(id = pos,
                  tradeNameLabel = tradeNameLabel.firstWord().toLowerCase().capitalize(),
-                 modelLabel = modelLabel?.firstWord()?.toLowerCase()?.capitalize()?:"",
+                 modelLabel = modelLabel?.firstWord()?.toLowerCase()?.capitalize() ?: "",
                  address = this.extractAddress(),
                  contact = contacts?.toContact(),
                  services = eCommerce?.services?.map { it.toService() } ?: emptyList(),
@@ -46,7 +48,8 @@ internal fun StoreJson.toStore(): Store {
                  geoIdentity = geoIdentity?.let {
                      GeoIdentity(region = it.region, countryCode = it.countryCode, department = it.department, departmentCode = it.departmentCode)
                  },
-                 exceptionalDates = exceptionalDates)
+                 exceptionalDates = exceptionalDates,
+                 storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons))
 
 }
 
@@ -94,20 +97,19 @@ internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
     val parsedDates = mutableListOf<ExceptionalDate>()
 
     exceptionalDates
-            ?.groupBy{it.startDateISO8601}
-            ?.map{
+            ?.groupBy { it.startDateISO8601 }
+            ?.map {
                 var slots = it.value
-                        .sortedBy{w -> w.startHour}
-                        .map{ v ->
-                            if(!v.startHour.isNullOrEmpty() && !v.endHour.isNullOrEmpty()) {
+                        .sortedBy { w -> w.startHour }
+                        .map { v ->
+                            if (!v.startHour.isNullOrEmpty() && !v.endHour.isNullOrEmpty()) {
                                 TimeSlot(v.startHour.toLocalTime(), v.endHour.toLocalTime())
                             } else null
                         }.toList()
                 mapSlots[it.key.toString()] = slots
             }
 
-    exceptionalDates?.map{
-        dates ->
+    exceptionalDates?.map { dates ->
         var dateSlot: DateSlot? = null
         if (!dates.startDateISO8601.isNullOrEmpty()) {
             val startDateZoned = dates.startDateISO8601.toZonedDateTime(exceptionalDateTimeFormatter).withZoneSameInstant(ZONE_ID_PARIS)
@@ -129,7 +131,7 @@ internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
             }
         }
 
-        val exDate = ExceptionalDate(type, dateSlot, mapSlots[dates.startDateISO8601], dates.isRecurring )
+        val exDate = ExceptionalDate(type, dateSlot, mapSlots[dates.startDateISO8601], dates.isRecurring)
 
         if (!parsedDates.contains(exDate)
                 && dateSlot != null
@@ -169,5 +171,25 @@ private fun String.toLocalTime(): LocalTime {
 
     return LocalTime.of(hour, min)
 }
+
+fun StoreNewsJson.toStoreNews(): StoreNews? {
+    return beginDate?.let {
+        val endDateSafe: ZonedDateTime = endDate?.toZonedDateTime(exceptionalDateTimeFormatter)
+                ?: kotlin.run {
+                    val now = ZonedDateTime.now()
+                    now.plusYears(100)
+                }
+        if (!news.isNullOrBlank()) {
+            StoreNews(beginDate = it.toZonedDateTime(exceptionalDateTimeFormatter), endDate = endDateSafe, isActive = isActive
+                    ?: false, highestPriority = highestPriority ?: false, message = news
+                    ?: "")
+        } else null
+    }
+}
+
+fun mapStoreNews(storeNewsJsons: List<StoreNewsJson>?): List<StoreNews> {
+    return storeNewsJsons?.mapNotNull { it.toStoreNews() } ?: emptyList()
+}
+
 
 private val exceptionalDateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSZ")

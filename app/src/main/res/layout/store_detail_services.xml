@@ -15,7 +15,7 @@
         android:showDividers="middle"
         android:divider="@drawable/divider_grey">
         <Button
-            style="@style/AppTheme.Button.Borderless.Toggler"
+            style="@style/AppTheme.Button.Borderless.Toggler.bold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:drawableLeft="@drawable/ic_settings"

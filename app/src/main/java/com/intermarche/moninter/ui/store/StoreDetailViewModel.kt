@@ -122,10 +122,13 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     val openingsViewModel = StoreOpeningViewModel(store)
     val servicesViewModel = StoreServicesViewModel(store.services)
+    val storeMessageViewModel =StoreMessageViewModel(message = store.getStoreNews())
+
     val eCommerceViewModel = ObservableField<StoreECommerceServicesViewModel>()
     val feedbackViewModel = StoreFeedbackViewModel { listener?.onFeedbackClick() }
 
     val isMyFidelityStore = userProfile.getAccount()?.loyaltyCard?.storeId == store.id
+
 
     private val critizrUserInfo = userProfile.getAccount()?.let {
         Base64.encodeToString("${it.firstName}|${it.lastName}|${it.email}|${it.cellPhone}|".toByteArray(), Base64.NO_WRAP)

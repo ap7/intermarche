@@ -6,6 +6,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.noCache
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
+import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
@@ -78,6 +79,34 @@ class MappingTest {
         val expected = "Contact"
         val store = storeJson.toStore()
         Truth.assertThat(store.modelLabel).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_have_null_when_store_news_empty() {
+        val storeJson = data.json.storeJson.copy(eCommerce = data.json.driveAnd24ECommerce.copy(configurationStoreJson = data.json.emptyNewsJson))
+        val store = storeJson.toStore()
+        Truth.assertThat(store.getStoreNews()).isNull()
+    }
+
+    @Test
+    fun should_have_null_when_store_news_out_date() {
+        val storeJson = data.json.storeJson.copy(eCommerce = data.json.driveAnd24ECommerce.copy(configurationStoreJson = ConfigurationStoreJson(listOf(data.json.newsJsonOutDate, data.json.newsJsonDisabled))))
+        val store = storeJson.toStore()
+        Truth.assertThat(store.getStoreNews()).isNull()
+    }
+
+    @Test
+    fun should_have_the_prio_message_when_store_have_mix_messages() {
+        val storeJson = data.json.storeJson.copy(eCommerce = data.json.driveAnd24ECommerce.copy(configurationStoreJson = ConfigurationStoreJson(listOf(data.json.newsJson1, data.json.newsJson2, data.json.newsJsonPriority))))
+        val store = storeJson.toStore()
+        Truth.assertThat(store.getStoreNews()).isEqualTo("test message priority")
+    }
+
+    @Test
+    fun should_have_first_message_when_store_have_many_messages() {
+        val storeJson = data.json.storeJson.copy(eCommerce = data.json.driveAnd24ECommerce.copy(configurationStoreJson = ConfigurationStoreJson(listOf(data.json.newsJson1, data.json.newsJson2))))
+        val store = storeJson.toStore()
+        Truth.assertThat(store.getStoreNews()).isEqualTo("test message 1")
     }
 
     @Test
@@ -170,14 +199,14 @@ class MappingTest {
         val storeApi = mock<StoreApi>()
         val accountApi = mock<AccountApi>()
 
-        val mockPreferences= mock<SharedPreferences>()
+        val mockPreferences = mock<SharedPreferences>()
         val onlinePreferences = mock<OnlinePreferences>()
         val repository = NetworkStoreRepository(storeApi, accountApi, noCache(), noCache(), onlinePreferences, mock())
         val responseCheckout = DeliveryMethodsData().json.responseCheckout
         LocalFeatureFlipping.init(sharedPreferences = mockPreferences)
-        LocalFeatureFlipping.isTesting=true
-        given(mockPreferences.getBoolean("lad",false)).willAnswer { false }
-        given(storeApi.storeTimeSlots(any(),lad = isNull())).willReturn(Single.just(responseCheckout))
+        LocalFeatureFlipping.isTesting = true
+        given(mockPreferences.getBoolean("lad", false)).willAnswer { false }
+        given(storeApi.storeTimeSlots(any(), lad = isNull())).willReturn(Single.just(responseCheckout))
 
         //when
         val observer = repository.storeTimeSlots("storeId").test()

@@ -796,6 +796,7 @@
     <string name="store_detail_practical_information">Infos pratiques</string>
     <string name="store_detail_physical_only">Courses en magasin uniquement</string>
     <string name="store_detail_services_title">Services</string>
+    <string name="store_detail_message_title">Votre magasin vous parle</string>
     <string name="store_detail_store_title">Mon magasin</string>
     <string name="store_detail_service_full_time_slot">Complet pour les 7 prochains jours</string>
     <string name="store_detail_service_not_available_time_slot">Temporairement indisponible</string>
@@ -1656,6 +1657,7 @@
     <string name="notification_enabled_success_message">Les notifications ont été activées !</string>
     <string name="mark_notification_as_read">Marquer comme lu</string>
     <string name="delete_notification">Supprimer</string>
+    <string name="store_message_title">Votre magasin vous parle</string>
 
     <!--Delivery services-->
     <string name="delivery_services_provider_header">Choisissez votre prestataire de livraison</string>

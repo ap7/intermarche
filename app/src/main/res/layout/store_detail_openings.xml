@@ -17,7 +17,7 @@
 
 		<Button
 			android:id="@+id/store_current_opening"
-			style="@style/AppTheme.Button.Borderless.Toggler"
+			style="@style/AppTheme.Button.Borderless.Toggler.bold"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:drawableStart="@drawable/ic_access_time"

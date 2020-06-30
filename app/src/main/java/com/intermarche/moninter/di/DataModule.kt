@@ -327,7 +327,7 @@ class DataModule {
     @Provides
     @Singleton
     fun provideStoreDetailsCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Store> {
-        return LRUPersistentCache(gson, Store::class.java, diskLruCache, TTL.expiringAfter(Duration.of(7, ChronoUnit.DAYS)))
+        return LRUPersistentCache(gson, Store::class.java, diskLruCache, TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)))
     }
 
     @Provides

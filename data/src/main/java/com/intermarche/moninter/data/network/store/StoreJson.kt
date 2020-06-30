@@ -39,7 +39,8 @@ data class StoreJson(
                              @SerializedName("typeLivraisonOuvert") val deliveryModes: List<String>,
                              @SerializedName("estPrive") val isPrivate: Boolean?,
                              @SerializedName("services") val services: List<ServiceJson>,
-                             @SerializedName("setSatellite") val isSatellite: Boolean)
+                             @SerializedName("setSatellite") val isSatellite: Boolean,
+                             @SerializedName("configuration") val configurationStoreJson: ConfigurationStoreJson? = null)
 
     data class CalendarJson(@SerializedName("openingHours") val openings: List<OpeningJson>?,
                             @SerializedName("exceptionDates") val exceptionalDates: List<ExceptionalDateJson>?)
@@ -47,6 +48,15 @@ data class StoreJson(
     data class OpeningJson(@SerializedName("days") val daysRepresentation: String,
                            @SerializedName("startHours") val startHour: String?,
                            @SerializedName("endHours") val endHour: String?)
+
+    data class StoreNewsJson(@SerializedName("beginDate") val beginDate: String?,
+                             @SerializedName("endDate") var endDate: String?,
+                             @SerializedName("highestPriority") val highestPriority: Boolean?,
+                             @SerializedName("isActive") val isActive: Boolean?,
+                             @SerializedName("news") val news: String?,
+                             @SerializedName("weighting") val weighting: Int?)
+
+    data class ConfigurationStoreJson(@SerializedName("newsMessages") val storeNewsJsons: List<StoreNewsJson> = emptyList())
 
     data class ExceptionalDateJson(
             @SerializedName("endDate") val endDateISO8601: String?,

@@ -25,6 +25,7 @@ class SharedPrefUserLocalStoreRepository(application: Application, private val g
         return storeRef.get() ?: prefs.getString(LOCAL_STORE, null)?.let {
             try {
                 gson.fromJson(it, Store::class.java).also { store ->
+                    if (store.storeNewsList == null) store.storeNewsList = emptyList()
                     storeRef.set(store)
                 }
             } catch (e: Exception) {

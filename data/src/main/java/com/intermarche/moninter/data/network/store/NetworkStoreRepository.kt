@@ -40,8 +40,12 @@ class NetworkStoreRepository(private val storeApi: StoreApi,
         }
 
         return storeApi.storeDetails(id)
-                .map { response -> response.toStore() }
-                .doOnSuccess { storeDetailsCache.put(id, it) }
+                .map { response ->
+                    val store = response.toStore()
+                    storeDetailsCache.put(id, store)
+                    store
+                }
+
     }
 
     override fun checkPassword(storeId: String, accessCode: String): Single<Boolean> {

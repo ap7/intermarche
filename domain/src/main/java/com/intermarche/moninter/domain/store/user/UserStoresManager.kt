@@ -80,7 +80,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         val accountStoreId = account?.storeId
         val localStore = userLocalStoreRepository.getLocalStore()
         return when {
-            account == null -> manageNoAccount()
+            account == null -> manageNoAccount(forceLoad)
             accountStoreId == null -> {
                 manageNoStoreAccount()
             }
@@ -117,15 +117,16 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         } else null
     }
 
-    private fun manageNoAccount(): Single<StoreStatus> {
-        val localStore = userLocalStoreRepository.getLocalStore()
-        return if (localStore != null) Single.just(StorePresent(localStore))
-        else Single.just(UserShouldChoose)
+    private fun manageNoAccount(forceLoad: Boolean): Single<StoreStatus> {
+        return userLocalStoreRepository.getLocalStore()?.let {
+            if (forceLoad) manageGetAccountStore(it.id, null, true) else
+                Single.just(StorePresent(it)) as Single<StoreStatus>
+        } ?: Single.just(UserShouldChoose) as Single<StoreStatus>
     }
 
     private fun manageGetAccountStore(storeId: String, loyaltyException: LoyaltyException?, forceLoad: Boolean = false): Single<StoreStatus> {
         return getStore(storeId, forceLoad).flatMap { store ->
-            saveToLocalStorageIfNecessary(store = store)
+            saveToLocalStorageIfNecessary(store = store, forceLoad = true)
             Single.just(StorePresent(store, loyaltyException))
         }
     }
@@ -181,9 +182,9 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         }
     }
 
-    private fun saveToLocalStorageIfNecessary(store: Store): Boolean {
+    private fun saveToLocalStorageIfNecessary(store: Store, forceLoad: Boolean = false): Boolean {
         val localStoreId = userLocalStoreRepository.getLocalStore()?.id
-        if (localStoreId != store.id) {
+        if (localStoreId != store.id || forceLoad) {
             userLocalStoreRepository.saveLocalStore(store)
             return true
         }

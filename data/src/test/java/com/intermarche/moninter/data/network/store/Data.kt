@@ -1,10 +1,12 @@
 package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
+import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson
 import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.ECommerceJson
 import com.intermarche.moninter.data.network.store.StoreJson.GeoIdentityJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
+import com.intermarche.moninter.data.network.store.StoreJson.StoreNewsJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson
 import com.intermarche.moninter.data.network.store.delivery.NextTimeSlotJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
@@ -40,7 +42,7 @@ class Data {
                                                           longitude = 1.27541,
                                                           townLabel = "Châteauponsac",
                                                           typeAddress = 1)
-        private val driveAnd24ECommerce = ECommerceJson(
+        val driveAnd24ECommerce = ECommerceJson(
                 services = listOf(StoreJson.ServiceJson("bou", "Boucherie", url = null),
                                   StoreJson.ServiceJson("ess24", "Station service 24/24", url = null),
                                   StoreJson.ServiceJson("D", "Drive", url = null),
@@ -50,6 +52,38 @@ class Data {
                 isPrivate = false,
                 isSatellite = false
         )
+        val emptyNewsJson = ConfigurationStoreJson(emptyList())
+        val newsJsonPriority = StoreNewsJson(
+                beginDate = "2017-05-04T00:00:00.000+0000",
+                isActive = true,
+                highestPriority = true,
+                weighting = 1,
+                news = "test message priority",
+                endDate = null)
+        val newsJson1 = StoreNewsJson(beginDate = "2017-05-04T00:00:00.000+0000",
+                                      isActive = true,
+                                      highestPriority = false,
+                                      weighting = 1,
+                                      news = "test message 1",
+                                      endDate = null)
+        val newsJson2 = StoreNewsJson(beginDate = "2017-05-04T00:00:00.000+0000",
+                                      isActive = true,
+                                      highestPriority = false,
+                                      weighting = 1,
+                                      news = "test message 1",
+                                      endDate = null)
+        val newsJsonOutDate = StoreNewsJson(beginDate = "2017-05-04T00:00:00.000+0000",
+                                            isActive = true,
+                                            highestPriority = false,
+                                            weighting = 1,
+                                            news = "test message 1",
+                                            endDate = "2017-05-04T01:00:00.000+0000")
+        val newsJsonDisabled = StoreNewsJson(beginDate = "2017-05-04T00:00:00.000+0000",
+                                             isActive = false,
+                                             highestPriority = false,
+                                             weighting = 1,
+                                             news = "test message 1",
+                                             endDate = null)
         private val contacts = listOf(
                 ContactJson("1", "telephone", "0555765758"),
                 ContactJson("2", "fax", "0555765900"),

@@ -20,7 +20,7 @@ class PlaceholderMarketPlaceOrdersListFragment : BaseFragment() {
 
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
     }

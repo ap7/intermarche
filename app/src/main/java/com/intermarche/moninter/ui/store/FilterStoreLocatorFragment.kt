@@ -76,7 +76,7 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
         return inflater.inflate(R.layout.store_locator_filter_view, container, false)
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
     }

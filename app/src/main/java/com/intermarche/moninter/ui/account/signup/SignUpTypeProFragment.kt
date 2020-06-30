@@ -52,7 +52,7 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
         return binding.root
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         requireActivity().injector.signUpComponent().inject(this)
     }

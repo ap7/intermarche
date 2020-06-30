@@ -34,7 +34,7 @@ class AccountCompletionFragment : FullFormFragment(isDisplayingTermsOfService = 
     val activity: Activity
         get() = requireActivity()
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         activity.injector.signUpComponent().inject(this)
         form = viewModel.form

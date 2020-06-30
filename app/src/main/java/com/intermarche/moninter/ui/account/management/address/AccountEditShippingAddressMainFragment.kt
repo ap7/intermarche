@@ -159,7 +159,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
         viewModel.listener = null
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
         callbacks = context as? Callbacks

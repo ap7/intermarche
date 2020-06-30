@@ -96,7 +96,7 @@ class AccountConnectedFragment : BaseFragment() {
     }
 
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
         callbacks = context as Callbacks
@@ -150,7 +150,7 @@ class AccountConnectedFragment : BaseFragment() {
         viewModel.onResume()
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?, inflater: MenuInflater?) {
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         inflater?.inflate(R.menu.account_connected_menu, menu)
         return super.onCreateOptionsMenu(menu, inflater)
 

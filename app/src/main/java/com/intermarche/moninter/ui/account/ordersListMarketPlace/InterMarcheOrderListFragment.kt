@@ -76,7 +76,7 @@ class InterMarcheOrderListFragment : BaseFragment() {
 
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
         if (context is TagManagerInterfaceOrderList) {

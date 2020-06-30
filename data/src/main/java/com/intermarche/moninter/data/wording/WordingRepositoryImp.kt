@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import timber.log.Timber
 
 class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContract, val cache: Cache<WordingCache>) : WordingRepository {
@@ -28,6 +29,7 @@ class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContrac
     @SuppressLint("CheckResult")
     override fun syncWording() {
         remoteConfigContract.getRemoteConfigString(REMOTE_WORDING_KEY)
+                .subscribeOn(ItmSchedulers.io())
                 .map {
                     return@map Gson().fromJson(it, Map::class.java)
                 }
@@ -45,6 +47,7 @@ class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContrac
                     cache.put(cacheKey, it)
                     true
                 }
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                Timber.d("sync wording $it")
                            },

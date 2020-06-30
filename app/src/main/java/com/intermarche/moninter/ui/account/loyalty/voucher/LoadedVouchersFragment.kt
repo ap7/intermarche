@@ -23,7 +23,7 @@ class LoadedVouchersFragment : BaseFragment() {
     lateinit var viewModel: UserVouchersViewModel
     lateinit var bindings: VouchersLoadedFragmentBinding
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
     }

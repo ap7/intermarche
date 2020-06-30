@@ -52,7 +52,7 @@ class CheckoutSignUpTypePartFragment : FullFormFragment(isDisplayingTermsOfServi
         return super.onCreateView(inflater, container, savedInstanceState)
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         requireActivity().injector.signUpComponent().inject(this)
         form = viewModel.form

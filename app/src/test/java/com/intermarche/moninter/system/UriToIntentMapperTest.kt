@@ -41,6 +41,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.checkIsUrl
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
@@ -336,5 +337,20 @@ internal class UriToIntentMapperTest {
         verify(activity).startActivity(argThat {
             it.component.className == SplashScreenActivity::class.java.canonicalName
         })
+    }
+
+    @Test
+    fun should_be_false_when_is_deeplink() {
+        val searchLink = "monintermarche://intermarche.com/recherche/pomme"
+        val uri = Uri.parse(searchLink)
+        assert(!uri.checkIsUrl())
+
+    }
+
+    @Test
+    fun should_be_true_when_url() {
+        val uri = Uri.parse("https://www.google.com")
+        assert(uri.checkIsUrl())
+
     }
 }

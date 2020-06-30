@@ -42,7 +42,7 @@ class GeneralEditTextDialogFragment : DialogFragment(), ShoppingListCreationCall
         return bindings.root
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
         if (context is GeneralFormDialogFragmentListener) {
@@ -57,7 +57,7 @@ class GeneralEditTextDialogFragment : DialogFragment(), ShoppingListCreationCall
 
     override fun onResume() {
         super.onResume()
-        dialog.window?.apply {
+        dialog?.window?.apply {
             setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             setGravity(Gravity.CENTER)
         }
@@ -86,8 +86,10 @@ class GeneralEditTextDialogFragment : DialogFragment(), ShoppingListCreationCall
     }
 
     override fun launchChooseBetweenShoppingListsDialog() {
-        product?.let {
-            ChooseBetweenShoppingListsDialogFragment.newInstance(product = it, fragmentManager = fragmentManager)
+        product?.let { prod ->
+            fragmentManager?.let { manager ->
+                ChooseBetweenShoppingListsDialogFragment.newInstance(product = prod, fragmentManager = manager)
+            }
         } ?: listener?.onSuccessfulListOperation(popupContext)
     }
 
@@ -100,7 +102,7 @@ class GeneralEditTextDialogFragment : DialogFragment(), ShoppingListCreationCall
         CREATE_LIST
     }
 
-    override fun onDismiss(dialog: DialogInterface?) {
+    override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
         listener?.notifyListAdapter()
     }

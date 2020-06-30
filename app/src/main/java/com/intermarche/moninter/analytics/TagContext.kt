@@ -436,31 +436,28 @@ interface UpdateUserPropertiesListener {
 fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null, acceptSubstitution: Boolean? = null): Bundle {
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.ITEM_ID, idProduit)
-    bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
-    bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
-    bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
-    bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify()
-            ?: TagManager.UNDEFINED)
+    //bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
+    //bundle.putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "${universeId.toString()}/${shelveId.toString()}/${familyId.toString()}")
+    //bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
+    //bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify()
+    //        ?: TagManager.UNDEFINED)
     bundle.putDouble(FirebaseAnalytics.Param.PRICE, price)
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
-    if (index != null) {
-        bundle.putLong(FirebaseAnalytics.Param.INDEX, index.toLong())
-    }
-    bundle.putString(PRODUCT_DIMENSION_57, getBenefitTag(this))
-    bundle.putString(PRODUCT_DIMENSION_58, getBenefitTag(this))
-    bundle.putString(PRODUCT_DIMENSION_59, if (context?.isTablet() == true) "Tablet" else "Mobile")
-    bundle.putLong(PRODUCT_DIMENSION_104, if (isAvailable) 1 else 0)
-    bundle.putString(PRODUCT_DIMENSION_60, context?.javaClass?.simpleName ?: "")
-    if (isMarketPlace) {
-        bundle.putString(PRODUCT_DIMENSION_62, marketPlace?.seller?.name ?: "")
-        bundle.putString(PRODUCT_DIMENSION_63, marketPlace?.seller?.ratings?.rate?.toString() ?: "")
-        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString()
-                ?: "")
-        bundle.putString(PRODUCT_DIMENSION_65, marketPlace?.offers?.size.toString())
-    }
-    acceptSubstitution?.let {
-        bundle.putString(PRODUCT_DIMENSION_66, it.toString())
-    }
+//    bundle.putString(PRODUCT_DIMENSION_57, getBenefitTag(this))
+//    bundle.putString(PRODUCT_DIMENSION_58, getBenefitTag(this))
+//    bundle.putString(PRODUCT_DIMENSION_59, if (context?.isTablet() == true) "Tablet" else "Mobile")
+//    bundle.putLong(PRODUCT_DIMENSION_104, if (isAvailable) 1 else 0)
+//    bundle.putString(PRODUCT_DIMENSION_60, context?.javaClass?.simpleName ?: "")
+//    if (isMarketPlace) {
+//        bundle.putString(PRODUCT_DIMENSION_62, marketPlace?.seller?.name ?: "")
+//        bundle.putString(PRODUCT_DIMENSION_63, marketPlace?.seller?.ratings?.rate?.toString() ?: "")
+//        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString()
+//                ?: "")
+//        bundle.putString(PRODUCT_DIMENSION_65, marketPlace?.offers?.size.toString())
+//    }
+//    acceptSubstitution?.let {
+//        bundle.putString(PRODUCT_DIMENSION_66, it.toString())
+//    }
     return bundle
 }
 

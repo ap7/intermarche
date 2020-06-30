@@ -44,7 +44,7 @@ class AccountDiscountCodeDetailsFragment : BaseFragment(), TitledFragment {
         codeCode = arguments?.getString(ARG_CODE)!!
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
     }

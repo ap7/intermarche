@@ -32,7 +32,7 @@ class SignInDialog : DialogFragment() {
             else -> null
         }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
         launchSignInActivity(AUTH_REQUEST_CODE)

@@ -29,7 +29,7 @@ class AvailableVouchersFragment : BaseFragment() {
         return bindings.root
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
     }

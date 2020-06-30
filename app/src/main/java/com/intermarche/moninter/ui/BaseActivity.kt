@@ -36,8 +36,6 @@ import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
-import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountActivity.Companion
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
@@ -46,9 +44,9 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getStringResourceId
+import com.intermarche.moninter.utils.RxErrorHandlerManager
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
 import com.jcminarro.philology.Philology
 import io.didomi.sdk.Didomi
 import io.github.inflationx.viewpump.ViewPumpContextWrapper
@@ -98,6 +96,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(ViewPumpContextWrapper.wrap(Philology.wrap(newBase)))
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
@@ -229,6 +228,9 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         sendScreenTag()
         tagManager.setBatchDoNotDisturbMode(false)
         LocalBroadcastManager.getInstance(this).registerReceiver(ratingBroadcastReceiver, IntentFilter(MonInterApplication.SHOW_RATING_POPUP))
+        if (!RxErrorHandlerManager.isHandlerInitialized) {
+            RxErrorHandlerManager.setHandler()
+        }
         observeOnRemoteConfig()
     }
 
@@ -244,24 +246,30 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     private fun observeOnRemoteConfig() {
-        baseCompositeDisposable += remoteConfigContract.fetchRemoteConfigData()
-                .onErrorResumeNext { it: Throwable ->
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "Failed to fetch remote config !! rcId : ${onlinePreferences.getAuthProfile()?.accountId} ${this::class.java.simpleName}.observeOnRemoteConfig()")
-                    return@onErrorResumeNext Observable.just(false)
-                }
-                .flatMap {
-                    WordingServiceImp.syncWording()
-                    featureFlippingRepository.fetchAppFeatures()
-                }
+        remoteConfigContract.fetchRemoteConfigData(onSuccess = {
+            syncWithRemoteConfig()
+        }, onFailed = {
+            syncWithRemoteConfig(it)
+        })
+
+    }
+
+    private fun syncWithRemoteConfig(error: Throwable? = null) {
+        if (error != null) {
+            CrashlyticsExceptionReporter.reportNotFatalException(error, "Failed to fetch remote config !! rcId : ${onlinePreferences.getAuthProfile()?.accountId} ${this::class.java.simpleName}.observeOnRemoteConfig()")
+        }
+        WordingServiceImp.syncWording()
+        baseCompositeDisposable += featureFlippingRepository.fetchAppFeatures()
                 .map {
                     LocalFeatureFlipping.initAppFeaturesList(it)
                 }
-                .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                            }, {
                                Timber.e(it)
                            })
+
 
     }
 
@@ -461,7 +469,7 @@ class MandatoryUpdateDialog : DialogFragment() {
         }
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         delegate = activity as Delegate
     }

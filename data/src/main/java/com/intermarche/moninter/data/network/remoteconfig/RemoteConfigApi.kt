@@ -17,13 +17,13 @@ class RemoteConfigApi(private val refreshIntervalSec: Long, private val isDebugV
         setDefaultsAsync(if (isDebugVersion) DEBUG_DEFAULT_VALUES else RELEASE_DEFAULT_VALUES)
     }
 
-    override fun fetchRemoteConfigData(): Observable<Boolean> {
-        return Observable.create { emitter ->
-            remoteConfig.fetchAndActivate().addOnSuccessListener {
-                emitter.onNext(it)
-            }.addOnFailureListener {
-                emitter.onError(it)
-            }
+
+
+    override fun fetchRemoteConfigData(onSuccess: (() -> Unit)?, onFailed: ((t: Throwable) -> Unit)?) {
+        remoteConfig.fetchAndActivate().addOnSuccessListener {
+           onSuccess?.invoke()
+        }.addOnFailureListener {
+            onFailed?.invoke(it)
         }
     }
 

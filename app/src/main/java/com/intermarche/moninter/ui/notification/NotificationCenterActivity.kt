@@ -12,7 +12,9 @@ import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
+import com.intermarche.moninter.utils.checkIsUrl
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -44,7 +46,7 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-         viewModel = getViewModel {
+        viewModel = getViewModel {
             viewModelFactory.supply()
         }
         bindings.model = viewModel
@@ -57,9 +59,9 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
             }
         })
         viewModel.onUserEnableNotificationListener.observe(this, Observer {
-            if (it){
+            if (it) {
                 displaySnackbar(messageResId = R.string.notification_enabled_success_message)
-             }
+            }
         })
 
         itemTouchHelper.attachToRecyclerView(bindings.notificationCenterList)
@@ -106,11 +108,15 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
     }
 
     private fun redirect(uri: Uri) {
-        val uriMapper = uriToIntentMapperFactory.supply(this, true)
-        try {
-            uriMapper.dispatchData(uri)
-        } catch (e: IllegalArgumentException) {
-            Timber.e(e, "Invalid deep links")
+        if (uri.checkIsUrl()) {
+            openCustomTab(uri)
+        } else {
+            val uriMapper = uriToIntentMapperFactory.supply(this, true)
+            try {
+                uriMapper.dispatchData(uri)
+            } catch (e: IllegalArgumentException) {
+                Timber.e(e, "Invalid deep links")
+            }
         }
     }
 
@@ -121,3 +127,4 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         super.onDestroy()
     }
 }
+

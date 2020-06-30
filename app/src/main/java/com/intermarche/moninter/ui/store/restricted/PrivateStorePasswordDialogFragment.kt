@@ -37,7 +37,7 @@ class PrivateStorePasswordDialogFragment : DialogFragment(), Listener {
 
     var callbacks: Callbacks? = null
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         callbacks = context as Callbacks
         injector.appComponent().inject(this)

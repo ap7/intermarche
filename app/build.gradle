@@ -312,7 +312,7 @@ dependencies {
 
     implementation(name: 'critizr', ext: 'aar')
 
-    implementation "androidx.appcompat:appcompat:$androidx_version"
+    implementation "androidx.appcompat:appcompat:$appcompat_version"
     implementation "androidx.cardview:cardview:$androidx_version"
     implementation "androidx.gridlayout:gridlayout:$androidx_version"
     implementation "com.google.android.material:material:$material_version"

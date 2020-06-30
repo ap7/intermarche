@@ -24,7 +24,7 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
 
     companion object {
         const val PRODUCT_KEY = "PRODUCT_KEY"
-        fun newInstance(product: Product, fragmentManager: FragmentManager?) = ChooseBetweenShoppingListsDialogFragment().apply {
+        fun newInstance(product: Product, fragmentManager: FragmentManager) = ChooseBetweenShoppingListsDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(PRODUCT_KEY, product)
             }
@@ -39,7 +39,7 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
     lateinit var bindings: com.intermarche.moninter.databinding.ShoppingListDialogFragmentBinding
     lateinit var product: Product
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
         if (context is ChooseBetweenShoppingListsDialogFragmentCallback) chooseBetweenShoppingListsDialogFragmentCallback = context
@@ -62,7 +62,7 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
 
     override fun onResume() {
         super.onResume()
-        dialog.window?.apply {
+        dialog?.window?.apply {
             setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             setGravity(Gravity.CENTER)
         }

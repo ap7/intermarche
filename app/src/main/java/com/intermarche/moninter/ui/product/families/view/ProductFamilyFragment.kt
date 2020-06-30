@@ -88,7 +88,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
 
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         activity?.injector?.appComponent()?.inject(this)
         delegate = activity as Delegate
@@ -254,7 +254,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
         requireActivity().let {
             tagManager.sendAddToSHoppingListInteractionEvent(it, product.idProduit)
         }
-        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = fragmentManager)
+        fragmentManager?.let {
+            ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = it)
+        }
     }
 
 

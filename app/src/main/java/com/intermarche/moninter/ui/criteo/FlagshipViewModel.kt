@@ -63,7 +63,7 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                                            expandedViews = mutableSetOf(),
                                            resources = resources,
                                            layout = R.layout.flagship_product_item,
-                                           isMatchParent = productsViewModelList.size < 3,
+                                           isMatchParent = productsList.size < 3,
                                            stoFormat = stoFormatCustom,
                                            listener = productListener)
         })

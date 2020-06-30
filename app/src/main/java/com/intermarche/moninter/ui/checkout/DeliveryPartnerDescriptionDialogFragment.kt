@@ -53,7 +53,7 @@ class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
 
     override fun onResume() {
         super.onResume()
-        dialog.window?.apply {
+        dialog?.window?.apply {
             setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             setGravity(Gravity.CENTER)
         }

@@ -98,7 +98,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         val metrics = resources.displayMetrics
         val width = (metrics.widthPixels * 0.65f).toInt()
         val height = (metrics.heightPixels * 0.69f).toInt()
-        dialog.window?.setLayout(width, height)
+        dialog?.window?.setLayout(width, height)
     }
 
 

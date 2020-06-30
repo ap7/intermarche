@@ -101,7 +101,7 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
         }
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         activity.injector.signUpComponent().inject(this)
     }

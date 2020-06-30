@@ -203,6 +203,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         }
         checkNotifications()
     }
+
 }
 
 class NotificationCenterViewModelFactory(private val notificationRepository: NotificationRepository, val resources: Resources, private val notificationsManager: MobileNotificationsManager) {

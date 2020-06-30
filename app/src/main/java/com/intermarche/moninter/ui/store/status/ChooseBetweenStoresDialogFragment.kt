@@ -52,7 +52,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
         return binding.root
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
 
         injector.appComponent().inject(this)

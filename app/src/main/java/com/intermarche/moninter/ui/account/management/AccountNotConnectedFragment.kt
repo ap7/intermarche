@@ -56,7 +56,7 @@ class AccountNotConnectedFragment : BaseFragment(), SignInDialog.Callbacks {
         return inflater.inflate(R.layout.account_not_connected_fragment, container, false)
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
         callbacks = context as Callbacks

@@ -66,6 +66,15 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
                     }
                 }
             }
+            if (!notLogOnUserUi){
+                form.setOnClickListener {
+                    launchContactSavActivity()
+                }
+                form.show()
+            }else{
+                form.go()
+            }
+
         } else {
             if (notLogOnUserUi) {
                 call_help_button.go()

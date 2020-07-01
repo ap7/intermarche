@@ -6,9 +6,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.bumptech.glide.Glide
-import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue
 import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
@@ -47,6 +47,7 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFe
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -99,6 +100,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
@@ -158,8 +160,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val tgtgContainner by bindView<View>(R.id.home_tgtg)
     private val tgtgButton by bindView<View>(R.id.tgtg_button)
     private val tgtgMoreInfo by bindView<View>(R.id.tgtg_more_info)
+    private var storeMessageContainer: View? = null
 
     private var pdvId: String? = null
+    var initialIndexHomeCustomisation = 1
+    var hasPdvMessage = false
 
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(id.home_prospectuses),
@@ -180,14 +185,19 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     val disposables = CompositeDisposable()
     private val luckyCartDisposable = CompositeDisposable()
+
     @Inject
     lateinit var viewModel: HomeViewModel
+
     @Inject
     lateinit var productUniversesViewModel: ProductUniversesViewModel
+
     @Inject
     lateinit var exceptionReporter: ExceptionReporter
+
     @Inject
     lateinit var syncAccountInteractor: SyncAccountInteractor
+
     @Inject
     lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
     @Inject lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
@@ -479,18 +489,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun updateItemsPositions(homeRowList: List<HomeRemoteRowModel> = listOf()) {
-
         removeRemoteViews()
-
+        initialIndexHomeCustomisation = if (hasPdvMessage) 2 else 1
         updateLocalItemsPosition()
-
         rearrangeItemView(id.flagship, 4) // Add Criteo-Flagship in 5th position
-
         updateRemoteItemsPosition(homeRowList)
     }
 
     private fun updateLocalItemsPosition() {
-        var index = 1
+        var index = initialIndexHomeCustomisation
         HomeCustomisation.items.forEach {
 
             when (it.keyLocal) {
@@ -574,6 +581,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                           onTimeSlotsClickListener = {
                                               goTo(TimeSlotsActivity.createIntent(this))
                                           })
+                bindStoreMessage(storeStatus.store)
                 if (storeStatus.store.eCommerceIsAvailable()) {
                     screenName = Home_SCREEN_NAME_TAG_ECOM
                     manageNextTimeSlot()
@@ -583,10 +591,29 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 }
                 tagManager.tagScreenView(this, screenName)
                 loadBanner(storeStatus)
-
                 checkTgt(storeStatus.store.id)
             }
+            else -> bindStoreMessage(null)
         }
+    }
+
+    private fun bindStoreMessage(store: Store?) {
+        store?.storeNewsList?.firstOrNull()?.let {
+            if (storeMessageContainer != null) {
+                root_scroll.removeView(storeMessageContainer)
+            }
+            if (it.message.isBlank()) {
+                return
+            }
+            storeMessageContainer = inflate(R.layout.home_store_container)
+            storeMessageContainer?.findViewById<TextView>(R.id.home_store_message_text)?.text = it.message
+            hasPdvMessage = true
+            root_scroll.addView(storeMessageContainer, 1)
+        } ?: kotlin.run {
+            hasPdvMessage=false
+            if (storeMessageContainer != null) root_scroll.removeView(storeMessageContainer)
+        }
+
     }
 
     private fun checkTgt(storeId: String?) {
@@ -736,3 +763,5 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         swipeRefresh.isRefreshing = false
     }
 }
+
+

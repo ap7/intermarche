@@ -24,8 +24,8 @@
         <variable name="productUniversesViewModel"
             type="com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel" />
 
-        <variable name="flagshipViewModel" type="com.intermarche.moninter.ui.criteo.FlagshipViewModel" />
-
+        <variable name="flagshipViewModel"
+            type="com.intermarche.moninter.ui.criteo.FlagshipViewModel" />
     </data>
 
     <RelativeLayout android:id="@+id/cl_root_content"
@@ -125,10 +125,10 @@
 
                             <TextView android:id="@+id/txtLabelCommande"
                                 style="@style/AppTheme.TextAppearance.labelCommandeHome"
-                                android:text="@string/txt_label_commandes_home"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_below="@+id/txtUserName" />
+                                android:layout_below="@+id/txtUserName"
+                                android:text="@string/txt_label_commandes_home" />
 
                             <ImageView android:id="@+id/btnConfigureHome"
                                 android:layout_width="@dimen/value_24dp"
@@ -191,6 +191,8 @@
                 android:clipChildren="false"
                 app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+
+
                 <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@color/white"
@@ -208,9 +210,11 @@
                             app:cardElevation="@dimen/value_2dp">
 
                             <include layout="@layout/home_store" />
-
-
                         </androidx.cardview.widget.CardView>
+
+
+
+
                         <!-- Pending order -->
                         <androidx.cardview.widget.CardView android:id="@+id/home_pending_order_container"
                             style="@style/AppTheme.CardView.commandeHome"

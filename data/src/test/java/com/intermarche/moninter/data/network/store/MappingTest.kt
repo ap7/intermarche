@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PDV_MESSAGE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
@@ -36,10 +37,13 @@ import com.intermarche.moninter.data.network.checkout.Data as DeliveryMethodsDat
 
 class MappingTest {
     private lateinit var data: Data
+    private  var mockPreferences = mock<SharedPreferences>()
 
     @Before
     fun before() {
         data = Data()
+        LocalFeatureFlipping.init(mockPreferences)
+        given(mockPreferences.getBoolean(PDV_MESSAGE_FEATURE_ID,false)).willAnswer { true }
     }
 
     @Test

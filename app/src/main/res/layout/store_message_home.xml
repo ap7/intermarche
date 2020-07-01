@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/home_store_message_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="@dimen/value_8dp"
+    tools:context=".ui.home.v2.HomeActivity"
+    >
+
+    <ImageView android:id="@+id/home_store_message_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_8dp"
+        android:layout_marginTop="@dimen/value_8dp"
+        android:contentDescription="@null"
+        android:tint="@color/intermarche_black"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_store" />
+
+    <TextView android:id="@+id/home_store_title"
+        style="@style/AppTheme.TextAppearance.Title.Bold"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:text="@string/store_detail_message_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/home_store_message_image"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView android:layout_width="0dp"
+        android:id="@+id/home_store_message_text"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_1dp"
+        android:fontFamily="@font/opensans_regular"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="@id/home_store_title"
+        app:layout_constraintTop_toBottomOf="@id/home_store_title"
+        tools:text="Cette semaine. Eo adducta re per Isauriam, rege Persarum bellis finitimis inligato repellenteque a conlimitiis suis ferocissimas In his tractibus navigerum nusquam visitur flumen sed in locis plurimis aquae suapte natura calentes emergunt ad usus aptae multiplicium medelarum. verum has quoque regiones pari sorte." />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

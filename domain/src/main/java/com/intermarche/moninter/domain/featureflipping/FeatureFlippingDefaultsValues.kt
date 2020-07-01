@@ -33,4 +33,5 @@ object FeatureFlippingIds {
     const val LAD_FEATURE_ID="lad"
     const val DISPLAY_WORDING_FEATURE_ID = "display_wording_id"
     const val LOT_PICNIC_FEATURE_ID = "lot_picnic"
+    const val PDV_MESSAGE_FEATURE_ID="message_pdv"
 }

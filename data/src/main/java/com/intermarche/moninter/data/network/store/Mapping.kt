@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.ServiceJson
 import com.intermarche.moninter.data.network.store.StoreJson.StoreNewsJson
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -49,7 +50,7 @@ internal fun StoreJson.toStore(): Store {
                      GeoIdentity(region = it.region, countryCode = it.countryCode, department = it.department, departmentCode = it.departmentCode)
                  },
                  exceptionalDates = exceptionalDates,
-                 storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons))
+                 storeNewsList = if (LocalFeatureFlipping.isFeaturePDVMessageEnabled()) mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons) else emptyList())
 
 }
 

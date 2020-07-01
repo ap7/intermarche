@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.store
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
@@ -99,6 +100,7 @@ data class Store(
                            val countryCode: String) : Parcelable
 
     fun getStoreNews(): String? {
+        if (!LocalFeatureFlipping.isFeaturePDVMessageEnabled()) return null
         return storeNewsList?.filter { it.beginDate.isBefore(ZonedDateTime.now()) && it.endDate.isAfter(ZonedDateTime.now()) && it.isActive }?.run {
             (this.firstOrNull { it.highestPriority }
                     ?: this.firstOrNull())?.message

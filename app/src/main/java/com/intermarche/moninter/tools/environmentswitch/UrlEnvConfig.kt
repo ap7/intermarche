@@ -89,6 +89,41 @@ class UrlEnvConfig private constructor(
                                luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                                luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
 
+        val HOMOLOGATION = wsConfig(baseUrl = "https://homologation-api-red.mousquetaires.com",
+                               newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
+                               appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
+                               appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
+                               itmConnectDiscoveryUrl = "https://ppr-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_HOMOLOGATION}/.well-known/openid-configuration",
+                               itmConnectDiscoveryUrlLegacy = "https://ppr-itmconnect.mousquetaires.com/auth/realms/${REALM_ITM_CONNECT_HOMOLOGATION}/.well-known/openid-configuration",
+                               loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
+                               termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
+                               loyaltyBasePath = "/cartefidelite/v1/",
+                               loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
+                               catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
+                               catalinaKey = "1320686422602744",
+                               mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
+                               mkpOrders = "https://ppr-www.intermarche-shopping.fr/op/orders?connect=true",
+                               favouriteListsUrl = "/consommateur/v1/consommateurs/",
+                               luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                               luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+        val POSTPROD = wsConfig(baseUrl = "https://postprod-api-red.mousquetaires.com",
+                                newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
+                                appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
+                                appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
+                                itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
+                                itmConnectDiscoveryUrlLegacy = "https://uat-itmconnect.mousquetaires.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
+                                loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
+                                termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
+                                loyaltyBasePath = "/cartefidelite/v1/",
+                                loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
+                                catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
+                                catalinaKey = "1320686422602744",
+                                mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
+                                mkpOrders = "https://ppr-www.intermarche-shopping.fr/op/orders?connect=true",
+                                favouriteListsUrl = "/consommateur/v1/consommateurs/",
+                                luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                                luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
                             newsletterEnv = "/gestiondecompte/ReferentielClient/v1/",
                             appVersionApiBaseUrl = "https://api-red.mousquetaires.com/mobileversions/",
@@ -155,4 +190,5 @@ class UrlEnvConfig private constructor(
 }
 
 const val REALM_ITM_CONNECT_DEFAULT = "red-mobile"
+const val REALM_ITM_CONNECT_HOMOLOGATION= "red-mobile-homologation"
 const val REALM_ITM_CONNECT_POST_PROD = "red-mobile-postprod"

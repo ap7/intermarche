@@ -43,11 +43,14 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDa
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeForced
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.HOMOLOGATION
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.POSTPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig.Companion
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService
@@ -162,23 +165,13 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideWSConfig(): UrlEnvConfig {
-        return when (LocalEnvironmentSwitch.selectedEnvironment()) {
-            QA -> UrlEnvConfig.QA
-            INT -> UrlEnvConfig.INTEG
-            PREPROD -> UrlEnvConfig.PREPROD
-            else -> UrlEnvConfig.PROD
-        }
+        return LocalEnvironmentSwitch.selectedEnvironment().urlEnvConfig
     }
 
     @Provides
     @Nullable
     fun provideDynatraceConfig(): DynatraceEnvConfig? {
-        return when (LocalEnvironmentSwitch.selectedEnvironment()) {
-            QA -> DynatraceEnvConfig.QA
-            INT -> DynatraceEnvConfig.INTEG
-            PREPROD -> DynatraceEnvConfig.PREPROD
-            else -> DynatraceEnvConfig.PROD
-        }
+        return LocalEnvironmentSwitch.selectedEnvironment().dynatraceEnvConfig
     }
 
 

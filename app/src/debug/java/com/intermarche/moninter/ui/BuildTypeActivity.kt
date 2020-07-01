@@ -23,7 +23,9 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DISPLA
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.HOMOLOGATION
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.POSTPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
@@ -190,6 +192,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             R.id.env_int -> INT
             R.id.env_preprod -> PREPROD
             R.id.env_prod -> PROD
+            R.id.env_homologation->HOMOLOGATION
+            R.id.env_postprod->POSTPROD
             else -> PROD
         }
     }

@@ -12,6 +12,14 @@
             android:checkable="true"
             android:title="@string/env_preprod" />
 
+        <item android:id="@+id/env_homologation"
+            android:checkable="true"
+            android:title="@string/env_homologation" />
+
+        <item android:id="@+id/env_postprod"
+            android:checkable="true"
+            android:title="@string/env_postprod" />
+
         <item android:id="@+id/env_prod"
             android:checkable="true"
             android:title="@string/env_prod" />

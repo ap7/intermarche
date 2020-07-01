@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNomadismEnabled
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
@@ -62,6 +63,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     private lateinit var storeInfoViewManager: StoreInfoViewManager
     private val storeChange by bindView<TextView>(R.id.loyalty_store_selectedstore_change)
     private val nextButton by bindView<Button>(R.id.loyalty_store_next_button)
+    private val changeStoreMsg by bindView<Button>(R.id.change_store_msg)
     private var disposable = CompositeDisposable()
     var dialog: AlertDialog? = null
 
@@ -122,6 +124,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
             }
         }
         manageLoyaltyStore()
+        changeStoreMsg.text = getString(if (isNomadismEnabled()) R.string.loyalty_store_text_nomadism else R.string.loyalty_store_text)
     }
 
     private fun showKeepOrChangeLoyaltyPdvDialog() {
@@ -130,7 +133,11 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         tagManager.tagEvent(this,getString(R.string.interaction_loyalty_pdv_popup),eventLabel = null)
         dialog = builder.show()
         dialog?.apply {
-            findViewById<TextView>(R.id.ls_dialog_body).wording = getString(R.string.loyalty_store_change_dialog_body, lsStore?.fullStoreName).toHtmlSpanned()
+            findViewById<TextView>(R.id.ls_dialog_body).wording = getString(if (isNomadismEnabled()) {
+                R.string.loyalty_store_change_dialog_body_nomadism
+            } else {
+                R.string.loyalty_store_change_dialog_body
+            }, lsStore?.fullStoreName).toHtmlSpanned()
             findViewById<Button>(R.id.keep_ls_loyalty_pdv_Button).setOnClickListener {
                 this.dismiss()
                 nextStep()

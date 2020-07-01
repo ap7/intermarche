@@ -6,11 +6,15 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
+import io.reactivex.subjects.PublishSubject
 
 
 class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesStorage,
@@ -26,6 +30,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         private const val STOCK_CHANGED_DELIMITER = "."
 
     }
+    val loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
 
     override fun getAuthProfile(): AuthProfile? {
         synchronized(this) {
@@ -109,6 +114,8 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     override fun saveLoyaltyStore(store: Store) {
         synchronized(this) {
             preferencesStorage.save(LOYALTY_STORE_KEY, gson.toJson(store))
+            loyaltyStoreSaveObservable.onNext(StorePresent(store))
+
         }
     }
 
@@ -127,6 +134,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     override fun removeLoyaltyStore() {
         synchronized(this) {
             preferencesStorage.remove(LOYALTY_STORE_KEY)
+            loyaltyStoreSaveObservable.onNext(StoreStatusUnknown(Exception("Store removed")))
         }
     }
 
@@ -134,6 +142,10 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         synchronized(this) {
             return preferencesStorage.contains(LOYALTY_STORE_KEY)
         }
+    }
+
+    override fun observeLoyaltyStore() : Observable<StoreStatus> {
+        return loyaltyStoreSaveObservable
     }
 
     override fun isAnimationConsentAccepted(animationId: Int): Boolean {

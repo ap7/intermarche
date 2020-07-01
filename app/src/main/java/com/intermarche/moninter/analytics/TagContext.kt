@@ -1,5 +1,6 @@
 package com.intermarche.moninter.analytics
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -35,6 +36,7 @@ import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.util.toSlugify
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
@@ -49,11 +51,13 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.utils.isTablet
@@ -65,10 +69,23 @@ import java.util.Locale
 
 class TagContext(private val productCategoryRepository: ProductCategoryRepository,
                  private val shoppingCartRepository: ShoppingCartRepository,
-                 private val dataLayerRepository: DataLayerRepository) {
+                 private val dataLayerRepository: DataLayerRepository,
+                 private val onlinePreferences: OnlinePreferences) {
 
     init {
         observeCategories()
+        observeLoyaltyStore()
+    }
+
+    @SuppressLint("CheckResult")
+    fun observeLoyaltyStore(){
+        onlinePreferences.observeLoyaltyStore().subscribe {
+            if (it is StorePresent){
+                onLoyaltyStoreSaved(it.store)
+            } else {
+                onLoyaltyStoreRemoved()
+            }
+        }
     }
 
     var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
@@ -279,6 +296,19 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         userProperties[USER_CONTACTCHAN_OPT_KEY] = dataLayer.userContactChannelOptin
         userProperties[USER_SEG_RFM_KEY] = dataLayer.userSegRfm
         userProperties[USER_EMAIL_KEY] = dataLayer.userEmail?.toMD5()
+        userProperties[USER_STORE_ID_ITM_KEY] = pdvId
+        userProperties[USER_STORE_ECOMMERCE_STATUS_KEY] = dataLayer.storeEcommerceStatus
+        updateUserPropertiesListener?.onUpdateUserProperties()
+    }
+
+
+    fun onLoyaltyStoreSaved(store: Store) {
+        userProperties[USER_FID_STORE_ID_ITM_KEY] = store.id
+        updateUserPropertiesListener?.onUpdateUserProperties()
+    }
+
+    fun onLoyaltyStoreRemoved() {
+        userProperties.remove(USER_FID_STORE_ID_ITM_KEY)
         updateUserPropertiesListener?.onUpdateUserProperties()
     }
 
@@ -396,8 +426,11 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val USER_LOGIN_KEY = "user_login"
         const val USER_ID_KEY = "user_id"
         const val USER_ID_WEB_KEY = "user_id_web"
+        const val USER_FID_STORE_ID_ITM_KEY = "user_fid_store_id_itm"
         const val USER_ACCOUNT_TYPE_KEY = "user_account_type"
         const val USER_ECUSTOMER_STAT_KEY = "user_ecustomer_stat"
+        const val USER_STORE_ID_ITM_KEY = "store_id_itm"
+        const val USER_STORE_ECOMMERCE_STATUS_KEY = "store_ecommerce_status"
         const val USER_ORDER_CHANNELS_KEY = "user_order_channels"
         const val USER_SEG_RFM_KEY = "user_seg_rfm"
         const val USER_EMAIL_KEY = "user_email_md5"

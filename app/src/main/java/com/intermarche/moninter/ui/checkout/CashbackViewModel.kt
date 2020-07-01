@@ -15,6 +15,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNomadismEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.product.round
@@ -163,8 +164,8 @@ class CashbackViewModel(private val userProfile: UserProfile,
         balance = status?.infos?.balance?.let { it / 100.0 } ?: .0
 
         isShown.set(hasLoyaltyCard)
-        isDifferentStoreWarning.set(hasLoyaltyCard && !isFidStore)
-        isCashbackPossible.set(isFidStore && hasLoyaltyCard && balance > .0)
+        isDifferentStoreWarning.set(hasLoyaltyCard && !isFidStore && !isNomadismEnabled())
+        isCashbackPossible.set((isFidStore || isNomadismEnabled()) && hasLoyaltyCard && balance > .0)
         maxCashbackAmount.set(balance)
         fidStoreName.set(userProfile.getLoyaltyStore()?.fullStoreName)
     }

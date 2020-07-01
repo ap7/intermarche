@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MARKET
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MAX_ORDER_REACHED_ONLINE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MESSENGER_SAV_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NETWORK_ERROR_CODE_DISPLAY
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NOMADISM_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NOTIFICATION_CENTER_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PDV_MESSAGE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_IT_FEATURE_ID
@@ -118,6 +119,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isHelpCenterV2Enabled() = isFeatureActivated(HELP_CENTER_V_2_FEATURE_ID)
     fun isLadEnabled()= isFeatureActivated(LAD_FEATURE_ID)
     fun isDisplayWordingIdEnabled()= isFeatureActivated(DISPLAY_WORDING_FEATURE_ID)
+    fun isNomadismEnabled()= isFeatureActivated(NOMADISM_ID)
     fun isFeatureLotPicnicEnabled() = isFeatureActivated(LOT_PICNIC_FEATURE_ID)
     fun isFeaturePDVMessageEnabled ()= isFeatureActivated(PDV_MESSAGE_FEATURE_ID)
 }

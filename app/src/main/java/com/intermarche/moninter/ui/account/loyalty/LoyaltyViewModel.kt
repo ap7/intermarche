@@ -30,6 +30,7 @@ import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNomadismEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.LOYALTY_CTA_CREATE_CARD
@@ -98,6 +99,11 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     val storeSummary = ObservableField<LoyaltyStoreSummaryViewModel>()
 
     val downloadableVouchers = LoyaltyDownloadableVouchersViewModel(getUserVouchersInteractor)
+
+    val isDisclaimerVisible: Boolean
+        get() {
+            return !isNomadismEnabled()
+        }
 
     private var fullScreenWasShown = false
 

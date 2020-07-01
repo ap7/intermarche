@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 
@@ -23,6 +24,7 @@ interface OnlinePreferences {
     fun getLoyaltyStore(): Store?
     fun removeLoyaltyStore()
     fun containsLoyaltyStore(): Boolean
+    fun observeLoyaltyStore() : Observable<StoreStatus>
 
     fun isAnimationConsentAccepted(animationId: Int): Boolean
     fun saveConsentAnimation(animationId: Int, accepted: Boolean)

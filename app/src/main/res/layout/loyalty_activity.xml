@@ -150,6 +150,7 @@
                         layout="@layout/loyalty_store_disclaimer"
                         android:layout_width="match_parent"
                         android:layout_height="0dp"
+                        visible="@{model.disclaimerVisible}"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/third_separator" />

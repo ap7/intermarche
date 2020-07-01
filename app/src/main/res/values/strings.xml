@@ -435,6 +435,7 @@
     <string name="loyalty_store_selected_postcode_town">%1$s %2$s</string>
     <string name="loyalty_store_selected_title">MON MAGASIN FIDÉLITÉ</string>
     <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de fidélité.</string>
+    <string name="loyalty_store_text_nomadism">Choisissez votre magasin fidélité</string>
     <string name="loyalty_store_title">Mon magasin fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
     <string name="loyalty_ls_attach_success_button">Continuer</string>
@@ -1199,6 +1200,7 @@
 
     <string name="loyalty_store_change_dialog_title">Votre magasin fidélité</string>
     <string name="loyalty_store_change_dialog_body"><![CDATA[<font face="Open Sans">Le magasin sur lequel vous allez activer votre carte est différent du magasin associé à votre compte digital.<br/><br/>Il deviendra votre magasin fidélité et sera le seul magasin dans lequel vous pourrez utiliser les euros cumulés sur votre carte (vous pourrez cependant les cumuler dans n\'importe quel magasin Intermarché).<br/><br/>Souhaitez-vous conserver le magasin <b>%s</b> comme magasin fidélité ou souhaitez-vous en changer ?</font>]]></string>
+    <string name="loyalty_store_change_dialog_body_nomadism"><![CDATA[<font face="Open Sans">Le magasin sur lequel vous allez activer votre carte est différent du magasin associé à votre compte digital.<br/><br/>Souhaitez-vous conserver le magasin <b>%s</b> comme magasin fidélité ou souhaitez-vous en changer ?</font>]]></string>
     <string name="loyalty_store_change_dialog_keep_button">Conserver</string>
     <string name="loyalty_store_change_dialog_change_button">Changer de magasin fidelité</string>
 

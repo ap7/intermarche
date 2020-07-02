@@ -13,7 +13,7 @@ pipeline {
         ansiColor('xterm')
     }
     environment {
-        NEXUS_CREDENTIALS = credentials('credentials-nexus')
+        NEXUS_CREDENTIALS = credentials('docker-stime-registry-credentials')
         TEAMS_WEBHOOK = "https://outlook.office.com/webhook/23c1a09a-845a-4208-887d-453f02808def@ebaeb74c-eeae-40f8-b755-10b0e2bf7528/JenkinsCI/e6bfb815f87d483bad4169f9c551afd7/c1083a02-4421-47c5-a4e3-c3d324c03713"
     }
     triggers {

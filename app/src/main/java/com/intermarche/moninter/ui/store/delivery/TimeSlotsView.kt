@@ -140,7 +140,7 @@ class TimeSlotsView(private val view: RecyclerView,
                     } else {
                         dayNewFormat.show()
                         wording = dayOfWeek
-                        dayNewFormat.text = item.day.toString()
+                        dayNewFormat.text = item.day.format()
                     }
                 }
                 countNewFormat.wording = item.day.toSlotsAvailableCount(AndroidResources(view.context))

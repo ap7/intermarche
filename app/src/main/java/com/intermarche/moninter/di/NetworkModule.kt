@@ -340,7 +340,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideAccountActivationApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): EmailActivationApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
+        return buildRetrofit(okHttpClient, urlEnvConfig.activationApiBaseUrl, gsonConverterFactory)
                 .create(EmailActivationApi::class.java)
     }
 

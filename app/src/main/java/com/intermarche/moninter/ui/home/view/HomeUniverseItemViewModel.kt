@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.request.RequestOptions
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
 import com.intermarche.moninter.ui.product.universes.view.getHomeImageUniverse
 
@@ -36,8 +37,19 @@ class HomePromoGalleryItemViewModel(val gallery: Gallery, val listener: HomeCate
 
 
 @BindingAdapter("bind:imageCategoryHomeRes")
-fun loadImage(view: ImageView, idCategory: Int) {
-    val drawable = getHomeImageUniverse(view.context, idCategory)
-    view.setImageDrawable(drawable)
+fun loadImage(view: ImageView, productCategory: ProductCategory) {
+    if (LocalFeatureFlipping.isUniversesImagesEnabled() && productCategory.imageHome != null) {
+        productCategory.imageHome?.let {
+            Glide.with(view.context).load(it).into(view)
+        } ?: kotlin.run {
+            loadLocalImage(view, productId = productCategory.id)
+        }
+    } else {
+        loadLocalImage(view, productId = productCategory.id)
+    }
 }
 
+fun loadLocalImage(view: ImageView, productId: Int) {
+    val drawable = getHomeImageUniverse(view.context, productId)
+    view.setImageDrawable(drawable)
+}

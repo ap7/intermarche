@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.local.product.category
 
 import com.intermarche.moninter.data.network.product.category.ProductCategoryJson
+import com.intermarche.moninter.data.network.product.category.getImageHomeUrl
 import com.intermarche.moninter.domain.product.category.ProductCategory
 
 internal fun ProductCategoryEntity.toCategory() = ProductCategory(
@@ -8,17 +9,19 @@ internal fun ProductCategoryEntity.toCategory() = ProductCategory(
         name,
         imageUrl,
         productCount,
-        hasChildren
+        hasChildren,
+        imageHomeUrl
 )
 
 internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) = ProductCategoryEntity(
-        categoryId!!,
-        name!!,
-        imageUrl,
-        productCount ?: 0,
-        categories?.isNotEmpty() ?: false,
-        parentId,
-        order
+        categoryId = categoryId!!,
+        name = name!!,
+        imageUrl = imageUrl,
+        imageHomeUrl = getImageHomeUrl(),
+        productCount = productCount ?: 0,
+        hasChildren = categories?.isNotEmpty() ?: false,
+        parentCategoryId = parentId,
+        order = order
 )
 
 internal fun Iterable<ProductCategoryJson>.toEntities(parentId: Int? = null,

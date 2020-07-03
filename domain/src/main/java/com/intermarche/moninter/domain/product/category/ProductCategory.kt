@@ -5,7 +5,8 @@ import kotlinx.android.parcel.Parcelize
 
 @Parcelize
 data class ProductCategory(val id: Int,
-                                val name: String,
-                                val imageUrl: String?,
-                                val productCount: Int,
-                                val hasSubCategories: Boolean) : Parcelable
+                           val name: String,
+                           val imageUrl: String?,
+                           val productCount: Int,
+                           val hasSubCategories: Boolean,
+                           val imageHome: String? = null) : Parcelable

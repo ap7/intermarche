@@ -9,4 +9,17 @@ data class ProductCategoryJson(
         @SerializedName("libelle") val name: String? = null,
         @SerializedName("image") val imageUrl: String? = null,
         @SerializedName("nb_produits") val productCount: Int? = null,
-        @SerializedName("categories") val categories: List<ProductCategoryJson>? = null)
+        @SerializedName("categories") val categories: List<ProductCategoryJson>? = null,
+        @SerializedName("images") val images: List<ProductCategoryImageJson>? = null)
+
+data class ProductCategoryImageJson(val url: String?, val format: ProductCategoryImageFormat)
+enum class ProductCategoryImageFormat {
+    @SerializedName("Standard")
+    STANDARD,
+
+    @SerializedName("Paysage")
+    LANDSCAPE,
+
+    @SerializedName("Portrait")
+    PORTRAIT
+}

@@ -18,5 +18,5 @@ data class ProductCategoryEntity(
         @ColumnInfo(name = "product_count") val productCount: Int,
         @ColumnInfo(name = "has_children") val hasChildren: Boolean,
         @ColumnInfo(name = "parent_category_id") val parentCategoryId: Int?,
-        @ColumnInfo(name = "sequence") val order: Int
-)
+        @ColumnInfo(name = "sequence") val order: Int,
+        @ColumnInfo(name = "image_home_url") val imageHomeUrl: String?)

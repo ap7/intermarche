@@ -7,9 +7,11 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
+import com.batch.android.BatchLandingMessage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.notification.NotificationModel
 import com.intermarche.moninter.domain.notification.NotificationRepository
@@ -37,6 +39,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         get() = notificationRepository.getAvailableNotifications().isNotEmpty()
 
     var redirectObservable: PublishSubject<Uri> = PublishSubject.create()
+    var landingMessageObservable :PublishSubject<BatchLandingMessage> = PublishSubject.create()
     var emptyStateViewModel = ObservableField<EmptyStateViewModel>().apply {
         this.set(null)
     }
@@ -47,7 +50,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
         this.value = false
     }
 
-    private var enableSwipeIndicator : Boolean = true
+    private var enableSwipeIndicator: Boolean = true
 
     @OnLifecycleEvent(ON_RESUME)
     fun checkNotifications() {
@@ -103,51 +106,56 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
 
     private fun NotificationModel.toItemModel(shouldShowIndicator: Boolean): NotificationItemViewModel {
         return NotificationItemViewModel(resources,
-                notificationId = notificationId,
-                title = title,
-                body = message,
-                source = imageUrl,
-                unread = isUnread,
-                notificationDate = date,
-                shouldShowIndicator = shouldShowIndicator,
-                clickAction = {
-                    notificationClickAction(this)
-                },
-                deleteAction = { notificationItem ->
-                    notificationRepository.markNotificationAsDeleted(notificationItem.notificationId)
-                    notificationsModels.remove(notificationItem)
-                    if (!hasNotification){
-                        headerViewModel.set(null)
-                        emptyStateViewModel.set(buildEmptyState())
-                    }
-                },
-                markAsReadAction = {
-                    markNotificationAsRead(this)
-                })
+                                         notificationId = notificationId,
+                                         title = title,
+                                         body = message,
+                                         source = imageUrl,
+                                         unread = isUnread,
+                                         notificationDate = date,
+                                         shouldShowIndicator = shouldShowIndicator,
+                                         clickAction = {
+                                             notificationClickAction(this)
+                                         },
+                                         deleteAction = { notificationItem ->
+                                             notificationRepository.markNotificationAsDeleted(notificationItem.notificationId)
+                                             notificationsModels.remove(notificationItem)
+                                             if (!hasNotification) {
+                                                 headerViewModel.set(null)
+                                                 emptyStateViewModel.set(buildEmptyState())
+                                             }
+                                         },
+                                         markAsReadAction = {
+                                             markNotificationAsRead(this)
+                                         })
     }
 
     private fun notificationClickAction(notification: NotificationModel) {
+        val landingMessage = notification.landingMessage
+        if (landingMessage is BatchLandingMessage) {
+            landingMessageObservable.onNext(landingMessage)
+            return
+        }
         notification.deepLink?.let {
             redirectObservable.onNext(Uri.parse(it))
         }
         markNotificationAsRead(notification)
     }
 
-    private fun markNotificationAsRead(notification: NotificationModel){
+    private fun markNotificationAsRead(notification: NotificationModel) {
         notificationRepository.markNotificationAsRead(notification.notificationId)
         notificationsModels.clear()
         notificationsModels.addAll(notificationRepository.getAvailableNotifications().map { it.toItemModel(false) })
     }
 
-    fun markNotificationAsRead(position: Int){
+    fun markNotificationAsRead(position: Int) {
         notificationsModels[position].unread = false
         notificationRepository.markNotificationAsRead(notificationsModels[position].notificationId)
     }
 
-    fun markNotificationAsDeleted(position: Int){
+    fun markNotificationAsDeleted(position: Int) {
         notificationRepository.markNotificationAsDeleted(notificationsModels[position].notificationId)
         notificationsModels.removeAt(position)
-        if (!hasNotification){
+        if (!hasNotification) {
             headerViewModel.set(null)
             emptyStateViewModel.set(buildEmptyState())
         }

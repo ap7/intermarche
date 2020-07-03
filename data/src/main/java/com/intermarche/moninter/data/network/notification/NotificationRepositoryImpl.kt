@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.notification.NotificationModel
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
-import java.lang.Exception
 
 class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Context) : NotificationRepository {
 
@@ -22,7 +21,7 @@ class NotificationRepositoryImpl(val fetcher: BatchInboxFetcher, val context: Co
     }
 
     private fun Map.Entry<String, BatchInboxNotificationContent>.toModel(): NotificationModel {
-        return NotificationModel(value.isUnread, value.title, value.body, value.pushPayload.getBigPictureURL(context), value.date, value.pushPayload.deeplink, value.notificationIdentifier)
+        return NotificationModel(value.isUnread, value.title, value.body, value.pushPayload.getBigPictureURL(context), value.date, value.pushPayload.deeplink, value.notificationIdentifier, landingMessage = if (value.pushPayload.hasLandingMessage()) value.pushPayload.landingMessage else null)
     }
 
     override fun getAvailableNotifications(): List<NotificationModel> {

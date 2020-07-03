@@ -6,10 +6,16 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.ItemTouchHelper
+import com.batch.android.Batch
+import com.batch.android.Batch.Messaging
+import com.batch.android.BatchMessage.Format.BANNER
+import com.batch.android.BatchMessage.Format.FULLSCREEN
+import com.batch.android.BatchMessagingException
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityNotificationCenterBinding
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -53,6 +59,33 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         disposable += viewModel.redirectObservable.subscribe {
             redirect(it)
         }
+        disposable += viewModel.landingMessageObservable.subscribe {
+            Batch.Messaging.setAutomaticMode(false)
+
+            try {
+                Messaging.show(this, it)
+                it.format?.let { format ->
+                    when (format) {
+                        FULLSCREEN -> Messaging.loadFragment(this, it).show(supportFragmentManager, "batch-landing")
+                        BANNER -> Messaging.loadBanner(this, it).show(this)
+                        else -> Timber.i("Mobile Landing format ${format.name} not treated")
+                    }
+
+
+                } ?: kotlin.run {
+                    Timber.i("Mobile Landing format null")
+                }
+
+            } catch (e: BatchMessagingException) {
+                CrashlyticsExceptionReporter.reportNotFatalException(e, "Mobile Landing error Notification center")
+            } finally {
+                Messaging.setAutomaticMode(true)
+
+            }
+
+        }
+
+
         viewModel.showAppNotificationDialogListener.observe(this, Observer<Boolean> {
             if (it) {
                 buildAppSettingsNotification()

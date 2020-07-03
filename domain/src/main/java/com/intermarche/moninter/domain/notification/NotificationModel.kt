@@ -8,4 +8,5 @@ data class NotificationModel(var isUnread: Boolean,
                              val imageUrl: String? = null,
                              val date: Date,
                              val deepLink: String?,
-                             val notificationId: String)
+                             val notificationId: String,
+                             val landingMessage: Any? = null)

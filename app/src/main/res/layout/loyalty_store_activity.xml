@@ -26,7 +26,8 @@
 
             <TextView
                 android:id="@+id/change_store_msg"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
+                android:layout_gravity="center"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"

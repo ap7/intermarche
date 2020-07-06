@@ -63,7 +63,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     private lateinit var storeInfoViewManager: StoreInfoViewManager
     private val storeChange by bindView<TextView>(R.id.loyalty_store_selectedstore_change)
     private val nextButton by bindView<Button>(R.id.loyalty_store_next_button)
-    private val changeStoreMsg by bindView<Button>(R.id.change_store_msg)
+    private val changeStoreMsg by bindView<TextView>(R.id.change_store_msg)
     private var disposable = CompositeDisposable()
     var dialog: AlertDialog? = null
 

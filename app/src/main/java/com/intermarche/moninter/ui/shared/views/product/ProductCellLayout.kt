@@ -10,7 +10,11 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoButterfly
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
@@ -34,7 +38,22 @@ import com.intermarche.moninter.utils.show
 import kotlin.properties.Delegates
 
 
-class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
+class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs), LifecycleObserver {
+
+    companion object {
+        var clickEnabled = true
+    }
+
+    init {
+        if (context is AppCompatActivity) {
+            context.lifecycle.addObserver(this)
+        }
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    fun onResume() {
+        clickEnabled = true
+    }
 
     /* *********************************************
          * Views are public for sharedElements needs
@@ -249,7 +268,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             shoppingCartView.isEnabled = true
             quantityTextView.isEnabled = true
             setOnClickListener {
-                listener?.onShowDetails(model.product)
+                listener?.let {
+                    if (clickEnabled) {
+                        it.onShowDetails(model.product)
+                        clickEnabled = false
+                    }
+                }
             }
         } else {
             unavailableProductTextView.visibility = VISIBLE

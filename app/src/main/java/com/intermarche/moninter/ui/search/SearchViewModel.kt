@@ -88,7 +88,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                                                                               .applySelections(query.filters),
                                                                       totalProductCount = productList.totalCount,
                                                                       lastPageIndex = productList.lastPageIndex,
-                                                                      recalculatedTotalItemCount = productList.totalPageCount * productList.itemsByPage - (productList.itemsByPage - 1))
+                                                                      recalculatedTotalItemCount = if (products.isEmpty()) 0 else productList.totalPageCount * productList.itemsByPage - (productList.itemsByPage - 1))
                                                 }
                                     }
                                     .mapStateWithRetry(retry)

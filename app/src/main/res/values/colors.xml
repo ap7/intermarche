@@ -96,4 +96,10 @@
 
 	<!--too good to go -->
     <color name="tgtg_red">#E7F5F5</color>
+    <!-- init -->
+    <color name ="red_init">#ce0100</color>
+    <color name ="orange_dark_init">#fd6324</color>
+    <color name ="orange_light_init">#ffbd24</color>
+    <color name ="green_light_init">#82ce71</color>
+    <color name ="green_dark_init">#3d9d28</color>
 </resources>

@@ -94,21 +94,22 @@
 
                 </LinearLayout>
 
+                <include layout="@layout/product_score_init_section"
+                    bind:model="@{model.scoreInitViewModel.value}"/>
+
                 <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                     visible="@{model.hasBenefit}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/product_details_benefits_header_title" />
 
-                <LinearLayout android:layout_width="match_parent"
-                    android:orientation="vertical"
+                <LinearLayout autobind="@{model.benefitConditions}"
                     visible="@{model.hasBenefit}"
-                    autobind="@{model.benefitConditions}"
-                    android:layout_height="wrap_content">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
                 </LinearLayout>
-
-
 
 
                 <com.intermarche.moninter.ui.widget.GATagConstraintLayout visible="@{model.hasMarketPlaceSeller}"

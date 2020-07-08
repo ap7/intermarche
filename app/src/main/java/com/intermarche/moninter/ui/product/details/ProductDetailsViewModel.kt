@@ -11,6 +11,8 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
@@ -42,6 +44,7 @@ import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefitList
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.ProductScoreInit
 import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
@@ -54,6 +57,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
+import com.intermarche.moninter.ui.product.ScoreInitViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -69,6 +73,7 @@ import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
@@ -190,6 +195,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val visibilityPictos = ObservableField<Boolean>(false)
     val price = ObservableField<Spannable>()
     val flashSaleViewModel = FlashSaleViewModel()
+    val transitionObservable: MutableLiveData<Unit?> = MutableLiveData()
+    val scoreInitViewModel: ObservableField<Optional<ScoreInitViewModel>> = ObservableField(Optional(null))
 
 
     val originPrice: ObservableField<Spannable?> = ObservableField(getOriginPriceSpannable())
@@ -419,6 +426,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
+        productDetails.productScoreInit?.let {
+            scoreInitViewModel.set(Optional(value = ScoreInitViewModel(productScoreInit = it, transitionCallback = {
+                transitionObservable.setValue(Unit)
+            })))
+        }
         product.privateData = productDetails.product.privateData
         price.set(productDetails.product.decoratePrice(resources, Locale.getDefault()))
         if (countDownTimerFlashSale == null) {

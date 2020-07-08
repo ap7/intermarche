@@ -16,6 +16,7 @@
     <color name="white">#ffffff</color>
     <color name="white_eighty">#ccffffff</color>
     <color name="black">#000000</color>
+    <color name="black_score">#1d1d1d</color>
 
     <color name="red_promo">#D0021B</color>
     <color name="yellow_promo">#fff371</color>

@@ -9,7 +9,6 @@ import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
-import com.intermarche.moninter.data.network.product.toProduct
 
 data class ProductDetailsJson(
         @SerializedName("categories") val categories: ProductCategoriesJson?,
@@ -47,7 +46,8 @@ data class ProductDetailsJson(
         @SerializedName("produitsHeterogenes") val productsHeterogeneous: List<ProductJson>? = emptyList(),
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
-        @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null)
+        @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
+        @SerializedName("score") val scoreInitDefaultJson: ProductScoreInitJson? = null)
 
 data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Double?,
                                      @SerializedName("valEnergieKj") val energyKJ: Double?,
@@ -122,6 +122,14 @@ data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
                              @SerializedName("variete") val specie: String?,
                              @SerializedName("origine") val origin: String?)
 
+data class ProductScoreInitJson(@SerializedName("fit") val fit: Float?,
+                                @SerializedName("rating") val scoreInitRatingJson: ScoreInitRatingJson?,
+                                @SerializedName("smiley") val smiley: String?,
+                                @SerializedName("color") val color: String?,
+                                @SerializedName("default") val default: Float?)
+
+data class ScoreInitRatingJson(@SerializedName("key") val key: String?,
+                               @SerializedName("display") val display: String?)
 
 fun ProductDetailsJson.toProductJson(): ProductJson {
     return ProductJson(
@@ -158,5 +166,5 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             marketPlace = marketPlace,
             catalog = marketPlace?.let { MKP } ?: PDV,
             lotListProductsJson = lotListProductsJson
-     )
+    )
 }

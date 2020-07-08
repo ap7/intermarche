@@ -33,6 +33,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NOTIFI
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PDV_MESSAGE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_IT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.RATING_POPUP_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCORE_INIT_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TGTG_REMOTE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TOO_GOOD_TO_GO_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TWO_BENEFIT_FEATURE_ID
@@ -122,6 +123,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isNomadismEnabled()= isFeatureActivated(NOMADISM_ID)
     fun isFeatureLotPicnicEnabled() = isFeatureActivated(LOT_PICNIC_FEATURE_ID)
     fun isFeaturePDVMessageEnabled ()= isFeatureActivated(PDV_MESSAGE_FEATURE_ID)
+    fun isScoreInitEnabled()= isFeatureActivated(SCORE_INIT_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

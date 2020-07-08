@@ -5,10 +5,13 @@ import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.transition.Transition
+import android.transition.TransitionManager
 import android.view.MenuItem
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.intermarche.moninter.R
@@ -45,6 +48,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
+import com.intermarche.moninter.utils.rootView
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
@@ -110,7 +114,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private lateinit var viewModel: ProductDetailsViewModel
     private var dialog: AlertDialog? = null
     lateinit var product: Product
-    var productDetails: ProductDetails? = null
+    private var productDetails: ProductDetails? = null
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
     private var universeName: String? = null
@@ -157,6 +161,12 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
+
+        viewModel.transitionObservable.observe(this, Observer {
+            if (it != null) {
+                TransitionManager.beginDelayedTransition(rootView)
+            }
+        })
 
         pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, isImageProductZoomEnabled())
         viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
@@ -213,7 +223,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     }
 
     override fun onOpenQuantityPicker(product: Product, quantityIncrementCount: Int, offerId: String?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.lotListProducts?.firstOrNull { product.idProduit == it.productId }?.quantity ?: quantityIncrementCount, offerId = offerId)
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.lotListProducts?.firstOrNull { product.idProduit == it.productId }?.quantity
+                ?: quantityIncrementCount, offerId = offerId)
     }
 
     override fun onEcoTaxClick() {

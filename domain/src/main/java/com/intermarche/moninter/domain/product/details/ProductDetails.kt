@@ -19,7 +19,8 @@ data class ProductDetails(val productInfo: ProductInfo?,
                           val product: Product,
                           val ecoparticipationDeee: Double?,
                           val productBrandImage: String?,
-                          val productHeterogeneous: List<Product> = emptyList()) : Parcelable
+                          val productHeterogeneous: List<Product> = emptyList(),
+                          val productScoreInit: ProductScoreInit? = null) : Parcelable
 
 @Parcelize
 data class ProductNutriscore(val id: String?,
@@ -83,6 +84,9 @@ data class ProductOrigin(val raisedAt: String?,
                          val killedAt: String?,
                          val specie: String?,
                          val origin: String?) : Parcelable
+
+@Parcelize
+data class ProductScoreInit(val score: Float, val label: String?, val picto: String?, val color: Int?) : Parcelable
 
 enum class ProductInfoSectionIdValues {
     INFORMATIONS_PRATIQUES,

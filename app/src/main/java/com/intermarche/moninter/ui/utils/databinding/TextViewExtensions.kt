@@ -21,9 +21,11 @@ import androidx.databinding.BindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.product.details.ProductScoreInit
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.containsHtml
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.getColorCompat
@@ -141,6 +143,11 @@ fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
         priceText = "$priceText*"
     }
     view.wording = priceText
+}
+
+@BindingAdapter("textHtml")
+fun setTextHtml(textView: TextView, textHtml: String) {
+    textView.text = textHtml.toHtmlSpanned()
 }
 
 var TextView.wording: CharSequence?

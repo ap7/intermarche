@@ -1,7 +1,8 @@
 package com.intermarche.moninter.data.network.product.details
 
+import android.graphics.Color
 import com.intermarche.moninter.data.network.product.toProduct
-import com.intermarche.moninter.domain.product.GoodDealBenefit
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
@@ -20,7 +21,9 @@ import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductNutritionSection
 import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
 import com.intermarche.moninter.domain.product.details.ProductOrigin
+import com.intermarche.moninter.domain.product.details.ProductScoreInit
 import com.intermarche.moninter.utils.nullIfEmpty
+import java.lang.Exception
 
 // N.B. Tested in NetworkProductsDetailsRepository
 
@@ -44,7 +47,8 @@ fun ProductDetailsJson.toDomain() =
                         packaging = categories?.usefulInfo?.packaging
                 ),
                 nutritionFacts = categories?.nutritionFacts?.toDomain(),
-                productHeterogeneous = productsHeterogeneous?.map { it.toProduct() } ?: emptyList()
+                productHeterogeneous = productsHeterogeneous?.map { it.toProduct() } ?: emptyList(),
+                productScoreInit = if (LocalFeatureFlipping.isScoreInitEnabled()) scoreInitDefaultJson.toDomain() else null
         )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
@@ -82,6 +86,20 @@ private fun ProductOriginJson.toDomain() = ProductOrigin(origin = origin?.checkO
                                                          raisedAt = raisedAt?.checkOriginEmptyVal(),
                                                          killedAt = killedAt?.checkOriginEmptyVal(),
                                                          specie = specie?.checkOriginEmptyVal())
+
+private fun ProductScoreInitJson?.toDomain(): ProductScoreInit? {
+    return this?.let { _ ->
+        val label = this.scoreInitRatingJson?.display
+        val colorParsed = try {
+            Color.parseColor(color)
+        } catch (e: Exception) {
+            null
+        }
+        default?.let {
+            ProductScoreInit(score = it, label = label, picto = smiley, color = colorParsed)
+        }
+    }
+}
 
 private fun String.checkOriginEmptyVal() = if (this.trim() == "-") {
     null

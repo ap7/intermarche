@@ -604,8 +604,6 @@
     <string name="payment_slot_error_dialog_negative">@string/cancel</string>
 
 
-
-
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
         <item quantity="one">%d produit</item>
@@ -1693,4 +1691,9 @@
     <string name="shortcut_search_label_long">Chercher un produit</string>
     <string name="shortcut_basket_label_short">Panier</string>
     <string name="shortcut_basket_label_long">Ouvrir mon panier</string>
+    <!--init_score-->
+    <string name="score_indication_bold">%s sur 100, selon le score Innit</string>
+    <string name="score_description_text"><![CDATA[
+    Ce produit est un <b>%s</b> en termes de bien-être général.
+    ]]></string>
 </resources>

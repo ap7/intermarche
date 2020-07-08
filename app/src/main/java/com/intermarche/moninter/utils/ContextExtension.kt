@@ -323,3 +323,8 @@ fun Context.getResourceIdName(id: Int): String {
         "no_id"
     }
 }
+
+fun Context.dpToPx(dp: Float): Float {
+    return dp * (this.resources.displayMetrics.densityDpi.toFloat() / DisplayMetrics.DENSITY_DEFAULT)
+
+}

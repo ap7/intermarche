@@ -4,6 +4,8 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.os.Build.VERSION
+import android.os.Build.VERSION_CODES
 import android.text.SpannableStringBuilder
 import android.text.TextUtils
 import android.text.style.ImageSpan
@@ -119,10 +121,14 @@ fun setTextViewFlags(view: TextView, strikeThrough: Boolean) {
 @BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))
 class TextViewExtensionsExtensions
 
-@RequiresApi(Build.VERSION_CODES.M)
 @BindingAdapter("styleResourceString")
 fun setStyleResource(view: TextView, resourceString: String) {
-    view.setTextAppearance(view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
+    if (VERSION.SDK_INT >= VERSION_CODES.M) {
+        view.setTextAppearance(view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
+    }else{
+        view.setTextAppearance(view.context,view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
+
+    }
 }
 
 @BindingAdapter("formatPrice", "sepcialMention")

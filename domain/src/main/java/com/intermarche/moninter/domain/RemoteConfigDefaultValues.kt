@@ -161,12 +161,12 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "    {\n" +
                                          "      \"id\": \"nomadism\",\n" +
                                          "      \"name\": \"Nomadisme\",\n" +
-                                         "      \"isEnabled\": false\n" +
+                                         "      \"isEnabled\": true\n" +
                                          "    },\n" +
                                          "    {\n" +
                                          "      \"id\": \"message_pdv\",\n" +
                                          "      \"name\": \"Message pdv\",\n" +
-                                         "      \"isEnabled\": false\n" +
+                                         "      \"isEnabled\": true\n" +
                                          "    }\n" +
                                          "  ]\n" +
                                          "}"),

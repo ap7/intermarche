@@ -1,9 +1,12 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNomadismEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -30,12 +33,14 @@ class CashbackViewModelTest {
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var loyaltyRepository: LoyaltyRepository
     private val accountObservable = PublishSubject.create<Account>()
+    @Mock lateinit var sharedPref: SharedPreferences
 
     lateinit var viewModel: CashbackViewModel
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        LocalFeatureFlipping.init(sharedPref)
         given(userProfile.observeAccount()).willReturn(accountObservable.map { some(it) })
         viewModel = CashbackViewModel(userProfile, loyaltyRepository)
     }
@@ -47,6 +52,7 @@ class CashbackViewModelTest {
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1250))
         given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
 
+        given(isNomadismEnabled()).willReturn(false)
         // When
         accountObservable.onNext(account)
 

@@ -156,9 +156,7 @@ pipeline {
                             allOf {
                                 branch 'develop'
                             }
-                            allOf {
-                                branch 'release/*'
-                            }
+
                         }
                     }
                     steps {
@@ -202,10 +200,6 @@ pipeline {
                             allOf {
                                 branch 'develop'
                                 triggeredBy 'TimerTrigger'
-                            }
-                            allOf {
-                                branch 'release/*'
-                                expression { params.type == 'Test Lab RC' }
                             }
                         }
                     }

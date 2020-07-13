@@ -41,6 +41,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListsActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
+import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
@@ -258,7 +259,12 @@ class UriToIntentMapper(private val activity: Activity,
             val universeId = pathSegments[1].toIntOrNull()
             when (pathSegments.size) {
                 2 -> {
-                    fetchUniverse(universeId, emitter)
+                    if (pathSegments[1] == PROMO) {
+                        galleriesIntent(emitter)
+                    } else {
+                        fetchUniverse(universeId, emitter)
+
+                    }
                 }
                 3 -> {
                     val rayonId = pathSegments[2].toIntOrNull()
@@ -330,6 +336,10 @@ class UriToIntentMapper(private val activity: Activity,
         } else {
             emitter.onError(UniverseNotFound())
         }
+    }
+
+    private fun galleriesIntent(emitter: SingleEmitter<Intent>) {
+        emitter.onSuccess(GalleriesActivity.createIntent(activity, isFromUniverses = false))
     }
 
     private fun getUniverseById(universeId: Int): Single<ProductCategory?> {

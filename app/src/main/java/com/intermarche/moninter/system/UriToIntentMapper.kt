@@ -42,6 +42,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivit
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListsActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -176,9 +177,14 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart(emitter)
                 uri.encodedPath.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri, emitter)
                 uri.encodedPath.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri, emitter)
+                uri.encodedPath.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(emitter)
                 else -> emitter.onSuccess(splashScreenIntent)
             }
         }
+    }
+
+    private fun manageNotificationCenter(emitter: SingleEmitter<Intent>) {
+        emitter.onSuccess(NotificationCenterActivity.createIntent(activity))
     }
 
     private fun manageUserOptin(uri: Uri, emitter: SingleEmitter<Intent>) {

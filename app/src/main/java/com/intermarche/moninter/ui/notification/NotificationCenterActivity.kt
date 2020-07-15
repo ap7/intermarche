@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.notification
 
+import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
@@ -17,6 +18,7 @@ import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
@@ -25,6 +27,7 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.activity_notification_center.*
@@ -34,9 +37,13 @@ import javax.inject.Inject
 class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_center) {
     @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
     @Inject lateinit var viewModelFactory: NotificationCenterViewModelFactory
+
+    companion object {
+        fun createIntent(source: Context) = source.intentFor<NotificationCenterActivity>()
+    }
+
     lateinit var viewModel: NotificationCenterViewModel
     val disposable = CompositeDisposable()
-
     private val bindings by bind<ActivityNotificationCenterBinding>(R.id.notificationCenterActivity)
 
     private val itemTouchHelper by lazy {
@@ -153,7 +160,7 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
         }
     }
 
-    override fun onSupportNavigateUp() = onBackPressed().let { true }
+    override fun onSupportNavigateUp() = handleBack(AccountActivity.createIntent(this)).let { true }
 
     override fun onDestroy() {
         disposable.clear()

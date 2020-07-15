@@ -109,7 +109,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                 toolbar_notification_count.wording = unreadNotificationCount.toString()
             }
             toolbar_notification.setOnClickListener {
-                goTo(Intent(this@AccountActivity, NotificationCenterActivity::class.java))
+                goTo(NotificationCenterActivity.createIntent(this))
             }
         } else {
             toolbar_notification.go()

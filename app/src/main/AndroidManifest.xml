@@ -23,6 +23,7 @@
         tools:replace="android:label">
 		<activity
 			android:name=".ui.notification.NotificationCenterActivity"
+            android:parentActivityName=".ui.account.management.AccountActivity"
 			android:label="@string/notification_center" />
 		<activity
             android:name=".ui.home.v2.HomeCustomisationActivity"

@@ -18,6 +18,7 @@ internal const val ACCOUNT_VALIDATION_PATH = "/activationcompte/.*"
 internal const val MKP_RECAP_PATH = "/recap"
 internal const val FEEDBACK_CALLBACK_PATH = "/feedback"
 internal const val OPTIN_USER_PATH = "/optin/.*"
+internal const val NOTIFICATION_CENTER_PATH ="/centredenotifications"
 
 internal const val ORDER_HISTORY_PATH = "/commandes"
 internal const val DETAILS_PRODUCT_PATH = "/produits/.*"

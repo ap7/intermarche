@@ -140,7 +140,7 @@ class NotificationsViewModelTest {
     }
 
     @Test
-    fun should_add_a_warning_when_mobile_notifications_is_active_and_system_will_block_it() {
+    fun `should_disable_mobile_notifs_when_system_notifs_are_disabled`() {
         // Given
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
@@ -149,37 +149,18 @@ class NotificationsViewModelTest {
                 )
         ))
         given(notificationManager.isSystemNotificationEnabled()).willReturn(false)
-        given(notificationManager.isNotificationOptin()).willReturn(true)
 
         // When
         viewModel.initialize()
 
         // Then
-        assertThat(viewModel.form.notificationWarning).isTrue()
+        assertThat(viewModel.form.mobileNotifications).isFalse()
 
     }
 
     @Test
-    fun should_remove_warning_when_mobile_notifications_is_not_active_however_system_still_blocks_it() {
+    fun `should_enable_mobile_notifs_when_system_notifs_are_enabled`() {
         // Given
-        given(getUseCase.get(any())).willReturn(Single.just(
-                OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true),
-                        newsletterOptions = NewsletterOptions(null, null, null)
-                )
-        ))
-        given(notificationManager.isSystemNotificationEnabled()).willReturn(false)
-        given(notificationManager.isNotificationOptin()).willReturn(false)
-
-        // When
-        viewModel.initialize()
-
-        // Then
-        assertThat(viewModel.form.notificationWarning).isFalse()
-    }
-
-    @Test
-    fun should_update_notification_settings_when_value_changed() {
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
                         accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true),
@@ -187,13 +168,12 @@ class NotificationsViewModelTest {
                 )
         ))
         given(notificationManager.isSystemNotificationEnabled()).willReturn(true)
-        given(notificationManager.isNotificationOptin()).willReturn(false)
 
         // When
         viewModel.initialize()
-        viewModel.form.mobileNotifications = true
 
         // Then
-        verify(notificationManager).setNotificationOptin(eq(true))
+        assertThat(viewModel.form.mobileNotifications).isTrue()
+
     }
 }

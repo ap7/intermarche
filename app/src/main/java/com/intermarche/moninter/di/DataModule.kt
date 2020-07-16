@@ -581,7 +581,7 @@ class DataModule {
     @Provides
     @Singleton
     fun provideBatchTagSender(locationSource: LocationSource, mobileNotificationsManager: MobileNotificationsManager): BatchTagSender {
-        return BatchTagSender(locationSource, mobileNotificationsManager.isNotificationOptin())
+        return BatchTagSender(locationSource, mobileNotificationsManager.isSystemNotificationEnabled())
     }
 
     @Provides

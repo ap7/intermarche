@@ -1,12 +1,10 @@
 package com.intermarche.moninter.ui.account.management.preferences
 
 import android.app.Activity
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
-import android.provider.Settings
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountPreferencesNotificationsActivityBinding
@@ -59,6 +57,21 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
 
         }
 
+        viewModel.onNotificationPrefsChanged.observe(this, Observer { isChecked ->
+            val wording = if (isChecked) getString(R.string.account_notification_dialog_enable) else getString(R.string.account_notification_dialog_disable)
+            showAlertDialog {
+                setTitle(R.string.notification_center)
+                setMessage(getString(R.string.account_notification_dialog, wording))
+                setPositiveButton(R.string.ok) { dialog, _ ->
+                    goToAppSettings()
+                    dialog.dismiss()
+                }
+                setNegativeButton(R.string.cancel) { dialog, _ ->
+                    dialog.dismiss()
+                    notifications_switch.isChecked = !isChecked
+                }
+            }
+        })
     }
 
     override fun onStart() {

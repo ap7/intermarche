@@ -4,10 +4,7 @@ import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.*
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Optins
@@ -30,6 +27,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
                              private val updateOptInsUseCase: UpdateOptInsUseCase,
                              val notificationManager: MobileNotificationsManager) : ViewModel(), LifecycleObserver {
+
+    val onNotificationPrefsChanged: MutableLiveData<Boolean> = MutableLiveData()
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -75,18 +74,9 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
         compositeDisposable.clear()
     }
 
-    fun goToSystemPreferences() {
-        listener?.onGotoSystemPreferences()
-    }
-
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun onResume() {
-        if (notificationManager.isSystemNotificationEnabled() && !notificationManager.isNotificationOptin()) {
-            notificationManager.setNotificationOptin(true)
-        }
-        if(!notificationManager.isSystemNotificationEnabled()){
-            listener?.onGotoSystemPreferences()
-        }
+        notificationManager.setNotificationOptin()
         form.notifyChange()
     }
 
@@ -126,7 +116,7 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
                         newsletterOptions = NewsletterOptions(
                                 driveInfo = form.optinDriveInfo?.let {
                                     NewsletterOption(form.optinDriveInfoTitle
-                                                             ?: "", form.optinDriveInfo ?: false)
+                                            ?: "", form.optinDriveInfo ?: false)
                                 },
                                 promo = NewsletterOption(form.optinPromoTitle ?: "", form.optinPromo
                                         ?: false),
@@ -163,6 +153,12 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
         }
         listener?.onMobilePhoneNumberRequested()
     }
+
+    fun onCheckedChanged(newValue: Boolean) {
+        if (notificationManager.isSystemNotificationEnabled() != newValue) {
+            onNotificationPrefsChanged.value = newValue
+        }
+    }
 }
 
 /* *********************************************
@@ -175,20 +171,14 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
     var mobileNotifications: Boolean
         @Bindable
         get() {
-            return notificationManager.isNotificationOptin()
+            return notificationManager.isSystemNotificationEnabled()
         }
         set(value) {
-            notificationManager.setNotificationOptin(value)
-            notifyPropertyChanged(BR.mobileNotifications)
-        }
-
-    /**
-     * Warning when notifications are enabled but system notifications are disabled
-     */
-    val notificationWarning: Boolean
-        @Bindable("mobileNotifications")// When mobileNotifications field changes, will refresh this value
-        get() {
-            return mobileNotifications && !notificationManager.isSystemNotificationEnabled()
+            // We only trigger the Batch update if the switch value matches the system settings
+            // If the users refuses to go the settings after the dialog, we won't have updated the attributes
+            if (value == notificationManager.isSystemNotificationEnabled()) {
+                notificationManager.setNotificationOptin()
+            }
         }
 
     @get:Bindable

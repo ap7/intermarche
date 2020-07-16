@@ -51,24 +51,17 @@
                         style="@style/AppTheme.TextAppearance.Title.H4"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/preferences_notifications_settings_title"/>
+						android:text="@string/preferences_notifications_settings_title" />
 
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/notifications_switch"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:checked="@={model.form.mobileNotifications}"
-                        android:text="@string/preferences_notifications_settings_accept_text"
-                        />
+					<androidx.appcompat.widget.SwitchCompat
+						android:id="@+id/notifications_switch"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:checked="@={model.form.mobileNotifications}"
+						android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
+						android:text="@string/preferences_notifications_settings_accept_text" />
 
-                    <TextView
-                        style="@style/AppTheme.TextAppearance.Warning"
-                        visible="@{model.form.notificationWarning}"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:onClick="@{() -> model.goToSystemPreferences()}"
-                        android:text="@string/account_preferences_warning_system_notifications_disabled"/>
-                </LinearLayout>
+				</LinearLayout>
 
                 <!-- Optins -->
                 <LinearLayout

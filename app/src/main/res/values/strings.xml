@@ -1370,11 +1370,13 @@
     <string name="full_form_optin_email_drive_news">- Actualités et offres Drive :</string>
     <string name="full_form_optin_email_promo">- Promos Intermarché :</string>
     <string name="full_form_optin_email_voucher">- Bons de réduction :</string>
-    <string name="account_preferences_warning_system_notifications_disabled">Les notifications sont désactivées dans vos préférénces système. Cliquez sur ce message pour accéder aux préférences.</string>
     <string name="common_error_invalid_date">La date saisie n\'est pas valide !</string>
     <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
     <string name="loyalty_store_limitations">Vous ne pouvez décagnotter que dans votre magasin fidélité.</string>
     <string name="loyalty_vouchers_first_use_subtitle">Chaque mois à télécharger sur votre carte.</string>
+	<string name="account_notification_dialog">Souhaitez-vous ouvrir la rubrique "Réglages" de votre téléphone pour %1$s les notifications de l\'application Intermarché</string>
+	<string name="account_notification_dialog_enable">activer</string>
+	<string name="account_notification_dialog_disable">désactiver</string>
 
     <string name="shop_animation_order_recap_play_later">Pas envie de jouer maintenant ?\nVous pouvez retrouver votre code-barre à tout moment dans votre email de confirmation de commande.</string>
 

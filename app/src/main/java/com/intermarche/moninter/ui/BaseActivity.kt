@@ -415,7 +415,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         tagContext.getDataLayer()
     }
 
-    private fun goToAppSettings() {
+    fun goToAppSettings() {
         startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
     }
 

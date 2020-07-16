@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.app.NotificationManagerCompat
 import com.batch.android.Batch
 import com.batch.android.Batch.Push.setNotificationsType
+import com.batch.android.PushNotificationType
 import com.batch.android.PushNotificationType.ALERT
 import com.batch.android.PushNotificationType.LIGHTS
 import com.batch.android.PushNotificationType.NONE
@@ -21,20 +22,28 @@ class MobileNotificationsManager(private val context: Context) {
 
     private val manager = NotificationManagerCompat.from(context)
 
+    /**
+     * Our only entry point to decide if the notifications are enabled is the "Notification System" setting
+     * If enabled = Batch enabled
+     * Otherwise, we disable it
+     */
     fun isSystemNotificationEnabled(): Boolean = manager.areNotificationsEnabled()
 
-    fun isNotificationOptin(): Boolean {
-        return Batch.Push.getNotificationsType(context) != EnumSet.of(NONE)
+    /**
+     * Check on the system Notification enabled or disabled, and :
+     * Store the proper set of notification set (full or none)
+     * Store the attribute true or false for the option on the Batch profile
+     */
+    fun setNotificationOptin() {
+        setNotificationsType(getNotificationSetConfigFromSystem())
+        BatchTagSender.saveAttribute(BATCH_PUSH_OPTIN, isSystemNotificationEnabled())
     }
 
-    fun isNotificationEnabled() = isNotificationOptin() && isSystemNotificationEnabled()
-
-    fun setNotificationOptin(active: Boolean) {
-        if (active) {
-            setNotificationsType(EnumSet.of(ALERT, SOUND, LIGHTS, VIBRATE))
+    private fun getNotificationSetConfigFromSystem(): EnumSet<PushNotificationType> {
+        return if (isSystemNotificationEnabled()) {
+            EnumSet.of(ALERT, SOUND, LIGHTS, VIBRATE)
         } else {
-            setNotificationsType(EnumSet.of(NONE))
+            EnumSet.of(NONE)
         }
-        BatchTagSender.saveAttribute(BATCH_PUSH_OPTIN, active)
     }
 }

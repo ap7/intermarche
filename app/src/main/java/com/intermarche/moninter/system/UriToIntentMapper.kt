@@ -192,7 +192,7 @@ class UriToIntentMapper(private val activity: Activity,
             uri.lastPathSegment?.let {
                 if (it == PUSH) {
                     emitter.onSuccess(NotificationsActivity.createIntent(source = activity,
-                                                                         forceOptin = !notificationsManager.isNotificationOptin(),
+                                                                         forceOptin = !notificationsManager.isSystemNotificationEnabled(),
                                                                          showAppSettings = !notificationsManager.isSystemNotificationEnabled()))
 
                 } else {

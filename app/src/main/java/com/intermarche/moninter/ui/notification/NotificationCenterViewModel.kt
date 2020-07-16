@@ -82,7 +82,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     private fun updateData(notificationItems: List<NotificationModel>) {
         if (notificationItems.isNotEmpty()) {
             emptyStateViewModel.set(null)
-            if (!notificationsManager.isNotificationEnabled()) {
+            if (!notificationsManager.isSystemNotificationEnabled()) {
                 headerViewModel.set(NotificationCenterHeaderViewModel(enableNotification = {
                     enableNotification()
                 }))
@@ -187,7 +187,7 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     }
 
     private fun buildEmptyState(): EmptyStateViewModel {
-        val notificationEnabled = notificationsManager.isNotificationEnabled()
+        val notificationEnabled = notificationsManager.isSystemNotificationEnabled()
         return EmptyStateViewModel(titleRes = R.string.empty_notification_title,
                                    imageRes = R.drawable.ic_notifications_empty_state,
                                    infoRes = if (notificationEnabled) R.string.empty_notification_msg else R.string.empty_notification_disabled_msg,
@@ -203,7 +203,6 @@ class NotificationCenterViewModel(private val notificationRepository: Notificati
     }
 
     private fun enableNotification() {
-        notificationsManager.setNotificationOptin(true)
         if (!notificationsManager.isSystemNotificationEnabled()) {
             showAppNotificationDialogListener.value = true
         } else {

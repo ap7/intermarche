@@ -29,7 +29,7 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
         context.obtainStyledAttributes(attrs, R.styleable.TextInputLayout, 0, 0).use {
             val errorTextAppearance = getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
             if (errorTextAppearance == 0) {
-                setErrorTextAppearance(R.style.AppTheme_TextAppearance_Error)
+                setErrorTextAppearance(R.style.AppTheme_TextAppearance_Warning)
             }
         }
         context.obtainStyledAttributes(attrs, R.styleable.FormTextInputLayout, 0, 0).use {

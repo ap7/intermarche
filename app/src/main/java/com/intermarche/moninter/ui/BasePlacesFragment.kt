@@ -12,6 +12,7 @@ import android.widget.AutoCompleteTextView
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
+import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
@@ -91,7 +92,7 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
         }
 
 
-        compositeDisposable += addressSearchViewModel.observePlaceQuerysResutl()
+        compositeDisposable += addressSearchViewModel.observePlaceQuerysResutlDistinct(ADDRESS)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {

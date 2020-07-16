@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.sav
 import io.reactivex.Completable
 import io.reactivex.Single
 import java.io.File
+import java.io.InputStream
 
 interface SavRepository {
     fun sendMessageToSav(clientId: String, sendMessageRequest: SendMessageRequest): Completable
@@ -11,5 +12,5 @@ interface SavRepository {
 
     fun getContactFormThemes(): Single<List<ContactFormTheme>>
 
-    fun uploadContactForm(file: File): Completable
+    fun uploadContactForm(contactFormRequest: SavContactFormRequest, inputStream: InputStream?, filename: String?): Completable
 }

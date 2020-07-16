@@ -9,6 +9,7 @@ import android.widget.ArrayAdapter
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
+import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressBillingEditActivityBinding
@@ -85,7 +86,7 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
             }
         }
 
-        compositeDisposable += viewModel.observePlaceQuerysResutl()
+        compositeDisposable += viewModel.observePlaceQuerysResutlDistinct(ADDRESS)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {

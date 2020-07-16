@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui
 
 import androidx.lifecycle.ViewModel
+import com.google.android.libraries.places.api.model.TypeFilter
+import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -47,7 +49,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
         return locationSource.observeCurrentLocation()
     }
 
-    fun observeAutoCompletePlaceResult(withAddressFilter: Boolean = true): Observable<List<AutocompletePrediction>> {
+    fun observeAutoCompletePlaceResult(filter: TypeFilter? = null): Observable<List<AutocompletePrediction>> {
         return autocompleteQueryRelay
                 .filter {
                     it.isNotEmpty()
@@ -57,7 +59,7 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                                         .defaultIfEmpty(DEFAULT_BOUNDARIES)
                                         .toObservable(),
                                 BiFunction<String, LatLonBounds, Pair<String, LatLonBounds>> { query, bounds -> query to bounds })
-                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds, countryAutoCompleteFilter, withAddressFilter) }
+                .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds, countryAutoCompleteFilter, filter) }
     }
 
     fun observeAutoCompletePlaceResultRestrictedByCity(latLonBounds: LatLonBounds): Observable<List<AutocompletePrediction>> {
@@ -66,12 +68,12 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                     it.isNotEmpty()
                 }
                 .switchMap {
-                    placeSearch.autocompleteSingle(it, latLonBounds, countryAutoCompleteFilter)
+                    placeSearch.autocompleteSingle(it, latLonBounds, countryAutoCompleteFilter, filter = ADDRESS)
                 }
     }
 
-    fun observePlaceQuerysResutl(): Observable<PlaceQuery> {
-        return observeAutoCompletePlaceResult()
+    fun observePlaceQuerysResutlDistinct(filter: TypeFilter?): Observable<PlaceQuery> {
+        return observeAutoCompletePlaceResult(filter)
                 .flatMap {
                     Observable.fromIterable(it)
                 }
@@ -79,6 +81,16 @@ open class PlacesViewModel(private val placeSearch: PlaceSearch, private val loc
                     PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
                 }
                 .distinct()
+    }
+
+    fun observePlaceQuerysResult(filter: TypeFilter?): Observable<PlaceQuery> {
+        return observeAutoCompletePlaceResult(filter)
+                .flatMap {
+                    Observable.fromIterable(it)
+                }
+                .map {
+                    PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
+                }
     }
 
     open fun newAutoCompleteQuery(text: String): Boolean {

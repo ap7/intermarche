@@ -177,7 +177,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     }
 
-    private fun showPopUpSucceedMessageSent() {
+    fun showPopUpSucceedMessageSent() {
         dialog = showAlertDialog {
             setIcon(R.drawable.ic_message_sent_sav)
             setTitle(getString(R.string.pop_up_title_message_sent))

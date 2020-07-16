@@ -48,8 +48,9 @@ class AccountContactFormThemesActivity : NavigableActivity(R.layout.account_sav_
                 } ?: kotlin.run {
                     it.underThemesList?.let { underThemesList ->
                         goTo(createIntent(this, underThemesList))
-                    } ?: //TODO goTo Form
-                    Toast.makeText(this, "should show form", Toast.LENGTH_LONG).show()
+                    } ?: it.contactTypeList?.let { contactFormTypeList ->
+                        goTo(AccountContactFormDetailsActivity.createIntent(this, contactFormTypeList, it.name, it.pictogramName))
+                    }
                 }
             })
         }

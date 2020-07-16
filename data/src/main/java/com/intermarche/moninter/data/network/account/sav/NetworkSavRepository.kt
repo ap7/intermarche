@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.account.sav
 
+import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.domain.sav.ContactFormTheme
+import com.intermarche.moninter.domain.sav.SavContactFormRequest
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavTheme
 import com.intermarche.moninter.domain.sav.SendMessageRequest
@@ -10,7 +12,7 @@ import io.reactivex.Single
 import okhttp3.MediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
-import java.io.File
+import java.io.InputStream
 
 class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>, val contactFormCache: Cache<Array<ContactFormTheme>>) : SavRepository {
 
@@ -50,9 +52,16 @@ class NetworkSavRepository(val savApi: SavApi, val cache: Cache<Array<SavTheme>>
                 }.doOnSuccess { contactFormCache.put(SAV_CONTACT_FORM_CACHE_KEY, it.toTypedArray()) }
     }
 
-    override fun uploadContactForm(file: File): Completable {
-        val requestFile = RequestBody.create(MediaType.parse("multipart/form-data"), file)
-        val fileToSend = MultipartBody.Part.createFormData("file", file.name, requestFile)
-        return savApi.uploadContactForm(demand = RequestBody.create(MediaType.parse("application/json"), ""), file = fileToSend)
+    override fun uploadContactForm(contactFormRequest: SavContactFormRequest, inputStream: InputStream?, filename: String?): Completable {
+        var fileToSend: MultipartBody.Part? = null
+        inputStream?.let {
+            val requestFile = RequestBody.create(MediaType.parse("multipart/form-data"), inputStream.readBytes())
+            fileToSend = MultipartBody.Part.createFormData("file", filename, requestFile)
+        }
+        return savApi.uploadContactForm(
+                demand = RequestBody.create(
+                        MediaType.parse("application/json"),
+                        Gson().toJson(contactFormRequest.toJson())),
+                file = fileToSend)
     }
 }

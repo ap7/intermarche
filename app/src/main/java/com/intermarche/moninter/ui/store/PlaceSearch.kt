@@ -9,7 +9,7 @@ import com.google.android.gms.tasks.Task
 import com.google.android.libraries.places.api.model.AutocompleteSessionToken
 import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.api.model.RectangularBounds
-import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
+import com.google.android.libraries.places.api.model.TypeFilter
 import com.google.android.libraries.places.api.net.FetchPlaceRequest
 import com.google.android.libraries.places.api.net.FetchPlaceResponse
 import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRequest
@@ -38,15 +38,15 @@ interface PlaceSearch {
                        val latLon: LatLon?)
 
 
-    fun autocomplete(query: String, bounds: LatLonBounds, country: String? = "FR", withAddressFilter: Boolean = true): Task<FindAutocompletePredictionsResponse>
-    fun geocode(locationName: String, bounds: LatLonBounds): PlaceSearch.Address?
+    fun autocomplete(query: String, bounds: LatLonBounds, country: String? = "FR", filter: TypeFilter? = null): Task<FindAutocompletePredictionsResponse>
+    fun geocode(locationName: String, bounds: LatLonBounds): Address?
     fun getPlaceAddressById(id: String): Task<FetchPlaceResponse>
     fun getCityZipCodeByLatLng(latLong: LatLon): Pair<String, String>?
     fun getCityBounds(city: String): LatLonBounds?
-    fun autocompleteSingle(query: String, bounds: LatLonBounds, country: String? = "FR", withAddressFilter: Boolean = true): Observable<List<PlaceSearch.AutocompletePrediction>> {
+    fun autocompleteSingle(query: String, bounds: LatLonBounds, country: String? = "FR", filter: TypeFilter? = null): Observable<List<AutocompletePrediction>> {
         return Observable.create { emitter ->
             try {
-                autocomplete(query, bounds, country, withAddressFilter).addOnSuccessListener {
+                autocomplete(query, bounds, country, filter).addOnSuccessListener {
                     emitter.onNext(it.autocompletePredictions.map { it.toAutoCompletePrediction() })
                 }.addOnFailureListener {
                     emitter.onNext(emptyList())
@@ -59,10 +59,10 @@ interface PlaceSearch {
         }
     }
 
-    fun com.google.android.libraries.places.api.model.AutocompletePrediction.toAutoCompletePrediction() = PlaceSearch.AutocompletePrediction(placeId,
-                                                                                                                                             getFullText(null),
-                                                                                                                                             getPrimaryText(null),
-                                                                                                                                             getSecondaryText(null))
+    fun com.google.android.libraries.places.api.model.AutocompletePrediction.toAutoCompletePrediction() = AutocompletePrediction(placeId,
+                                                                                                                                 getFullText(null),
+                                                                                                                                 getPrimaryText(null),
+                                                                                                                                 getSecondaryText(null))
 
 
     fun geocodeSingle(locationName: String, bounds: LatLonBounds): Maybe<Address> {
@@ -80,7 +80,7 @@ interface PlaceSearch {
             try {
                 getPlaceAddressById(id).addOnSuccessListener {
                     val place = it.place
-                    emitter.onSuccess(PlaceSearch.Address(place.name?.let {
+                    emitter.onSuccess(Address(place.name?.let {
                         "${place.name}, ${place.address}"
                     } ?: "${place.address}", place.latLng?.toLatLon()))
                 }.addOnFailureListener {
@@ -119,11 +119,11 @@ class GooglePlaceSearch(private val token: AutocompleteSessionToken = Autocomple
 
     }
 
-    override fun autocomplete(query: String, bounds: LatLonBounds, country: String?, withAddressFilter: Boolean): Task<FindAutocompletePredictionsResponse> {
+    override fun autocomplete(query: String, bounds: LatLonBounds, country: String?, filter: TypeFilter?): Task<FindAutocompletePredictionsResponse> {
         val request = FindAutocompletePredictionsRequest.builder()
                 .setLocationBias(RectangularBounds.newInstance(bounds.toLatLngBounds()))
                 .setCountry(country)
-                .setTypeFilter(if (withAddressFilter) ADDRESS else null)
+                .setTypeFilter(filter)
                 .setSessionToken(token)
                 .setQuery(query)
                 .build()

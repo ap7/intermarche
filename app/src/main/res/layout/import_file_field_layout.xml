@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.account.sav.UploadFileSectionViewModel" />
+
+        <variable name="isImportSectionVisible" type="Boolean" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/import_file_layout"
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        visible="@{isImportSectionVisible}">
+
+        <TextView
+            android:id="@+id/upload_file_text"
+            android:drawablePadding="@dimen/value_12dp"
+            drawableStartRes="@{model.uploadStateImageRes}"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:onClick="@{() -> model. onUploadFileClick.invoke()}"
+            style="@style/AppTheme.Upload.File.Text"
+            android:layout_width="0dp"
+            android:lines="1"
+            android:ellipsize="end"
+            android:text="@{model.fileName}"
+            app:layout_constraintEnd_toStartOf="@+id/cancel_uploaded_file"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <ImageButton
+            android:id="@+id/cancel_uploaded_file"
+            android:layout_width="@dimen/value_24dp"
+            android:layout_height="@dimen/value_24dp"
+            style="@style/AppTheme.Button.Borderless"
+            android:padding="@dimen/value_8dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:src="@drawable/ic_close"
+            visible="@{model.isFileUploaded}"
+            android:onClick="@{() -> model.onCancelFileCLick.invoke()}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/upload_file_text"
+            android:contentDescription="@string/account_contact_form_detail_delete_file_image_desc"/>
+
+        <TextView
+            android:id="@+id/upload_file_restrictions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/account_contact_form_detail_upload_file_restrictions"
+            android:layout_marginTop="@dimen/value_20"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/upload_file_text"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

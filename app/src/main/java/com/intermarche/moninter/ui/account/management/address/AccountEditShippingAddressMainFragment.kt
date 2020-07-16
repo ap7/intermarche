@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.ViewModelProviders
+import com.google.android.libraries.places.api.model.TypeFilter.ADDRESS
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditMainFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
@@ -132,7 +133,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
     }
 
     private fun notRestrictedStoreAutoComplete(): Disposable {
-        return viewModel.observePlaceQuerysResutl()
+        return viewModel.observePlaceQuerysResutlDistinct(ADDRESS)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {

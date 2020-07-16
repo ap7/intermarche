@@ -21,5 +21,5 @@ interface SavApi {
 
     @Multipart
     @POST("/consommateur/v1/consommateurs/contact")
-    fun uploadContactForm(@Part("demande") demand: RequestBody, @Part("file") file: MultipartBody.Part): Completable
+    fun uploadContactForm(@Part("demande") demand: RequestBody, @Part file: MultipartBody.Part?): Completable
 }

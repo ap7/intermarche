@@ -1,8 +1,16 @@
 package com.intermarche.moninter.ui.utils.error
 
 import android.content.res.Resources
+import com.google.gson.Gson
+import com.google.gson.JsonSyntaxException
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.*
+import com.intermarche.moninter.data.network.ApiException
+import com.intermarche.moninter.data.network.NetworkBaseException
+import com.intermarche.moninter.data.network.NetworkUnavailableException
+import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.data.network.account.activation.ErrorBody
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ui.account.loyalty.toMessageRes
@@ -15,21 +23,39 @@ import com.intermarche.moninter.ui.account.loyalty.toMessageRes
 fun Throwable.toCommonErrorStringRes(isWriteOperation: Boolean = false, specificMessageRes: Int? = null) = when (this) {
     is NetworkUnavailableException -> R.string.error_no_network
     is ServiceUnavailableException -> R.string.error_no_network
-    is ServiceNotFoundException ->  R.string.error_service_unavailable
+    is ServiceNotFoundException -> R.string.error_service_unavailable
     is UnauthorizedException -> R.string.error_not_authorized
     is LoyaltyException -> this.toMessageRes()
     else -> specificMessageRes
             ?: if (isWriteOperation) R.string.error_operation_failed else R.string.error_unexpected
 }
 
-fun Throwable.toCommonErrorString(resources: Resources, isWriteOperation: Boolean = false, specificMessageRes: Int? = null): String {
+fun Throwable.toCommonErrorString(resources: Resources, isWriteOperation: Boolean = false, specificMessageRes: Int? = null, showServiceMessage: Boolean = false): String {
     if (isNetworkErrorCodeDisplayEnabled()) {
         return when (this) {
-            is NetworkBaseException -> "${resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))}\n$message"
+            is NetworkBaseException -> generateMessage(this, resources, isWriteOperation, specificMessageRes, showServiceMessage)
             else -> resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
         }
     } else {
         return resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
+    }
+}
+
+fun generateMessage(error: NetworkBaseException, resources: Resources, writeOperation: Boolean, specificMessageRes: Int?, showServiceMessage: Boolean): String {
+    return if (error is ApiException && showServiceMessage) {
+        error.errorBody?.let { body ->
+            try {
+                Gson().fromJson<ErrorBody>(body, ErrorBody::class.java)?.message?.let {
+                    it + "\n\n" + error.message
+                }
+                        ?: "${resources.getString(error.toCommonErrorStringRes(writeOperation, specificMessageRes))}\n\n${error.message}"
+            } catch (exception: JsonSyntaxException) {
+                "${resources.getString(error.toCommonErrorStringRes(writeOperation, specificMessageRes))}\n\n${error.message}"
+            }
+        }
+                ?: "${resources.getString(error.toCommonErrorStringRes(writeOperation, specificMessageRes))}\n\n${error.message}"
+    } else {
+        "${resources.getString(error.toCommonErrorStringRes(writeOperation, specificMessageRes))}\n\n${error.message}"
     }
 }
 

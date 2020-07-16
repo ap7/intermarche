@@ -292,7 +292,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 if (locationPermissionGranted) {
                     //Interaction tag
                     storeListLayoutManager.storeAdapter.data?.map { it.store }?.firstOrNull()?.let {
-                        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_store_locator_geolocate), eventLabel = "${it.id}::${it.distance}") }
+                        tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_store_locator_geolocate), eventLabel = "${it.id}::${it.distance}")
+                    }
 
                     compositeDisposable += viewModel.observeLastKnownLocation().subscribe({ location ->
                                                                                               if (storeListLayoutManager.isStoreSelected) {
@@ -384,7 +385,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observePlaceSearchResult()")
                            })
 
-        compositeDisposable += viewModel.observeAutoCompletePlaceResult(withAddressFilter = false)
+        compositeDisposable += viewModel.observeAutoCompletePlaceResult()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({

@@ -10,7 +10,7 @@ import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationLegacyActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyBarCodeScannerActivity
+import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
@@ -43,10 +43,7 @@ import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneD
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.PlaceholderMarketPlaceOrdersListFragment
-import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
-import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
-import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
-import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
+import com.intermarche.moninter.ui.account.sav.*
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
@@ -88,7 +85,6 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
-import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -192,7 +188,7 @@ interface AppComponent {
     fun inject(appInitializer: MonInterApplication.AppInitializer)
     fun inject(activity: OrdersListSavActivity)
     fun inject(activity: SearchBarCodeScannerActivity)
-    fun inject(activity: LoyaltyBarCodeScannerActivity)
+    fun inject(activity: SimpleBarCodeScannerActivity)
 
     fun inject(fragment: FilterStoreLocatorFragment)
     fun inject(fragment: PlaceholderMarketPlaceOrdersListFragment)
@@ -208,6 +204,7 @@ interface AppComponent {
     fun inject(activity: ProductImageZoomActivity)
     fun inject(wordingService: WordingService)
     fun inject(accountContactFormThemesActivity: AccountContactFormThemesActivity)
+    fun inject(accountContactFormDetailsActivity: AccountContactFormDetailsActivity)
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
     fun inject(queueActivity: QueueActivity)

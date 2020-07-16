@@ -19,7 +19,8 @@ data class ContactFormType(val name: String?,
 data class Demand(val name: String?,
                   val type: Int?) : Parcelable
 
-enum class SavContactFormThemeType {
+@Parcelize
+enum class SavContactFormThemeType : Parcelable {
     User,
     BasktClick,
     Loyalty,

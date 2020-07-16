@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.showLegalBirthDatePicker
+import com.intermarche.moninter.utils.showDatePicker
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -80,7 +80,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                                       viewModel.form,
                                       viewModel.genders,
                                       locale,
-                                      { date, listener -> showLegalBirthDatePicker(listener, date) },
+                                      { date, listener -> showDatePicker(listener, date) },
                                       ::submitForm)
         }
     }

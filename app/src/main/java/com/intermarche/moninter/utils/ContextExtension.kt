@@ -216,16 +216,19 @@ fun Context.addEventToCalendar(title: String, startDate: ZonedDateTime, endDate:
                           .putExtra(CalendarContract.Events.AVAILABILITY, availability))
 }
 
-fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListener, birthDate: LocalDate? = null): DatePickerDialog {
-    return (birthDate ?: hintSubscriptionBirthDate).let { date ->
+fun Context.showDatePicker(listener: DatePickerDialog.OnDateSetListener,
+                           hintDate: LocalDate? = null,
+                           titleRes: Int = R.string.full_form_field_birthdate,
+                           maxDate: Long = legalSubscriptionBirthDate.toEpochMilli()): DatePickerDialog {
+    return (hintDate ?: hintSubscriptionBirthDate).let { date ->
         DatePickerDialog(this,
                          R.style.custom_datepicker_spinner_style,
                          listener,
                          date.year,
                          date.monthValue.minus(1),
                          date.dayOfMonth).apply {
-            setTitle(R.string.full_form_field_birthdate)
-            datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
+            setTitle(titleRes)
+            datePicker.maxDate = maxDate
             show()
         }
     }

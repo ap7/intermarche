@@ -7,19 +7,15 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.MotionEvent
-import android.view.View
-import android.view.View.OnTouchListener
 import android.widget.EditText
 import android.widget.ScrollView
-import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.ACTIVATE_LOYALTY_CARD_TITLE
 import com.intermarche.moninter.ui.ASSOCIATE_LOYALTY_CARD_TITLE
@@ -32,9 +28,17 @@ import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LoyaltyCardField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.ui.shared.views.getDrawableRightOnTouchListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.showDatePicker
+import com.intermarche.moninter.utils.wording
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.LocalDate
 import timber.log.Timber
@@ -228,7 +232,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         fidNumberInput.apply {
             validator = LoyaltyCardField::validate
             editText?.let {
-                it.setOnTouchListener(getDrawableRightOnTouchListener(it, { startBarcodeScanner() }))
+                it.setOnTouchListener(it.getDrawableRightOnTouchListener { startBarcodeScanner() })
             }
             textChangeListener = viewModel.form::loyaltyCardNumber::set
         }
@@ -237,24 +241,12 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 
     private fun startBarcodeScanner() {
-        startActivityForResult(intentFor<LoyaltyBarCodeScannerActivity>(), BARCODE_REQUEST_CODE)
-    }
-
-    private fun getDrawableRightOnTouchListener(it: TextView, f: () -> Unit): View.OnTouchListener {
-        return OnTouchListener { _, event ->
-            if (event.action == MotionEvent.ACTION_UP) {
-                if (event.rawX >= it.right - it.compoundDrawables[2].bounds.width()) {
-                    f()
-                    return@OnTouchListener true
-                }
-            }
-            false
-        }
+        startActivityForResult(intentFor<SimpleBarCodeScannerActivity>(), BARCODE_REQUEST_CODE)
     }
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {
         val birthDate = viewModel.form.birthDate
-        datePickerDialog = showLegalBirthDatePicker(listener, birthDate)
+        datePickerDialog = showDatePicker(listener, birthDate)
     }
 
     override fun onBackPressed() {

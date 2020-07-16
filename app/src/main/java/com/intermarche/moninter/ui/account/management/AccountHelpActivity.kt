@@ -27,8 +27,10 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
 
     companion object {
         const val NOT_LOGON_USER_UI = "not_logon_user_ui"
-        fun createIntent(source: Context, notLogOnUserUi: Boolean = false) = source.intentFor<AccountHelpActivity>().apply {
+        const val SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP = "SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP"
+        fun createIntent(source: Context, notLogOnUserUi: Boolean = false, showSuccessPopup: Boolean = false) = source.intentFor<AccountHelpActivity>().apply {
             putExtra(NOT_LOGON_USER_UI, notLogOnUserUi)
+            putExtra(SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP, showSuccessPopup)
         }
     }
 
@@ -46,6 +48,8 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val notLogOnUserUi = intent?.extras?.getBoolean(NOT_LOGON_USER_UI, false) ?: false
+        val showSuccessPopup = intent?.extras?.getBoolean(SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP, false)
+                ?: false
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         account_help_call_img.setOnClickListener { makeCall() }
         if (isHelpCenterV2Enabled()) {
@@ -54,7 +58,11 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
                 openMessenger()
             }
             form.setOnClickListener {
-                goTo(AccountContactFormThemesActivity.createIntent(this))
+                if (notLogOnUserUi) {
+                    goTo(AccountContactFormThemesActivity.createIntent(this))
+                } else {
+                    launchContactSavActivity()
+                }
             }
             post.setOnClickListener {
                 showAlertDialog {
@@ -66,15 +74,9 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
                     }
                 }
             }
-            if (!notLogOnUserUi){
-                form.setOnClickListener {
-                    launchContactSavActivity()
-                }
-                form.show()
-            }else{
-                form.go()
+            if (showSuccessPopup) {
+                showPopUpSucceedMessageSent()
             }
-
         } else {
             if (notLogOnUserUi) {
                 call_help_button.go()

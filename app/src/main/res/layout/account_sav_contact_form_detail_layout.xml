@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools">
+
+	<data>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModel"/>
+	</data>
+
+	<LinearLayout
+		android:id="@+id/account_sav_contact_form_details_layout"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:orientation="vertical">
+
+		<include layout="@layout/toolbar"/>
+
+		<ScrollView
+			android:id="@+id/account_sav_contact_form_details_scroll"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				android:divider="@drawable/divider_vertical_transparent_16dp"
+				android:padding="@dimen/value_24dp">
+
+				<!--Form Type-->
+				<com.intermarche.moninter.ui.shared.views.OptionalSpinner
+					style="@style/AppTheme.TextAppearance.EditText"
+					possibleValues="@{model.getContactFormTypeValues()}"
+					selectedValue="@={model.formType}"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:hint="@string/account_contact_form_detail_form_type"
+					app:isEmptyAllowed="true"
+					app:isRequired="true"/>
+
+				<!--Demand-->
+				<com.intermarche.moninter.ui.shared.views.OptionalSpinner
+					style="@style/AppTheme.TextAppearance.EditText"
+					possibleValues="@{model.demandValues}"
+					selectedValue="@={model.demandType}"
+					visible="@{model.isFormTypeFilled}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:hint="@string/account_contact_form_detail_demand_type"
+					app:isEmptyAllowed="true"
+					app:isRequired="true" />
+
+				<!--Firstname-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_textinput_detail"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="true">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/account_contact_form_edittext_detail"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/account_contact_form_detail_firstname"
+						android:inputType="textPersonName"
+						/>
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--Lastname-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_lastname"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="true">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/account_contact_form_detail_edittext_lastname"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/account_contact_form_detail_lastname"
+						android:inputType="textPersonName"
+						/>
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--E-mail-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_email"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="true">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/account_contact_form_detail_edittext_email"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:imeOptions="actionNext"
+						android:hint="@string/account_contact_form_detail_email"
+						android:inputType="textEmailAddress"/>
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--Phone-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_phone"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="false">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/account_contact_form_detail_edittext_phone"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/account_contact_form_detail_phone"
+						android:inputType="phone"
+						android:autofillHints="phone,phoneNumber" />
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--City-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_city"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="false">
+
+					<AutoCompleteTextView
+						android:id="@+id/account_contact_form_detail_city_auto_complete"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/account_contact_form_detail_city"
+						android:inputType="text"
+                        android:text="@{model.city}"/>
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--Order number-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_order_number"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled &amp;&amp; model.isThemeTypeOrderNumber}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="false">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/account_contact_form_detail_edittext_order_number"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/account_contact_form_detail_order_number"
+						android:inputType="text" />
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--FID number-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_fid_number"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled &amp;&amp; model.isThemeTypeFID}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/account_contact_form_detail_edittext_fid_number"
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/ic_barcode"
+                        android:hint="@string/loyalty_linking_card_number"
+                        android:inputType="number"
+                        android:lineSpacingMultiplier="1.31"
+                        android:maxLines="1"
+                        />
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--Operation name-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_operation"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled &amp;&amp; model.isThemeTypeOperation}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="false">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/account_contact_form_detail_edittext_operation"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/account_contact_form_detail_operation"
+						android:inputType="text" />
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--Product name-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_product_name"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled &amp;&amp; model.isThemeTypeProduct}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="false">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/account_contact_form_detail_edittext_product_name"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/account_contact_form_detail_product_name"
+						android:inputType="text" />
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--Product Barcode-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_product_barcode"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled &amp;&amp; model.isThemeTypeProduct}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="false"
+                    android:inputType="number"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1">
+
+					<com.google.android.material.textfield.TextInputEditText
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:clickable="true"
+						android:cursorVisible="false"
+						android:drawableEnd="@drawable/ic_barcode"
+						android:focusable="true"
+						android:hint="@string/account_contact_form_detail_product_barcode"
+						android:maxLines="1"
+						android:imeOptions="actionNext"
+						android:inputType="text"/>
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--Product batch number-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_product_batch_number"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled &amp;&amp; model.isThemeTypeProduct}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="false">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/account_contact_form_detail_edittext_product_batch_number"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/account_contact_form_detail_product_batch_number"
+						android:inputType="text" />
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--Product Expiration date-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_product_expiration_date"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled &amp;&amp; model.isThemeTypeProduct}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="false">
+
+					<com.google.android.material.textfield.TextInputEditText
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:clickable="true"
+						android:cursorVisible="false"
+						android:drawableEnd="@drawable/ic_calendar"
+						android:focusable="true"
+						android:hint="@string/account_contact_form_detail_product_expiration_date"
+						android:maxLines="1"/>
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<!--Reason-->
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/account_contact_form_detail_textinput_reason"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled}"
+                    android:layout_marginTop="@dimen/value_32dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="true">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/account_contact_form_detail_edittext_reason"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:hint="@string/account_contact_form_detail_reason"
+						android:inputType="textMultiLine" />
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+                <include
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_32dp"
+                    layout="@layout/import_file_field_layout"
+                    bind:model="@{model.uploadFileSectionViewModel}"
+                    bind:isImportSectionVisible="@{model.isDemandFilled}"/>
+
+				<com.intermarche.moninter.ui.widget.LoadingButton
+					android:id="@+id/account_contact_form_detail_send"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					visible="@{model.isDemandFilled}"
+					android:layout_marginBottom="@dimen/form_vertical_margin"
+					android:layout_marginTop="@dimen/form_vertical_margin"
+					android:text="@string/account_contact_form_detail_send_cta"/>
+
+			</LinearLayout>
+
+		</ScrollView>
+
+	</LinearLayout>
+
+</layout>

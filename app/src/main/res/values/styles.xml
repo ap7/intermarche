@@ -493,6 +493,15 @@
         <item name="android:drawableLeft">@drawable/ic_cart_wallet</item>
     </style>
 
+    <style name="AppTheme.Upload.File.Text" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#ef1033</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/opensans</item>
+    </style>
+
     <style name="AppTheme.Cart.Benefit.Text" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

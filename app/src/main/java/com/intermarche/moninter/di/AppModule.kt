@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import android.app.Application
 import android.content.Context
+import android.location.Geocoder
 import com.crashlytics.android.answers.Answers
 import com.criteo.storetailsdk.extras.interfaces.StoRetrieverInterface
 import com.google.android.gms.location.FusedLocationProviderClient
@@ -12,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
@@ -60,6 +62,7 @@ import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
@@ -102,12 +105,10 @@ import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
-import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
@@ -121,6 +122,7 @@ import com.intermarche.moninter.ui.account.management.address.EditShippingAddres
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
+import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
@@ -131,6 +133,7 @@ import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelF
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
+import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListCreationDialogViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewModelFactory
@@ -155,6 +158,7 @@ import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
+import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
@@ -235,6 +239,10 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideLocationSource(context: Context, locationProvider: LocationProvider): LocationSource = AndroidLocationSource(context, locationProvider)
+
+    @Provides
+    @Singleton
+    fun provideGooglePlaces(context: Context, locationProvider: LocationProvider): GooglePlaceSearch = GooglePlaceSearch(geocoder = Geocoder(context, Locale.getDefault()), client = (application as MonInterApplication).placesClient)
 
     @Provides
     @Singleton
@@ -850,5 +858,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository) : AccountSavContactFormThemesViewModelFactory = AccountSavContactFormThemesViewModelFactory(savRepository)
+    fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository): AccountSavContactFormThemesViewModelFactory = AccountSavContactFormThemesViewModelFactory(savRepository)
+
+    @Provides
+    fun provideAccountSavContactDetailsViewModelFactory(savRepository: SavRepository, localStoreRepository: UserLocalStoreRepository, googlePlaceSearch: GooglePlaceSearch, locationSource: LocationSource): AccountContactFormDetailsViewModelFactory = AccountContactFormDetailsViewModelFactory(savRepository, localStoreRepository, googlePlaceSearch, locationSource)
 }

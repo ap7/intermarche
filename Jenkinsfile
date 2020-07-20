@@ -40,15 +40,6 @@ pipeline {
                         }
                     }
                     steps {
-                        sh """
-                          #!/bin/bash
-                            wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
-                            mkdir GoogleCloudSDK;
-                            tar -xvf google-cloud-sdk.tar.gz -C ./GoogleCloudSDK/;
-                            ./GoogleCloudSDK/google-cloud-sdk/install.sh -q;
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud config set project intermarche-development;
-                          """
                         sh 'apt-get update && apt-get install git -y -qq'
                         withCredentials([usernamePassword(credentialsId: 'bitbucket-api-credentials', passwordVariable: 'password', usernameVariable: 'username')]) {
                             sh """git remote set-url origin  https://$username:$password@bitbucket.org/Stime_EDC/app-android-moninter.git/"""
@@ -137,8 +128,8 @@ pipeline {
                         anyOf {
                             branch 'develop'
                             branch 'release/*'
+                            }
                         }
-                    }
 
 
                     steps {
@@ -155,11 +146,33 @@ pipeline {
                             https://mousquetaires.atlassian.net/rest/api/3/issue/${jira}
                             done
                             '''
+                            }
                         }
                     }
+
+                stage('install Test Lab') {
+                    when {
+                        anyOf {
+                            allOf {
+                                branch 'develop'
+                            }
+                            allOf {
+                                branch 'release/*'
+                            }
+                        }
+                    }
+                    steps {
+                        sh """
+                          #!/bin/bash
+                            wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
+                            mkdir GoogleCloudSDK;
+                            tar -xvf google-cloud-sdk.tar.gz -C ./GoogleCloudSDK/;
+                            ./GoogleCloudSDK/google-cloud-sdk/install.sh -q;
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud config set project intermarche-development;
+                          """
+                    }
                 }
-
-
                 stage('upload apk') {
                     when {
                         anyOf {
@@ -189,6 +202,10 @@ pipeline {
                             allOf {
                                 branch 'develop'
                                 triggeredBy 'TimerTrigger'
+                            }
+                            allOf {
+                                branch 'release/*'
+                                expression { params.type == 'Test Lab RC' }
                             }
                         }
                     }

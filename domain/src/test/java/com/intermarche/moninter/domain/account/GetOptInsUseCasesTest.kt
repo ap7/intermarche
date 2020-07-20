@@ -29,7 +29,7 @@ class GetOptInsUseCasesTest {
     @Test
     fun should_combine_optins_from_account_and_newsletter_when_exists() {
         // Given
-        val account = Data.partAccount.copy(optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true))
+        val account = Data.partAccount.copy(optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false))
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
@@ -81,7 +81,7 @@ class GetOptInsUseCasesTest {
     @Test
     fun should_get_data_from_accountService_and_force_newsletter_when_force_is_set() {
         // Given
-        val account = Data.partAccount.copy(optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true))
+        val account = Data.partAccount.copy(optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false))
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
@@ -106,7 +106,7 @@ class GetOptInsUseCasesTest {
 
     @Test
     fun should_not_fail_on_newsletter_options_when_email_is_inactive() {
-        val account = Data.partAccount.copy(optins = Optins(email = false, sms = true, mail = true, groupement = true, shareDetails = true))
+        val account = Data.partAccount.copy(optins = Optins(email = false, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false))
         given(userPreferences.getAccount()).willReturn(account)
         given(newsletterService.getNewsletterOptions(any())).willReturn(Single.error(RuntimeException("Test error")))
 
@@ -125,7 +125,7 @@ class GetOptInsUseCasesTest {
 
     @Test
     fun should_fail_on_newsletter_options_when_newsletter_call_failed_and_email_is_active() {
-        val account = Data.partAccount.copy(optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true))
+        val account = Data.partAccount.copy(optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false))
         given(userPreferences.getAccount()).willReturn(account)
         given(newsletterService.getNewsletterOptions(any())).willReturn(Single.error(RuntimeException("Test error")))
 

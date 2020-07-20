@@ -50,7 +50,7 @@ class NotificationsViewModelTest {
         val voucher = NewsletterOption("voucher", true)
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true),
+                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
                 newsletterOptions = options
         )))
 
@@ -79,7 +79,7 @@ class NotificationsViewModelTest {
         val voucher = NewsletterOption("voucher", true)
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true),
+                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
                 newsletterOptions = options
         )))
         given(updateUseCase.set(any())).willReturn(Completable.complete())
@@ -102,7 +102,7 @@ class NotificationsViewModelTest {
         val voucher = NewsletterOption("voucher", true)
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true),
+                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
                 newsletterOptions = options
         )))
         given(updateUseCase.set(any())).willReturn(Completable.create { /* Infinite loading */ })
@@ -123,7 +123,7 @@ class NotificationsViewModelTest {
         viewModel.listener = listener
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true),
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
                         newsletterOptions = NewsletterOptions(null, null, null)
                 )
         ))
@@ -144,7 +144,7 @@ class NotificationsViewModelTest {
         // Given
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true),
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
                         newsletterOptions = NewsletterOptions(null, null, null)
                 )
         ))
@@ -163,7 +163,7 @@ class NotificationsViewModelTest {
         // Given
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
-                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true),
+                        accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
                         newsletterOptions = NewsletterOptions(null, null, null)
                 )
         ))

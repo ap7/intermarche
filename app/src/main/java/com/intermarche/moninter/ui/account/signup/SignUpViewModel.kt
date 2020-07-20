@@ -1,15 +1,18 @@
 package com.intermarche.moninter.ui.account.signup
 
 import androidx.databinding.ObservableBoolean
+import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isConsentManagementEnabled
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.wording.WordingServiceImp
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
@@ -44,6 +47,9 @@ class SignUpViewModel(private val accountService: AccountService,
 
     override val isLoading = ObservableBoolean()
 
+    override val isConsentManagementVisible: ObservableBoolean
+        get() = ObservableBoolean(isConsentManagementEnabled())
+
     override fun validateForm() {
         if (!form.validator.validateForm()) {
             listener?.onMissingMandatoryInfoError()
@@ -56,6 +62,13 @@ class SignUpViewModel(private val accountService: AccountService,
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ listener?.onAccountCreated() }, { listener?.onError(it) })
+    }
+
+    val liveLinkClick = MutableLiveData<String>()
+
+
+    override fun onPartnersLinkClicked(){
+        liveLinkClick.value = WordingServiceImp.getStringByName("optin_account_creation_form_partners_link")
     }
 
     override val isCreation: Boolean = true
@@ -104,13 +117,26 @@ class SignUpViewModel(private val accountService: AccountService,
                 }
             }
 
-            optins {
-                mail = form.optinMail ?: false
-                sms = form.optinSms ?: false
-                email = form.optinEmail ?: false
-                shareDetails = form.optinShareDetails ?: false
-                phone = if (form.phone?.isMobilePhone(form.country) == true) null else false
-                groupement = form.optinGroupement ?: false
+            if (!isConsentManagementEnabled()) {
+                optins {
+                    mail = form.optinMail ?: false
+                    sms = form.optinSms ?: false
+                    email = form.optinEmail ?: false
+                    shareDetails = form.optinShareDetails ?: false
+                    phone = if (form.phone?.isMobilePhone(form.country) == true) null else false
+                    groupement = form.optinGroupement ?: false
+                }
+            } else {
+                optins {
+                    emailPartner = form.optinEmailPartner ?: false
+                    smsPartner = form.optinSmsPartner ?: false
+                    emailItm = form.optinEmailItm
+                    smsItm = form.optinSmsItm
+                }
+                optOuts {
+                    //If checked then optout -> false otherwise it's true (in reverse)
+                    communication = form.optoutCommunications ?: true
+                }
             }
         }
 

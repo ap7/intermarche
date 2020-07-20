@@ -88,7 +88,18 @@ internal fun AccountRequest.toJson() = AccountJson(
                           mail?.let { AccountJson.OptinJson(OPTIN_MAIL, it) },
                           shareDetails?.let { AccountJson.OptinJson(OPTIN_SHARE, it) },
                           groupement?.let { AccountJson.OptinJson(OPTIN_GROUPEMENT, it) },
-                          phone?.let { AccountJson.OptinJson(OPTIN_PHONE, it) })
+                          phone?.let { AccountJson.OptinJson(OPTIN_PHONE, it) },
+                          emailItm?.let { AccountJson.OptinJson(OPTIN_EMAIL_ITM, it) },
+                          smsItm?.let { AccountJson.OptinJson(OPTIN_SMS_ITM, it) },
+                          emailPartner?.let { AccountJson.OptinJson(OPTIN_EMAIL_PARTNER, it) },
+                          smsPartner?.let { AccountJson.OptinJson(OPTIN_SMS_PARTNER, it) }
+                          )
+        },
+        optOuts = optouts?.run {
+            listOfNotNull(communications?.let { AccountJson.OptoutJson(OPTOUT_COMMUNICATIONS, it) },
+                          navigation?.let { AccountJson.OptoutJson(OPTOUT_COMMUNICATIONS, it) },
+                          cibling?.let { AccountJson.OptoutJson(OPTOUT_COMMUNICATIONS, it) }
+            )
         },
         corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) },
         fidOK = null,
@@ -194,7 +205,15 @@ internal fun List<AccountJson.OptinJson>.toOptIns() = Account.Optins(email = fin
                                                                      mail = find { it.name == OPTIN_MAIL }?.value,
                                                                      shareDetails = find { it.name == OPTIN_SHARE }?.value,
                                                                      groupement = find { it.name == OPTIN_GROUPEMENT }?.value,
-                                                                     phone = find { it.name == OPTIN_PHONE }?.value)
+                                                                     emailItm = find { it.name == OPTIN_EMAIL_ITM }?.value,
+                                                                     smsItm = find { it.name == OPTIN_SMS_ITM }?.value,
+                                                                     emailPartner = find { it.name == OPTIN_EMAIL_PARTNER }?.value,
+                                                                     smsPartner = find { it.name == OPTIN_SMS_PARTNER }?.value)
+
+internal fun List<AccountJson.OptoutJson>.toOptouts() = Account.OptOuts(communications = find { it.name == OPTOUT_COMMUNICATIONS }?.value,
+                                                                        navigation = find { it.name == OPTOUT_NAVIGATION }?.value,
+                                                                        cibling = find { it.name == OPTOUT_CIBLING }?.value
+                                                                        )
 
 private const val STATUS_CARD_ON_GOING = 1
 private const val STATUS_CARD_OK = 2
@@ -207,4 +226,13 @@ const val OPTIN_SMS = "mobile"
 const val OPTIN_GROUPEMENT = "optIn2"
 const val OPTIN_SHARE = "partenaires"
 const val OPTIN_PHONE = "fixe"
+
+const val OPTIN_EMAIL_ITM = "emailITM"
+const val OPTIN_SMS_ITM = "smsITM"
+const val OPTIN_EMAIL_PARTNER = "emailGrptPrn"
+const val OPTIN_SMS_PARTNER = "smsGrptPrn"
+
+const val OPTOUT_COMMUNICATIONS = "solCom"
+const val OPTOUT_NAVIGATION = "navWeb"
+const val OPTOUT_CIBLING = "crmDig"
 

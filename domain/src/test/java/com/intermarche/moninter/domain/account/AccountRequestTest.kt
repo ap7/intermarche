@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import org.junit.Assert
 import org.junit.Test
@@ -39,6 +40,15 @@ class AccountRequestTest {
                 shareDetails = true
                 phone = false
                 groupement=true
+                emailItm = true
+                smsItm = true
+                emailPartner = true
+                smsPartner = true
+            }
+            optOuts {
+                communication = true
+                navigation = true
+                cibling = true
             }
             corporation {
                 companyName = "RED"
@@ -72,7 +82,8 @@ private val expectedAccountRequest = AccountRequest(isPro = true,
                                                     postCode = "75011",
                                                     country = Country("251", "FRANCE"),
                                                     corporation = Corporation("RED", "1234567890"),
-                                                    optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true),
+                                                    optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = true, smsItm = true, emailPartner = true, smsPartner = true),
+                                                    optouts = OptOuts(communications = true, navigation = true, cibling = true),
                                                     storeId = "012345",
                                                     loyaltyCardNumber = "123456789",
                                                     loyaltyStoreId = "012345",

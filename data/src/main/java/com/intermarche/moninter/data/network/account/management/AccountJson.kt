@@ -19,6 +19,7 @@ class AccountJson(@SerializedName("email") val email: String?,
                   @SerializedName("ville") val city: String?,
                   @SerializedName("pays") val country: String?,
                   @SerializedName("optins") val optins: List<OptinJson>?,
+                  @SerializedName("optouts") val optOuts: List<OptoutJson>? = null,
                   @SerializedName("personneMorale") val corporation: CorporationJson?,
                   @SerializedName("pdv") val storeId: String?,
                   @SerializedName("pdvFid") val loyaltyStoreId: String?,
@@ -36,6 +37,9 @@ class AccountJson(@SerializedName("email") val email: String?,
 
 
     class OptinJson(@SerializedName("nom") val name: String,
+                    @SerializedName("valeur") val value: Boolean)
+
+    class OptoutJson(@SerializedName("nom") val name: String,
                     @SerializedName("valeur") val value: Boolean)
 
 

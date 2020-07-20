@@ -57,4 +57,9 @@
     <declare-styleable name="InitGaugeView">
         <attr name="score" format="float" />
     </declare-styleable>
+
+    <declare-styleable name="SeeMoreView">
+        <attr name="text" format="string" />
+        <attr name="seeMoreText" format="string" />
+    </declare-styleable>
 </resources>

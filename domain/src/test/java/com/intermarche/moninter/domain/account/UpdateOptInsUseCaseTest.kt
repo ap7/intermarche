@@ -30,7 +30,7 @@ class UpdateOptInsUseCaseTest {
     @Test
     fun should_not_update_account_when_data_has_not_changed() {
         // Given
-        val optins = Optins(email = false, sms = true, mail = true, groupement = true, shareDetails = true)
+        val optins = Optins(email = false, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false)
         val account = Data.partAccount.copy(optins = optins)
 
         val driveInfo = NewsletterOption("driveInfo", true)
@@ -54,7 +54,7 @@ class UpdateOptInsUseCaseTest {
     @Test
     fun should_update_account_only_when_optins_have_changed_and_email_is_false() {
         // Given
-        val optins = Optins(email = false, sms = true, mail = true, groupement = true, shareDetails = true)
+        val optins = Optins(email = false, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false)
         val account = Data.partAccount.copy(optins = optins)
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
@@ -81,7 +81,7 @@ class UpdateOptInsUseCaseTest {
     @Test
     fun should_update_newsletter_when_email_is_optin() {
         // Given
-        val optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true)
+        val optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false)
         val account = Data.partAccount.copy(optins = optins)
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
@@ -103,7 +103,7 @@ class UpdateOptInsUseCaseTest {
 
     @Test
     fun should_except_with_noMobilePhone_when_sms_optin_is_set_and_phone_number_is_not_mobile() {
-        val optins = Optins(email = true, sms = true, mail = false, groupement = true, shareDetails = true)
+        val optins = Optins(email = true, sms = true, mail = false, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false)
         val account = Data.partAccount.copy(optins = optins.copy(sms = false))
         given(onlinePreferences.getAccount()).willReturn(account)
         val newsletterOptions = NewsletterOptions(null, null, null)

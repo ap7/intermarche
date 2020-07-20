@@ -1721,4 +1721,17 @@
     <string name="score_description_text"><![CDATA[
     Ce produit est un <b>%s</b> en termes de bien-être général.
     ]]></string>
+
+    <!-- Optins-->
+    <!-- Account creation -->
+    <string name="optin_account_creation_form_title">Profitez des offres et actualités</string>
+    <string name="optin_account_creation_form_accept_message_itm">Je souhaite recevoir les offres et conseils de la part d\'Intermarché :</string>
+
+    <string name="optin_account_creation_form_accept_message_partners"><![CDATA[
+    Je souhaite recevoir les offres et actualités de la part des <b><font color="#EF1033">partenaires</font></b> d\'Intermarché <b><font color="#EF1033">ⓘ</font></b> :
+    ]]></string>
+    <string name="optin_account_creation_form_partners_link">https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies</string>
+    <string name="optin_account_creation_form_message">Nous vous informons que vos communications seront susceptibles d\'être personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous ne souhaitez pas que ces communications soient personnalisées, vous pouvez gérer vos préférences à tout moment directement depuis votre compte client ou en cliquant ci-dessous.</string>
+    <string name="optin_account_creation_form_see_more">Voir plus</string>
+    <string name="optin_account_creation_form_see_decline_personalisation">Je ne souhaite pas que mes communications soient personnalisées.</string>
 </resources>

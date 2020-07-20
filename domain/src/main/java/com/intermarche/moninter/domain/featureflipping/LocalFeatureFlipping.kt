@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.BuildConfig
 import com.intermarche.moninter.domain.DEBUG_DEFAULT_VALUES
 import com.intermarche.moninter.domain.FEATURE_FLIPPING_REMOTE_KEY
 import com.intermarche.moninter.domain.RELEASE_DEFAULT_VALUES
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CONSENT_MANAGEMENT_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CRITEO_FLAGSHIP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DATA_DOME_FEATURE_ID
@@ -124,6 +125,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeatureLotPicnicEnabled() = isFeatureActivated(LOT_PICNIC_FEATURE_ID)
     fun isFeaturePDVMessageEnabled ()= isFeatureActivated(PDV_MESSAGE_FEATURE_ID)
     fun isScoreInitEnabled()= isFeatureActivated(SCORE_INIT_ID)
+    fun isConsentManagementEnabled()= isFeatureActivated(CONSENT_MANAGEMENT_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

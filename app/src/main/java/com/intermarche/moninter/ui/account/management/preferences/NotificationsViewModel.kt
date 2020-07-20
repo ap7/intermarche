@@ -111,7 +111,11 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
                                 mail = form.optinMail,
                                 sms = form.optinSms,
                                 shareDetails = form.optinShareDetails,
-                                groupement = form.optinGroupement
+                                groupement = form.optinGroupement,
+                                emailItm = null,
+                                smsItm = null,
+                                emailPartner = null,
+                                smsPartner = null
                         ),
                         newsletterOptions = NewsletterOptions(
                                 driveInfo = form.optinDriveInfo?.let {

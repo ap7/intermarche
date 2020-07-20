@@ -11,4 +11,8 @@ interface FullFormViewModel {
     val isCreation: Boolean
 
     val isLoading: ObservableBoolean
+
+    val isConsentManagementVisible: ObservableBoolean
+
+    fun onPartnersLinkClicked()
 }

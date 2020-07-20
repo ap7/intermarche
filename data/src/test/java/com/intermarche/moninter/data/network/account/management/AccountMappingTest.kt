@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.account.management.Data.address2Jso
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Floor
+import org.junit.Before
 import org.junit.Test
 
 class AccountMappingTest {
@@ -91,12 +92,20 @@ class AccountMappingTest {
                                 AccountJson.OptinJson("fixe", false),
                                 AccountJson.OptinJson("mobile", false),
                                 AccountJson.OptinJson("optIn2", true),
-                                AccountJson.OptinJson("partenaires", true))
+                                AccountJson.OptinJson("partenaires", true),
+                                AccountJson.OptinJson("emailITM", false),
+                                AccountJson.OptinJson("smsITM", false),
+                                AccountJson.OptinJson("emailGrptPrn", false),
+                                AccountJson.OptinJson("smsGrptPrn", false))
         val expected = Account.Optins(email = true,
                                       mail = true,
                                       sms = false,
                                       shareDetails = true,
-                                      groupement = true)
+                                      groupement = true,
+                                      emailItm = false,
+                                      emailPartner = false,
+                                      smsItm = false,
+                                      smsPartner = false)
         // When
         val optins = optinsJson.toOptIns()
         // Then

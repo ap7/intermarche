@@ -11,6 +11,7 @@ import android.widget.AutoCompleteTextView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Observer
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.intermarche.moninter.R
@@ -20,6 +21,7 @@ import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
@@ -88,6 +90,10 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
         if (isDisplayed) {
             viewModel.form.validator.setFormRootView(view as ViewGroup)
         }
+        view.findViewById<TextView>(R.id.optin_message_partners)
+                .setTextUrlSpan(R.string.optin_account_creation_form_accept_message_partners)
+
+        viewModel.liveLinkClick.observe(this, Observer { activity.openCustomTab(it) })
     }
 
     override fun sendScreenTag() {

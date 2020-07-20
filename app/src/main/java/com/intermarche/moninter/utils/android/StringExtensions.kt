@@ -37,5 +37,5 @@ fun String.toOriginFormat(context: Context): String = if (this.split(' ').size =
 }
 
 fun String.containsHtml(): Boolean {
-    return Pattern.compile("<a\\s.*?<\\/a>").matcher(this).find()
+    return Pattern.compile("(<([^>]+)>)").matcher(this).find()
 }

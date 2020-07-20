@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
@@ -27,6 +28,7 @@ data class AccountRequest(val isPro: Boolean,
                           val city: String?,
                           val country: Country?,
                           val optins: Optins?,
+                          val optouts: OptOuts?,
                           val corporation: Corporation?,
                           val storeId: String?,
                           val loyaltyCardNumber: String?,
@@ -45,6 +47,16 @@ class AccountRequestBuilder private constructor() {
         var shareDetails: Boolean? = null
         var phone: Boolean? = null
         var groupement: Boolean? = null
+        var emailItm: Boolean? = null
+        var smsItm: Boolean? = null
+        var emailPartner: Boolean? = null
+        var smsPartner: Boolean? = null
+        var fixe: Boolean? = null
+    }
+    class OptoutBuilder {
+        var communication: Boolean? = null
+        var navigation: Boolean? = null
+        var cibling: Boolean? = null
     }
 
     class CorporationBuilder {
@@ -75,6 +87,7 @@ class AccountRequestBuilder private constructor() {
                                   country = accountCreationBuilder.country,
                                   corporation = accountCreationBuilder.corporation,
                                   optins = accountCreationBuilder.optins,
+                                  optouts = accountCreationBuilder.optOuts,
                                   storeId = accountCreationBuilder.storeId,
                                   loyaltyCardNumber = accountCreationBuilder.loyaltyCardNumber,
                                   loyaltyStoreId = accountCreationBuilder.loyaltyStoreId,
@@ -117,6 +130,7 @@ class AccountRequestBuilder private constructor() {
     var codeCgu: String? = null
     var versionCgu: String? = null
     private var optins: Optins? = null
+    private var optOuts: OptOuts? = null
     private var corporation: Corporation? = null
     var activeCard:Boolean?=null
 
@@ -128,7 +142,20 @@ class AccountRequestBuilder private constructor() {
                         sms = optinsBuilder.sms,
                         shareDetails = optinsBuilder.shareDetails,
                         phone = optinsBuilder.phone,
-                        groupement = optinsBuilder.groupement)
+                        groupement = optinsBuilder.groupement,
+                        emailItm = optinsBuilder.emailItm,
+                        smsItm = optinsBuilder.smsItm,
+                        emailPartner = optinsBuilder.emailPartner,
+                        smsPartner = optinsBuilder.smsPartner)
+
+    }
+
+    fun optOuts(f: OptoutBuilder.() -> Unit) {
+        val optoutBuilder = OptoutBuilder()
+        optoutBuilder.f()
+        optOuts = OptOuts(communications = optoutBuilder.communication,
+                         navigation = optoutBuilder.navigation,
+                         cibling = optoutBuilder.cibling)
 
     }
 

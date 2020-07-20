@@ -173,7 +173,7 @@ android {
             signingConfig signingConfigs.debug
             matchingFallbacks = ['debug']
 
-            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
+            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("HOMOLOGATION")}\""
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "String", "DATA_DOME_API_KEY", "\"${data_dome_dev_api_key}\""

@@ -176,7 +176,7 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "    {\n" +
                                          "      \"id\": \"consent_management\",\n" +
                                          "      \"name\": \"Gestion des concentements\",\n" +
-                                         "      \"isEnabled\": false\n" +
+                                         "      \"isEnabled\": true\n" +
                                          "    }\n" +
                                          "  ]\n" +
                                          "}"),

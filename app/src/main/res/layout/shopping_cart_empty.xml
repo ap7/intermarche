@@ -17,7 +17,7 @@
                android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
                android:layout_marginTop="@dimen/value_16dp"
                android:contentDescription="@null"
-               android:src="@drawable/img_cart"
+               app:srcCompat="@drawable/img_cart"
                app:layout_constraintBottom_toTopOf="@+id/empty_title"
                app:layout_constraintTop_toTopOf="parent"
                app:layout_constraintVertical_bias="0.1"

@@ -7,9 +7,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
+import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.EditText
-import android.widget.ScrollView
 import androidx.documentfile.provider.DocumentFile
 import com.google.android.libraries.places.api.model.TypeFilter.REGIONS
 import com.google.android.material.snackbar.Snackbar
@@ -107,7 +107,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
     private val productExpirationDateTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_product_expiration_date)
     private val reasonTextInput by bindView<FormTextInputLayout>(R.id.account_contact_form_detail_textinput_reason)
 
-    private val scrollView by bindView<ScrollView>(R.id.account_sav_contact_form_details_scroll)
+    private val form by bindView<ViewGroup>(R.id.account_sav_contact_form_details_scroll)
     private val button by bindView<LoadingButton>(R.id.account_contact_form_detail_send)
     private var datePickerDialog: DatePickerDialog? = null
     private val formValidator = FormValidator()
@@ -180,7 +180,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
     }
 
     private fun initViews() {
-        formValidator.setFormRootView(scrollView)
+        formValidator.setFormRootView(form)
         initCityAutoComplete()
 
         // firstname

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management.preferences
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
@@ -9,13 +10,13 @@ import com.intermarche.moninter.domain.account.NewsletterOptions
 import com.intermarche.moninter.domain.account.NoMobilePhoneNumberException
 import com.intermarche.moninter.domain.account.OptinStatus
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModel.Listener
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
-import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
@@ -31,6 +32,7 @@ class NotificationsViewModelTest {
     private val updateUseCase: UpdateOptInsUseCase = mock()
     private val getUseCase: GetOptInsUseCase = mock()
     private val notificationManager: MobileNotificationsManager = mock()
+    private val mockPreferences= mock<SharedPreferences>()
 
     private val viewModel: NotificationsViewModel by lazy {
         NotificationsViewModel(getUseCase, updateUseCase, notificationManager)
@@ -39,6 +41,7 @@ class NotificationsViewModelTest {
     @Before
     fun before() {
         ItmSchedulers.initForTests()
+        LocalFeatureFlipping.init(mockPreferences)
     }
 
 

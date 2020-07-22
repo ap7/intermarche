@@ -167,6 +167,11 @@ pipeline {
                 }
                 stage('Upload APK') {
                     when {
+                        anyOf {
+                            allOf {
+                                branch 'release/*'
+                            }
+                        }
                         not {
                             anyOf {
                                 triggeredBy 'TimerTrigger'
@@ -179,8 +184,7 @@ pipeline {
                             sh """./gradlew -q apkName  """
                             apkName = readFile("${WORKSPACE}/version.txt")
                             sh """
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gsutil
-                            cp ${APK_PATH} gs://intermarche-development.appspot.com/apk/intermarche_${apkName}_rc${BUILD_NUMBER}.apk
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gsutil cp ${APK_PATH} gs://intermarche-development.appspot.com/apk/intermarche_${apkName}_rc${BUILD_NUMBER}.apk
                             """
                         }
                     }

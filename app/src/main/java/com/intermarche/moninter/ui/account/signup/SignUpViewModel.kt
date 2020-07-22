@@ -135,7 +135,7 @@ class SignUpViewModel(private val accountService: AccountService,
                 }
                 optouts {
                     //If checked then optout -> false otherwise it's true (in reverse)
-                    communication = form.optoutCommunications ?: true
+                    communication = form.optoutCommunications?.not() ?: true
                 }
             }
         }

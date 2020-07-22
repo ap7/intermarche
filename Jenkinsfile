@@ -177,7 +177,7 @@ pipeline {
                             sh """./gradlew -q apkName  """
                             apkName = readFile("${WORKSPACE}/version.txt")
                             sh """
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gsutil \
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gsutil
                             cp ${APK_PATH} gs://intermarche-development.appspot.com/apk/intermarche_${apkName}_rc${BUILD_NUMBER}.apk
                             """
                         }

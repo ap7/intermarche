@@ -31,12 +31,11 @@ pipeline {
             }
 
             stages {
-                stage('install utils') {
+                stage('Install Utils') {
                     when {
                         anyOf {
                             branch 'develop'
                             branch 'release/*'
-
                         }
                     }
                     steps {
@@ -45,22 +44,13 @@ pipeline {
                             sh """git remote set-url origin  https://$username:$password@bitbucket.org/Stime_EDC/app-android-moninter.git/"""
                         }
                         sh 'git fetch'
-
                         sh 'apt-get update && apt-get install curl -y'
                     }
                 }
-                stage('Unit Tests') {
+                stage('Unit Tests, Lint, Detekt') {
                     steps {
                         sh './gradlew clean testDebugUnitTest --stacktrace'
-                    }
-                }
-                stage('Lint') {
-                    steps {
                         sh './gradlew lintDebug --stacktrace'
-                    }
-                }
-                stage('Detekt') {
-                    steps {
                         sh './gradlew detekt --stacktrace'
                     }
                 }
@@ -114,7 +104,6 @@ pipeline {
                         not {
                             anyOf {
                                 triggeredBy 'TimerTrigger'
-                                branch 'release/testlab'
                                 expression { params.type == 'Test Lab RC' }
                             }
                         }
@@ -128,9 +117,8 @@ pipeline {
                         anyOf {
                             branch 'develop'
                             branch 'release/*'
-                            }
                         }
-
+                    }
 
                     steps {
                         catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
@@ -150,14 +138,16 @@ pipeline {
                         }
                     }
 
-                stage('install Test Lab') {
+                stage('Install Test Lab') {
                     when {
                         anyOf {
                             allOf {
                                 branch 'develop'
+                                triggeredBy 'TimerTrigger'
                             }
                             allOf {
                                 branch 'release/*'
+                                expression { params.type == 'Test Lab RC' }
                             }
                         }
                     }
@@ -173,12 +163,12 @@ pipeline {
                           """
                     }
                 }
-                stage('upload apk') {
+                stage('Upload APK') {
                     when {
-                        anyOf {
-
-                            allOf {
-                                branch 'release/*'
+                        not {
+                            anyOf {
+                                triggeredBy 'TimerTrigger'
+                                expression { params.type == 'Test Lab RC' }
                             }
                         }
                     }
@@ -186,13 +176,10 @@ pipeline {
                         script {
                             sh """./gradlew -q apkName  """
                             apkName = readFile("${WORKSPACE}/version.txt")
-                            sh """./GoogleCloudSDK/google-cloud-sdk/bin/gsutil cp ${
-                                APK_PATH
-                            } gs://intermarche-development.appspot.com/apk/intermarche_${
-                                apkName
-                            }_rc${BUILD_NUMBER}.apk"""
-
-
+                            sh """
+                            ./GoogleCloudSDK/google-cloud-sdk/bin/gsutil \
+                            cp ${APK_PATH} gs://intermarche-development.appspot.com/apk/intermarche_${apkName}_rc${BUILD_NUMBER}.apk
+                            """
                         }
                     }
                 }

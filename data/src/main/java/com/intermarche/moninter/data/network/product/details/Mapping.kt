@@ -48,7 +48,7 @@ fun ProductDetailsJson.toDomain() =
                 ),
                 nutritionFacts = categories?.nutritionFacts?.toDomain(),
                 productHeterogeneous = productsHeterogeneous?.map { it.toProduct() } ?: emptyList(),
-                productScoreInit = if (LocalFeatureFlipping.isScoreInitEnabled()) scoreInitDefaultJson.toDomain() else null
+                productScoreInit = if (LocalFeatureFlipping.isScoreInitEnabled()) productScoreInitDefaultJson.toDomain() else null
         )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
@@ -87,19 +87,6 @@ private fun ProductOriginJson.toDomain() = ProductOrigin(origin = origin?.checkO
                                                          killedAt = killedAt?.checkOriginEmptyVal(),
                                                          specie = specie?.checkOriginEmptyVal())
 
-private fun ProductScoreInitJson?.toDomain(): ProductScoreInit? {
-    return this?.let { _ ->
-        val label = this.scoreInitRatingJson?.display
-        val colorParsed = try {
-            Color.parseColor(color)
-        } catch (e: Exception) {
-            null
-        }
-        default?.let {
-            ProductScoreInit(score = it, label = label, picto = smiley, color = colorParsed)
-        }
-    }
-}
 
 private fun String.checkOriginEmptyVal() = if (this.trim() == "-") {
     null
@@ -146,4 +133,20 @@ private fun String.toIdType() = when (this) {
     "informations_avantages" -> INFORAMTIONS_AVANTAGES
     "taux_alcool", "degre_alcool" -> INFORAMTIONS_ALCOOL
     else -> throw IllegalArgumentException("Product type code not known $this")
+}
+
+fun ProductScoreInitJson?.toDomain(): ProductScoreInit? {
+    return if (!LocalFeatureFlipping.isScoreInitEnabled()) null
+    else
+        this?.let { _ ->
+            val label = this.scoreInitRatingJson?.display
+            val colorParsed = try {
+                Color.parseColor(color)
+            } catch (e: Exception) {
+                null
+            }
+            default?.let {
+                ProductScoreInit(score = it, label = label, picto = smiley, color = colorParsed)
+            }
+        }
 }

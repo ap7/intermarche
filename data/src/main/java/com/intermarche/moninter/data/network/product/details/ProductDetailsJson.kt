@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.details
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
 import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
@@ -9,6 +10,7 @@ import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
+import kotlinx.android.parcel.Parcelize
 
 data class ProductDetailsJson(
         @SerializedName("categories") val categories: ProductCategoriesJson?,
@@ -47,7 +49,7 @@ data class ProductDetailsJson(
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
-        @SerializedName("score") val scoreInitDefaultJson: ProductScoreInitJson? = null)
+        @SerializedName("score") val productScoreInitDefaultJson: ProductScoreInitJson? = null)
 
 data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Double?,
                                      @SerializedName("valEnergieKj") val energyKJ: Double?,
@@ -122,14 +124,16 @@ data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
                              @SerializedName("variete") val specie: String?,
                              @SerializedName("origine") val origin: String?)
 
+@Parcelize
 data class ProductScoreInitJson(@SerializedName("fit") val fit: Float?,
                                 @SerializedName("rating") val scoreInitRatingJson: ScoreInitRatingJson?,
                                 @SerializedName("smiley") val smiley: String?,
                                 @SerializedName("color") val color: String?,
-                                @SerializedName("default") val default: Float?)
+                                @SerializedName("default") val default: Float?) : Parcelable
 
+@Parcelize
 data class ScoreInitRatingJson(@SerializedName("key") val key: String?,
-                               @SerializedName("display") val display: String?)
+                               @SerializedName("display") val display: String?) : Parcelable
 
 fun ProductDetailsJson.toProductJson(): ProductJson {
     return ProductJson(

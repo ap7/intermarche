@@ -16,7 +16,6 @@
     <com.intermarche.moninter.ui.shared.views.benefit.BenefitView style="@style/AppTheme.Benefit"
         benefitView="@{benefitView}"
         visible="@{hasBenefit}"
-        whenNotVisible='@{"invisible"}'
         android:layout_width="@dimen/value_96dp"
         android:orientation="horizontal"
         android:transitionName="@{transitionName}"

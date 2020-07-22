@@ -4,6 +4,7 @@ import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.data.network.product.details.FlashSaleJson
+import com.intermarche.moninter.data.network.product.details.ProductScoreInitJson
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product.LotType
 
@@ -50,7 +51,8 @@ data class ProductJson(
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson? = null,
         @SerializedName("typeLot") val typeLot: LotType? = null,
         @SerializedName("idLot") val idLot: Int? = null,
-        @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList()) : Parcelable {
+        @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
+        @SerializedName("score") val productScoreInitJson: ProductScoreInitJson? = null) : Parcelable {
 
     @Parcelize
     data class ProductTypeJson(val code: String, val value: String) : Parcelable

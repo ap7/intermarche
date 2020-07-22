@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.product
 
+import android.content.Context
+import android.graphics.Color
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -10,7 +13,7 @@ import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.details.ProductScoreInit
 import com.intermarche.moninter.ui.product.ScoreInitViewModel.Companion.getScoreInitRangeByScore
-import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.go
 
 class ScoreInitViewModel(val productScoreInit: ProductScoreInit, private val transitionCallback: (() -> Unit)?) {
     companion object {
@@ -32,7 +35,7 @@ class ScoreInitViewModel(val productScoreInit: ProductScoreInit, private val tra
 
     val isExpanded: ObservableField<Boolean> = ObservableField(false)
     val score: Float = productScoreInit.score / 100
-    val scoreFormatted: ObservableField<String> = ObservableField(productScoreInit.score.toInt().toString())
+    val scoreFormatted: ObservableField<String> = ObservableField(productScoreInit.formattedScore())
     val label: ObservableField<String> = ObservableField(productScoreInit.label ?: "")
     fun onScoreHeaderClicked() {
         transitionCallback?.invoke()
@@ -45,7 +48,7 @@ class ScoreInitViewModel(val productScoreInit: ProductScoreInit, private val tra
 
 }
 
-
+fun ProductScoreInit.formattedScore() = this.score.toInt().toString()
 
 @BindingAdapter("resolveSmileyInit")
 fun loadSmileyInit(view: ImageView, productScoreInit: ProductScoreInit?) {
@@ -60,12 +63,26 @@ fun loadSmileyInit(view: ImageView, productScoreInit: ProductScoreInit?) {
 }
 
 @BindingAdapter("resolveScoreTextColor")
-fun getScoreTextColor(textView: TextView, productScoreInit: ProductScoreInit?) {
-    val scoreInitRangeColor = getScoreInitRangeByScore(productScoreInit?.score)?.color
-    val textColor = productScoreInit?.color
-            ?: ContextCompat.getColor(textView.context, scoreInitRangeColor ?: R.color.black)
-    textView.setTextColor(textColor)
+fun setScoreTextViewColor(textView: TextView, productScoreInit: ProductScoreInit?) {
+    val scoreColor = productScoreInit?.getScoreColor(textView.context)
+            ?: ContextCompat.getColor(textView.context, R.color.black)
+
+    textView.setTextColor(scoreColor)
 }
 
+@BindingAdapter("resolveScoreBorderColor")
+fun setScoreBorderColor(view: View, productScoreInit: ProductScoreInit?) {
+    productScoreInit?.getScoreColor(view.context)
+            ?.let {
+                view.setBackgroundColor(it)
+            } ?: view.go()
+}
+
+fun ProductScoreInit?.getScoreColor(context: Context): Int? {
+    val scoreInitRangeColor = getScoreInitRangeByScore(this?.score)?.color
+    return scoreInitRangeColor?.let {
+        ContextCompat.getColor(context, it)
+    }
+}
 
 data class ScoreInitRange(val color: Int, val max: Float, val min: Float, val smiley: Int)

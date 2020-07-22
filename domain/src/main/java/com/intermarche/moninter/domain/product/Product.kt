@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.product
 import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
+import com.intermarche.moninter.domain.product.details.ProductScoreInit
 import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 
@@ -42,7 +43,8 @@ data class Product(
         val typeLot: LotType? = null,
         val lotItemQuantity: Int? = null,
         val lotId: Int? = null,
-        val productsLotList: List<Product>? = emptyList()) : Parcelable {
+        val productsLotList: List<Product>? = emptyList(),
+        val productScoreInit: ProductScoreInit? = null) : Parcelable {
 
     enum class LotType {
         PICNIC,
@@ -56,12 +58,16 @@ data class Product(
     enum class ProductType {
         /**Product sold by piece*/
         PU,
+
         /**Product sold by piece / weight*/
         PUP,
+
         /**Product sold by piece / volume*/
         PUV,
+
         /**Product sold by weight interval*/
         PVI,
+
         /**Product sold by piece / variable weight*/
         PPV
     }

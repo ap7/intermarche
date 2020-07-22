@@ -10,6 +10,7 @@ import android.widget.FrameLayout
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.constraintlayout.widget.Guideline
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
@@ -125,6 +126,8 @@ class ProductListAdapter(private val context: Context,
                                                                       },
                                                                       flashSale = it,
                                                                       show = {
+                                                                          flashSaleContainer.flash_sale_chronometer.textSize=9F
+                                                                          flashSaleContainer.flash_sale_number.textSize=9F
                                                                           flashSaleContainer.show(true)
                                                                           flashSaleContainer.flash_sale_number.wording = resources?.getString(R.string.flash_sale_stock, model.product.stock)
                                                                                   ?: ""

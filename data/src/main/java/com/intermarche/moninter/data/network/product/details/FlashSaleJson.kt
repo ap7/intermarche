@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE
 import com.intermarche.moninter.utils.toZonedDateTime
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.format.DateTimeFormatter
+import java.time.Year
 import java.util.Calendar
 
 @Parcelize
@@ -49,6 +50,6 @@ fun FlashSaleJson.toDomain(): FlashSale? {
     return if (heureDebut != null && heureFin != null) {
         FlashSale(startCalendar = timeToCalender(heureDebut), endCalendar = timeToCalender(heureFin), type = type)
     } else {
-        null
+        FlashSale(startCalendar = Calendar.getInstance(), endCalendar = Calendar.getInstance().apply { set(Calendar.YEAR, 2200) },type = type)
     }
 }

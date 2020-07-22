@@ -19,6 +19,12 @@
 
         <include android:id="@+id/flash_sale_container"
             layout="@layout/binded_flash_sale"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
             bind:model="@{model.flashSaleViewModel}" />
 
         <androidx.viewpager.widget.ViewPager android:id="@+id/product_image_pager"
@@ -36,9 +42,9 @@
             android:padding="@dimen/value_8dp"
             app:ipi_currentPageIndicatorColor="@color/selected_page_indicator"
             app:ipi_pageIndicatorColor="@color/page_indicator"
-            app:layout_constraintTop_toBottomOf="@id/product_image_pager"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/product_image_pager" />
 
         <!-- Brand Image-->
         <ImageView style="@style/productBrandImageStyle"

@@ -35,7 +35,7 @@
     <dimen name="toolbar_shopping_cart_summary_width">76dp</dimen>
 
     <!-- Important Picto -->
-    <dimen name="product_important_picto_height">32dp</dimen>
+    <dimen name="product_important_picto_height">20dp</dimen>
     <dimen name="product_important_picto_width">108dp</dimen>
     <dimen name="product_important_picto_image_height">24dp</dimen>
     <dimen name="product_important_picto_image_width">32dp</dimen>
@@ -89,4 +89,6 @@
 	<dimen name="height_criteo_butterfly">120dp</dimen>
     <dimen name="width_criteo_butterfly">200dp</dimen>
     <dimen name="delivery_service_provider_image_height">26dp</dimen>
+    <dimen name="flash_sale_text_size_cell">9sp</dimen>
+    <dimen name="flash_sale_text_size_product_details">12sp</dimen>
 </resources>

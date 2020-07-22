@@ -29,6 +29,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.details.ProductScoreInit
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -55,6 +56,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.Favourit
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
+import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -716,7 +718,7 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
                                      val readOnly: Boolean = false,
                                      val checkedStateListener: FavoriteCheckListener? = null,
                                      val isMatchParent: Boolean = false,
-                                     override val layout: Int = R.layout.binded_product_list_item,
+                                     override val layout: Int = R.layout.product_list_item,
                                      override val variable: Int = BR.model,
                                      val stoFormat: StoFormat? = null) : AutobindedViewModel, BaseObservable() {
 
@@ -749,8 +751,11 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
     val soldByVisibility = cellModel.marketPlaceSeller != null
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
     val origin = cellModel.productOrigin
-    val flashSaleViewModel = FlashSaleViewModel()
+    val flashSaleViewModel = FlashSaleViewModel(isInCell = true)
     private var countDownTimerFlashSale: CountDownTimer? = null
+    val scoreInitFormatted = ObservableField<String>()
+    val productScoreInit = ObservableField<ProductScoreInit>()
+
 
     init {
         countDownTimerFlashSale = cellModel.product.benefits.firstOrNull()?.let {
@@ -761,6 +766,11 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
                                           product = cellModel.product,
                                           resources = resources)
         }
+        cellModel.product.productScoreInit?.let {
+                productScoreInit.set(it)
+                scoreInitFormatted.set(it.formattedScore())
+        }
+
     }
 
     fun getProductOrigin(context: Context): String? {

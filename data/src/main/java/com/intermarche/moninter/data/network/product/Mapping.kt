@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.network.product
 
+import android.graphics.Color
+import com.intermarche.moninter.data.network.product.details.ProductScoreInitJson
 import com.intermarche.moninter.data.network.product.details.toDomain
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
@@ -18,9 +20,11 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.product.details.ProductScoreInit
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import timber.log.Timber
+import java.lang.Exception
 
 
 internal fun ProductJson.toProduct(): Product {
@@ -77,7 +81,8 @@ internal fun ProductJson.toProduct(): Product {
                    lotId = idLot,
                    productsLotList = lotListProductsJson?.map {
                        it.toProduct()
-                   } ?: emptyList())
+                   } ?: emptyList(),
+                   productScoreInit = productScoreInitJson?.toDomain())
 }
 
 private fun Double?.nullIfZero(): Double? = when (this) {
@@ -130,6 +135,7 @@ fun ProductMarketPlaceJson.toDomaine(): ProductMarketPlace {
 
     )
 }
+
 
 internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(id = idPicto,
                                                                          idCategory = idCategory,

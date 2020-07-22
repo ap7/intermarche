@@ -6,6 +6,7 @@ import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -22,6 +23,10 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
+import com.intermarche.moninter.ui.product.formattedScore
+import com.intermarche.moninter.ui.product.loadSmileyInit
+import com.intermarche.moninter.ui.product.setScoreBorderColor
+import com.intermarche.moninter.ui.product.setScoreTextViewColor
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
@@ -66,6 +71,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val imageView by bindView<ImageView>(R.id.search_result_cell_image)
     val shoppingCartView by bindView<ImageButton>(R.id.search_result_cell_cart_button)
     val quantityTextView by bindView<Button>(R.id.search_result_cell_quantity)
+    val cartButtons by bindView<FrameLayout>(R.id.cart_buttons_container)
     val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
     val productOriginTextView by bindView<TextView>(R.id.search_result_product_origin)
     val pictogramView by bindView<ImageView>(R.id.cart_item_product_quality_picto)
@@ -80,6 +86,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val marketPlaceDeliveryView by bindView<TextView>(R.id.market_place_delivery)
     val addToShoppingListButton by bindView<ImageView>(R.id.add_product_to_list_button)
     val flashSaleContainer by bindView<ConstraintLayout>(R.id.flash_sale_container)
+    val smileyInit by bindView<ImageView>(R.id.smiley_init)
+    val scoreText by bindView<TextView>(R.id.score_text)
+    val scoreContainer by bindView<View>(R.id.score_container)
+    val scoreBorder by bindView<View>(R.id.score_border)
 
     private var listener: ProductClickListener? = null
     var hasImportantPicto: Boolean = false
@@ -103,6 +113,18 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     fun bind(model: CellProductModel, isProductReplace: Boolean, isUserConnected: Boolean) {
 
+        model.product.productScoreInit?.let { productScoreInit ->
+            scoreText.text = productScoreInit.formattedScore()
+            setScoreTextViewColor(scoreText, productScoreInit = productScoreInit)
+            setScoreBorderColor(scoreBorder, productScoreInit = productScoreInit)
+            loadSmileyInit(smileyInit, productScoreInit)
+            scoreContainer.show()
+        } ?: kotlin.run {
+            scoreContainer.go()
+            scoreBorder.go()
+
+        }
+
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
         model.apply {
             if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
@@ -110,18 +132,18 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     marketPlaceSellerView.wording = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
                     marketPlaceSellerView.show()
                 } ?: run {
-                    marketPlaceSellerView.hide()
+                    marketPlaceSellerView.go()
 
                 }
                 marketPlaceDelivery?.let {
                     marketPlaceDeliveryView.wording = it
                     marketPlaceDeliveryView.show()
                 } ?: run {
-                    marketPlaceDeliveryView.hide()
+                    marketPlaceDeliveryView.go()
                 }
             } else {
-                marketPlaceSellerView.hide()
-                marketPlaceDeliveryView.hide()
+                marketPlaceSellerView.go()
+                marketPlaceDeliveryView.go()
             }
             tag = this
             this@ProductCellLayout.quantity = quantity
@@ -180,7 +202,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
             benefitView.apply {
                 if (benefit == null) {
-                    hide()
+                    go()
                 } else {
                     bindBenefit(benefit)
                     show()
@@ -252,21 +274,23 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
+
     private fun transitionName(model: CellProductModel, resId: Int) = "${this.resources.getString(resId)}_${model.product.idProduit}"
 
 
     private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean) {
         if (isAvailable) {
             unavailableProductTextView.visibility = View.GONE
-            priceTextView.visibility = View.VISIBLE
+            priceTextView.show()
             this@ProductCellLayout.isEnabled = true
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_black))
-            conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))
+            conditioningTextView.setTextColor(context.getColorCompat(R.color.text_black))
             volumeTextView.setTextColor(Color.BLACK)
             val drawable = volumeTextView.background as GradientDrawable
             drawable.setStroke(1, Color.BLACK)
             shoppingCartView.isEnabled = true
             quantityTextView.isEnabled = true
+            cartButtons.show()
             setOnClickListener {
                 listener?.let {
                     if (clickEnabled) {
@@ -278,7 +302,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         } else {
             unavailableProductTextView.visibility = VISIBLE
             unavailableProductTextView.wording = context.getString(R.string.search_product_unavailable)
-            priceTextView.visibility = View.GONE
             this@ProductCellLayout.isEnabled = false
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_light))
             conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))
@@ -287,8 +310,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             drawable.setStroke(1, context.getColorCompat(R.color.text_light))
             shoppingCartView.isEnabled = false
             quantityTextView.isEnabled = false
+            cartButtons.go()
             this.setOnClickListener(null)
             priceTextView.go()
+
         }
     }
 

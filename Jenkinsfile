@@ -45,6 +45,12 @@ pipeline {
                         }
                         sh 'git fetch'
                         sh 'apt-get update && apt-get install curl -y'
+                        sh """
+                        #!/bin/bash
+                        wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
+                        mkdir GoogleCloudSDK;
+                        tar -xvf google-cloud-sdk.tar.gz -C ./GoogleCloudSDK/;
+                        """
                     }
                 }
                 stage('Unit Tests, Lint, Detekt') {
@@ -153,10 +159,6 @@ pipeline {
                     }
                     steps {
                         sh """
-                          #!/bin/bash
-                            wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
-                            mkdir GoogleCloudSDK;
-                            tar -xvf google-cloud-sdk.tar.gz -C ./GoogleCloudSDK/;
                             ./GoogleCloudSDK/google-cloud-sdk/install.sh -q;
                             ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
                             ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud config set project intermarche-development;

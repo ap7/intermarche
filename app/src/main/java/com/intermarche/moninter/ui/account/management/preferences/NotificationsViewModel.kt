@@ -4,9 +4,14 @@ import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.NewsletterOption
@@ -14,6 +19,7 @@ import com.intermarche.moninter.domain.account.NewsletterOptions
 import com.intermarche.moninter.domain.account.NoMobilePhoneNumberException
 import com.intermarche.moninter.domain.account.OptinStatus
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isConsentManagementEnabled
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.MobileNotificationsManager
@@ -53,10 +59,29 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
 
     val error = ObservableField<EmptyStateViewModel>()
 
+    val showCustomTabObserver: MutableLiveData<Unit> = MutableLiveData()
+
+    fun onPartnerTextInfoClick() {
+        showCustomTabObserver.value = Unit
+    }
+
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initialize() {
+        initOptOuts()
         refresh()
         form.onUpdateListener = ::onDataChangedFromUI
+    }
+
+    private fun initOptOuts() {
+        optOutCommunicationsModel.set(CheckBoxWithFoldViewModel(R.string.preferences_form_communication_optout_checkbox_text, R.string.preferences_form_communication_optout_description, onCheckedChanged = {
+            onDataChangedFromUI()
+        }))
+        optOutNavigationModel.set(CheckBoxWithFoldViewModel(R.string.preferences_form_navigation_optout_checkbox_text, R.string.preferences_form_navigation_optout_description, onCheckedChanged = {
+            onDataChangedFromUI()
+        }))
+        optOutPubModel.set(CheckBoxWithFoldViewModel(R.string.preferences_form_pub_optout_checkbox_text, R.string.preferences_form_pub_optout_description, onCheckedChanged = {
+            onDataChangedFromUI()
+        }))
     }
 
     fun refresh(force: Boolean = false) {
@@ -80,6 +105,11 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
         form.notifyChange()
     }
 
+    val optOutCommunicationsModel = ObservableField<CheckBoxWithFoldViewModel>()
+    val optOutNavigationModel = ObservableField<CheckBoxWithFoldViewModel>()
+    val optOutPubModel = ObservableField<CheckBoxWithFoldViewModel>()
+
+
     /* *********************************************
      * Internal
      * *********************************************/
@@ -88,10 +118,19 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
         error.set(null)
         form.write {
             optinMail = optinStatus.accountOptins.mail
-            optinSms = optinStatus.accountOptins.sms
-            optinEmail = optinStatus.accountOptins.email
+            optinSms = if (isConsentManagementEnabled()) optinStatus.accountOptins.smsItm else optinStatus.accountOptins.sms
+            optinEmail = if (isConsentManagementEnabled()) optinStatus.accountOptins.emailItm else optinStatus.accountOptins.email
             optinShareDetails = optinStatus.accountOptins.shareDetails
             optinGroupement = optinStatus.accountOptins.groupement
+            optinPartnerSms = optinStatus.accountOptins.smsPartner
+            optinPartnerEmail = optinStatus.accountOptins.emailPartner
+
+            optOutCommunicationsModel.get()?.isChecked?.set(optinStatus.accountOptOuts.communications.inverseValue()
+                                                                    ?: false)
+            optOutNavigationModel.get()?.isChecked?.set(optinStatus.accountOptOuts.navigation.inverseValue()
+                                                                ?: false)
+            optOutPubModel.get()?.isChecked?.set(optinStatus.accountOptOuts.cibling.inverseValue()
+                                                         ?: false)
 
             optinPromo = optinStatus.newsletterOptions.promo?.isActive
             optinDriveInfo = optinStatus.newsletterOptions.driveInfo?.isActive
@@ -112,15 +151,20 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
                                 sms = form.optinSms,
                                 shareDetails = form.optinShareDetails,
                                 groupement = form.optinGroupement,
-                                emailItm = null,
-                                smsItm = null,
-                                emailPartner = null,
-                                smsPartner = null
+                                smsPartner = form.optinPartnerSms,
+                                emailPartner = form.optinPartnerEmail,
+                                emailItm = form.optinEmail,
+                                smsItm = form.optinSms
+                        ),
+                        accountOptOuts = OptOuts(
+                                communications = optOutCommunicationsModel.get()?.isChecked?.get().inverseValue(),
+                                navigation = optOutNavigationModel.get()?.isChecked?.get().inverseValue(),
+                                cibling = optOutPubModel.get()?.isChecked?.get().inverseValue()
                         ),
                         newsletterOptions = NewsletterOptions(
                                 driveInfo = form.optinDriveInfo?.let {
                                     NewsletterOption(form.optinDriveInfoTitle
-                                            ?: "", form.optinDriveInfo ?: false)
+                                                             ?: "", form.optinDriveInfo ?: false)
                                 },
                                 promo = NewsletterOption(form.optinPromoTitle ?: "", form.optinPromo
                                         ?: false),
@@ -163,6 +207,8 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
             onNotificationPrefsChanged.value = newValue
         }
     }
+
+    private fun Boolean?.inverseValue() = this?.let { !it }
 }
 
 /* *********************************************
@@ -208,6 +254,12 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
 
     @get:Bindable
     var optinGroupement: Boolean? by bindable(null, BR.optinGroupement, ::onChange)
+
+    @get:Bindable
+    var optinPartnerSms: Boolean? by bindable(null, BR.optinPartnerSms, ::onChange)
+
+    @get:Bindable
+    var optinPartnerEmail: Boolean? by bindable(null, BR.optinPartnerEmail, ::onChange)
 
     @get:Bindable
     var optinFidTitle: String by bindable("", BR.optinFidTitle)

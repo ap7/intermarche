@@ -5,9 +5,9 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isConsentManagementEnabled
 import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
-import java.util.Calendar
 
 data class AccountRequest(val isPro: Boolean,
                           val email: String?,
@@ -51,8 +51,8 @@ class AccountRequestBuilder private constructor() {
         var smsItm: Boolean? = null
         var emailPartner: Boolean? = null
         var smsPartner: Boolean? = null
-        var fixe: Boolean? = null
     }
+
     class OptoutBuilder {
         var communication: Boolean? = null
         var navigation: Boolean? = null
@@ -100,7 +100,7 @@ class AccountRequestBuilder private constructor() {
                                       } ?: emptyList()
                                   } ?: emptyList(),
                                   activeCard = accountCreationBuilder.activeCard
-                                  )
+            )
         }
     }
 
@@ -132,30 +132,43 @@ class AccountRequestBuilder private constructor() {
     private var optins: Optins? = null
     private var optOuts: OptOuts? = null
     private var corporation: Corporation? = null
-    var activeCard:Boolean?=null
+    var activeCard: Boolean? = null
 
     fun optins(f: OptinBuilder.() -> Unit) {
         val optinsBuilder = OptinBuilder()
         optinsBuilder.f()
-        optins = Optins(email = optinsBuilder.email,
-                        mail = optinsBuilder.mail,
-                        sms = optinsBuilder.sms,
-                        shareDetails = optinsBuilder.shareDetails,
-                        phone = optinsBuilder.phone,
-                        groupement = optinsBuilder.groupement,
-                        emailItm = optinsBuilder.emailItm,
-                        smsItm = optinsBuilder.smsItm,
-                        emailPartner = optinsBuilder.emailPartner,
-                        smsPartner = optinsBuilder.smsPartner)
+        optins = if (isConsentManagementEnabled()) Optins(email = null,
+                                                          mail = optinsBuilder.mail,
+                                                          sms = null,
+                                                          shareDetails = null,
+                                                          phone = null,
+                                                          groupement = null,
+                                                          emailItm = optinsBuilder.emailItm,
+                                                          smsItm = optinsBuilder.smsItm,
+                                                          emailPartner = optinsBuilder.emailPartner,
+                                                          smsPartner = optinsBuilder.smsPartner) else Optins(email = optinsBuilder.email,
+                                                                                                             mail = optinsBuilder.mail,
+                                                                                                             sms = optinsBuilder.sms,
+                                                                                                             shareDetails = optinsBuilder.shareDetails,
+                                                                                                             phone = optinsBuilder.phone,
+                                                                                                             groupement = optinsBuilder.groupement,
+                                                                                                             emailItm = null,
+                                                                                                             smsItm = null,
+                                                                                                             emailPartner = null,
+                                                                                                             smsPartner = null)
 
     }
 
-    fun optOuts(f: OptoutBuilder.() -> Unit) {
+    fun optouts(f: OptoutBuilder.() -> Unit) {
         val optoutBuilder = OptoutBuilder()
         optoutBuilder.f()
-        optOuts = OptOuts(communications = optoutBuilder.communication,
-                         navigation = optoutBuilder.navigation,
-                         cibling = optoutBuilder.cibling)
+        optOuts = if (isConsentManagementEnabled()) {
+            OptOuts(communications = optoutBuilder.communication,
+                    navigation = optoutBuilder.navigation,
+                    cibling = optoutBuilder.cibling)
+        } else {
+            null
+        }
 
     }
 

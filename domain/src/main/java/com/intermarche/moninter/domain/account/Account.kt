@@ -15,12 +15,13 @@ data class Account(val isPro: Boolean,
                    val cellPhone: String?,
                    val address: BillingAddress?,
                    val optins: Optins?,
+                   val optOuts: OptOuts? = null,
                    val corporation: Corporation?,
                    val storeId: String?,
                    val isLoyaltyPending: Boolean,
                    val loyaltyCard: LoyaltyCard?,
-                   val loyaltyStatus: Boolean?=null,
-                   val storeLoyaltyStatus: Boolean?=null) {
+                   val loyaltyStatus: Boolean? = null,
+                   val storeLoyaltyStatus: Boolean? = null) {
 
     data class Optins(val email: Boolean?,
                       val sms: Boolean?,
@@ -33,9 +34,9 @@ data class Account(val isPro: Boolean,
                       val emailPartner: Boolean?,
                       val smsPartner: Boolean?)
 
-    data class OptOuts(val communications: Boolean?,
-                       val navigation: Boolean?,
-                       val cibling: Boolean?)
+    data class OptOuts(val communications: Boolean? = null,
+                       val navigation: Boolean? = null,
+                       val cibling: Boolean? = null)
 
     data class Gender(val value: Int, val label: String) {
         override fun toString() = label

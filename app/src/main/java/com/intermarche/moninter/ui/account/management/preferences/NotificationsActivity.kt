@@ -8,9 +8,12 @@ import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountPreferencesNotificationsActivityBinding
+import com.intermarche.moninter.databinding.AccountPreferencesNotificationsActivityLegacyBinding
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isConsentManagementEnabled
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModel.Listener
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -19,7 +22,7 @@ import com.intermarche.moninter.utils.intentFor
 import kotlinx.android.synthetic.main.account_preferences_notifications_activity.*
 import javax.inject.Inject
 
-class NotificationsActivity : NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),
+class NotificationsActivity : NavigableActivity(if (isConsentManagementEnabled()) R.layout.account_preferences_notifications_activity else R.layout.account_preferences_notifications_activity_legacy, Type.ACCOUNT, false),
         RequestCellPhoneDialogFragment.Callbacks, Listener {
 
 
@@ -37,8 +40,14 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
 
         viewModel = getViewModel { viewModelFactory.create() }
 
-        DataBindingUtil.bind<AccountPreferencesNotificationsActivityBinding>(notifications)?.apply {
-            this.model = viewModel
+        if (isConsentManagementEnabled()) {
+            DataBindingUtil.bind<AccountPreferencesNotificationsActivityBinding>(notifications)?.apply {
+                this.model = viewModel
+            }
+        } else {
+            DataBindingUtil.bind<AccountPreferencesNotificationsActivityLegacyBinding>(notifications)?.apply {
+                this.model = viewModel
+            }
         }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -56,6 +65,10 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
                                   }, 300)
 
         }
+
+        viewModel.showCustomTabObserver.observe(this, Observer {
+            openCustomTab(getString(R.string.full_form_partenaire_section_link))
+        })
 
         viewModel.onNotificationPrefsChanged.observe(this, Observer { isChecked ->
             val wording = if (isChecked) getString(R.string.account_notification_dialog_enable) else getString(R.string.account_notification_dialog_disable)

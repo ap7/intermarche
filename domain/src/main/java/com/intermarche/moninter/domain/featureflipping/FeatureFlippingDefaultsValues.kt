@@ -36,5 +36,5 @@ object FeatureFlippingIds {
     const val PDV_MESSAGE_FEATURE_ID="message_pdv"
     const val NOMADISM_ID = "nomadism"
     const val SCORE_INIT_ID="score_init"
-    const val CONSENT_MANAGEMENT_ID="consent_management"
+    const val CONSENT_MANAGEMENT_ID = "consent_management"
 }

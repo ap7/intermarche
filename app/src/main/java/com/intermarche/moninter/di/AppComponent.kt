@@ -2,16 +2,16 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.tools.wording.WordingService
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationLegacyActivity
-import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
+import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.LoadedVouchersFragment
@@ -38,12 +38,15 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCo
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsMainFragment
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
-import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.PlaceholderMarketPlaceOrdersListFragment
-import com.intermarche.moninter.ui.account.sav.*
+import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsActivity
+import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
+import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
+import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
+import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
@@ -142,7 +145,6 @@ interface AppComponent {
     fun inject(activity: OrderDetailActivity)
     fun inject(activity: AccountEditShippingAddressActivity)
     fun inject(activity: AccountEditBillingAddressActivity)
-    fun inject(activity: PreferencesActivity)
     fun inject(activity: NotificationsActivity)
     fun inject(activity: ShopActivity)
     fun inject(activity: ShopCategoryFragment)

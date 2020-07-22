@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModel"/>
+    </data>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/notifications"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Toolbar -->
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <include
+                layout="@layout/toolbar"/>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.core.widget.NestedScrollView
+            visible="@{model.error == null}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <!-- Optins -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Mobile Notifications -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:orientation="vertical"
+                    android:padding="@dimen/value_16dp">
+
+                    <TextView
+                        android:id="@+id/notifications_title"
+                        style="@style/AppTheme.TextAppearance.Title.H4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/preferences_notifications_settings_title" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/notifications_switch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="@={model.form.mobileNotifications}"
+                        android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
+                        android:text="@string/preferences_notifications_settings_accept_text" />
+
+                </LinearLayout>
+
+                <!-- Optins -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/value_8dp"
+                        android:background="@color/background_grey"
+                        android:orientation="vertical"
+                        android:padding="@dimen/value_16dp">
+                        <!-- Title -->
+                        <TextView
+                            style="@style/AppTheme.TextAppearance.Title.H4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/full_form_optin_title"/>
+
+                        <!-- Subtitle -->
+                        <TextView
+                            style="@style/AppTheme.TextAppearance"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/full_form_optin_body"/>
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/value_16dp">
+
+                        <!-- SMS -->
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            android:id="@+id/full_form_optin_sms"
+                            style="@style/AppTheme.BooleanRadioGroup"
+                            value="@={model.form.optinSms}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_sms"/>
+
+                        <!-- Mail -->
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            android:id="@+id/full_form_optin_mail"
+                            style="@style/AppTheme.BooleanRadioGroup"
+                            value="@={model.form.optinMail}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_mail"/>
+
+                        <!-- Email -->
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            android:id="@+id/full_form_optin_email"
+                            style="@style/AppTheme.BooleanRadioGroup"
+                            value="@={model.form.optinEmail}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_email"/>
+
+                    </LinearLayout>
+
+                    <!-- Newsletter -->
+
+                    <!-- Newsletter options -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:background="@color/background_grey"
+                        android:enabled="@{model.form.optinEmail == true}"
+                        android:padding="@dimen/value_16dp"
+                        android:text="@string/full_form_optin_newsletter_options"
+                        />
+
+                    <!-- Newsletter : drive news-->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/value_16dp">
+
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                            enabled="@{model.form.optinEmail == true}"
+                            label="@{model.form.optinDriveInfoTitle}"
+                            value="@={model.form.optinDriveInfo}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/value_16dp"
+                            app:label="@string/full_form_optin_email_drive_news"
+                            />
+
+
+                        <!-- Newsletter : promos -->
+
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                            enabled="@{model.form.optinEmail == true}"
+                            label="@{model.form.optinPromoTitle}"
+                            value="@={model.form.optinPromo}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_email_promo"
+                            />
+
+
+                        <!-- Newsletter : vouchers -->
+                        <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                            style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                            enabled="@{model.form.optinEmail == true}"
+                            label="@{model.form.optinFidTitle}"
+                            value="@{model.form.optinFid}"
+                            visible='@{model.form.optinFidTitle != ""}'
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:label="@string/full_form_optin_email_voucher"
+                            />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/background_grey"
+                    android:orientation="vertical"
+                    android:padding="@dimen/value_16dp">
+
+                    <!-- Groupement -->
+                    <TextView
+                        style="@style/AppTheme.TextAppearance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/full_form_optin_groupement"/>
+
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        android:id="@+id/full_form_optin_groupement"
+                        style="@style/AppTheme.BooleanRadioGroup"
+                        value="@={model.form.optinGroupement}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        />
+
+                    <!-- Partners -->
+                    <TextView
+                        style="@style/AppTheme.TextAppearance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/full_form_optin_partenaire"
+                        android:visibility="gone"/>
+
+                    <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                        android:id="@+id/full_form_optin_share_details"
+                        style="@style/AppTheme.BooleanRadioGroup"
+                        value="@={model.form.optinShareDetails}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Error state with retry -->
+        <include
+            layout="@layout/commons_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            bind:model="@{model.error}"
+            tools:visibility="gone"
+            />
+
+        <FrameLayout
+            blockTouchEvents="@{true}"
+            visible="@{model.isLoading}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/semi_transparent_shadow"
+
+            tools:visibility="gone"
+            >
+
+            <ProgressBar
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

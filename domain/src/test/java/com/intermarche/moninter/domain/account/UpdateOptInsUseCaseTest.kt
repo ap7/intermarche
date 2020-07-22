@@ -1,14 +1,20 @@
 package com.intermarche.moninter.domain.account
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.featureflipping.Feature
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import io.reactivex.Completable
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -27,10 +33,17 @@ class UpdateOptInsUseCaseTest {
         UpdateOptInsUseCase(accountService, newsletterService, onlinePreferences)
     }
 
+    @Before
+    fun init() {
+        LocalFeatureFlipping.init(mock())
+        LocalFeatureFlipping.appFeatures = listOf(Feature(featureId = FeatureFlippingIds.CONSENT_MANAGEMENT_ID, featureName = "", isEnabled = false))
+    }
+
     @Test
     fun should_not_update_account_when_data_has_not_changed() {
         // Given
         val optins = Optins(email = false, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false)
+        val optOuts = OptOuts()
         val account = Data.partAccount.copy(optins = optins)
 
         val driveInfo = NewsletterOption("driveInfo", true)
@@ -41,7 +54,7 @@ class UpdateOptInsUseCaseTest {
         given(onlinePreferences.getAccount()).willReturn(account)
 
         // When
-        val test = useCase.set(OptinStatus(optins, newsletterOptions)).test()
+        val test = useCase.set(OptinStatus(optins, optOuts, newsletterOptions)).test()
 
         // Then
         test.assertComplete()
@@ -60,13 +73,14 @@ class UpdateOptInsUseCaseTest {
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
         val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val optOuts = OptOuts()
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         val toUpdate = optins.copy(mail = false)
         given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
 
         // When
-        val test = useCase.set(OptinStatus(toUpdate, newsletterOptions)).test()
+        val test = useCase.set(OptinStatus(toUpdate, optOuts, newsletterOptions)).test()
 
         // Then
         test.assertComplete()
@@ -87,11 +101,12 @@ class UpdateOptInsUseCaseTest {
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
         val newsletterOptions = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
+        val optOuts = OptOuts()
         given(onlinePreferences.getAccount()).willReturn(account)
         given(newsletterService.updateNewsletterIfNecessary(any())).willReturn(Completable.complete())
 
         // When
-        val test = useCase.set(OptinStatus(optins, newsletterOptions)).test()
+        val test = useCase.set(OptinStatus(optins, optOuts, newsletterOptions)).test()
 
         // Then
         test.assertComplete()
@@ -104,12 +119,13 @@ class UpdateOptInsUseCaseTest {
     @Test
     fun should_except_with_noMobilePhone_when_sms_optin_is_set_and_phone_number_is_not_mobile() {
         val optins = Optins(email = true, sms = true, mail = false, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false)
+        val optOuts = OptOuts()
         val account = Data.partAccount.copy(optins = optins.copy(sms = false))
         given(onlinePreferences.getAccount()).willReturn(account)
         val newsletterOptions = NewsletterOptions(null, null, null)
 
         // When
-        val test = useCase.set(OptinStatus(optins, newsletterOptions)).test()
+        val test = useCase.set(OptinStatus(optins, optOuts, newsletterOptions)).test()
 
         // Then
         test.assertError(NoMobilePhoneNumberException::class.java)

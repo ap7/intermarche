@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.account
 
-import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
@@ -18,8 +17,6 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateAccountException
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NETWORK_ERROR_CODE_DISPLAY
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -288,8 +285,8 @@ class NetworkAccountServiceTest {
                 loyaltyCardStatus = 0,
                 addressValidationStatus = 0,
                 addressValidationDate = null,
-                emailValidationDate = null
-        )
+                emailValidationDate = null,
+                optOuts = null)
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()
         val service = NetworkAccountService(
@@ -343,7 +340,8 @@ class NetworkAccountServiceTest {
                 loyaltyCardStatus = 0,
                 addressValidationStatus = 0,
                 addressValidationDate = null,
-                emailValidationDate = null
+                emailValidationDate = null,
+                optOuts = null
         )
         given(api.getAccount(eq("accountId"))).willReturn(Single.just(accountJson))
         val onlinePreferences = mock<OnlinePreferences>()

@@ -394,6 +394,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_24dp"
+                    android:layout_marginBottom="@dimen/value_16dp"
                     android:text="@string/optin_account_creation_form_accept_message_itm" />
 
 
@@ -418,7 +419,9 @@
                 <TextView android:id="@+id/optin_message_partners"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    textHtml="@{@string/optin_account_creation_form_accept_message_partners}"
                     android:layout_marginTop="@dimen/value_24dp"
+                    android:layout_marginBottom="@dimen/value_16dp"
                     android:onClick="@{() -> model.onPartnersLinkClicked()}" />
 
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup style="@style/AppTheme.BooleanRadioGroup"

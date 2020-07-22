@@ -21,14 +21,14 @@ import androidx.browser.customtabs.CustomTabsServiceConnection
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
-import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
+import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -185,7 +185,7 @@ class AccountConnectedFragment : BaseFragment() {
                     }
             startActivity(intent)
         }
-        preferencesView.setOnClickListener { startActivity(PreferencesActivity.createIntent(it.context)) }
+        preferencesView.setOnClickListener { startActivity(NotificationsActivity.createIntent(requireActivity())) }
         discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
         signOutView.setOnClickListener { showSignOutDialog() }

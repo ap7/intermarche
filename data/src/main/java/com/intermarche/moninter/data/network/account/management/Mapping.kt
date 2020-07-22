@@ -48,6 +48,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
             password = password,
             address = address,
             optins = optins?.toOptIns(),
+            optOuts = optOuts?.toOptouts(),
             corporation = corporationLocal,
             isPro = corporationLocal != null,
             gender = genders.find { it.value == gender },
@@ -93,12 +94,12 @@ internal fun AccountRequest.toJson() = AccountJson(
                           smsItm?.let { AccountJson.OptinJson(OPTIN_SMS_ITM, it) },
                           emailPartner?.let { AccountJson.OptinJson(OPTIN_EMAIL_PARTNER, it) },
                           smsPartner?.let { AccountJson.OptinJson(OPTIN_SMS_PARTNER, it) }
-                          )
+            )
         },
         optOuts = optouts?.run {
             listOfNotNull(communications?.let { AccountJson.OptoutJson(OPTOUT_COMMUNICATIONS, it) },
-                          navigation?.let { AccountJson.OptoutJson(OPTOUT_COMMUNICATIONS, it) },
-                          cibling?.let { AccountJson.OptoutJson(OPTOUT_COMMUNICATIONS, it) }
+                          navigation?.let { AccountJson.OptoutJson(OPTOUT_NAVIGATION, it) },
+                          cibling?.let { AccountJson.OptoutJson(OPTOUT_CIBLING, it) }
             )
         },
         corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) },
@@ -213,7 +214,7 @@ internal fun List<AccountJson.OptinJson>.toOptIns() = Account.Optins(email = fin
 internal fun List<AccountJson.OptoutJson>.toOptouts() = Account.OptOuts(communications = find { it.name == OPTOUT_COMMUNICATIONS }?.value,
                                                                         navigation = find { it.name == OPTOUT_NAVIGATION }?.value,
                                                                         cibling = find { it.name == OPTOUT_CIBLING }?.value
-                                                                        )
+)
 
 private const val STATUS_CARD_ON_GOING = 1
 private const val STATUS_CARD_OK = 2

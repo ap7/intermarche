@@ -4,6 +4,7 @@ import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.view.View
 import android.widget.Button
+import android.widget.ImageButton
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.SimpleTarget
@@ -40,6 +41,33 @@ fun addToggleFeature(button: Button, targetView: View, leftDrawableUrl: String?)
                 View.GONE -> {
                     targetView.expand {
                         setDrawableRight(R.drawable.ic_keyboard_arrow_up)
+                        val buttonRect = Rect()
+                        button.getDrawingRect(buttonRect)
+                        val targetRect = Rect()
+                        targetView.getDrawingRect(targetRect)
+                        targetRect.union(buttonRect)
+                        button.requestRectangleOnScreen(targetRect)
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+@BindingAdapter("toggleView")
+fun addToggleFeature(button: ImageButton, targetView: View) {
+    button.apply {
+        setImageResource(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)
+
+        setOnClickListener {
+            when (targetView.visibility) {
+                View.VISIBLE -> {
+                    targetView.collapse { setImageResource(R.drawable.ic_keyboard_arrow_down) }
+                }
+                View.GONE -> {
+                    targetView.expand {
+                        setImageResource(R.drawable.ic_keyboard_arrow_up)
                         val buttonRect = Rect()
                         button.getDrawingRect(buttonRect)
                         val targetRect = Rect()

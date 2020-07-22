@@ -5,12 +5,22 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
+import com.intermarche.moninter.domain.featureflipping.Feature
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.utils.mock
 import org.junit.Assert
+import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.LocalDate
 
 class AccountRequestTest {
 
+    @Before
+    fun init() {
+        LocalFeatureFlipping.init(mock())
+        LocalFeatureFlipping.appFeatures = listOf(Feature(featureId = FeatureFlippingIds.CONSENT_MANAGEMENT_ID, featureName = "", isEnabled = false))
+    }
 
     @Test
     fun test_account_request_builder() {
@@ -45,7 +55,7 @@ class AccountRequestTest {
                 emailPartner = true
                 smsPartner = true
             }
-            optOuts {
+            optouts {
                 communication = true
                 navigation = true
                 cibling = true
@@ -82,8 +92,8 @@ private val expectedAccountRequest = AccountRequest(isPro = true,
                                                     postCode = "75011",
                                                     country = Country("251", "FRANCE"),
                                                     corporation = Corporation("RED", "1234567890"),
-                                                    optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = true, smsItm = true, emailPartner = true, smsPartner = true),
-                                                    optouts = OptOuts(communications = true, navigation = true, cibling = true),
+                                                    optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = null, smsItm = null, emailPartner = null, smsPartner = null),
+                                                    optouts = null,
                                                     storeId = "012345",
                                                     loyaltyCardNumber = "123456789",
                                                     loyaltyStoreId = "012345",

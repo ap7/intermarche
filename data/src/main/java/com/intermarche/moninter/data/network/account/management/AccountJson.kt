@@ -40,7 +40,7 @@ class AccountJson(@SerializedName("email") val email: String?,
                     @SerializedName("valeur") val value: Boolean)
 
     class OptoutJson(@SerializedName("nom") val name: String,
-                    @SerializedName("valeur") val value: Boolean)
+                    @SerializedName("valeur") val value: Boolean?)
 
 
     class CorporationJson(@SerializedName("raisonSociale") val companyName: String?,

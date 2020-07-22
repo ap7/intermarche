@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.account.management.preferences.CheckBoxWithFoldViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.AppCompatCheckBox
+            android:id="@+id/optout_checkbox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            textRes="@{model.optOutText}"
+            android:checked="@{model.isChecked}"
+            android:paddingStart="@dimen/value_12dp"
+            android:paddingEnd="@dimen/zero"
+            android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/optout_description_toggler"
+            tools:text="@string/preferences_form_communication_optout_checkbox_text"/>
+
+        <ImageButton
+            android:id="@+id/optout_description_toggler"
+            style="@style/AppTheme.Button.Borderless.Toggler.bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/optout_checkbox"
+            app:layout_constraintBottom_toBottomOf="@+id/optout_checkbox"
+            toggleView="@{optoutDescription}"
+            tools:src="@drawable/ic_keyboard_arrow_down"
+            android:contentDescription="@string/preferences_form_optout_description_content_desc"
+            />
+
+        <TextView
+            android:padding="@dimen/value_16dp"
+            android:id="@+id/optout_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/optout_checkbox"
+            android:background="@color/light_background_grey"
+            textRes="@{model.optOutDescriptionText}"
+            android:visibility="gone"
+            android:layout_marginTop="@dimen/value_16dp"
+            tools:text="@string/preferences_form_communication_optout_description"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

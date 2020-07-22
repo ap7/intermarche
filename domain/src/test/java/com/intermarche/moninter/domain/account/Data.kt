@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
+import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.auth.AuthProfile
 import org.threeten.bp.LocalDate
 
@@ -67,7 +68,8 @@ object Data {
             loyaltyCard = null,
             optins = null,
             phone = "0100000000",
-            storeId = "StoreId"
+            storeId = "StoreId",
+            optOuts = OptOuts()
     )
 
     val loyaltyCard = LoyaltyCard("123456789", "65787")

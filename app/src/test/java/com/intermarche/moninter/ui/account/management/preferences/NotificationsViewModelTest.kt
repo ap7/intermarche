@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management.preferences
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.NewsletterOption
@@ -51,7 +52,8 @@ class NotificationsViewModelTest {
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
                 accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
-                newsletterOptions = options
+                newsletterOptions = options,
+                accountOptOuts = OptOuts()
         )))
 
         // When
@@ -80,7 +82,8 @@ class NotificationsViewModelTest {
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
                 accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
-                newsletterOptions = options
+                newsletterOptions = options,
+                accountOptOuts = OptOuts()
         )))
         given(updateUseCase.set(any())).willReturn(Completable.complete())
 
@@ -103,7 +106,8 @@ class NotificationsViewModelTest {
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
                 accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
-                newsletterOptions = options
+                newsletterOptions = options,
+                accountOptOuts = OptOuts()
         )))
         given(updateUseCase.set(any())).willReturn(Completable.create { /* Infinite loading */ })
 
@@ -124,7 +128,8 @@ class NotificationsViewModelTest {
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
                         accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
-                        newsletterOptions = NewsletterOptions(null, null, null)
+                        newsletterOptions = NewsletterOptions(null, null, null),
+                        accountOptOuts = OptOuts()
                 )
         ))
         given(updateUseCase.set(any())).willReturn(Completable.error(NoMobilePhoneNumberException()))
@@ -145,7 +150,8 @@ class NotificationsViewModelTest {
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
                         accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
-                        newsletterOptions = NewsletterOptions(null, null, null)
+                        newsletterOptions = NewsletterOptions(null, null, null),
+                        accountOptOuts = OptOuts()
                 )
         ))
         given(notificationManager.isSystemNotificationEnabled()).willReturn(false)
@@ -164,7 +170,8 @@ class NotificationsViewModelTest {
         given(getUseCase.get(any())).willReturn(Single.just(
                 OptinStatus(
                         accountOptins = Optins(email = false, sms = false, mail = true, shareDetails = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
-                        newsletterOptions = NewsletterOptions(null, null, null)
+                        newsletterOptions = NewsletterOptions(null, null, null),
+                        accountOptOuts = OptOuts()
                 )
         ))
         given(notificationManager.isSystemNotificationEnabled()).willReturn(true)

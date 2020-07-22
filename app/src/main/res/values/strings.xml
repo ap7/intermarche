@@ -54,11 +54,11 @@
     <string name="account_item_help_subtitle">Questions et remarques</string>
     <string name="account_item_help_title">Aide et contact</string>
     <string name="account_item_param_subtitle">Contact et notifications</string>
-    <string name="account_item_param_title">@string/preferences_title</string>
+    <string name="account_item_param_title">Mes préférences</string>
     <string name="account_item_orders_subtitle">Suivi et historique</string>
     <string name="account_item_orders_title">Mes commandes</string>
     <string name="account_item_preferences_subtitle">Contact et notifications</string>
-    <string name="account_item_preferences_title">@string/preferences_title</string>
+    <string name="account_item_preferences_title">Mes préférences</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
 
@@ -96,10 +96,8 @@
 
     <string name="app_entry_deeplink_title">Intermarché</string>
     <!-- Preferences -->
-    <string name="preferences_title">Mes préférences</string>
     <string name="preferences_subtitle">Pour être contacté où vous voulez, quand vous voulez. Et pour personnaliser votre application.</string>
-    <string name="preferences_notifications">@string/preferences_notifications_title</string>
-    <string name="preferences_notifications_title">Email et notifications</string>
+    <string name="preferences_notifications_title">Mes préférences</string>
     <string name="preferences_notifications_saved">Super, les modifications ont été enregistrées\u00a0!</string>
     <string name="preferences_notifications_settings_title">Notifications mobile</string>
     <string name="preferences_notifications_settings_accept_text">Accepter les notifications de l\'application Intermarché</string>
@@ -126,6 +124,10 @@
     <string name="full_form_optin_mail">Par courrier*\u00a0:</string>
     <string name="full_form_optin_groupement">Acceptez-vous de recevoir par Email les bons plans des autres enseignes du Groupement (notamment Bricomarché, Bricorama, Bricocash, Roady, Netto) ?*</string>
     <string name="full_form_optin_partenaire">Acceptez-vous de recevoir par Email les bons plans de la part de nos partenaires ?*</string>
+    <string name="full_form_partenaire_section_title"><![CDATA[
+    Je souhaite recevoir les offres et actualités de la part des partenaires d\'Intermarché <b><font color="#EF1033">ⓘ</font></b> :
+    ]]></string>
+    <string name="full_form_partenaire_section_link">"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies"</string>
     <string name="full_form_optin_sms">Par SMS*\u00a0:</string>
     <string name="full_form_optin_spinner_hint">Sélectionner</string>
     <string name="full_form_optin_title">Recevoir les promotions et actualités</string>
@@ -148,7 +150,16 @@
         Pour en savoir plus sur les traitements de vos données et sur la gestion de vos droits, cliquez
         <a href="https://www.intermarche.com/home/donnees-personnelles-et-cookies.html">ici</a>».
         ]]></string>
-
+    <string name="preferences_form_offers_title">Profitez des offres et actualités</string>
+    <string name="preferences_form_communication_title">Nous vous informons que vos communications seront susceptibles d’être personnalisées en fonction de vos achats et des préférences renseignées dans votre compte.</string>
+    <string name="preferences_form_get_local_offers">Je souhaite recevoir les offres et conseils de la part d’Intermarché :</string>
+    <string name="preferences_form_communication_optout_checkbox_text">Je ne souhaite pas que mes communications soient personnalisées.</string>
+    <string name="preferences_form_communication_optout_description">En cochant cette case, vous refusez que vos communications par courrier, email et sms de la part d\'Intermarché soient personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous avez choisi d\'utiliser le service Smart\'Conso, vous ne bénéficierez plus de la personnalisation inhérente à celui-ci dans vos communications.</string>
+    <string name="preferences_form_navigation_optout_checkbox_text">Je ne souhaite pas que ma navigation digitale soit personnalisée.</string>
+    <string name="preferences_form_navigation_optout_description">En cochant cette case, vous refusez que votre navigation sur le site internet Intermarché ou l\'application mobile Intermarché soit personnalisée en fonction de vos achats et des préférences renseignées dans votre compte. Toutefois, si vous avez choisi d\'utiliser le service Smart\'Conso, vous continuerez à bénéficier de la personnalisation inhérente à celui-ci sur le site internet et l\'application mobile Intermarché.</string>
+    <string name="preferences_form_pub_optout_checkbox_text">Je ne souhaite pas que mes données déclaratives soient utilisées à des fins de ciblage publicitaire sur internet.</string>
+    <string name="preferences_form_pub_optout_description">En cochant cette case, vous refusez que vos données déclaratives (nom, prénom, adresse, etc.) soient rapprochées d\'autres données comportementales issues de votre navigation sur internet (cookies, etc.) pour vous adresser des contenus et des publicités personnalisées de la part d\'Intermarché sur internet.</string>
+    <string name="preferences_form_optout_description_content_desc">afficher la description</string>
     <!-- Cashback -->
     <string name="cashback_activate">Utiliser mon solde fidélité</string>
     <string name="cashback_balance_under_2">%1$s disponible</string>
@@ -1728,7 +1739,7 @@
     <string name="optin_account_creation_form_accept_message_itm">Je souhaite recevoir les offres et conseils de la part d\'Intermarché :</string>
 
     <string name="optin_account_creation_form_accept_message_partners"><![CDATA[
-    Je souhaite recevoir les offres et actualités de la part des <b><font color="#EF1033">partenaires</font></b> d\'Intermarché <b><font color="#EF1033">ⓘ</font></b> :
+    Je souhaite recevoir les offres et actualités de la part des partenaires d\'Intermarché <b><font color="#EF1033">ⓘ</font></b> :
     ]]></string>
     <string name="optin_account_creation_form_partners_link">https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies</string>
     <string name="optin_account_creation_form_message">Nous vous informons que vos communications seront susceptibles d\'être personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous ne souhaitez pas que ces communications soient personnalisées, vous pouvez gérer vos préférences à tout moment directement depuis votre compte client ou en cliquant ci-dessous.</string>

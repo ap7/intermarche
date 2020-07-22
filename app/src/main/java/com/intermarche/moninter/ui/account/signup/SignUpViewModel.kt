@@ -133,7 +133,7 @@ class SignUpViewModel(private val accountService: AccountService,
                     emailItm = form.optinEmailItm
                     smsItm = form.optinSmsItm
                 }
-                optOuts {
+                optouts {
                     //If checked then optout -> false otherwise it's true (in reverse)
                     communication = form.optoutCommunications ?: true
                 }

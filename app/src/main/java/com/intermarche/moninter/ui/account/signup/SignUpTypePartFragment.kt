@@ -90,9 +90,6 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
         if (isDisplayed) {
             viewModel.form.validator.setFormRootView(view as ViewGroup)
         }
-        view.findViewById<TextView>(R.id.optin_message_partners)
-                .setTextUrlSpan(R.string.optin_account_creation_form_accept_message_partners)
-
         viewModel.liveLinkClick.observe(this, Observer { activity.openCustomTab(it) })
     }
 

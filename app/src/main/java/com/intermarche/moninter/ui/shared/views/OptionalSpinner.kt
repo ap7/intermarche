@@ -136,6 +136,7 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
         } else {
             hintView.show(true)
         }
+        spinner.requestLayout() // fix design glitch
     }
 
     /* ****************************************

@@ -23,7 +23,7 @@ class TagManagerTest {
     @Test
     fun shouldSendTwoAdjustEvents() {
         //When
-        tagManager.sendAdjustAddToCartEvent(5, 7)
+        tagManager.sendAdjustAddToCartEvent(5, 7, false)
 
         //Then
         Mockito.verify(tagLooper, twice()).sendTag(any())
@@ -32,7 +32,7 @@ class TagManagerTest {
     @Test
     fun shouldNotSendAdjustEvents() {
         //When
-        tagManager.sendAdjustAddToCartEvent(2, 2)
+        tagManager.sendAdjustAddToCartEvent(2, 2, false)
 
         //Then
         Mockito.verify(tagLooper, never()).sendTag(any())
@@ -41,7 +41,7 @@ class TagManagerTest {
     @Test
     fun shouldSendOneAdjustEvent() {
         //When
-        tagManager.sendAdjustAddToCartEvent()
+        tagManager.sendAdjustAddToCartEvent(isMarketPlace = false)
 
         //Then
         Mockito.verify(tagLooper, once()).sendTag(any())

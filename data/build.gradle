@@ -117,7 +117,9 @@ dependencies {
      */
     testImplementation "org.threeten:threetenbp:$threetenbp_version"
 
-    implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
+    implementation "com.adjust.sdk:adjust-android:$adjust_version"
+    debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
+    releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
 
     implementation "com.github.bumptech.glide:glide:$glide_version"
     implementation "com.google.firebase:firebase-config:$firebase_config_version"

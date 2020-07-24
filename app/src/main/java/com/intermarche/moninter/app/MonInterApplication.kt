@@ -2,8 +2,10 @@ package com.intermarche.moninter.app
 
 import android.app.Activity
 import android.app.Application.ActivityLifecycleCallbacks
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.os.Bundle
@@ -78,6 +80,9 @@ class MonInterApplication : BuildTypeApplication() {
     private val lifecycleInterceptor = LifeCycleInterceptor()
 
     val vendors = enumValues<Vendors>()
+
+    private val tokenReceiver = ITMTokenReceiver()
+
     override fun onCreate() {
         super.onCreate()
         registerActivityLifecycleCallbacks(lifecycleInterceptor)
@@ -112,6 +117,10 @@ class MonInterApplication : BuildTypeApplication() {
         })
 
         ViewPump.init(ViewPump.builder().addInterceptor(PhilologyInterceptor).build())
+
+        registerReceiver(tokenReceiver,
+                         IntentFilter(Batch.ACTION_REGISTRATION_IDENTIFIER_OBTAINED),
+                         Batch.getBroadcastPermissionName(this), null)
 
     }
 
@@ -347,6 +356,7 @@ class MonInterApplication : BuildTypeApplication() {
         }
 
         fun tearDown() {
+            unregisterReceiver(tokenReceiver)
             tagTasks.tearDown()
             productCategoryRefreshStrategy.tearDown()
             cartSyncer.terminate()
@@ -416,5 +426,18 @@ enum class Vendors(val idDidomi: String) {
     Capital_Data("c:capitalda-pHwaTZQJ"),
     AB_Tasty("c:abtasty-iGwQfEXM"),
     Adjust("c:adjustad4-B7mnaLDj")
+}
 
+class ITMTokenReceiver: BroadcastReceiver() {
+    override fun onReceive(context: Context?, intent: Intent?) {
+        if (intent != null) {
+            val provider = intent.getStringExtra(Batch.EXTRA_REGISTRATION_PROVIDER_NAME)
+            val identifier = intent.getStringExtra(Batch.EXTRA_REGISTRATION_IDENTIFIER)
+            Timber.i("ITMTokenReceiver: Got registration (from provider $provider): $identifier")
+
+            if (DidomiFeatureFlipping.adjustEnabled) {
+                Adjust.setPushToken(identifier, context)
+            }
+        }
+    }
 }

@@ -109,7 +109,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity)
         tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
     }
 
     //================================================
@@ -185,7 +185,7 @@ class FavouriteProductsActivity : NavigableActivity(R.layout.favourite_products_
 
             }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
             tagManager.sendAddToCartFromFavourites(model.product)
-            tagManager.sendAdjustAddToCartEvent()
+            tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
             tagManager.sendProductAddBasketCriteo(model.product,stoFormat = null)
         }
 

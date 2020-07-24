@@ -148,7 +148,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     override fun onShoppingCartClick(model: CellProductModel) {
         QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null)
-        tagManager.sendAdjustAddToCartEvent()
+        tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
         tagManager.sendAddToCartECom(model.product, this, 1, 0)
 
     }
@@ -181,7 +181,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
             setResult(Activity.RESULT_OK, intent.apply {
                 putExtra(ARG_NEW_PRODUCT, product)
             })
-            tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+            tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
             finish()
         }
 

@@ -458,7 +458,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount, offerId = item.offerId)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
         tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity, offerId)

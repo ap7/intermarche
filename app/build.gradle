@@ -111,27 +111,13 @@ android {
 
         buildConfigField "String", "Didomi_KEY", "\"${didomi_api_key}\""
 
-        buildConfigField "long", "ADJUST_ID", "4"
-        buildConfigField "long", "ADJUST_INFO_1", "1424649648"
-        buildConfigField "long", "ADJUST_INFO_2", "1959160578"
-        buildConfigField "long", "ADJUST_INFO_3", "454965508"
-        buildConfigField "long", "ADJUST_INFO_4", "929331269"
-
-
         manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                 appScheme            : "${app_scheme}",
                                 hostName             : "${app_host}"]
 
-        buildConfigField "String", "ADJUST_ORDER_RECAP_EVENT", "\"op9k3a\""
-        buildConfigField "String", "ADJUST_REVENUE_EVENT", "\"n8xs0u\""
-        buildConfigField "String", "ADJUST_SIGN_UP_EVENT", "\"dyb474\""
-        buildConfigField "String", "ADJUST_SIGN_IN_EVENT", "\"rrifgb\""
-        buildConfigField "String", "ADJUST_ADD_TO_CART_EVENT", "\"coad3r\""
         buildConfigField "String", "APP_SCHEME", "\"${app_scheme}\""
 
-
         buildConfigField "String", "QUEUE_CUSTOMER_ID", "\"intermarche\""
-
 
         buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
 
@@ -378,7 +364,12 @@ dependencies {
     implementation "com.jcminarro:Philology:$philology_version"
     implementation "io.github.inflationx:viewpump:$viewpump_version"
 
-    implementation(name: 'frstimemcommerce-adjust-android-signaturev2-v0.3.13-s3', ext: 'aar')
+    implementation "com.adjust.sdk:adjust-android:$adjust_version"
+    debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
+    autoImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
+    rcImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
+    sprintImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
+    releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
     implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')
 
 }

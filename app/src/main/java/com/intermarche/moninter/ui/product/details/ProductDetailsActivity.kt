@@ -274,7 +274,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = viewModel.currentOfferId)
         tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
     }
 
     override fun onAddToShoppingListClick(product: Product) {

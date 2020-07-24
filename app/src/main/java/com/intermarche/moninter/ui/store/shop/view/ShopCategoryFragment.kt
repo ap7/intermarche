@@ -192,7 +192,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
         tagManager.sendAddToCartFromShop(model.product)
-        tagManager.sendAdjustAddToCartEvent()
+        tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
     }
 
     override fun onShoppingCartQuantityClick(model: CellProductModel) {

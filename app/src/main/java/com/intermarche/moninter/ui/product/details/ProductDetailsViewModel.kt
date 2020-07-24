@@ -307,7 +307,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     fun addToCart() {
         listener?.onAddToCart(currentOfferId)
-        tagManager.sendAdjustAddToCartEvent(0, 1)
+        tagManager.sendAdjustAddToCartEvent(0, 1, product.isMarketPlace)
 
     }
 

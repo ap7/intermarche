@@ -195,7 +195,7 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                               shelfName = shelf.name,
                                               universeName = universe.name
         )
-        tagManager.sendAdjustAddToCartEvent()
+        tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
     }
 
     override fun onShoppingCartQuantityClick(model: CellProductModel) {

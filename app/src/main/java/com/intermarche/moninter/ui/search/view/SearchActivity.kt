@@ -478,7 +478,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
 
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = product.marketPlace?.offerId)
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity)
+        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
         tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
 
     }
@@ -518,7 +518,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
         tagManager.sendAddToCartFromSearch(model.product)
-        tagManager.sendAdjustAddToCartEvent()
+        tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
 
     }
 

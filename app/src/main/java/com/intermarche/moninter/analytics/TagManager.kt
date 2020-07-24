@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
-import com.criteo.storetailsdk.datatransfert.values.StoTrackEventValue
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -278,10 +277,12 @@ class TagManager(private val tagLooper: TagLooper,
     /**
      * default values used to send one time the event.
      */
-    fun sendAdjustAddToCartEvent(oldQuantity: Int = 0, newQuantity: Int = 1) {
+    fun sendAdjustAddToCartEvent(oldQuantity: Int = 0, newQuantity: Int = 1, isMarketPlace: Boolean) {
         if (newQuantity >= oldQuantity) {
             repeat(newQuantity - oldQuantity) {
-                withAdjust { addToCart() }
+                withAdjust {
+                    if (isMarketPlace) addToMKPCart() else addToCart()
+                }
             }
         }
     }
@@ -332,7 +333,7 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendSuccessMarketPlaceRecapDisplayTag() {
-
+        withAdjust { onMKPRecap() }
     }
 
     fun sendUsedQuantityPicker() {

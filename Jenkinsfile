@@ -14,7 +14,7 @@ pipeline {
     }
     environment {
         NEXUS_CREDENTIALS = credentials('docker-stime-registry-credentials')
-        TEAMS_WEBHOOK = "https://outlook.office.com/webhook/23c1a09a-845a-4208-887d-453f02808def@ebaeb74c-eeae-40f8-b755-10b0e2bf7528/JenkinsCI/e6bfb815f87d483bad4169f9c551afd7/c1083a02-4421-47c5-a4e3-c3d324c03713"
+        TEAMS_WEBHOOK = "https://outlook.office.com/webhook/c51e9ac4-b41a-47bb-b61e-ba3f0f85185a@ebaeb74c-eeae-40f8-b755-10b0e2bf7528/JenkinsCI/af78def22c6941f9b66f870d01ce2d7c/9d144553-79f1-4bfb-a2cf-357aa1b02c58"
     }
     triggers {
         cron('0 6 * * 1-5')
@@ -246,7 +246,7 @@ pipeline {
                             java()]
                 }
                 regression {
-                    office365ConnectorSend(message: "[${env.JOB_NAME}][${env.BUILD_NUMBER}] Build has failed... Please check the report at ${env.RUN_DISPLAY_URL}", status: "Failure", color: "#ff0000", webhookUrl: env.TEAMS_WEBHOOK)
+                    office365ConnectorSend (message: "Build has failed...", status: "Failure", color: "#ff0000", webhookUrl: env.TEAMS_WEBHOOK)
                 }
             }
         }

@@ -105,4 +105,6 @@
     <color name ="green_dark_init">#3d9d28</color>
 
     <color name="score_max_text">#7c7c7c</color>
+
+    <color name="shortcut_fill_color">#252525</color>
 </resources>

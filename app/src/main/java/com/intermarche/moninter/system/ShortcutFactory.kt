@@ -21,10 +21,10 @@ class ShortcutFactory {
 
 
             shortcutManager?.dynamicShortcuts = listOf(createLoyaltyShortcut(context),
-                                                       createShelvesShortcut(context),
+                                                       createBasketShortcut(context),
                                                        createPromotionsShortcut(context),
                                                        createSearchShortcut(context),
-                                                       createBasketShortcut(context))
+                                                       createShelvesShortcut(context))
         }
     }
 
@@ -33,7 +33,7 @@ class ShortcutFactory {
         return ShortcutInfo.Builder(context, "loyalty")
                 .setShortLabel(context.getString(R.string.shortcut_fid_label_short))
                 .setLongLabel(context.getString(R.string.shortcut_fid_label_long))
-                .setIcon(Icon.createWithResource(context, R.drawable.ic_fidelity_advantage))
+                .setIcon(Icon.createWithResource(context, R.drawable.ic_shortcut_loyalty))
                 .setIntent(Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_LOYALTY })
                 .build()
@@ -44,7 +44,7 @@ class ShortcutFactory {
         return ShortcutInfo.Builder(context, "shelves")
                 .setShortLabel(context.getString(R.string.shortcut_shelf_label_short))
                 .setLongLabel(context.getString(R.string.shortcut_shelf_label_long))
-                .setIcon(Icon.createWithResource(context, R.drawable.ic_shelves))
+                .setIcon(Icon.createWithResource(context, R.drawable.ic_shortcut_shelves))
                 .setIntent(Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_SHELF })
                 .build()
@@ -55,7 +55,7 @@ class ShortcutFactory {
         return ShortcutInfo.Builder(context, "promotions")
                 .setShortLabel(context.getString(R.string.shortcut_promo_label_short))
                 .setLongLabel(context.getString(R.string.shortcut_promo_label_long))
-                .setIcon(Icon.createWithResource(context, R.drawable.ic_discount_percent))
+                .setIcon(Icon.createWithResource(context, R.drawable.ic_shortcut_promotion))
                 .setIntent(Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_PROMO })
                 .build()
@@ -66,7 +66,7 @@ class ShortcutFactory {
         return ShortcutInfo.Builder(context, "search")
                 .setShortLabel(context.getString(R.string.shortcut_search_label_short))
                 .setLongLabel(context.getString(R.string.shortcut_search_label_long))
-                .setIcon(Icon.createWithResource(context, R.drawable.ic_search))
+                .setIcon(Icon.createWithResource(context, R.drawable.ic_shortcut_search))
                 .setIntent(Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_SEARCH })
                 .build()
@@ -77,7 +77,7 @@ class ShortcutFactory {
         return ShortcutInfo.Builder(context, "basket")
                 .setShortLabel(context.getString(R.string.shortcut_basket_label_short))
                 .setLongLabel(context.getString(R.string.shortcut_basket_label_long))
-                .setIcon(Icon.createWithResource(context, R.drawable.ic_mini_panier))
+                .setIcon(Icon.createWithResource(context, R.drawable.ic_shortcut_basket))
                 .setIntent(Intent(context, ShortcutInterceptorActivity::class.java).apply {
                     action = ShortcutToIntentMapper.SHORTCUT_ACTION_BASKET })
                 .build()

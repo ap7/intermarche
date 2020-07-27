@@ -71,6 +71,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -649,8 +650,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession)
+    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession,scoreLevelsRepository: ScoreLevelsRepository): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession,scoreLevelsRepository = scoreLevelsRepository)
     }
 
     @Provides

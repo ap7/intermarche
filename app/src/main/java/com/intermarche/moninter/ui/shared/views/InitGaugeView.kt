@@ -59,7 +59,7 @@ class InitGaugeView(context: Context, attrs: AttributeSet) : View(context, attrs
                         if (index == 0) radiusBar else 0F,
                         if (index == 0) radiusBar else 0F
                 )
-                this.setColor(ContextCompat.getColor(context, color))
+                this.setColor(color)
             })
 
         }

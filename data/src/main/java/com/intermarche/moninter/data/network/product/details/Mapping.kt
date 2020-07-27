@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.details
 import android.graphics.Color
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
@@ -135,18 +136,13 @@ private fun String.toIdType() = when (this) {
     else -> throw IllegalArgumentException("Product type code not known $this")
 }
 
-fun ProductScoreInitJson?.toDomain(): ProductScoreInit? {
+fun ProductScoreInitJson?.toDomain(scoreLevel:ScoreLevel?=null): ProductScoreInit? {
     return if (!LocalFeatureFlipping.isScoreInitEnabled()) null
     else
-        this?.let { _ ->
-            val label = this.scoreInitRatingJson?.display
-            val colorParsed = try {
-                Color.parseColor(color)
-            } catch (e: Exception) {
-                null
-            }
-            default?.let {
-                ProductScoreInit(score = it, label = label, picto = smiley, color = colorParsed)
+        this?.default?.let { score ->
+            this.scoreInitRatingJson?.key?.let { key ->
+                ProductScoreInit(score = score, keyRating = key,scoreLevel = scoreLevel)
             }
         }
 }
+

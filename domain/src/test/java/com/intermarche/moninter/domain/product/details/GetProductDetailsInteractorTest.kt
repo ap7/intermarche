@@ -2,6 +2,8 @@ package com.intermarche.moninter.domain.product.details
 
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.store.Data.store
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
@@ -9,9 +11,12 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.deepMock
+import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -24,6 +29,7 @@ class GetProductDetailsInteractorTest {
 
     @Mock private lateinit var repository: ProductDetailsRepository
     @Mock private lateinit var storesManager: UserStoresManager
+    @Mock private lateinit var scoreLevelsRepository: ScoreLevelsRepository
     private lateinit var interactor: GetProductDetailsInteractor
 
     private val product = Product(idProduit = "idProduit",
@@ -55,7 +61,7 @@ class GetProductDetailsInteractorTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        interactor = GetProductDetailsInteractor(repository, storesManager)
+        interactor = GetProductDetailsInteractor(repository, storesManager, scoreLevelsRepository)
     }
 
     @Test
@@ -73,11 +79,12 @@ class GetProductDetailsInteractorTest {
     @Test
     fun should_defer_to_repository_when_both_account_store_and_externalId_are_set() {
         // Given
-        val productDetails = deepMock<ProductDetails>()
+         val productDetails = deepMock<ProductDetails>()
         val myProduct = product.copy(idProduit = "myProductId")
         given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(id = "myStoreId")))
         given(repository.getProductDetails(eq("myStoreId"), eq("myProductId"), eq(false)))
                 .willReturn(Single.just(Optional(productDetails)))
+        given(scoreLevelsRepository.getScoreLevelByKey(any())).willAnswer { Single.just<Optional<ScoreLevel>>(empty()) }
 
         // When
         val test = interactor.get(myProduct).test()

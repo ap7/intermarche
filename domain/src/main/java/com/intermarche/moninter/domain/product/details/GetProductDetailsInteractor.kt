@@ -2,13 +2,18 @@ package com.intermarche.moninter.domain.product.details
 
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.functions.BiFunction
+import timber.log.Timber
 
 class GetProductDetailsInteractor(private val productDetailsRepository: ProductDetailsRepository,
-                                  private val storesManager: UserStoresManager) {
+                                  private val storesManager: UserStoresManager,
+                                  private val scoreLevelsRepository: ScoreLevelsRepository) {
 
     fun get(product: Product): Single<ProductDetails> {
         return storesManager.getStoreOrError()
@@ -21,7 +26,23 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                 }.map {
                     it.get()
                 }
+                .flatMap { productDetails ->
+                    return@flatMap productDetails.productScoreInit?.let {
+                        Single.zip<Optional<ScoreLevel>, ProductDetails, ProductDetails>(scoreLevelsRepository.getScoreLevelByKey(it.keyRating), Single.just(productDetails), BiFunction { scoreLevel, productDetailsLocal ->
+                            productDetailsLocal.productScoreInit?.scoreLevel=scoreLevel.value
+                            return@BiFunction productDetailsLocal
+                        }).onErrorReturn { t ->
+                            Timber.e(t.toString())
+                            productDetails
+                        }
+                    } ?: kotlin.run {
+                        Single.just(productDetails)
+                    }
+                }
+
+
     }
+
 
     fun getProductById(productId: String): Single<Optional<ProductDetails>> {
         return storesManager.getStoreOrError()

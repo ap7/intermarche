@@ -4,6 +4,8 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -16,7 +18,7 @@ import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
 
 
-class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi, private val cacheSearch: Cache<ProductsSearchResponseJson>, private val cacheUsualProducts: Cache<Array<ProductJson>>) : ProductSearchRepository {
+class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi, private val cacheSearch: Cache<ProductsSearchResponseJson>, private val cacheUsualProducts: Cache<Array<ProductJson>>, private val scoreLevelsRepository: ScoreLevelsRepository) : ProductSearchRepository {
     override fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>> {
         return productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = productsIds)
                 .subscribeOn(Schedulers.io())
@@ -40,19 +42,23 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
         keyBuilder.append(storeId)
         keyBuilder.append(query.pageIndex)
         val key = keyBuilder.toString()
-        return if (cacheSearch.get(key) != null && withCache) {
-            Single.just(cacheSearch.get(key)).map {
-                it.toProductList()
-            }
-        } else {
-            productSearchApi.search(storeId, query.toJson()).map {
-                if (withCache) {
-                    cacheSearch.put(key, it)
+        return scoreLevelsRepository.getScoreLevels()
+                .onErrorReturn { emptyList() }
+                .flatMap { scoreLevels ->
+                    if (cacheSearch.get(key) != null && withCache) {
+                        Single.just(cacheSearch.get(key)).map {
+                            it.toProductList(scoreLevels)
+                        }
+                    } else {
+                        scoreLevelsRepository
+                        productSearchApi.search(storeId, query.toJson()).map {
+                            if (withCache) {
+                                cacheSearch.put(key, it)
+                            }
+                            return@map it.toProductList(scoreLevels)
+                        }
+                    }
                 }
-                return@map it.toProductList()
-            }
-
-        }
     }
 
     private fun buildKeyForUsualProducts(accountId: String, store: Optional<Store>): String {

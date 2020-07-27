@@ -125,6 +125,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -355,8 +356,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideProductRepository(productSearchApi: ProductSearchApi, cacheSearch: Cache<ProductsSearchResponseJson>, cacheUsualProduct: Cache<Array<ProductJson>>): ProductSearchRepository {
-        return NetworkProductSearchRepository(productSearchApi, cacheSearch, cacheUsualProduct)
+    fun provideProductRepository(productSearchApi: ProductSearchApi, cacheSearch: Cache<ProductsSearchResponseJson>, cacheUsualProduct: Cache<Array<ProductJson>>,scoreLevelsRepository: ScoreLevelsRepository): ProductSearchRepository {
+        return NetworkProductSearchRepository(productSearchApi, cacheSearch, cacheUsualProduct,scoreLevelsRepository)
     }
 
     @Provides

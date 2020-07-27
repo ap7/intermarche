@@ -11,7 +11,6 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -39,6 +38,7 @@ import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefitList
@@ -91,7 +91,8 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val shoppingCart: ShoppingCart,
                                      private val userSession: UserSession,
                                      private val resources: AndroidResources,
-                                     private val productDetailsInteractor: GetProductDetailsInteractor) {
+                                     private val productDetailsInteractor: GetProductDetailsInteractor,
+                                     private val scoreLevelsRepository: ScoreLevelsRepository) {
     fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext): ProductDetailsViewModel {
 
         if (!LocalFeatureFlipping.isMarketPlaceEnabled()) {
@@ -99,7 +100,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
             product.isMarketPlace = false
         }
 
-        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext)
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext, scoreLevelsRepository = scoreLevelsRepository)
     }
 }
 
@@ -111,7 +112,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               var tagManager: TagManager,
                               private val resources: AndroidResources,
                               private val productDetails: ProductDetails?,
-                              tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
+                              tagContext: TagContext,
+                              private val scoreLevelsRepository: ScoreLevelsRepository) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
     override fun onTransitionEnd(transition: android.transition.Transition?) {
         initViewModel()
     }
@@ -429,7 +431,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         productDetails.productScoreInit?.let {
             scoreInitViewModel.set(Optional(value = ScoreInitViewModel(productScoreInit = it, transitionCallback = {
                 transitionObservable.setValue(Unit)
-            })))
+            }, scoreLevelsRepository = scoreLevelsRepository)))
         }
         product.privateData = productDetails.product.privateData
         price.set(productDetails.product.decoratePrice(resources, Locale.getDefault()))

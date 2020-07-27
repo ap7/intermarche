@@ -43,10 +43,13 @@ class ProductDetailsViewModelTest {
 
     @Mock
     private lateinit var shoppingCart: ShoppingCart
+
     @Mock
     private lateinit var productDetailsInteractor: GetProductDetailsInteractor
+
     @Mock
     private lateinit var storesManager: UserStoresManager
+
     @Mock
     private lateinit var tagManager: TagManager
 
@@ -64,7 +67,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = null, tagManager = tagManager, resources = mock(),tagContext = mock())
+    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = null, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock())
 
 
     /* ****************************************
@@ -210,7 +213,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock())
         viewModel.initViewModel()
 
         //Then
@@ -222,7 +225,7 @@ class ProductDetailsViewModelTest {
         //given
         LocalFeatureFlipping.init(mockPrefs)
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock())
         viewModel.initViewModel()
 
         //Then

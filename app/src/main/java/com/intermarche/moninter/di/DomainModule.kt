@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
+import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -31,10 +32,12 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
+import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -199,8 +202,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideGetProductDetailsInteractor(productDetailsRepository: ProductDetailsRepository, storesManager: UserStoresManager): GetProductDetailsInteractor {
-        return GetProductDetailsInteractor(productDetailsRepository, storesManager)
+    fun provideGetProductDetailsInteractor(productDetailsRepository: ProductDetailsRepository, storesManager: UserStoresManager,scoreLevelsRepository: ScoreLevelsRepository): GetProductDetailsInteractor {
+        return GetProductDetailsInteractor(productDetailsRepository, storesManager,scoreLevelsRepository)
     }
 
     @Provides
@@ -270,5 +273,11 @@ class DomainModule {
     @Provides
     fun provideEmailActivationService(emailActivationRepository: EmailActivationRepository): EmailActivationService {
         return NetworkEmailActivationService(emailActivationRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideScoreLevelsRepository(remoteConfigContract: RemoteConfigContract): ScoreLevelsRepository {
+        return ScoreLevelsRepositoryImp(remoteConfigContract = remoteConfigContract)
     }
 }

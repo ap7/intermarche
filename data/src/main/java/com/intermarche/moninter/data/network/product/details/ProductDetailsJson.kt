@@ -127,8 +127,6 @@ data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
 @Parcelize
 data class ProductScoreInitJson(@SerializedName("fit") val fit: Float?,
                                 @SerializedName("rating") val scoreInitRatingJson: ScoreInitRatingJson?,
-                                @SerializedName("smiley") val smiley: String?,
-                                @SerializedName("color") val color: String?,
                                 @SerializedName("default") val default: Float?) : Parcelable
 
 @Parcelize

@@ -17,11 +17,11 @@ data class UiTimeSlotItem(val slot: TimeSlot,val closedRayons:List<RayonTimeSlot
     val label = slot.formattedSlot
     val fees = if (!LocalFeatureFlipping.isLadEnabled()) "+${PriceFormatter.format(Locale.FRANCE, currency, slot.fees)}" else {
         if (slot.serviceProviders.size == 1) {
-            "+${PriceFormatter.format(Locale.FRANCE, currency, slot.serviceProviders[0].fees)}"
+            "+${PriceFormatter.format(Locale.FRANCE, currency, slot.serviceProviders[0].deliveryCost.totalCost)}"
         } else ""
     }
 
     val multipleFees: String? = if (slot.serviceProviders.size > 1) {
-        PriceFormatter.format(Locale.FRANCE, currency, slot.serviceProviders.minBy { it.fees }?.fees ?: 0.0)
+        PriceFormatter.format(Locale.FRANCE, currency, slot.serviceProviders.minBy { it.deliveryCost.totalCost }?.deliveryCost?.totalCost ?: 0.0)
     } else null
  }

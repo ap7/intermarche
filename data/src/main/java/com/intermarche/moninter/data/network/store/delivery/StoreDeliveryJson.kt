@@ -81,8 +81,9 @@ data class DeliveryMethodJson(
 
     data class ServiceProviderJson(
             @SerializedName("id") val id: String,
-            @SerializedName("frais") val fees: Double,
-            @SerializedName("privateData") val privateData: String?)
+            @SerializedName("fraisMin") val feesMin: Double?,
+            @SerializedName("privateData") val privateData: String?,
+            @SerializedName("deliveryCost") val deliveryCost: DeliveryCostJson?)
 
     data class ServiceProvideMetaDataJson(
             @SerializedName("id") val idServiceProvider: String,
@@ -100,6 +101,11 @@ data class DeliveryMethodJson(
     enum class StatusRayonJson {
         OUVERT, FERME
     }
+
+    data class DeliveryCostJson(@SerializedName("housingExtraTax") val locationFees: Double?,
+                            @SerializedName("volumeExtraTax") val volumeFees: Double?,
+                            @SerializedName("totalCost") val totalCost: Double?,
+                            @SerializedName("cost") val cost: Double?)
 }
 
 

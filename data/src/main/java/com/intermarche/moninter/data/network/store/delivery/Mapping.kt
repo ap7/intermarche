@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.store.delivery
 import com.intermarche.moninter.data.network.cart.toCheckoutConflicts
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.order.toAccessMode
+import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.DeliveryCostJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.RayonJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.StatusRayonJson
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -11,6 +12,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCost
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.RayonTimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -118,7 +120,9 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
 
 }
 
-internal fun DeliveryMethodJson.ServiceProviderJson.toServiceProvider() = DeliveryMethod.ServiceProvider(id, fees, privateData)
+internal fun DeliveryMethodJson.ServiceProviderJson.toServiceProvider() = DeliveryMethod.ServiceProvider(id, feesMin, privateData, deliveryCost?.toDeliveryCost() ?: DeliveryCost(0.0, 0.0, 0.0, 0.0))
+
+internal fun DeliveryCostJson.toDeliveryCost() = DeliveryCost(locationFees ?: 0.0, volumeFees ?: 0.0, totalCost ?: 0.0, cost ?: 0.0)
 
 internal fun NextTimeSlotJson.toNextTimeSlot(): NextTimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)

@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.store.delivery
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.AVAILABLE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.HOLIDAY
@@ -69,10 +70,26 @@ fun ZonedDateTime.formatDay(locale: Locale = Locale.getDefault()): String = toLo
 fun LocalDate.formatDay(locale: Locale = Locale.getDefault()): String = format(fullDateFormatter.withLocale(locale))
 fun LocalDate.formatToSimpleDate(locale: Locale = Locale.getDefault()): String = format(simpleDateFormatter.withLocale(locale))
 
-fun DeliveryMethod.getFees(timeSlot: TimeSlot): List<Fee> = mutableListOf<Fee>().apply {
-    if (timeSlot.fees > 0.0 || timeSlot.freeShipping) this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
-    volumeFees.let { if (it > 0.0) this += Fee(VOLUME, Amount(it)) }
-    locationFees.let { if (it > 0.0) this += Fee(LOCATION, Amount(it)) }
+fun DeliveryMethod.getFees(timeSlot: TimeSlot, serviceProvider: ServiceProvider): List<Fee> = mutableListOf<Fee>().apply {
+    if (serviceProvider.deliveryCost.cost > 0) {
+        this += Fee(accessMode.toFeeType(), Amount(serviceProvider.deliveryCost.cost))
+    } else {
+        if (timeSlot.fees > 0.0 || timeSlot.freeShipping) this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
+    }
+
+    if (serviceProvider.deliveryCost.volumeFees > 0) {
+        this += Fee(VOLUME, Amount(serviceProvider.deliveryCost.volumeFees))
+    } else {
+        volumeFees.let { if (it > 0.0) this += Fee(VOLUME, Amount(it)) }
+    }
+
+    if (serviceProvider.deliveryCost.locationFees > 0) {
+        this += Fee(LOCATION, Amount(serviceProvider.deliveryCost.locationFees))
+    } else {
+        locationFees.let { if (it > 0.0) this += Fee(LOCATION, Amount(it)) }
+    }
+
+
 }.toList()
 
 fun Store.AccessMode.toFeeType() = if (this == Store.AccessMode.SHIPPING) DELIVERY else PREPARATION

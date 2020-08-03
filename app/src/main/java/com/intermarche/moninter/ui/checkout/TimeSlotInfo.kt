@@ -7,7 +7,7 @@ import java.util.Locale
 
 private var dateFormatter = DateTimeFormatter.ofPattern("EEEE dd/MM à HH:mm")
 
-data class TimeSlotInfo(val method: Store.AccessMode, val timeSlot: DeliveryMethod.TimeSlot, val fees: List<UiFee>)
+data class TimeSlotInfo(val method: Store.AccessMode, val timeSlot: DeliveryMethod.TimeSlot, var fees: List<UiFee>)
 
 fun TimeSlotInfo.toLabel(locale: Locale = Locale.getDefault()): String {
     return timeSlot.start.format(dateFormatter.withLocale(locale)).capitalize()

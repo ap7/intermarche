@@ -179,9 +179,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var blockRefreshTimeSlot = true
 
-    var onOrderPlaced:(String)->Unit = {
+    var onOrderPlaced: (String) -> Unit = {
         tagManager.sendOrderConfirmation(orderId = it,
-                                         totalPrice = paymentDetailsViewModel?.totalPriceWithoutLoyalty?:cartAmount
+                                         totalPrice = paymentDetailsViewModel?.totalPriceWithoutLoyalty
+                                                 ?: cartAmount
         )
     }
 
@@ -221,7 +222,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
         return storesManager.getStoreOrError()
                 .flatMap {
-                    placeOrderService.placeOrder(form.toOrderPlacement(it.id, idJackPotAccepted, serviceProvider = deliveryServiceProviderPicked?.first),onOrderPlaced)
+                    placeOrderService.placeOrder(form.toOrderPlacement(it.id, idJackPotAccepted, serviceProvider = deliveryServiceProviderPicked?.first), onOrderPlaced)
 
                 }.map {
                     orderRecap = it
@@ -335,10 +336,12 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     //================================================
 
     fun updateSlot(method: DeliveryMethod, timeSlot: DeliveryMethod.TimeSlot) {
-        fees = method.getFees(timeSlot)
-        form.pickedSlot = TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) })
         form.pickedDeliveryMethod = method
-        if (timeSlot.serviceProviders.size == 1) deliveryServiceProviderPicked = Pair(timeSlot.serviceProviders[0], method.serviceProvidersMetaData?.firstOrNull { it.idServiceProvider == timeSlot.serviceProviders[0].id })
+        if (timeSlot.serviceProviders.size == 1) {
+            deliveryServiceProviderPicked = Pair(timeSlot.serviceProviders[0], method.serviceProvidersMetaData?.firstOrNull { it.idServiceProvider == timeSlot.serviceProviders[0].id })
+            fees = method.getFees(timeSlot, timeSlot.serviceProviders[0])
+        }
+        form.pickedSlot = TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) })
     }
 
     fun updateLocalShippingAddress(address: UserAddress?) {
@@ -573,6 +576,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             val serviceProviderMetaData = checkoutMethods.deliveryMethods[SHIPPING]?.serviceProvidersMetaData?.firstOrNull { t -> t.idServiceProvider == id }
             if (serviceProvider != null && serviceProviderMetaData != null) {
                 deliveryServiceProviderPicked = Pair(serviceProvider, serviceProviderMetaData)
+                form.pickedSlot?.timeSlot?.let { slot ->
+                    fees = form.pickedDeliveryMethod?.getFees(slot, serviceProvider) ?: listOf()
+                }
+                form.pickedSlot?.fees = fees.map { it.toUiFee(androidResources) }
             }
         }
     }

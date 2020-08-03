@@ -95,7 +95,10 @@ data class DeliveryMethod(
     }
 
     @Parcelize
-    data class ServiceProvider(val id: String, val fees: Double, val privateData: String?) : Parcelable
+    data class ServiceProvider(val id: String,
+                               val minFees: Double?,
+                               val privateData: String?,
+                               val deliveryCost: DeliveryCost) : Parcelable
 
     @Parcelize
     data class ServiceProviderMetaData(val idServiceProvider: String,
@@ -110,6 +113,11 @@ data class DeliveryMethod(
                              val productsIds: List<String>?,
                              val open: Boolean?) : Parcelable
 
+    @Parcelize
+    data class DeliveryCost(val locationFees: Double,
+                            val volumeFees: Double,
+                            val totalCost: Double,
+                            val cost: Double) : Parcelable
 }
 
 @Parcelize

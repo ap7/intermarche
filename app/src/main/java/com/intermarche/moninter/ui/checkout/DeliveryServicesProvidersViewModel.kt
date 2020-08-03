@@ -25,7 +25,7 @@ class DeliveryServicesProvidersViewModel : ViewModel() {
                              .map { serviceProviderMetaData ->
                                  val serviceProvider = serviceProviderList.first { it.id == serviceProviderMetaData.idServiceProvider }
                                  DeliveryServicesProviderItemViewModel(providerMetaData = serviceProviderMetaData,
-                                                                       totalFees = serviceProvider.fees,
+                                                                       totalFees = serviceProvider.deliveryCost.totalCost,
                                                                        onDeliveryServiceProviderPicked = {
                                                                            onDeliveryServiceProviderPicked.value = it
                                                                        }

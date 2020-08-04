@@ -4,7 +4,9 @@ import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCost
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -18,6 +20,17 @@ class Data {
     class Domain {
         private val date1 = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE)
         private val date2 = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE)
+
+        private val serviceProvider = ServiceProvider(id = "id",
+                                                      minFees = 0.0,
+                                                      privateData = "data",
+                                                      deliveryCost = DeliveryCost(
+                                                              locationFees = 0.0,
+                                                              volumeFees = 0.0,
+                                                              cost = 0.0,
+                                                              totalCost = 0.0
+                                                      ))
+
         val payment = DeliveryMethod.PaymentOption(
                 method = DeliveryMethod.PaymentOption.Method.CARD,
                 type = DeliveryMethod.PaymentOption.Type.ONLINE,
@@ -51,7 +64,8 @@ class Data {
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                                     freeShipping = true,
-                                    rayonTimeSlots = emptyList())
+                                    rayonTimeSlots = emptyList(),
+                                    serviceProviders = listOf(serviceProvider))
         }
 
         private val slot12 by lazy {

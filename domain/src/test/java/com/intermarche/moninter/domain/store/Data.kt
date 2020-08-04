@@ -1,6 +1,8 @@
 package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCost
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
@@ -228,4 +230,14 @@ object Data {
                                                                   Store.AccessMode.SHIPPING to shippingOption,
                                                                   Store.AccessMode.DRIVE to shippingOption.copy(accessMode = Store.AccessMode.DRIVE),
                                                                   Store.AccessMode.PICKUP to shippingOption.copy(accessMode = Store.AccessMode.PICKUP)))
+
+    val serviceProvider = ServiceProvider(id = "id",
+                                          minFees = 0.0,
+                                          privateData = "data",
+                                          deliveryCost = DeliveryCost(
+                                                  locationFees = 0.0,
+                                                  volumeFees = 0.0,
+                                                  cost = 0.0,
+                                                  totalCost = 0.0
+                                          ))
 }

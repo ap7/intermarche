@@ -31,6 +31,7 @@ import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.MonInterApplication.PhilologyRepositoryImp
 import com.intermarche.moninter.app.Vendors.AB_Tasty
 import com.intermarche.moninter.app.Vendors.Capital_Data
 import com.intermarche.moninter.app.Vendors.Content_Square
@@ -52,6 +53,7 @@ import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import com.jcminarro.philology.*
@@ -124,12 +126,23 @@ class MonInterApplication : BuildTypeApplication() {
 
     }
 
+
     object PhilologyRepositoryImp : PhilologyRepository {
 
         override fun getText(key: String): CharSequence? {
-            if (key == "config_inputEventCompatProcessorOverrideClassName") return null // fix for Android 10
+            if (getResId(key) == -1) return null
             val remoteWording = WordingServiceImp.getStringByName(key)
             return if (remoteWording.isEmpty()) null else remoteWording
+        }
+
+        private fun getResId(key: String): Int {
+            return try {
+                val idField = R.string::class.java.getDeclaredField(key);
+                idField.getInt(idField);
+            } catch (e: java.lang.Exception) {
+                e.printStackTrace();
+                -1;
+            }
         }
     }
 
@@ -281,12 +294,16 @@ class MonInterApplication : BuildTypeApplication() {
     inner class AppInitializer {
         @Inject
         lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
+
         @Inject
         lateinit var tagManager: TagManager
+
         @Inject
         lateinit var tagTasks: TagTasks
+
         @Inject
         lateinit var cartSyncer: ShoppingCartSyncer
+
         @Inject
         @JvmField
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
@@ -367,7 +384,7 @@ class MonInterApplication : BuildTypeApplication() {
         ViewTarget.setTagId(R.id.glide_tag)
     }
 
-    fun getRunningActivitiesNumber() : Int {
+    fun getRunningActivitiesNumber(): Int {
         return lifecycleInterceptor.runningActivities
     }
 
@@ -384,24 +401,25 @@ class MonInterApplication : BuildTypeApplication() {
 private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
 
     private var isAdjustCyclesEnabled = false
-    var runningActivities : Int = 0
+    var runningActivities: Int = 0
 
-    fun addAdjustCycles(){
+    fun addAdjustCycles() {
         isAdjustCyclesEnabled = true
     }
 
-    override fun onActivityStarted(p0: Activity?) {}
+    override fun onActivityStarted(activity: Activity?) {
+    }
 
     override fun onActivityDestroyed(p0: Activity?) {
-        runningActivities --
+        runningActivities--
     }
 
     override fun onActivitySaveInstanceState(p0: Activity?, p1: Bundle?) {}
 
     override fun onActivityStopped(p0: Activity?) {}
 
-    override fun onActivityCreated(p0: Activity?, p1: Bundle?) {
-        runningActivities ++
+    override fun onActivityCreated(activity: Activity?, p1: Bundle?) {
+        runningActivities++
     }
 
     override fun onActivityResumed(activity: Activity) {

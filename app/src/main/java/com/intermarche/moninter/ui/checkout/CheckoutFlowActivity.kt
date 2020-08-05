@@ -17,7 +17,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
 
-abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true, val sendEcomCheckoutProgress: Boolean = true) : PagerViewBaseActivity(layoutId) {
+abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true, val sendEcomCheckoutProgress: Boolean = true, needReWording: Boolean = true) : PagerViewBaseActivity(layoutId, needReWording) {
 
     abstract var viewModel: CheckoutViewModel
 

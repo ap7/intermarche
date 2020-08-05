@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout.payment
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -29,7 +30,7 @@ import com.intermarche.moninter.utils.toJavaArrayList
 import javax.inject.Inject
 
 
-class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity) {
+class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity,needReWording = false) {
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = null
@@ -52,6 +53,9 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+    }
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
 

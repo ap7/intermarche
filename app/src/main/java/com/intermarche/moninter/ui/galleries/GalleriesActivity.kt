@@ -80,5 +80,5 @@ class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activi
 
     }
 
-    override fun onSupportNavigateUp() = finish().let { true }
+    override fun onSupportNavigateUp() = handleBack().let { true }
 }

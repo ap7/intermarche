@@ -4,9 +4,10 @@ import android.os.Bundle
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 
-abstract class PagerViewBaseActivity(layoutId: Int = 0) : BaseActivity(layoutId) {
+abstract class PagerViewBaseActivity(layoutId: Int = 0, needReWording: Boolean = true) : BaseActivity(layoutId, needReWording) {
     var pagerView: ViewPager? = null
     abstract var id: Int?
+
     //Add class name in the list when there is no pager view in the activity.
     abstract var screenNamesList: List<String>?
 
@@ -33,6 +34,6 @@ abstract class PagerViewBaseActivity(layoutId: Int = 0) : BaseActivity(layoutId)
 
     override fun sendScreenTag() {
         val name = screenNamesList?.let { it[currentPagerItemPosition] }
-        name?.let { tagManager.tagScreenView(this,it) }
+        name?.let { tagManager.tagScreenView(this, it) }
     }
 }

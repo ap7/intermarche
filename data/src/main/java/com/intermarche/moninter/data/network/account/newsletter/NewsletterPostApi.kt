@@ -7,6 +7,6 @@ import retrofit2.http.Path
 
 interface NewsletterPostApi {
 
-    @POST("compte/{accountId}/newsletters")
+    @POST("{accountId}/newsletters")
     fun updateNewsletterOptions(@Path("accountId") accountId: String, @Body options: NewsletterOptionsJson): Completable
 }

@@ -60,7 +60,7 @@ import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
 
-abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
+abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Boolean = true) : BuildTypeActivity() {
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
@@ -94,7 +94,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     open fun shouldLockOrientation(): Boolean = true
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(ViewPumpContextWrapper.wrap(Philology.wrap(newBase)))
+        super.attachBaseContext(if (needReWording) ViewPumpContextWrapper.wrap(Philology.wrap(newBase)) else newBase)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -106,6 +106,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
             shouldShowDidomi = false
         }
     }
+
 
     fun showLoyaltyCardCanceled() {
         tagManager.sendAlertTag(TagManager.ALERT_CARD_CANCELED)

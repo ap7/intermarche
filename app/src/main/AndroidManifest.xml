@@ -22,6 +22,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:replace="android:label">
+
 		<activity
 			android:name=".ui.notification.NotificationCenterActivity"
             android:parentActivityName=".ui.account.management.AccountActivity"
@@ -396,6 +397,8 @@
             android:label="@string/delivery_service_provider_title" />
 
         <activity android:name=".system.ShortcutInterceptorActivity"/>
+
+        <meta-data android:name="com.contentsquare.android.clientmode" android:value="${snapShotContentSquare}"/>
 
     </application>
 

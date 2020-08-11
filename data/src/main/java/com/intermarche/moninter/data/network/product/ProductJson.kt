@@ -52,7 +52,9 @@ data class ProductJson(
         @SerializedName("typeLot") val typeLot: LotType? = null,
         @SerializedName("idLot") val idLot: Int? = null,
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
-        @SerializedName("score") val productScoreInitJson: ProductScoreInitJson? = null) : Parcelable {
+        @SerializedName("score") val productScoreInitJson: ProductScoreInitJson? = null,
+        @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
+        @SerializedName("poidsUnite") val weightUnit: Int? = null) : Parcelable {
 
     @Parcelize
     data class ProductTypeJson(val code: String, val value: String) : Parcelable

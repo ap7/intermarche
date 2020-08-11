@@ -40,6 +40,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TOO_GO
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TWO_BENEFIT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.UNAVAILABLE_SLOT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.UNIVERSES_IMAGES_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.WEIGHT_UNITS_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.ZOOM_IMAGE_PRODUCT_FEATURE_ID
 
 object LocalFeatureFlipping : FeatureFlipping {
@@ -89,7 +90,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     override fun updateFeature(featureId: String, isEnabled: Boolean) = sharedPreferences.edit().putBoolean(featureId, isEnabled).apply()
 
     override fun isFeatureActivated(featureId: String): Boolean = sharedPreferences.getBoolean(featureId, appFeatures.firstOrNull { it.featureId == featureId }?.isEnabled
-            ?: if (!isTesting) getDefaultFeatureValue(featureId)?:false else false)
+            ?: if (!isTesting) getDefaultFeatureValue(featureId) ?: false else false)
 
     fun isMarketPlaceEnabled() = isFeatureActivated(MARKET_PLACE_FEATURE_ID)
     fun isFidOrderDateEnabled() = isFeatureActivated(FID_ORDER_DATE_FEATURE_ID)
@@ -119,13 +120,14 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isUniversesImagesEnabled() = isFeatureActivated(UNIVERSES_IMAGES_FEATURE_ID)
     fun isNetworkErrorCodeDisplayEnabled() = isFeatureActivated(NETWORK_ERROR_CODE_DISPLAY)
     fun isHelpCenterV2Enabled() = isFeatureActivated(HELP_CENTER_V_2_FEATURE_ID)
-    fun isLadEnabled()= isFeatureActivated(LAD_FEATURE_ID)
-    fun isDisplayWordingIdEnabled()= isFeatureActivated(DISPLAY_WORDING_FEATURE_ID)
-    fun isNomadismEnabled()= isFeatureActivated(NOMADISM_ID)
+    fun isLadEnabled() = isFeatureActivated(LAD_FEATURE_ID)
+    fun isDisplayWordingIdEnabled() = isFeatureActivated(DISPLAY_WORDING_FEATURE_ID)
+    fun isNomadismEnabled() = isFeatureActivated(NOMADISM_ID)
     fun isFeatureLotPicnicEnabled() = isFeatureActivated(LOT_PICNIC_FEATURE_ID)
-    fun isFeaturePDVMessageEnabled ()= isFeatureActivated(PDV_MESSAGE_FEATURE_ID)
-    fun isScoreInitEnabled()= isFeatureActivated(SCORE_INIT_ID)
-    fun isConsentManagementEnabled()= isFeatureActivated(CONSENT_MANAGEMENT_ID)
+    fun isFeaturePDVMessageEnabled() = isFeatureActivated(PDV_MESSAGE_FEATURE_ID)
+    fun isScoreInitEnabled() = isFeatureActivated(SCORE_INIT_ID)
+    fun isConsentManagementEnabled() = isFeatureActivated(CONSENT_MANAGEMENT_ID)
+    fun isWeightUnitsEnabled() = isFeatureActivated(WEIGHT_UNITS_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

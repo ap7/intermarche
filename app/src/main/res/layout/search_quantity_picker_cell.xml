@@ -3,7 +3,7 @@
                                                    xmlns:app="http://schemas.android.com/apk/res-auto"
                                                    xmlns:tools="http://schemas.android.com/tools"
                                                    android:layout_width="match_parent"
-                                                   android:layout_height="@dimen/value_40dp"
+                                                   android:layout_height="@dimen/value_48dp"
                                                    android:layout_marginEnd="@dimen/value_8dp"
                                                    android:layout_marginStart="@dimen/value_8dp"
                                                    android:foreground="?attr/selectableItemBackground"

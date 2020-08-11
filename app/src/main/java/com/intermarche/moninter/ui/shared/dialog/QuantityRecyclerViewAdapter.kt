@@ -48,11 +48,13 @@ class QuantityRecyclerViewAdapter(private val context: Context,
                     if (selectedQuantityIncrementCount != item.units) {
                         itemView.isSelected = false
                         setTextColor(context.getColorCompat(R.color.text_normal))
-                        typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL) ?: typeface
+                        typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL)
+                                ?: typeface
                     } else {
                         itemView.isSelected = true
                         setTextColor(context.getColorCompat(R.color.intermarche_basket_red))
-                        typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD) ?: typeface
+                        typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD)
+                                ?: typeface
                     }
                 }
                 discountView.apply {
@@ -70,7 +72,8 @@ class QuantityRecyclerViewAdapter(private val context: Context,
                 itemView.isEnabled = false
                 unitView.apply {
                     wording = items[position].label
-                    typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD) ?: typeface
+                    typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD)
+                            ?: typeface
                 }
                 discountView.hide()
                 view.setOnClickListener(null)
@@ -106,7 +109,7 @@ class QuantityRecyclerViewAdapter(private val context: Context,
     fun onRestoreInstanceState(state: List<Item>) = setData(state)
 
     class CellViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
-        val unitView: TextView = view.findViewById<TextView>(R.id.search_quantity_picker_unit)
+        val unitView: TextView = view.findViewById(R.id.search_quantity_picker_unit)
         val discountView: TextView = view.findViewById(R.id.search_quantity_picker_discount)
 
         var item: Item? = null

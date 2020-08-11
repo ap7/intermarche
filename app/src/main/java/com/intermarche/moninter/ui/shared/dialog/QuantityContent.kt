@@ -8,6 +8,8 @@ import android.util.SparseArray
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.formatQuantity
+import com.intermarche.moninter.core.formatQuantityWithUnitWeight
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isWeightUnitsEnabled
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.Product
@@ -40,7 +42,7 @@ class QuantityContent(context: Context) {
     }
 
     fun getItems(product: Product, locale: Locale = Locale.getDefault(), isProductReplace: Boolean = false, offerId: String?): List<Item> {
-        val (max, footer) = computeMaxItemsAndFooterIfNecessary(getUpperLimitType(product, offerId), product,offerId)
+        val (max, footer) = computeMaxItemsAndFooterIfNecessary(getUpperLimitType(product, offerId), product, offerId)
         return populateItems(product, max, locale, isProductReplace).apply { footer?.let { add(it) } }.toList()
     }
 
@@ -54,13 +56,13 @@ class QuantityContent(context: Context) {
         return (product.firstQuantityIncrement..product.getQuantity(max) step product.quantityIncrement).mapIndexedTo(items) { i, quantity ->
             val index = i + 1
             Item(index,
-                 product.formatQuantity(quantity, locale),
+                 if (isWeightUnitsEnabled()) product.formatQuantityWithUnitWeight(quantity, locale) else product.formatQuantity(quantity, locale),
                  benefitLabels[index])
         }
     }
 
     private fun computeMaxItemsAndFooterIfNecessary(upperLimitType: UpperLimitType,
-                                                    product: Product,offerId: String?): Pair<Int, Item?> = when (upperLimitType) {
+                                                    product: Product, offerId: String?): Pair<Int, Item?> = when (upperLimitType) {
         UpperLimitType.STOCK -> {
             with(getProductStock(product, offerId)) {
                 Pair(this,

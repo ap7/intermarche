@@ -81,7 +81,9 @@ data class ProductIngredientsJson(@SerializedName("fabricant") val producer: Str
 
 
 data class ProductGlobalJson(@SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double?,
-                             @SerializedName("imageMarque") val imageMarque: String?)
+                             @SerializedName("imageMarque") val imageMarque: String?,
+                             @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
+                             @SerializedName("poidsUnite") val weightUnit: Int? = null)
 
 data class ProductDetailsExtensionJson(@SerializedName("informations") val informations: ProductInformationsJson?,
                                        @SerializedName("nutrition") val nutrition: ProductNutritionJson?,
@@ -167,6 +169,8 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             weightVolume = weightVolume,
             marketPlace = marketPlace,
             catalog = marketPlace?.let { MKP } ?: PDV,
-            lotListProductsJson = lotListProductsJson
+            lotListProductsJson = lotListProductsJson,
+            weightUnit = categories?.global?.weightUnit,
+            libelleGrammage = categories?.global?.libelleGrammage
     )
 }

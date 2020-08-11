@@ -44,7 +44,9 @@ data class Product(
         val lotItemQuantity: Int? = null,
         val lotId: Int? = null,
         val productsLotList: List<Product>? = emptyList(),
-        val productScoreInit: ProductScoreInit? = null) : Parcelable {
+        val productScoreInit: ProductScoreInit? = null,
+        val libelleGrammage: String? = null,
+        val weightUnit: Int? = null) : Parcelable {
 
     enum class LotType {
         PICNIC,

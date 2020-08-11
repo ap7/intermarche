@@ -30,6 +30,7 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
+import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.utils.inflate
 import timber.log.Timber
 import kotlin.math.sqrt
@@ -113,6 +114,14 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 LocalFeatureFlipping.resetFeatureFlippingSharedPref()
                 debugNavigationView.menu.removeGroup(R.id.features_flipping_group)
                 initializeFeatureToggleSection(debugContainerView)
+                true
+            }
+            this.isVisible = BuildConfig.BUILD_TYPE != "rc"
+        }
+        val resetHighlightButton = debugNavigationView.menu.findItem(R.id.reset_highlight)
+        resetHighlightButton.apply {
+            setOnMenuItemClickListener {
+                TapTargetUtils.resetHighlight()
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE != "rc"

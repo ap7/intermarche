@@ -1,0 +1,54 @@
+package com.intermarche.moninter.ui.product
+
+import android.graphics.Color
+import androidx.databinding.ObservableArrayList
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import io.reactivex.Observable
+import io.reactivex.disposables.CompositeDisposable
+
+class ScoreInnitExplanationViewModelFactory(private val scoreLevelsRepository: ScoreLevelsRepository) {
+    fun supply() = ScoreInnitExplanationViewModel(scoreLevelsRepository)
+}
+
+class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLevelsRepository) : ViewModel() {
+    val levels: ObservableArrayList<ScoreInnitExplanationLevelViewModel> = ObservableArrayList()
+    val compositeDisposable = CompositeDisposable()
+    val closeDialogClicked = MutableLiveData<Boolean>()
+
+    init {
+        compositeDisposable.add(scoreLevelsRepository.getScoreLevels()
+                                        .flatMapObservable {
+                                            Observable.fromIterable(it.reversed())
+                                        }
+                                        .filter {
+                                            it.color != null && it.max != null && it.min != null && it.labelHeader != null
+                                        }
+                                        .map {
+                                            ScoreInnitExplanationLevelViewModel(it.min.toString(), it.max.toString(), color = Color.parseColor(it.color), label = it.labelHeader
+                                                    ?: "")
+                                        }
+                                        .doOnSubscribe { levels.clear() }
+                                        .subscribe({
+                                                       levels.add(it)
+                                                   }, {
+
+                                                   }))
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposable.clear()
+    }
+
+    fun onCloseDialogClicked() {
+        closeDialogClicked.value = true
+    }
+}
+
+class ScoreInnitExplanationLevelViewModel(val min: String, val max: String, val label: String, val color: Int, override val layout: Int = R.layout.score_level_explanation_item,
+                                          override val variable: Int = BR.model) : AutobindedViewModel

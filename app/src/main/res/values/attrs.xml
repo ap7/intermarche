@@ -54,7 +54,7 @@
         <attr name="eventLabel" format="string" />
         <attr name="eventName" format="string" />
     </declare-styleable>
-    <declare-styleable name="InitGaugeView">
+    <declare-styleable name="InnitGaugeView">
         <attr name="score" format="float" />
     </declare-styleable>
 

@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.utils.databinding
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
-import android.os.Build
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.text.SpannableStringBuilder
@@ -12,7 +11,6 @@ import android.text.style.ImageSpan
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
-import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
@@ -21,7 +19,6 @@ import androidx.databinding.BindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.product.details.ProductScoreInit
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.containsHtml

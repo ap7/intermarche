@@ -20,9 +20,10 @@
 
     <style name="AppTheme.TextAppearance.score">
         <item name="android:fontFamily">@font/opensans_bold</item>
-         <item name="android:textSize">18sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
     </style>
+
     <style name="AppTheme.TextAppearance.scoreMax">
         <item name="textColor">@color/score_max_text</item>
     </style>
@@ -108,7 +109,7 @@
         <item name="autoSizeTextType">uniform</item>
         <item name="autoSizeMinTextSize">10sp</item>
         <item name="autoSizeMaxTextSize">13sp</item>
-     </style>
+    </style>
 
     <style name="AppTheme.TextAppearence.splash.version" parent="AppTheme">
         <item name="android:textColor">@color/black</item>
@@ -122,7 +123,7 @@
         <item name="android:layout_height">@dimen/value_40dp</item>
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:background">@drawable/bg_greyed_quantity_cart</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.CollectorIcon" parent="AppTheme">
@@ -137,7 +138,7 @@
     <style name="AppTheme.TextAppearence.ProductCell.CollectorPointNbr" parent="AppTheme">
         <item name="android:textColor">@android:color/black</item>
         <item name="android:fontFamily">@font/intermarche</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textSize">18sp</item>
         <item name="android:layout_marginRight">@dimen/value_4dp</item>
         <item name="android:gravity">center</item>
@@ -146,7 +147,7 @@
     <style name="AppTheme.TextAppearence.ProductCell.CollectorLabel" parent="AppTheme">
         <item name="android:textColor">@android:color/black</item>
         <item name="android:fontFamily">@font/intermarche</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textSize">9sp</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:gravity">center</item>
@@ -216,7 +217,7 @@
         <item name="android:textSize">12sp</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:fontFamily">@font/opensans</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/text_normal_shade</item>
     </style>
 
@@ -245,22 +246,23 @@
         <item name="android:textSize">14sp</item>
     </style>
 
-	<style name="AppTheme.TextAppearance.OpeningDay.Bold" parent="AppTheme.TextAppearance.OpeningDay">
-		<item name="android:fontFamily">@font/opensans</item>
-		<item name="android:textStyle">bold</item>
-	</style>
+    <style name="AppTheme.TextAppearance.OpeningDay.Bold"
+        parent="AppTheme.TextAppearance.OpeningDay">
+        <item name="android:fontFamily">@font/opensans</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 
-	<style name="AppTheme.TextAppearance.OpeningDayExceptionalLabel">
-		<item name="android:fontFamily">sans-serif</item>
-		<item name="android:textStyle">italic</item>
-		<item name="android:textSize">13sp</item>
-	</style>
+    <style name="AppTheme.TextAppearance.OpeningDayExceptionalLabel">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">italic</item>
+        <item name="android:textSize">13sp</item>
+    </style>
 
-	<style name="AppTheme.TextAppearance.ExceptionalDate">
-		<item name="android:fontFamily">@font/opensans</item>
-		<item name="android:textStyle">bold</item>
-		<item name="android:textSize">14sp</item>
-	</style>
+    <style name="AppTheme.TextAppearance.ExceptionalDate">
+        <item name="android:fontFamily">@font/opensans</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+    </style>
 
     <style name="AppTheme.TextAppearance.productDetailsSectionsHeader"
         parent="AppTheme.TextAppearance.Title.H3.Bold">
@@ -273,7 +275,7 @@
     <style name="AppTheme.TextAppearance.productDetailsNutriscoreTabTextStyle">
         <item name="android:textSize">10sp</item>
         <item name="android:fontFamily">@font/intermarche</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:gravity">center</item>
     </style>
 
@@ -306,12 +308,13 @@
 
     <style name="AppTheme.Button.Borderless.Toggler">
         <item name="android:fontFamily">@font/opensans</item>
-		<item name="android:textStyle">normal</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:textColor">@color/black</item>
         <item name="android:drawablePadding">@dimen/value_16dp</item>
         <item name="android:textSize">13sp</item>
     </style>
+
     <style name="AppTheme.Button.Borderless.Toggler.bold">
         <item name="android:fontFamily">@font/opensans_bold</item>
 
@@ -556,7 +559,7 @@
     <style name="AppTheme.TextAppearance.VoucherProgress">
         <item name="android:textColor">@color/benefit_voucher</item>
         <item name="android:fontFamily">@font/opensans</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textSize">12sp</item>
     </style>
 
@@ -601,7 +604,7 @@
         <item name="android:textAllCaps">true</item>
         <item name="android:textColor">@color/black</item>
         <item name="android:fontFamily">@font/intermarche</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textSize">16sp</item>
     </style>
 
@@ -783,7 +786,7 @@
         <item name="android:layout_marginEnd">@dimen/value_2dp</item>
         <item name="android:layout_marginStart">@dimen/value_2dp</item>
         <item name="android:fontFamily">@font/intermarche</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:gravity">center</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">13sp</item>
@@ -855,7 +858,7 @@
         <item name="android:textColor">@color/black</item>
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">@font/opensans</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:layout_marginTop">@dimen/value_20</item>
         <item name="android:layout_marginStart">@dimen/value_20</item>
     </style>
@@ -891,7 +894,7 @@
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">@font/opensans</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:layout_marginStart">@dimen/value_16dp</item>
         <item name="android:layout_marginEnd">@dimen/value_16dp</item>
         <item name="android:layout_centerVertical">true</item>
@@ -905,7 +908,7 @@
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">20sp</item>
         <item name="android:fontFamily">@font/intermarche</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:layout_marginStart">@dimen/value_12dp</item>
         <item name="android:layout_marginEnd">@dimen/value_16dp</item>
         <item name="android:layout_centerVertical">true</item>
@@ -915,22 +918,22 @@
     <style name="AppTheme.TextAppearance.redBold">
         <item name="android:textColor">@color/intermarche_red</item>
         <item name="android:fontFamily">@font/opensans</item>
-		<item name="android:textStyle">bold</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
-	<style name="butterfly_button_style">
-		<item name="android:layout_width">0dp</item>
-		<item name="android:layout_height">0dp</item>
-		<item name="android:background">@color/white</item>
-		<item name="android:radius">3dp</item>
-		<item name="android:ellipsize">end</item>
-		<item name="android:gravity">center</item>
-		<item name="android:fontFamily">@font/opensans</item>
-		<item name="android:textStyle">bold</item>
-		<item name="android:textSize">13sp</item>
-		<item name="android:maxLines">1</item>
-		<item name="android:textColor">@color/black</item>
-	</style>
+    <style name="butterfly_button_style">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:background">@color/white</item>
+        <item name="android:radius">3dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/opensans</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
 
     <style name="AppTheme.TextAppearance.NotificatonIconStyle">
         <item name="android:textSize">8sp</item>

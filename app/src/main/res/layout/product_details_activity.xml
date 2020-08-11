@@ -94,8 +94,8 @@
 
                 </LinearLayout>
 
-                <include layout="@layout/product_score_init_section"
-                    bind:model="@{model.scoreInitViewModel.value}"/>
+                <include layout="@layout/product_score_innit_section"
+                    bind:model="@{model.scoreInnitViewModel.value}"/>
 
                 <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                     visible="@{model.hasBenefit}"

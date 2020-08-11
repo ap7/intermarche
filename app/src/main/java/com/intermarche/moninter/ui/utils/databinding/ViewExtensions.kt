@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.view.View.OnLayoutChangeListener
 import android.widget.LinearLayout
@@ -13,6 +14,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.deepEnable
 import timber.log.Timber
 
@@ -110,4 +112,12 @@ private class BackgroundTarget(private val view: View) : SimpleTarget<Drawable>(
 @BindingAdapter("html_spanned_text")
 fun setHtmlSpannedText(textView: TextView, htmlSpannedText : String){
     textView.wording = htmlSpannedText.toHtmlSpanned()
+}
+
+@BindingAdapter("stroke")
+fun setStroke(view: View,color: Int?){
+    if (color!=null){
+        (view.background as? GradientDrawable)?.setStroke(view.context?.convertDpToPixel(1)
+                                                                  ?: 1, color)
+    }
 }

@@ -148,6 +148,7 @@ import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
+import com.intermarche.moninter.ui.product.ScoreInnitExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
@@ -650,8 +651,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession,scoreLevelsRepository: ScoreLevelsRepository): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession,scoreLevelsRepository = scoreLevelsRepository)
+    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession, scoreLevelsRepository: ScoreLevelsRepository): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession, scoreLevelsRepository = scoreLevelsRepository)
     }
 
     @Provides
@@ -863,4 +864,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideAccountSavContactDetailsViewModelFactory(savRepository: SavRepository, localStoreRepository: UserLocalStoreRepository, googlePlaceSearch: GooglePlaceSearch, locationSource: LocationSource): AccountContactFormDetailsViewModelFactory = AccountContactFormDetailsViewModelFactory(savRepository, localStoreRepository, googlePlaceSearch, locationSource)
+
+    @Provides
+    fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): ScoreInnitExplanationViewModelFactory = ScoreInnitExplanationViewModelFactory(scoreLevelsRepository)
 }

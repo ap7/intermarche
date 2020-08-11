@@ -1,0 +1,122 @@
+package com.intermarche.moninter.ui.product
+
+import android.annotation.SuppressLint
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.view.View
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.databinding.BindingAdapter
+import androidx.databinding.ObservableField
+import com.bumptech.glide.Glide
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.ui.product.ScoreInnitViewModel.Companion.scoreInnitCDNUrl
+import com.intermarche.moninter.ui.utils.databinding.setStroke
+import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.go
+import timber.log.Timber
+
+
+class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val explanationClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository) {
+    companion object {
+        const val scoreInnitCDNUrl: String = "https://cdn.intermarche.com/pastilles"
+    }
+
+    val isExpanded: ObservableField<Boolean> = ObservableField(true)
+    val score: Float = productScoreInnit.score / 100
+    val scoreFormatted: ObservableField<String> = ObservableField(productScoreInnit.formattedScore())
+    val label: ObservableField<String> = ObservableField(productScoreInnit.scoreLevel?.labelHeader
+                                                                 ?: "")
+    val barsColors: ObservableField<IntArray> = ObservableField()
+    val indicatorColor: ObservableField<Int?> = ObservableField()
+
+
+    fun onScoreExplanationClicked() {
+        explanationClicked?.invoke()
+    }
+
+    var labelDescription: String
+
+    init {
+        setBarsColors()
+        labelDescription = productScoreInnit.scoreLevel?.labelDescription ?: ""
+    }
+
+    @SuppressLint("CheckResult")
+    fun setBarsColors() {
+        scoreLevelsRepository.getScoreLevels()
+                .map { list ->
+                    list.mapNotNull { it.color }
+                            .map { Color.parseColor(it) }
+                }
+                .map {
+                    it.toIntArray()
+                }
+                .subscribe({
+                               barsColors.set(it)
+                               indicatorColor.set(productScoreInnit.getScoreColor())
+                           }, {
+                               Timber.e(it.toString())
+                           })
+    }
+
+
+}
+
+fun ProductScoreInnit.formattedScore() = this.score.toInt().toString()
+
+@BindingAdapter("resolveSmileyInit")
+fun loadSmileyInit(view: ImageView, productScoreInnit: ProductScoreInnit?) {
+    productScoreInnit?.let {
+        Glide.with(view).load("$scoreInnitCDNUrl/${it.keyRating}.png").into(view)
+    }
+}
+
+@BindingAdapter("resolveInnitBackgroundColor")
+fun setInnitBackgroundColor(view: ImageView, productScoreInit: ProductScoreInnit?) {
+    val background = view.background
+    val color = productScoreInit?.getScoreColor()
+            ?: ContextCompat.getColor(view.context, R.color.grey_text)
+    if (background is GradientDrawable) {
+        background.setColor(color)
+    }
+}
+
+@BindingAdapter("resolveScoreTextColor")
+fun setScoreTextViewColor(textView: TextView, productScoreInnit: ProductScoreInnit?) {
+    val scoreColor = productScoreInnit?.getScoreColor()
+            ?: ContextCompat.getColor(textView.context, R.color.black)
+    textView.setTextColor(scoreColor)
+}
+
+@BindingAdapter("resolveScoreBorderColor")
+fun setScoreBorderColor(view: View, productScoreInnit: ProductScoreInnit?) {
+    productScoreInnit?.getScoreColor()
+            ?.let {
+                view.setBackgroundColor(it)
+            } ?: view.go()
+}
+
+@BindingAdapter("resolveScoreStrokeColor")
+fun setScoreStrokeColor(view: View, productScoreInnit: ProductScoreInnit?) {
+    productScoreInnit?.getScoreColor()?.let { color ->
+        setStroke(view, color)
+    }
+}
+
+@BindingAdapter("resolveScoreSolidColor")
+fun setScoreSolidColor(view: View, productScoreInnit: ProductScoreInnit?) {
+    productScoreInnit?.getScoreColor()?.let { color ->
+        (view.background as? GradientDrawable)?.setColor(color)
+    }
+}
+
+fun ProductScoreInnit?.getScoreColor(): Int? {
+    return this?.scoreLevel?.color?.let {
+        Color.parseColor(it)
+    }
+}
+

@@ -1,12 +1,10 @@
 package com.intermarche.moninter.domain.product.details
 
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.Optional
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
 import timber.log.Timber
@@ -27,9 +25,9 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                     it.get()
                 }
                 .flatMap { productDetails ->
-                    return@flatMap productDetails.productScoreInit?.let {
+                    return@flatMap productDetails.productScoreInnit?.let {
                         Single.zip<Optional<ScoreLevel>, ProductDetails, ProductDetails>(scoreLevelsRepository.getScoreLevelByKey(it.keyRating), Single.just(productDetails), BiFunction { scoreLevel, productDetailsLocal ->
-                            productDetailsLocal.productScoreInit?.scoreLevel=scoreLevel.value
+                            productDetailsLocal.productScoreInnit?.scoreLevel=scoreLevel.value
                             return@BiFunction productDetailsLocal
                         }).onErrorReturn { t ->
                             Timber.e(t.toString())

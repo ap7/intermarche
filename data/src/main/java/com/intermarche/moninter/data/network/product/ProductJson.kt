@@ -4,7 +4,7 @@ import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.data.network.product.details.FlashSaleJson
-import com.intermarche.moninter.data.network.product.details.ProductScoreInitJson
+import com.intermarche.moninter.data.network.product.details.ProductScoreInnitJson
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product.LotType
 
@@ -52,7 +52,7 @@ data class ProductJson(
         @SerializedName("typeLot") val typeLot: LotType? = null,
         @SerializedName("idLot") val idLot: Int? = null,
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
-        @SerializedName("score") val productScoreInitJson: ProductScoreInitJson? = null,
+        @SerializedName("score") val productScoreInnitJson: ProductScoreInnitJson? = null,
         @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
         @SerializedName("poidsUnite") val weightUnit: Int? = null) : Parcelable {
 

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.product.details
 
-import android.graphics.Color
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.ScoreLevel
@@ -22,9 +21,8 @@ import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductNutritionSection
 import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
 import com.intermarche.moninter.domain.product.details.ProductOrigin
-import com.intermarche.moninter.domain.product.details.ProductScoreInit
+import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.utils.nullIfEmpty
-import java.lang.Exception
 
 // N.B. Tested in NetworkProductsDetailsRepository
 
@@ -49,7 +47,7 @@ fun ProductDetailsJson.toDomain() =
                 ),
                 nutritionFacts = categories?.nutritionFacts?.toDomain(),
                 productHeterogeneous = productsHeterogeneous?.map { it.toProduct() } ?: emptyList(),
-                productScoreInit = if (LocalFeatureFlipping.isScoreInitEnabled()) productScoreInitDefaultJson.toDomain() else null
+                productScoreInnit = if (LocalFeatureFlipping.isScoreInitEnabled()) productScoreInnitDefaultJson.toDomain() else null
         )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
@@ -136,12 +134,12 @@ private fun String.toIdType() = when (this) {
     else -> throw IllegalArgumentException("Product type code not known $this")
 }
 
-fun ProductScoreInitJson?.toDomain(scoreLevel:ScoreLevel?=null): ProductScoreInit? {
+fun ProductScoreInnitJson?.toDomain(scoreLevel:ScoreLevel?=null): ProductScoreInnit? {
     return if (!LocalFeatureFlipping.isScoreInitEnabled()) null
     else
         this?.default?.let { score ->
-            this.scoreInitRatingJson?.key?.let { key ->
-                ProductScoreInit(score = score, keyRating = key,scoreLevel = scoreLevel)
+            this.scoreInnitRatingJson?.key?.let { key ->
+                ProductScoreInnit(score = score, keyRating = key, scoreLevel = scoreLevel)
             }
         }
 }

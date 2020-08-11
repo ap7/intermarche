@@ -70,6 +70,7 @@ import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsImageFragment
 import com.intermarche.moninter.ui.product.details.ProductImageZoomActivity
@@ -210,4 +211,5 @@ interface AppComponent {
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
     fun inject(queueActivity: QueueActivity)
+    fun inject(scoreInnitExplanationDialogFragment: ScoreInnitExplanationDialogFragment)
 }

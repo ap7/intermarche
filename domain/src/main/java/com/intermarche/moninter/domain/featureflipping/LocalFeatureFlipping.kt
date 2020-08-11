@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DATA_D
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DIDOMI_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DISPLAY_WORDING_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.EXCEPTIONAL_DATES_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.FEATURE_DISCOVERY_SMART_CONSO
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.FID_ORDER_DATE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.GOOD_DEAL_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.HELP_CENTER_V_2_FEATURE_ID
@@ -128,6 +129,8 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isScoreInitEnabled() = isFeatureActivated(SCORE_INIT_ID)
     fun isConsentManagementEnabled() = isFeatureActivated(CONSENT_MANAGEMENT_ID)
     fun isWeightUnitsEnabled() = isFeatureActivated(WEIGHT_UNITS_ID)
+    fun isFeatureDiscoverySmartConso() = isFeatureActivated(FEATURE_DISCOVERY_SMART_CONSO)
+
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

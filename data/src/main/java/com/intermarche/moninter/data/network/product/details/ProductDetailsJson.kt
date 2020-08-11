@@ -49,7 +49,7 @@ data class ProductDetailsJson(
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
-        @SerializedName("score") val productScoreInitDefaultJson: ProductScoreInitJson? = null)
+        @SerializedName("score") val productScoreInnitDefaultJson: ProductScoreInnitJson? = null)
 
 data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Double?,
                                      @SerializedName("valEnergieKj") val energyKJ: Double?,
@@ -127,13 +127,13 @@ data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
                              @SerializedName("origine") val origin: String?)
 
 @Parcelize
-data class ProductScoreInitJson(@SerializedName("fit") val fit: Float?,
-                                @SerializedName("rating") val scoreInitRatingJson: ScoreInitRatingJson?,
-                                @SerializedName("default") val default: Float?) : Parcelable
+data class ProductScoreInnitJson(@SerializedName("fit") val fit: Float?,
+                                 @SerializedName("rating") val scoreInnitRatingJson: ScoreInnitRatingJson?,
+                                 @SerializedName("default") val default: Float?) : Parcelable
 
 @Parcelize
-data class ScoreInitRatingJson(@SerializedName("key") val key: String?,
-                               @SerializedName("display") val display: String?) : Parcelable
+data class ScoreInnitRatingJson(@SerializedName("key") val key: String?,
+                                @SerializedName("display") val display: String?) : Parcelable
 
 fun ProductDetailsJson.toProductJson(): ProductJson {
     return ProductJson(

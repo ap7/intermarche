@@ -313,81 +313,63 @@
             android:layout_width="4dp"
             android:layout_height="0dp"
             bind:layout_constraintBottom_toBottomOf="parent"
-            bind:layout_constraintTop_toTopOf="parent" />
+            bind:layout_constraintTop_toTopOf="@id/score_container" />
 
         <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/score_container"
             visible="@{model.productScoreInit!=null}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_width="@dimen/value_80dp"
+            android:layout_height="21dp"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:background="@drawable/score_init_product_item_background"
             android:orientation="vertical"
-            bind:layout_constraintStart_toEndOf="@id/score_border">
+            bind:layout_constraintStart_toEndOf="@id/score_border"
+            bind:layout_constraintTop_toTopOf="parent">
 
 
-            <ImageView android:id="@+id/init_logo"
-                android:layout_width="@dimen/value_20"
-                android:layout_height="10dp"
-                android:rotation="90"
-                android:src="@drawable/ic_init"
+            <ImageView android:id="@+id/smiley_init"
+                resolveScoreBorderColor="@{model.productScoreInit}"
+                resolveScoreStrokeColor="@{model.productScoreInit}"
+                android:layout_width="30dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/value_1dp"
+                android:layout_marginTop="@dimen/value_1dp"
+                android:layout_marginBottom="@dimen/value_1dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_innit_rooted"
                 bind:layout_constraintBottom_toBottomOf="parent"
-                bind:layout_constraintStart_toEndOf="@id/score_text_container"
-                bind:layout_constraintTop_toTopOf="parent"
-                tools:visibility="visible" />
-
-
-            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/score_text_container"
-                visible="@{model.productScoreInit!=null}"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/rectangle_off_white_with_grey_stroke_and_rounded_buttom"
-                android:orientation="horizontal"
                 bind:layout_constraintStart_toStartOf="parent"
                 bind:layout_constraintTop_toTopOf="parent"
-                tools:visibility="visible">
+                tools:background="@color/green_dark_innit" />
 
-                <ImageView android:id="@+id/smiley_init"
-                    resolveSmileyInit="@{model.productScoreInit}"
-                    android:layout_width="28dp"
-                    android:layout_height="0dp"
-                    android:layout_marginStart="@dimen/value_1dp"
-                    android:layout_marginTop="@dimen/value_1dp"
-                    android:layout_marginBottom="@dimen/value_1dp"
-                    android:background="@drawable/rectangle_white_round_left"
-                    android:scaleType="centerInside"
-                    bind:layout_constraintBottom_toBottomOf="parent"
-                    bind:layout_constraintStart_toStartOf="parent"
-                    bind:layout_constraintTop_toTopOf="parent"
-                    tools:src="@drawable/ic_smiley_green_dark" />
+            <TextView android:id="@+id/score_text"
+                style="@style/AppTheme.TextAppearance.score"
+                resolveScoreTextColor="@{model.productScoreInit}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_4dp"
+                android:layout_marginBottom="@dimen/value_4dp"
+                android:paddingStart="@dimen/value_4dp"
+                android:text="@{model.scoreInitFormatted}"
+                bind:layout_constraintBottom_toBottomOf="parent"
+                bind:layout_constraintStart_toEndOf="@+id/smiley_init"
+                bind:layout_constraintTop_toTopOf="parent"
+                tools:text="81" />
 
-                <TextView android:id="@+id/score_text"
-                    style="@style/AppTheme.TextAppearance.score"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_4dp"
-                    android:layout_marginBottom="@dimen/value_4dp"
-                    android:paddingStart="@dimen/value_4dp"
-                    android:text="@{model.scoreInitFormatted}"
-                    android:textSize="14sp"
-                    bind:layout_constraintBottom_toBottomOf="parent"
-                    bind:layout_constraintStart_toEndOf="@+id/smiley_init"
-                    bind:layout_constraintTop_toTopOf="parent"
-                    tools:text="81" />
-
-                <TextView android:id="@+id/score_text_max"
-                    style="@style/AppTheme.TextAppearance.scoreMax"
-                    android:layout_width="29dp"
-                    android:layout_height="11dp"
-                    android:layout_marginBottom="2dp"
-                    android:paddingEnd="@dimen/value_8dp"
-                    android:text="/100"
-                    android:textSize="9sp"
-                    bind:layout_constraintBottom_toBottomOf="@+id/score_text"
-                    bind:layout_constraintStart_toEndOf="@+id/score_text" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
+            <TextView android:id="@+id/score_text_max"
+                style="@style/AppTheme.TextAppearance.scoreMax"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="2dp"
+                android:gravity="start"
+                android:paddingEnd="@dimen/value_8dp"
+                android:text="/100"
+                android:textSize="9sp"
+                bind:layout_constraintBottom_toBottomOf="@+id/score_text"
+                bind:layout_constraintEnd_toEndOf="parent"
+                bind:layout_constraintStart_toEndOf="@+id/score_text" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         <include android:id="@+id/search_result_cell_benefit"
             style="@style/AppTheme.Benefit"

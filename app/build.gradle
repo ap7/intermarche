@@ -333,6 +333,7 @@ dependencies {
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
     implementation "net.openid:appauth:$appauth_version"
     implementation "me.zhanghai.android.materialprogressbar:library:$materialprogressbar_version"
+    implementation "com.getkeepsafe.taptargetview:taptargetview:$taptargetview_version"
     implementation "com.pacioianu.david:ink-page-indicator:$inkpagerindicator_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
 

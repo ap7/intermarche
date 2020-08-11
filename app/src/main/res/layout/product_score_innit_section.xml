@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.product.ScoreInnitViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout visible="@{model!=null}"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/value_16dp"
+        tools:showIn="@layout/product_details_activity">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/score_header"
+            android:layout_width="0dp"
+            android:layout_height="43dp"
+            android:background="@{model.isExpanded ? @drawable/score_container_header_expanded:@drawable/rectangle_with_white_background_grey_stroke }"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:background="@drawable/score_container_header_expanded">
+
+            <ImageView android:id="@+id/init_color"
+                resolveScoreSolidColor="@{model.productScoreInnit}"
+                android:layout_width="42dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/value_1dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="@dimen/value_1dp"
+                android:background="@drawable/innit_logo_container_background"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_innit_rooted"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <LinearLayout android:id="@+id/score_text_container"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/value_1dp"
+                android:layout_marginBottom="@dimen/value_1dp"
+                android:background="@color/score_innit_text_background"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/value_8dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/init_color"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView android:id="@+id/score_text"
+                    style="@style/AppTheme.TextAppearance.score"
+                    resolveScoreTextColor="@{model.productScoreInnit}"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginBottom="@dimen/value_2dp"
+                    android:text="@{model.scoreFormatted}"
+                    android:textSize="16sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="7" />
+
+                <TextView android:id="@+id/score_text_max"
+                    style="@style/AppTheme.TextAppearance.scoreMax"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="/100"
+                    android:textSize="9sp"
+                    app:layout_constraintBottom_toBottomOf="@id/score_text"
+                    app:layout_constraintStart_toEndOf="@id/score_text"
+                    tools:ignore="SmallSp" />
+            </LinearLayout>
+
+
+            <ImageView android:id="@+id/smilley"
+                resolveSmileyInit="@{model.productScoreInnit}"
+                android:layout_width="@dimen/value_16dp"
+                android:layout_height="@dimen/value_16dp"
+                android:layout_marginHorizontal="8dp"
+                app:layout_constraintBottom_toBottomOf="@id/score_text_container"
+                app:layout_constraintStart_toEndOf="@id/score_text_container"
+                app:layout_constraintTop_toTopOf="@id/score_text_container"
+                tools:src="@drawable/ic_store" />
+
+
+            <TextView android:id="@+id/score_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/value_8dp"
+                android:fontFamily="@font/opensans_bold"
+                android:text="@{model.label}"
+                android:textColor="@color/black_score"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/init"
+                app:layout_constraintStart_toEndOf="@+id/smilley"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Bon" />
+
+            <ImageView android:id="@+id/init"
+                android:layout_width="29dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="@dimen/value_8dp"
+                android:src="@drawable/ic_innit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout android:id="@+id/containerExpansion"
+            visible="@{model.isExpanded}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/score_detail_background"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/score_header">
+
+            <com.intermarche.moninter.ui.shared.views.InnitGaugeView android:id="@+id/score_view"
+                colors="@{model.barsColors}"
+                indicatorColor="@{model.indicatorColor}"
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:layout_marginHorizontal="@dimen/value_4dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:score="@{model.score}" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{()->model.onScoreExplanationClicked()}"
+                android:orientation="horizontal">
+
+                <View android:id="@+id/tapTargetText"
+                    android:layout_width="50dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintBottom_toBottomOf="@id/anchor_title"
+                    app:layout_constraintLeft_toLeftOf="@id/anchor_title"
+                    app:layout_constraintTop_toTopOf="@id/anchor_title" />
+
+                <TextView android:id="@+id/anchor_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/value_8dp"
+                    android:fontFamily="@font/opensans_bold"
+                    android:textColor="@color/black"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="@{@string/score_indication_bold(model.scoreFormatted)}" />
+
+                <ImageView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_8dp"
+                    android:src="@drawable/ic_question"
+                    app:layout_constraintBottom_toBottomOf="@id/anchor_title"
+                    app:layout_constraintLeft_toRightOf="@id/anchor_title"
+                    app:layout_constraintTop_toTopOf="@id/anchor_title" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        </LinearLayout>
+
+        <TextView android:id="@+id/text_innit_explanation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:fontFamily="@font/opensans"
+            android:onClick="@{()->model.onScoreExplanationClicked()}"
+            android:text="@string/score_highlight_explanation_title"
+            android:textColor="@color/red_init_explanation"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/containerExpansion" />
+
+        <ImageView android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/value_8dp"
+            android:onClick="@{()->model.onScoreExplanationClicked()}"
+            android:src="@drawable/ic_question"
+            app:layout_constraintBottom_toBottomOf="@id/text_innit_explanation"
+            app:layout_constraintLeft_toRightOf="@id/text_innit_explanation"
+            app:layout_constraintTop_toTopOf="@id/text_innit_explanation" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

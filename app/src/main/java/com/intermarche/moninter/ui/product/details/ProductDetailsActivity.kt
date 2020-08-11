@@ -5,8 +5,6 @@ import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.transition.Transition
-import android.transition.TransitionManager
 import android.view.MenuItem
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AlertDialog
@@ -14,12 +12,13 @@ import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
+import com.getkeepsafe.taptargetview.TapTargetView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isImageProductZoomEnabled
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isImageProductZoomEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -29,10 +28,8 @@ import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
+import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
+import com.intermarche.moninter.ui.product.details.OpenedFrom.*
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -41,16 +38,11 @@ import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.into
-import com.intermarche.moninter.utils.rootView
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
+import kotlinx.android.synthetic.main.product_score_innit_section.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 import timber.log.Timber
 import javax.inject.Inject
@@ -162,15 +154,35 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
 
-        viewModel.transitionObservable.observe(this, Observer {
-            if (it != null) {
-                TransitionManager.beginDelayedTransition(rootView)
+        viewModel.scoreInnitReceivedObservable.observe(this, Observer {
+            highLightInnitSmiley()
+        })
+
+        viewModel.scoreInnitExplanationClickedObservable.observe(this, Observer {
+            ScoreInnitExplanationDialogFragment().apply {
+                this.show(supportFragmentManager, "ScoreInitExplanationDialogFragment")
             }
         })
 
         pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, isImageProductZoomEnabled())
         viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
+    }
+
+    private fun highLightInnitSmiley() {
+        scroll_view.post {
+            scroll_view.scrollTo(0, score_header.bottom)
+            TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_1, smilley, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc, object : TapTargetView.Listener() {
+                override fun onTargetClick(view: TapTargetView?) {
+                    super.onTargetClick(view)
+                    highLightInnitScore()
+                }
+            })
+        }
+    }
+
+    private fun highLightInnitScore() {
+        TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_2, score_text, R.string.score_highlight_product_2_title, R.string.score_highlight_product_2_desc)
     }
 
     override fun handleBack(intent: Intent) {

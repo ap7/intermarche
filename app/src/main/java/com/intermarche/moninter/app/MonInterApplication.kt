@@ -53,6 +53,8 @@ import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.wording.WordingServiceImp
+import com.intermarche.moninter.utils.SHARED_PREFS_HIGHLIGHT
+import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
@@ -102,6 +104,7 @@ class MonInterApplication : BuildTypeApplication() {
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
         LocalFeatureFlipping.init(getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE))
+        TapTargetUtils.init(getSharedPreferences(SHARED_PREFS_HIGHLIGHT, Context.MODE_PRIVATE))
 
 
         try {

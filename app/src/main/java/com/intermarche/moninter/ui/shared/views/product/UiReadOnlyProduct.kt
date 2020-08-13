@@ -11,7 +11,6 @@ import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import java.util.Currency
 import java.util.Locale
-import com.intermarche.moninter.core.currency as defaultCurrency
 
 data class UiReadOnlyProduct(val imageUrl: String?,
                              val description: CharSequence,
@@ -21,7 +20,8 @@ data class UiReadOnlyProduct(val imageUrl: String?,
                              val product: Product?,
                              val locale: Locale,
                              val currency: Currency,
-                             val resources: AndroidResources) : MixedDelegate.Item {
+                             val resources: AndroidResources,
+                             val quantityIncrementCount: Int? = null) : MixedDelegate.Item {
     override val viewType = R.id.type_read_only_product_item
 
     val conditioning = product?.conditioning

@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.checkout.drive24.cumbersome
 
+import android.view.View
+import android.view.ViewGroup
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import android.view.View
-import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decorateLabel
@@ -88,5 +88,6 @@ fun ShoppingCart.Item.toReadOnlyProduct(locale: Locale = Locale.getDefault(), lo
                              quantityLabel = getQuantityLabel(locale),
                              locale = locale,
                              currency = localCurrency,
-                             resources = resources)
+                             resources = resources,
+                             quantityIncrementCount = quantityIncrementCount)
 }

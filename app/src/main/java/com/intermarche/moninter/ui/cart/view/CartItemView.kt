@@ -5,10 +5,13 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.getUnitsPerWeight
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isWeightUnitsEnabled
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.shared.views.ImageOption
@@ -52,6 +55,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
     private val productCommentPictoIcon = view.findViewById<ImageView>(R.id.product_comment_icon)
     private val marketPlaceSellerView = view.findViewById<TextView>(R.id.market_place_seller)
     private val marketPlaceDeliveryView = view.findViewById<TextView>(R.id.market_place_delivery)
+    private val unitsPerWeightView = view.findViewById<TextView>(R.id.cart_item_units_per_weight)
 
     override fun bindItem(item: UiCartItem) {
 
@@ -210,6 +214,17 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                 marketPlaceSellerView.show()
             } ?: run {
                 marketPlaceSellerView.hide()
+            }
+
+            unitsPerWeightView.apply {
+                val cartItem = item.cartItem
+                val unitsPerWeight = cartItem.product.getUnitsPerWeight(cartItem.product.getQuantity(cartItem.quantityIncrementCount))
+                if (isWeightUnitsEnabled()) {
+                    unitsPerWeight?.let {
+                        show()
+                        text = it
+                    } ?: go()
+                } else go()
             }
         }
     }

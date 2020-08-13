@@ -4,7 +4,10 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.getUnitsPerWeight
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
@@ -26,6 +29,7 @@ class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = fa
     private val totalInitialPriceView = view.findViewById<TextView>(R.id.order_product_total_initial_price)
     private val quantityView = view.findViewById<TextView>(R.id.order_product_quantity)
     private val pictogramView = view.findViewById<ImageView>(R.id.cart_item_product_quality_picto)
+    private val unitsPerWeightView = view.findViewById<TextView>(R.id.cart_item_units_per_weight)
 
     override fun bindItem(item: UiReadOnlyProduct) {
         item.apply {
@@ -65,6 +69,18 @@ class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = fa
                 } ?: go()
             }
 
+            unitsPerWeightView.apply {
+                if (LocalFeatureFlipping.isWeightUnitsEnabled()) {
+                    val product = item.product
+                    item.quantityIncrementCount?.let { quantity ->
+                        val unitsPerWeight = product?.getUnitsPerWeight(product.getQuantity(quantity))
+                        unitsPerWeight?.let {
+                            wording = it
+                            show()
+                        } ?: go()
+                    } ?: go()
+                } else go()
+            }
         }
     }
 }

@@ -72,6 +72,13 @@
         <item name="android:includeFontPadding">false</item>
     </style>
 
+    <style name="AppTheme.TextAppearence.ProductCell.UnitsPerWeight" parent="AppTheme">
+        <item name="android:textColor">@color/intermarche_basket_red</item>
+        <item name="android:fontFamily">@font/intermarche</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
     <style name="AppTheme.TextAppearence.ProductCell.Price.Accent">
         <item name="android:textColor">?colorAccent</item>
         <item name="android:textSize">24sp</item>

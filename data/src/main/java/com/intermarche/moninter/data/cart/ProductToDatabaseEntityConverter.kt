@@ -64,7 +64,9 @@ private fun ProductEntity.asDomain(isCurrentBenefitEnabled: Boolean = false) = P
         productOrigin = productOrigin,
         offers = offers,
         isMarketPlace = marketPlace != null,
-        marketPlace = marketPlace?.asDomaine()
+        marketPlace = marketPlace?.asDomaine(),
+        libelleGrammage = libelleGrammage,
+        weightUnit = weightUnit
 )
 
 private fun Product.asEntity() = ProductEntity(
@@ -97,8 +99,9 @@ private fun Product.asEntity() = ProductEntity(
         productOrigin = productOrigin,
         offers = offers,
         catalog = if (marketPlace != null) "MKP" else "PDV",
-        marketPlace = marketPlace?.asEntity()
-
+        marketPlace = marketPlace?.asEntity(),
+        libelleGrammage = libelleGrammage,
+        weightUnit = weightUnit
 )
 
 data class SimilarOfferEntity(val bestOffer: Boolean,
@@ -276,7 +279,9 @@ data class ProductEntity(
         @SerializedName("productOrigin") val productOrigin: String?,
         @SerializedName("offers") val offers: List<SimilarOffer>? = emptyList(),
         @SerializedName("catalog") val catalog: String,
-        @SerializedName("marketplace") val marketPlace: ProductMarketPlaceEntity?)
+        @SerializedName("marketplace") val marketPlace: ProductMarketPlaceEntity?,
+        @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
+        @SerializedName("poidsUnite") val weightUnit: Int? = null)
 
 data class CollectorEntity(
         @SerializedName("collectorLabel") val collectorLabel: String,

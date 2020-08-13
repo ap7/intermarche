@@ -24,12 +24,20 @@ fun Product.formatQuantity(quantity: Int, locale: Locale = Locale.getDefault()):
 
 fun Product.formatQuantityWithUnitWeight(quantity: Int, locale: Locale = Locale.getDefault()): String {
     val formattedQuantity = formatQuantity(quantity, type, locale)
+    val unitsPerWeight = this.getUnitsPerWeight(quantity)
+    return unitsPerWeight?.let {
+        "$formattedQuantity\n($it)"
+    } ?: formattedQuantity
+}
+
+fun Product.getUnitsPerWeight(quantity: Int): String? {
     return weightUnit?.let { weightUnit ->
+        if (weightUnit == 0 || quantity == 0) return null
         val units = (quantity.toDouble() / weightUnit).roundToInt()
         libelleGrammage?.let { libelle ->
-            "$formattedQuantity\n($units $libelle)"
-        } ?: formattedQuantity
-    } ?: formattedQuantity
+            "$units $libelle"
+        }
+    }
 }
 
 fun formatQuantity(quantity: Int,

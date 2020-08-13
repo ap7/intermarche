@@ -1,11 +1,7 @@
 package com.intermarche.moninter.ui.shared.views
 
 import android.content.Context
-import androidx.databinding.BindingAdapter
-import androidx.databinding.InverseBindingAdapter
-import androidx.databinding.InverseBindingListener
 import android.graphics.Rect
-import androidx.annotation.AttrRes
 import android.util.AttributeSet
 import android.view.View
 import android.widget.AdapterView
@@ -13,6 +9,10 @@ import android.widget.AdapterView.OnItemSelectedListener
 import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
+import androidx.annotation.AttrRes
+import androidx.databinding.BindingAdapter
+import androidx.databinding.InverseBindingAdapter
+import androidx.databinding.InverseBindingListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.RequiredField
@@ -86,6 +86,7 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
         spinner.onItemSelectedListener = compositeListener
     }
 
+    var withOldValueManagement = true
 
     var values: List<Pair<Any, String>>? = null
         set(newValues) {
@@ -94,7 +95,7 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
             spinner.adapter = newValues?.let {
                 OptionalSpinnerAdapter(context, it, isEmptyAllowed, hint ?: "")
             }
-            if (oldSelection != null && newValues != null) {
+            if (oldSelection != null && newValues != null && withOldValueManagement) {
                 spinner.setSelection(newValues.indexOfFirst { it.first == oldSelection })
             }
         }
@@ -187,3 +188,8 @@ fun bindSpinnerData(view: OptionalSpinner, newSelectedValue: Any?, changeListene
 
 @InverseBindingAdapter(attribute = "selectedValue", event = "selectedValueAttrChanged")
 fun captureSelectedValue(view: OptionalSpinner): Any? = view.selectedValue
+
+@BindingAdapter(value = ["withOldValue"])
+fun setWithOldValue(view: OptionalSpinner, withOldValue: Boolean) {
+    view.withOldValueManagement = withOldValue
+}

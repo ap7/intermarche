@@ -69,12 +69,21 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
 
     var getPlacesAutoComplete = true
 
-    fun getContactFormTypeValues(): List<Pair<ContactFormType, String?>> = contactFormTypesList.map { it to it.name?.capitalize() }
+    fun getContactFormTypeValues(): List<Pair<ContactFormType, String?>> {
+        if (contactFormTypesList.size == 1) {
+            formType.set(contactFormTypesList.first())
+        }
+        return contactFormTypesList.map { it to it.name?.capitalize() }
+    }
 
     init {
         formType.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                demandValues.set(formType.get()?.demandList?.map { it to it.name?.capitalize() })
+                val demandList = formType.get()?.demandList
+                demandValues.set(demandList?.map { it to it.name?.capitalize() })
+                if (demandList?.size == 1) {
+                    demandType.set(demandList.first())
+                }
                 isFormTypeFilled.set(formType.get() != null)
             }
         })

@@ -614,6 +614,8 @@
     <string name="payment_slot_error_dialog_positive">Choisir un autre créneau</string>
     <string name="payment_slot_error_dialog_negative">@string/cancel</string>
 
+    <string name="payment_max_volume_dialog_error_msg">Votre panier dépasse le volume maximum autorisé de 60L. Vous devez retirer certains produits de votre panier pour passer commande.</string>
+
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>

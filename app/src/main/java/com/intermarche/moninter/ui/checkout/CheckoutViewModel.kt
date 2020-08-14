@@ -42,7 +42,9 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureMaxVolumeEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
+import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
 import com.intermarche.moninter.domain.loyalty.OrderException
 import com.intermarche.moninter.domain.loyalty.UnavailableProductException
 import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
@@ -255,6 +257,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         UnavailableTimeSlotException(errorObject.code, throwable)
                     } else if (LoyaltyBalanceExceededException.isLoyaltyBalanceExceededException(errorObject.code)) {
                         LoyaltyBalanceExceededException(throwable)
+                    } else if (isFeatureMaxVolumeEnabled() && MaxVolumeExceededException.isMaxVolumeExceededException(errorObject.code)) {
+                        MaxVolumeExceededException(throwable)
                     } else {
                         OrderException(throwable)
                     }

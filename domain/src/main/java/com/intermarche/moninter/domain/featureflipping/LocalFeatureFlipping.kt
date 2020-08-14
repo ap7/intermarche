@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.LS_CAR
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.LUCKY_CART_GAME_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MAX_ORDER_REACHED_ONLINE_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MAX_VOLUME_ERROR_MANAGEMENT_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MESSENGER_SAV_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NETWORK_ERROR_CODE_DISPLAY
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NOMADISM_ID
@@ -130,7 +131,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isConsentManagementEnabled() = isFeatureActivated(CONSENT_MANAGEMENT_ID)
     fun isWeightUnitsEnabled() = isFeatureActivated(WEIGHT_UNITS_ID)
     fun isFeatureDiscoverySmartConso() = isFeatureActivated(FEATURE_DISCOVERY_SMART_CONSO)
-
+    fun isFeatureMaxVolumeEnabled() = isFeatureActivated(MAX_VOLUME_ERROR_MANAGEMENT_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

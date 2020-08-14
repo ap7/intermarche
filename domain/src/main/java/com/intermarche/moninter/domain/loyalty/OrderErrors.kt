@@ -1,7 +1,5 @@
 package com.intermarche.moninter.domain.loyalty
 
-import java.lang.Exception
-
 
 class UnavailableTimeSlotException(code: String?, throwable: Throwable) : Exception(code, throwable) {
     companion object {
@@ -23,10 +21,17 @@ class OrderException(throwable: Throwable) : Exception(VALUE, throwable) {
     }
 }
 
-class LoyaltyBalanceExceededException(throwable: Throwable) : Exception(VALUE,throwable) {
+class LoyaltyBalanceExceededException(throwable: Throwable) : Exception(VALUE, throwable) {
     companion object {
         const val VALUE = "LOYALTY_BALANCE_EXCEEDED"
         fun isLoyaltyBalanceExceededException(code: String?): Boolean = code == VALUE
+    }
+}
+
+class MaxVolumeExceededException(throwable: Throwable) : Exception(VALUE, throwable) {
+    companion object {
+        const val VALUE = "MAX_VOLUME_EXCEEDED"
+        fun isMaxVolumeExceededException(code: String?): Boolean = code == VALUE
     }
 }
 

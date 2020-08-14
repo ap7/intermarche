@@ -38,5 +38,6 @@ object FeatureFlippingIds {
     const val SCORE_INIT_ID = "score_init"
     const val CONSENT_MANAGEMENT_ID = "consent_management"
     const val WEIGHT_UNITS_ID = "grammage_units"
-    const val FEATURE_DISCOVERY_SMART_CONSO="feature_discovery_smart_conso"
+    const val FEATURE_DISCOVERY_SMART_CONSO = "feature_discovery_smart_conso"
+    const val MAX_VOLUME_ERROR_MANAGEMENT_ID = "60L_error_management"
 }

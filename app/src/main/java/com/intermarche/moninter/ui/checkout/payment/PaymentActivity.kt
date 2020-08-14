@@ -19,14 +19,15 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
+import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
 import com.intermarche.moninter.domain.loyalty.UnavailableProductException
 import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.AlertDialogHelper
@@ -117,6 +118,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != Activity.RESULT_OK) return
 
         when (requestCode) {
@@ -214,6 +216,11 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             is LoyaltyBalanceExceededException -> {
                 handelLoyaltyExceedError()
             }
+
+            is MaxVolumeExceededException -> {
+                handleMaxVolumeExceededException()
+            }
+
             else -> {
                 handleCommonError(throwable.cause ?: throwable)
             }
@@ -233,8 +240,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun legacyMessage(throwable: Throwable) {
         val message = throwable.toCommonErrorStringRes(true)
         displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
-                messageResId = message,
-                duration = Snackbar.LENGTH_SHORT)
+                        messageResId = message,
+                        duration = Snackbar.LENGTH_SHORT)
     }
 
     private fun handleUnavailableTimeSlot() {
@@ -279,6 +286,16 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
     }
 
+    private fun handleMaxVolumeExceededException() {
+        dialog = showAlertDialog {
+            setTitle(R.string.information)
+            setMessage(getString(R.string.payment_max_volume_dialog_error_msg))
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                dialog.dismiss()
+                leaveFlow(LEAVE_FLOW_RESULT_CODE)
+            }
+        }
+    }
 
     private fun placeOrderWithPayment() {
         disposables += viewModel.observePlacingOrderWithPayment()

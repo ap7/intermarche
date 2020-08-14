@@ -440,6 +440,10 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
         }
     }
+
+    fun  isTagContextInitialized(): Boolean {
+        return ::tagContext.isInitialized
+    }
 }
 
 

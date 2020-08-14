@@ -111,6 +111,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     @Inject
     lateinit var viewModel: SearchViewModel
+
     @Inject
     lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
     private lateinit var autocompleteViewModel: ProductSearchAutocompleteViewModel
@@ -198,7 +199,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         searchViewManager.setSortOrderDrawer(SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
                 tagContext.updatePageSort(it)
-                tagManager.tagScreenView(this@SearchActivity,screenName)
+                tagManager.tagScreenView(this@SearchActivity, screenName)
                 searchViewManager.productListViewManager.shouldResetRecyclerPosition.set(true)
                 viewModel.setSort(it)
             }
@@ -208,8 +209,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                               navigationDrawerContentView,
                                                               onFiltersSelectionUpdate = {
                                                                   tagContext.updatePageFilter(it)
-                                                                  tagManager.tagScreenView(this,screenName)
-                                                                  viewModel.setFilters(it) },
+                                                                  tagManager.tagScreenView(this, screenName)
+                                                                  viewModel.setFilters(it)
+                                                              },
                                                               onFilterClosed = ::onFilterClosed))
 
         setUpDisplayMode(savedInstanceState)
@@ -415,11 +417,14 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onDestroy() {
+        if (isTagContextInitialized()) {
+            tagContext.updateSearchKeyword(null)
+            tagContext.updateSearchResult(null, null)
+            tagContext.updatePageFilter(null)
+            tagContext.updatePageSort(null)
+        }
         super.onDestroy()
-        tagContext.updateSearchKeyword(null)
-        tagContext.updateSearchResult(null, null)
-        tagContext.updatePageFilter(null)
-        tagContext.updatePageSort(null)
+
     }
 
     override fun onBackPressed() {

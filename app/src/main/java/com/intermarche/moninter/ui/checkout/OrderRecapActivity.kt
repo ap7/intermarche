@@ -209,16 +209,14 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
         )
     }
 
-    override fun onResume() {
-        super.onResume()
-    }
 
     override fun onDestroy() {
+        if (LocalFeatureFlipping.isLadEnabled() && isTagContextInitialized()) {
+            tagContext.updateUserDeliveryPartnerProperties(null)
+            tagContext.updateStoreDeliveryPartners()
+            tagContext.updateStoreSelectedSlotDeliveryPartners()
+        }
         super.onDestroy()
-        //Reset tag variables
-        tagContext.updateUserDeliveryPartnerProperties(null)
-        tagContext.updateStoreDeliveryPartners()
-        tagContext.updateStoreSelectedSlotDeliveryPartners()
     }
 
     private fun gotToHomeActivity() {

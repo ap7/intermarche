@@ -1,27 +1,28 @@
 package com.intermarche.moninter.ui.account.management
 
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureNotificationCenterEnabled
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureNotificationCenterEnabled
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.account_activity.*
 import timber.log.Timber
@@ -123,9 +124,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.account_menu, menu)
-        menu?.findItem(R.id.account_menu_help_contact)?.let {
-            it.setVisible(!viewModel.isConnected)
-        }
         lastStoreStatus?.let {
             if (it is StorePresent && it.store.eCommerceIsAvailable()) {
                 menu?.findItem(R.id.account_menu_gsc)?.isVisible = true
@@ -139,7 +137,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             R.id.account_menu_legal_notice -> openCustomTab(BuildConfig.LEGAL_MENTIONS_URL)
             R.id.account_menu_personal_data -> openCustomTab(BuildConfig.PERSONAL_DATA_URL)
             R.id.account_menu_gsc -> openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
-            R.id.account_menu_help_contact -> goTo(AccountHelpActivity.createIntent(this, true))
         }
         return super.onOptionsItemSelected(item)
     }

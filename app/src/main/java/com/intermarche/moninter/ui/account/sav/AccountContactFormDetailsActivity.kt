@@ -65,10 +65,8 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         const val FILE_PICKER_REQUEST_CODE = 1904
 
         val mimeTypes = arrayOf(
-                "application/vnd.ms-excel",
                 "text/plain",
                 "application/pdf",
-                "application/zip",
                 "image/*")
 
         fun createIntent(source: Context, contactFormTypesList: List<ContactFormType>, title: String?, theme: SavContactFormThemeType?) = source.intentFor<AccountContactFormDetailsActivity>().apply {

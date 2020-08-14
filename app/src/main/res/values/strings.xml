@@ -1127,7 +1127,7 @@
 	<string name="account_contact_form_detail_barcode_scan">Scan de code-barres</string>
 	<string name="account_contact_form_detail_pick_file">Choisissez un fichier</string>
 	<string name="account_contact_form_detail_upload_file">Joindre un fichier</string>
-	<string name="account_contact_form_detail_upload_file_restrictions">liste des fichiers acceptés :\n.pdf, .xls, .png, .jpg, .gif, .ico, .txt et .zip\nTaille max de la pièce jointe : 2 Mo</string>
+	<string name="account_contact_form_detail_upload_file_restrictions">liste des fichiers acceptés :\n.pdf, .png, .jpg et .txt\nTaille max de la pièce jointe : 2 Mo</string>
 	<string name="account_contact_form_detail_delete_file_image_desc">bouton supprimer le fichier chargé</string>
 
     <string name="account_credentials_title">Changer mes identifiants</string>

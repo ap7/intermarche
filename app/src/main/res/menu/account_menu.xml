@@ -18,8 +18,4 @@
           android:orderInCategory="30"
           android:title="@string/account_menu_personal_data"
           app:showAsAction="never"/>
-    <item android:id="@+id/account_menu_help_contact"
-          android:orderInCategory="40"
-          android:title="@string/account_help_title"
-          app:showAsAction="never"/>
 </menu>

@@ -119,7 +119,8 @@ data class ProductNutritionGroupsJson(@SerializedName("value") val groupValues: 
 
 
 data class ProductNutritionSectionsValuesJson(@SerializedName("label") val label: String,
-                                              @SerializedName("value") val value: String?)
+                                              @SerializedName("value") val value: String?,
+                                              @SerializedName("rating") val rating: String? = null)
 
 data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
                              @SerializedName("abattuEn") val killedAt: String?,

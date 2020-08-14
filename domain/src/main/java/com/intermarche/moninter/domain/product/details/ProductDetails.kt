@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.product.details
 import android.os.Parcelable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.product.ScoreNutritionLevel
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JOUR
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
@@ -78,7 +79,8 @@ data class ProductNutritionSection(val type: String,
 
 @Parcelize
 data class ProductNutritionSectionValue(val label: String,
-                                        val value: String) : Parcelable
+                                        val value: String,
+                                        val InnitRating: INNIT_NUTRITION_RATING? = null) : Parcelable
 
 @Parcelize
 data class ProductOrigin(val raisedAt: String?,
@@ -87,7 +89,7 @@ data class ProductOrigin(val raisedAt: String?,
                          val origin: String?) : Parcelable
 
 @Parcelize
-data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel?=null) : Parcelable
+data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null) : Parcelable
 
 enum class ProductInfoSectionIdValues {
     INFORMATIONS_PRATIQUES,
@@ -141,3 +143,6 @@ enum class TYPE_FLASH_SALE {
     PLUSIEURS_HEURES
 }
 
+enum class INNIT_NUTRITION_RATING(val key: String) {
+    EXCELLENT("excellent"), GOOD("good"), INSIGNIFICANT("insignificant"), OK("ok"), WEAK("weak"), BAD("bad")
+}

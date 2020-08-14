@@ -11,13 +11,29 @@ import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.InnitExplanationsDialogBinding
+import com.intermarche.moninter.databinding.InnitExplanationsNutritionDialogBinding
+import com.intermarche.moninter.databinding.InnitNutritionExplanationViewBinding
+import com.intermarche.moninter.databinding.InnitNutritionExplanationViewBindingImpl
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
 class ScoreInnitExplanationDialogFragment : DialogFragment() {
-    @Inject lateinit var viewModelFactory: ScoreInnitExplanationViewModelFactory
-    lateinit var viewModel: ScoreInnitExplanationViewModel
+    private var nutritionMode: Boolean = false
+    @Inject lateinit var viewModelFactory: InnitExplanationViewModelFactory
+    lateinit var viewModel: InnitExplanationViewModel
+
+    companion object {
+        const val NUTRITION_MODE_KEY = "nutrition_mode_key"
+        fun newInstance(nutritionMode: Boolean=false): ScoreInnitExplanationDialogFragment{
+           return ScoreInnitExplanationDialogFragment().apply {
+                arguments = Bundle().apply {
+                    this.putBoolean(NUTRITION_MODE_KEY, nutritionMode)
+                }
+            }
+
+        }
+    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -26,15 +42,23 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        nutritionMode = arguments?.getBoolean(NUTRITION_MODE_KEY, false) ?: true
         viewModel = getViewModel {
-            viewModelFactory.supply()
+            viewModelFactory.supply(nutritionMode)
         }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val binding = DataBindingUtil.inflate<InnitExplanationsDialogBinding>(inflater, R.layout.innit_explanations_dialog, container, false)
-        binding.model = viewModel
-        return binding.root
+        return if (nutritionMode) {
+            val nutritionBinding = DataBindingUtil.inflate<InnitExplanationsNutritionDialogBinding>(inflater, R.layout.innit_explanations_nutrition_dialog, container, false)
+            nutritionBinding.model = viewModel as NutritionInnitExplanationViewModel
+            nutritionBinding.root
+        } else {
+            val scoreBinding = DataBindingUtil.inflate<InnitExplanationsDialogBinding>(inflater, R.layout.innit_explanations_dialog, container, false)
+            scoreBinding.model = viewModel as ScoreInnitExplanationViewModel
+            scoreBinding.root
+        }
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

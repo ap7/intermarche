@@ -11,14 +11,26 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 
-class ScoreInnitExplanationViewModelFactory(private val scoreLevelsRepository: ScoreLevelsRepository) {
-    fun supply() = ScoreInnitExplanationViewModel(scoreLevelsRepository)
+class InnitExplanationViewModelFactory(private val scoreLevelsRepository: ScoreLevelsRepository) {
+    fun supply(nutrition: Boolean) = if (!nutrition) ScoreInnitExplanationViewModel(scoreLevelsRepository) else NutritionInnitExplanationViewModel(scoreLevelsRepository)
 }
 
-class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLevelsRepository) : ViewModel() {
-    val levels: ObservableArrayList<ScoreInnitExplanationLevelViewModel> = ObservableArrayList()
+abstract class InnitExplanationViewModel(private val scoreLevelsRepository: ScoreLevelsRepository) : ViewModel() {
     val compositeDisposable = CompositeDisposable()
     val closeDialogClicked = MutableLiveData<Boolean>()
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposable.clear()
+    }
+
+    fun onCloseDialogClicked() {
+        closeDialogClicked.value = true
+    }
+}
+
+class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLevelsRepository) : InnitExplanationViewModel(scoreLevelsRepository) {
+    val levels: ObservableArrayList<ScoreInnitExplanationLevelViewModel> = ObservableArrayList()
+
 
     init {
         compositeDisposable.add(scoreLevelsRepository.getScoreLevels()
@@ -40,15 +52,38 @@ class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLev
                                                    }))
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        compositeDisposable.clear()
+
+}
+
+class NutritionInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLevelsRepository) : InnitExplanationViewModel(scoreLevelsRepository) {
+    val levels: ObservableArrayList<NutritionInnitExplanationLevelViewModel> = ObservableArrayList()
+
+    init {
+        compositeDisposable.add(scoreLevelsRepository.getScoreNutritionInitLevel()
+                                        .flatMapObservable {
+                                            Observable.fromIterable(it.reversed())
+                                        }
+                                        .filter {
+                                            it.color != null && it.labelHeader != null
+                                        }
+                                        .map {
+                                            NutritionInnitExplanationLevelViewModel(Color.parseColor(it.color), it.labelHeader
+                                                    ?: "", it.labelDescription ?: "")
+
+                                        }
+                                        .doOnSubscribe { levels.clear() }
+                                        .subscribe({
+                                                       levels.add(it)
+                                                   }, {
+
+                                                   }))
     }
 
-    fun onCloseDialogClicked() {
-        closeDialogClicked.value = true
-    }
+
 }
 
 class ScoreInnitExplanationLevelViewModel(val min: String, val max: String, val label: String, val color: Int, override val layout: Int = R.layout.score_level_explanation_item,
                                           override val variable: Int = BR.model) : AutobindedViewModel
+
+class NutritionInnitExplanationLevelViewModel(val color: Int, val label: String, val description: String, override val layout: Int = R.layout.nutrition_level_explanation_item,
+                                              override val variable: Int = BR.model) : AutobindedViewModel

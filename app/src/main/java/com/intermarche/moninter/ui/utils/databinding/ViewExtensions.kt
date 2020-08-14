@@ -4,6 +4,7 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.view.View.OnLayoutChangeListener
+import android.view.ViewGroup.MarginLayoutParams
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -17,6 +18,7 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.deepEnable
 import timber.log.Timber
+
 
 /**
  * Databinding extension method to avoid using this kind of code inside the XML :
@@ -110,14 +112,31 @@ private class BackgroundTarget(private val view: View) : SimpleTarget<Drawable>(
 }
 
 @BindingAdapter("html_spanned_text")
-fun setHtmlSpannedText(textView: TextView, htmlSpannedText : String){
+fun setHtmlSpannedText(textView: TextView, htmlSpannedText: String) {
     textView.wording = htmlSpannedText.toHtmlSpanned()
 }
 
+@BindingAdapter("solid")
+fun setSolid(view: View, color: Int?) {
+
+    if (color != null) {
+        (view.background as? GradientDrawable)?.setColor(color)
+    }
+}
+
 @BindingAdapter("stroke")
-fun setStroke(view: View,color: Int?){
-    if (color!=null){
+fun setStroke(view: View, color: Int?) {
+    if (color != null) {
         (view.background as? GradientDrawable)?.setStroke(view.context?.convertDpToPixel(1)
                                                                   ?: 1, color)
+    }
+}
+
+@BindingAdapter("margin")
+fun setMargin(view: View, margin: Int) {
+    val layoutParams = view.layoutParams
+    if (layoutParams is MarginLayoutParams) {
+        layoutParams.setMargins(view.context.convertDpToPixel(margin), view.context.convertDpToPixel(margin), view.context.convertDpToPixel(margin), view.context.convertDpToPixel(margin))
+        view.requestLayout()
     }
 }

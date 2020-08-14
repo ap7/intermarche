@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.product.NutritionInnitExplanationLevelViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_16dp">
+
+        <FrameLayout android:id="@+id/indicator"
+            solid="@{model.color}"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:background="@drawable/init_nutrition_indicator"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <TextView android:id="@+id/description"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:fontFamily="@font/opensans_regular"
+            android:textSize="14sp"
+            android:text="@{model.description}"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/label"
+            app:layout_constraintTop_toBottomOf="@+id/indicator"
+            tools:text="La teneur en ce nutriment se situe dans une tranche moyenne entre les seuils maximaux et minimaux recommandés." />
+
+
+        <TextView android:id="@+id/label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:fontFamily="@font/opensans_bold"
+            android:text="@{model.label}"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/indicator"
+            app:layout_constraintStart_toEndOf="@id/indicator"
+            app:layout_constraintTop_toTopOf="@id/indicator"
+            tools:text="trés bien" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

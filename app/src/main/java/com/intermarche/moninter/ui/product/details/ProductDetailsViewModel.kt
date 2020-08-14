@@ -198,6 +198,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val flashSaleViewModel = FlashSaleViewModel()
     val scoreInnitReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
+
     val scoreInnitViewModel: ObservableField<Optional<ScoreInnitViewModel>> = ObservableField(Optional(null))
 
 
@@ -210,6 +212,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     var hasBenefit: ObservableBoolean = ObservableBoolean(false)
     val benefitUi: ObservableArrayList<UiBenefit> = ObservableArrayList()
     val benefitConditions: ObservableArrayList<ProductBenefitDescriptionViewModel> = ObservableArrayList()
+    val hasScoreInnitNutrition: ObservableBoolean = ObservableBoolean(false)
 
 
     var isAddToListVisible = !product.isMarketPlace && userSession.isSignedIn()
@@ -228,6 +231,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
     }
 
+    fun showInnitNutritionInfo(show: Boolean) {
+        nutritionFacts.get()?.showInnitMode(show)
+
+    }
 
     /* ****************************************
     * private   vals and function
@@ -428,11 +435,18 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
-        productDetails.productScoreInnit?.let {
+        productDetails.productScoreInnit?.let { productScoreInnit ->
             scoreInnitReceivedObservable.value = true
-            scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = it, explanationClicked = {
+            scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = productScoreInnit, explanationClicked = {
                 scoreInnitExplanationClickedObservable.value = true
             }, scoreLevelsRepository = scoreLevelsRepository)))
+
+            hasScoreInnitNutrition.set(productDetails.nutrition?.sections?.flatMap { productNutritionSection ->
+                productNutritionSection.groups?.map { it } ?: emptyList()
+            }?.flatten()?.any { it.InnitRating != null } ?: false)
+        } ?: kotlin.run {
+            hasScoreInnitNutrition.set(false)
+            scoreInnitViewModel.set(Optional(null))
         }
         product.privateData = productDetails.product.privateData
         price.set(productDetails.product.decoratePrice(resources, Locale.getDefault()))
@@ -480,7 +494,11 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         nutritionGroupLabel.set(productDetails.nutrition?.label)
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
         productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
-        nutritionFacts.set(productDetails.nutrition?.let { ProductNutritionFactsViewModel(it) })
+        nutritionFacts.set(productDetails.nutrition?.let {
+            ProductNutritionFactsViewModel(it, scoreLevelsRepository) {
+                scoreInnitNutritionExplanationClickedObservable.value = true
+            }
+        })
         productDetails.productBrandImage?.let {
             brandImageVisibility.set(true)
             brandImageUrl.set(it)

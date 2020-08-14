@@ -95,7 +95,7 @@
                 </LinearLayout>
 
                 <include layout="@layout/product_score_innit_section"
-                    bind:model="@{model.scoreInnitViewModel.value}"/>
+                    bind:model="@{model.scoreInnitViewModel.value}" />
 
                 <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                     visible="@{model.hasBenefit}"
@@ -234,57 +234,81 @@
                         android:paddingTop="@dimen/value_8dp"
                         android:paddingEnd="@dimen/value_16dp"
                         android:paddingBottom="@dimen/value_8dp"
-                        android:text="@{model.nutritionGroupLabel}" />
+                        android:text="@{model.nutritionGroupLabel}"
+                        tools:visibility="visible" />
 
 
                     <LinearLayout android:id="@+id/product_details_nutrition_container"
-                        autobind="@{model.nutritionFacts.sections}"
+                        margin="@{model.hasScoreInnitNutrition?16:0}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="@{model.hasScoreInnitNutrition?@drawable/rectangle_with_white_background_grey_stroke:null}"
                         android:orientation="vertical"
-                        android:visibility="gone" />
+                        android:paddingBottom="@dimen/value_1dp">
 
-                    <View android:layout_width="match_parent"
-                        android:layout_height="0.5dp"
-                        android:background="@drawable/divider_grey" />
+                        <com.google.android.material.tabs.TabLayout android:id="@+id/nutrition_tabs"
+                            style="@style/AppTheme.TabLayout.nutrition"
+                            visible="@{model.hasScoreInnitNutrition}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/value_1dp"
+                            android:layout_marginTop="@dimen/value_1dp"
+                            app:tabGravity="fill">
+
+                            <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:text="@string/nutrition_tab_itm" />
+
+                            <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:icon="@drawable/ic_innit" />
+                        </com.google.android.material.tabs.TabLayout>
+
+                        <LinearLayout autobind="@{model.nutritionFacts.sections}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+
+
+                    </LinearLayout>
+
+
+                    <TextView android:id="@+id/similar_offer_title"
+                        style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                        visible="@{model.hasSimilarOffer}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/value_16dp"
+                        android:paddingTop="@dimen/value_16dp"
+                        android:paddingEnd="@dimen/value_16dp"
+                        android:paddingBottom="@dimen/value_8dp"
+                        android:text="@{model.similarOfferCountTitle}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:visibility="gone" />
+
+                    <LinearLayout autobind="@{model.similarOfferViewModels}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#FFD8D8D8"
+                        android:orientation="vertical" />
+
+                    <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                        visible="@{model.hasLotProduct}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/products_heterogeneous_header_title" />
+
+                    <LinearLayout autobind="@{model.lotProductsViewModelList}"
+                        visible="@{model.hasLotProduct}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_grey"
+                        android:orientation="vertical"
+                        android:showDividers="beginning|middle" />
 
                 </LinearLayout>
-
-                <TextView android:id="@+id/similar_offer_title"
-                    style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                    visible="@{model.hasSimilarOffer}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="@dimen/value_16dp"
-                    android:paddingTop="@dimen/value_16dp"
-                    android:paddingEnd="@dimen/value_16dp"
-                    android:paddingBottom="@dimen/value_8dp"
-                    android:text="@{model.similarOfferCountTitle}"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:visibility="gone" />
-
-                <LinearLayout autobind="@{model.similarOfferViewModels}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="#FFD8D8D8"
-                    android:orientation="vertical" />
-
-                <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
-                    visible="@{model.hasLotProduct}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/products_heterogeneous_header_title" />
-
-                <LinearLayout autobind="@{model.lotProductsViewModelList}"
-                    visible="@{model.hasLotProduct}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:divider="@drawable/divider_grey"
-                    android:orientation="vertical"
-                    android:showDividers="beginning|middle" />
-
             </LinearLayout>
 
         </androidx.core.widget.NestedScrollView>

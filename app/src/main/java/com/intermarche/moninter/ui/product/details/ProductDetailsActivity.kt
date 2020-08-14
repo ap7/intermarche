@@ -6,13 +6,19 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.getkeepsafe.taptargetview.TapTargetView
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayout.BaseOnTabSelectedListener
+import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
+import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isImageProductZoomEnabled
@@ -109,6 +115,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private var productDetails: ProductDetails? = null
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
+    private val nutritionFactTab by bindView<TabLayout>(R.id.nutrition_tabs)
+    private val scrollView by bindView<NestedScrollView>(R.id.scroll_view)
     private var universeName: String? = null
     private var shelfName: String? = null
     private var familyName: String? = null
@@ -157,10 +165,32 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         viewModel.scoreInnitReceivedObservable.observe(this, Observer {
             highLightInnitSmiley()
         })
+        nutritionFactTab.addOnTabSelectedListener(object : OnTabSelectedListener {
+            override fun onTabReselected(p0: Tab?) {
 
+            }
+
+            override fun onTabUnselected(p0: Tab?) {
+            }
+
+            override fun onTabSelected(tab: Tab?) {
+                tab?.position?.let {
+                    viewModel.showInnitNutritionInfo(it == 1)
+                    scrollView.fullScroll(View.FOCUS_DOWN)
+                }
+
+            }
+
+        })
         viewModel.scoreInnitExplanationClickedObservable.observe(this, Observer {
-            ScoreInnitExplanationDialogFragment().apply {
-                this.show(supportFragmentManager, "ScoreInitExplanationDialogFragment")
+            ScoreInnitExplanationDialogFragment.newInstance().apply {
+                this.show(supportFragmentManager, "InnitExplanationDialogFragment")
+            }
+        })
+
+        viewModel.scoreInnitNutritionExplanationClickedObservable.observe(this, Observer {
+            ScoreInnitExplanationDialogFragment.newInstance(true).apply {
+                this.show(supportFragmentManager, "InnitNutritionExplanationDialogFragment")
             }
         })
 

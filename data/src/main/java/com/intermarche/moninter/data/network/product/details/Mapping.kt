@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.details
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInfo
@@ -112,7 +113,12 @@ fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(type = typ
 
 fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(label = label,
                                                                                  value = value?.checkVal()
-                                                                                         ?: "")
+                                                                                         ?: "",
+                                                                                 InnitRating = rating?.toInnitNutritionRating())
+
+private fun String.toInnitNutritionRating(): INNIT_NUTRITION_RATING? {
+    return if (LocalFeatureFlipping.isScoreInitEnabled()) INNIT_NUTRITION_RATING.values().firstOrNull { it.key == this } else null
+}
 
 private fun String.toAllergens(): List<String> = split(";")
 

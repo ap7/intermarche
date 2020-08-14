@@ -1732,6 +1732,7 @@
     <string name="shortcut_basket_label_long">Ouvrir mon panier</string>
     <!--init_score-->
     <string name="score_highlight_explanation_title">En savoir plus sur le score Innit</string>
+    <string name="score_highlight_explanation_nutrition_title">MIEUX COMPRENDRE LES VALEURS\nNUTRITIONNELLES ​AVEC INNIT</string>
     <string name="score_highlight_list_title">Qu’est-ce que c’est, ce score ?</string>
     <string name="score_highlight_list_desc">C’est une évaluation, indépendante, de la qualité nutritionnelle des produits alimentaires.\nIntermarché, associé à la start-up Innit, propose ce nouveau service pour vous aider à mieux choisir les produits qui vous conviennent.</string>
     <string name="score_highlight_product_1_title">Et, comment se repérer ?</string>
@@ -1745,6 +1746,7 @@
 
     <string name="score_explanation_to">à</string>
     <string name="score_explanation_label">= %s</string>
+    <string name="score_highlight_explanation_nutrition_desc">Innit vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur.\n\nLa couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.​Vous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.​</string>
 
     <!-- Optins-->
     <!-- Account creation -->
@@ -1758,4 +1760,6 @@
     <string name="optin_account_creation_form_message">Nous vous informons que vos communications seront susceptibles d\'être personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous ne souhaitez pas que ces communications soient personnalisées, vous pouvez gérer vos préférences à tout moment directement depuis votre compte client ou en cliquant ci-dessous.</string>
     <string name="optin_account_creation_form_see_more">Voir plus</string>
     <string name="optin_account_creation_form_see_decline_personalisation">Je ne souhaite pas que mes communications soient personnalisées.</string>
+    <string name="innit_explanation_nutrition_title">Innit vous propose une lecture simplifiée des valeurs nutritionnelles du produit.</string>
+    <string name="nutrition_tab_itm">Votre Produit</string>
 </resources>

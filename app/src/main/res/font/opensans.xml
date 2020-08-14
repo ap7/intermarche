@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<font-family xmlns:app="http://schemas.android.com/apk/res-auto">
+<font-family xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
 	<font
 		app:fontStyle="normal"
 		app:fontWeight="400"
@@ -8,5 +9,9 @@
 		app:fontStyle="normal"
 		app:fontWeight="700"
 		app:font="@font/opensans_bold" />
+
+    <font app:fontStyle="normal"
+        app:fontWeight="600"
+        app:font="@font/opensans_semibold"/>
 </font-family>
 

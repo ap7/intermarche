@@ -753,8 +753,8 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
     val origin = cellModel.productOrigin
     val flashSaleViewModel = FlashSaleViewModel(isInCell = true)
     private var countDownTimerFlashSale: CountDownTimer? = null
-    val scoreInitFormatted = ObservableField<String>()
-    val productScoreInit = ObservableField<ProductScoreInnit>()
+    val scoreInnitFormatted = ObservableField<String>()
+    val productScoreInnit = ObservableField<ProductScoreInnit>()
 
 
     init {
@@ -767,8 +767,8 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
                                           resources = resources)
         }
         cellModel.product.productScoreInnit?.let {
-                productScoreInit.set(it)
-                scoreInitFormatted.set(it.formattedScore())
+                productScoreInnit.set(it)
+                scoreInnitFormatted.set(it.formattedScore())
         }
 
     }

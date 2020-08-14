@@ -1,30 +1,68 @@
 package com.intermarche.moninter.ui.product.details
 
+import android.annotation.SuppressLint
+import android.graphics.Color
 import androidx.annotation.ColorRes
+import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.ScoreNutritionLevel
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductNutritionSection
 import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.isNullOrEmpty
 
-class ProductNutritionFactsViewModel(productNutrition: ProductNutrition) {
+class ProductNutritionFactsViewModel(private val productNutrition: ProductNutrition, private val scoreLevelsRepository: ScoreLevelsRepository, val onInnitNutritionExplanationClicked: (() -> Unit)?) {
 
     companion object {
         const val NUTRITION_ENERGY_Label = "Energie"
     }
 
     var currentLine = 0
-    val sections: List<AutobindedViewModel> = productNutrition.run {
-        val data = ArrayList<AutobindedViewModel>()
-        this.sections?.map {
-            currentLine = 0
-            data.add(NutritionGroup(it.label, generateNutritionList(it)))
-        }
-        data
+    var sections: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
+
+    init {
+        buildSections()
     }
 
-    private fun generateNutritionList(it: ProductNutritionSection): List<AutobindedViewModel> {
+    @SuppressLint("CheckResult")
+    private fun buildSections() {
+        if (sections.isNotEmpty()) {
+            sections.clear()
+            currentLine = 0
+        }
+        if (innit) {
+            scoreLevelsRepository.getScoreNutritionInitLevel()
+                    .subscribe({ levels ->
+                                   if (!levels.isNullOrEmpty()) {
+                                       sections.add(InnitNutritionExplanationViewModel(onInnitNutritionExplanationClicked = onInnitNutritionExplanationClicked))
+                                       sections.addAll(productNutrition.sections?.map {
+                                           NutritionGroup(it.label, generateNutritionList(it, levels))
+                                       } ?: emptyList())
+                                   }
+                               }, {
+
+                               })
+        } else {
+            sections.addAll(productNutrition.sections?.map {
+                NutritionGroup(it.label, generateNutritionList(it, null))
+            } ?: emptyList())
+        }
+
+
+    }
+
+    private var innit: Boolean = false
+
+    fun showInnitMode(show: Boolean) {
+        innit = show
+        buildSections()
+    }
+
+    private fun generateNutritionList(it: ProductNutritionSection, scoreNutritionLevels: List<ScoreNutritionLevel>?): List<AutobindedViewModel> {
         val data = ArrayList<AutobindedViewModel>()
         val energyGroup = it.groups?.filter { listElement -> listElement.firstOrNull()?.label == NUTRITION_ENERGY_Label }
         if (energyGroup?.isNotEmpty() == true) {
@@ -33,24 +71,32 @@ class ProductNutritionFactsViewModel(productNutrition: ProductNutrition) {
             currentLine++
             data.add(NutritionFact(backgroundColor = currentLine.toColor(),
                                    title = energyKJ.label,
-                                   value = "${energyKJ.value} (${energyKCal.value})"))
+                                   colorInit = energyKJ.getColorInit(scoreNutritionLevels) ?:energyKCal.getColorInit(scoreNutritionLevels),
+                                   value = "${energyKJ.value}\n(${energyKCal.value})"))
         }
         it.groups?.filterNot {
             it.firstOrNull()?.label == NUTRITION_ENERGY_Label
         }?.map {
             currentLine++
-            addLine(it, data)
+            addLine(it, data, scoreNutritionLevels)
         }
 
         return data
     }
 
-    private fun addLine(list: List<ProductNutritionSectionValue>, data: ArrayList<AutobindedViewModel>) {
+    private fun addLine(list: List<ProductNutritionSectionValue>, data: ArrayList<AutobindedViewModel>, scoreNutritionLevels: List<ScoreNutritionLevel>?) {
         list.map { item ->
             data.add(NutritionFact(backgroundColor = currentLine.toColor(),
                                    title = item.label,
+                                   colorInit = item.getColorInit(scoreNutritionLevels),
                                    value = item.value))
         }
+    }
+
+    private fun ProductNutritionSectionValue.getColorInit(scoreNutritionLevels: List<ScoreNutritionLevel>?): Int? {
+        return scoreNutritionLevels?.filter { it.key != null }?.find {
+            it.key == this.InnitRating?.key
+        }?.color?.run { Color.parseColor(this) }
     }
 
     private fun Int.toColor(): Int = if (this % 2 == 0) R.color.transparent else R.color.off_white
@@ -61,11 +107,20 @@ class ProductNutritionFactsViewModel(productNutrition: ProductNutrition) {
 class NutritionFact(@ColorRes val backgroundColor: Int,
                     val title: String,
                     val value: CharSequence,
-                    override val layout: Int = R.layout.product_detail_nutrition_fact_line,
+                    val colorInit: Int? = null,
+                    override val layout: Int = if (!LocalFeatureFlipping.isScoreInitEnabled()) R.layout.product_detail_nutrition_fact_line_legacy else R.layout.product_detail_nutrition_fact_line,
                     override val variable: Int = BR.model
 ) : AutobindedViewModel
 
 class NutritionGroup(val title: String,
                      val list: List<AutobindedViewModel>,
-                     override val layout: Int = R.layout.product_details_nutrition,
+                     override val layout: Int =if (!LocalFeatureFlipping.isScoreInitEnabled()) R.layout.product_details_nutrition_legacy else R.layout.product_details_nutrition,
                      override val variable: Int = BR.model) : AutobindedViewModel
+
+class InnitNutritionExplanationViewModel(override val layout: Int = R.layout.innit_nutrition_explanation_view,
+                                         override val variable: Int = BR.model,
+                                         private val onInnitNutritionExplanationClicked: (() -> Unit)?) : AutobindedViewModel {
+    fun onClick() {
+        onInnitNutritionExplanationClicked?.invoke()
+    }
+}

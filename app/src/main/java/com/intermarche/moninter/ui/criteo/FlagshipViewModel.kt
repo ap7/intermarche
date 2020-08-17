@@ -71,17 +71,22 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun onBannerClick() {
+        var optionVal = ""
         optionType?.let { optionType ->
             optionValue?.let { optionValue ->
+                optionVal = optionValue
+                val stoFormat = stoFormatCustom
                 val stoFormatType = when (optionType) {
-                    "pdf" -> StoFormatOptionType.PDF
+                    "pdf" -> {
+                        if (stoFormat != null) optionVal = stoFormat.getPath() + stoFormat.getValues()["option_file"]
+                        StoFormatOptionType.PDF
+                    }
                     "redirection" -> REDIRECTION
                     "video" -> VIDEO
                     else -> NONE
                 }
-                val stoFormat = stoFormatCustom
                 if (stoFormat != null) tagManager.sendOpenOptionTagCriteo(stoFormat, stoFormatType)
-                flagShipBannerClickListener?.onFlagShipBannerClick(optionValue, stoFormatType)
+                flagShipBannerClickListener?.onFlagShipBannerClick(optionVal, stoFormatType)
             }
         }
     }
@@ -173,7 +178,7 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                                            },
                                            {
                                                visible.set(false)
-                                               if (it is NoMandatoryProductAvailable) tagManager.sendStoFormatBind(stoFormat, availability = 0)
+                                               if (it is NoMandatoryProductAvailable) tagManager.sendStoFormatBind(stoFormat, availability = 0, nodisplay = true)
                                                Timber.e(it.toString())
                                            })
                     }

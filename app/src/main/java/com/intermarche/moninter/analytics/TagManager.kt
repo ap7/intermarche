@@ -1096,8 +1096,8 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun sendStoFormatBind(stoFormat: StoFormat, availability: Int) {
-        criteoSdkManager.onBindStoFormatTags(stoFormat = stoFormat, availability = availability)
+    fun sendStoFormatBind(stoFormat: StoFormat, availability: Int, nodisplay: Boolean = false) {
+        criteoSdkManager.onBindStoFormatTags(stoFormat = stoFormat, availability = availability, nodisplay = nodisplay)
     }
 
     fun sendOpenOptionTagCriteo(stoFormat: StoFormat, stoFormatOptionType: StoFormatOptionType) {

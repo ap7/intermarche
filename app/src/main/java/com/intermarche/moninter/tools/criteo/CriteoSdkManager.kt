@@ -105,7 +105,7 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
             StoProductPage -> {
                 if (product != null) {
                     val productName = product.label.trim()
-                    val formattedName = if (univers != null && shelf != null && family != null) StoTrackerUtils.getFormattedRetailPage(univers.trim(), shelf.trim(), family.trim(), productName) else StoTrackerUtils.getFormattedProductLabel(productName)
+                    val formattedName = if (univers != null && shelf != null && family != null) StoTrackerUtils.getFormattedRetailPage(univers.trim(), shelf.trim(), family.trim()) else StoTrackerUtils.getFormattedProductLabel(productName)
                     stoTracker.lodProductPage(formattedName, product.getProductIdStoTracker())
                 }
 
@@ -144,12 +144,12 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         stoTracker.addToList(stoFormat, productId)
     }
 
-    fun onBindStoFormatTags(stoFormat: StoFormat, availability: Int) {
+    fun onBindStoFormatTags(stoFormat: StoFormat, availability: Int, nodisplay: Boolean = false) {
         if (availability > 0) {
             stoTracker.view(stoFormat)
             stoTracker.imp(stoFormat)
         }
-        stoTracker.availability(stoFormat, availability)
+        stoTracker.availability(stoFormat, availability, nodisplay)
     }
 
     fun openOptionTag(stoFormat: StoFormat, stoFormatOptionType: StoFormatOptionType) {

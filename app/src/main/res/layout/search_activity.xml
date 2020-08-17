@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:compat="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+        xmlns:tools="http://schemas.android.com/tools"
+        xmlns:bind="http://schemas.android.com/tools">
 
     <data>
+
+        <import type="android.view.View" />
 
         <variable
             name="autocomplete"
             type="com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel"/>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.search.SearchViewModel" />
+
+        <variable name="homeGalleriesViewModel"
+            type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel" />
+
     </data>
 
     <LinearLayout
@@ -106,19 +116,19 @@
                 compat:layout_behavior="@string/appbar_scrolling_view_behavior"/>
 
             <!-- Empty View -->
-            <TextView
-                android:id="@+id/search_emptyview"
+            <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:layout_marginLeft="@dimen/value_24dp"
-                android:layout_marginRight="@dimen/value_24dp"
-                android:drawablePadding="@dimen/value_40dp"
-                android:drawableTop="@drawable/img_search_empty"
-                android:gravity="center_horizontal"
-                android:text="@string/search_zero_results"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-                android:visibility="gone"/>
+                android:layout_height="wrap_content">
+
+            <include
+                android:id="@+id/search_emptyview"
+                layout="@layout/search_empty_result_layout"
+                bind:model="@{model}"
+                bind:homeGalleriesViewModel="@{homeGalleriesViewModel}"
+                android:visibility="gone"
+                />
+            </androidx.core.widget.NestedScrollView>
+
 
             <!-- Not ECommerce view -->
             <ViewStub

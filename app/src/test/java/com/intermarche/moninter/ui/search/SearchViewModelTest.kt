@@ -28,7 +28,6 @@ import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -51,7 +50,6 @@ import java.util.Random
 import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterData
 import com.intermarche.moninter.ui.store.Data as StoreData
-import io.reactivex.schedulers.Schedulers as RxScheduler
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
@@ -87,7 +85,7 @@ class SearchViewModelTest {
                                           storesManager,
                                           Locale.FRANCE,
                                           resources,
-                                          errorReporter, userSession = mock(),tagContext = mock())
+                                          errorReporter, userSession = mock(), tagContext = mock(), getHomeGalleriesInteractor = mock())
         LocalFeatureFlipping.init(mockPreferences)
     }
 

@@ -21,23 +21,27 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
+import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
-import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.criteo.ButterflyViewModel
+import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
+import com.intermarche.moninter.ui.galleries.GalleriesActivity
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
@@ -53,6 +57,7 @@ import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
@@ -76,7 +81,7 @@ import javax.inject.Inject
 
 class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                          useNavigableCoordinatorLayout = false),
-        ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener, ChooseBetweenShoppingListsDialogFragmentCallback {
+        ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener, ChooseBetweenShoppingListsDialogFragmentCallback, HomeGalleryViewModel.Listener {
 
     companion object {
         fun createIntent(source: Activity, query: String? = null, startScan: Boolean = false) = source.intentFor<SearchActivity>().apply {
@@ -156,6 +161,16 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
 
         bindings.autocomplete = autocompleteViewModel
+        bindings.model = viewModel
+        bindings.homeGalleriesViewModel = viewModel.galleries.apply {
+            listener = this@SearchActivity
+            this@SearchActivity.lifecycle.addObserver(this)
+            loadGalleries()
+        }
+        viewModel.onShelvesClick.observe(this, Observer {
+            goTo(ProductUniversesActivity.createIntent(this))
+        })
+
         search_last_layout.itemAnimator = DefaultItemAnimator()
 
         if (showScan) {
@@ -170,6 +185,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
                 tagContext.updateSearchKeyword(text)
+                viewModel.emptyResultText.set(resources.getString(R.string.search_zero_results, text))
                 tagContext.updateListName(text)
                 if (::eventTechnicalName.isInitialized) {
                     tagManager.tagEvent(this@SearchActivity, eventTechnicalName, eventLabel = text)
@@ -454,6 +470,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onSuggestionChosen(suggestion: String) {
         eventTechnicalName = getString(R.string.interaction_search_product_completion)
         tagContext.updateSearchKeyword(suggestion)
+        viewModel.emptyResultText.set(resources.getString(R.string.search_zero_results, suggestion))
         searchViewManager.setQuery(suggestion)
     }
 
@@ -578,6 +595,14 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun sendScreenTag() {
         //Send Tag Manually
+    }
+
+    override fun onGallerySelected(galleryTitle: String) {
+        goTo(GalleriesActivity.createIntent(this))
+    }
+
+    override fun onShopSelected(homeShop: HomeShop) {
+        goTo(ShopActivity.createIntent(this, homeShop.shopId, homeShop.images.headerImageUrl))
     }
 
 }

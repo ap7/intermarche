@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.search.SearchViewModel" />
+
+        <variable name="homeGalleriesViewModel"
+            type="com.intermarche.moninter.ui.home.view.HomeGalleryViewModel" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        xmlns:bind="http://schemas.android.com/tools"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+            <LinearLayout
+            android:id="@+id/empty_search_top_section"
+            android:background="@color/off_white"
+            android:gravity="center"
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:padding="@dimen/value_16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:layout_height="@dimen/value_176dp"
+                android:layout_width="@dimen/value_176dp"
+                android:src="@drawable/img_search_empty" />
+
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/value_16dp"
+                textHtml="@{model.emptyResultText}"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
+
+        </LinearLayout>
+
+            <Button
+            android:id="@+id/goToShelvesButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/search_zero_results_sheves_redirection"
+            android:layout_marginTop="@dimen/value_24dp"
+            app:layout_constraintTop_toBottomOf="@+id/empty_search_top_section"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:onClick="@{() -> model.goToShelves()}"
+            />
+
+            <include android:id="@+id/home_galleries"
+            layout="@layout/home_galleries"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginTop="@dimen/value_24dp"
+            bind:model="@{homeGalleriesViewModel}"
+            app:layout_constraintTop_toBottomOf="@+id/goToShelvesButton"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+    </LinearLayout>
+</layout>

@@ -302,8 +302,9 @@ class AppModule(private val application: Application) {
                                resources: AndroidResources,
                                exceptionReporter: ExceptionReporter,
                                userSession: UserSession,
-                               tagContext: TagContext): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext)
+                               tagContext: TagContext,
+                               homeGalleriesInteractor: GetHomeGalleriesInteractor): SearchViewModel {
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, getHomeGalleriesInteractor = homeGalleriesInteractor)
     }
 
     @Provides

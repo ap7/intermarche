@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.search
 
 import androidx.databinding.ObservableBoolean
+import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
@@ -15,11 +16,14 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.removeFilter
+import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
@@ -43,7 +47,8 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val resources: AndroidResources,
                       private val exceptionReporter: ExceptionReporter,
                       userSession: UserSession,
-                      tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+                      tagContext: TagContext,
+                      private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -97,6 +102,18 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
             }
 
     private val retry = PublishRelay.create<Unit>()
+
+    val galleries by lazy {
+        HomeGalleryViewModel(getHomeGalleriesInteractor)
+    }
+
+    val emptyResultText = ObservableString("")
+
+    var onShelvesClick = MutableLiveData<Unit>()
+
+    fun goToShelves() {
+        onShelvesClick.value = Unit
+    }
 
     fun observeNetworkInfo(): Single<NetworkInfo> = networkInfoStream.observeNetworkInfo().firstOrError()
 

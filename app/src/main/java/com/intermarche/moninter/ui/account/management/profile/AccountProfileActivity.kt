@@ -134,6 +134,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                             Timber.e(t)
                             when (t) {
                                 is WarningOnLostLoyaltyException -> {
+                                    tagManager.tagScreenView(this, getString(R.string.alert_common))
                                     alertDialog = showAlertDialog {
                                         setTitle(R.string.account_profile_loyalty_warning_dialog_title)
                                         setIcon(R.drawable.img_warning)

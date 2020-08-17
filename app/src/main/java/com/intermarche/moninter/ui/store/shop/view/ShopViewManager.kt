@@ -5,18 +5,18 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
-import com.criteo.storetailsdk.tracker.StoTracker
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager.Companion.SHOP_TRACK_UNIVERS
+import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
+import timber.log.Timber
 
 class ShopViewManager(private val view: View,
                       private val supportFragmentManager: FragmentManager,
@@ -68,7 +68,7 @@ class ShopViewManager(private val view: View,
     private class PagerAdapter(
             val context: Context,
             fragmentManager: FragmentManager,
-            val shop: Shop) : FragmentPagerAdapter(fragmentManager) {
+            val shop: Shop) : BaseFragmentPagerAdapter(fragmentManager) {
 
         var currentFragment: ShopCategoryFragment? = null
             private set

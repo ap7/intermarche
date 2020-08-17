@@ -4,7 +4,6 @@ import android.content.Context
 import com.google.android.material.tabs.TabLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import android.view.View
 import com.intermarche.moninter.R
@@ -13,6 +12,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.getAccessModePosition
 import com.intermarche.moninter.domain.store.delivery.isSingleMode
 import com.intermarche.moninter.domain.store.delivery.toSortedList
+import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 
@@ -37,7 +37,7 @@ class TimeSlotsViewManager(view: View,
 
     class TimeSlotsFragmentPagerAdapter(private val context: Context,
                                         fm: FragmentManager,
-                                        private val deliveryMethods: DeliveryMethods) : FragmentPagerAdapter(fm) {
+                                        private val deliveryMethods: DeliveryMethods) : BaseFragmentPagerAdapter(fm) {
 
         override fun getItem(position: Int): Fragment {
 

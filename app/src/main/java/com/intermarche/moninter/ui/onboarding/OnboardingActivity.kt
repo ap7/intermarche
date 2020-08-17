@@ -6,12 +6,12 @@ import android.os.Bundle
 import android.widget.Button
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_ONE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_THREE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_TWO
+import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
@@ -93,7 +93,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
     private fun isLastElement(position: Int) = position == pagerView?.adapter!!.count - 1
 }
 
-class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {
+class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: FragmentManager) : BaseFragmentPagerAdapter(fragmentManager) {
 
     val step1 = OnBoardingFragmentViewModel(R.drawable.img_onboarding_step1, R.string.onboarding_step1_title, R.string.onboarding_step1_text)
     val step2 = OnBoardingFragmentViewModel(R.drawable.img_onboarding_step2, R.string.onboarding_step2_title, R.string.onboarding_step2_text)

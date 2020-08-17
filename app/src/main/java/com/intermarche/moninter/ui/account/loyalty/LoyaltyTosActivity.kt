@@ -218,6 +218,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     }
 
     private fun showConflictLoyatyDialog() {
+        tagManager.tagScreenView(this, getString(R.string.screen_sscard_has_card_choice))
         showAlertDialog {
             setTitle(R.string.card_conflit_title_alert)
             setMessage(if (isCardOperational) R.string.card_conflit_msg_opreational_alert else R.string.card_conflit_msg_ls_alert)

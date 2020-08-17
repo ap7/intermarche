@@ -9,6 +9,7 @@ import com.intermarche.moninter.R.anim
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.databinding.ProspectusActivityBinding
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
@@ -137,6 +138,10 @@ class ProspectusActivity : BaseActivity(R.layout.prospectus_activity), Listener 
             return true
         }
         return false
+    }
+
+    override fun onFiltersApply(brands: Set<String>, universes: Set<ProspectusUniverse>) {
+        tagContext.updatePageFilterProspectus(brands, universes)
     }
 
     override fun onBackPressed() {

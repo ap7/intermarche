@@ -34,11 +34,11 @@ data class Query(val text: String? = null,
                       val productCount: Int,
                       var lastUpdateTimeStamp: Long = 0) : Parcelable {
 
-        enum class Type(val value: String) {
-            BRAND("brand"),
-            CRITERIA("criteria"),
-            PROMO("promo"),
-            CATEGORY("category")
+        enum class Type(val value: String, val tagName: String) {
+            BRAND("brand", "marques"),
+            CRITERIA("criteria", "criteres"),
+            PROMO("promo", "promos"),
+            CATEGORY("category", "categories")
         }
 
         override fun equals(other: Any?): Boolean {

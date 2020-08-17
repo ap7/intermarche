@@ -281,6 +281,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     open fun sendScreenTag() {
         tagManager.tagScreenView(this, screenName)
+        Timber.e("called tagScreenView ${this.javaClass.simpleName}")
     }
 
     override fun onPause() {

@@ -62,8 +62,8 @@ class ProspectusProductFiltersViewModel {
     /* *********************************************
      * Internal
      * *********************************************/
-    private val checkedBrands = HashSet<String>()
-    private val checkedUniverses = HashSet<ProspectusUniverse>()
+    val checkedBrands = HashSet<String>()
+    val checkedUniverses = HashSet<ProspectusUniverse>()
 
 }
 

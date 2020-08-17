@@ -712,6 +712,13 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun sendScreenNameTag(appellant: String) {
         Timber.e("appellant $appellant")
+
+        // check for nonNull values before sending them
+        // if they are null, don't send the tag -> they should never be null
+        // reproductible in edge cases such as doing a search, doing something else and doing another search
+        tagContext.nonNullKeys.map {
+            if (tagContext.screensVariables.containsKey(it) && tagContext.screensVariables[it] == null) return
+        }
         val screenTAG = getScreenTAG(appellant)
         screenTAG?.let {
             it.value.params.firstOrNull {
@@ -911,7 +918,9 @@ class TagManager(private val tagLooper: TagLooper,
             tag.value.params.forEach {
                 val value = it.value
                 if (value is String && value.startsWith(PREFIX_GA)) {
-                    newParams.add(FieldJson(key = it.key, value = tagContext.getScreenVariable(it.key).toString().toSlugify(), values = null))
+                    var v = tagContext.getScreenVariable(it.key).toString()
+                    if (!v.contains("::")) v = v.toSlugify() // do not slugify otherwise
+                    newParams.add(FieldJson(key = it.key, value = v, values = null))
                 } else {
                     newParams.add(FieldJson(key = it.key, value = it.value, values = null))
                 }

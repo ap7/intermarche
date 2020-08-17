@@ -20,16 +20,6 @@ import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SERVICE_TYP
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SLOT_TIME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_TOTAL_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_CODE_VALUE_KEY
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_104
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_57
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_58
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_59
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_60
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_62
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_63
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_64
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_65
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_66
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
@@ -51,11 +41,13 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -95,6 +87,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     //================================================
     val screensVariables: MutableMap<String, Any?> = mutableMapOf()
     val userProperties: MutableMap<String, Any?> = mutableMapOf()
+    val nonNullKeys = listOf(SEARCH_RESULTS_NUMBER_KEY)
 
     var pdvId: String? = null
         private set
@@ -236,16 +229,45 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[QUERY_SEARCH_KEY] = query
     }
 
-    fun updatePageFilter(filter: List<UiFilterGroup>?) {
-        filter?.let {
-            val selectedFilters = it.flatMap { filterGroup -> filterGroup.filters.filter { it.isSelected } }
-            if (selectedFilters.isNotEmpty()) {
-                screensVariables[PAGE_FILTER_KEY] = it.flatMap { filterGroup -> filterGroup.filters.filter { it.isSelected } }.joinToString("::") { it.name }
+    fun updatePageFilter(filterList: List<UiFilterGroup>?) {
+        filterList?.let {
+            val pageFilterValue = mutableListOf<String>()
+
+            Query.Filter.Type.values().map { filterType ->
+                getFilterTagForType(it, filterType)?.let { tag -> pageFilterValue.add(tag) }
+            }
+
+            if (pageFilterValue.isNotEmpty()) {
+                screensVariables[PAGE_FILTER_KEY] = pageFilterValue.joinToString ("::" )
              } else {
                 screensVariables.remove(PAGE_FILTER_KEY)
             }
 
         } ?: kotlin.run {
+            screensVariables.remove(PAGE_FILTER_KEY)
+        }
+    }
+
+    private fun getFilterTagForType(filterList: List<UiFilterGroup>, filterType: Query.Filter.Type) : String? {
+        val selectedFilters = filterList.flatMap { filterGroup -> filterGroup.filters.filter { filter -> filter.isSelected && filter.filter.type == filterType } }
+        if (selectedFilters.isNotEmpty()) {
+            return "${filterType.tagName}::" + selectedFilters.joinToString("::") { selectedFilter -> selectedFilter.name.toSlugify() }
+        }
+        return null
+    }
+
+    fun updatePageFilterProspectus(brands: Set<String>, universes: Set<ProspectusUniverse>) {
+        val pageFilterValue = mutableListOf<String>()
+        if (brands.isNotEmpty()) {
+            pageFilterValue.add("marques::" + brands.joinToString("::") { brand -> brand.toSlugify() })
+        }
+        if (universes.isNotEmpty()) {
+            pageFilterValue.add("rayons::" + universes.joinToString("::") { universe -> universe.name.toSlugify() })
+        }
+
+        if (pageFilterValue.isNotEmpty()) {
+            screensVariables[PAGE_FILTER_KEY] = pageFilterValue.joinToString ("::" )
+        } else {
             screensVariables.remove(PAGE_FILTER_KEY)
         }
     }

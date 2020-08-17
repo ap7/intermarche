@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.GRID
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.LIST
@@ -80,6 +81,7 @@ class ProspectusViewModel(val title: String,
         fun onShowBrandFilters()
         fun onShowUniverseFilters()
         fun onFiltersBack(): Boolean
+        fun onFiltersApply(brands: Set<String>, universes: Set<ProspectusUniverse>)
     }
 
     var listener: Listener? = null
@@ -223,6 +225,7 @@ class ProspectusViewModel(val title: String,
 
     fun onApplyFilters() {
         listener?.onFiltersBack()
+        listener?.onFiltersApply(productsViewModel.filtersViewModel.checkedBrands, productsViewModel.filtersViewModel.checkedUniverses)
         isFiltersOpened.set(false)
     }
 

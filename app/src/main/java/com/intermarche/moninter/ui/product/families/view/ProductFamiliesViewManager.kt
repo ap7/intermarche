@@ -5,7 +5,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
@@ -14,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
@@ -88,7 +88,7 @@ class ProductFamiliesViewManager(private val view: View,
             fragmentManager: FragmentManager,
             val families: List<UiCategory> = listOf(),
             private val shelf: ProductCategory,
-            private val universe: ProductCategory) : FragmentPagerAdapter(fragmentManager) {
+            private val universe: ProductCategory) : BaseFragmentPagerAdapter(fragmentManager) {
 
         var currentFragment: ProductFamilyFragment? = null
             private set

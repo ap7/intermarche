@@ -69,6 +69,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                     it.isNotEmpty()
                 }
                 .flatMapSingle { barCode ->
+                    notifyDetection()
                     tagManager.tagEvent(this, eventLabel = barCode, appellant = getString(R.string.interaction_search_scan_product))
                     barCodeviewModel.getProductByEan(barCode)
                             .map {

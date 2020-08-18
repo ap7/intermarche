@@ -4,13 +4,11 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import com.intermarche.moninter.di.DaggerInjectionException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import timber.log.Timber
@@ -44,6 +42,7 @@ class SimpleBarCodeScannerActivity : BaseBarCodeScannerActivity() {
         compositeDisposable += barCodeviewModel.observeBarcode()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ barcodeNotification ->
+                               notifyDetection()
                                setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_BARCODE, barcodeNotification.displayValue) })
                                finish()
                            }, {

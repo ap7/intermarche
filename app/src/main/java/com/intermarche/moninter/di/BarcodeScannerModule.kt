@@ -1,10 +1,11 @@
 package com.intermarche.moninter.di
 
 import android.content.Context
-import com.google.android.gms.vision.CameraSource
+import android.hardware.Camera
 import com.google.android.gms.vision.Detector
 import com.google.android.gms.vision.barcode.Barcode
 import com.google.android.gms.vision.barcode.BarcodeDetector
+import com.intermarche.moninter.utils.CameraSource
 import dagger.Module
 import dagger.Provides
 import io.reactivex.subjects.PublishSubject
@@ -48,7 +49,7 @@ class BarcodeScannerModule {
     fun provideCameraSource(context: Context, barcodeDetector: BarcodeDetector): CameraSource {
         return CameraSource.Builder(context, barcodeDetector)
                 .setRequestedPreviewSize(640, 480)
-                .setAutoFocusEnabled(true)
+                .setFocusMode(Camera.Parameters.FOCUS_MODE_CONTINUOUS_VIDEO)
                 .setRequestedFps(15.0f)
                 .build()
     }

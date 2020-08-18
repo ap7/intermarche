@@ -182,6 +182,21 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "      \"id\": \"feature_discovery_smart_conso\",\n" +
                                          "      \"name\": \"feature discovery smart conso\",\n" +
                                          "      \"isEnabled\": false\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"id\": \"grammage_units\",\n" +
+                                         "      \"name\": \"Unité du Grammage\",\n" +
+                                         "      \"isEnabled\": false\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"id\": \"scan_with_light_and_bell\",\n" +
+                                         "      \"name\": \"Scan torche + Bip\",\n" +
+                                         "      \"isEnabled\": false\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"id\": \"60L_error_management\",\n" +
+                                         "      \"name\": \"Gestion erreur 60L\",\n" +
+                                         "      \"isEnabled\": false\n" +
                                          "    }\n" +
                                          "  ]\n" +
                                          "}"),

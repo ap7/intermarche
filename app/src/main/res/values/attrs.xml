@@ -62,4 +62,9 @@
         <attr name="text" format="string" />
         <attr name="seeMoreText" format="string" />
     </declare-styleable>
+
+    <declare-styleable name="ViewPort">
+        <attr name="port_height" format="dimension"/>
+        <attr name="port_margins" format="dimension"/>
+    </declare-styleable>
 </resources>

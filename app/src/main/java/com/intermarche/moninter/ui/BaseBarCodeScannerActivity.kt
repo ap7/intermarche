@@ -2,27 +2,38 @@ package com.intermarche.moninter.ui
 
 import android.Manifest.permission
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Color
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.os.Bundle
 import android.view.SurfaceHolder
 import android.view.SurfaceView
+import android.widget.ImageView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.google.android.gms.vision.CameraSource
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.drawable
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isScanWithLightAndBellEnabled
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.CameraSource
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.ViewPort
+import com.intermarche.moninter.utils.android.vibratePhone
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
 import javax.inject.Inject
+
 
 abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_association_barcode_activity) {
     companion object {
@@ -31,10 +42,20 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     }
 
     private val camera by bindView<SurfaceView>(R.id.camera_view)
+    private val lampButton by bindView<ImageView>(R.id.scanner_lamp)
+    private val viewPort by bindView<ViewPort>(R.id.scanner_viewport)
     private var rationaleDialog: AlertDialog? = null
+
+    //Scanner corners images used here to change their color to green when detection occur
+
+    private val cornerTopLeft by bindView<ImageView>(R.id.scan_corner_top_left)
+    private val cornerTopRight by bindView<ImageView>(R.id.scan_corner_top_right)
+    private val cornerBottomRight by bindView<ImageView>(R.id.scan_corner_bottom_right)
+    private val cornerBottomLeft by bindView<ImageView>(R.id.scan_corner_bottom_left)
 
     abstract var barCodeviewModel: BarCodeViewModeSearch
     @Inject lateinit var cameraSource: CameraSource
+    private var isLampEnabled : Boolean = false
     protected val compositeDisposable = CompositeDisposable()
 
     abstract val actionDetector: () -> Unit
@@ -61,6 +82,65 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
             override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {}
         })
+
+        initButtons()
+
+    }
+
+    private fun initButtons() {
+        if (isScanWithLightAndBellEnabled()) {
+            lampButton.setImageResource(R.drawable.ic_scanner_lamp_off)
+            lampButton.setOnClickListener {
+                lampButton.setImageResource(if (isLampEnabled) {
+                    cameraSource.enableFlash(false)
+                    R.drawable.ic_scanner_lamp_off
+                } else {
+                    cameraSource.enableFlash(true)
+                    R.drawable.ic_scanner_lamp_on
+                })
+                isLampEnabled = !isLampEnabled
+            }
+        } else {
+            viewPort.setBackgroundColor(Color.TRANSPARENT)
+            lampButton.go()
+        }
+    }
+
+    fun notifyDetection() {
+        if (isScanWithLightAndBellEnabled()) {
+            requestABeep()
+
+            changeCornersColor()
+
+        }
+    }
+
+    private fun changeCornersColor() {
+        cornerBottomLeft.setImageResource(drawable.ic_rect_camera_green)
+        cornerBottomRight.setImageResource(drawable.ic_rect_camera_green)
+        cornerTopLeft.setImageResource(drawable.ic_rect_camera_green)
+        cornerTopRight.setImageResource(drawable.ic_rect_camera_green)
+    }
+
+    //Phone reaction to a barcode detection : beep + vibration OR vibration OR nothing
+    private fun requestABeep() {
+        (getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.let { audioManager ->
+            AudioManager.RINGER_MODE_NORMAL
+            when (audioManager.ringerMode) {
+                AudioManager.RINGER_MODE_NORMAL -> {
+                    vibratePhone()
+                    val tone = ToneGenerator(AudioManager.STREAM_ALARM, 100)
+                    tone.startTone(ToneGenerator.TONE_CDMA_PIP, 150)
+                }
+                AudioManager.RINGER_MODE_VIBRATE -> {
+                    vibratePhone()
+                }
+                else -> {
+                    //RINGER_MODE_SILENT
+                    //Do Nothing
+                }
+            }
+        }
 
     }
 

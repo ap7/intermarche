@@ -1,8 +1,8 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     tools:context=".ui.account.loyalty.SimpleBarCodeScannerActivity">
 
@@ -16,40 +16,59 @@
 
         <SurfaceView
             android:id="@+id/camera_view"
+            android:keepScreenOn="true"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             />
 
-        <ImageView android:layout_width="wrap_content"
-                   android:layout_height="wrap_content"
-                   android:layout_gravity="center_vertical"
-                   android:layout_marginBottom="@dimen/value_56dp"
-                   android:layout_marginStart="@dimen/value_40dp"
-                   android:rotationY="180"
-                   android:src="@drawable/ic_rect_camera"/>
+        <com.intermarche.moninter.utils.ViewPort
+            android:id="@+id/scanner_viewport"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#51000000"
+            app:port_height="@dimen/value_160dp"
+            app:port_margins="@dimen/value_40dp">
 
-        <ImageView android:layout_width="wrap_content"
-                   android:layout_height="wrap_content"
-                   android:layout_gravity="center_vertical|end"
-                   android:layout_marginBottom="@dimen/value_56dp"
-                   android:layout_marginEnd="@dimen/value_40dp"
-                   android:src="@drawable/ic_rect_camera"/>
+            <ImageView
+                android:id="@+id/scan_corner_top_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:rotationY="180"
+                android:src="@drawable/ic_rect_camera_red" />
 
-        <ImageView android:layout_width="wrap_content"
-                   android:layout_height="wrap_content"
-                   android:layout_gravity="center_vertical|end"
-                   android:layout_marginEnd="@dimen/value_40dp"
-                   android:layout_marginTop="@dimen/value_56dp"
-                   android:rotationX="180"
-                   android:src="@drawable/ic_rect_camera"/>
+            <ImageView
+                android:id="@+id/scan_corner_top_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:src="@drawable/ic_rect_camera_red" />
 
-        <ImageView android:layout_width="wrap_content"
-                   android:layout_height="wrap_content"
-                   android:layout_gravity="center_vertical"
-                   android:layout_marginStart="@dimen/value_40dp"
-                   android:layout_marginTop="@dimen/value_56dp"
-                   android:rotationX="180"
-                   android:rotationY="180"
-                   android:src="@drawable/ic_rect_camera"/>
+            <ImageView
+                android:id="@+id/scan_corner_bottom_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:rotationX="180"
+                android:src="@drawable/ic_rect_camera_red" />
+
+            <ImageView
+                android:id="@+id/scan_corner_bottom_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|start"
+                android:rotationX="180"
+                android:rotationY="180"
+                android:src="@drawable/ic_rect_camera_red" />
+
+        </com.intermarche.moninter.utils.ViewPort>
+
+        <ImageView
+            android:id="@+id/scanner_lamp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:src="@drawable/ic_scanner_lamp_off"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="@dimen/value_24dp"/>
+
     </FrameLayout>
 </LinearLayout>

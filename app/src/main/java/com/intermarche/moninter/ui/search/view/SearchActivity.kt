@@ -185,7 +185,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
                 tagContext.updateSearchKeyword(text)
-                viewModel.emptyResultText.set(resources.getString(R.string.search_zero_results, text))
                 tagContext.updateListName(text)
                 if (::eventTechnicalName.isInitialized) {
                     tagManager.tagEvent(this@SearchActivity, eventTechnicalName, eventLabel = text)
@@ -395,6 +394,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         search_last_layout.go(true)
         scan_divider.go(true)
         searchViewManager.showEmptyStateScan(barCodeText)
+        viewModel.emptyResultText.set(resources.getString(R.string.search_zero_results, barCodeText))
     }
 
     private fun tagFilters(selectedFilters: List<Filter>) {
@@ -470,7 +470,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onSuggestionChosen(suggestion: String) {
         eventTechnicalName = getString(R.string.interaction_search_product_completion)
         tagContext.updateSearchKeyword(suggestion)
-        viewModel.emptyResultText.set(resources.getString(R.string.search_zero_results, suggestion))
         searchViewManager.setQuery(suggestion)
     }
 
@@ -490,6 +489,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
         searchViewManager.updateResultMode(currentTerms)
+        viewModel.emptyResultText.set(resources.getString(R.string.search_zero_results, currentTerms))
     }
 
     /* ***************** */

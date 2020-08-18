@@ -8,21 +8,29 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
+import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableField
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.details.Additive
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel.Companion.scoreInnitCDNUrl
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.setStroke
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.isNullOrEmpty
+import io.didomi.sdk.Log
+import io.reactivex.Observable
 import timber.log.Timber
 
 
-class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val explanationClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository) {
+class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val explanationClicked: (() -> Unit)?,private val onAdditiveClicked : (()->Unit)?,private val scoreLevelsRepository: ScoreLevelsRepository) {
     companion object {
         const val scoreInnitCDNUrl: String = "https://cdn.intermarche.com/pastilles"
+        const val bioInnit: String = "https://cdn.intermarche.com/pictos/BIO.png"
     }
 
     val isExpanded: ObservableField<Boolean> = ObservableField(true)
@@ -38,11 +46,48 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val 
         explanationClicked?.invoke()
     }
 
-    var labelDescription: String
+    private var labelDescription: String
+    val additiveViewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList<AutobindedViewModel>()
 
     init {
         setBarsColors()
         labelDescription = productScoreInnit.scoreLevel?.labelDescription ?: ""
+        setAdditives()
+
+    }
+
+    @SuppressLint("CheckResult")
+    fun setAdditives() {
+        if (!productScoreInnit.additives.isNullOrEmpty()) {
+            scoreLevelsRepository.getScoreAdditiveLevel()
+                    .flatMapObservable {
+                        return@flatMapObservable Observable.fromIterable(it)
+                    }
+                    .map { scoreAdditiveLevel ->
+                        Pair<ScoreAdditiveLevel, List<Additive>>(scoreAdditiveLevel, productScoreInnit.additives.filter { it.rating.key == scoreAdditiveLevel.key })
+                    }
+
+                    .filter { !it.second.isNullOrEmpty() }
+                    .map {
+                        AdditiveViewModel(it.first, it.second,onClicked = onAdditiveClicked)
+                    }
+                    .doOnSubscribe {
+                        additiveViewModels.clear()
+                    }
+                    .subscribe({
+                                   additiveViewModels.add(it)
+                               }, {
+
+                               }, {
+                                   if (additiveViewModels.isEmpty()) {
+                                       additiveViewModels.add(NoneAdditiveViewModel())
+                                   }
+                               })
+        } else {
+            additiveViewModels.clear()
+            additiveViewModels.add(NoneAdditiveViewModel())
+
+        }
     }
 
     @SuppressLint("CheckResult")
@@ -67,6 +112,7 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val 
 }
 
 fun ProductScoreInnit.formattedScore() = this.score.toInt().toString()
+
 
 @BindingAdapter("resolveSmileyInit")
 fun loadSmileyInit(view: ImageView, productScoreInnit: ProductScoreInnit?) {

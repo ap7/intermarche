@@ -266,6 +266,7 @@
 
                         <LinearLayout autobind="@{model.nutritionFacts.sections}"
                             android:layout_width="match_parent"
+                            android:id="@+id/nutrition_table"
                             android:layout_height="wrap_content"
                             android:orientation="vertical" />
 

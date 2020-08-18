@@ -127,10 +127,25 @@ data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
                              @SerializedName("variete") val specie: String?,
                              @SerializedName("origine") val origin: String?)
 
+
 @Parcelize
 data class ProductScoreInnitJson(@SerializedName("fit") val fit: Float?,
                                  @SerializedName("rating") val scoreInnitRatingJson: ScoreInnitRatingJson?,
-                                 @SerializedName("default") val default: Float?) : Parcelable
+                                 @SerializedName("default") val default: Float?,
+                                 @SerializedName("additives") val additiveJson: List<AdditiveJson>? = emptyList(),
+                                 @SerializedName("qualifications") val qualificationJson: List<ProductInnitQualificationJson>? = emptyList()) : Parcelable
+
+@Parcelize
+data class ProductInnitQualificationJson(val key: String?) : Parcelable
+
+@Parcelize
+data class AdditiveLevelJson(@SerializedName("key") val key: String?) : Parcelable
+
+@Parcelize
+data class AdditiveNameJson(@SerializedName("key") val key: String?, @SerializedName("display") val label: String?, @SerializedName("code") val code: String?) : Parcelable
+
+@Parcelize
+data class AdditiveJson(@SerializedName("name") val nameJson: AdditiveNameJson?, @SerializedName("level") val levelJson: AdditiveLevelJson?) : Parcelable
 
 @Parcelize
 data class ScoreInnitRatingJson(@SerializedName("key") val key: String?,

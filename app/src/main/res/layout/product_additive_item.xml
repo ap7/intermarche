@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.product.AdditiveViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_16dp"
+        android:background="@drawable/bg_additive_item"
+        android:onClick="@{()->model.onClick()}"
+        android:padding="@dimen/value_8dp">
+
+        <TextView android:id="@+id/count"
+            solid="@{model.color}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_additive_count"
+            android:fontFamily="@font/opensans_semibold"
+            android:gravity="center"
+            android:minWidth="30dp"
+            android:minHeight="30dp"
+            android:text="@{String.valueOf(model.count)}"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="1" />
+
+        <TextView android:id="@+id/label_level"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:fontFamily="@font/opensans_semibold"
+            android:text="@{model.label}"
+            android:textColor="@color/additive_level_name_text_color"
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="@+id/count"
+            app:layout_constraintEnd_toStartOf="@+id/arrow"
+            app:layout_constraintStart_toEndOf="@+id/count"
+            app:layout_constraintTop_toTopOf="@+id/count"
+            tools:text="Acceptable" />
+
+        <ImageView android:id="@+id/arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:rotation="@{model.rotationArrow}"
+            android:src="@drawable/ic_keyboard_arrow_down"
+            app:layout_constraintBottom_toBottomOf="@+id/count"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/count" />
+
+        <TextView android:id="@+id/description"
+            visible="@{model.isExpanded() &amp;&amp; model.hasDescription}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:fontFamily="@font/opensans_regular"
+            android:text="@{model.description}"
+            android:textColor="@color/black"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="@+id/label_level"
+            app:layout_constraintStart_toStartOf="@+id/label_level"
+            app:layout_constraintTop_toBottomOf="@+id/label_level"
+            tools:text="Vigilance pour certaines populations" />
+
+        <TextView android:id="@+id/list_additive"
+            visible="@{model.isExpanded()}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:fontFamily="@font/opensans_regular"
+            android:text="@{model.additiveNames}"
+            android:textColor="@color/additive_level_name_text_color"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="@+id/label_level"
+            app:layout_constraintStart_toStartOf="@+id/label_level"
+            app:layout_constraintTop_toBottomOf="@+id/description"
+            tools:text="Lécithine (E 512)" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

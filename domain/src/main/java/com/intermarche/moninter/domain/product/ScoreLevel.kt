@@ -9,6 +9,6 @@ data class ScoreLevel(val color: String?, val labelHeader: String?, val labelDes
 
 @Parcelize
 data class ScoreNutritionLevel(val key: String?, val color: String?, val labelHeader: String?, val labelDescription: String?) : Parcelable
+data class ScoreAdditiveLevel(val key: String?, val color: String?, val labelHeader: String?, val labelDescription: String?, val labelHeaderPlural: String?)
 
-data class ScoreNutritionLevelsContainer(@SerializedName("chips") val levels: List<ScoreNutritionLevel>)
-data class ScoreLevelsContainer(val levels: List<ScoreLevel> = emptyList(), @SerializedName("chips") val nutritionLevels: List<ScoreNutritionLevel> = emptyList())
+data class ScoreLevelsContainer(val levels: List<ScoreLevel> = emptyList(), @SerializedName("chips") val nutritionLevels: List<ScoreNutritionLevel> = emptyList(), @SerializedName("additiveLevels") val additiveLevel: List<ScoreAdditiveLevel> = emptyList())

@@ -199,6 +199,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val scoreInnitReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val additiveClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
 
     val scoreInnitViewModel: ObservableField<Optional<ScoreInnitViewModel>> = ObservableField(Optional(null))
 
@@ -437,9 +438,14 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun setDetails(productDetails: ProductDetails) {
         productDetails.productScoreInnit?.let { productScoreInnit ->
             scoreInnitReceivedObservable.value = true
-            scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = productScoreInnit, explanationClicked = {
-                scoreInnitExplanationClickedObservable.value = true
-            }, scoreLevelsRepository = scoreLevelsRepository)))
+            scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = productScoreInnit,
+                                                                         explanationClicked = {
+                                                                             scoreInnitExplanationClickedObservable.value = true
+                                                                         }, scoreLevelsRepository = scoreLevelsRepository,
+                                                                         onAdditiveClicked = {
+                                                                             additiveClickedObservable.value = true
+
+                                                                         })))
 
             hasScoreInnitNutrition.set(productDetails.nutrition?.sections?.flatMap { productNutritionSection ->
                 productNutritionSection.groups?.map { it } ?: emptyList()

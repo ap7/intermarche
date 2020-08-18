@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.details
 import android.net.Uri
 import com.google.gson.GsonBuilder
 import com.intermarche.moninter.domain.INNIT_SCORE_LEVELS_REMOTE_KEY
+import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsContainer
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -14,6 +15,7 @@ import io.reactivex.Single
 
 class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigContract) : ScoreLevelsRepository {
     private var nutritionLevel: List<ScoreNutritionLevel> = emptyList()
+    private var additiveLevels: List<ScoreAdditiveLevel> = emptyList()
     override fun getScoreLevelByKey(key: String): Single<Optional<ScoreLevel>> {
         return getScoreLevels()
                 .map {
@@ -45,4 +47,18 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
         }
     }
 
+    override fun getScoreAdditiveLevel(): Single<List<ScoreAdditiveLevel>> {
+        return if (additiveLevels.isNotEmpty()) {
+            Single.just(additiveLevels)
+        } else {
+            remoteConfigContract.getRemoteConfigString(INNIT_SCORE_LEVELS_REMOTE_KEY)
+                    .map {
+                        GsonBuilder().create().fromJson(it, ScoreLevelsContainer::class.java).additiveLevel
+                    }.first(emptyList())
+                    .map {
+                        additiveLevels = it
+                        it
+                    }
+        }
+    }
 }

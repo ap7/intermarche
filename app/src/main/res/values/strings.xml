@@ -1107,29 +1107,29 @@
     <string name="account_help_messenger">Messenger</string>
     <string name="account_help_form">Formulaire</string>
     <string name="account_sav_choose_theme">Choisissez une thématique</string>
-	<string name="account_contact_form_detail_title">Aide et contact</string>
-	<string name="account_contact_form_detail_form_type">Type de demande</string>
-	<string name="account_contact_form_detail_demand_type">Sujet concerné</string>
-	<string name="account_contact_form_detail_firstname">Prénom</string>
-	<string name="account_contact_form_detail_lastname">Nom</string>
-	<string name="account_contact_form_detail_email">Email</string>
-	<string name="account_contact_form_detail_phone">Téléphone</string>
-	<string name="account_contact_form_detail_city">Ville de votre magasin</string>
-	<string name="account_contact_form_detail_order_number">Numéro de commande</string>
-	<string name="account_contact_form_detail_fid_number">Votre Nº de carte de fidélité</string>
-	<string name="account_contact_form_detail_operation">Nom de l\'opération</string>
-	<string name="account_contact_form_detail_product_name">Nom et marque du produit</string>
-	<string name="account_contact_form_detail_product_barcode">Code barre du produit</string>
-	<string name="account_contact_form_detail_product_batch_number">Numéro du lot</string>
-	<string name="account_contact_form_detail_product_expiration_date">Date limite de consommation</string>
-	<string name="account_contact_form_detail_reason">Expliquez-nous votre demande</string>
-	<string name="account_contact_form_detail_attach_file">Attacher un fichier</string>
-	<string name="account_contact_form_detail_send_cta">Envoyer</string>
-	<string name="account_contact_form_detail_barcode_scan">Scan de code-barres</string>
-	<string name="account_contact_form_detail_pick_file">Choisissez un fichier</string>
-	<string name="account_contact_form_detail_upload_file">Joindre un fichier</string>
-	<string name="account_contact_form_detail_upload_file_restrictions">liste des fichiers acceptés :\n.pdf, .png, .jpg et .txt\nTaille max de la pièce jointe : 2 Mo</string>
-	<string name="account_contact_form_detail_delete_file_image_desc">bouton supprimer le fichier chargé</string>
+    <string name="account_contact_form_detail_title">Aide et contact</string>
+    <string name="account_contact_form_detail_form_type">Type de demande</string>
+    <string name="account_contact_form_detail_demand_type">Sujet concerné</string>
+    <string name="account_contact_form_detail_firstname">Prénom</string>
+    <string name="account_contact_form_detail_lastname">Nom</string>
+    <string name="account_contact_form_detail_email">Email</string>
+    <string name="account_contact_form_detail_phone">Téléphone</string>
+    <string name="account_contact_form_detail_city">Ville de votre magasin</string>
+    <string name="account_contact_form_detail_order_number">Numéro de commande</string>
+    <string name="account_contact_form_detail_fid_number">Votre Nº de carte de fidélité</string>
+    <string name="account_contact_form_detail_operation">Nom de l\'opération</string>
+    <string name="account_contact_form_detail_product_name">Nom et marque du produit</string>
+    <string name="account_contact_form_detail_product_barcode">Code barre du produit</string>
+    <string name="account_contact_form_detail_product_batch_number">Numéro du lot</string>
+    <string name="account_contact_form_detail_product_expiration_date">Date limite de consommation</string>
+    <string name="account_contact_form_detail_reason">Expliquez-nous votre demande</string>
+    <string name="account_contact_form_detail_attach_file">Attacher un fichier</string>
+    <string name="account_contact_form_detail_send_cta">Envoyer</string>
+    <string name="account_contact_form_detail_barcode_scan">Scan de code-barres</string>
+    <string name="account_contact_form_detail_pick_file">Choisissez un fichier</string>
+    <string name="account_contact_form_detail_upload_file">Joindre un fichier</string>
+    <string name="account_contact_form_detail_upload_file_restrictions">liste des fichiers acceptés :\n.pdf, .png, .jpg et .txt\nTaille max de la pièce jointe : 2 Mo</string>
+    <string name="account_contact_form_detail_delete_file_image_desc">bouton supprimer le fichier chargé</string>
 
     <string name="account_credentials_title">Changer mes identifiants</string>
     <string name="account_credentials_modify_email">Modifier mon email</string>
@@ -1411,9 +1411,9 @@
     <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
     <string name="loyalty_store_limitations">Vous ne pouvez décagnotter que dans votre magasin fidélité.</string>
     <string name="loyalty_vouchers_first_use_subtitle">Chaque mois à télécharger sur votre carte.</string>
-	<string name="account_notification_dialog">Souhaitez-vous ouvrir la rubrique "Réglages" de votre téléphone pour %1$s les notifications de l\'application Intermarché</string>
-	<string name="account_notification_dialog_enable">activer</string>
-	<string name="account_notification_dialog_disable">désactiver</string>
+    <string name="account_notification_dialog">Souhaitez-vous ouvrir la rubrique "Réglages" de votre téléphone pour %1$s les notifications de l\'application Intermarché</string>
+    <string name="account_notification_dialog_enable">activer</string>
+    <string name="account_notification_dialog_disable">désactiver</string>
 
     <string name="shop_animation_order_recap_play_later">Pas envie de jouer maintenant ?\nVous pouvez retrouver votre code-barre à tout moment dans votre email de confirmation de commande.</string>
 
@@ -1748,7 +1748,10 @@
     <string name="score_explanation_to">à</string>
     <string name="score_explanation_label">= %s</string>
     <string name="score_highlight_explanation_nutrition_desc">Innit vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur.\n\nLa couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.​Vous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.​</string>
-
+    <string name="innit_explanation_nutrition_title">Innit vous propose une lecture simplifiée des valeurs nutritionnelles du produit.</string>
+    <string name="nutrition_tab_itm">Votre Produit</string>
+    <string name="additifs">Additifs</string>
+    <string name="innit_bio">Ce produit est <b>BIO</b></string>
     <!-- Optins-->
     <!-- Account creation -->
     <string name="optin_account_creation_form_title">Profitez des offres et actualités</string>
@@ -1761,6 +1764,6 @@
     <string name="optin_account_creation_form_message">Nous vous informons que vos communications seront susceptibles d\'être personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous ne souhaitez pas que ces communications soient personnalisées, vous pouvez gérer vos préférences à tout moment directement depuis votre compte client ou en cliquant ci-dessous.</string>
     <string name="optin_account_creation_form_see_more">Voir plus</string>
     <string name="optin_account_creation_form_see_decline_personalisation">Je ne souhaite pas que mes communications soient personnalisées.</string>
-    <string name="innit_explanation_nutrition_title">Innit vous propose une lecture simplifiée des valeurs nutritionnelles du produit.</string>
-    <string name="nutrition_tab_itm">Votre Produit</string>
+    <string name="none_additive_text">Pas d’additifs reconnus dans ce produit</string>
+
 </resources>

@@ -3,6 +3,9 @@ package com.intermarche.moninter.data.network.product.details
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.product.details.Additive
+import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
+import com.intermarche.moninter.domain.product.details.INNIT_BIO_KEY
 import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING
 import com.intermarche.moninter.domain.product.details.NutritionFacts
 import com.intermarche.moninter.domain.product.details.ProductDetails
@@ -140,13 +143,33 @@ private fun String.toIdType() = when (this) {
     else -> throw IllegalArgumentException("Product type code not known $this")
 }
 
-fun ProductScoreInnitJson?.toDomain(scoreLevel:ScoreLevel?=null): ProductScoreInnit? {
+fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null): ProductScoreInnit? {
     return if (!LocalFeatureFlipping.isScoreInitEnabled()) null
     else
         this?.default?.let { score ->
             this.scoreInnitRatingJson?.key?.let { key ->
-                ProductScoreInnit(score = score, keyRating = key, scoreLevel = scoreLevel)
+                ProductScoreInnit(score = score,
+                                  keyRating = key,
+                                  scoreLevel = scoreLevel,
+                                  additives = this.additiveJson?.mapNotNull {
+                                      it.toDomain()
+                                  } ?: emptyList(),
+                                  isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
+                                          ?: false)
             }
         }
+}
+
+fun AdditiveJson.toDomain(): Additive? {
+
+    val label = this.nameJson?.label
+    val code = this.nameJson?.code
+    val rating = INNIT_ADDITIVE_RATING.values().firstOrNull { it.key == this.levelJson?.key }
+    return if (label != null && rating != null) {
+        Additive(name = if (code == null) label else "$label ($code)", rating = rating)
+    } else {
+        null
+    }
+
 }
 

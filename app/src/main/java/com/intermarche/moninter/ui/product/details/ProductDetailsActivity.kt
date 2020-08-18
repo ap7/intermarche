@@ -4,7 +4,9 @@ import android.app.Activity
 import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
+import android.graphics.Rect
 import android.os.Bundle
+import android.transition.TransitionManager
 import android.view.MenuItem
 import android.view.View
 import android.view.View.VISIBLE
@@ -176,7 +178,9 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             override fun onTabSelected(tab: Tab?) {
                 tab?.position?.let {
                     viewModel.showInnitNutritionInfo(it == 1)
-                    scrollView.fullScroll(View.FOCUS_DOWN)
+                    val focus = Rect()
+                    nutrition_table.getDrawingRect(focus)
+                    scrollView.requestRectangleOnScreen(focus)
                 }
 
             }
@@ -191,6 +195,11 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         viewModel.scoreInnitNutritionExplanationClickedObservable.observe(this, Observer {
             ScoreInnitExplanationDialogFragment.newInstance(true).apply {
                 this.show(supportFragmentManager, "InnitNutritionExplanationDialogFragment")
+            }
+        })
+        viewModel.additiveClickedObservable.observe(this, Observer {
+            if (it) {
+                TransitionManager.beginDelayedTransition(rootView)
             }
         })
 

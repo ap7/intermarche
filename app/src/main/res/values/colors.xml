@@ -95,19 +95,22 @@
     <!--flashsale-->
     <color name="flash_sale_background">#ff8b2a</color>
 
-	<!--too good to go -->
+    <!--too good to go -->
     <color name="tgtg_red">#E7F5F5</color>
     <!-- innit -->
-    <color name ="red_innit">#ce0100</color>
-    <color name ="orange_dark_innit">#fd6324</color>
-    <color name ="orange_light_innit">#ffbd24</color>
-    <color name ="green_light_innit">#82ce71</color>
-    <color name ="green_dark_innit">#3d9d28</color>
-    <color name ="red_init_explanation">#ef1033</color>
+    <color name="red_innit">#ce0100</color>
+    <color name="orange_dark_innit">#fd6324</color>
+    <color name="orange_light_innit">#ffbd24</color>
+    <color name="green_light_innit">#82ce71</color>
+    <color name="green_dark_innit">#3d9d28</color>
+    <color name="red_init_explanation">#ef1033</color>
 
     <color name="score_max_text">#7c7c7c</color>
 
     <color name="shortcut_fill_color">#252525</color>
     <color name="score_innit_text_background">#F7F7F7</color>
     <color name="smart_conso_feature_discovery">#1d1d1d</color>
+    <color name="additive_level_name_text_color">#4B4B4B</color>
+    <color name="none_additives_text_color">#4b4b4b</color>
+
 </resources>

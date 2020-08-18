@@ -89,7 +89,10 @@ data class ProductOrigin(val raisedAt: String?,
                          val origin: String?) : Parcelable
 
 @Parcelize
-data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null) : Parcelable
+data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false) : Parcelable
+
+@Parcelize
+data class Additive(val name: String, val rating: INNIT_ADDITIVE_RATING) : Parcelable
 
 enum class ProductInfoSectionIdValues {
     INFORMATIONS_PRATIQUES,
@@ -146,3 +149,9 @@ enum class TYPE_FLASH_SALE {
 enum class INNIT_NUTRITION_RATING(val key: String) {
     EXCELLENT("excellent"), GOOD("good"), INSIGNIFICANT("insignificant"), OK("ok"), WEAK("weak"), BAD("bad")
 }
+
+enum class INNIT_ADDITIVE_RATING(val key: String) {
+    SAFE("safe"), LOW("low"), MODERATE("moderate"), HIGH("high")
+}
+
+const val INNIT_BIO_KEY="BIO"

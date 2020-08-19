@@ -94,9 +94,6 @@
 
                 </LinearLayout>
 
-                <include layout="@layout/product_score_innit_section"
-                    bind:model="@{model.scoreInnitViewModel.value}" />
-
                 <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                     visible="@{model.hasBenefit}"
                     android:layout_width="match_parent"
@@ -190,6 +187,18 @@
                 <include layout="@layout/product_details_nutriscore"
                     bind:model="@{model.productNutriscore}" />
 
+                <View visible="@{model.scoreInnitViewModel.value==null}"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/value_16dp" />
+
+                <include layout="@layout/product_score_innit_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    bind:model="@{model.scoreInnitViewModel.value}" />
+
                 <LinearLayout visible="@{model.productInfo != null || model.nutritionFacts != null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -237,41 +246,46 @@
                         android:text="@{model.nutritionGroupLabel}"
                         tools:visibility="visible" />
 
-
-                    <LinearLayout android:id="@+id/product_details_nutrition_container"
+                    <com.google.android.material.card.MaterialCardView android:id="@+id/productDetailsNutritionContainer"
                         margin="@{model.hasScoreInnitNutrition?16:0}"
+                        strokeWidth="@{model.hasScoreInnitNutrition?1:0}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@{model.hasScoreInnitNutrition?@drawable/rectangle_with_white_background_grey_stroke:null}"
-                        android:orientation="vertical"
-                        android:paddingBottom="@dimen/value_1dp">
+                        android:layout_margin="@dimen/value_16dp"
+                        app:cardCornerRadius="@dimen/value_4dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/stroke_score_color">
 
-                        <com.google.android.material.tabs.TabLayout android:id="@+id/nutrition_tabs"
-                            style="@style/AppTheme.TabLayout.nutrition"
-                            visible="@{model.hasScoreInnitNutrition}"
-                            android:layout_width="match_parent"
+                        <LinearLayout android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="@dimen/value_1dp"
-                            android:layout_marginTop="@dimen/value_1dp"
-                            app:tabGravity="fill">
+                            android:orientation="vertical">
 
-                            <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:text="@string/nutrition_tab_itm" />
+                            <com.google.android.material.tabs.TabLayout android:id="@+id/nutrition_tabs"
+                                style="@style/AppTheme.TabLayout.nutrition"
+                                visible="@{model.hasScoreInnitNutrition}"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:tabGravity="fill">
 
-                            <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:icon="@drawable/ic_innit" />
-                        </com.google.android.material.tabs.TabLayout>
+                                <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:text="@string/nutrition_tab_itm" />
 
-                        <LinearLayout autobind="@{model.nutritionFacts.sections}"
-                            android:layout_width="match_parent"
-                            android:id="@+id/nutrition_table"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical" />
+                                <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
 
+                                    android:icon="@drawable/ic_innit" />
+                            </com.google.android.material.tabs.TabLayout>
 
-                    </LinearLayout>
+                            <LinearLayout android:id="@+id/nutrition_table"
+                                autobind="@{model.nutritionFacts.sections}"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
 
 
                     <TextView android:id="@+id/similar_offer_title"

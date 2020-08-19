@@ -27,7 +27,7 @@ import io.reactivex.Observable
 import timber.log.Timber
 
 
-class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val explanationClicked: (() -> Unit)?,private val onAdditiveClicked : (()->Unit)?,private val scoreLevelsRepository: ScoreLevelsRepository) {
+class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val explanationClicked: (() -> Unit)?, private val onAdditiveClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository) {
     companion object {
         const val scoreInnitCDNUrl: String = "https://cdn.intermarche.com/pastilles"
         const val bioInnit: String = "https://cdn.intermarche.com/pictos/BIO.png"
@@ -69,7 +69,7 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val 
 
                     .filter { !it.second.isNullOrEmpty() }
                     .map {
-                        AdditiveViewModel(it.first, it.second,onClicked = onAdditiveClicked)
+                        AdditiveViewModel(it.first, it.second, onClicked = onAdditiveClicked)
                     }
                     .doOnSubscribe {
                         additiveViewModels.clear()
@@ -156,7 +156,7 @@ fun setScoreStrokeColor(view: View, productScoreInnit: ProductScoreInnit?) {
 @BindingAdapter("resolveScoreSolidColor")
 fun setScoreSolidColor(view: View, productScoreInnit: ProductScoreInnit?) {
     productScoreInnit?.getScoreColor()?.let { color ->
-        (view.background as? GradientDrawable)?.setColor(color)
+        view.setBackgroundColor(color)
     }
 }
 

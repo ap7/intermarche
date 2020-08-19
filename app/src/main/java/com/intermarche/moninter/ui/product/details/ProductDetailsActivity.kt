@@ -178,9 +178,10 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             override fun onTabSelected(tab: Tab?) {
                 tab?.position?.let {
                     viewModel.showInnitNutritionInfo(it == 1)
-                    val focus = Rect()
-                    nutrition_table.getDrawingRect(focus)
-                    scrollView.requestRectangleOnScreen(focus)
+                }
+                scrollView.post {
+                    scrollView.fullScroll(View.FOCUS_DOWN)
+
                 }
 
             }

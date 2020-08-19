@@ -14,6 +14,7 @@ import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
+import com.google.android.material.card.MaterialCardView
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.deepEnable
@@ -139,4 +140,9 @@ fun setMargin(view: View, margin: Int) {
         layoutParams.setMargins(view.context.convertDpToPixel(margin), view.context.convertDpToPixel(margin), view.context.convertDpToPixel(margin), view.context.convertDpToPixel(margin))
         view.requestLayout()
     }
+}
+
+@BindingAdapter("strokeWidth")
+fun setStrokeWidth(view: MaterialCardView,width:Int){
+    view.strokeWidth= view.context.convertDpToPixel(width)
 }

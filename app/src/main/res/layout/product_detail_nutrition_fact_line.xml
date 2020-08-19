@@ -11,8 +11,6 @@
     <androidx.constraintlayout.widget.ConstraintLayout backgroundColorRes="@{model.backgroundColor}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/value_1dp"
-        android:layout_marginEnd="@dimen/value_1dp"
         android:orientation="horizontal"
         android:paddingStart="@dimen/value_8dp"
         android:paddingTop="@dimen/value_16dp"

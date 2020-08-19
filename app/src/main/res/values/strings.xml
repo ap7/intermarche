@@ -1751,7 +1751,9 @@
     <string name="innit_explanation_nutrition_title">Innit vous propose une lecture simplifiée des valeurs nutritionnelles du produit.</string>
     <string name="nutrition_tab_itm">Votre Produit</string>
     <string name="additifs">Additifs</string>
-    <string name="innit_bio">Ce produit est <b>BIO</b></string>
+    <string name="innit_bio">Ce produit est <b>bio</b></string>
+    <string name="none_additive_text">Pas d’additifs reconnus dans ce produit</string>
+    <string name="to">à</string>
     <!-- Optins-->
     <!-- Account creation -->
     <string name="optin_account_creation_form_title">Profitez des offres et actualités</string>
@@ -1764,6 +1766,6 @@
     <string name="optin_account_creation_form_message">Nous vous informons que vos communications seront susceptibles d\'être personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous ne souhaitez pas que ces communications soient personnalisées, vous pouvez gérer vos préférences à tout moment directement depuis votre compte client ou en cliquant ci-dessous.</string>
     <string name="optin_account_creation_form_see_more">Voir plus</string>
     <string name="optin_account_creation_form_see_decline_personalisation">Je ne souhaite pas que mes communications soient personnalisées.</string>
-    <string name="none_additive_text">Pas d’additifs reconnus dans ce produit</string>
+
 
 </resources>

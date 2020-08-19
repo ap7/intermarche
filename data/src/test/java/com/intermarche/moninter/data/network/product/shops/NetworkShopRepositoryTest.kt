@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.shops
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.toJson
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
@@ -32,10 +33,11 @@ class NetworkShopRepositoryTest {
     @Mock private lateinit var homeShopsCache: Cache<HomeShops>
     @Mock private lateinit var shopCache: Cache<Shop>
     @Mock private lateinit var galleryCache: Cache<Gallery>
+    @Mock private lateinit var scoreLevelsRepository: ScoreLevelsRepository
 
     @Before
     fun before() {
-        repository = NetworkShopRepository(api, homeShopsCache, shopCache, galleryCache)
+        repository = NetworkShopRepository(api, homeShopsCache, shopCache, galleryCache, scoreLevelsRepository)
     }
 
     @Test

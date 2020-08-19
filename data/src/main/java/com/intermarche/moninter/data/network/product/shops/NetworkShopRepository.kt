@@ -3,6 +3,8 @@ package com.intermarche.moninter.data.network.product.shops
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.toJson
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Gallery
@@ -18,7 +20,8 @@ import io.reactivex.Single
 class NetworkShopRepository(private val productApi: ProductSearchApi,
                             private val homeShopsCache: Cache<HomeShops>,
                             private val shopCache: Cache<Shop>,
-                            private val galleryCache: Cache<Gallery>) : ShopRepository {
+                            private val galleryCache: Cache<Gallery>,
+                            private val scoreLevelsRepository: ScoreLevelsRepository) : ShopRepository {
 
     override fun getHomeShops(storeId: String, forceLoad: Boolean): Single<HomeShops> {
         if (!forceLoad) {
@@ -44,31 +47,46 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
                 return Single.just(it)
             }
         }
+        return if (LocalFeatureFlipping.isScoreInitEnabled()) {
+            scoreLevelsRepository.getScoreLevels()
 
-        return productApi.shop(storeId = storeId,
-                               shopId = shopId,
-                               body = Query().toJson())
-                .map { it.toShop(imageUrl) }
-                .doOnSuccess { shopCache.put(cacheKey, it) }
+        } else {
+            Single.just(emptyList())
+        }.flatMap { scoreLevels ->
+            productApi.shop(storeId = storeId,
+                            shopId = shopId,
+                            body = Query().toJson())
+                    .map { it.toShop(imageUrl, scoreLevels = scoreLevels) }
+                    .doOnSuccess { shopCache.put(cacheKey, it) }
+        }
+
     }
 
     override fun getProductsByCategory(storeId: String, query: Query): Single<ProductList> {
-        return productApi.shopProductsByCategory(storeId = storeId,
-                                                 shopId = query.shopCategory!!.shopId,
-                                                 categoryId = query.shopCategory!!.categoryId,
-                                                 body = query.toJson())
-                .map { category ->
-                    // Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s
-                    if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND })
-                        category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND && query.filters.map { it.toJson() }.any { it.isEqualsTo(filter) } }?.sumBy { filter -> filter.productCount }
-                                ?: 0,
-                                               currentPage = query.pageIndex)
-                    else
-                    // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
-                        category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND }?.sumBy { filter -> filter.productCount }
-                                ?: 0,
-                                               currentPage = query.pageIndex)
-                }
+        return if (LocalFeatureFlipping.isScoreInitEnabled()) {
+            scoreLevelsRepository.getScoreLevels()
+
+        } else {
+            Single.just(emptyList())
+        }.flatMap { scoreLevels ->
+            productApi.shopProductsByCategory(storeId = storeId,
+                                              shopId = query.shopCategory!!.shopId,
+                                              categoryId = query.shopCategory!!.categoryId,
+                                              body = query.toJson())
+                    .map { category ->
+                        // Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s
+                        if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND })
+                            category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND && query.filters.map { it.toJson() }.any { it.isEqualsTo(filter) } }?.sumBy { filter -> filter.productCount }
+                                    ?: 0,
+                                                   currentPage = query.pageIndex, scoreLevels = scoreLevels)
+                        else
+                        // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
+                            category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND }?.sumBy { filter -> filter.productCount }
+                                    ?: 0,
+                                                   currentPage = query.pageIndex, scoreLevels = scoreLevels)
+                    }
+        }
+
     }
 
 

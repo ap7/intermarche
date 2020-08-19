@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
 
@@ -30,7 +31,7 @@ class MappingTest {
         val shopResponse = data.json.shopResponse
         val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop
-        Truth.assertThat(shopResponse.toShop(shopImageUrl)).isEqualTo(expected)
+        Truth.assertThat(shopResponse.toShop(shopImageUrl,scoreLevels = emptyList<ScoreLevel>())).isEqualTo(expected)
     }
 
     @Test
@@ -46,7 +47,7 @@ class MappingTest {
         val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
         //then
-        Truth.assertThat(shopResponse.toShop(shopImageUrl)).isEqualTo(expected)
+        Truth.assertThat(shopResponse.toShop(shopImageUrl,scoreLevels = emptyList<ScoreLevel>())).isEqualTo(expected)
     }
 
     @Test
@@ -66,7 +67,7 @@ class MappingTest {
         val shopImageUrl = data.json.benefits.imageUrls!!.shopMain
         val expected = data.domain.shop.copy(defaultCategoryProducts = expectedProducts)
         //then
-        Truth.assertThat(shopResponse.toShop(shopImageUrl)).isEqualTo(expected)
+        Truth.assertThat(shopResponse.toShop(shopImageUrl,scoreLevels = emptyList<ScoreLevel>())).isEqualTo(expected)
     }
 
     @Test

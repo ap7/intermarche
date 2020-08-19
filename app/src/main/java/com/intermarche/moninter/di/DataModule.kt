@@ -420,8 +420,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideShopRepository(productApi: ProductSearchApi, homeShopsCache: Cache<HomeShops>, shopCache: Cache<Shop>, galleryCache: Cache<Gallery>): ShopRepository {
-        return NetworkShopRepository(productApi, homeShopsCache, shopCache, galleryCache)
+    fun provideShopRepository(productApi: ProductSearchApi, homeShopsCache: Cache<HomeShops>, shopCache: Cache<Shop>, galleryCache: Cache<Gallery>,scoreLevelsRepository: ScoreLevelsRepository): ShopRepository {
+        return NetworkShopRepository(productApi, homeShopsCache, shopCache, galleryCache,scoreLevelsRepository)
     }
 
     @Provides

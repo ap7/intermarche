@@ -8,8 +8,8 @@ apply plugin: 'com.google.firebase.appdistribution'
 
 apply from: "$rootDir/gradle/jacoco.gradle"
 
-ext.versionMajor = 5
-ext.versionMinor = 9
+ext.versionMajor = 6
+ext.versionMinor = 0
 ext.versionPatch = 0
 ext.versionClassifier = ""
 

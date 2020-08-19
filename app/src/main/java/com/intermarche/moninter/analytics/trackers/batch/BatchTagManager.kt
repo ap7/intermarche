@@ -9,7 +9,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
 
     fun appLaunch() {
         sender.sendUserPushOptin()
-     }
+    }
 
 
     private fun otherPageView(pageName: String) = sender.logEvent(id = "visited_page", tagLabel = pageName)
@@ -118,6 +118,9 @@ class BatchTagManager(private val sender: BatchTagSender) {
     fun userChoseAStore() {
     }
 
+    fun tagClientStoreType(isStoreEcom: Boolean) {
+        sender.logEvent(id = "magasin_ecommerce", tagLabel = isStoreEcom.toString())
+    }
 
     fun logout() {
         Batch.User.editor().setIdentifier(null).save()

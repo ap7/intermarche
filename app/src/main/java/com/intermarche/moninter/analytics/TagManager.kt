@@ -1007,6 +1007,10 @@ class TagManager(private val tagLooper: TagLooper,
         withBatch { logout() }
     }
 
+    fun setBatchStoreType(isStoreEcom : Boolean) {
+        withBatch { tagClientStoreType(isStoreEcom) }
+    }
+
     fun setBatchDoNotDisturbMode(isActivated: Boolean) {
         batchTagManager.setBatchDoNotDisturbMode(isActivated)
     }

@@ -17,50 +17,35 @@ fun parsePDM(jsonFile: String): Observable<TagAnalyticsResponseJson> {
 
 }
 
-data class TagAnalyticsResponseJson(@SerializedName("screen")
-                                    val screens: List<ScreenTAG>?,
-                                    @SerializedName("interaction")
-                                    val events: List<EventTag>?,
-                                    @SerializedName("ecom")
-                                    val eComTag: List<EventTag>?,
-                                    @SerializedName("purchase")val purchases:List<EventTag>?) {
+data class TagAnalyticsResponseJson(@SerializedName("screen") val screens: List<ScreenTAG>?,
+                                    @SerializedName("interaction") val events: List<EventTag>?,
+                                    @SerializedName("ecom") val eComTag: List<EventTag>?,
+                                    @SerializedName("purchase") val purchases: List<EventTag>?) {
 
     data class ScreenTAG(
-            @SerializedName("name")
-            val name: String?,
-            @SerializedName("technicalName")
-            val technicalName: String,
-            @SerializedName("value")
-            val value: ValueJson
+            @SerializedName("name") val name: String?,
+            @SerializedName("technicalName") val technicalName: String,
+            @SerializedName("value") val value: ValueJson
     ) : Serializable
 
     data class EventTag(
-            @SerializedName("technicalName")
-            val technicalName: String,
-            @SerializedName("value")
-            val value: ValueJson
+            @SerializedName("technicalName") val technicalName: String,
+            @SerializedName("value") val value: ValueJson
     )
 
     data class ValueJson(
-            @SerializedName("type")
-            val name: String,
-            @SerializedName("params")
-            val params: List<FieldJson>
+            @SerializedName("type") val name: String,
+            @SerializedName("params") val params: List<FieldJson>
     ) : Serializable
 
     data class FieldJson(
-            @SerializedName("key")
-            val key: String,
-            @SerializedName("value")
-            var value: Any?,
-            @SerializedName("values")
-            val values: List<ParamJson>?
+            @SerializedName("key") val key: String,
+            @SerializedName("value") var value: Any?,
+            @SerializedName("values") val values: List<ParamJson>?
     ) : Serializable
 
     data class ParamJson(
-            @SerializedName("key")
-            val key: String?,
-            @SerializedName("value")
-            val value: String
+            @SerializedName("key") val key: String?,
+            @SerializedName("value") val value: String
     ) : Serializable
 }

@@ -837,7 +837,7 @@ class TagManager(private val tagLooper: TagLooper,
                         eComBundle.putString(json.key, defineValue(json.value))
                     }
                 } else {
-                    if (json.key == "CHECKOUT_STEP") {
+                    if (json.key == "checkout_step") {
                         eComBundle.putInt(json.key, defineValue(json.value).toIntOrNull() ?: 0)
                     } else {
                         eComBundle.putString(json.key, defineValue(json.value))
@@ -1147,17 +1147,17 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_EVENT_PARTICULAR_STEP = "creation_compte_identifiants_particulier"
         const val SCREEN_EVENT_CONFIRMATION = "creation_compte_confirmation"
         const val SCREEN_EVENT_SUCCESS = "creation_compte_activation"
-        const val SCREEN_EVENT_ALREADY_ACTIVATED = "creation_compte_error_already_activated"
+        const val SCREEN_EVENT_ALREADY_ACTIVATED = "creation_compte_error_already_activated" // not on tag.json (new and old)
         const val SCREEN_EVENT_DRIVE_STEP = "screen_drive_timeslot"
-        const val SCREEN_EVENT_LIVRAISON_STEP = "screen_livraison_timeslot"
-        const val SCREEN_EVENT_LIVRAISON_DOMICILE_STEP = "screen_livraison_domicile_timeslot"
+        const val SCREEN_EVENT_LIVRAISON_STEP = "screen_livraison_timeslot" // not on tag.json (new and old)
+        const val SCREEN_EVENT_LIVRAISON_DOMICILE_STEP = "screen_livraison_domicile_timeslot" // not on tag.json (new and old)
         const val SCREEN_EVENT_CHECKOUT_DRIVE_STEP = "screen_payment_drive_timeslot"
-        const val SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP = "screen_payment_livraison_timeslot"
-        const val SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP = "screen_payment_livraison_domicile_timeslot"
+        const val SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP = "screen_payment_livraison_timeslot" // not on new tag.json
+        const val SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP = "screen_payment_livraison_domicile_timeslot" // not on tag.json (new and old)
         const val SCREEN_EVENT_STEP_ONE = "onboarding_bienvenue"
         const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
         const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
-        const val ALERT_CARD_CANCELED = "card_canceled"
+        const val ALERT_CARD_CANCELED = "card_canceled" // not on tag.json (new and old)
         const val INTERACTION_ALERT = "interaction_alert"
         const val EVENT_LABEL_KEY = "event_label"
         const val EVENT_SCREEN_KEY = "event_screen"

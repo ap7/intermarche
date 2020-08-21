@@ -3,13 +3,16 @@ package com.intermarche.moninter.ui.checkout.payment
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.Intent.ACTION_VIEW
 import android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
 import android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
@@ -19,6 +22,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
+import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
@@ -27,6 +31,7 @@ import com.intermarche.moninter.domain.loyalty.UnavailableProductException
 import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -59,8 +64,15 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     companion object {
         fun createIntent(source: Context) = source.intentFor<PaymentActivity>()
 
+        fun createIntent(source: Context, commandId: String) = source.intentFor<PaymentActivity>().apply {
+            putExtra(PAYLINE_PAYMENT_COMMAND_ID, commandId)
+        }
+
         private const val EDIT_ADDRESS_REQUEST_CODE = 1
         private const val ONLINE_PAYMENT_REQUEST_CODE = 2
+
+        const val PAYLINE_PAYMENT_COMMAND_ID = "payline-payment-command-id"
+        const val PAYLINE_TOKEN_PARAMETER_NAME = "token"
     }
 
     /* ****************** */
@@ -76,6 +88,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     lateinit var viewManager: PaymentViewManager
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
+
+    //To check that it's the same screen that made the payment request
+    private var isOnlinePaymentRequested : Boolean = false
 
     /* ******************* */
     /*      Lifecycle      */
@@ -101,6 +116,24 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
         viewModel.form.pickedSlot?.let { (method, timeSlot) ->
             tagManager.sendPaymentView(method, timeSlot, viewModel.form.orderPhoneOptin)
+        }
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        intent?.let {
+            it.getStringExtra(PAYLINE_PAYMENT_COMMAND_ID)?.let {
+                if (isOnlinePaymentRequested) {
+                    viewModel.orderRecap = OrderRecap(it, viewModel.orderPaymentRedirection!!.cartItemsSnap, viewModel.orderPaymentRedirection!!.cartId)
+                    orderWasPaid()
+                } else {
+                    displaySnackbar(string.payment_validation_error_drop)
+                }
+            }
+
+            if (it.action == PaymentValidationActivity.ACTION_PAYMENT_RETRY){
+                displaySnackbar(string.payment_validation_error_retry, Snackbar.LENGTH_LONG)
+            }
         }
     }
 
@@ -305,7 +338,12 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 .doFinally { footerView?.stopLoading() }
                 .subscribe(
                         {
-                            goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url, viewModel.useCashback, viewModel.orderPaymentRedirection!!.cartItemsSnap, viewModel.orderPaymentRedirection!!.cartId), ONLINE_PAYMENT_REQUEST_CODE)
+                            if (viewModel.orderPaymentRedirection!!.url.contains(PAYLINE_TOKEN_PARAMETER_NAME)){
+                                isOnlinePaymentRequested = true
+                                startActivity(Intent(ACTION_VIEW).apply { data = Uri.parse(viewModel.orderPaymentRedirection!!.url) })
+                            } else {
+                                goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url, viewModel.useCashback, viewModel.orderPaymentRedirection!!.cartItemsSnap, viewModel.orderPaymentRedirection!!.cartId), ONLINE_PAYMENT_REQUEST_CODE)
+                            }
                         },
                         { throwable ->
                             handleError(throwable)
@@ -314,15 +352,24 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         tagManager.sendPlaceOrderWithPayment()
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        isOnlinePaymentRequested = false
+    }
+
     private fun orderWasPaid() {
         disposables += viewModel.orderWasPaid()
                 .subscribeOn(ItmSchedulers.computation())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnError(Timber::e)
-                .subscribe({ goTo(OrderRecapActivity.createIntent(this)) }, {
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.orderWasPaid()")
-                })
+                .subscribe({
+                               isOnlinePaymentRequested = false
+                               goTo(OrderRecapActivity.createIntent(this))
+                           }, {
+                               isOnlinePaymentRequested = false
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.orderWasPaid()")
+                           })
 
     }
 

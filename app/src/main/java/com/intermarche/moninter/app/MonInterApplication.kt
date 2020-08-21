@@ -31,7 +31,6 @@ import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.app.MonInterApplication.PhilologyRepositoryImp
 import com.intermarche.moninter.app.Vendors.AB_Tasty
 import com.intermarche.moninter.app.Vendors.Capital_Data
 import com.intermarche.moninter.app.Vendors.Content_Square
@@ -388,7 +387,7 @@ class MonInterApplication : BuildTypeApplication() {
     }
 
     fun getRunningActivitiesNumber(): Int {
-        return lifecycleInterceptor.runningActivities
+        return lifecycleInterceptor.runningActivities.size
     }
 
     fun isAppRunning(source: Context): Boolean {
@@ -399,12 +398,17 @@ class MonInterApplication : BuildTypeApplication() {
         }
     }
 
+    fun isActivityOpen(activity: String): Boolean {
+        return lifecycleInterceptor.runningActivities.firstOrNull { it.javaClass.name == activity }?.let { true }
+                ?: false
+    }
+
 }
 
 private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
 
     private var isAdjustCyclesEnabled = false
-    var runningActivities: Int = 0
+    var runningActivities = mutableListOf<Activity>()
 
     fun addAdjustCycles() {
         isAdjustCyclesEnabled = true
@@ -413,16 +417,16 @@ private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
     override fun onActivityStarted(activity: Activity?) {
     }
 
-    override fun onActivityDestroyed(p0: Activity?) {
-        runningActivities--
+    override fun onActivityDestroyed(activity: Activity?) {
+        runningActivities.remove(activity)
     }
 
     override fun onActivitySaveInstanceState(p0: Activity?, p1: Bundle?) {}
 
     override fun onActivityStopped(p0: Activity?) {}
 
-    override fun onActivityCreated(activity: Activity?, p1: Bundle?) {
-        runningActivities++
+    override fun onActivityCreated(activity: Activity, p1: Bundle?) {
+        runningActivities.add(activity)
     }
 
     override fun onActivityResumed(activity: Activity) {

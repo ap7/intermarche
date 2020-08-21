@@ -7,6 +7,7 @@ import android.net.Uri
 import com.adjust.sdk.Adjust
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
@@ -36,6 +37,7 @@ import com.intermarche.moninter.ui.account.management.preferences.NotificationsA
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
@@ -179,9 +181,14 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri, emitter)
                 uri.encodedPath.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri, emitter)
                 uri.encodedPath.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(emitter)
+                uri.encodedPath.matches(PAYMENT_VALIDATION.toRegex()) -> paymentValidation(uri, emitter)
                 else -> emitter.onSuccess(splashScreenIntent)
             }
         }
+    }
+
+    private fun paymentValidation(uri: Uri, emitter: SingleEmitter<Intent>) {
+        emitter.onSuccess(PaymentValidationActivity.createIntent(activity, uri.getQueryParameter("token")))
     }
 
     private fun manageNotificationCenter(emitter: SingleEmitter<Intent>) {

@@ -1768,4 +1768,7 @@
     <string name="optin_account_creation_form_see_decline_personalisation">Je ne souhaite pas que mes communications soient personnalisées.</string>
 
 
+    <string name="payment_validation_error_retry">Une erreur est survenue, veuillez réessayer</string>
+    <string name="payment_validation_error_drop">Une erreur est survenue</string>
+
 </resources>

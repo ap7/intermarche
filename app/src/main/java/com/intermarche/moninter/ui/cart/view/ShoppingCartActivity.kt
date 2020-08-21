@@ -11,6 +11,7 @@ import android.view.MenuItem
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagError.ERROR_CHECKOUT_MIN_CART
 import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
@@ -105,11 +106,15 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val CART_ITM_SCREEN_NAME = "commandes_mon_panier"
         private const val CART_MKP_SCREEN_NAME = "commandes_mon_panier_mkp"
         private const val CAME_FROM_DOUBLE_CART = "come_from_double_cart"
-        fun createIntent(source: Context) = if (LocalFeatureFlipping.isMarketPlaceEnabled()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()
-        fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType) =
+        const val EXTRA_PAYMENT_ERROR = "extra-payment-error"
+        fun createIntent(source: Context, paymentError: Boolean = false) = (if (LocalFeatureFlipping.isMarketPlaceEnabled()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()).apply {
+            putExtra(EXTRA_PAYMENT_ERROR, paymentError)
+        }
+        fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType, paymentError: Boolean = false) =
                 source.intentFor<ShoppingCartActivity>().apply {
                     putExtra(CAME_FROM_DOUBLE_CART, doubleCart)
                     putExtra(CART_TYPE_EXTRA_KEY, cartType)
+                    putExtra(EXTRA_PAYMENT_ERROR, paymentError)
                 }
 
     }
@@ -203,6 +208,18 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         toolbar?.setNavigationOnClickListener { handleBack() }
         androidResources = AndroidResources(this)
         swipeRefresh.setOnRefreshListener(::refreshData)
+        checkPaymentError(intent)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        checkPaymentError(intent)
+    }
+
+    private fun checkPaymentError(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_PAYMENT_ERROR, false) == true) {
+            displaySnackbar(string.payment_validation_error_drop)
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

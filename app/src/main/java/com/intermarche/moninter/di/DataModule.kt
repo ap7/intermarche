@@ -93,6 +93,8 @@ import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductL
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.data.order.PlaceOrderService
+import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
+import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
@@ -124,6 +126,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -692,4 +695,10 @@ class DataModule {
     @Provides
     @Singleton
     fun provideFeatureFlippgingRepository(remoteConfigContract: RemoteConfigContract): FeatureFlippingRepository = FeatureFlippingRepositoryImp(remoteConfigContract)
+
+    @Provides
+    @Singleton
+    fun providePaymentValidationRepository(paymentApi: PaymentApi) : PaymentRepository{
+        return PaymentRepositoryImpl(paymentApi)
+    }
 }

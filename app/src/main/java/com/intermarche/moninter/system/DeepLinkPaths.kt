@@ -26,3 +26,5 @@ internal const val RAYONS_PATH = "/rayons/.*"
 internal const val MAT_PATH="mat"
 internal const val PUSH="push"
 internal const val PROMO="promos"
+
+internal const val PAYMENT_VALIDATION = "/paiement/validation"

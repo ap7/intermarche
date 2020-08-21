@@ -148,6 +148,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                                shouldSendScreenTag.onNext(true)
                                            }
                                            DOUBLE -> {
+                                               listener?.showPaymentErrorMessage()
                                                emptyStateCartViewModel.set(null)
                                                firstStart.set(false)
                                                isNotECommerce.set(false)
@@ -181,6 +182,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                            }
 
                                            EMPTY -> {
+                                               listener?.showPaymentErrorMessage()
                                                shouldSendScreenTag.onNext(true)
                                                firstStart.set(false)
                                                visibilityItmCart.set(false)
@@ -276,6 +278,8 @@ interface TwoShoppingCartListener {
     fun onEmptyCartStateClick(isUserConnected: Boolean)
     fun onStoreSelectorClick()
     fun updateScreenName(screenName: String)
+    //In case of a payment error, and the user has to stay on this screen, display the payment error message.
+    fun showPaymentErrorMessage()
 }
 
 class NotECommerceViewModel(val callback: () -> Unit) {

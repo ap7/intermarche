@@ -70,6 +70,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInterac
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
@@ -101,6 +102,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.system.PaymentValidationViewModelFactory
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
@@ -868,4 +870,9 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): InnitExplanationViewModelFactory = InnitExplanationViewModelFactory(scoreLevelsRepository)
+
+    @Provides
+    fun providePaymentValidationViewModelFactory(paymentRepository: PaymentRepository): PaymentValidationViewModelFactory {
+        return PaymentValidationViewModelFactory(paymentRepository)
+    }
 }

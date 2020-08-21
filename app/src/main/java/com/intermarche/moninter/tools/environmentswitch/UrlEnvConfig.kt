@@ -31,7 +31,8 @@ class UrlEnvConfig private constructor(
         val favouriteListsUrl: String,
         val dataLayerUrl: String,
         val luckyCartBaseUrl: String,
-        val luckyCartGameUrl: String
+        val luckyCartGameUrl: String,
+        val paymentBaseUrl: String
 ) {
 
 
@@ -53,7 +54,8 @@ class UrlEnvConfig private constructor(
                           mkpOrders = "https://uat-mkt.mousquetaires.com/op/orders?connect=true",
                           favouriteListsUrl = "/consommateur/v1/consommateurs/",
                           luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-                          luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                          luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                          paymentEnv = "/payment/v1/payments/")
 
         val INTEG = wsConfig(baseUrl = "https://int-api-red.mousquetaires.com",
                              newsletterEnv = "/gestiondecompte/v1/moncompte/",
@@ -72,7 +74,8 @@ class UrlEnvConfig private constructor(
                              mkpOrders = "https://int-mkt.mousquetaires.com/op/order/delivery?connect=true",
                              favouriteListsUrl = "/consommateur/v1/consommateurs/",
                              luckyCartUrl = "https://promomatching.luckycart.coluckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-                             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                             luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                             paymentEnv = "/payment/v1/payments/")
 
         val PREPROD = wsConfig(baseUrl = "https://pp-api-red.mousquetaires.com",
                                newsletterEnv = "/gestiondecompte/v1/moncompte/",
@@ -91,26 +94,29 @@ class UrlEnvConfig private constructor(
                                mkpOrders = "https://ppr-www.intermarche-shopping.fr/op/orders?connect=true",
                                favouriteListsUrl = "/consommateur/v1/consommateurs/",
                                luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-                               luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                               luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                               paymentEnv = "/payment/v1/payments/")
 
         val HOMOLOGATION = wsConfig(baseUrl = "https://homologation-api-red.mousquetaires.com",
-                               newsletterEnv = "/gestiondecompte/v1/moncompte/",
-                               activationEnv = "/gestiondecompte/v1/moncompte/",
-                               appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
-                               appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
-                               itmConnectDiscoveryUrl = "https://ppr-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_HOMOLOGATION}/.well-known/openid-configuration",
-                               itmConnectDiscoveryUrlLegacy = "https://ppr-itmconnect.mousquetaires.com/auth/realms/${REALM_ITM_CONNECT_HOMOLOGATION}/.well-known/openid-configuration",
-                               loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
-                               termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                               loyaltyBasePath = "/cartefidelite/v1/",
-                               loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
-                               catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
-                               catalinaKey = "1320686422602744",
-                               mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
-                               mkpOrders = "https://ppr-www.intermarche-shopping.fr/op/orders?connect=true",
-                               favouriteListsUrl = "/consommateur/v1/consommateurs/",
-                               luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-                               luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                                    newsletterEnv = "/gestiondecompte/v1/moncompte/",
+                                    activationEnv = "/gestiondecompte/v1/moncompte/",
+                                    appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
+                                    appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
+                                    itmConnectDiscoveryUrl = "https://ppr-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_HOMOLOGATION}/.well-known/openid-configuration",
+                                    itmConnectDiscoveryUrlLegacy = "https://ppr-itmconnect.mousquetaires.com/auth/realms/${REALM_ITM_CONNECT_HOMOLOGATION}/.well-known/openid-configuration",
+                                    loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
+                                    termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
+                                    loyaltyBasePath = "/cartefidelite/v1/",
+                                    loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
+                                    catalinaUrl = "https://itm-preprod.intermarche.uat.couponnetwork.fr",
+                                    catalinaKey = "1320686422602744",
+                                    mkpStep1Cart = "https://ppr-www.intermarche-shopping.fr/op/order/delivery?connect=true",
+                                    mkpOrders = "https://ppr-www.intermarche-shopping.fr/op/orders?connect=true",
+                                    favouriteListsUrl = "/consommateur/v1/consommateurs/",
+                                    luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                                    luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                                    paymentEnv = "/payment/v1/payments/")
+
         val POSTPROD = wsConfig(baseUrl = "https://postprod-api-red.mousquetaires.com",
                                 newsletterEnv = "/gestiondecompte/v1/moncompte/",
                                 activationEnv = "/gestiondecompte/v1/moncompte/",
@@ -128,7 +134,8 @@ class UrlEnvConfig private constructor(
                                 mkpOrders = "https://ppr-www.intermarche-shopping.fr/op/orders?connect=true",
                                 favouriteListsUrl = "/consommateur/v1/consommateurs/",
                                 luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-                                luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                                luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                                paymentEnv = "/payment/v1/payments/")
 
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
                             newsletterEnv = "/gestiondecompte/v1/moncompte/",
@@ -140,14 +147,15 @@ class UrlEnvConfig private constructor(
                             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
                             loyaltyBasePath = "/cartefidelite/v1/",
-                            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/" ,
+                            loyaltyBasePathLegacy = "/cartefidelite/ReferentielMetaService/card/v1/",
                             catalinaUrl = "https://www.bons.intermarche.com",
                             catalinaKey = "1320686422602744",
                             mkpStep1Cart = "https://www.intermarche-shopping.fr/op/order/delivery?connect=true",
                             mkpOrders = "https://www.intermarche-shopping.fr/op/orders?connect=true",
                             favouriteListsUrl = "/consommateur/v1/consommateurs/",
                             luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
-                            luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/")
+                            luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
+                            paymentEnv = "/payment/v1/payments/")
 
         private fun wsConfig(baseUrl: String,
                              appVersionApiBaseUrl: String,
@@ -166,38 +174,40 @@ class UrlEnvConfig private constructor(
                              mkpOrders: String,
                              favouriteListsUrl: String,
                              luckyCartUrl: String,
-                             luckyCartGameUrl: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
-                                                                      accountApiBaseUrl = baseUrl,
-                                                                      newsletterApiBaseUrl = baseUrl + newsletterEnv,
-                                                                      activationApiBaseUrl = baseUrl + activationEnv,
-                                                                      geolocationApiBaseUrl = baseUrl,
-                                                                      loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
-                                                                      loyaltyApiBaseUrlLegacy = baseUrl + loyaltyBasePathLegacy,
-                                                                      storeApiBaseUrl = baseUrl,
-                                                                      productApiBaseUrl = baseUrl,
-                                                                      productCategoryApiBaseUrl = baseUrl,
-                                                                      checkoutApiBaseUrl = baseUrl,
-                                                                      shoppingCartApiBaseUrl = baseUrl,
-                                                                      ordersPlacedApiBaseUrl = baseUrl,
-                                                                      animationsApiBaseUrl = baseUrl,
-                                                                      appVersionApiBaseUrl = appVersionApiBaseUrl,
-                                                                      appProspectusApiBaseUrl = appProspectusApiBaseUrl,
-                                                                      itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
-                                                                      itmConnectDiscoveryUrlLegacy = itmConnectDiscoveryUrlLegacy,
-                                                                      loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
-                                                                      termsOfServiceUrl = termsOfServiceUrl,
-                                                                      couponApiBaseUrl = baseUrl,
-                                                                      catalinaBaseUrl = catalinaUrl,
-                                                                      catalinaKey = catalinaKey,
-                                                                      mkpStep1Cart = mkpStep1Cart,
-                                                                      mkpOrders = mkpOrders,
-                                                                      favouriteListsUrl = baseUrl + favouriteListsUrl,
-                                                                      dataLayerUrl = baseUrl,
-                                                                      luckyCartBaseUrl = luckyCartUrl,
-                                                                      luckyCartGameUrl = luckyCartGameUrl)
+                             luckyCartGameUrl: String,
+                             paymentEnv: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
+                                                                accountApiBaseUrl = baseUrl,
+                                                                newsletterApiBaseUrl = baseUrl + newsletterEnv,
+                                                                activationApiBaseUrl = baseUrl + activationEnv,
+                                                                geolocationApiBaseUrl = baseUrl,
+                                                                loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
+                                                                loyaltyApiBaseUrlLegacy = baseUrl + loyaltyBasePathLegacy,
+                                                                storeApiBaseUrl = baseUrl,
+                                                                productApiBaseUrl = baseUrl,
+                                                                productCategoryApiBaseUrl = baseUrl,
+                                                                checkoutApiBaseUrl = baseUrl,
+                                                                shoppingCartApiBaseUrl = baseUrl,
+                                                                ordersPlacedApiBaseUrl = baseUrl,
+                                                                animationsApiBaseUrl = baseUrl,
+                                                                appVersionApiBaseUrl = appVersionApiBaseUrl,
+                                                                appProspectusApiBaseUrl = appProspectusApiBaseUrl,
+                                                                itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
+                                                                itmConnectDiscoveryUrlLegacy = itmConnectDiscoveryUrlLegacy,
+                                                                loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
+                                                                termsOfServiceUrl = termsOfServiceUrl,
+                                                                couponApiBaseUrl = baseUrl,
+                                                                catalinaBaseUrl = catalinaUrl,
+                                                                catalinaKey = catalinaKey,
+                                                                mkpStep1Cart = mkpStep1Cart,
+                                                                mkpOrders = mkpOrders,
+                                                                favouriteListsUrl = baseUrl + favouriteListsUrl,
+                                                                dataLayerUrl = baseUrl,
+                                                                luckyCartBaseUrl = luckyCartUrl,
+                                                                luckyCartGameUrl = luckyCartGameUrl,
+                                                                paymentBaseUrl = baseUrl + paymentEnv)
     }
 }
 
 const val REALM_ITM_CONNECT_DEFAULT = "red-mobile"
-const val REALM_ITM_CONNECT_HOMOLOGATION= "red-mobile-homologation"
+const val REALM_ITM_CONNECT_HOMOLOGATION = "red-mobile-homologation"
 const val REALM_ITM_CONNECT_POST_PROD = "red-mobile-postprod"

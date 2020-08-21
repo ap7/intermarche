@@ -73,6 +73,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                             }
                         }
                     }
+                    503, 504 -> UnavailableServiceException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                     else -> UnexpectedHttpException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                 }
             }

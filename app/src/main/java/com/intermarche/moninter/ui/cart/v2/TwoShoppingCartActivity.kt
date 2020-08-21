@@ -5,6 +5,7 @@ import android.os.Bundle
 import com.criteo.storetailsdk.tracker.utils.StoTrackerUtils
 import com.criteo.storetailsdk.view.managing.StoPageType.StoCheckoutPage
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
@@ -15,6 +16,7 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toast
@@ -24,6 +26,7 @@ import javax.inject.Inject
 class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activity), TwoShoppingCartListener, ShouldLogoutListener {
 
     @Inject lateinit var viewModel: TwoShoppingCartViewModel
+    var isErrorDisplayed : Boolean = false
     private val binding by bind<com.intermarche.moninter.databinding.ShoppingCartsTypesActivityBinding>(R.id.root)
 
 
@@ -62,9 +65,21 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
         this.screenName = screenName
     }
 
+    override fun onPause() {
+        super.onPause()
+        isErrorDisplayed = false
+    }
+
+    override fun showPaymentErrorMessage() {
+        if (!isErrorDisplayed && intent?.getBooleanExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, false) == true) {
+            displaySnackbar(string.payment_validation_error_drop)
+            isErrorDisplayed = true
+        }
+    }
+
 
     override fun showInterMarcheShoppingCart(finish: Boolean) {
-        goTo(ShoppingCartActivity.createIntent(this, !finish, ITM))
+        goTo(ShoppingCartActivity.createIntent(this, !finish, ITM, intent?.getBooleanExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, false) ?: false))
         overridePendingTransition(0, 0)
         if (finish) {
             finish()
@@ -72,7 +87,7 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
     }
 
     override fun onMarketPlaceCartClick(finish: Boolean) {
-        goTo(ShoppingCartActivity.createIntent(this, !finish, MKP))
+        goTo(ShoppingCartActivity.createIntent(this, !finish, MKP, intent?.getBooleanExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, false) ?: false))
         overridePendingTransition(0, 0)
         if (finish) {
             finish()

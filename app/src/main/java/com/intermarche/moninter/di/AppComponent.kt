@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
+import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.SignOutActivity
@@ -212,4 +213,5 @@ interface AppComponent {
     fun inject(navigableActivity: NavigableActivity)
     fun inject(queueActivity: QueueActivity)
     fun inject(scoreInnitExplanationDialogFragment: ScoreInnitExplanationDialogFragment)
+    fun inject(paymentValidationActivity: PaymentValidationActivity)
 }

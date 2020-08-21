@@ -219,6 +219,7 @@
             android:name=".ui.checkout.payment.PaymentActivity"
             android:label="@string/payment_title"
             android:theme="@style/AppTheme.ColorAccent"
+            android:launchMode="singleTask"
             android:windowSoftInputMode="adjustPan"/>
         <activity
             android:name=".ui.favourite.FavouriteProductsActivity"
@@ -402,6 +403,9 @@
         <activity android:name=".system.ShortcutInterceptorActivity"/>
 
         <meta-data android:name="com.contentsquare.android.clientmode" android:value="${snapShotContentSquare}"/>
+
+        <activity android:name=".system.PaymentValidationActivity"
+            android:launchMode="singleTask"/>
 
     </application>
 

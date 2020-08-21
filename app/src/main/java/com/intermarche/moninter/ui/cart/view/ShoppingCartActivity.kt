@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -31,7 +32,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
@@ -102,6 +102,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         private const val COMPLETE_FORM_REQUEST_CODE = 15
         private const val COMPLETE_CONFLICT_DELETION_CODE = 140
         private const val CART_TYPE_EXTRA_KEY = "cart_type"
+        private const val CART_ITM_SCREEN_NAME = "commandes_mon_panier"
+        private const val CART_MKP_SCREEN_NAME = "commandes_mon_panier_mkp"
         private const val CAME_FROM_DOUBLE_CART = "come_from_double_cart"
         fun createIntent(source: Context) = if (LocalFeatureFlipping.isMarketPlaceEnabled()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()
         fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType) =
@@ -188,8 +190,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             toolbar?.setNavigationIcon(R.drawable.ic_close)
         }
         when (cartType) {
-            ITM -> setTitle(R.string.shopping_cart_intermarche_title)
-            MKP -> setTitle(R.string.shopping_cart_partenair_title)
+            ITM -> {
+                setTitle(R.string.shopping_cart_intermarche_title)
+                contentSquareScreenName = CART_ITM_SCREEN_NAME
+            }
+            MKP -> {
+                setTitle(R.string.shopping_cart_partenair_title)
+                contentSquareScreenName = CART_MKP_SCREEN_NAME
+            }
             else -> return
         }
         toolbar?.setNavigationOnClickListener { handleBack() }

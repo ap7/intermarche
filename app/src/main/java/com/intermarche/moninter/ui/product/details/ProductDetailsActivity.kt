@@ -4,7 +4,6 @@ import android.app.Activity
 import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
-import android.graphics.Rect
 import android.os.Bundle
 import android.transition.TransitionManager
 import android.view.MenuItem
@@ -18,7 +17,6 @@ import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.getkeepsafe.taptargetview.TapTargetView
 import com.google.android.material.tabs.TabLayout
-import com.google.android.material.tabs.TabLayout.BaseOnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
@@ -37,7 +35,10 @@ import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
-import com.intermarche.moninter.ui.product.details.OpenedFrom.*
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
+import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -46,8 +47,17 @@ import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.HIGHLIGHT_PRODUCT_1
+import com.intermarche.moninter.utils.HIGHLIGHT_PRODUCT_2
+import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.into
+import com.intermarche.moninter.utils.rootView
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.product_score_innit_section.*
@@ -60,6 +70,11 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
 
     companion object {
+
+
+        private const val ITM_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit"
+        private const val MKP_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_mkp"
+        private const val INNIT_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_innit"
 
         private const val EXTRA_PRODUCT = "EXTRA_PRODUCT"
         private const val EXTRA_PRODUCTDETAILS = "EXTRA_PRODUCTDETAILS"
@@ -141,6 +156,9 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             familyName = intent.getStringExtra(EXTRA_FAMILY_NAME)
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
+        contentSquareScreenName = product.productScoreInnit?.let {
+            INNIT_PRODUCT_DETAILS_SCREEN_NAME
+        } ?: if (product.isMarketPlace) MKP_PRODUCT_DETAILS_SCREEN_NAME else ITM_PRODUCT_DETAILS_SCREEN_NAME
         tagContext.updatePageBrand(product.brand)
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 

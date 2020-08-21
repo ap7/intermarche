@@ -584,14 +584,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 bindStoreMessage(storeStatus.store)
                 val isStoreEcom = storeStatus.store.eCommerceIsAvailable()
                 if (isStoreEcom) {
-                    screenName = Home_SCREEN_NAME_TAG_ECOM
+                    contentSquareScreenName = Home_SCREEN_NAME_TAG_ECOM
                     manageNextTimeSlot()
                 } else {
-                    screenName = Home_SCREEN_NAME_TAG_NOT_ECOM
+                    contentSquareScreenName = Home_SCREEN_NAME_TAG_NOT_ECOM
                     homeStoreLayout.hideNextTimeSlot()
                 }
                 tagManager.setBatchStoreType(isStoreEcom)
-                tagManager.tagScreenView(this, screenName)
+                tagManager.tagScreenView(this, screenName, contentSquareScreenName)
                 loadBanner(storeStatus)
                 checkTgt(storeStatus.store.id)
             }

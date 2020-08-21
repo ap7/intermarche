@@ -72,6 +72,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     lateinit var signOutViewModel: SignOutViewModel
 
     var screenName: String = javaClass.simpleName
+    var contentSquareScreenName : String? = null
     var dialogLoyaltyCanceled: AlertDialog? = null
 
     val baseCompositeDisposable = CompositeDisposable()
@@ -280,7 +281,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     open fun sendScreenTag() {
-        tagManager.tagScreenView(this, screenName)
+        tagManager.tagScreenView(this, screenName, contentSquareScreenName)
         Timber.e("called tagScreenView ${this.javaClass.simpleName}")
     }
 

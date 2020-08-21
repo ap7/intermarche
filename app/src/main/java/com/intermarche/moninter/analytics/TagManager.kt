@@ -710,7 +710,7 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    private fun sendScreenNameTag(appellant: String) {
+    private fun sendScreenNameTag(appellant: String, contentSquareScreenName: String?) {
         Timber.e("appellant $appellant")
 
         // check for nonNull values before sending them
@@ -734,7 +734,7 @@ class TagManager(private val tagLooper: TagLooper,
                 tagContext.updatePageName(pageName = appellant)
             }
             withContentSquare {
-                contentSquareTagManager.sendScreenView(screenName = it.name, technicalName = appellant)
+                contentSquareTagManager.sendScreenView(screenName = contentSquareScreenName ?: it.name, technicalName = appellant)
             }
             withFireBaseAnalytics {
                 fireBaseTagManager.sendScreenTag(it)
@@ -747,17 +747,17 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     @SuppressLint("CheckResult")
-    fun tagScreenView(context: Context, appellant: String) {
+    fun tagScreenView(context: Context, appellant: String, contentSquareScreenName : String? = null) {
         tagContext.updateEventScreen(appellant)
         if (!isPdmParsed) {
             initPDMData(context)
                     .subscribe({
-                                   sendScreenNameTag(appellant)
+                                   sendScreenNameTag(appellant, contentSquareScreenName)
                                }, {
                                    Timber.e(it.toString())
                                })
         } else {
-            sendScreenNameTag(appellant)
+            sendScreenNameTag(appellant, contentSquareScreenName)
         }
 
     }

@@ -158,7 +158,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
         contentSquareScreenName = product.productScoreInnit?.let {
             INNIT_PRODUCT_DETAILS_SCREEN_NAME
-        } ?: if (product.isMarketPlace) MKP_PRODUCT_DETAILS_SCREEN_NAME else ITM_PRODUCT_DETAILS_SCREEN_NAME
+        }
+                ?: if (product.isMarketPlace) MKP_PRODUCT_DETAILS_SCREEN_NAME else ITM_PRODUCT_DETAILS_SCREEN_NAME
         tagContext.updatePageBrand(product.brand)
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
@@ -185,6 +186,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         viewModel.scoreInnitReceivedObservable.observe(this, Observer {
             highLightInnitSmiley()
         })
+
         nutritionFactTab.addOnTabSelectedListener(object : OnTabSelectedListener {
             override fun onTabReselected(p0: Tab?) {
 
@@ -205,6 +207,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             }
 
         })
+        nutritionFactTab.getTabAt(1)?.select()
         viewModel.scoreInnitExplanationClickedObservable.observe(this, Observer {
             ScoreInnitExplanationDialogFragment.newInstance().apply {
                 this.show(supportFragmentManager, "InnitExplanationDialogFragment")

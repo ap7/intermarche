@@ -184,12 +184,6 @@
                     android:layout_height="wrap_content"
                     android:text="@string/product_details_header_title" />
 
-                <include layout="@layout/product_details_nutriscore"
-                    bind:model="@{model.productNutriscore}" />
-
-                <View visible="@{model.scoreInnitViewModel.value==null}"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/value_16dp" />
 
                 <include layout="@layout/product_score_innit_section"
                     android:layout_width="match_parent"
@@ -273,8 +267,7 @@
 
                                 <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
                                     android:layout_height="match_parent"
-
-                                    android:icon="@drawable/ic_innit" />
+                                    android:icon="@drawable/ic_innit_tab_icon" />
                             </com.google.android.material.tabs.TabLayout>
 
                             <LinearLayout android:id="@+id/nutrition_table"

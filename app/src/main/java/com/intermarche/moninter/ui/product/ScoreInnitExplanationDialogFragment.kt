@@ -25,8 +25,8 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
 
     companion object {
         const val NUTRITION_MODE_KEY = "nutrition_mode_key"
-        fun newInstance(nutritionMode: Boolean=false): ScoreInnitExplanationDialogFragment{
-           return ScoreInnitExplanationDialogFragment().apply {
+        fun newInstance(nutritionMode: Boolean = false): ScoreInnitExplanationDialogFragment {
+            return ScoreInnitExplanationDialogFragment().apply {
                 arguments = Bundle().apply {
                     this.putBoolean(NUTRITION_MODE_KEY, nutritionMode)
                 }

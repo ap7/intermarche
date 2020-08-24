@@ -197,6 +197,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val price = ObservableField<Spannable>()
     val flashSaleViewModel = FlashSaleViewModel()
     val scoreInnitReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val scoreInnitNutritionReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val additiveClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
@@ -501,7 +502,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
         productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
         nutritionFacts.set(productDetails.nutrition?.let {
-            ProductNutritionFactsViewModel(it, scoreLevelsRepository) {
+            ProductNutritionFactsViewModel(it, scoreLevelsRepository, innit = LocalFeatureFlipping.isScoreInitEnabled() && hasScoreInnitNutrition.get()) {
                 scoreInnitNutritionExplanationClickedObservable.value = true
             }
         })

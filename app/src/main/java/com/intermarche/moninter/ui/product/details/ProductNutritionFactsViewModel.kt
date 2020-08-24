@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.product.details.ProductNutritionSectionVa
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.isNullOrEmpty
 
-class ProductNutritionFactsViewModel(private val productNutrition: ProductNutrition, private val scoreLevelsRepository: ScoreLevelsRepository, val onInnitNutritionExplanationClicked: (() -> Unit)?) {
+class ProductNutritionFactsViewModel(private val productNutrition: ProductNutrition, private val scoreLevelsRepository: ScoreLevelsRepository, var innit: Boolean = false, private val onInnitNutritionExplanationClicked: (() -> Unit)?) {
 
     companion object {
         const val NUTRITION_ENERGY_Label = "Energie"
@@ -55,7 +55,6 @@ class ProductNutritionFactsViewModel(private val productNutrition: ProductNutrit
 
     }
 
-    private var innit: Boolean = false
 
     fun showInnitMode(show: Boolean) {
         innit = show
@@ -71,7 +70,8 @@ class ProductNutritionFactsViewModel(private val productNutrition: ProductNutrit
             currentLine++
             data.add(NutritionFact(backgroundColor = currentLine.toColor(),
                                    title = energyKJ.label,
-                                   colorInit = energyKJ.getColorInit(scoreNutritionLevels) ?:energyKCal.getColorInit(scoreNutritionLevels),
+                                   colorInit = energyKJ.getColorInit(scoreNutritionLevels)
+                                           ?: energyKCal.getColorInit(scoreNutritionLevels),
                                    value = "${energyKJ.value}\n(${energyKCal.value})"))
         }
         it.groups?.filterNot {
@@ -114,7 +114,7 @@ class NutritionFact(@ColorRes val backgroundColor: Int,
 
 class NutritionGroup(val title: String,
                      val list: List<AutobindedViewModel>,
-                     override val layout: Int =if (!LocalFeatureFlipping.isScoreInitEnabled()) R.layout.product_details_nutrition_legacy else R.layout.product_details_nutrition,
+                     override val layout: Int = if (!LocalFeatureFlipping.isScoreInitEnabled()) R.layout.product_details_nutrition_legacy else R.layout.product_details_nutrition,
                      override val variable: Int = BR.model) : AutobindedViewModel
 
 class InnitNutritionExplanationViewModel(override val layout: Int = R.layout.innit_nutrition_explanation_view,

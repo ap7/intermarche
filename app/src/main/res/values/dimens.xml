@@ -91,4 +91,5 @@
     <dimen name="delivery_service_provider_image_height">26dp</dimen>
     <dimen name="flash_sale_text_size_cell">9sp</dimen>
     <dimen name="flash_sale_text_size_product_details">12sp</dimen>
+    <dimen name="innit_explanation_dialog_height">500dp</dimen>
 </resources>

@@ -18,10 +18,12 @@ import androidx.browser.customtabs.CustomTabsCallback
 import androidx.browser.customtabs.CustomTabsClient
 import androidx.browser.customtabs.CustomTabsIntent.Builder
 import androidx.browser.customtabs.CustomTabsServiceConnection
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeaturePELMeansOfPaymentEnabled
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -30,10 +32,15 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
@@ -67,8 +74,10 @@ class AccountConnectedFragment : BaseFragment() {
     private val ordersView by bindView<View>(R.id.account_item_orders)
     private val preferencesView by bindView<View>(R.id.account_item_preferences)
     private val helpView by bindView<View>(R.id.account_item_help)
+    private val meansOfPayment by bindView<View>(R.id.account_item_meansOfPayment)
     private val discountView by bindView<View>(R.id.account_item_discount_codes)
     private val signOutView by bindView<View>(R.id.account_signout_textview)
+    private val progressBar by bindView<View>(R.id.progressBar)
 
     private val disposable = CompositeDisposable()
 
@@ -184,6 +193,23 @@ class AccountConnectedFragment : BaseFragment() {
                         AccountOrdersActivity.createIntent(it.context)
                     }
             startActivity(intent)
+        }
+        meansOfPayment.apply {
+            if (isFeaturePELMeansOfPaymentEnabled()) {
+                show()
+                meansOfPayment.setOnClickListener {
+                    disposable += viewModel.observeMeansOfPayments()
+                            .subscribeOn(ItmSchedulers.io())
+                            .observeOn(ItmSchedulers.mainThread())
+                            .doOnSubscribe { progressBar.show() }
+                            .doFinally { progressBar.go() }
+                            .subscribe({
+                                           activity?.openCustomTab(it.redirectURL)
+                                       }, {
+                                           activity?.displaySnackbar(it.toCommonErrorString(resources), Snackbar.LENGTH_LONG)
+                                       })
+                }
+            } else go()
         }
         preferencesView.setOnClickListener { startActivity(NotificationsActivity.createIntent(requireActivity())) }
         discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }

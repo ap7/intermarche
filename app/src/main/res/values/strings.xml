@@ -61,6 +61,8 @@
     <string name="account_item_preferences_title">Mes préférences</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
+    <string name="account_item_meansOfPayment_title">Mes moyens de paiement</string>
+    <string name="account_item_meansOfPayment_subtitle">Vos carte enregistrées</string>
 
     <string name="account_menu_delete">Supprimer mon compte</string>
     <string name="account_menu_general_sales_conditions">CGV</string>

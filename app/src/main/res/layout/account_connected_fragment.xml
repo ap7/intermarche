@@ -154,6 +154,43 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_item_meansOfPayment"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/value_72dp"
+                android:background="@drawable/clickable_button_background"
+                android:visibility="gone">
+
+                <ImageView android:id="@+id/account_item_meansOfPayment_icon"
+                    android:layout_width="@dimen/value_56dp"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@null"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_payment_means" />
+
+                <TextView android:id="@+id/account_item_meansOfPayment_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:text="@string/account_item_meansOfPayment_title"
+                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                    app:layout_constraintBottom_toTopOf="@id/account_item_meansOfPayment_subtitle"
+                    app:layout_constraintStart_toEndOf="@id/account_item_meansOfPayment_icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_chainStyle="packed" />
+
+                <TextView android:id="@+id/account_item_meansOfPayment_subtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_item_meansOfPayment_subtitle"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/account_item_meansOfPayment_title"
+                    app:layout_constraintTop_toBottomOf="@id/account_item_meansOfPayment_title" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_item_preferences"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/value_72dp"
@@ -189,7 +226,6 @@
                     app:layout_constraintTop_toBottomOf="@id/account_item_preferences_title" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-
 
             <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_item_param"
                 android:layout_width="match_parent"
@@ -278,4 +314,27 @@
                 android:textAppearance="@style/AppTheme.TextAppearance.redBold" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <FrameLayout
+        android:id="@+id/progressBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/semi_transparent_shadow"
+        android:clickable="false"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+    </FrameLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

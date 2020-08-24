@@ -41,4 +41,5 @@ object FeatureFlippingIds {
     const val WEIGHT_UNITS_ID = "grammage_units"
     const val FEATURE_DISCOVERY_SMART_CONSO = "feature_discovery_smart_conso"
     const val MAX_VOLUME_ERROR_MANAGEMENT_ID = "60L_error_management"
+    const val PEL_MEANS_OF_PAYMENT_ID = "PEL_means_of_payment"
 }

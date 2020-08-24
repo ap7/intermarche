@@ -37,7 +37,7 @@ class AccountViewModelTest {
 
     @Before
     fun before() {
-        viewModel = AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, mock(), mock(), adsFactory, mock(), mock())
+        viewModel = AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, mock(), mock(), adsFactory, mock(), mock(), mock())
     }
 
     @Test

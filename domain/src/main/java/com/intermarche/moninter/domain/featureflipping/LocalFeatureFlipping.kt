@@ -34,6 +34,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NETWOR
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NOMADISM_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NOTIFICATION_CENTER_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PDV_MESSAGE_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PEL_MEANS_OF_PAYMENT_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_IT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.RATING_POPUP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCAN_WITH_LIGHT_AND_BELL_ID
@@ -134,6 +135,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isWeightUnitsEnabled() = isFeatureActivated(WEIGHT_UNITS_ID)
     fun isFeatureDiscoverySmartConso() = isFeatureActivated(FEATURE_DISCOVERY_SMART_CONSO)
     fun isFeatureMaxVolumeEnabled() = isFeatureActivated(MAX_VOLUME_ERROR_MANAGEMENT_ID)
+    fun isFeaturePELMeansOfPaymentEnabled() = isFeatureActivated(PEL_MEANS_OF_PAYMENT_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

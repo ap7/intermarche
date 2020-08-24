@@ -8,13 +8,16 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.payment.MeansOfPaymentRequest
+import com.intermarche.moninter.domain.payment.MeansOfPaymentResponse
+import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
-import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.Single
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
@@ -27,7 +30,8 @@ class AccountViewModel(val userSession: UserSession,
                        favouriteListsRepository: FavouriteListsRepository,
                        adsFactory: AdsFactory,
                        onlinePreferences: OnlinePreferences,
-                       localPreferences: LocalPreferences) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences) {
+                       localPreferences: LocalPreferences,
+                       private val paymentRepository: PaymentRepository) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences) {
 
     val isConnected: Boolean
         get() = userSession.isSignedIn()
@@ -44,6 +48,15 @@ class AccountViewModel(val userSession: UserSession,
 
 
     fun observeStoreStatus(): Observable<StoreStatus> = storesManager.observeStoreStatus()
+
+    fun observeMeansOfPayments(): Single<MeansOfPaymentResponse> {
+        val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
+        val firstName = onlinePreferences.getAccount()?.firstName ?: ""
+        val lastName = onlinePreferences.getAccount()?.lastName ?: ""
+        return if (rcId.isBlank() || firstName.isBlank() || lastName.isBlank()) {
+            Single.error(Throwable())
+        } else paymentRepository.getPELMeansOfPaymentUrl(MeansOfPaymentRequest(lastName = lastName, firstName = firstName, walletId = rcId))
+    }
 
 }
 

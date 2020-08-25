@@ -8,6 +8,7 @@
 
         <import type="androidx.core.content.ContextCompat" />
 
+
         <variable name="model"
             type="com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel" />
     </data>
@@ -323,6 +324,7 @@
             android:layout_marginTop="@dimen/value_4dp"
             android:background="@drawable/score_init_product_item_background"
             android:minWidth="@dimen/value_80dp"
+            stroke="@{model.getScoreInnitColor()}"
             android:orientation="vertical"
             bind:layout_constraintStart_toEndOf="@id/score_border"
             bind:layout_constraintTop_toTopOf="parent">

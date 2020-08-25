@@ -14,11 +14,12 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import io.reactivex.Completable
 import io.reactivex.Single
 import timber.log.Timber
 
-class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteListsApi, val onlinePreferences: OnlinePreferences, private val storesManager: UserStoresManager, val cache: Cache<Array<ShoppingListItem>>, val gson: Gson) : FavouriteListsRepository {
+class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteListsApi, val onlinePreferences: OnlinePreferences, private val storesManager: UserStoresManager, val cache: Cache<Array<ShoppingListItem>>, val gson: Gson, val scoreLevelsRepository: ScoreLevelsRepository) : FavouriteListsRepository {
 
     companion object {
         const val FAVOURITE_SHOPPING_LISTS_CACHE_KEY = "FAVOURITE_SHOPPING_LISTS_CACHE_KEY"
@@ -41,12 +42,20 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
 
     override fun getFavouriteShoppingListDetails(listId: String, query: Query): Single<List<Product>> {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
-        return storesManager.getStoreOrError()
-                .flatMap {
-                    favouriteListsApi.getShoppingListDetails(rcId = rcId, listId = listId, pdvId = it.id, body = query.toJson(true))
-                }.map { category ->
-                    category.toProductList(withFilter = false, isCurrentBenefitEnabled = LocalFeatureFlipping.isCurrentlyBenefitEnabled(), isGoodDealEnabled = LocalFeatureFlipping.isGoodDealBenefitEnabled()).products
+        return if (LocalFeatureFlipping.isScoreInitEnabled()) {
+            scoreLevelsRepository.getScoreLevels()
+        } else {
+            Single.just(emptyList())
+        }
+                .flatMap { scoreLevels ->
+                    storesManager.getStoreOrError()
+                            .flatMap {
+                                favouriteListsApi.getShoppingListDetails(rcId = rcId, listId = listId, pdvId = it.id, body = query.toJson(true))
+                            }.map { category ->
+                                category.toProductList(withFilter = false, isCurrentBenefitEnabled = LocalFeatureFlipping.isCurrentlyBenefitEnabled(), isGoodDealEnabled = LocalFeatureFlipping.isGoodDealBenefitEnabled(), scoreLevels = scoreLevels).products
+                            }
                 }
+
     }
 
     override fun updateProductsInList(listId: String, productList: List<Product>, isAddCall: Boolean): Completable {

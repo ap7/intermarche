@@ -359,8 +359,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideProductRepository(productSearchApi: ProductSearchApi, cacheSearch: Cache<ProductsSearchResponseJson>, cacheUsualProduct: Cache<Array<ProductJson>>,scoreLevelsRepository: ScoreLevelsRepository): ProductSearchRepository {
-        return NetworkProductSearchRepository(productSearchApi, cacheSearch, cacheUsualProduct,scoreLevelsRepository)
+    fun provideProductRepository(productSearchApi: ProductSearchApi, cacheSearch: Cache<ProductsSearchResponseJson>, cacheUsualProduct: Cache<Array<ProductJson>>, scoreLevelsRepository: ScoreLevelsRepository): ProductSearchRepository {
+        return NetworkProductSearchRepository(productSearchApi, cacheSearch, cacheUsualProduct, scoreLevelsRepository)
     }
 
     @Provides
@@ -423,8 +423,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideShopRepository(productApi: ProductSearchApi, homeShopsCache: Cache<HomeShops>, shopCache: Cache<Shop>, galleryCache: Cache<Gallery>,scoreLevelsRepository: ScoreLevelsRepository): ShopRepository {
-        return NetworkShopRepository(productApi, homeShopsCache, shopCache, galleryCache,scoreLevelsRepository)
+    fun provideShopRepository(productApi: ProductSearchApi, homeShopsCache: Cache<HomeShops>, shopCache: Cache<Shop>, galleryCache: Cache<Gallery>, scoreLevelsRepository: ScoreLevelsRepository): ShopRepository {
+        return NetworkShopRepository(productApi, homeShopsCache, shopCache, galleryCache, scoreLevelsRepository)
     }
 
     @Provides
@@ -445,8 +445,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager, cache: Cache<Array<ShoppingListItem>>, gson: Gson): FavouriteListsRepository {
-        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager, cache = cache, gson = gson)
+    fun provideFavouriteListsRepository(favouriteListsApi: FavouriteListsApi, onlinePreferences: OnlinePreferences, userStoresManager: UserStoresManager, cache: Cache<Array<ShoppingListItem>>, gson: Gson, scoreLevelsRepository: ScoreLevelsRepository): FavouriteListsRepository {
+        return NetworkFavouriteListsRepository(favouriteListsApi, onlinePreferences, userStoresManager, cache = cache, gson = gson, scoreLevelsRepository = scoreLevelsRepository)
     }
 
 
@@ -698,7 +698,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun providePaymentValidationRepository(paymentApi: PaymentApi) : PaymentRepository{
+    fun providePaymentValidationRepository(paymentApi: PaymentApi): PaymentRepository {
         return PaymentRepositoryImpl(paymentApi)
     }
 }

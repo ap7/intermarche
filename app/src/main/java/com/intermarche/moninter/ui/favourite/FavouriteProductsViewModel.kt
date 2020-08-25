@@ -57,6 +57,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductR
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
 import com.intermarche.moninter.ui.product.formattedScore
+import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -753,8 +754,8 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
     val origin = cellModel.productOrigin
     val flashSaleViewModel = FlashSaleViewModel(isInCell = true)
     private var countDownTimerFlashSale: CountDownTimer? = null
-    val scoreInnitFormatted = ObservableField<String>()
-    val productScoreInnit = ObservableField<ProductScoreInnit>()
+    val scoreInnitFormatted: String = cellModel.product.productScoreInnit?.formattedScore() ?: ""
+    val productScoreInnit = cellModel.product.productScoreInnit
 
 
     init {
@@ -765,10 +766,6 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
             },
                                           product = cellModel.product,
                                           resources = resources)
-        }
-        cellModel.product.productScoreInnit?.let {
-                productScoreInnit.set(it)
-                scoreInnitFormatted.set(it.formattedScore())
         }
 
     }
@@ -800,6 +797,9 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
         checkedStateListener?.onCheckStateChanged()
     }
 
+    fun getScoreInnitColor(): Int? {
+        return productScoreInnit?.getScoreColor()
+    }
 
     fun getOrigin(context: Context): String = cellModel.productOrigin?.toOriginFormat(context) ?: ""
 

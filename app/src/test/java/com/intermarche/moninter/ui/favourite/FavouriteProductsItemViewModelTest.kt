@@ -29,9 +29,10 @@ class FavouriteProductsItemViewModelTest {
     @Mock private lateinit var listener: FavouriteProductsViewModel.FavouriteProductsListener
     private val product = ProductData().domain.product
     private val productCellModel: CellProductModel = product.toCellModel(locale = Locale.FRANCE,
-                                                                                resources = AndroidResources(RuntimeEnvironment.application))
+                                                                         resources = AndroidResources(RuntimeEnvironment.application))
     private lateinit var viewModel: FavouriteProductsItemViewModel
     private lateinit var resources: AndroidResources
+
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
@@ -213,7 +214,7 @@ class FavouriteProductsItemViewModelTest {
         val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
         val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram))
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
-                                                                                                       resources = AndroidResources(RuntimeEnvironment.application))
+                                                                                                resources = AndroidResources(RuntimeEnvironment.application))
 
         viewModel = FavouriteProductsItemViewModel(cellModel = productCellModelWithQuality,
                                                    listener = listener,
@@ -241,7 +242,7 @@ class FavouriteProductsItemViewModelTest {
         val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
         val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram, qualityPictogram2))
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
-                                                                                                       resources = AndroidResources(RuntimeEnvironment.application))
+                                                                                                resources = AndroidResources(RuntimeEnvironment.application))
 
         viewModel = FavouriteProductsItemViewModel(cellModel = productCellModelWithQuality,
                                                    listener = listener,
@@ -269,7 +270,7 @@ class FavouriteProductsItemViewModelTest {
         val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
         val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram, qualityPictogram2, qualityPictogram3))
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
-                                                                                                       resources = AndroidResources(RuntimeEnvironment.application))
+                                                                                                resources = AndroidResources(RuntimeEnvironment.application))
 
         viewModel = FavouriteProductsItemViewModel(cellModel = productCellModelWithQuality,
                                                    listener = listener,
@@ -296,7 +297,7 @@ class FavouriteProductsItemViewModelTest {
         val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
         val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram, notQualityPictogram, qualityPictogram2, qualityPictogram3))
         val productCellModelWithQuality: CellProductModel = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
-                                                                                                       resources = AndroidResources(RuntimeEnvironment.application))
+                                                                                                resources = AndroidResources(RuntimeEnvironment.application))
 
         viewModel = FavouriteProductsItemViewModel(cellModel = productCellModelWithQuality,
                                                    listener = listener,

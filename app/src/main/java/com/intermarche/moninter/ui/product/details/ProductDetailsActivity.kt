@@ -137,6 +137,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private var universeName: String? = null
     private var shelfName: String? = null
     private var familyName: String? = null
+    private var sendTag = false
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
@@ -225,6 +226,15 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             }
         })
 
+        viewModel.detailsLoadedObservable.observe(this, Observer {
+            sendTag = true
+            if (it != null) {
+                productDetails = it
+            }
+            tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
+                    ?: 0, productNutrition = productDetails?.nutrition)
+        })
+
         pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, isImageProductZoomEnabled())
         viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
@@ -255,8 +265,11 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         super.onResume()
         tagManager.trackScreenCriteo(StoProductPage, product = product, univers = universeName, shelf = universeName, family = familyName)
         viewModel.listener = this
-        tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
-                ?: 0)
+        if (sendTag) {
+            tagManager.sendProductDetailECom(this, product, viewModel.currentQuantity.get().toString().toIntOrNull()
+                    ?: 0, productNutrition = productDetails?.nutrition)
+        }
+
     }
 
     override fun onPause() {
@@ -281,7 +294,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
      * ViewModel listeners
      * ****************************************/
     override fun onAddToCart(offerId: String?) {
-        addToShoppingCart(product, tagManager = tagManager, action = { quantity ->
+        addToShoppingCart(product, tagManager = tagManager, isInDetails = true, productNutrition = productDetails?.nutrition, action = { quantity ->
             viewModel.updateItemQuantity(product, quantity, offerId = offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(product)))
         tagManager.sendAddToCartFromProductDetails(product)
@@ -346,12 +359,12 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
      * ****************************************/
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = viewModel.currentOfferId)
-        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity, isInDetails = true, productNutrition = productDetails?.nutrition)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
     }
 
     override fun onAddToShoppingListClick(product: Product) {
-        tagManager.sendAddToCartECom(product, this, 1, 0, form = SHOPPING_LIST)
+        tagManager.sendAddToCartECom(product, this, 1, 0, form = SHOPPING_LIST, isInDetails = true, productNutrition = productDetails?.nutrition)
         tagManager.sendAddToSHoppingListInteractionEvent(this, product.idProduit)
         ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
     }

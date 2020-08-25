@@ -36,6 +36,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
@@ -734,7 +735,8 @@ class TagManager(private val tagLooper: TagLooper,
                 tagContext.updatePageName(pageName = appellant)
             }
             withContentSquare {
-                contentSquareTagManager.sendScreenView(screenName = contentSquareScreenName ?: it.name, technicalName = appellant)
+                contentSquareTagManager.sendScreenView(screenName = contentSquareScreenName
+                        ?: it.name, technicalName = appellant)
             }
             withFireBaseAnalytics {
                 fireBaseTagManager.sendScreenTag(it)
@@ -747,7 +749,7 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     @SuppressLint("CheckResult")
-    fun tagScreenView(context: Context, appellant: String, contentSquareScreenName : String? = null) {
+    fun tagScreenView(context: Context, appellant: String, contentSquareScreenName: String? = null) {
         tagContext.updateEventScreen(appellant)
         if (!isPdmParsed) {
             initPDMData(context)
@@ -935,10 +937,10 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendAddToCartECom(product: Product, context: Context, newQuantity: Int, oldQuantity: Int, form: ADD_TO_CART_FROM = CLASSIC) {
+    fun sendAddToCartECom(product: Product, context: Context, newQuantity: Int, oldQuantity: Int, form: ADD_TO_CART_FROM = CLASSIC, isInDetails: Boolean = false, productNutrition: ProductNutrition? = null) {
         if (newQuantity > oldQuantity) {
             val bundleArray = ArrayList<Bundle>()
-            bundleArray.add(product.toBundle(newQuantity - oldQuantity, context = context))
+            bundleArray.add(product.toBundle(newQuantity - oldQuantity, context = context, isInDetails = isInDetails, productNutrition = productNutrition))
             updatePageProperties(context)
             tagEComEvent(context, extraBundle = bundleArray, appellant = when (form) {
                 CLASSIC -> "ecom_add_to_cart"
@@ -955,7 +957,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int, appellant: String = "ecom_remove_from_cart") {
         val bundleArray = ArrayList<Bundle>()
-        bundleArray.add(product.toBundle(quantityToRemove, context = context))
+        bundleArray.add(product.toBundle(quantityToRemove, context = context, isInDetails = false, productNutrition = null))
         updatePageProperties(context)
         tagEComEvent(context, extraBundle = bundleArray, appellant = appellant, singleElement = true)
     }
@@ -989,13 +991,13 @@ class TagManager(private val tagLooper: TagLooper,
     fun sendProductClickECom(context: Context, product: Product, quantity: Int) {
         updatePageProperties(context)
         tagEComEvent(context,
-                     extraBundle = arrayListOf(product.toBundle(quantity, context = context)),
+                     extraBundle = arrayListOf(product.toBundle(quantity, context = context, isInDetails = false, productNutrition = null)),
                      appellant = "ecom_product_selected",
                      singleElement = true)
     }
 
-    fun sendProductDetailECom(context: Context, product: Product, quantity: Int) {
-        tagEComEvent(context, appellant = "ecom_product_detail", extraBundle = arrayListOf(product.toBundle(quantity, context = context)), singleElement = true)
+    fun sendProductDetailECom(context: Context, product: Product, quantity: Int, productNutrition: ProductNutrition?) {
+        tagEComEvent(context, appellant = "ecom_product_detail", extraBundle = arrayListOf(product.toBundle(quantity, context = context, isInDetails = true, productNutrition = productNutrition)), singleElement = true)
     }
 
     fun sendAddToSHoppingListInteractionEvent(context: Context, productId: String) {
@@ -1007,7 +1009,7 @@ class TagManager(private val tagLooper: TagLooper,
         withBatch { logout() }
     }
 
-    fun setBatchStoreType(isStoreEcom : Boolean) {
+    fun setBatchStoreType(isStoreEcom: Boolean) {
         withBatch { tagClientStoreType(isStoreEcom) }
     }
 
@@ -1017,13 +1019,13 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendDisplayCartECom(context: Context, items: List<Item>) {
         tagEComEvent(context, appellant = "ecom_cart_display", extraBundle = items.map {
-            it.product.toBundle(quantity = it.product.getQuantity(it.quantityIncrementCount), context = context)
+            it.product.toBundle(quantity = it.product.getQuantity(it.quantityIncrementCount), context = context,isInDetails = false, productNutrition = null)
         }.toJavaArrayList())
     }
 
     fun sendCheckoutStepECom(context: Context, items: List<Item>) {
         tagEComEvent(context, appellant = "ecom_checkout_step", extraBundle = items.map {
-            it.product.toBundle(quantity = it.quantityIncrementCount, context = context)
+            it.product.toBundle(quantity = it.quantityIncrementCount, context = context,isInDetails = false, productNutrition = null)
         }.toJavaArrayList())
     }
 

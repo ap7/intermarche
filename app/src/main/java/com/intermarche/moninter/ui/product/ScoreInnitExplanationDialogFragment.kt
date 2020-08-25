@@ -10,6 +10,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.InnitExplanationsDialogBinding
 import com.intermarche.moninter.databinding.InnitExplanationsNutritionDialogBinding
 import com.intermarche.moninter.databinding.InnitNutritionExplanationViewBinding
@@ -22,6 +23,8 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
     private var nutritionMode: Boolean = false
     @Inject lateinit var viewModelFactory: InnitExplanationViewModelFactory
     lateinit var viewModel: InnitExplanationViewModel
+    @Inject lateinit var tagManager: TagManager
+
 
     companion object {
         const val NUTRITION_MODE_KEY = "nutrition_mode_key"
@@ -33,6 +36,10 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
             }
 
         }
+        const val screenNameGA="ScoreInnitExplanationDialogFragment"
+        const val screenNameNutritionGA="ScoreInnitNuttritionExplanationDialogFragment"
+        const val screenNameNutritionContentSquare="infos_valeurs_nutrionelles_innit"
+        const val screenNameContentSquare="infos_score_innit"
     }
 
     override fun onAttach(context: Context) {
@@ -74,5 +81,9 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
             setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             setGravity(Gravity.CENTER)
         }
+        activity?.let {
+            tagManager.tagScreenView(it.baseContext, if (nutritionMode) screenNameNutritionGA else screenNameGA,if (nutritionMode)screenNameNutritionContentSquare else  screenNameContentSquare)
+        }
+
     }
 }

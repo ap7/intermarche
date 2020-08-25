@@ -20,6 +20,21 @@ import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SERVICE_TYP
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SLOT_TIME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_TOTAL_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_CODE_VALUE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_104
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_107
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_108
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_109
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_117
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_118
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_57
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_58
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_59
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_60
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_62
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_63
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_64
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_65
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_66
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
@@ -31,6 +46,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
@@ -39,6 +55,9 @@ import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING.HIGH
+import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING.BAD
+import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.search.Query
@@ -70,9 +89,9 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     }
 
     @SuppressLint("CheckResult")
-    fun observeLoyaltyStore(){
+    fun observeLoyaltyStore() {
         onlinePreferences.observeLoyaltyStore().subscribe {
-            if (it is StorePresent){
+            if (it is StorePresent) {
                 onLoyaltyStoreSaved(it.store)
             } else {
                 onLoyaltyStoreRemoved()
@@ -238,8 +257,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
             }
 
             if (pageFilterValue.isNotEmpty()) {
-                screensVariables[PAGE_FILTER_KEY] = pageFilterValue.joinToString ("::" )
-             } else {
+                screensVariables[PAGE_FILTER_KEY] = pageFilterValue.joinToString("::")
+            } else {
                 screensVariables.remove(PAGE_FILTER_KEY)
             }
 
@@ -248,7 +267,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         }
     }
 
-    private fun getFilterTagForType(filterList: List<UiFilterGroup>, filterType: Query.Filter.Type) : String? {
+    private fun getFilterTagForType(filterList: List<UiFilterGroup>, filterType: Query.Filter.Type): String? {
         val selectedFilters = filterList.flatMap { filterGroup -> filterGroup.filters.filter { filter -> filter.isSelected && filter.filter.type == filterType } }
         if (selectedFilters.isNotEmpty()) {
             return "${filterType.tagName}::" + selectedFilters.joinToString("::") { selectedFilter -> selectedFilter.name.toSlugify() }
@@ -266,7 +285,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         }
 
         if (pageFilterValue.isNotEmpty()) {
-            screensVariables[PAGE_FILTER_KEY] = pageFilterValue.joinToString ("::" )
+            screensVariables[PAGE_FILTER_KEY] = pageFilterValue.joinToString("::")
         } else {
             screensVariables.remove(PAGE_FILTER_KEY)
         }
@@ -481,14 +500,23 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val PRODUCT_DIMENSION_64 = "dimension64"
         const val PRODUCT_DIMENSION_65 = "dimension65"
         const val PRODUCT_DIMENSION_66 = "dimension66"
+        const val PRODUCT_DIMENSION_107 = "dimension107"
+        const val PRODUCT_DIMENSION_108 = "dimension108"
+        const val PRODUCT_DIMENSION_109 = "dimension109"
+        const val PRODUCT_DIMENSION_110 = "dimension110"
+        const val PRODUCT_DIMENSION_111 = "dimension111"
+        const val PRODUCT_DIMENSION_117 = "dimension117"
+        const val PRODUCT_DIMENSION_118 = "dimension118"
+
     }
+
 }
 
 interface UpdateUserPropertiesListener {
     fun onUpdateUserProperties()
 }
 
-fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null, acceptSubstitution: Boolean? = null): Bundle {
+fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null, acceptSubstitution: Boolean? = null, productNutrition: ProductNutrition?, isInDetails: Boolean): Bundle {
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.ITEM_ID, idProduit)
     //bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
@@ -498,21 +526,49 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     //        ?: TagManager.UNDEFINED)
     bundle.putDouble(FirebaseAnalytics.Param.PRICE, price)
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
-//    bundle.putString(PRODUCT_DIMENSION_57, getBenefitTag(this))
-//    bundle.putString(PRODUCT_DIMENSION_58, getBenefitTag(this))
-//    bundle.putString(PRODUCT_DIMENSION_59, if (context?.isTablet() == true) "Tablet" else "Mobile")
-//    bundle.putLong(PRODUCT_DIMENSION_104, if (isAvailable) 1 else 0)
-//    bundle.putString(PRODUCT_DIMENSION_60, context?.javaClass?.simpleName ?: "")
-//    if (isMarketPlace) {
-//        bundle.putString(PRODUCT_DIMENSION_62, marketPlace?.seller?.name ?: "")
-//        bundle.putString(PRODUCT_DIMENSION_63, marketPlace?.seller?.ratings?.rate?.toString() ?: "")
-//        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString()
-//                ?: "")
-//        bundle.putString(PRODUCT_DIMENSION_65, marketPlace?.offers?.size.toString())
-//    }
-//    acceptSubstitution?.let {
-//        bundle.putString(PRODUCT_DIMENSION_66, it.toString())
-//    }
+    if (LocalFeatureFlipping.isScoreInitEnabled()) {
+        this.productScoreInnit?.let { scoreInnit ->
+            bundle.putString(PRODUCT_DIMENSION_107, "0")
+            bundle.putFloat(PRODUCT_DIMENSION_108, String.format("%.1f", scoreInnit.score).toFloat())
+            if (scoreInnit.isBio) {
+                bundle.putString(PRODUCT_DIMENSION_109, "bio")
+            }
+
+            val countAvoidAdditives = scoreInnit.additives.count { it.rating == HIGH }
+            var badLevelNutritionSectionCount = 0
+            var levelNutritionSectionCount = 0
+            productNutrition?.sections?.flatMap { productNutritionSection ->
+                productNutritionSection.groups?.map { it } ?: emptyList()
+            }?.flatten()?.filter { it.InnitRating != null }?.forEach { section ->
+                levelNutritionSectionCount += 1
+                if (section.InnitRating == BAD) badLevelNutritionSectionCount += 1
+            }
+            if (isInDetails) {
+                bundle.putString(PRODUCT_DIMENSION_117, "${scoreInnit.additives.size}::$countAvoidAdditives")
+                if (productNutrition != null) {
+                    bundle.putString(PRODUCT_DIMENSION_118, "${badLevelNutritionSectionCount}::$levelNutritionSectionCount")
+                }
+
+            }
+        }
+    }
+
+
+    bundle.putString(PRODUCT_DIMENSION_57, getBenefitTag(this))
+    bundle.putString(PRODUCT_DIMENSION_58, getBenefitTag(this))
+    bundle.putString(PRODUCT_DIMENSION_59, if (context?.isTablet() == true) "Tablet" else "Mobile")
+    bundle.putLong(PRODUCT_DIMENSION_104, if (isAvailable) 1 else 0)
+    bundle.putString(PRODUCT_DIMENSION_60, context?.javaClass?.simpleName ?: "")
+    if (isMarketPlace) {
+        bundle.putString(PRODUCT_DIMENSION_62, marketPlace?.seller?.name ?: "")
+        bundle.putString(PRODUCT_DIMENSION_63, marketPlace?.seller?.ratings?.rate?.toString() ?: "")
+        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString()
+                ?: "")
+        bundle.putString(PRODUCT_DIMENSION_65, marketPlace?.offers?.size.toString())
+    }
+    acceptSubstitution?.let {
+        bundle.putString(PRODUCT_DIMENSION_66, it.toString())
+    }
     return bundle
 }
 
@@ -539,7 +595,7 @@ fun OrderTag.toBundle(): Bundle {
     }
     val productsBundle = ArrayList<Bundle>()
     shoppingCartItems.forEach {
-        productsBundle.add(it.product.toBundle(it.quantityIncrementCount, acceptSubstitution = it.acceptsSubstitution))
+        productsBundle.add(it.product.toBundle(it.quantityIncrementCount, acceptSubstitution = it.acceptsSubstitution, isInDetails = false, productNutrition = null))
     }
     bundle.putParcelableArrayList("items", productsBundle)
     return bundle

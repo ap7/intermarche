@@ -197,10 +197,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val price = ObservableField<Spannable>()
     val flashSaleViewModel = FlashSaleViewModel()
     val scoreInnitReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
-    val scoreInnitNutritionReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val additiveClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val detailsLoadedObservable: MutableLiveData<ProductDetails?> = MutableLiveData()
 
     val scoreInnitViewModel: ObservableField<Optional<ScoreInnitViewModel>> = ObservableField(Optional(null))
 
@@ -424,6 +424,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                 }
                             }, { error ->
                                 handler.post {
+                                    detailsLoadedObservable.postValue(null)
                                     Timber.w(error)
                                     isLoading.set(false)
                                 }
@@ -437,6 +438,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun setDetails(productDetails: ProductDetails) {
+        detailsLoadedObservable.postValue(productDetails)
         productDetails.productScoreInnit?.let { productScoreInnit ->
             scoreInnitReceivedObservable.value = true
             scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = productScoreInnit,

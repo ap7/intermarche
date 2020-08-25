@@ -61,6 +61,7 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
+import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.home.TGTGRepository
@@ -113,13 +114,12 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
+import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountViewModel
-import com.intermarche.moninter.ui.account.management.ItmConnectProvider
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
+import com.intermarche.moninter.ui.account.management.*
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
@@ -656,6 +656,18 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession, scoreLevelsRepository: ScoreLevelsRepository): ProductDetailsViewModelFactory {
         return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession, scoreLevelsRepository = scoreLevelsRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAccountFAQViewModelFactory(faqRepo: FAQRepository): AccountFAQViewModelFactory {
+        return AccountFAQViewModelFactory(faqRepo)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAccountFAQDetailViewModelFactory(): AccountFAQDetailViewModelFactory {
+        return AccountFAQDetailViewModelFactory()
     }
 
     @Provides

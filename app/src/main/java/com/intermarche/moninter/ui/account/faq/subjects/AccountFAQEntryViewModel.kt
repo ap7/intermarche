@@ -1,0 +1,21 @@
+package com.intermarche.moninter.ui.account.faq.subjects
+
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.faq.FAQEntry
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+
+class AccountFAQEntryViewModel(private val faqEntry: FAQEntry,
+                               private val onFAQClicked: ((FAQEntry) -> Unit)? = null,
+                               override val layout: Int = R.layout.faq_tile,
+                               override val variable: Int = BR.model) : AutobindedViewModel {
+
+    val label = faqEntry.label
+    var picto = AccountFAQViewModel.FAQCDNUrl + faqEntry.picto
+
+    fun onFAQClicked() {
+        onFAQClicked?.invoke(faqEntry)
+    }
+
+}

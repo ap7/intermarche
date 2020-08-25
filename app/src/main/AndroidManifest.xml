@@ -99,6 +99,16 @@
             android:label="@string/account_help_title"
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:theme="@style/AppTheme.NavigableActivity"/>
+
+		<activity
+			android:name=".ui.account.faq.subjects.AccountFAQActivity"
+			android:label="@string/account_help_faq_title"
+			android:parentActivityName=".ui.account.management.AccountHelpActivity"
+			android:theme="@style/AppTheme.NavigableActivity" />
+     	<activity
+			android:name=".ui.account.faq.detail.AccountFAQDetailActivity"
+			android:parentActivityName=".ui.account.faq.subjects.AccountFAQActivity"
+			android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.sav.AccountSavThemesActivity"
             android:label="@string/account_help_message_us"
@@ -402,7 +412,8 @@
 
         <activity android:name=".system.ShortcutInterceptorActivity"/>
 
-        <meta-data android:name="com.contentsquare.android.clientmode" android:value="${snapShotContentSquare}"/>
+
+		<meta-data android:name="com.contentsquare.android.clientmode" android:value="${snapShotContentSquare}"/>
 
         <activity android:name=".system.PaymentValidationActivity"
             android:launchMode="singleTask"/>

@@ -1,0 +1,41 @@
+package com.intermarche.moninter.ui.account.faq.detail
+
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableFloat
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.faq.FAQAction
+import com.intermarche.moninter.domain.faq.FAQQuestion
+import com.intermarche.moninter.ui.account.faq.detail.answer.FAQAnswerImageViewModel
+import com.intermarche.moninter.ui.account.faq.detail.answer.FAQAnswerTextViewModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+
+class AccountFAQEntryDetailViewModel(private val faqQuestion: FAQQuestion,
+                                     private val onFAQRedirectionClicked: ((FAQAction) -> Unit)? = null,
+                                     override val layout: Int = R.layout.faq_tile_answer,
+                                     override val variable: Int = BR.model) : AutobindedViewModel {
+
+    val labelQuestion = faqQuestion.label
+    val answers = faqQuestion.values.map {
+        when (it.type) {
+            "image" -> {
+                FAQAnswerImageViewModel(it, onFAQRedirectionClicked)
+            }
+            else -> {
+                FAQAnswerTextViewModel(it, onFAQRedirectionClicked)
+            }
+        }
+    }
+    var isTileExpanded = ObservableBoolean(false)
+    var arrowRotation = ObservableFloat(0f)
+
+    fun onClick() {
+        isTileExpanded.set(!isTileExpanded.get())
+        arrowRotation.set(if (isTileExpanded.get()) 180f else 0f)
+    }
+
+    private fun refreshViewsStates() {
+
+    }
+
+}

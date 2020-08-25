@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.faq.detail.answer.FAQAnswerTextViewModel" />
+	</data>
+
+
+	<TextView
+		android:id="@+id/text_answer"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/value_12dp"
+		android:fontFamily="@font/opensans_regular"
+		android:onClick="@{() -> model.onClick()}"
+		android:text="@{model.faqAnswer.value}"
+		android:textColor="@{model.getTextColor(context)}" />
+
+</layout>

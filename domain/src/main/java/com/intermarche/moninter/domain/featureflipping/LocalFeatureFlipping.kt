@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DATA_D
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DIDOMI_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.DISPLAY_WORDING_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.EXCEPTIONAL_DATES_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.FAQ_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.FEATURE_DISCOVERY_SMART_CONSO
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.FID_ORDER_DATE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.GOOD_DEAL_FEATURE_ID
@@ -136,6 +137,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeatureDiscoverySmartConso() = isFeatureActivated(FEATURE_DISCOVERY_SMART_CONSO)
     fun isFeatureMaxVolumeEnabled() = isFeatureActivated(MAX_VOLUME_ERROR_MANAGEMENT_ID)
     fun isFeaturePELMeansOfPaymentEnabled() = isFeatureActivated(PEL_MEANS_OF_PAYMENT_ID)
+    fun isFaqEnabled() = isFeatureActivated(FAQ_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

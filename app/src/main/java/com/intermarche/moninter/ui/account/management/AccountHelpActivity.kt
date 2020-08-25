@@ -2,12 +2,15 @@ package com.intermarche.moninter.ui.account.management
 
 import android.content.Context
 import android.os.Bundle
+import android.view.View
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isHelpCenterV2Enabled
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.showAlertDialog
@@ -88,6 +91,9 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
                 send_message_help_button.setOnClickListener { launchContactSavActivity() }
             }
         }
+
+        account_help_faq.visibility = if (LocalFeatureFlipping.isFaqEnabled()) View.VISIBLE else View.GONE
+        account_help_faq.setOnClickListener { goTo(AccountFAQActivity.createIntent(this)) }
 
         help_version_text.wording = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
     }

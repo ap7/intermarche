@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
+import com.intermarche.moninter.data.network.faq.FAQRepositoryImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -26,6 +27,7 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
+import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
@@ -279,5 +281,11 @@ class DomainModule {
     @Singleton
     fun provideScoreLevelsRepository(remoteConfigContract: RemoteConfigContract): ScoreLevelsRepository {
         return ScoreLevelsRepositoryImp(remoteConfigContract = remoteConfigContract)
+    }
+
+    @Provides
+    @Singleton
+    fun provideFAQRepository(remoteConfigContract: RemoteConfigContract): FAQRepository {
+        return FAQRepositoryImp(remoteConfigContract = remoteConfigContract)
     }
 }

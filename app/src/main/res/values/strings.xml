@@ -1094,6 +1094,7 @@
     <string name="account_empty_address_reminder_msg_dialog">Prenez quelques secondes pour compléter votre compte. Et vous pourrez finaliser votre commande !</string>
 
     <string name="account_help_title">Aide et contact</string>
+    <string name="account_help_faq_title">Questions fréquentes</string>
     <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>
     <string name="account_help_contact_us">Écrivez-nous ou contactez-nous par téléphone\n(du lundi au samedi, de 8h à 21h)</string>
     <string name="account_help_call">Appeler</string>
@@ -1769,6 +1770,10 @@
     <string name="optin_account_creation_form_see_more">Voir plus</string>
     <string name="optin_account_creation_form_see_decline_personalisation">Je ne souhaite pas que mes communications soient personnalisées.</string>
 
+	<!-- FAQ -->
+	<string name="faq_choose_title">Choisissez une thématique</string>
+	<string name="faq_placeholder_title">Bienvenue dans notre FAQ</string>
+	<string name="faq_placeholder_message">Retrouvez ici les futurs thèmes qui pourront répondre à toutes vos questions sur l\'application Intermarché.</string>
 
     <string name="payment_validation_error_retry">Une erreur est survenue, veuillez réessayer</string>
     <string name="payment_validation_error_drop">Une erreur est survenue</string>

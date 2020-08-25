@@ -7,6 +7,8 @@ import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
+import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
@@ -19,16 +21,7 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.LoadedVouchersFragmen
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersListFragment
-import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
-import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
-import com.intermarche.moninter.ui.account.management.AccountCredentialsSuccessActivity
-import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
-import com.intermarche.moninter.ui.account.management.AccountHelpActivity
-import com.intermarche.moninter.ui.account.management.AccountInfoActivity
-import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
-import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity
+import com.intermarche.moninter.ui.account.management.*
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
@@ -211,6 +204,8 @@ interface AppComponent {
     fun inject(accountContactFormDetailsActivity: AccountContactFormDetailsActivity)
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
+    fun inject(faqActivity: AccountFAQActivity)
+    fun inject(faqActivity: AccountFAQDetailActivity)
     fun inject(queueActivity: QueueActivity)
     fun inject(scoreInnitExplanationDialogFragment: ScoreInnitExplanationDialogFragment)
     fun inject(paymentValidationActivity: PaymentValidationActivity)

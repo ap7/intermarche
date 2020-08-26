@@ -257,6 +257,22 @@
                         bind:model="@{model.optOutPubModel}"/>
 
                 </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    textUrlSpan="@{@string/account_preferences_cgu_text}"/>
+
+                <TextView android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    style="@style/AppTheme.TextAppearance.mandatoryFields"
+                    android:text="@string/account_preferences_mandatory_fields"/>
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 

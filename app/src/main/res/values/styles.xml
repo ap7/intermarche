@@ -18,6 +18,12 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.mandatoryFields">
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textColor">@color/very_light_grey</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.score">
         <item name="android:fontFamily">@font/opensans_bold</item>
         <item name="android:textSize">14sp</item>

@@ -124,8 +124,8 @@ class TextViewExtensionsExtensions
 fun setStyleResource(view: TextView, resourceString: String) {
     if (VERSION.SDK_INT >= VERSION_CODES.M) {
         view.setTextAppearance(view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
-    }else{
-        view.setTextAppearance(view.context,view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
+    } else {
+        view.setTextAppearance(view.context, view.context.resources.getIdentifier(resourceString, "style", view.context.packageName))
 
     }
 }
@@ -145,6 +145,11 @@ fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
 @BindingAdapter("textHtml")
 fun setTextHtml(textView: TextView, textHtml: String) {
     textView.text = textHtml.toHtmlSpanned()
+}
+
+@BindingAdapter("textUrlSpan")
+fun setTextUrlSpan(textView: TextView, text: String) {
+    textView.setTextUrlSpan(text)
 }
 
 var TextView.wording: CharSequence?

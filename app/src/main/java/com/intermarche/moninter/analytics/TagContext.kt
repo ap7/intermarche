@@ -529,7 +529,7 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     if (LocalFeatureFlipping.isScoreInitEnabled()) {
         this.productScoreInnit?.let { scoreInnit ->
             bundle.putString(PRODUCT_DIMENSION_107, "0")
-            bundle.putFloat(PRODUCT_DIMENSION_108, String.format("%.1f", scoreInnit.score).toFloat())
+            bundle.putFloat(PRODUCT_DIMENSION_108, scoreInnit.score)
             if (scoreInnit.isBio) {
                 bundle.putString(PRODUCT_DIMENSION_109, "bio")
             }

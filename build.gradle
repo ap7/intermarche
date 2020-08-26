@@ -64,7 +64,7 @@ ext {
     junit_version = "4.12"
     json_assert_version = "1.5.0"
     jjwt_version = '0.10.5'
-    material_version = "1.0.0"
+    material_version = "1.2.0"
     materialprogressbar_version = "1.4.1"
     taptargetview_version = "1.13.0"
     mockito_version = "2.23.0"

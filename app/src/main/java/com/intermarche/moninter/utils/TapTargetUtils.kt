@@ -23,7 +23,7 @@ object TapTargetUtils {
         TapTargetUtils.sharedPreferences = sharedPreferences
     }
 
-    private fun canShowHighlight(key: String): Boolean {
+    fun canShowHighlight(key: String): Boolean {
         return !sharedPreferences.contains(key) && LocalFeatureFlipping.isFeatureDiscoverySmartConso()
     }
 

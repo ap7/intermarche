@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.criteo.storetailsdk.view.StoFormatOptionType
@@ -30,6 +31,8 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
+import com.intermarche.moninter.utils.HIGHLIGHT_LIST
+import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
@@ -206,6 +209,10 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
                                               shelfName = shelf.name,
                                               universeName = universe.name
         )
+    }
+
+    override fun onInnitDisplayed(view: View) {
+        TapTargetUtils.showHighlight(activity as AppCompatActivity, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
     }
 
     override fun onFlashSaleFinished(productId: String) {

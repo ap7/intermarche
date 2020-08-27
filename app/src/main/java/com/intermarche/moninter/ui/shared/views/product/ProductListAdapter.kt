@@ -107,7 +107,7 @@ class ProductListAdapter(private val context: Context,
                 val model = getItem(position)
                 if (model is CellProductModel) {
                     holder.view.apply {
-                        bind(model, isProductReplace, isUserConnected = isUserConnected)
+                        bind(model, isProductReplace, isUserConnected = isUserConnected, onInnitDisplayedListener = { itemCallBacks?.onInnitScoreDisplayed(it) })
                         if (holder.countDownTimer != null) {
                             holder.countDownTimer?.cancel()
                         }
@@ -250,6 +250,7 @@ class ProductListAdapter(private val context: Context,
     interface ItemCallBacks {
         fun onShoppingCartClick(model: CellProductModel)
         fun onShoppingCartQuantityClick(model: CellProductModel)
+        fun onInnitScoreDisplayed(view: View)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
         fun onShowDetails(product: Product, view: ProductCellLayout, position: Int)

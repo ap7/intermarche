@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.utils.databinding
 
+import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.view.View
@@ -145,4 +146,12 @@ fun setMargin(view: View, margin: Int) {
 @BindingAdapter("strokeWidth")
 fun setStrokeWidth(view: MaterialCardView,width:Int){
     view.strokeWidth= view.context.convertDpToPixel(width)
+}
+
+fun View.isFullyVisible(): Boolean {
+    val rect = Rect()
+    if (this.getGlobalVisibleRect(rect) && this.height == rect.height() && this.width == rect.width()) {
+        return true
+    }
+    return false
 }

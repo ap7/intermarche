@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product
 
+import android.graphics.Rect
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -7,7 +8,6 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.databinding.ObservableBoolean
-import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -18,20 +18,13 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
+import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.convertDpToPixel
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.hide
-import com.intermarche.moninter.utils.removeOnClickListener
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.toCalendar
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
 
 class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val emptyView: View,
@@ -44,7 +37,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val tagContext: TagContext,
                              private val tagManager: TagManager,
                              private val isProductReplace: Boolean = false,
-                             private val isUserConnected: Boolean) : ProductListAdapter.ItemCallBacks, RefreshCallbacks {
+                             private val isUserConnected: Boolean) : ProductListAdapter.ItemCallBacks, RefreshCallbacks, RecyclerView.OnScrollListener() {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -52,6 +45,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
     val shouldResetRecyclerPosition = ObservableBoolean(false)
 
+    private var highlightTargetView: View? = null
 
     private val headerViewManager by unsafeLazy {
         val onFilterClick: (() -> Unit)? = if (filterEnabled) { -> callbacks?.onFilterClick() } else null
@@ -164,6 +158,31 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onShoppingCartQuantityClick(model)
     }
 
+    override fun onInnitScoreDisplayed(view: View) {
+        highlightTargetView = view
+        // We displayed an Innit Cell
+        // We add the scroll listener to detect when the recyclerview "settles" and stops scrolling, to display the highlight help
+        recyclerView.addOnScrollListener(this)
+    }
+
+    override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+        super.onScrollStateChanged(recyclerView, newState)
+        if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+            // When the newState is idle, we can try to display the highlight
+            // We remove the scroll listener for this instance in any cases
+            recyclerView.removeOnScrollListener(this)
+            if (highlightTargetView?.isFullyVisible() == true) {
+                // The view is FULLY visible and the recyclerview STOPPED scrolling
+                // We can now display the help and remove the reference to the view
+                callbacks?.onInnitDisplayed(highlightTargetView as View)
+                highlightTargetView = null
+            } else {
+                // If we can't see the view anymore, delete the reference
+                highlightTargetView = null
+            }
+        }
+    }
+
     override fun onLoadNext(nextPosition: Int) {
         callbacks?.onNextPageRequested()
     }
@@ -196,6 +215,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     interface Callbacks {
         fun onShoppingCartClick(model: CellProductModel)
         fun onShoppingCartQuantityClick(model: CellProductModel)
+        fun onInnitDisplayed(view: View)
         fun onSortClick()
         fun onFilterClick()
         fun onFilterDelete(filter: Query.Filter)

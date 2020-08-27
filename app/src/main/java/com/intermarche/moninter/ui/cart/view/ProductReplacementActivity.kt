@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.cart.view
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
@@ -30,11 +31,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewM
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.openRedirectCriteo
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.synthetic.main.product_replacement_activity.*
@@ -156,6 +153,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     override fun onShoppingCartQuantityClick(model: CellProductModel) {
         QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null)
         tagManager.sendUsedQuantityPicker()
+    }
+
+    override fun onInnitDisplayed(view: View) {
+        TapTargetUtils.showHighlight(this, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
     }
 
     override fun onQuickViewOpened(product: Product) {}

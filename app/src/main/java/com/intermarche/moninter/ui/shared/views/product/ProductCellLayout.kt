@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 import com.intermarche.moninter.ui.utils.databinding.setSolid
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
@@ -109,7 +110,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    fun bind(model: CellProductModel, isProductReplace: Boolean, isUserConnected: Boolean) {
+    fun bind(model: CellProductModel, isProductReplace: Boolean, isUserConnected: Boolean, onInnitDisplayedListener: ((view: View) -> Unit)? = null) {
 
         model.product.productScoreInnit?.let { productScoreInit ->
             scoreText.text = productScoreInit.formattedScore()
@@ -119,10 +120,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             setScoreBorderColor(initLogo, productScoreInit)
             scoreContainer.show()
             scoreBorder.show()
-            // We delay the highlight to avoid invalid coordinates as the list constructs itself
-            scoreText.postDelayed({
-                                      TapTargetUtils.showHighlight(context as AppCompatActivity, HIGHLIGHT_LIST, scoreText, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
-                                  }, 300)
+
+            if (TapTargetUtils.canShowHighlight(HIGHLIGHT_LIST) && scoreText.isFullyVisible()) {
+                onInnitDisplayedListener?.invoke(scoreText)
+            }
+
         } ?: kotlin.run {
             scoreContainer.go()
             scoreBorder.go()

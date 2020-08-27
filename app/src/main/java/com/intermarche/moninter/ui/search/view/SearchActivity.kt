@@ -6,9 +6,11 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DefaultItemAnimator
+import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.google.android.material.snackbar.Snackbar
@@ -60,17 +62,8 @@ import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.addView
-import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.inputMethodManager
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.openRedirectCriteo
-import com.intermarche.moninter.utils.rootView
-import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.parcel.Parcelize
@@ -548,6 +541,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         showQuantityPicker(model.product)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromSearch(model.product)
+    }
+
+    override fun onInnitDisplayed(view: View) {
+        TapTargetUtils.showHighlight(this, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
     }
 
     override fun onQuickViewOpened(product: Product) {

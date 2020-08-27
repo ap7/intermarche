@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
@@ -32,6 +33,8 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
+import com.intermarche.moninter.utils.HIGHLIGHT_LIST
+import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
@@ -199,6 +202,10 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         delegate!!.showQuantityPicker(model.product,model.offerId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromShop(model.product)
+    }
+
+    override fun onInnitDisplayed(view: View) {
+        TapTargetUtils.showHighlight(activity as AppCompatActivity, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
     }
 
     override fun onQuickViewOpened(product: Product) {

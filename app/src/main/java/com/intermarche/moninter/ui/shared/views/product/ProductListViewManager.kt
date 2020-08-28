@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import android.graphics.Rect
 import android.os.Bundle
+import android.os.Handler
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
@@ -44,8 +45,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     val shouldResetRecyclerPosition = ObservableBoolean(false)
-
-    private var highlightTargetView: View? = null
 
     private val headerViewManager by unsafeLazy {
         val onFilterClick: (() -> Unit)? = if (filterEnabled) { -> callbacks?.onFilterClick() } else null
@@ -159,27 +158,10 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     override fun onInnitScoreDisplayed(view: View) {
-        highlightTargetView = view
-        // We displayed an Innit Cell
-        // We add the scroll listener to detect when the recyclerview "settles" and stops scrolling, to display the highlight help
-        recyclerView.addOnScrollListener(this)
-    }
-
-    override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-        super.onScrollStateChanged(recyclerView, newState)
-        if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-            // When the newState is idle, we can try to display the highlight
-            // We remove the scroll listener for this instance in any cases
-            recyclerView.removeOnScrollListener(this)
-            if (highlightTargetView?.isFullyVisible() == true) {
-                // The view is FULLY visible and the recyclerview STOPPED scrolling
-                // We can now display the help and remove the reference to the view
-                callbacks?.onInnitDisplayed(highlightTargetView as View)
-                highlightTargetView = null
-            } else {
-                // If we can't see the view anymore, delete the reference
-                highlightTargetView = null
-            }
+        // If after the delay the view is still fully visible, we stop the recycler view and display the help
+        if (view.isFullyVisible()) {
+            recyclerView.stopScroll()
+            callbacks?.onInnitDisplayed(view)
         }
     }
 

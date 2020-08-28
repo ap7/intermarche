@@ -8,6 +8,7 @@ import com.getkeepsafe.taptargetview.TapTarget
 import com.getkeepsafe.taptargetview.TapTargetView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 
 const val SHARED_PREFS_HIGHLIGHT = "sharedprefs_highlight"
 
@@ -32,7 +33,8 @@ object TapTargetUtils {
     }
 
     fun showHighlight(activity: AppCompatActivity, key: String, viewbounds: View, title: Int, desc: Int, listener: TapTargetView.Listener? = null, targetRadius: Int = 44) {
-        if (canShowHighlight(key)) {
+        // Last safety check with the viewbounds
+        if (canShowHighlight(key) && viewbounds.isShown && viewbounds.isFullyVisible()) {
             asSeenHighlight(key)
             TapTargetView.showFor(activity,
                                   TapTarget.forView(viewbounds,

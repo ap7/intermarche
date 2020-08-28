@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.os.Handler
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
@@ -121,9 +122,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             scoreContainer.show()
             scoreBorder.show()
 
-            if (TapTargetUtils.canShowHighlight(HIGHLIGHT_LIST) && scoreText.isFullyVisible()) {
-                onInnitDisplayedListener?.invoke(scoreText)
-            }
+            // We delay the listener call to allow the view some time to be displayed on screen
+            Handler().postDelayed({ onInnitDisplayedListener?.invoke(scoreText)}, 500)
 
         } ?: kotlin.run {
             scoreContainer.go()

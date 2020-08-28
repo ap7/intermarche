@@ -19,8 +19,6 @@ import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.Listener
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -43,7 +41,6 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
     private lateinit var binding: SignupIdentityFormProFragmentBinding
 
     @Inject lateinit var viewModel: SignUpViewModel
-    private var isDisplayed : Boolean = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate(inflater, R.layout.signup_identity_form_pro_fragment, container, false)
@@ -57,20 +54,6 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
         requireActivity().injector.signUpComponent().inject(this)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        if (isDisplayed){
-            viewModel.form.validator.setFormRootView(view as ViewGroup)
-        }
-    }
-
-    override fun setUserVisibleHint(isVisibleToUser: Boolean) {
-        super.setUserVisibleHint(isVisibleToUser)
-        isDisplayed = isVisibleToUser
-        view?.let {
-            viewModel.form.validator.setFormRootView(view as ViewGroup)
-        }
-    }
 
     override fun onAccountCreated() {
         if (isAdded) {
@@ -152,6 +135,9 @@ class SignUpTypeProFragment : BasePlacesFragment(), Listener, OnConnectionFailed
     override fun onResume() {
         super.onResume()
         viewModel.listener = this
+        view?.let {
+            viewModel.form.validator.setFormRootView(view as ViewGroup)
+        }
     }
 
     override fun onPause() {

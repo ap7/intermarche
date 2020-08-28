@@ -111,7 +111,7 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val 
 
 }
 
-fun ProductScoreInnit.formattedScore() = this.score.toInt().toString()
+fun ProductScoreInnit.formattedScore() = "${this.score.toInt()}"
 
 
 @BindingAdapter("resolveSmileyInit")

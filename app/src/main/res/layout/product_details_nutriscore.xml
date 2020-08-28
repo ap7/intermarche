@@ -16,14 +16,11 @@
         <include layout="@layout/product_details_nutriscore_image_section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/value_16dp"
-            android:layout_marginTop="@dimen/value_16dp"
             bind:model="@{model}" />
 
         <include layout="@layout/product_details_nutriscore_tab"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_16dp"
             bind:model="@{model}" />
 

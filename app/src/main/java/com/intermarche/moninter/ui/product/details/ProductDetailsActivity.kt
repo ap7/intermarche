@@ -200,15 +200,14 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                 tab?.position?.let {
                     viewModel.showInnitNutritionInfo(it == 1)
                 }
-                scrollView.post {
-                    scrollView.fullScroll(View.FOCUS_DOWN)
-
-                }
 
             }
 
         })
-        nutritionFactTab.getTabAt(1)?.select()
+        nutritionFactTab.getTabAt(1)?.apply {
+            this.customView = layoutInflater.inflate(R.layout.innit_tab_layout, rootView, false)
+            this.select()
+        }
         viewModel.scoreInnitExplanationClickedObservable.observe(this, Observer {
             ScoreInnitExplanationDialogFragment.newInstance().apply {
                 this.show(supportFragmentManager, "InnitExplanationDialogFragment")

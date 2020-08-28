@@ -184,14 +184,22 @@
                     android:layout_height="wrap_content"
                     android:text="@string/product_details_header_title" />
 
-
-                <include layout="@layout/product_score_innit_section"
+                <LinearLayout visible="@{model.productNutriscore.hasNutriscore || model.scoreInnitViewModel.value!=null}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/value_16dp"
-                    android:layout_marginTop="@dimen/value_16dp"
-                    android:layout_marginBottom="@dimen/value_16dp"
-                    bind:model="@{model.scoreInnitViewModel.value}" />
+                    android:orientation="vertical"
+                    android:padding="@dimen/value_16dp">
+
+                    <include layout="@layout/product_details_nutriscore"
+                        bind:model="@{model.productNutriscore}" />
+
+                    <include layout="@layout/product_score_innit_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        bind:model="@{model.scoreInnitViewModel.value}" />
+                </LinearLayout>
+
 
                 <LinearLayout visible="@{model.productInfo != null || model.nutritionFacts != null}"
                     android:layout_width="match_parent"

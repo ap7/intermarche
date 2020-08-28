@@ -183,10 +183,11 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
-
-        viewModel.scoreInnitReceivedObservable.observe(this, Observer {
-            highLightInnitSmiley()
-        })
+        if (TapTargetUtils.canShowHighlight(HIGHLIGHT_PRODUCT_1)) {
+            viewModel.scoreInnitReceivedObservable.observe(this, Observer {
+                highLightInnitSmiley()
+            })
+        }
 
         nutritionFactTab.addOnTabSelectedListener(object : OnTabSelectedListener {
             override fun onTabReselected(p0: Tab?) {
@@ -241,7 +242,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
     private fun highLightInnitSmiley() {
         scroll_view.post {
-            scroll_view.scrollTo(0, score_header.bottom)
+            scroll_view.scrollTo(0, score_container.bottom)
             TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_1, smilley, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc, object : TapTargetView.Listener() {
                 override fun onTargetClick(view: TapTargetView?) {
                     super.onTargetClick(view)
@@ -249,6 +250,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                 }
             })
         }
+
     }
 
     private fun highLightInnitScore() {

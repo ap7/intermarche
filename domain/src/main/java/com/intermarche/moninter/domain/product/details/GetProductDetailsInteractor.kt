@@ -27,7 +27,7 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                 .flatMap { productDetails ->
                     return@flatMap productDetails.productScoreInnit?.let {
                         Single.zip<Optional<ScoreLevel>, ProductDetails, ProductDetails>(scoreLevelsRepository.getScoreLevelByKey(it.keyRating), Single.just(productDetails), BiFunction { scoreLevel, productDetailsLocal ->
-                            productDetailsLocal.productScoreInnit?.scoreLevel=scoreLevel.value
+                            productDetailsLocal.productScoreInnit?.scoreLevel = scoreLevel.value
                             return@BiFunction productDetailsLocal
                         }).onErrorReturn { t ->
                             Timber.e(t.toString())
@@ -49,6 +49,18 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                             storeId = it.id,
                             productId = productId
                     )
+                }.flatMap { productDetails ->
+                    return@flatMap productDetails.get().productScoreInnit?.let {
+                        Single.zip<Optional<ScoreLevel>, Optional<ProductDetails>, Optional<ProductDetails>>(scoreLevelsRepository.getScoreLevelByKey(it.keyRating), Single.just(productDetails), BiFunction { scoreLevel, productDetailsLocal ->
+                            productDetailsLocal.get().productScoreInnit?.scoreLevel = scoreLevel.value
+                            return@BiFunction productDetailsLocal
+                        }).onErrorReturn { t ->
+                            Timber.e(t.toString())
+                            productDetails
+                        }
+                    } ?: kotlin.run {
+                        Single.just(productDetails)
+                    }
                 }
     }
 

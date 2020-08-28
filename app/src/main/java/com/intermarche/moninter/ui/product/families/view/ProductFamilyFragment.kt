@@ -212,7 +212,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onInnitDisplayed(view: View) {
-        TapTargetUtils.showHighlight(activity as AppCompatActivity, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
+        (activity as? AppCompatActivity)?.let {
+            TapTargetUtils.showHighlight(it, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
+        }
     }
 
     override fun onFlashSaleFinished(productId: String) {

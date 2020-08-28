@@ -10,8 +10,9 @@ import com.intermarche.moninter.ui.account.faq.detail.answer.FAQAnswerImageViewM
 import com.intermarche.moninter.ui.account.faq.detail.answer.FAQAnswerTextViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class AccountFAQEntryDetailViewModel(private val faqQuestion: FAQQuestion,
+class AccountFAQEntryDetailViewModel(val faqQuestion: FAQQuestion,
                                      private val onFAQRedirectionClicked: ((FAQAction) -> Unit)? = null,
+                                     private val onFaqExpanded: ((String) -> Unit)? = null,
                                      override val layout: Int = R.layout.faq_tile_answer,
                                      override val variable: Int = BR.model) : AutobindedViewModel {
 
@@ -31,6 +32,7 @@ class AccountFAQEntryDetailViewModel(private val faqQuestion: FAQQuestion,
 
     fun onClick() {
         isTileExpanded.set(!isTileExpanded.get())
+        if (isTileExpanded.get()) onFaqExpanded?.invoke(faqQuestion.label)
         arrowRotation.set(if (isTileExpanded.get()) 180f else 0f)
     }
 

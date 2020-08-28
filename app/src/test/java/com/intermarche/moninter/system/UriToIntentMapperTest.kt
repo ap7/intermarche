@@ -27,8 +27,10 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.CallbackActivity
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -92,6 +94,9 @@ internal class UriToIntentMapperTest {
     private val shopLink = "${BuildConfig.APP_SCHEME}://intermarche.com/boutique/222"
     private val prospectusLink = "${BuildConfig.APP_SCHEME}://intermarche.com/prospectus/3605"
     private val unkownPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/unknownPath"
+    private val helpPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide"
+    private val faqPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide/faq"
+    private val faqInnitPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide/faq/innit"
 
     private val feedbackCallbackWebLink = "https://intermarche.com/feedback"
 
@@ -103,6 +108,49 @@ internal class UriToIntentMapperTest {
         LocalFeatureFlipping.appFeatures = listOf(Feature(featureId = MARKET_PLACE_FEATURE_ID, featureName = "", isEnabled = true))
         DidomiFeatureFlipping.adjustEnabled = false
         intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock())
+    }
+
+    @Test
+    fun shoudld_dispatch_to_HELP_CENTER() {
+        //given
+        LocalFeatureFlipping.init(mockPreferences)
+        given(userSession.isSignedIn()).willAnswer { true }
+
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(helpPathLink))
+        //when
+        intentMapper.dispatchIntent(intent)
+        //then
+        verify(activity).startActivity(argThat { it.component.className == AccountHelpActivity::class.java.canonicalName })
+    }
+
+    @Test
+    fun shoudld_dispatch_to_FAQ() {
+        //given
+        LocalFeatureFlipping.isTesting = true
+        given(mockPreferences.getBoolean(FeatureFlippingIds.FAQ_ID, false)).willAnswer { true }
+        LocalFeatureFlipping.init(mockPreferences)
+        given(userSession.isSignedIn()).willAnswer { true }
+
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(faqPathLink))
+        //when
+        intentMapper.dispatchIntent(intent)
+        //then
+        verify(activity).startActivity(argThat { it.component.className == AccountFAQActivity::class.java.canonicalName })
+    }
+
+    @Test
+    fun shoudld_dispatch_to_FAQ_INNIT() {
+        //given
+        LocalFeatureFlipping.isTesting = true
+        given(mockPreferences.getBoolean(FeatureFlippingIds.FAQ_ID, false)).willAnswer { true }
+        LocalFeatureFlipping.init(mockPreferences)
+        given(userSession.isSignedIn()).willAnswer { true }
+
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(faqInnitPathLink))
+        //when
+        intentMapper.dispatchIntent(intent)
+        //then
+        verify(activity).startActivity(argThat { it.component.className == AccountFAQActivity::class.java.canonicalName })
     }
 
     @Test

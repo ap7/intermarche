@@ -17,24 +17,29 @@ import javax.inject.Inject
 class AccountFAQActivity : NavigableActivity(R.layout.account_faq_activity, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<AccountFAQActivity>()
+        const val GO_TO_INNIT_FAQ_KEY = "go_to_innit_faq_key"
+        fun createIntent(source: Context, goToInnitFaq: Boolean = false) = source.intentFor<AccountFAQActivity>().apply {
+            putExtra(GO_TO_INNIT_FAQ_KEY, goToInnitFaq)
+        }
     }
 
     @Inject
     lateinit var factory: AccountFAQViewModelFactory
     lateinit var viewModel: AccountFAQViewModel
+    var goToInnitFaq = false
 
     private val bindings by bind<AccountFaqActivityBinding>(R.id.faq_layout)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        goToInnitFaq = intent?.getBooleanExtra(GO_TO_INNIT_FAQ_KEY, false) ?: false
         viewModel = getViewModel { factory.supply() }
 
         bindings.model = viewModel
-        viewModel.getFAQEntries()
+        viewModel.getFAQEntries(goToInnitFaq)
         viewModel.faqEntryClicked.observe(this, Observer {
             goTo(AccountFAQDetailActivity.createIntent(this@AccountFAQActivity, it))
         })

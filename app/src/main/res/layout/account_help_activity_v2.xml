@@ -206,17 +206,18 @@
 				tools:text="Version 1.1.1" />
 		</androidx.constraintlayout.widget.ConstraintLayout>
 
-		<View
-			android:layout_width="match_parent"
-			android:background="@color/grey_shade"
-			android:layout_height="0.5dp"/>
+
 
 		<androidx.constraintlayout.widget.ConstraintLayout
 			android:id="@+id/account_help_faq"
 			android:layout_width="match_parent"
 			android:layout_height="@dimen/value_64dp"
 			android:background="@drawable/clickable_button_background">
-
+            <View
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_width="match_parent"
+                android:background="@color/grey_shade"
+                android:layout_height="0.5dp"/>
 			<ImageView
 				android:id="@+id/account_item_faq_icon"
 				android:layout_width="@dimen/value_56dp"

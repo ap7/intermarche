@@ -29,9 +29,12 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity.Companion
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
@@ -182,8 +185,19 @@ class UriToIntentMapper(private val activity: Activity,
                 uri.encodedPath.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri, emitter)
                 uri.encodedPath.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(emitter)
                 uri.encodedPath.matches(PAYMENT_VALIDATION.toRegex()) -> paymentValidation(uri, emitter)
+                uri.encodedPath.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri,emitter)
                 else -> emitter.onSuccess(splashScreenIntent)
             }
+        }
+    }
+
+    private fun manageHelpCenter(uri: Uri, emitter: SingleEmitter<Intent>) {
+        val pathSegment = uri.pathSegments
+        when (pathSegment.size) {
+            1 -> emitter.onSuccess(AccountHelpActivity.createIntent(activity, notLogOnUserUi = !userSession.isSignedIn()))
+            2 -> emitter.onSuccess(if (pathSegment[1] == FAQ) AccountFAQActivity.createIntent(activity) else AccountHelpActivity.createIntent(activity, notLogOnUserUi = !userSession.isSignedIn()))
+            3 -> emitter.onSuccess(if (pathSegment[1] == FAQ) AccountFAQActivity.createIntent(activity, goToInnitFaq = pathSegment[2] == INNIT) else AccountHelpActivity.createIntent(activity, notLogOnUserUi = !userSession.isSignedIn()))
+            else -> emitter.onSuccess(AccountHelpActivity.createIntent(activity, notLogOnUserUi = !userSession.isSignedIn()))
         }
     }
 

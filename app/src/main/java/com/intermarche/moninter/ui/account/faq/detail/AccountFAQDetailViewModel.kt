@@ -15,9 +15,9 @@ class AccountFAQDetailViewModelFactory {
 
 class AccountFAQDetailViewModel(private val faqQuestions: List<FAQQuestion>) : ViewModel() {
 
-    val faqObservableQuestions = ObservableArrayList<AutobindedViewModel>().apply {
+    val faqObservableQuestions = ObservableArrayList<AccountFAQEntryDetailViewModel>().apply {
         addAll(faqQuestions.map {
-            AccountFAQEntryDetailViewModel(it, ::onFAQRedirectionClicked)
+            AccountFAQEntryDetailViewModel(it, ::onFAQRedirectionClicked, onFaqExpanded = {label-> onFaqQuestionExpanded(label) })
         })
     }
 
@@ -34,6 +34,12 @@ class AccountFAQDetailViewModel(private val faqQuestions: List<FAQQuestion>) : V
             "email" -> {
                 emailRedirection.value = action.value
             }
+        }
+    }
+
+    fun onFaqQuestionExpanded(label: String) {
+        faqObservableQuestions.forEach {
+            if (it.faqQuestion.label != label && it.isTileExpanded.get()) it.isTileExpanded.set(false)
         }
     }
 }

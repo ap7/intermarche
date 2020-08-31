@@ -9,12 +9,10 @@ buildscript {
     ext.gradle_version = "3.4.2"
     ext.google_services_version = "4.3.2"
     ext.groovy_version = "2.4.15"
-    ext.fabric_version = "1.31.1"
 
     repositories {
         google()
         jcenter()
-        maven { url 'https://maven.fabric.io/public' }
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url "https://plugins.gradle.org/m2/" }
 
@@ -24,11 +22,11 @@ buildscript {
     dependencies {
         classpath "com.android.tools.build:gradle:$gradle_version"
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath "io.fabric.tools:gradle:$fabric_version"
         classpath "com.google.gms:google-services:$google_services_version"
         classpath "com.dynatrace.tools:android:$dynatrace_version"
         classpath "io.gitlab.arturbosch.detekt:detekt-gradle-plugin:$detekt_version"
         classpath "org.codehaus.groovy:groovy-all:$groovy_version"
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.2.1'
     }
 
 }
@@ -120,7 +118,6 @@ allprojects {
         } else {
             google()
             jcenter()
-            maven { url 'https://maven.fabric.io/public' }
             maven {
                 url "https://dl.bintray.com/atinternet/maven/"
             }

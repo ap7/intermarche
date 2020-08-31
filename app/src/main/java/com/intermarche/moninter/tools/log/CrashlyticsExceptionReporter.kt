@@ -1,6 +1,6 @@
 package com.intermarche.moninter.tools.log
 
-import com.crashlytics.android.Crashlytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.intermarche.moninter.BuildConfig
 import timber.log.Timber
 
@@ -11,7 +11,7 @@ class CrashlyticsExceptionReporter : ExceptionReporter {
             if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE != "rc") {
                 Timber.wtf(throwable, "Unexpected error will be sent to Crashlytics")
             } else {
-                Crashlytics.logException(Exception(errorTag, throwable))
+                FirebaseCrashlytics.getInstance().recordException(Exception(errorTag, throwable))
             }
         }
     }
@@ -20,7 +20,7 @@ class CrashlyticsExceptionReporter : ExceptionReporter {
         if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE != "rc") {
             Timber.wtf(error)
         } else {
-            Crashlytics.log(error)
+            FirebaseCrashlytics.getInstance().log(error)
         }
     }
 
@@ -28,7 +28,7 @@ class CrashlyticsExceptionReporter : ExceptionReporter {
         if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE != "rc") {
             Timber.wtf(throwable, "Unexpected error will be sent to Crashlytics")
         } else {
-            Crashlytics.logException(throwable)
+            FirebaseCrashlytics.getInstance().recordException(throwable)
         }
     }
 

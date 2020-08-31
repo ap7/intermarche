@@ -20,8 +20,6 @@ import com.batch.android.BatchInAppMessage
 import com.batch.android.BatchModalContent
 import com.batch.android.Config
 import com.bumptech.glide.request.target.ViewTarget
-import com.crashlytics.android.Crashlytics
-import com.crashlytics.android.core.CrashlyticsCore
 import com.dynatrace.android.agent.Dynatrace
 import com.dynatrace.android.agent.comm.CommunicationProblemListener
 import com.dynatrace.android.agent.conf.DynatraceConfigurationBuilder
@@ -44,24 +42,25 @@ import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.SHARED_PREFS_HIGHLIGHT
 import com.intermarche.moninter.utils.TapTargetUtils
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
-import com.jcminarro.philology.*
+import com.jcminarro.philology.Philology
+import com.jcminarro.philology.PhilologyInterceptor
+import com.jcminarro.philology.PhilologyRepository
+import com.jcminarro.philology.PhilologyRepositoryFactory
 import io.didomi.sdk.Didomi
 import io.didomi.sdk.events.ConsentChangedEvent
 import io.didomi.sdk.events.EventListener
-import io.fabric.sdk.android.Fabric
 import io.github.inflationx.viewpump.ViewPump
 import io.reactivex.android.schedulers.AndroidSchedulers
 import org.json.JSONObject
@@ -89,11 +88,6 @@ class MonInterApplication : BuildTypeApplication() {
     override fun onCreate() {
         super.onCreate()
         registerActivityLifecycleCallbacks(lifecycleInterceptor)
-        Fabric.with(this,
-                    Crashlytics.Builder().core(
-                            CrashlyticsCore.Builder()
-                                    .build()
-                    ).build())
         initBatch()
         WordingServiceImp.init(injector)
 
@@ -453,7 +447,7 @@ enum class Vendors(val idDidomi: String) {
     Adjust("c:adjustad4-B7mnaLDj")
 }
 
-class ITMTokenReceiver: BroadcastReceiver() {
+class ITMTokenReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         if (intent != null) {
             val provider = intent.getStringExtra(Batch.EXTRA_REGISTRATION_PROVIDER_NAME)

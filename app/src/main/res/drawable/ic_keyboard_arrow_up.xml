@@ -8,5 +8,5 @@
         android:fillType="nonZero"
         android:strokeColor="#00000000"
         android:fillColor="#333333"
-        android:strokeWidth="1"/>
+        android:strokeWidth="2"/>
 </vector>

@@ -244,13 +244,12 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         scroll_view.post {
             scroll_view.scrollTo(0, score_container.bottom)
             TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_1, smilley, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc, object : TapTargetView.Listener() {
-                override fun onTargetClick(view: TapTargetView?) {
-                    super.onTargetClick(view)
+                override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
+                    super.onTargetDismissed(view, userInitiated)
                     highLightInnitScore()
                 }
             })
         }
-
     }
 
     private fun highLightInnitScore() {

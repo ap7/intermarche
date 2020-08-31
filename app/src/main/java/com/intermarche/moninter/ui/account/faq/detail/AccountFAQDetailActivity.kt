@@ -10,6 +10,7 @@ import com.intermarche.moninter.databinding.AccountFaqDetailActivityBinding
 import com.intermarche.moninter.domain.faq.FAQEntry
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -54,5 +55,9 @@ class AccountFAQDetailActivity : NavigableActivity(R.layout.account_faq_detail_a
             val emailIntent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", it, null))
             startActivity(Intent.createChooser(emailIntent, "Email"))
         })
+    }
+
+    override fun onBackPressed() {
+        handleBack(AccountFAQActivity.createIntent(this))
     }
 }

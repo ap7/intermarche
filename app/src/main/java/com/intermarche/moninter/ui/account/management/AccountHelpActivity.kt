@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isHelpCenterV2Enabled
 import com.intermarche.moninter.system.createDialerIntent
@@ -24,6 +25,7 @@ import kotlinx.android.synthetic.main.account_help_activity.*
 import kotlinx.android.synthetic.main.account_help_activity_v2.*
 import kotlinx.android.synthetic.main.account_help_activity_v2.account_help_call_img
 import kotlinx.android.synthetic.main.account_help_activity_v2.help_version_text
+import javax.inject.Inject
 
 
 class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.layout.account_help_activity_v2 else R.layout.account_help_activity, Type.ACCOUNT) {
@@ -31,13 +33,16 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
     companion object {
         const val NOT_LOGON_USER_UI = "not_logon_user_ui"
         const val SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP = "SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP"
-        fun createIntent(source: Context, notLogOnUserUi: Boolean = false, showSuccessPopup: Boolean = false) = source.intentFor<AccountHelpActivity>().apply {
-            putExtra(NOT_LOGON_USER_UI, notLogOnUserUi)
+        fun createIntent(source: Context, notLogOnUserUi: Boolean? = null, showSuccessPopup: Boolean = false) = source.intentFor<AccountHelpActivity>().apply {
+            if (notLogOnUserUi != null) {
+                putExtra(NOT_LOGON_USER_UI, notLogOnUserUi)
+            }
             putExtra(SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP, showSuccessPopup)
         }
     }
 
     var alertDialog: androidx.appcompat.app.AlertDialog? = null
+    @Inject lateinit var userSession: UserSession
 
     //================================================
     // Field
@@ -50,7 +55,7 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        val notLogOnUserUi = intent?.extras?.getBoolean(NOT_LOGON_USER_UI, false) ?: false
+        val notLogOnUserUi = intent?.extras?.getBoolean(NOT_LOGON_USER_UI, false) ?:userSession.isSignedIn()
         val showSuccessPopup = intent?.extras?.getBoolean(SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP, false)
                 ?: false
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -122,6 +127,10 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
                 it.dismiss()
             }
         }
+    }
+
+    override fun onBackPressed() {
+        handleBack(AccountActivity.createIntent(this))
     }
 
 }

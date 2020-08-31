@@ -17,7 +17,7 @@ class AccountFAQDetailViewModel(private val faqQuestions: List<FAQQuestion>) : V
 
     val faqObservableQuestions = ObservableArrayList<AccountFAQEntryDetailViewModel>().apply {
         addAll(faqQuestions.map {
-            AccountFAQEntryDetailViewModel(it, ::onFAQRedirectionClicked, onFaqExpanded = {label-> onFaqQuestionExpanded(label) })
+            AccountFAQEntryDetailViewModel(it, ::onFAQRedirectionClicked, onFaqExpanded = { label -> onFaqQuestionExpanded(label) })
         })
     }
 
@@ -37,9 +37,11 @@ class AccountFAQDetailViewModel(private val faqQuestions: List<FAQQuestion>) : V
         }
     }
 
-    fun onFaqQuestionExpanded(label: String) {
+    private fun onFaqQuestionExpanded(label: String) {
         faqObservableQuestions.forEach {
-            if (it.faqQuestion.label != label && it.isTileExpanded.get()) it.isTileExpanded.set(false)
+            if (it.faqQuestion.label != label && it.isTileExpanded.get()) {
+                it.refreshViewsStates()
+            }
         }
     }
 }

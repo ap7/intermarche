@@ -31,12 +31,13 @@ class AccountFAQEntryDetailViewModel(val faqQuestion: FAQQuestion,
     var arrowRotation = ObservableFloat(0f)
 
     fun onClick() {
-        isTileExpanded.set(!isTileExpanded.get())
+        refreshViewsStates()
         if (isTileExpanded.get()) onFaqExpanded?.invoke(faqQuestion.label)
-        arrowRotation.set(if (isTileExpanded.get()) 180f else 0f)
     }
 
-    private fun refreshViewsStates() {
+    fun refreshViewsStates() {
+        isTileExpanded.set(!isTileExpanded.get())
+        arrowRotation.set(if (isTileExpanded.get()) 180f else 0f)
 
     }
 

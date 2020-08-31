@@ -8,6 +8,7 @@ import com.intermarche.moninter.databinding.AccountFaqActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -42,6 +43,12 @@ class AccountFAQActivity : NavigableActivity(R.layout.account_faq_activity, Type
         viewModel.getFAQEntries(goToInnitFaq)
         viewModel.faqEntryClicked.observe(this, Observer {
             goTo(AccountFAQDetailActivity.createIntent(this@AccountFAQActivity, it))
+            if (goToInnitFaq) finish()
         })
     }
+
+    override fun onBackPressed() {
+        handleBack(AccountHelpActivity.createIntent(this))
+    }
+
 }

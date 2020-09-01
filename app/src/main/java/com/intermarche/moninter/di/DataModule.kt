@@ -92,6 +92,8 @@ import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductListResponseJson
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
+import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
+import com.intermarche.moninter.data.network.versionstatus.VersionStatusRepoImpl
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.payment.PaymentApi
@@ -156,6 +158,7 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.system.MobileNotificationsManager
@@ -700,5 +703,11 @@ class DataModule {
     @Singleton
     fun providePaymentValidationRepository(paymentApi: PaymentApi): PaymentRepository {
         return PaymentRepositoryImpl(paymentApi)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppVersionStatusRepository(appVersionStatusApi: VersionStatusApi, remoteConfigContract: RemoteConfigContract): VersionStatusRepo {
+        return VersionStatusRepoImpl(appVersionStatusApi, remoteConfigContract)
     }
 }

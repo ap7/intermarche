@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.BuildConfig
 import com.intermarche.moninter.domain.DEBUG_DEFAULT_VALUES
 import com.intermarche.moninter.domain.FEATURE_FLIPPING_REMOTE_KEY
 import com.intermarche.moninter.domain.RELEASE_DEFAULT_VALUES
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.APP_VERSION_STATUS_CHECK_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CONSENT_MANAGEMENT_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CRITEO_FLAGSHIP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID
@@ -137,6 +138,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeatureDiscoverySmartConso() = isFeatureActivated(FEATURE_DISCOVERY_SMART_CONSO)
     fun isFeatureMaxVolumeEnabled() = isFeatureActivated(MAX_VOLUME_ERROR_MANAGEMENT_ID)
     fun isFeaturePELMeansOfPaymentEnabled() = isFeatureActivated(PEL_MEANS_OF_PAYMENT_ID)
+    fun isAppVersionStatusCheckEnabled() = isFeatureActivated(APP_VERSION_STATUS_CHECK_ID)
     fun isFaqEnabled() = isFeatureActivated(FAQ_ID)
 }
 

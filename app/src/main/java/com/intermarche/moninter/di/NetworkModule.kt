@@ -38,6 +38,7 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
+import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
@@ -386,5 +387,12 @@ class NetworkModule {
         return buildRetrofit(okHttpClient, urlEnvConfig.paymentBaseUrl, gsonConverterFactory)
                 .create(PaymentApi::class.java)
 
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppVersionStatusApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): VersionStatusApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.appVersionBaseUrl, gsonConverterFactory)
+                .create(VersionStatusApi::class.java)
     }
 }

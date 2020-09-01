@@ -42,5 +42,6 @@ object FeatureFlippingIds {
     const val FEATURE_DISCOVERY_SMART_CONSO = "feature_discovery_smart_conso"
     const val MAX_VOLUME_ERROR_MANAGEMENT_ID = "60L_error_management"
     const val PEL_MEANS_OF_PAYMENT_ID = "PEL_means_of_payment"
+    const val APP_VERSION_STATUS_CHECK_ID = "app_version_status_check"
     const val FAQ_ID = "faq"
 }

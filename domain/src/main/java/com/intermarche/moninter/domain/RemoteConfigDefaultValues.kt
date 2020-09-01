@@ -202,6 +202,11 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "      \"id\": \"60L_error_management\",\n" +
                                          "      \"name\": \"Gestion erreur 60L\",\n" +
                                          "      \"isEnabled\": false\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"id\": \"app_version_status_check\",\n" +
+                                         "      \"name\": \"Statut par version\",\n" +
+                                         "      \"isEnabled\": false\n" +
                                          "    }\n" +
                                          "  ]\n" +
                                          "}"),
@@ -466,6 +471,56 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "      \"labelDescription\": \"La teneur en ce nutriment est excellente\"\n" +
                                          "    }\n" +
                                          "  ]\n" +
+                                         "}"),
+                                 Pair("AppStatus","{\n" +
+                                         "  \"maintenance\": {\n" +
+                                         "    \"title\": \"L’APPLICATION EST EN MAINTENANCE\",\n" +
+                                         "    \"message\": \"Nos équipes travaillent à vous fournir la meilleure expérience de courses. Revenez nous voir un peu plus tard !\",\n" +
+                                         "    \"buttons\": [\n" +
+                                         "      {\n" +
+                                         "        \"type\": \"QUIT\",\n" +
+                                         "        \"label\": \"Fermer\"\n" +
+                                         "      }\n" +
+                                         "    ]\n" +
+                                         "  },\n" +
+                                         "  \"deprecated\": {\n" +
+                                         "    \"title\": \"DU NOUVEAU SUR VOTRE APPLI !\",\n" +
+                                         "    \"message\": \"Une nouvelle version de votre application vous attend. Mettez-la à jour pour en profiter. Bonnes courses sur l'application Intermarché.\",\n" +
+                                         "    \"buttons\": [\n" +
+                                         "      {\n" +
+                                         "        \"type\": \"QUIT\",\n" +
+                                         "        \"label\": \"Quitter\"\n" +
+                                         "      },\n" +
+                                         "      {\n" +
+                                         "        \"type\": \"CANCEL\",\n" +
+                                         "        \"label\": \"Annuler\"\n" +
+                                         "      },\n" +
+                                         "      {\n" +
+                                         "        \"type\": \"LINK\",\n" +
+                                         "        \"label\": \"Mettre à jour\",\n" +
+                                         "        \"value\": \"https://play.google.com/store/apps/details?id=fr.stime.mcommerce\"\n" +
+                                         "      }\n" +
+                                         "    ]\n" +
+                                         "  },\n" +
+                                         "  \"blocked\": {\n" +
+                                         "    \"title\": \"VOTRE APPLICATION INTERMARCHE ÉVOLUE !\",\n" +
+                                         "    \"message\": \"Une nouvelle version est à présent disponible. Téléchargez-la pour continuer à découvrir de nouvelles fonctionnalités et faire vos courses.\",\n" +
+                                         "    \"buttons\": [\n" +
+                                         "      {\n" +
+                                         "        \"type\": \"QUIT\",\n" +
+                                         "        \"label\": \"Quitter\"\n" +
+                                         "      },\n" +
+                                         "      {\n" +
+                                         "        \"type\": \"CANCEL\",\n" +
+                                         "        \"label\": \"Annuler\"\n" +
+                                         "      },\n" +
+                                         "      {\n" +
+                                         "        \"type\": \"LINK\",\n" +
+                                         "        \"label\": \"Mettre à jour\",\n" +
+                                         "        \"value\": \"https://play.google.com/store/apps/details?id=fr.stime.mcommerce\"\n" +
+                                         "      }\n" +
+                                         "    ]\n" +
+                                         "  }\n" +
                                          "}"))
 
 val RELEASE_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shopping_list\":\"Test\",\"txt_label_commandes_home\":\"Toutes vos courses commencent ici\",\"benefit_immediate_reduction_percentage_description\":\"Soit %1\$s de remise immédiate jusqu'au %2\$s. Le prix affiché tient compte de la réduction.\",\"benefit_immediate_reduction_percentage_description_without_end_date\":\"Soit %s de remise immédiate. Le prix affiché tient compte de la réduction.\",\"benefit_immediate_reduction_amount_description\":\"Pour l'achat de ce produit jusqu'au %1\$s. Le prix affiché tient compte de la réduction.\",\"benefit_loyalty_card_description\":\"Soit %1\$s en avantage carte pour une commande récupérée avant le %2\$s.\",\"benefit_bundle_discount_percentage_description\":\"Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.\",\"benefit_bundle_discount_amount_description\":\"Pour l'achat de %1\$d produits jusqu'au %2\$s.\",\"benefit_bundle_discount_unit_description\":\"Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.\",\"benefit_prospectus_description\":\"Offre valable jusqu'au %s.\",\"currently_benefit_description\":\"Offre valable jusqu'au %s.\",\"good_deal_benefit_description\":\"Pour l'achat de ce produit jusqu'au %1\$s. Le prix affiché tient compte de la réduction.\",\"benefit_immediate_reduction_text\":\"DE REMISE\\nIMMÉDIATE\",\"benefit_loyalty_card_text\":\"EN AVANTAGE CARTE\",\"post_address_intermarche_title\":\"Service client Intermarché\",\"post_address_intermarche\":\"CS61704\\n35517 Cesson Sévigné CEDEX\",\"associate_loyalty_card_title\":\"Associer ma carte\",\"activate_loyalty_card_title\":\"Activer ma carte\",\"loyalty_cta_create_card\":\"Créer ma carte\",\"loyalty_setup_linking_cta\":\"Activer ma carte\",\"loyalty_exceed_error_dialog_message\":\"Le montant du solde crédité sur votre carte de fidélité ne semble pas être à jour. Veuillez re saisir de nouveau le montant fidélité que vous souhaitez utiliser.\",\"loyalty_success_card_activation_page_title\":\"Ma carte de fidélité\",\"loyalty_ls_attach_success_button\":\"Continuer\",\"loyalty_ls_activation_success_button\":\"Voir ma fidélité\",\"loyalty_success_card_activation_title\":\"C’est tout bon !\",\"loyalty_success_card_attach_message\":\"Votre carte de fidélité a bien été activée.\\nL'association de votre carte de fidélité à votre compte digital peut prendre quelques minutes.\",\"loyalty_success_card_activation_message\":\"Votre carte de fidélité a bien été activée.\\nProfitez-en dès maintenant en magasin.\\nVous pouvez à tout moment associer votre carte de fidélité à votre compte pour profiter de tous ses avantages en ligne.\",\"loyalty_success_account_creation_card_attach_message\":\"<![CDATA[Votre carte de fidélité a bien été activée !<br/><br/>Terminez vite votre inscription pour profiter de tous vos avantages en ligne !<br/>Rendez-vous dans votre boîte mail <b>%s</b> pour confirmer la création de compte.<br/>L’association de votre carte de fidélité à votre compte digital peut prendre quelques minutes.<br/>Rendez-vous dans votre espace fidélité pour plus d’informations.]]>\"}"),

@@ -397,6 +397,12 @@ class MonInterApplication : BuildTypeApplication() {
                 ?: false
     }
 
+    fun closeApp() {
+        for (activity in lifecycleInterceptor.runningActivities) {
+            activity.finish()
+        }
+    }
+
 }
 
 private class LifeCycleInterceptor : ActivityLifecycleCallbacks {

@@ -68,6 +68,16 @@ class AlertDialogHelper(private val context: Context) {
         return this
     }
 
+    fun setNeutralButton(textId: Int, listener: (DialogInterface, Int) -> Unit): AlertDialogHelper {
+        builder.setNegativeButton(textId, listener)
+        return this
+    }
+
+    fun setNeutralButton(text: CharSequence, listener: (DialogInterface, Int) -> Unit): AlertDialogHelper {
+        builder.setNeutralButton(text, listener)
+        return this
+    }
+
     fun setCancelable(isCancelable: Boolean): AlertDialogHelper {
         builder.setCancelable(isCancelable)
         return this
@@ -99,11 +109,15 @@ class AlertDialogHelper(private val context: Context) {
 
 private fun setButtonsFonts(dialog: AlertDialog) {
     dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply {
-        isAllCaps=false
+        isAllCaps = false
         typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
     }
     dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
-        isAllCaps=false
+        isAllCaps = false
+        typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
+    }
+    dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.apply {
+        isAllCaps = false
         typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
     }
 }

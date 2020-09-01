@@ -21,17 +21,22 @@ import androidx.fragment.app.DialogFragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isAppVersionStatusCheckEnabled
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
+import com.intermarche.moninter.domain.versionstatus.Configuration
+import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.CANCEL
+import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.LINK
+import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.QUIT
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
+import com.intermarche.moninter.system.AppVersionStatusManager
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -43,6 +48,7 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companio
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.ui.widget.NetworkBaseActivity
 import com.intermarche.moninter.utils.getStringResourceId
 import com.intermarche.moninter.utils.RxErrorHandlerManager
 import com.intermarche.moninter.utils.getViewModel
@@ -50,7 +56,6 @@ import com.intermarche.moninter.utils.goTo
 import com.jcminarro.philology.Philology
 import io.didomi.sdk.Didomi
 import io.github.inflationx.viewpump.ViewPumpContextWrapper
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
@@ -60,7 +65,7 @@ import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
 
-abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Boolean = true) : BuildTypeActivity() {
+abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Boolean = true) : NetworkBaseActivity() {
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
@@ -68,6 +73,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     @Inject lateinit var onlinePreferences: OnlinePreferences
     @Inject lateinit var remoteConfigContract: RemoteConfigContract
     @Inject lateinit var featureFlippingRepository: FeatureFlippingRepository
+    @Inject lateinit var appVersionStatusManager: AppVersionStatusManager
 
     lateinit var signOutViewModel: SignOutViewModel
 
@@ -83,7 +89,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         private const val REQUEST_SEND_REVIEW_MESSAGE = 4
         var shouldShowDidomi: Boolean = false
         private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
-
+        private var wasBlockedStatusDialogDisplayed: Boolean = false
     }
 
     var toolbar: Toolbar? = null
@@ -105,6 +111,19 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         if (shouldShowDidomi && LocalFeatureFlipping.isDidomiEnabled()) {
             Didomi.getInstance().setupUI(this)
             shouldShowDidomi = false
+        }
+    }
+
+    override fun onNetworkResumed() {
+        if (!wasBlockedStatusDialogDisplayed) {
+            baseCompositeDisposable += appVersionStatusManager.checkAppVersionStatus()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                                   displayBlockedDialog(it)
+                               }, {
+                                   Timber.e(it)
+                               })
         }
     }
 
@@ -159,13 +178,13 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     private fun showReviewDialog() {
         dialog?.dismiss()
         dialog = showAlertDialog {
-            setTitle(getString(string.rating_sav_dialog_title))
-            setMessage(getString(string.rating_sav_dialog_message))
-            setPositiveButton(getString(string.rating_sav_dialog_positive_button)) { dialogInterface, _ ->
+            setTitle(getString(R.string.rating_sav_dialog_title))
+            setMessage(getString(R.string.rating_sav_dialog_message))
+            setPositiveButton(getString(R.string.rating_sav_dialog_positive_button)) { dialogInterface, _ ->
                 dialogInterface.dismiss()
                 goTo(AccountSavThemesActivity.createIntent(this@BaseActivity, true), REQUEST_SHOW_SAV)
             }
-            setNegativeButton(getString(string.rating_sav_dialog_negative_button)) { dialogInterface, _ ->
+            setNegativeButton(getString(R.string.rating_sav_dialog_negative_button)) { dialogInterface, _ ->
                 dialogInterface.dismiss()
             }
         }
@@ -346,33 +365,58 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     protected fun prepareApplicationData(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable {
-        return Single.timer(SPLASH_DELAY, SECONDS)
-                .flatMap {
-                    appVersionManager.observeAppVersionInfo()
-                            .subscribeOn(ItmSchedulers.io())
-                }
-                .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe(
-                        { appVersionInfo ->
-                            isCheckVersionServiceEmitting = false
-                            when (appVersionInfo.status) {
-                                AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
-                                AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
-                                                                                                      appVersionInfo.lastAppUrl,
-                                                                                                      appAvailableAction)
-                                AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
-                                                                                                        appVersionInfo.lastAppUrl)
-                                else -> appAvailableAction.invoke()
+        if (!isAppVersionStatusCheckEnabled()) {
+            return Single.timer(SPLASH_DELAY, SECONDS)
+                    .flatMap {
+                        appVersionManager.observeAppVersionInfo()
+                                .subscribeOn(ItmSchedulers.io())
+                    }
+                    .doOnSubscribe { isCheckVersionServiceEmitting = true }
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribeOn(ItmSchedulers.io())
+                    .subscribe(
+                            { appVersionInfo ->
+                                isCheckVersionServiceEmitting = false
+                                appVersionInfo.message ?: run{
+                                    failureAction.invoke()
+                                    return@subscribe
+                                }
+                                when (appVersionInfo.status) {
+                                    AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfo.message!!)
+                                    AppVersionInfos.Status.OPTIONAL_UPDATE -> displayOptionalUpdateDialog(appVersionInfo.message!!,
+                                                                                                          appVersionInfo.lastAppUrl,
+                                                                                                          appAvailableAction)
+                                    AppVersionInfos.Status.MANDATORY_UPDATE -> displayMandatoryUpdateDialog(appVersionInfo.message!!,
+                                                                                                            appVersionInfo.lastAppUrl)
+                                    else -> appAvailableAction.invoke()
+                                }
+                            },
+                            { error ->
+                                isCheckVersionServiceEmitting = false
+                                Timber.w(error)
+                                failureAction.invoke()
                             }
-                        },
-                        { error ->
-                            isCheckVersionServiceEmitting = false
-                            Timber.w(error)
-                            failureAction.invoke()
-                        }
-                )
+                    )
+        } else {
+            return Single.timer(SPLASH_DELAY, SECONDS)
+                    .flatMap {
+                        appVersionStatusManager.checkAppVersionStatus()
+                    }
+                    .doOnSubscribe { isCheckVersionServiceEmitting = true }
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribeOn(ItmSchedulers.io())
+                    .subscribe(
+                            { configuration ->
+                                isCheckVersionServiceEmitting = false
+                                displayBlockedDialog(configuration, appAvailableAction)
+                            },
+                            { error ->
+                                isCheckVersionServiceEmitting = false
+                                Timber.w(error)
+                                failureAction.invoke()
+                            }
+                    )
+        }
     }
 
     private fun displayOptionalUpdateDialog(message: AppVersionInfos.Message, updateUrl: String, action: () -> Unit) = showAlertDialog {
@@ -401,6 +445,35 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
         setCancelable(false)
     }.also { dialog = it }
+
+    private fun displayBlockedDialog(configuration: Configuration, nextStepAction: (() -> Unit)? = null) {
+        wasBlockedStatusDialogDisplayed = true
+        showAlertDialog {
+            setTitle(configuration.title)
+            setMessage(configuration.message)
+            for (button in configuration.buttons) {
+                when (button.type) {
+                    QUIT -> setNegativeButton(button.label) { dialog, _ ->
+                        dialog.dismiss()
+                        (application as MonInterApplication).closeApp()
+                    }
+                    CANCEL -> setNeutralButton(button.label) { dialog, _ ->
+                        dialog.dismiss()
+                        nextStepAction?.invoke()
+                    }
+                    LINK -> setPositiveButton(button.label) { dialog, _ ->
+                        startActivity(Intent(Intent.ACTION_VIEW).apply {
+                            data = Uri.parse(button.value)
+                        })
+                        (application as MonInterApplication).closeApp()
+                    }
+                }
+            }
+            setCancelable(false)
+        }.also {
+            dialog = it
+        }
+    }
 
     open fun handleBack(intent: Intent = HomeActivity.createIntent(this)) {
         if (isTaskRoot) {

@@ -99,8 +99,10 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
+import com.intermarche.moninter.system.AppVersionStatusManager
 import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.system.PaymentValidationViewModelFactory
@@ -886,5 +888,10 @@ class AppModule(private val application: Application) {
     @Provides
     fun providePaymentValidationViewModelFactory(paymentRepository: PaymentRepository): PaymentValidationViewModelFactory {
         return PaymentValidationViewModelFactory(paymentRepository)
+    }
+
+    @Provides
+    fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo): AppVersionStatusManager {
+        return AppVersionStatusManager(versionStatusRepo)
     }
 }

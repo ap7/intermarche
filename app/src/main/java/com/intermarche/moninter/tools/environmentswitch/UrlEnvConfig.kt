@@ -32,7 +32,8 @@ class UrlEnvConfig private constructor(
         val dataLayerUrl: String,
         val luckyCartBaseUrl: String,
         val luckyCartGameUrl: String,
-        val paymentBaseUrl: String
+        val paymentBaseUrl: String,
+        val appVersionBaseUrl: String
 ) {
 
 
@@ -204,7 +205,8 @@ class UrlEnvConfig private constructor(
                                                                 dataLayerUrl = baseUrl,
                                                                 luckyCartBaseUrl = luckyCartUrl,
                                                                 luckyCartGameUrl = luckyCartGameUrl,
-                                                                paymentBaseUrl = baseUrl + paymentEnv)
+                                                                paymentBaseUrl = baseUrl + paymentEnv,
+                                                                appVersionBaseUrl = baseUrl)
     }
 }
 

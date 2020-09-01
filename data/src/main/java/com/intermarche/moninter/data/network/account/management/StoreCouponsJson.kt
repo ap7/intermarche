@@ -18,7 +18,7 @@ data class CouponJson(
         @SerializedName("id") val id: Int,
         @SerializedName("idCommande") val orderId: Int?,
         @SerializedName("montant") val amount: Double,
-        @SerializedName("motif") val motive: String,
+        @SerializedName("motif") val motive: String?,
         @SerializedName("statut") val status: String,
         @SerializedName("type") val type: String,
         @SerializedName("typeLivraison") val deliveryMode: String?

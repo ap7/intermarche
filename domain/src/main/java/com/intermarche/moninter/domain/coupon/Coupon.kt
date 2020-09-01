@@ -12,7 +12,7 @@ data class Coupon(
         val endDate: ZonedDateTime,
         val usageDate: ZonedDateTime?,
         val emitter: String,
-        val motive: String,
+        val motive: String?,
         val status: CouponStatus,
         val type: CouponType,
         val deliveryModes: List<AccessMode>

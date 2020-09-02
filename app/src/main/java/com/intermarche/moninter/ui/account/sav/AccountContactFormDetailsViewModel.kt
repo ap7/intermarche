@@ -90,7 +90,9 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
 
         demandType.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                isDemandFilled.set(demandType.get() != null)
+                if (!isDemandFilled.get()) {
+                    isDemandFilled.set(demandType.get() != null)
+                }
             }
         })
 

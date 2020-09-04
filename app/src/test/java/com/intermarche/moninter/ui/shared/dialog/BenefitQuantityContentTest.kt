@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.shared.dialog
 
 import android.content.res.Resources
+import android.os.Build
 import android.util.SparseArray
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
@@ -16,7 +17,7 @@ import java.util.Currency
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class BenefitQuantityContentTest {
 
     private lateinit var locale: Locale

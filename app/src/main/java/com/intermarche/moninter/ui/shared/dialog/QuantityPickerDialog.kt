@@ -85,7 +85,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requiredArguments {
-            product = getParcelable(ARG_PRODUCT)
+            product = getParcelable(ARG_PRODUCT)!!
             offerId = getString(ARG_OFFER_ID, null)
             selectedQuantityIncrementCount = getInt(ARG_PRODUCT_QUANTITY_SELECTED)
             isProductReplace = getBoolean(IS_PRODUCT_REPLACE, false)
@@ -148,7 +148,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     override fun onViewStateRestored(savedInstanceState: Bundle?) {
         super.onViewStateRestored(savedInstanceState)
         if (savedInstanceState != null) {
-            adapter.onRestoreInstanceState(savedInstanceState.getParcelableArrayList<Item>(STATE_ADAPTER))
+            savedInstanceState.getParcelableArrayList<Item>(STATE_ADAPTER)?.let { adapter.onRestoreInstanceState(it) }
             recyclerView.layoutManager?.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLERVIEW))
         }
     }

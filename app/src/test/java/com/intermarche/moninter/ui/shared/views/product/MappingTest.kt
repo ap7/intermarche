@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product
 
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.BenefitType
@@ -27,7 +28,7 @@ import org.threeten.bp.ZonedDateTime
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class MappingTest {
 
     private lateinit var locale: Locale

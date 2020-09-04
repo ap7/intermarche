@@ -109,13 +109,13 @@ class ShoppingCartApiTest {
 
     private fun dispatchSynchronize(request: RecordedRequest, fileName: String, storeId: String) = when {
         request.path.startsWith("/panier/v3/paniers/$storeId/synchronize") -> {
-            ProductSearchApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
+            ProductSearchApiTest::class.java.classLoader?.getResourceAsStream(fileName).use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }
         }
         else -> MockResponse().setResponseCode(404)
     }
 
-    private fun readStringContentFile(fileName: String) = ProductSearchApiTest::class.java.classLoader.getResource(fileName).readText()
+    private fun readStringContentFile(fileName: String) = ProductSearchApiTest::class.java.classLoader?.getResource(fileName)?.readText()
 
 }

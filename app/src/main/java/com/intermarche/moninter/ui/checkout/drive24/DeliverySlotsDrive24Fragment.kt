@@ -50,8 +50,8 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
         super.onViewCreated(view, savedInstanceState)
 
         requiredArguments {
-            val cartSummary: ShoppingCartSummary = getParcelable(CART_SUMMARY_ARG)
-            val cumbersome: List<ShoppingCart.Item> = getParcelableArray(CUMBERSOME_LIST_ARG).map { it as ShoppingCart.Item }
+            val cartSummary: ShoppingCartSummary = getParcelable(CART_SUMMARY_ARG)!!
+            val cumbersome: List<ShoppingCart.Item> = getParcelableArray(CUMBERSOME_LIST_ARG)!!.map { it as ShoppingCart.Item }
 
             if (!isInEmptyState) initCumbersomeView(cumbersome, cartSummary.itemCount, view)
         }

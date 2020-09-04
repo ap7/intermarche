@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store.shop
 
+import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.advertisement.AdsFactory
@@ -34,7 +35,7 @@ import org.robolectric.annotation.Config
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductListViewModelTest {
 
     private val locale: Locale = Locale.FRANCE

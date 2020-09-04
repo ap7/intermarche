@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.payment
 
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
@@ -25,7 +26,7 @@ import org.robolectric.annotation.Config
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class PaymentCouponViewModelTest {
 
     private val interactor = mock<ComputeAvailableCouponsAmountInteractor>()

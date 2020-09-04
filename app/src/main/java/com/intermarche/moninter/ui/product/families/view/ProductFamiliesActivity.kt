@@ -10,9 +10,9 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -78,7 +78,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
                             navigationDrawerContentView,
                             onFiltersSelectionUpdate = {
                                 tagContext.updatePageFilter(it)
-                                tagManager.tagScreenView(this,screenName)
+                                tagManager.tagScreenView(this, screenName)
                                 viewManager.currentFragment?.applyFilters(it)
                             },
                             onFilterClosed = ::onFilterClosed)
@@ -88,7 +88,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = { sort ->
                 tagContext.updatePageSort(sort)
-                tagManager.tagScreenView(this@ProductFamiliesActivity,screenName)
+                tagManager.tagScreenView(this@ProductFamiliesActivity, screenName)
                 viewManager.currentFragment?.applySort(sort)
             }
         }
@@ -109,8 +109,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         getViewModel {
             stoFormatViewModelFactory.supply()
         }
-        shelf = intent.extras.getParcelable(ProductFamiliesActivity.ARG_SHELF_CATEGORY)
-        universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
+        shelf = intent.extras?.getParcelable(ARG_SHELF_CATEGORY)!!
+        universe = intent.extras?.getParcelable(ARG_UNIVERSE_CATEGORY)!!
         if (intent.hasExtra(ARG_FAMILY_ID)) {
             familyId = intent?.extras?.getInt(ARG_FAMILY_ID)
         }

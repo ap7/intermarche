@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.Context
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.network.ServiceUnavailableException
@@ -13,7 +14,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class LoyaltyLinkingActivityTest {
 
     private lateinit var context: Context

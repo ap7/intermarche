@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import android.content.Context
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -19,7 +20,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class FilledCartViewTest {
 
     private lateinit var context: Context

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.substitution
 
+import android.os.Build
 import androidx.appcompat.widget.AppCompatCheckBox
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
@@ -29,7 +30,7 @@ import org.robolectric.annotation.Config
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class SubstitutionViewModelTest {
 
     @Mock private lateinit var productCategoryRepository: ProductCategoryRepository

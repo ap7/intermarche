@@ -47,12 +47,12 @@ class ProductCategoryApiTest {
 
     private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
         request.path.startsWith("/arborescence-produit/v1/pdvs/pdv/categories") -> {
-            ProductCategoryApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
+            ProductCategoryApiTest::class.java.classLoader?.getResourceAsStream(fileName).use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }
         }
         else -> MockResponse().setResponseCode(404)
     }
 
-    private fun readStringContentFile(fileName: String) = ProductCategoryApiTest::class.java.classLoader.getResource(fileName).readText()
+    private fun readStringContentFile(fileName: String) = ProductCategoryApiTest::class.java.classLoader?.getResource(fileName)?.readText()
 }

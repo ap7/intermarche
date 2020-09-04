@@ -1,5 +1,6 @@
 package com.intermarche.moninter.system
 
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -11,7 +12,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class AndroidResourcesTest {
 
     lateinit var androidResources: AndroidResources

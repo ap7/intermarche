@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.local.config
 
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.utils.createDatabase
@@ -8,8 +9,10 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Build.VERSION_CODES.P])
 class LocalConfigRepositoryTest {
 
     private lateinit var db: MonInterDatabase

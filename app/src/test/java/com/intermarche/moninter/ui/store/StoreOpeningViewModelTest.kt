@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -23,7 +24,7 @@ import org.robolectric.annotation.Config
 import org.threeten.bp.*
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class StoreOpeningViewModelTest {
 
     private val context = mock<Context>()

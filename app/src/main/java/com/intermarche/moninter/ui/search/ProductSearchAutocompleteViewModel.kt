@@ -4,6 +4,7 @@ import android.content.Context
 import android.text.Spannable
 import android.text.style.TextAppearanceSpan
 import androidx.annotation.VisibleForTesting
+import androidx.core.content.ContextCompat
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.Lifecycle
@@ -59,7 +60,9 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     val onClickLastQueryBehaviorSubject: BehaviorRelay<String> = BehaviorRelay.create<String>()
     fun getDecorations(context: Context): Collection<ItemDecoration> = listOf(
             DividerItemDecoration(context, VERTICAL).apply {
-                setDrawable(context.getDrawable(R.drawable.recyclerview_horizontal_divider))
+                ContextCompat.getDrawable(context, R.drawable.recyclerview_horizontal_divider)?.let {
+                    setDrawable(it)
+                }
             }
     )
 
@@ -70,6 +73,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
 
     private val currentStore = BehaviorSubject.create<Store>()
     val idsToRemove = ArrayList<Long>()
+
     /* *********************************************
      * Lifecycle
      * *********************************************/

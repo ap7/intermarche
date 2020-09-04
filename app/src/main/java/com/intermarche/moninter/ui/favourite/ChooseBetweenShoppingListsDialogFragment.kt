@@ -53,7 +53,7 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requiredArguments {
-            product = this.getParcelable(PRODUCT_KEY)
+            product = this.getParcelable(PRODUCT_KEY)!!
         }
         viewModel = getViewModel {
             factory.supply(product)

@@ -41,9 +41,9 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
      * share the same mutated instance of drawable
      * then tint each drawable properly.
      * *********************************************/
-    private val cadisDrawable = context.getDrawable(R.drawable.ic_cadis)
-    private val cadisDrawableVisited = context.getDrawable(R.drawable.ic_cadis).tint(visitedColor)
-    private val cadisDrawableUnvisited = context.getDrawable(R.drawable.ic_cadis).tint(notVisitedColor)
+    private val cadisDrawable = ContextCompat.getDrawable(context, R.drawable.ic_cadis)
+    private val cadisDrawableVisited = ContextCompat.getDrawable(context, R.drawable.ic_cadis)?.tint(visitedColor)
+    private val cadisDrawableUnvisited = ContextCompat.getDrawable(context, R.drawable.ic_cadis)?.tint(notVisitedColor)
 
     private val distanceBetweenCadis: Int
     private val drawableSpacing: Int
@@ -115,11 +115,11 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
     }
 
     private fun computeWidth(): Int {
-        return paddingLeft + paddingRight + cadisDrawable.intrinsicWidth * nbHorizontalCadis + distanceBetweenCadis * maxOf(nbHorizontalCadis - 1, 0)
+        return cadisDrawable?.let { paddingLeft + paddingRight + it.intrinsicWidth * nbHorizontalCadis + distanceBetweenCadis * maxOf(nbHorizontalCadis - 1, 0) } ?: 0
     }
 
     private fun computeHeight(): Int {
-        return paddingTop + (drawableSpacing * 2 + cadisDrawable.intrinsicHeight + textHeight.roundToInt()) * nbVerticalCadis + paddingBottom
+        return cadisDrawable?.let { paddingTop + (drawableSpacing * 2 + it.intrinsicHeight + textHeight.roundToInt()) * nbVerticalCadis + paddingBottom } ?: 0
     }
 
 
@@ -127,8 +127,8 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
         super.onDraw(canvas)
 
         // Cadis area Y axis
-        val cadisWidth = cadisDrawable.intrinsicWidth
-        val cadisHeight = cadisDrawable.intrinsicHeight
+        val cadisWidth = cadisDrawable?.intrinsicWidth ?: 0
+        val cadisHeight = cadisDrawable?.intrinsicHeight ?: 0
 
         val lineHeight = cadisHeight + textHeight + drawableSpacing * 2
 
@@ -150,8 +150,8 @@ class OngoingVisitsView @JvmOverloads constructor(context: Context, attrs: Attri
 
             // Cadis
             val currentDrawable = if (currentCadis > currentCadisCount) cadisDrawableUnvisited else cadisDrawableVisited
-            currentDrawable.setBounds(currentX, startCadisY, currentX + cadisWidth, startCadisY + cadisHeight)
-            currentDrawable.draw(canvas)
+            currentDrawable?.setBounds(currentX, startCadisY, currentX + cadisWidth, startCadisY + cadisHeight)
+            currentDrawable?.draw(canvas)
 
         }
     }

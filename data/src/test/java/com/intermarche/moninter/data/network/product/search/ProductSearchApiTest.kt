@@ -40,7 +40,7 @@ class ProductSearchApiTest {
         mockServer.setDispatcher { request ->
             when {
                 request.path.startsWith("/produits/v2/pdvs/pdvId/products/byKeywordAndCategory") -> {
-                    ProductSearchApiTest::class.java.classLoader.getResourceAsStream("product_search.json").use { stream ->
+                    ProductSearchApiTest::class.java.classLoader?.getResourceAsStream("product_search.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }
                 }
@@ -94,7 +94,7 @@ class ProductSearchApiTest {
         mockServer.setDispatcher { request ->
             when {
                 request.path.startsWith("/produits/v2/consommateurs/idAccount/produits-favoris") -> {
-                    ProductSearchApiTest::class.java.classLoader.getResourceAsStream("usual_products_response.json").use { stream ->
+                    ProductSearchApiTest::class.java.classLoader?.getResourceAsStream("usual_products_response.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }
                 }
@@ -155,7 +155,7 @@ class ProductSearchApiTest {
         mockServer.setDispatcher { request ->
             when {
                 request.path.startsWith("/produits/v2/pdvs/storeId/boutiques") -> {
-                    ProductSearchApiTest::class.java.classLoader.getResourceAsStream("shops_light_response.json").use { stream ->
+                    ProductSearchApiTest::class.java.classLoader?.getResourceAsStream("shops_light_response.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }
                 }
@@ -175,7 +175,7 @@ class ProductSearchApiTest {
         mockServer.setDispatcher { request ->
             when {
                 request.path.startsWith("/produits/v2/pdvs/storeId/boutiques/PROMOTIONS") -> {
-                    ProductSearchApiTest::class.java.classLoader.getResourceAsStream("shop_response.json").use { stream ->
+                    ProductSearchApiTest::class.java.classLoader?.getResourceAsStream("shop_response.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }
                 }

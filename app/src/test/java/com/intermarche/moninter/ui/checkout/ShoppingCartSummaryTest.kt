@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.system.AndroidResources
@@ -12,7 +13,7 @@ import org.robolectric.annotation.Config
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ShoppingCartSummaryTest {
 
     private lateinit var androidResources: AndroidResources

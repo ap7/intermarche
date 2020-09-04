@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import android.os.Build
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.common.truth.Truth.assertThat
@@ -12,7 +13,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ShoppingCartBenefitsViewModelTest {
 
     @Test

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.SharedPreferences
+import android.os.Build
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
@@ -82,7 +83,7 @@ import com.intermarche.moninter.ui.store.delivery.Data as DeliveryMethodsData
 
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class CheckoutViewModelTest {
 
     private lateinit var viewModel: CheckoutViewModel

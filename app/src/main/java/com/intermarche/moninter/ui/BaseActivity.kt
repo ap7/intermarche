@@ -544,8 +544,8 @@ class MandatoryUpdateDialog : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requiredArguments {
-            message = getParcelable(ARG_MESSAGE)
-            updateUrl = getString(ARG_UPDATE_URL)
+            message = getParcelable(ARG_MESSAGE)!!
+            updateUrl = getString(ARG_UPDATE_URL)!!
         }
     }
 

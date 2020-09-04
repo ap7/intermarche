@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.cache
 
+import android.os.Build
 import com.google.gson.Gson
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.utils.ignoreOnWindows
@@ -8,8 +9,10 @@ import org.junit.Before
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Build.VERSION_CODES.P])
 class LRUPersistentCacheTest : CommonCacheTests() {
 
     @Before

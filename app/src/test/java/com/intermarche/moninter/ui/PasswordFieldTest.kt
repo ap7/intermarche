@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui
 
+import android.os.Build
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R.string
@@ -13,7 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class PasswordFieldTest {
 
     @Rule

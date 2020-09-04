@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.favourite
 
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Product
@@ -23,7 +24,7 @@ import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class FavouriteProductsItemViewModelTest {
 
     @Mock private lateinit var listener: FavouriteProductsViewModel.FavouriteProductsListener

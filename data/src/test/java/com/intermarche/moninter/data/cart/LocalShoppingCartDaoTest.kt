@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.cart
 
+import android.os.Build
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
@@ -18,8 +19,10 @@ import org.junit.runner.RunWith
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment.application
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Build.VERSION_CODES.P])
 class LocalShoppingCartDaoTest {
 
     private val wrappedDao: ShoppingCartItemsDao = mock()

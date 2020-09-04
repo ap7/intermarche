@@ -45,7 +45,7 @@ class AppVersioningApiTest {
 
     private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
         request.path.contains("/mobileversions/") -> {
-            AppVersioningApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
+            AppVersioningApiTest::class.java.classLoader?.getResourceAsStream(fileName).use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }
         }

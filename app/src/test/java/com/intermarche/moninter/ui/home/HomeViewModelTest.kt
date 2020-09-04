@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.home
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -76,7 +77,7 @@ import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class HomeViewModelTest {
 
     private lateinit var shoppingCart: ShoppingCart

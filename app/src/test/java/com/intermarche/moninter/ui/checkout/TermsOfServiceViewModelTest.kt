@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.system.AndroidResources
@@ -14,7 +15,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class TermsOfServiceViewModelTest {
 
     @Mock private lateinit var userProfile: UserProfile

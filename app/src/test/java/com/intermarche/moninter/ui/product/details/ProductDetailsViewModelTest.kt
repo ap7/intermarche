@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.details
 
 import android.content.SharedPreferences
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
@@ -38,7 +39,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductDetailsViewModelTest {
 
     @Mock

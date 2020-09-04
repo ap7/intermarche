@@ -80,7 +80,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
             private fun shouldOverrideUrl(url: Uri): Boolean {
                 when {
                     url.isPaymentUrl() -> {
-                        viewModel.orderRecap = OrderRecap(url.getQueryParameter(ORDER_ID_QUERY_PARAM), cartItemsSnap.toList(), cartId)
+                        viewModel.orderRecap = url.getQueryParameter(ORDER_ID_QUERY_PARAM)?.let { OrderRecap(it, cartItemsSnap.toList(), cartId) }
                         tagManager.sendOrderWithPaymentConfirmed()
                         setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS) })
                         finish()

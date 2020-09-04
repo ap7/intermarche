@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.util
 
+import android.os.Build
 import android.os.Parcel
 import android.os.Parcelable
 import com.google.common.truth.Truth.assertThat
@@ -8,9 +9,11 @@ import kotlinx.android.parcel.WriteWith
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.threeten.bp.ZonedDateTime
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Build.VERSION_CODES.P])
 class ZonedDateTimeParcelerTest {
 
     @Parcelize

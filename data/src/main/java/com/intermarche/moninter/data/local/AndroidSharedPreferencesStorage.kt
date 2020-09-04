@@ -34,7 +34,7 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
     }
 
     override fun getSet(key: String): Set<String> =
-            sharedPref.getStringSet(key, emptySet())
+            sharedPref.getStringSet(key, emptySet()) as Set<String>
 
 
     override fun addToSet(key: String, value: String) {

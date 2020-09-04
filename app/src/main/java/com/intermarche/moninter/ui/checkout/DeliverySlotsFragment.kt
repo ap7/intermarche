@@ -66,7 +66,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
     override fun onPageSelected() {
         requiredArguments {
-            val deliveryMethod: DeliveryMethod = getParcelable(DELIVERY_METHOD_ARG)
+            val deliveryMethod: DeliveryMethod = getParcelable(DELIVERY_METHOD_ARG)!!
             tagManager.sendShowTimeSlotsFromCheckout(deliveryMethod)
         }
     }
@@ -74,9 +74,9 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         requiredArguments {
-            val deliveryMethod: DeliveryMethod = getParcelable(DELIVERY_METHOD_ARG)
+            val deliveryMethod: DeliveryMethod = getParcelable(DELIVERY_METHOD_ARG)!!
             val isInSingleMode: Boolean = getBoolean(IS_SINGLE_ARG)
-            val cartSummary: ShoppingCartSummary = getParcelable(CART_SUMMARY_ARG)
+            val cartSummary: ShoppingCartSummary = getParcelable(CART_SUMMARY_ARG)!!
             val benefitExpirationDate = getSerializable(BENEFIT_EXPIRATION_DATE_ARG) as ZonedDateTime?
             val deliveryMethodAvailabilityStatus = deliveryMethod.isAvailable(cartSummary.price)
 

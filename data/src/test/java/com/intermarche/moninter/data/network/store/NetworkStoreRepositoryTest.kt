@@ -68,7 +68,7 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_complete_when_request_successful() {
         mockServer.setDispatcher {
-            NetworkStoreRepositoryTest::class.java.classLoader.getResourceAsStream("storesearch.json").use { stream ->
+            NetworkStoreRepositoryTest::class.java.classLoader?.getResourceAsStream("storesearch.json").use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }
         }
@@ -81,7 +81,7 @@ class NetworkStoreRepositoryTest {
     @Test
     fun should_get_store_detail_successfully() {
         mockServer.setDispatcher {
-            NetworkStoreRepositoryTest::class.java.classLoader.getResourceAsStream("storedetail.json").use { stream ->
+            NetworkStoreRepositoryTest::class.java.classLoader?.getResourceAsStream("storedetail.json").use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }
         }

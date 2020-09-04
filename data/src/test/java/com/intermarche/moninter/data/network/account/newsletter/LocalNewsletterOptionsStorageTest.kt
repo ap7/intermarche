@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.newsletter
 
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.account.NewsletterOption
 import com.intermarche.moninter.domain.account.NewsletterOptions
@@ -7,8 +8,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Build.VERSION_CODES.P])
 class LocalNewsletterOptionsStorageTest {
 
     @Test

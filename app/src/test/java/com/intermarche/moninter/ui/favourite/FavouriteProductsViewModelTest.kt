@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.favourite
 
 import android.content.SharedPreferences
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -57,7 +58,7 @@ import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.ui.store.Data as StoreData
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class FavouriteProductsViewModelTest {
 
     @Mock

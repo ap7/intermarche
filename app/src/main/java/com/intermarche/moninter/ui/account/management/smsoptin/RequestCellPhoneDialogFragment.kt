@@ -46,7 +46,7 @@ class RequestCellPhoneDialogFragment : DialogFragment(), RequestCellPhoneViewMod
     override fun onStart() {
         super.onStart()
         dialog?.apply {
-            window.setLayout(MATCH_PARENT, WRAP_CONTENT)
+            window?.setLayout(MATCH_PARENT, WRAP_CONTENT)
         }
     }
 

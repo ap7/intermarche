@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -17,7 +18,7 @@ import java.util.Currency
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class UiCartTest {
 
     private val currency = Currency.getInstance("EUR")

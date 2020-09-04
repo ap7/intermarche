@@ -51,7 +51,7 @@ class HomeProspectusApiTest {
 
     private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
         request.path.startsWith("/services/1ecfe476d4d17baf30175f1d0647b3e3ec824672/catalog_shop/") -> {
-            HomeProspectusApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
+            HomeProspectusApiTest::class.java.classLoader?.getResourceAsStream(fileName).use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }
         }

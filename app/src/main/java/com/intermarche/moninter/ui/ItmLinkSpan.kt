@@ -13,11 +13,11 @@ import com.intermarche.moninter.utils.show
 /**
  * Created by syldesca on 09/10/2017.
  */
-class ItmLinkSpan() : UnderlineSpan() {
-    override fun updateDrawState(ds: TextPaint?) {
+class ItmLinkSpan : UnderlineSpan() {
+    override fun updateDrawState(ds: TextPaint) {
         super.updateDrawState(ds)
-        ds?.isUnderlineText = false
-        ds?.isFakeBoldText = true
+        ds.isUnderlineText = false
+        ds.isFakeBoldText = true
     }
 }
 

@@ -84,9 +84,9 @@ class ProductFamilyFragment : BaseFragment(), ProductListViewManager.Callbacks {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requiredArguments {
-            family = getParcelable(ARG_FAMILY_CATEGORY)
-            shelf = getParcelable(ARG_SHELF_CATEGORY)
-            universe = getParcelable(ARG_UNIVERSE_CATEGORY)
+            family = getParcelable(ARG_FAMILY_CATEGORY)!!
+            shelf = getParcelable(ARG_SHELF_CATEGORY)!!
+            universe = getParcelable(ARG_UNIVERSE_CATEGORY)!!
         }
 
     }

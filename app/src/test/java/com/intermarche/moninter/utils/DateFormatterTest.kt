@@ -1,5 +1,6 @@
 package com.intermarche.moninter.utils
 
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import org.junit.Test
@@ -9,7 +10,7 @@ import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class DateFormatterTest {
 
     @Test

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.local.store.user
 
 import android.content.Context
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.store.LatLon
@@ -16,9 +17,11 @@ import org.junit.runner.RunWith
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Build.VERSION_CODES.P])
 class SharedPrefUserLocalStoreRepositoryTest {
 
     val store = Store(

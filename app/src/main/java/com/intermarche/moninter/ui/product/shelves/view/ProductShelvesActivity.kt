@@ -65,7 +65,7 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        parentCategory = intent.extras.getParcelable(ARG_CATEGORY)
+        parentCategory = intent.extras?.getParcelable(ARG_CATEGORY)!!
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = parentCategory.name
     }

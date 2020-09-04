@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
@@ -34,7 +35,7 @@ import org.robolectric.annotation.Config
 import com.intermarche.moninter.ui.store.delivery.Data as CheckoutData
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class PaymentViewModelTest {
 
     @Mock private lateinit var loyaltyRepository: LoyaltyRepository

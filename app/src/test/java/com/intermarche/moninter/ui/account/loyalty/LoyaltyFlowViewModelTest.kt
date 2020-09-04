@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.loyalty
 
 
 import android.content.SharedPreferences
+import android.os.Build
 import com.google.android.gms.vision.barcode.Barcode
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
@@ -53,7 +54,7 @@ import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class LoyaltyFlowViewModelTest {
 
     private val mockedAccountService = mock<AccountService>()

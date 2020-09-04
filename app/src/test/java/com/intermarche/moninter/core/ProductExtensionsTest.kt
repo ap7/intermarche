@@ -2,6 +2,7 @@ package com.intermarche.moninter.core
 
 import android.content.SharedPreferences
 import android.graphics.Typeface
+import android.os.Build
 import android.text.Spannable
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
@@ -28,7 +29,7 @@ import com.intermarche.moninter.ui.product.Data as ProductData
 
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductExtensionsTest {
 
     private val resources = AndroidResources(RuntimeEnvironment.application)

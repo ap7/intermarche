@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.universes
 
+import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
@@ -25,7 +26,7 @@ import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductUniversesViewModelTest {
 
     private lateinit var useCase: GetUniversesUseCase

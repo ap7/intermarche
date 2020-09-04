@@ -44,7 +44,6 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
-import java.lang.Exception
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -255,12 +254,11 @@ val Context.isLandscape
 
 fun Context.copyToClipboard(label: String, text: String) {
     val manager = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    manager.primaryClip = ClipData.newPlainText(label, text)
+    manager.setPrimaryClip(ClipData.newPlainText(label, text))
 }
 
 fun Context.shareText(text: String, shareTitle: String) {
-    Intent()
-            .apply {
+    Intent().apply {
                 action = Intent.ACTION_SEND
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)

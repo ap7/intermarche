@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.viewmodel
 
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Product.Collector
@@ -10,7 +11,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class CollectorViewModelTest {
 
     private val collector: Collector = Collector("joker", "http://testJoker", 10)

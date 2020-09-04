@@ -82,8 +82,8 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
         super.onCreate(savedInstanceState)
 
         requiredArguments {
-            parentShop = getParcelable(ARG_SHOP)
-            parentCategory = getParcelable(ARG_CATEGORY)
+            parentShop = getParcelable(ARG_SHOP)!!
+            parentCategory = getParcelable(ARG_CATEGORY)!!
         }
     }
 

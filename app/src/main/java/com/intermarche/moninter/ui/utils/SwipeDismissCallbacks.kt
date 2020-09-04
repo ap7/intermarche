@@ -27,7 +27,7 @@ class SwipeDismissCallbacks(context: Context,
                             private val isDismissable: (Int) -> Boolean,
                             private val deleteItem: (Int) -> Unit) : Callback() {
 
-    private val dismissDrawable = context.getDrawable(drawable.ic_trash_white)
+    private val dismissDrawable = ContextCompat.getDrawable(context, drawable.ic_trash_white)
     private val drawableHeight = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_height)
     private val drawableWidth = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_width)
     private val hMargins = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_hmargins)
@@ -78,8 +78,8 @@ class SwipeDismissCallbacks(context: Context,
         }
 
         // Draw the delete icon
-        dismissDrawable.setBounds(iconLeft, iconTop, iconRight, iconBottom)
-        dismissDrawable.draw(c)
+        dismissDrawable?.setBounds(iconLeft, iconTop, iconRight, iconBottom)
+        dismissDrawable?.draw(c)
 
         super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
     }

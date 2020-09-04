@@ -73,7 +73,7 @@ class FeedbackActivity : AppCompatActivity() {
                 }
 
                 intent.data != null -> {
-                    val urlSuffix = intent.data.lastPathSegment
+                    val urlSuffix = intent.data?.lastPathSegment
                     "${BuildConfig.FEEDBACK_URL}/$urlSuffix?$queryString"
                 }
 
@@ -208,4 +208,4 @@ class FeedbackActivity : AppCompatActivity() {
 }
 
 private fun Uri.isCallbackUrl() =
-        host.contains("intermarche.com", true) && pathSegments.contains("feedback")
+        host?.contains("intermarche.com", true) ?: false && pathSegments.contains("feedback")

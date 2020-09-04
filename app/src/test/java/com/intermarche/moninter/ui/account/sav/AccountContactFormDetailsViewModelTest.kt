@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.sav
 
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.sav.ContactFormType
@@ -12,13 +13,13 @@ import org.robolectric.annotation.Config
 
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class AccountContactFormDetailsViewModelTest {
 
-    val viewModel :  AccountContactFormDetailsViewModel = AccountContactFormDetailsViewModel(mock(), mock(), mock(), mock(), mock(), mock())
+    val viewModel: AccountContactFormDetailsViewModel = AccountContactFormDetailsViewModel(mock(), mock(), mock(), mock(), mock(), mock())
 
     @Test
-    fun test_form_visibility(){
+    fun test_form_visibility() {
         //Select demand and type
         viewModel.formType.set(ContactFormType("Alpha", listOf()))
         viewModel.demandType.set(Demand("Omega", 1))

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.order
 
 import android.content.SharedPreferences
 import android.graphics.Typeface
+import android.os.Build
 import android.text.Spannable
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
@@ -26,7 +27,7 @@ import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class UiOrderDetailsProductTest {
 
     private val data = Data()

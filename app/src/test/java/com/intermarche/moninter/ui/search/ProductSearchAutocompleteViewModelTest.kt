@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.search
 
 import android.accounts.NetworkErrorException
 import android.content.SharedPreferences
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -30,7 +31,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductSearchAutocompleteViewModelTest {
 
     @Mock private lateinit var productSearchRepository: ProductSearchRepository

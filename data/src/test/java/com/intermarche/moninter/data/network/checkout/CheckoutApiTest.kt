@@ -51,7 +51,7 @@ class CheckoutApiTest {
 
     private fun dispatchCheckout(request: RecordedRequest, fileName: String) = when {
         request.path.startsWith("/tunnelachat/v1/tunnelAchat/etape1RecuperationCreneaux") -> {
-            CheckoutApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
+            CheckoutApiTest::class.java.classLoader?.getResourceAsStream(fileName).use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }
         }

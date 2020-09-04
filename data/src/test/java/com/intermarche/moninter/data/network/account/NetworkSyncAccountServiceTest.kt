@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account
 
+import android.os.Build
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.store.Data
@@ -31,8 +32,10 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Build.VERSION_CODES.P])
 class NetworkSyncAccountServiceTest {
 
     @Mock lateinit var accountService: AccountService

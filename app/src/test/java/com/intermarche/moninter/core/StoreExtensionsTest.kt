@@ -3,6 +3,7 @@ package com.intermarche.moninter.core
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Typeface
+import android.os.Build
 import android.text.style.StyleSpan
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
@@ -27,7 +28,7 @@ import org.threeten.bp.LocalTime
 
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class StoreExtensionsTest {
 
     private val context: Context

@@ -28,10 +28,10 @@ class LoyaltyBenefitExpirationDialogFragment : BaseDeliveryAlertDialog() {
 
     override fun supplyViewModel(bundle: Bundle): BaseDeliveryAlertDialogViewModel {
 
-        val loyaltyBenefitExpirationItemList: List<ShoppingCart.Item> = bundle.getParcelableArrayList(ITEM_LIST_ARG)
+        val loyaltyBenefitExpirationItemList: List<Item> = bundle.getParcelableArrayList(ITEM_LIST_ARG)
                 ?: ArrayList()
         val loyaltyBenefitAmountExpired = bundle.getDouble(BENEFIT_AMOUNT_ARG)
-        val selectedSlot: TimeSlot = bundle.getParcelable(SELECTED_SLOT_ARG)
+        val selectedSlot: TimeSlot = bundle.getParcelable(SELECTED_SLOT_ARG)!!
 
         return viewModelFactory.supplyLoyaltyBenefitExpirationViewModel(loyaltyBenefitExpirationItemList, loyaltyBenefitAmountExpired, selectedSlot, object : OnDialogClickListener {
             override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean, accessMode: AccessMode?) {
@@ -45,7 +45,7 @@ class LoyaltyBenefitExpirationDialogFragment : BaseDeliveryAlertDialog() {
     }
 
     companion object {
-        fun newInstance(loyaltyBenefitExpirationItemList: List<ShoppingCart.Item>,
+        fun newInstance(loyaltyBenefitExpirationItemList: List<Item>,
                         loyaltyBenefitAmountExpired: Double,
                         selectedSlot: TimeSlot): LoyaltyBenefitExpirationDialogFragment {
             return LoyaltyBenefitExpirationDialogFragment().apply {
@@ -91,7 +91,7 @@ class ClosedRayonDialogAlert : BaseDeliveryAlertDialog(), OnDialogClickListener 
 
     companion object {
         fun newInstance(labelsRayons: List<String>,
-                        items: List<ShoppingCart.Item>,
+                        items: List<Item>,
                         selectedSlot: TimeSlot,
                         selectedAccess: AccessMode?): ClosedRayonDialogAlert {
             return ClosedRayonDialogAlert().apply {
@@ -108,12 +108,12 @@ class ClosedRayonDialogAlert : BaseDeliveryAlertDialog(), OnDialogClickListener 
 
     private var selectedAccess: AccessMode? = null
     override fun supplyViewModel(bundle: Bundle): BaseDeliveryAlertDialogViewModel {
-        val items: List<ShoppingCart.Item> = bundle.getParcelableArrayList(ITEM_LIST_ARG) ?: emptyList()
+        val items: List<Item> = bundle.getParcelableArrayList(ITEM_LIST_ARG) ?: emptyList()
 
         val labelsRayons: List<String> = bundle.getStringArrayList(LABELS_LIST_ARG) ?: emptyList()
 
-        val selectedSlot: TimeSlot = bundle.getParcelable(SELECTED_SLOT_ARG)
-        selectedAccess = bundle.getParcelable<AccessMode>(ACCESS_MODE_ARG)
+        val selectedSlot: TimeSlot = bundle.getParcelable(SELECTED_SLOT_ARG)!!
+        selectedAccess = bundle.getParcelable(ACCESS_MODE_ARG)
         return viewModelFactory.supplyClosedRayonAlertDialogViewModel(items = items, rayonsLabel = labelsRayons, selectedSlot = selectedSlot, onDialogClickListener = this)
     }
 

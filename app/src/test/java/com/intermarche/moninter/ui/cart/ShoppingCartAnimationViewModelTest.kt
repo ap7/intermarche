@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import android.content.SharedPreferences
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -23,7 +24,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ShoppingCartAnimationViewModelTest {
 
     @Mock  var mockPreferences: SharedPreferences = mock()

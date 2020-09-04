@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -17,7 +18,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ClosedRayonAlertDialogViewModelTest {
     lateinit var androidResources: AndroidResources
     lateinit var context: Context

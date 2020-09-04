@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import android.os.Build
 import android.text.SpannableString
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
@@ -61,7 +62,7 @@ import org.robolectric.annotation.Config
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ShoppingCartViewModelTest {
 
     private lateinit var shoppingCart: ShoppingCart

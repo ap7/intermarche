@@ -160,7 +160,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             }
             ONLINE_PAYMENT_REQUEST_CODE -> {
                 data?.let {
-                    val status = it.extras[PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER] as CBPaymentStatus
+                    val status = it.extras?.get(PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER) as CBPaymentStatus
                     when (status) {
                         SUCCESS -> orderWasPaid()
                         FAIL_SECURITY,

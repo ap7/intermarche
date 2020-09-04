@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.home
 
+import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
@@ -14,7 +15,7 @@ import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class UiHomeProspectusTest {
 
     lateinit var androidResources: AndroidResources

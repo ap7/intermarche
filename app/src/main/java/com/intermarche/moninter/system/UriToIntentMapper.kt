@@ -7,12 +7,12 @@ import android.net.Uri
 import com.adjust.sdk.Adjust
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -25,7 +25,6 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
@@ -34,13 +33,11 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
-import com.intermarche.moninter.ui.account.management.AccountHelpActivity.Companion
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
@@ -127,7 +124,7 @@ class UriToIntentMapper(private val activity: Activity,
             Adjust.appWillOpenUrl(uri, activity.applicationContext)
         }
         val scheme = uri.scheme
-        val host = uri.host.toLowerCase()
+        val host = uri.host?.toLowerCase()
 
         if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
             observeDestinationIntent(uri)
@@ -162,32 +159,34 @@ class UriToIntentMapper(private val activity: Activity,
 
     private fun observeDestinationIntent(uri: Uri): Single<Intent> {
         return Single.create { emitter ->
-            when {
-                uri.encodedPath.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(HomeActivity.createIntent(activity))
-                uri.encodedPath.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
-                uri.encodedPath.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))
-                uri.encodedPath.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
-                uri.encodedPath.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri, emitter)
-                uri.encodedPath.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(AccountActivity.createIntent(activity))
-                uri.encodedPath.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
-                uri.encodedPath.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent(emitter)
-                uri.encodedPath.matches(FAVOURITE_PATH.toRegex()) -> manageFavouritePath(emitter)
-                uri.encodedPath.matches(FAVOURITE_USUAL_PRODUCTS_PATH.toRegex()) -> manageUsualProductsPath(emitter)
-                uri.encodedPath.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath(emitter)
-                uri.encodedPath.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(uri, emitter)
-                uri.encodedPath.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri, emitter)
-                uri.encodedPath.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
-                uri.encodedPath.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
-                uri.encodedPath.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
-                uri.encodedPath.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))
-                uri.encodedPath.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart(emitter)
-                uri.encodedPath.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri, emitter)
-                uri.encodedPath.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri, emitter)
-                uri.encodedPath.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(emitter)
-                uri.encodedPath.matches(PAYMENT_VALIDATION.toRegex()) -> paymentValidation(uri, emitter)
-                uri.encodedPath.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri,emitter)
-                else -> emitter.onSuccess(splashScreenIntent)
-            }
+            uri.encodedPath?.let {
+                when {
+                    it.startsWith(HOME_PATH, ignoreCase = true) -> emitter.onSuccess(HomeActivity.createIntent(activity))
+                    it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(StoreLocatorActivity.createIntent(activity))
+                    it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))
+                    it.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
+                    it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri, emitter)
+                    it.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(AccountActivity.createIntent(activity))
+                    it.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
+                    it.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent(emitter)
+                    it.matches(FAVOURITE_PATH.toRegex()) -> manageFavouritePath(emitter)
+                    it.matches(FAVOURITE_USUAL_PRODUCTS_PATH.toRegex()) -> manageUsualProductsPath(emitter)
+                    it.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath(emitter)
+                    it.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(uri, emitter)
+                    it.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri, emitter)
+                    it.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
+                    it.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
+                    it.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
+                    it.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))
+                    it.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart(emitter)
+                    it.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri, emitter)
+                    it.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri, emitter)
+                    it.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(emitter)
+                    it.matches(PAYMENT_VALIDATION.toRegex()) -> paymentValidation(uri, emitter)
+                    it.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri, emitter)
+                    else -> emitter.onSuccess(splashScreenIntent)
+                }
+            } ?: emitter.onSuccess(splashScreenIntent)
         }
     }
 
@@ -510,7 +509,9 @@ class UriToIntentMapper(private val activity: Activity,
             uri.pathSegments[2].split("-").map { filters.add(it.toInt()) }
         }
 
-        return SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(keyword, filters))
+        return keyword?.let {
+            SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(it, filters))
+        } ?: splashScreenIntent
     }
 
     @SuppressLint("CheckResult")

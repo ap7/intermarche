@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -22,7 +23,7 @@ import org.threeten.bp.ZonedDateTime
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class LoyaltyBenefitExpirationViewModelTest {
 
     private lateinit var androidResources: AndroidResources

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.local.product.category
 
+import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.local.MonInterDatabase
@@ -12,8 +13,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [Build.VERSION_CODES.P])
 class LocalProductCategoryRepositoryTest {
 
     private lateinit var db: MonInterDatabase

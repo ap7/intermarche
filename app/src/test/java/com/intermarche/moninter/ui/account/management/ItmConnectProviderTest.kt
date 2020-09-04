@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.content.SharedPreferences
+import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.SyncAccountService
@@ -22,7 +23,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ItmConnectProviderTest {
 
     private lateinit var authStateManager: AuthStateManager

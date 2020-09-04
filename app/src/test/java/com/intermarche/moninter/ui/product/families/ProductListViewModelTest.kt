@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.families
 
+import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.advertisement.AdsFactory
@@ -43,7 +44,7 @@ import java.util.Locale
 import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterData
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class ProductListViewModelTest {
 
     private val locale: Locale = Locale.FRANCE

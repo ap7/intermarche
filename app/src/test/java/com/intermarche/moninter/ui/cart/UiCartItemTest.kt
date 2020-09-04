@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import android.os.Build
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StrikethroughSpan
@@ -22,7 +23,7 @@ import com.intermarche.moninter.ui.order.Data as OrderData
 import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class UiCartItemTest {
 
     private val productData = ProductData()

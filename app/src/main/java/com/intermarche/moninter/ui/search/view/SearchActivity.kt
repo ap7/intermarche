@@ -237,10 +237,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     private fun setUpDisplayMode(savedInstanceState: Bundle?) {
 
-        if (savedInstanceState != null &&
-                !savedInstanceState.getBoolean(ARG_IS_SEARCH_MODE, true)) {
+        if (savedInstanceState != null && !savedInstanceState?.getBoolean(ARG_IS_SEARCH_MODE, true)) {
             searchViewManager.isSearchMode = false
-            searchViewManager.searchTerms = savedInstanceState.getString(ARG_CURRENT_TERMS)
+            searchViewManager.searchTerms = savedInstanceState?.getString(ARG_CURRENT_TERMS) ?: ""
             setResultsMode(searchViewManager.searchTerms)
         } else {
             val options = intent.extras?.getParcelable<DeepLinkOptions>(PARAM_SEARCH_DEEP_LINK_OPTIONS)

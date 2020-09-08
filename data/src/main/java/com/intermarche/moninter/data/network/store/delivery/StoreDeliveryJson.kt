@@ -17,9 +17,11 @@ data class StoreDeliveryJson(
         @SerializedName("metaData") val metaData: MetaDataStoreDeliveryJson? = null)
 
 data class MetaDataStoreDeliveryJson(
-        @SerializedName("invalid") val invalid: ShoppingCartJson?,
+        @SerializedName("invalid") val invalid: InvalidMetaDataStoreDeliveryJson?,
         @SerializedName("statuts") val status: StoreDeliveryStatusDataJson?
 )
+
+data class InvalidMetaDataStoreDeliveryJson(@SerializedName("panier") val shoppingCartJson: ShoppingCartJson?)
 
 data class StoreDeliveryStatusDataJson(
         @SerializedName("fid") val fidStoreDelivery: String?,
@@ -103,9 +105,9 @@ data class DeliveryMethodJson(
     }
 
     data class DeliveryCostJson(@SerializedName("housingExtraTax") val locationFees: Double?,
-                            @SerializedName("volumeExtraTax") val volumeFees: Double?,
-                            @SerializedName("totalCost") val totalCost: Double?,
-                            @SerializedName("cost") val cost: Double?)
+                                @SerializedName("volumeExtraTax") val volumeFees: Double?,
+                                @SerializedName("totalCost") val totalCost: Double?,
+                                @SerializedName("cost") val cost: Double?)
 }
 
 

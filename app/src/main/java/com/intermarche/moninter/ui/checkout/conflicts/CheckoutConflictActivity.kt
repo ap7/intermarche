@@ -125,8 +125,9 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
 
             })
 
-        } else
+        } else {
             finish()
+        }
 
     }
 

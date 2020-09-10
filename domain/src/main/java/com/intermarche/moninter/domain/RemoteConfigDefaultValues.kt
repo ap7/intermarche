@@ -184,11 +184,6 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "      \"isEnabled\": false\n" +
                                          "    },\n" +
                                          "    {\n" +
-                                         "      \"id\": \"faq\",\n" +
-                                         "      \"name\": \"faq\",\n" +
-                                         "      \"isEnabled\": false\n" +
-                                         "    },\n" +
-                                         "    {\n" +
                                          "      \"id\": \"grammage_units\",\n" +
                                          "      \"name\": \"Unité du Grammage\",\n" +
                                          "      \"isEnabled\": false\n" +
@@ -204,8 +199,23 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "      \"isEnabled\": false\n" +
                                          "    },\n" +
                                          "    {\n" +
+                                         "      \"id\": \"faq\",\n" +
+                                         "      \"name\": \"FAQ\",\n" +
+                                         "      \"isEnabled\": false\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"id\": \"PEL_means_of_payment\",\n" +
+                                         "      \"name\": \"PEL moyen de payment\",\n" +
+                                         "      \"isEnabled\": false\n" +
+                                         "    },\n" +
+                                         "    {\n" +
                                          "      \"id\": \"app_version_status_check\",\n" +
                                          "      \"name\": \"Statut par version\",\n" +
+                                         "      \"isEnabled\": false\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"id\": \"usabilla_id\",\n" +
+                                         "      \"name\": \"Usabilla - Feedback\",\n" +
                                          "      \"isEnabled\": false\n" +
                                          "    }\n" +
                                          "  ]\n" +

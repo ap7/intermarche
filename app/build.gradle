@@ -23,6 +23,8 @@ def lucky_cart_live_site_key = "hpiU7HUV"
 def didomi_api_key = "e2cf31bf-f047-457e-a30d-eb9c482e5e46"
 def data_dome_dev_api_key = "5C5E695AF217BF61A9E2A7627D2BC3"
 def data_dome_prod_api_key = "0571CF21385A163DDC74F0BEFBBAA0"
+def usabilla_dev_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
+def usabilla_live_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
 /* ======== */
 
 def buildNumber = project.properties['build_number'] ?: "XX"
@@ -125,6 +127,8 @@ android {
 
         buildConfigField "String", "INTERMARCHE_TGTG_LINK", "\"https://www.intermarche.com/enseigne/magazine/zero-gaspillage-alimentaire\""
 
+        buildConfigField "String", "USABILLA_APP_ID", "\"${usabilla_dev_app_id}\""
+
         ext.betaDistributionGroupAliases = "RED"
 
         multiDexEnabled true
@@ -181,6 +185,8 @@ android {
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_dev_site_key}\""
 
             buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
+
+            buildConfigField "String", "USABILLA_APP_ID", "\"${usabilla_dev_app_id}\""
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
@@ -249,6 +255,8 @@ android {
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_live_site_key}\""
 
             buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobileprod\""
+
+            buildConfigField "String", "USABILLA_APP_ID", "\"${usabilla_live_app_id}\""
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
@@ -373,6 +381,9 @@ dependencies {
     sprintImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
     implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')
+
+    implementation "com.usabilla.sdk:ubform:$usabilla_version"
+
 
 }
 

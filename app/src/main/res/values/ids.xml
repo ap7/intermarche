@@ -40,4 +40,6 @@
     <item name="glide_tag" type="id"/>
 
     <item name="binding_init_was_done" type="id"/>
+
+    <item name="usabilla_frame" type="id"/>
 </resources>

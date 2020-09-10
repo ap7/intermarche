@@ -22,8 +22,10 @@ import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isImageProductZoomEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isUsabillaEnabled
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
@@ -59,6 +61,10 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
 import com.intermarche.moninter.utils.rootView
 import com.pixelcan.inkpageindicator.InkPageIndicator
+import com.usabilla.sdk.ubform.Usabilla
+import com.usabilla.sdk.ubform.UsabillaFormCallback
+import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
+import com.usabilla.sdk.ubform.sdk.form.FormClient
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.product_score_innit_section.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
@@ -238,6 +244,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, isImageProductZoomEnabled())
         viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
+
     }
 
     private fun highLightInnitSmiley() {
@@ -295,6 +302,11 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
      * ****************************************/
     override fun onAddToCart(offerId: String?) {
         addToShoppingCart(product, tagManager = tagManager, isInDetails = true, productNutrition = productDetails?.nutrition, action = { quantity ->
+            product.productScoreInnit?.let {
+                if (isUsabillaEnabled()) {
+                    Usabilla.sendEvent(this, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT)
+                }
+            }
             viewModel.updateItemQuantity(product, quantity, offerId = offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(product)))
         tagManager.sendAddToCartFromProductDetails(product)

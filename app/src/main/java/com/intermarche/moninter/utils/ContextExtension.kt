@@ -329,3 +329,7 @@ fun Context.dpToPx(dp: Float): Float {
     return dp * (this.resources.displayMetrics.densityDpi.toFloat() / DisplayMetrics.DENSITY_DEFAULT)
 
 }
+
+fun Context.spToPx(sp: Float): Float {
+    return sp * this.resources.displayMetrics.scaledDensity
+}

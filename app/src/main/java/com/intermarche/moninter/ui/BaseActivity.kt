@@ -15,18 +15,26 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.view.Menu
+import android.view.ViewGroup.LayoutParams
+import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.color
+import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isUsabillaEnabled
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isAppVersionStatusCheckEnabled
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
@@ -48,12 +56,22 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companio
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.ui.widget.VerticalLayout
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
 import com.intermarche.moninter.utils.getStringResourceId
 import com.intermarche.moninter.utils.RxErrorHandlerManager
+import com.intermarche.moninter.utils.dpToPx
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.spToPx
 import com.jcminarro.philology.Philology
+import com.usabilla.sdk.ubform.UbConstants
+import com.usabilla.sdk.ubform.Usabilla
+import com.usabilla.sdk.ubform.UsabillaFormCallback
+import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
+import com.usabilla.sdk.ubform.sdk.form.FormClient
 import io.didomi.sdk.Didomi
 import io.github.inflationx.viewpump.ViewPumpContextWrapper
 import io.reactivex.Single
@@ -99,6 +117,30 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     private var dialog: AlertDialog? = null
 
     open fun shouldLockOrientation(): Boolean = true
+
+    private val closerFilter: IntentFilter = IntentFilter(UbConstants.INTENT_CLOSE_FORM)
+    private val closerCampaignFilter: IntentFilter = IntentFilter(UbConstants.INTENT_CLOSE_CAMPAIGN)
+
+    private val usabillaReceiverClosePassive: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            // The passive feedback form has been closed and the feedback result is returned
+            // The extra is INTENT_FEEDBACK_RESULT
+            val res: FeedbackResult? = intent.getParcelableExtra(FeedbackResult.INTENT_FEEDBACK_RESULT)
+            onUsabillaFormClosed(res)
+        }
+    }
+
+    private val usabillaReceiverCloseCampaign: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            // The campaign feedback form has been closed and the feedback result is returned
+            // The extra is INTENT_FEEDBACK_RESULT_CAMPAIGN
+            val res: FeedbackResult? = intent.getParcelableExtra(FeedbackResult.INTENT_FEEDBACK_RESULT_CAMPAIGN)
+            onUsabillaFormClosed(res)
+        }
+    }
+
+    private var usabillaFrame: FrameLayout? = null
+    private var usabillaFragment: Fragment? = null
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(if (needReWording) ViewPumpContextWrapper.wrap(Philology.wrap(newBase)) else newBase)
@@ -236,6 +278,16 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 }
             }
         }
+        LocalBroadcastManager.getInstance(this).registerReceiver(usabillaReceiverClosePassive, closerFilter)
+        LocalBroadcastManager.getInstance(this).registerReceiver(usabillaReceiverCloseCampaign, closerCampaignFilter)
+    }
+
+    open fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
+        usabillaButton?.go()
+        usabillaFragment?.let {
+            supportFragmentManager.beginTransaction().remove(it).commit()
+            usabillaFragment = null
+        }
     }
 
     val ratingBroadcastReceiver = object : BroadcastReceiver() {
@@ -297,6 +349,9 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     override fun onStop() {
         super.onStop()
         baseCompositeDisposable.clear()
+
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(usabillaReceiverClosePassive)
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(usabillaReceiverCloseCampaign)
     }
 
     open fun sendScreenTag() {
@@ -314,9 +369,13 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         super.onDestroy()
     }
 
+    lateinit var rootView : FrameLayout
+    var usabillaButton : TextView? = null
 
     override fun setContentView(layoutResID: Int) {
-        super.setContentView(layoutResID)
+        prepareView(layoutResID)
+
+        super.setContentView(rootView)
         initToolbar()
 
         /**
@@ -326,6 +385,71 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         ApptentiveViewDecorator.injectApptentiveButton(rootView)
         }
          */
+    }
+
+    private fun prepareView(layoutResID: Int) {
+        rootView = FrameLayout(this).apply {
+            layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+        }
+
+        layoutInflater.inflate(layoutResID, rootView)
+
+
+        usabillaButton = TextView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+            setBackgroundResource(drawable.bg_floating_button)
+            val paddingWidth = dpToPx(15F).toInt()
+            val paddingHeight = dpToPx(10F).toInt()
+            setPadding(paddingWidth, paddingHeight, paddingWidth, paddingHeight)
+            textSize = spToPx(6F)
+            setTextColor(ContextCompat.getColor(this@BaseActivity, color.white))
+            go()
+        }
+
+        usabillaFrame = FrameLayout(this).apply {
+            layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+            id = R.id.usabilla_frame
+        }
+
+        rootView.addView(VerticalLayout(this, 100F, 20F).apply {
+            addView(usabillaButton)
+        })
+        rootView.addView(usabillaFrame)
+
+        Usabilla.updateFragmentManager(supportFragmentManager)
+    }
+
+
+    fun loadUsabilla(formId: String, buttonTitle: String) {
+        if (isUsabillaEnabled()) {
+            Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
+                override fun formLoadSuccess(formClient: FormClient) {
+                    Timber.i("Usabilla formLoadSuccess")
+
+                    if (!isFinishing) {
+                        usabillaButton?.text = buttonTitle
+                        usabillaButton?.show(true)
+                        usabillaFragment = formClient.fragment
+
+                        usabillaButton?.setOnClickListener {
+                            if (!isFinishing) {
+                                supportFragmentManager.beginTransaction().replace(R.id.usabilla_frame, formClient.fragment, "usabilla_frame_tag").commit()
+                            }
+                        }
+                    }
+
+                }
+
+                override fun mainButtonTextUpdated(p0: String?) {
+                    Timber.i("Usabilla mainButtonTextUpdated")
+                }
+
+                override fun formLoadFail() {
+                    Timber.i("Usabilla formLoadFail")
+                }
+
+            })
+        }
     }
 
     /**

@@ -46,6 +46,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TOO_GO
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TWO_BENEFIT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.UNAVAILABLE_SLOT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.UNIVERSES_IMAGES_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.USABILLA_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.WEIGHT_UNITS_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.ZOOM_IMAGE_PRODUCT_FEATURE_ID
 
@@ -140,6 +141,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeaturePELMeansOfPaymentEnabled() = isFeatureActivated(PEL_MEANS_OF_PAYMENT_ID)
     fun isAppVersionStatusCheckEnabled() = isFeatureActivated(APP_VERSION_STATUS_CHECK_ID)
     fun isFaqEnabled() = isFeatureActivated(FAQ_ID)
+    fun isUsabillaEnabled() = isFeatureActivated(USABILLA_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

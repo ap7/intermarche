@@ -43,17 +43,22 @@ import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isUsabillaEnabled
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.SHARED_PREFS_HIGHLIGHT
 import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
+import com.jcminarro.philology.*
+import com.usabilla.sdk.ubform.Usabilla
+import com.usabilla.sdk.ubform.UsabillaReadyCallback
 import com.jcminarro.philology.Philology
 import com.jcminarro.philology.PhilologyInterceptor
 import com.jcminarro.philology.PhilologyRepository
@@ -63,6 +68,7 @@ import io.didomi.sdk.events.ConsentChangedEvent
 import io.didomi.sdk.events.EventListener
 import io.github.inflationx.viewpump.ViewPump
 import io.reactivex.android.schedulers.AndroidSchedulers
+import okhttp3.OkHttpClient
 import org.json.JSONObject
 import timber.log.Timber
 import timber.log.Timber.DebugTree
@@ -315,6 +321,14 @@ class MonInterApplication : BuildTypeApplication() {
             tagTasks.init()
             tagManager.initDataLayer()
             cartSyncer.initialize()
+            if (isUsabillaEnabled()) {
+                Usabilla.initialize(this@MonInterApplication, BuildConfig.USABILLA_APP_ID, null, object : UsabillaReadyCallback {
+                    override fun onUsabillaInitialized() {
+                        Timber.i("Usabilla initialized")
+                    }
+                })
+                Usabilla.debugEnabled = BuildConfig.DEBUG
+            }
         }
 
 

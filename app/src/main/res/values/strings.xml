@@ -1780,5 +1780,6 @@
 
     <string name="payment_validation_error_retry">Une erreur est survenue, veuillez réessayer</string>
     <string name="payment_validation_error_drop">Une erreur est survenue</string>
+    <string name="usabilla_button_title">Votre avis ?</string>
 
 </resources>

@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -73,6 +74,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             }
         }
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
+        loadUsabilla(USABILLA_FORM_ID_SES_SURVEY, getString(R.string.usabilla_button_title))
 
     }
 

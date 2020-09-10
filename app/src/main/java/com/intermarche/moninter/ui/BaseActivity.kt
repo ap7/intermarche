@@ -157,7 +157,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     override fun onNetworkResumed() {
-        if (!wasBlockedStatusDialogDisplayed) {
+        if (!wasBlockedStatusDialogDisplayed && isAppVersionStatusCheckEnabled()) {
             baseCompositeDisposable += appVersionStatusManager.checkAppVersionStatus()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())

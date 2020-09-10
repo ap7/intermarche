@@ -377,8 +377,7 @@ dependencies {
 }
 
 private String generateVersion() {
-    String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}";
-
+    String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}"
     return version
 }
 
@@ -436,5 +435,26 @@ def checkVersionNumber(prefix, versionNumber) {
 task apkName {
     doLast {
         new File("version.txt").text = "${generateVersion()}"
+    }
+}
+
+task projectDependencies {
+    doLast {
+        print "<table>"
+        print "<tr><td><strong>Nom</strong></td><td><strong>Version</strong></td></tr>"
+        def deps = [] as Set
+        allprojects.each { project ->
+            project.configurations.each { config ->
+                config.allDependencies.each { dep ->
+                    if (dep.group != null && dep.name != null && dep.version != "unspecified") {
+                        deps.add("<tr><td>$dep.group:$dep.name</td><td>$dep.version</td></tr>")
+                    }
+                }
+            }
+        }
+        deps.each {
+            print it
+        }
+        print "</table>"
     }
 }

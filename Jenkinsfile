@@ -45,6 +45,8 @@ pipeline {
                         }
                         sh 'git fetch'
                         sh 'apt-get update && apt-get install curl -y'
+                        sh 'apt-get install -y jq'
+                        sh 'apt-get install -y python'
                         sh """
                         #!/bin/bash
                         wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
@@ -143,6 +145,29 @@ pipeline {
                             }
                         }
                     }
+
+                stage('Update confluence page') {
+                    when {
+                            anyOf {
+                                    branch 'release/*'
+                            }
+
+                            not {
+                                    anyOf {
+                                            triggeredBy 'TimerTrigger'
+                                            expression { params.type == 'Test Lab RC' }
+                                    }
+                            }
+                    }
+
+                    steps {
+                        script {
+                            sh """./gradlew -q apkName"""
+                            appVersion = readFile("${WORKSPACE}/version.txt")
+                            sh """ ./release-publisher -v ${appVersion} """
+                        }
+                    }
+                }
 
                 stage('Install Test Lab') {
                     when {

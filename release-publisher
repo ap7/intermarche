@@ -1,0 +1,177 @@
+#!/bin/bash
+
+function usage() {
+	printf "Usage :\n"
+	printf "\n"
+	printf "	-v --version :\n"
+	printf "		version number\n"
+	printf "\n"
+	printf "	-t --tag :\n"
+	printf "		tag version in git\n"
+	printf "\n"
+}
+
+CONFLUENCE_LOGIN="mathieu.lecoupeur-ext@mousquetaires.com"
+CONFLUENCE_TOKEN="mT5jbCTSb17D6FljF5Za9395"
+
+function main() {
+
+	jqLib=$(which jq)
+	if [[ "$jqLib" == "" ]]
+	then
+		echo "jq not installed, please run 'brew install jq'"
+		exit 0
+	fi
+
+	tag=false
+
+
+	##################
+	# Parse options  #
+	##################
+
+	while [ -n "$1" ]; do
+		case "$1" in
+			-h)
+				usage
+				exit 0
+				;;
+
+			-t | --tag)
+				tag=true
+				;;
+
+			-v | --version)
+				version="$2"
+				shift
+				;;
+
+			--)
+				shift
+				break
+				;;
+		esac
+		shift
+	done
+
+
+	###########################
+	# Check mandatory options #
+	###########################
+
+	if [[ "$version" == "" ]]
+	then
+		usage
+		exit 0
+	fi
+
+	version="ANDROID $version"
+
+	if [[ "$tag" = true ]]
+	then
+		printf "TAGGING VERSION : $version\n"
+		git tag -a $version
+	fi
+
+	page_body="<ac:structured-macro ac:name='excerpt' ac:schema-version='1' data-layout='default' ac:macro-id='9fc0f3fe-f6b7-4a84-b899-4a6972511612'>"
+	page_body+="<ac:rich-text-body>"
+
+
+	################
+	# Release Note #
+	################
+
+	echo "Creating Release Note"
+	page_body+="<h2>Release Note :</h2>"
+	page_body+="<ul>"
+	git fetch --tags -f -q
+	gitLogs=$(git log `git describe --tags --abbrev=0`..HEAD --pretty="%B" | grep -E "\\[|\\(")
+	IFS=$'\n' read -d '' -a commits <<< "$gitLogs"
+	pattern="(ECITM-[0-9]*)\|(PITM-[0-9]*)"
+	declare -a tickets
+	for commit in "${commits[@]}"
+	do
+		match=""
+
+		matches=($(echo $commit | grep -o $pattern))
+		for match in "${matches[@]}"
+		do
+			match=${match:1:${#match}-2}
+			tickets+=($match)
+		done
+	done
+
+	unique_tickets=($(echo "${tickets[@]}" | tr ' ' '\n' | sort -u | tr '\n' ' '))
+
+	for ticket in "${unique_tickets[@]}"
+	do
+		page_body+="<li>"
+		page_body+="<ac:structured-macro ac:name='jira' ac:schema-version='1' ac:macro-id='b49939dd-0960-4fcd-897c-7b1513ab9b91'>"
+		page_body+="<ac:parameter ac:name='key'>$ticket</ac:parameter>"
+		page_body+="</ac:structured-macro>"
+		page_body+="</li>"
+	done
+
+	page_body+="</ul>"
+	page_body+="</ac:rich-text-body></ac:structured-macro>"
+
+
+	################
+	# Dependencies #
+	################
+
+	echo "Listing dependencies"
+	page_body+="<h2>Dépendances :</h2>"
+  finalDeps=$(./gradlew -q projectDependencies)
+  echo $finalDeps
+  page_body+="${finalDeps}"
+
+
+
+	#########################
+	# Publish on Confluence #
+	#########################
+
+	# Search for any existing page for this release
+	searchResult=$(curl -s -u $CONFLUENCE_LOGIN:$CONFLUENCE_TOKEN \
+			-G "https://mousquetaires.atlassian.net/wiki/rest/api/content/search" \
+			-H 'Content-Type: application/json' \
+			-H 'Accept: application/json' \
+			--data-urlencode "cql=(creator=currentUser() and space.key=TEM and title='$version')")
+
+	pageId=$(echo $searchResult | jq -r '.results[0].id')
+
+	if [[ $pageId != null ]]
+	then
+		echo "Updating Confluence page"
+		# Get current page
+		current_page=$(curl -s -u $CONFLUENCE_LOGIN:$CONFLUENCE_TOKEN \
+			-X GET \
+			"https://mousquetaires.atlassian.net/wiki/rest/api/content/$pageId" \
+			-H 'Content-Type: application/json' \
+			-H 'Accept: application/json' )
+
+		current_version=$(echo $current_page | jq -r '.version.number')
+		next_version=$(($current_version+1))
+
+		# Updates page if an existing page were found
+		new_page=$(curl -s -u $CONFLUENCE_LOGIN:$CONFLUENCE_TOKEN \
+			-X PUT \
+			"https://mousquetaires.atlassian.net/wiki/rest/api/content/$pageId" \
+			-H 'Content-Type: application/json' \
+			-H 'Accept: application/json' \
+			-d '{"type":"page", "title":"'"$version"'","version":{"number":'"$next_version"'},"body":{"storage":{"value":"'"$page_body"'","representation":"storage"}}}')
+	else
+		echo "Creating Confluence page"
+		# Creates the confluence page
+		new_page=$(curl -u $CONFLUENCE_LOGIN:$CONFLUENCE_TOKEN \
+			-X POST \
+			"https://mousquetaires.atlassian.net/wiki/rest/api/content" \
+			-H 'Content-Type: application/json' \
+			-H 'Accept: application/json' \
+			-d '{"type":"page","ancestors":[{"type":"page","id":1685094430}],"title":"'"$version"'","space":{"key":"TEM"},"body":{"storage":{"value":"'"$page_body"'","representation":"storage"}}}')
+		echo $new_page | python -mjson.tool
+	fi
+}
+
+main "$@"

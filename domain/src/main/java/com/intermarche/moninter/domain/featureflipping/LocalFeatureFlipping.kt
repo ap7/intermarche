@@ -40,7 +40,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PEL_ME
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_IT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.RATING_POPUP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCAN_WITH_LIGHT_AND_BELL_ID
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCORE_INIT_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCORE_INNIT_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TGTG_REMOTE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TOO_GOOD_TO_GO_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TWO_BENEFIT_FEATURE_ID
@@ -132,7 +132,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isNomadismEnabled() = isFeatureActivated(NOMADISM_ID)
     fun isFeatureLotPicnicEnabled() = isFeatureActivated(LOT_PICNIC_FEATURE_ID)
     fun isFeaturePDVMessageEnabled ()= isFeatureActivated(PDV_MESSAGE_FEATURE_ID)
-    fun isScoreInitEnabled()= isFeatureActivated(SCORE_INIT_ID)
+    fun isScoreInitEnabled()= isFeatureActivated(SCORE_INNIT_ID)
     fun isConsentManagementEnabled()= isFeatureActivated(CONSENT_MANAGEMENT_ID)
     fun isScanWithLightAndBellEnabled()= isFeatureActivated(SCAN_WITH_LIGHT_AND_BELL_ID)
     fun isWeightUnitsEnabled() = isFeatureActivated(WEIGHT_UNITS_ID)

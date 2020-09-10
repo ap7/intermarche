@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.data.network.store.StoreJson
+import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.http.Body
@@ -50,6 +51,11 @@ interface AccountApi {
     @GET("gestiondecompte/v1/moncompte/{accountId}/favorite-pdvs")
     fun getUserFavoriteStores(@Path("accountId") accountId: String): Single<List<StoreJson>>
 
+    /* *****************************************************
+     * wallet
+     * *****************************************************/
+    @GET("gestiondecompte/v1/accounts/{accountId}/wallets")
+    fun getPELWalletUrl(@Path("accountId") accountId: String): Single<MeansOfPaymentResponse>
 }
 
 

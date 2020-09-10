@@ -6,11 +6,10 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
-import com.intermarche.moninter.domain.payment.MeansOfPaymentRequest
-import com.intermarche.moninter.domain.payment.MeansOfPaymentResponse
-import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -31,7 +30,7 @@ class AccountViewModel(val userSession: UserSession,
                        adsFactory: AdsFactory,
                        onlinePreferences: OnlinePreferences,
                        localPreferences: LocalPreferences,
-                       private val paymentRepository: PaymentRepository) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences) {
+                       private val accountService: AccountService) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences) {
 
     val isConnected: Boolean
         get() = userSession.isSignedIn()
@@ -51,11 +50,9 @@ class AccountViewModel(val userSession: UserSession,
 
     fun observeMeansOfPayments(): Single<MeansOfPaymentResponse> {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
-        val firstName = onlinePreferences.getAccount()?.firstName ?: ""
-        val lastName = onlinePreferences.getAccount()?.lastName ?: ""
-        return if (rcId.isBlank() || firstName.isBlank() || lastName.isBlank()) {
+        return if (rcId.isBlank()) {
             Single.error(Throwable())
-        } else paymentRepository.getPELMeansOfPaymentUrl(MeansOfPaymentRequest(lastName = lastName, firstName = firstName, walletId = rcId))
+        } else accountService.getPELWalletUrl(rcId)
     }
 
 }

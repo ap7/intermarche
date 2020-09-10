@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -99,6 +100,10 @@ class NetworkAccountService(private val accountApi: AccountApi,
 
     data class FieldValidationException(@SerializedName("err") val errors: List<FieldErrorJson>) : Exception()
     data class FieldErrorJson(val code: String, val message: String)
+
+    override fun getPELWalletUrl(accountId: String): Single<MeansOfPaymentResponse> {
+        return accountApi.getPELWalletUrl(accountId)
+    }
 }
 
 @VisibleForTesting

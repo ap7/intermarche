@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.account
 
+import com.google.gson.annotations.SerializedName
 import io.reactivex.Completable
 import io.reactivex.Single
 
@@ -9,6 +10,10 @@ interface AccountService {
     fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable
     fun fetchAccount(accountId: String): Single<Account>
     fun delete(accountId: String): Completable
+
+    fun getPELWalletUrl(accountId: String): Single<MeansOfPaymentResponse>
 }
+
+data class MeansOfPaymentResponse(@SerializedName("redirectURL") val redirectURL: String)
 
 class UpdateAccountException(val apiErrorMessage: String, cause: Throwable) : Exception(cause)

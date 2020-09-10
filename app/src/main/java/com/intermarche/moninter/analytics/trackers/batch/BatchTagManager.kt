@@ -118,10 +118,6 @@ class BatchTagManager(private val sender: BatchTagSender) {
     fun userChoseAStore() {
     }
 
-    fun tagClientStoreType(isStoreEcom: Boolean) {
-        sender.logEvent(id = "magasin_ecommerce", tagLabel = isStoreEcom.toString())
-    }
-
     fun logout() {
         Batch.User.editor().setIdentifier(null).save()
     }

@@ -1009,23 +1009,19 @@ class TagManager(private val tagLooper: TagLooper,
         withBatch { logout() }
     }
 
-    fun setBatchStoreType(isStoreEcom: Boolean) {
-        withBatch { tagClientStoreType(isStoreEcom) }
-    }
-
     fun setBatchDoNotDisturbMode(isActivated: Boolean) {
         batchTagManager.setBatchDoNotDisturbMode(isActivated)
     }
 
     fun sendDisplayCartECom(context: Context, items: List<Item>) {
         tagEComEvent(context, appellant = "ecom_cart_display", extraBundle = items.map {
-            it.product.toBundle(quantity = it.product.getQuantity(it.quantityIncrementCount), context = context,isInDetails = false, productNutrition = null)
+            it.product.toBundle(quantity = it.product.getQuantity(it.quantityIncrementCount), context = context, isInDetails = false, productNutrition = null)
         }.toJavaArrayList())
     }
 
     fun sendCheckoutStepECom(context: Context, items: List<Item>) {
         tagEComEvent(context, appellant = "ecom_checkout_step", extraBundle = items.map {
-            it.product.toBundle(quantity = it.quantityIncrementCount, context = context,isInDetails = false, productNutrition = null)
+            it.product.toBundle(quantity = it.quantityIncrementCount, context = context, isInDetails = false, productNutrition = null)
         }.toJavaArrayList())
     }
 

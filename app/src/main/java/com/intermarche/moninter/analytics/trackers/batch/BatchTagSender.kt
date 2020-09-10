@@ -13,6 +13,7 @@ import java.util.Date
 class BatchTagSender(private val locationSource: LocationSource, val isNotificationEnabled: Boolean) {
     companion object {
         const val BATCH_PUSH_OPTIN = "is_optin_push"
+        const val BATCH_ECOM_ATTRIBUTE_NAME = "magasin_ecommerce"
         fun saveAttribute(attributeId: String,
                           value: Any) {
 

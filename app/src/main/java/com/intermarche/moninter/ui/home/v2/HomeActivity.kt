@@ -19,8 +19,14 @@ import com.intermarche.moninter.R.id
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureCriteoFlagShipEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
@@ -34,6 +40,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.remoteconfig.Position
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -42,22 +49,17 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureCriteoFlagShipEnabled
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.system.ShortcutFactory
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.criteo.FlagShipBannerClickListener
+import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -105,7 +107,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.openRedirectCriteo
-import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -590,7 +591,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     contentSquareScreenName = Home_SCREEN_NAME_TAG_NOT_ECOM
                     homeStoreLayout.hideNextTimeSlot()
                 }
-                tagManager.setBatchStoreType(isStoreEcom)
+                BatchTagSender.saveAttribute(BATCH_ECOM_ATTRIBUTE_NAME, isStoreEcom)
                 tagManager.tagScreenView(this, screenName, contentSquareScreenName)
                 loadBanner(storeStatus)
                 checkTgt(storeStatus.store.id)
@@ -612,7 +613,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             hasPdvMessage = true
             root_scroll.addView(storeMessageContainer, 1)
         } ?: kotlin.run {
-            hasPdvMessage=false
+            hasPdvMessage = false
             if (storeMessageContainer != null) root_scroll.removeView(storeMessageContainer)
         }
 

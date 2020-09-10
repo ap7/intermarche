@@ -17,6 +17,7 @@ import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
@@ -655,6 +656,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.deliveryMethods), COMPLETE_CONFLICT_DELETION_CODE)
             }
 
+            is ShoppingCartConflictFoundException ->{
+                goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity,throwable.synchronizedItems.conflict))
+            }
             else -> {
                 val message = throwable.toCommonErrorString(resources)
                 displaySnackbar(view = shopping_cart_snackbar_container,

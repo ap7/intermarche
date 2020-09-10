@@ -39,7 +39,8 @@ class CheckoutConflictViewModelTest {
         val deliveryMethods = DeliveryMethods(conflict = checkoutConflicts)
         return CheckoutConflictViewModel(shoppingCart, resources, locale, deliveryMethods,
                                          footerCartView, mock(),
-                                         tagContext = mock())
+                                         tagContext = mock(),
+                                         conflict = checkoutConflicts)
     }
 
 

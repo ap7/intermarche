@@ -12,6 +12,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.databinding.CheckoutConflictActivityBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.tools.databinding.bind
@@ -40,11 +41,18 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
 
     companion object {
         const val DELIVERY_METHODS = "delivery_methods"
+        const val CHECKOUT_CONFLICTS = "checkout_conflicts"
         private const val REPLACE_REQUEST_CODE = 170
         const val CODE_GO_TO_DELIVERY_METHODS = 171
         fun createIntent(source: Activity, deliveryMethods: DeliveryMethods?): Intent {
             val intent = source.intentFor<CheckoutConflictActivity>()
             intent.putExtra(DELIVERY_METHODS, deliveryMethods)
+            return intent
+        }
+
+        fun createIntent(source: Activity, conflicts: CheckoutConflicts?): Intent {
+            val intent = source.intentFor<CheckoutConflictActivity>()
+            intent.putExtra(CHECKOUT_CONFLICTS, conflicts)
             return intent
         }
     }
@@ -76,10 +84,12 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
         super.onCreate(savedInstanceState)
 
         val deliveryMethods = intent?.getParcelableExtra<DeliveryMethods>(DELIVERY_METHODS)
-                ?: kotlin.run {
-                    finish()
-                }
-        if (deliveryMethods is DeliveryMethods) {
+
+        val checkoutConflicts: CheckoutConflicts? = intent?.getParcelableExtra<CheckoutConflicts>(CHECKOUT_CONFLICTS)
+                ?: deliveryMethods?.conflict
+
+
+        if (checkoutConflicts != null) {
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
             title = getString(R.string.checkout_conflict_activity)
             injector.appComponent().inject(this)
@@ -88,7 +98,8 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
                                  footerCartView = FooterCartView(findViewById(id.shopping_cart_footer),
                                                                  actionNameResource = R.string.checkout_conflict_validation,
                                                                  actionCart = ::onNextButtonClick),
-                                 tagContext = tagContext)
+                                 tagContext = tagContext,
+                                 conflicts = checkoutConflicts)
             }
             bindings.model = viewModel
             viewModel.shouldFinishActivityListener = this
@@ -177,6 +188,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
 
             REPLACE_REQUEST_CODE -> {

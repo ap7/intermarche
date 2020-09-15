@@ -24,6 +24,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
+import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.android.synthetic.main.account_activity.*
 import timber.log.Timber
@@ -76,6 +77,11 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
         loadUsabilla(USABILLA_FORM_ID_SES_SURVEY, getString(R.string.usabilla_button_title))
 
+    }
+
+    override fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
+        super.onUsabillaFormClosed(feedbackResult)
+        loadUsabilla(USABILLA_FORM_ID_SES_SURVEY, getString(R.string.usabilla_button_title))
     }
 
     override fun onResume() {

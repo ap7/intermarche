@@ -111,6 +111,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         fun createIntent(source: Context, paymentError: Boolean = false) = (if (LocalFeatureFlipping.isMarketPlaceEnabled()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()).apply {
             putExtra(EXTRA_PAYMENT_ERROR, paymentError)
         }
+
         fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType, paymentError: Boolean = false) =
                 source.intentFor<ShoppingCartActivity>().apply {
                     putExtra(CAME_FROM_DOUBLE_CART, doubleCart)
@@ -653,7 +654,19 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 showBusinessExceptionDialog(message)
             }
             is ValidationShoppingCartConflictFoundException -> {
-                goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, throwable.deliveryMethods), COMPLETE_CONFLICT_DELETION_CODE)
+                val deliveryMethods = throwable.deliveryMethods
+                deliveryMethods?.conflict?.let {
+                    if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty()) {
+                        goTo(DeliveryMethodsActivity.createIntent(this, deliveryMethods = deliveryMethods, cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                    } else {
+                        goTo(CheckoutConflictActivity.createIntent(this@ShoppingCartActivity, deliveryMethods), COMPLETE_CONFLICT_DELETION_CODE)
+                    }
+                } ?: kotlin.run {
+                    val message = throwable.toCommonErrorString(resources)
+                    displaySnackbar(view = shopping_cart_snackbar_container,
+                                    message = message,
+                                    duration = Snackbar.LENGTH_SHORT)
+                }
             }
 
             is ShoppingCartConflictFoundException ->{

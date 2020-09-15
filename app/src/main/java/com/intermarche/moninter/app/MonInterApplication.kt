@@ -87,6 +87,8 @@ class MonInterApplication : BuildTypeApplication() {
     private lateinit var appInitializer: AppInitializer
     private val lifecycleInterceptor = LifeCycleInterceptor()
 
+    var isUsabillaInitialized : Boolean = false
+
     val vendors = enumValues<Vendors>()
 
     private val tokenReceiver = ITMTokenReceiver()
@@ -325,6 +327,8 @@ class MonInterApplication : BuildTypeApplication() {
                 Usabilla.initialize(this@MonInterApplication, BuildConfig.USABILLA_APP_ID, null, object : UsabillaReadyCallback {
                     override fun onUsabillaInitialized() {
                         Timber.i("Usabilla initialized")
+                        isUsabillaInitialized = true
+
                     }
                 })
                 Usabilla.debugEnabled = BuildConfig.DEBUG

@@ -444,25 +444,28 @@
 
             </LinearLayout>
 
-
-            <TextView android:id="@+id/full_form_part_terms_of_service"
-                android:layout_width="match_parent"
+            <LinearLayout android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/value_24dp"
-                android:paddingStart="@dimen/form_horizontal_margin"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                tools:text="@string/full_form_terms_of_service" />
+                android:layout_marginStart="@dimen/form_horizontal_margin"
+                android:layout_marginTop="@dimen/value_40dp"
+                android:layout_marginEnd="@dimen/form_horizontal_margin"
+                android:layout_marginBottom="@dimen/value_32dp"
+                android:orientation="vertical">
 
-            <com.intermarche.moninter.ui.widget.LoadingButton android:id="@+id/signup_pro_next_button"
-                setLoading="@{model.isLoading}"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="46dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="46dp"
-                android:layout_marginBottom="37dp"
-                android:onClick="@{() -> model.validateForm()}"
-                android:text="@string/signup_pro_cta" />
+                <TextView android:id="@+id/full_form_part_terms_of_service"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:textUrlSpan="@{@string/signup_terms_of_service}"
+                    tools:text="@string/full_form_terms_of_service" />
+
+                <com.intermarche.moninter.ui.widget.LoadingButton android:id="@+id/signup_pro_next_button"
+                    setLoading="@{model.isLoading}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_20"
+                    android:onClick="@{() -> model.validateForm()}"
+                    android:text="@string/signup_pro_cta" />
+            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>

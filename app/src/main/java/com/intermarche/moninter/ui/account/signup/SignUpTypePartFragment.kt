@@ -83,8 +83,6 @@ class SignUpTypePartFragment : BasePlacesFragment(), Listener, OnConnectionFaile
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val termsOfServiceView = view.findViewById<TextView>(R.id.full_form_part_terms_of_service)
-        termsOfServiceView.setTextUrlSpan(R.string.signup_terms_of_service)
         viewModel.liveLinkClick.observe(this, Observer { activity.openCustomTab(it) })
     }
 

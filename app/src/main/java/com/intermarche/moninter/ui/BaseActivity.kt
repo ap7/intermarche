@@ -416,12 +416,14 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         })
         rootView.addView(usabillaFrame)
 
-        Usabilla.updateFragmentManager(supportFragmentManager)
+        if (isUsabillaEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
+            Usabilla.updateFragmentManager(supportFragmentManager)
+        }
     }
 
 
     fun loadUsabilla(formId: String, buttonTitle: String) {
-        if (isUsabillaEnabled()) {
+        if (isUsabillaEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     Timber.i("Usabilla formLoadSuccess")

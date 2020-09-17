@@ -14,7 +14,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 
 
-internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJson, dateClient: String) = OrderRequestJson(
+internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJson, dateClient: String, isPaylineEnabled: Boolean = false) = OrderRequestJson(
+        paymentTag = if (isPaylineEnabled) "PAYLINE" else null,
         shoppingCart = ShoppingCartJson(cartSnapshot = shoppingCart, events = listOf(), dateClient = dateClient),
         storeId = storeId,
         deliveryInstruction = deliveryInstruction,

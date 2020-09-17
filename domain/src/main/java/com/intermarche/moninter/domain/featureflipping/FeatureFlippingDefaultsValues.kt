@@ -45,4 +45,5 @@ object FeatureFlippingIds {
     const val APP_VERSION_STATUS_CHECK_ID = "Tech_app_version_status_check"
     const val FAQ_ID = "faq"
     const val USABILLA_ID = "usabilla_id"
+    const val PAYLINE_ID = "payline_id"
 }

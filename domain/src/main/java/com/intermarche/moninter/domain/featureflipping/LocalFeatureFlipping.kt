@@ -35,6 +35,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MESSEN
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NETWORK_ERROR_CODE_DISPLAY
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NOMADISM_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.NOTIFICATION_CENTER_FEATURE_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PAYLINE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PDV_MESSAGE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PEL_MEANS_OF_PAYMENT_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_IT_FEATURE_ID
@@ -142,6 +143,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isAppVersionStatusCheckEnabled() = isFeatureActivated(APP_VERSION_STATUS_CHECK_ID)
     fun isFaqEnabled() = isFeatureActivated(FAQ_ID)
     fun isUsabillaEnabled() = isFeatureActivated(USABILLA_ID)
+    fun isPaylineEnabled() = isFeatureActivated(PAYLINE_ID)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

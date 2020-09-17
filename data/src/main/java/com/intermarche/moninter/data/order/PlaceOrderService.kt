@@ -44,12 +44,12 @@ class PlaceOrderService(private val shoppingCartRepository: ShoppingCartReposito
                                 .toSingleDefault(orderRecap)
                     }
 
-    fun placeOrderWithPayment(order: OrderPlacement): Single<OrderPaymentRedirection> =
+    fun placeOrderWithPayment(order: OrderPlacement, isPaylineEnabled: Boolean = false): Single<OrderPaymentRedirection> =
             shoppingCartRepository.getElementsForSync(true)
                     .flatMap { (snapshot) ->
                         when (snapshot) {
                             null -> Single.error(RuntimeException("Should not happen, snapshot should be filled"))
-                            else -> checkoutApi.placeOrder(order.toJson(snapshot.toJson(), ZonedDateTime.now().toOffsetDateTime().toString())).map { orderResponse ->
+                            else -> checkoutApi.placeOrder(order.toJson(snapshot.toJson(), ZonedDateTime.now().toOffsetDateTime().toString(), isPaylineEnabled)).map { orderResponse ->
                                 orderResponse.toOrderPaymentRedirection(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList())
                             }
                         }

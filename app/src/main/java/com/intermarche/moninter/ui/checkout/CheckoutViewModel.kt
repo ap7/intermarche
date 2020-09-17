@@ -43,6 +43,7 @@ import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureMaxVolumeEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isPaylineEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
 import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
 import com.intermarche.moninter.domain.loyalty.OrderException
@@ -283,7 +284,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
         return storesManager.getStoreOrError()
                 .flatMap {
-                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted, deliveryServiceProviderPicked?.first))
+                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted, deliveryServiceProviderPicked?.first), isPaylineEnabled())
                 }
                 .onErrorResumeNext {
                     Single.error(mapOrderError(it))

@@ -35,7 +35,8 @@ data class ShoppingCartJson(
         @SerializedName("events") val events: List<EventJson>)
 
 
-data class OrderRequestJson(@SerializedName("panier") val shoppingCart: ShoppingCartJson,
+data class OrderRequestJson(@SerializedName("paymentApi") val paymentTag : String? = null,
+                            @SerializedName("panier") val shoppingCart: ShoppingCartJson,
                             @SerializedName("pdv") val storeId: String,
                             @SerializedName("utiliserAvoir") val useCoupons: Boolean = false,
                             @Deprecated("Instructions are now part of the address") @SerializedName("consigneLivraison") val deliveryInstruction: String? = null,

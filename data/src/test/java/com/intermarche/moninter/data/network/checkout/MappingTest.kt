@@ -30,7 +30,8 @@ class MappingTest {
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
         val dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
         val shoppingCartJson = ShoppingCartJson(cartSnapshot = cartSnapshot, events = listOf(), dateClient = dateClient)
-        val orderRequestExpected = OrderRequestJson(shoppingCartJson,
+        val orderRequestExpected = OrderRequestJson(null,
+                                                    shoppingCartJson,
                                                     storeId = "storeId",
                                                     slotId = 1234,
                                                     usingLoyalty = 0.0,
@@ -49,7 +50,8 @@ class MappingTest {
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
         val dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
         val shoppingCartJson = ShoppingCartJson(cartSnapshot = cartSnapshot, events = listOf(), dateClient = dateClient)
-        val orderRequestExpected = OrderRequestJson(shoppingCartJson,
+        val orderRequestExpected = OrderRequestJson(null,
+                                                    shoppingCartJson,
                                                     storeId = "storeId",
                                                     slotId = 1234,
                                                     usingLoyalty = 0.0,
@@ -69,7 +71,8 @@ class MappingTest {
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
         val dateClient = ZonedDateTime.now().toOffsetDateTime().toString()
         val shoppingCartJson = ShoppingCartJson(cartSnapshot = cartSnapshot, events = listOf(), dateClient = dateClient)
-        val orderRequestExpected = OrderRequestJson(shoppingCartJson,
+        val orderRequestExpected = OrderRequestJson(null,
+                                                    shoppingCartJson,
                                                     storeId = "storeId",
                                                     slotId = 1234,
                                                     smsInfos = null,

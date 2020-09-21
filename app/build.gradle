@@ -469,3 +469,9 @@ task projectDependencies {
         print "</table>"
     }
 }
+
+task getAppVersionName {
+    doLast {
+        print generateVersion()
+    }
+}

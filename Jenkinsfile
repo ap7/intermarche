@@ -131,8 +131,9 @@ pipeline {
                     steps {
                         catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
                             sh '''
+                            version=$(./gradlew -q getAppVersionName)
                             RESULT=$(git log --no-merges -n 1 | grep -o "(.*)")
-                            data="{\\"update\\":{\\"labels\\":[{\\"add\\":\\"build_$BUILD_NUMBER\\"}]}}"
+                            data="{\\"update\\":{\\"labels\\":[{\\"add\\":\\"${version}_$BUILD_NUMBER\\"}]}}"
                             echo $RESULT | awk -v RS="(" -v FS=")" 'NR>1{ print $1 }' | while read jira; do curl \
                             -v \
                             -u 'mathieu.lecoupeur-ext@mousquetaires.com:nFU8opH7lLqXSEROaGxT27AA' \

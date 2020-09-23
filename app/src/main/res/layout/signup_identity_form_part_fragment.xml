@@ -112,7 +112,9 @@
             android:layout_marginEnd="@dimen/form_horizontal_margin"
             android:layout_marginStart="@dimen/form_horizontal_margin"
             android:layout_marginTop="@dimen/value_24dp"
-            app:label="@string/signup_identity_part_field_optin_email"/>
+            app:label="@string/signup_identity_part_field_optin_email"
+            app:yesId="@id/full_form_optin_email_yes"
+            app:noId="@id/full_form_optin_email_no"/>
 
         <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
             android:id="@+id/signup_identity_form_part_optin_sms"
@@ -122,7 +124,9 @@
             android:layout_marginEnd="@dimen/form_horizontal_margin"
             android:layout_marginStart="@dimen/form_horizontal_margin"
             android:layout_marginTop="@dimen/value_24dp"
-            app:label="@string/signup_identity_part_field_optin_sms"/>
+            app:label="@string/signup_identity_part_field_optin_sms"
+            app:yesId="@id/full_form_optin_sms_yes"
+            app:noId="@id/full_form_optin_sms_no"/>
 
         <TextView
             android:id="@+id/signup_identity_form_part_terms_of_service"

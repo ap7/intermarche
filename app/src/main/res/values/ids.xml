@@ -42,4 +42,21 @@
     <item name="binding_init_was_done" type="id"/>
 
     <item name="usabilla_frame" type="id"/>
+
+    <item name="full_form_optin_email_yes" type="id"/>
+    <item name="full_form_optin_email_no" type="id"/>
+    <item name="full_form_optin_mail_yes" type="id"/>
+    <item name="full_form_optin_mail_no" type="id"/>
+    <item name="full_form_optin_sms_yes" type="id"/>
+    <item name="full_form_optin_sms_no" type="id"/>
+    <item name="full_form_optin_email_partner_yes" type="id"/>
+    <item name="full_form_optin_email_partner_no" type="id"/>
+    <item name="full_form_optin_sms_partner_yes" type="id"/>
+    <item name="full_form_optin_sms_partner_no" type="id"/>
+    <item name="full_form_optin_groupement_yes" type="id"/>
+    <item name="full_form_optin_groupement_no" type="id"/>
+    <item name="full_form_optin_share_details_yes" type="id"/>
+    <item name="full_form_optin_share_details_no" type="id"/>
+
+
 </resources>

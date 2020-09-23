@@ -332,7 +332,9 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/value_24dp"
-                app:label="@string/signup_pro_optin_sms"/>
+                app:label="@string/signup_pro_optin_sms"
+                app:yesId="@id/full_form_optin_sms_yes"
+                app:noId="@id/full_form_optin_sms_no"/>
 
             <!-- Mail -->
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -343,7 +345,9 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/value_24dp"
-                app:label="@string/signup_pro_optin_mail"/>
+                app:label="@string/signup_pro_optin_mail"
+                app:yesId="@id/full_form_optin_mail_yes"
+                app:noId="@id/full_form_optin_mail_no"/>
 
             <!-- Email -->
             <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -354,7 +358,9 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/value_24dp"
-                app:label="@string/signup_pro_optin_email"/>
+                app:label="@string/signup_pro_optin_email"
+                app:yesId="@id/full_form_optin_email_yes"
+                app:noId="@id/full_form_optin_email_no"/>
 
             <!-- Groupement -->
             <TextView
@@ -376,7 +382,9 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/value_24dp"
-                app:isRequired="true"/>
+                app:isRequired="true"
+                app:yesId="@id/full_form_optin_groupement_yes"
+                app:noId="@id/full_form_optin_groupement_no"/>
 
             <TextView
                 style="@style/AppTheme.TextAppearance"
@@ -398,7 +406,10 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/value_24dp"
-                android:visibility="gone" app:isRequired="true" />
+                android:visibility="gone"
+                app:isRequired="true"
+                app:yesId="@id/full_form_optin_share_details_yes"
+                app:noId="@id/full_form_optin_share_details_no"/>
 
             <LinearLayout android:layout_width="match_parent"
                 android:layout_height="wrap_content"

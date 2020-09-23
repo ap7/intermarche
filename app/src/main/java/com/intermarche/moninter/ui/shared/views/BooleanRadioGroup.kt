@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.RadioButton
 import androidx.core.widget.TextViewCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
@@ -32,11 +33,40 @@ import kotlinx.android.synthetic.main.view_boolean_radio_group.view.title as tit
 @InverseBindingMethods(InverseBindingMethod(type = BooleanRadioGroup::class, attribute = "value", method = "getValue"))
 class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : LinearLayout(context, attrs, defStyleAttr), FormInputValidator {
 
+    companion object {
+        val yesIds = listOf(
+                R.id.yes,
+                R.id.full_form_optin_email_yes,
+                R.id.full_form_optin_mail_yes,
+                R.id.full_form_optin_sms_yes,
+                R.id.full_form_optin_email_partner_yes,
+                R.id.full_form_optin_sms_partner_yes,
+                R.id.full_form_optin_groupement_yes,
+                R.id.full_form_optin_share_details_yes
+        )
+        val noIds = listOf(
+                R.id.no,
+                R.id.full_form_optin_email_no,
+                R.id.full_form_optin_mail_no,
+                R.id.full_form_optin_sms_no,
+                R.id.full_form_optin_email_partner_no,
+                R.id.full_form_optin_sms_partner_no,
+                R.id.full_form_optin_groupement_no,
+                R.id.full_form_optin_share_details_no
+        )
+    }
+
     private val listeners = mutableListOf<(Boolean?) -> Unit>()
+
+    private lateinit var yesRadioButton: RadioButton
+    private lateinit var noRadioButton: RadioButton
 
     init {
         orientation = VERTICAL
         inflate(context, R.layout.view_boolean_radio_group, this)
+
+        yesRadioButton = findViewById(R.id.yes)
+        noRadioButton = findViewById(R.id.no)
 
         attrs?.let {
             val attributes = context.obtainStyledAttributes(it, R.styleable.BooleanRadioGroup)
@@ -51,6 +81,16 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
             val errorTextAppearance = attributes.getResourceId(R.styleable.BooleanRadioGroup_errorTextAppearance, -1)
             if (errorTextAppearance != -1) {
                 TextViewCompat.setTextAppearance(errorView, errorTextAppearance)
+            }
+
+            val yesId = attributes.getResourceId(R.styleable.BooleanRadioGroup_yesId, -1)
+            if (yesId != -1) {
+                yesRadioButton.id = yesId
+            }
+
+            val noId = attributes.getResourceId(R.styleable.BooleanRadioGroup_noId, -1)
+            if (noId != -1) {
+                noRadioButton.id = noId
             }
 
             attributes.recycle()
@@ -78,15 +118,15 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
             radio_group.checkedRadioButtonId.toBooleanValue()
         set(value) {
             when (value) {
-                true -> yes.isChecked = true
-                false -> no.isChecked = true
+                true -> yesRadioButton.isChecked = true
+                false -> noRadioButton.isChecked = true
             }
         }
 
     private fun Int.toBooleanValue(): Boolean? {
-        return when (this) {
-            R.id.yes -> true
-            R.id.no -> false
+        return when {
+            yesIds.contains(this) -> true
+            noIds.contains(this) -> false
             else -> null
         }
     }

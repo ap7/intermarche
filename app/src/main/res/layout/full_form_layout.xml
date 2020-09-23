@@ -267,7 +267,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{!model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_sms" />
+                    app:label="@string/full_form_optin_sms"
+                    app:yesId="@id/full_form_optin_sms_yes"
+                    app:noId="@id/full_form_optin_sms_no"/>
 
                 <!-- Mail -->
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup android:id="@+id/full_form_optin_mail"
@@ -276,7 +278,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{!model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_mail" />
+                    app:label="@string/full_form_optin_mail"
+                    app:yesId="@id/full_form_optin_mail_yes"
+                    app:noId="@id/full_form_optin_mail_no"/>
 
                 <!-- Email -->
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup android:id="@+id/full_form_optin_email"
@@ -285,7 +289,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{!model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_email" />
+                    app:label="@string/full_form_optin_email"
+                    app:yesId="@id/full_form_optin_email_yes"
+                    app:noId="@id/full_form_optin_email_no"/>
 
                 <!-- Groupement -->
                 <TextView android:id="@+id/full_form_optin_groupement_text"
@@ -300,7 +306,9 @@
                     value="@={model.form.optinGroupement}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:enabled="@{!model.isConsentManagementVisible()}" />
+                    android:enabled="@{!model.isConsentManagementVisible()}"
+                    app:yesId="@id/full_form_optin_groupement_yes"
+                    app:noId="@id/full_form_optin_groupement_no"/>
 
                 <!-- Partners -->
                 <TextView style="@style/AppTheme.TextAppearance"
@@ -316,7 +324,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{!model.isConsentManagementVisible()}"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    app:yesId="@id/full_form_optin_share_details_yes"
+                    app:noId="@id/full_form_optin_share_details_no"/>
 
                 <LinearLayout android:id="@+id/full_form_tos_layout"
                     android:layout_width="match_parent"
@@ -403,7 +413,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_email" />
+                    app:label="@string/full_form_optin_email"
+                    app:yesId="@id/full_form_optin_email_yes"
+                    app:noId="@id/full_form_optin_email_no"/>
 
 
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup style="@style/AppTheme.BooleanRadioGroup"
@@ -412,7 +424,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_sms" />
+                    app:label="@string/full_form_optin_sms"
+                    app:yesId="@id/full_form_optin_sms_yes"
+                    app:noId="@id/full_form_optin_sms_no"/>
 
 
                 <!-- Sutitle Partners -->
@@ -429,7 +443,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_email" />
+                    app:label="@string/full_form_optin_email"
+                    app:yesId="@id/full_form_optin_email_partner_yes"
+                    app:noId="@id/full_form_optin_email_partner_no"/>
 
 
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup style="@style/AppTheme.BooleanRadioGroup"
@@ -438,7 +454,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_sms" />
+                    app:label="@string/full_form_optin_sms"
+                    app:yesId="@id/full_form_optin_sms_partner_yes"
+                    app:noId="@id/full_form_optin_sms_partner_no"/>
 
                 <com.intermarche.moninter.ui.widget.SeeMoreView android:layout_width="match_parent"
                     android:layout_height="wrap_content"

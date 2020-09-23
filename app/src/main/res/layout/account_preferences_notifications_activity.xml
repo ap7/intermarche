@@ -99,7 +99,9 @@
                             value="@={model.form.optinEmail}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:label="@string/full_form_optin_email"/>
+                            app:label="@string/full_form_optin_email"
+                            app:yesId="@id/full_form_optin_email_yes"
+                            app:noId="@id/full_form_optin_email_no"/>
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -177,7 +179,9 @@
                             value="@={model.form.optinSms}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:label="@string/full_form_optin_sms"/>
+                            app:label="@string/full_form_optin_sms"
+                            app:yesId="@id/full_form_optin_sms_yes"
+                            app:noId="@id/full_form_optin_sms_no"/>
 
                         <!-- Mail -->
                         <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -186,7 +190,9 @@
                             value="@={model.form.optinMail}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:label="@string/full_form_optin_mail"/>
+                            app:label="@string/full_form_optin_mail"
+                            app:yesId="@id/full_form_optin_mail_yes"
+                            app:noId="@id/full_form_optin_mail_no"/>
 
                     </LinearLayout>
 
@@ -214,7 +220,9 @@
                             value="@={model.form.optinPartnerEmail}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:label="@string/full_form_optin_email"/>
+                            app:label="@string/full_form_optin_email"
+                            app:yesId="@id/full_form_optin_email_partner_yes"
+                            app:noId="@id/full_form_optin_email_partner_no"/>
 
                         <!-- partner Sms -->
                         <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -222,7 +230,9 @@
                             value="@={model.form.optinPartnerSms}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:label="@string/full_form_optin_sms"/>
+                            app:label="@string/full_form_optin_sms"
+                            app:yesId="@id/full_form_optin_sms_partner_yes"
+                            app:noId="@id/full_form_optin_sms_partner_no"/>
 
                     </LinearLayout>
 

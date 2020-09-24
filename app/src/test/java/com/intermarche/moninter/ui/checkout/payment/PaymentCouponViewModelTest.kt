@@ -17,6 +17,7 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,7 +41,7 @@ class PaymentCouponViewModelTest {
     @Before
     fun setUp() {
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = PaymentCouponViewModel(interactor, resources, DRIVE, Locale.FRANCE)
+        viewModel = PaymentCouponViewModel(interactor, resources, DRIVE, Locale.FRANCE, BehaviorSubject.createDefault(20.0))
         ItmSchedulers.initForTests()
     }
 

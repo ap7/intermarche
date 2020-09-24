@@ -19,6 +19,7 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.some
 import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
@@ -42,7 +43,7 @@ class CashbackViewModelTest {
         ItmSchedulers.initForTests()
         LocalFeatureFlipping.init(sharedPref)
         given(userProfile.observeAccount()).willReturn(accountObservable.map { some(it) })
-        viewModel = CashbackViewModel(userProfile, loyaltyRepository)
+        viewModel = CashbackViewModel(userProfile, loyaltyRepository, BehaviorSubject.createDefault(1260.0))
     }
 
     @Test
@@ -248,29 +249,13 @@ class CashbackViewModelTest {
     }
 
     @Test
-    fun should_have_initial_value_set_to_max_when_initialMaxValue_is_set_and_it_is_inferior_to_balance() {
-        // Given
-        val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
-        val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1200)) // Balance is €12.00
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
-        accountObservable.onNext(account)
-        viewModel.maxPrefilledValue = 10.0
-
-        // When
-        viewModel.isCashbackActive.set(true)
-
-        // Then
-        assertThat(viewModel.validatedAmount.value).isEqualTo(10.0)
-    }
-
-    @Test
     fun should_have_initial_value_set_to_balance_when_initialMaxValue_is_set_and_it_is_superior_to_balance() {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 900)) // Balance is €9.00
         given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         accountObservable.onNext(account)
-        viewModel.maxPrefilledValue = 10.0
+        viewModel.currentTotalAmmount = 10.0
 
         // When
         viewModel.isCashbackActive.set(true)
@@ -288,7 +273,7 @@ class CashbackViewModelTest {
         accountObservable.onNext(account)
 
         val userInput = "12.33"
-        viewModel.maxPrefilledValue = 12.0 // Maximum is 12€ (which is < 12.33)
+        viewModel.currentTotalAmmount = 12.0 // Maximum is 12€ (which is < 12.33)
 
         // When
         viewModel.isCashbackActive.set(true)

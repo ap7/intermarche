@@ -19,6 +19,7 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.some
 import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,7 +28,7 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.*
+import java.util.Locale
 import com.intermarche.moninter.ui.discount.Data as benefitData
 
 @RunWith(RobolectricTestRunner::class)
@@ -47,11 +48,12 @@ class DiscountViewModelTest {
         MockitoAnnotations.initMocks(this)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         viewModel = DiscountViewModel(userProfile = userProfile,
-                discountCodeRepository = discountRepository,
-                resources = AndroidResources(RuntimeEnvironment.application),
-                deliveryType = null,
-                cartAmount = 15.95,
-                currentBenefitCode = null)
+                                      discountCodeRepository = discountRepository,
+                                      resources = AndroidResources(RuntimeEnvironment.application),
+                                      deliveryType = null,
+                                      cartAmount = 15.95,
+                                      currentBenefitCode = null,
+                                      finalTotalCartAmount = BehaviorSubject.createDefault(60.0))
     }
 
     @Test

@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.checkout.TermsOfServiceViewModel
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.toMaybe
+import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
 class PaymentViewModelFactory(private val userProfile: UserProfile,
@@ -48,14 +49,17 @@ class PaymentViewModel(
      * *********************************************/
     val billingAddress = ObservableField<BillingUserAddressViewModel>()
 
-    var cashback = CashbackViewModel(userProfile, loyaltyRepository)
+    val totalCartAmount: BehaviorSubject<Double> = BehaviorSubject.createDefault(checkoutViewModel.cartAmount)
+
+    var cashback = CashbackViewModel(userProfile, loyaltyRepository, totalCartAmount)
 
     val discount = DiscountViewModel(userProfile = userProfile,
                                      discountCodeRepository = discountRepository,
                                      currentBenefitCode = checkoutViewModel.currentBenefitCode,
                                      deliveryType = checkoutViewModel.form.pickedDeliveryMethod?.deliveryType,
                                      cartAmount = checkoutViewModel.cartAmount,
-                                     resources = resources)
+                                     resources = resources,
+                                     finalTotalCartAmount = totalCartAmount)
 
     var listener: Listener? = null
         set(value) {
@@ -67,7 +71,7 @@ class PaymentViewModel(
 
     val paymentDetails = ObservableField<PaymentDetailsViewModel>()
 
-    val coupons = PaymentCouponViewModel(couponInteractor, resources, checkoutViewModel.form.pickedDeliveryMethod!!.accessMode)
+    val coupons = PaymentCouponViewModel(couponInteractor, resources, checkoutViewModel.form.pickedDeliveryMethod!!.accessMode, finalTotalCartAmount = totalCartAmount)
 
 
     //TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
@@ -156,7 +160,6 @@ class PaymentViewModel(
     @OnLifecycleEvent(Event.ON_RESUME)
     fun refreshPaymentSummary() {
         val maxMinus1 = checkoutViewModel.totalPayable - 1
-        cashback.maxPrefilledValue = maxMinus1
         coupons.maxValue = maxMinus1
         coupons.allCoupons = checkoutViewModel.userCoupons
         refreshPaymentDetails()
@@ -167,6 +170,9 @@ class PaymentViewModel(
                                                    cashback.validatedAmount.value,
                                                    discount.validatedAmount.value,
                                                    coupons.validatedAmount.value))
+        paymentDetails.get()?.totalPrice?.let {
+            totalCartAmount.onNext(it)
+        }
     }
 
     override fun onCleared() {

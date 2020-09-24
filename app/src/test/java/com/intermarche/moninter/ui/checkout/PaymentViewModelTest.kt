@@ -132,19 +132,6 @@ class PaymentViewModelTest {
     }
 
     @Test
-    fun should_impose_max_cashback_amount_to_basket_minus_1_euro_when_initializing_cashback() {
-        // Given
-        given(checkoutViewModel.totalPayable).willReturn(127.0)
-
-        // When
-        viewModel.refreshPaymentSummary()
-        val initialMaxValue = viewModel.cashback.maxPrefilledValue
-
-        // Then
-        assertThat(initialMaxValue).isEqualTo(126.0)
-    }
-
-    @Test
     fun should_update_price_without_loyalty() {
         //Given
         val paymentDetailsViewModel = PaymentDetailsViewModel(cartPrice = 100.0, fees = listOf(Fee(DELIVERY, Amount(9.0, false))), cashbackValue = 2.0, couponValue = 3.0, discountValue = 2.0)

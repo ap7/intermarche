@@ -5,7 +5,6 @@ import android.graphics.Typeface
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
-import androidx.annotation.VisibleForTesting
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableDouble
 import androidx.databinding.ObservableField
@@ -35,14 +34,14 @@ import com.intermarche.moninter.utils.android.setSpan
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
 
 class CashbackViewModel(private val userProfile: UserProfile,
-                        private val loyaltyRepository: LoyaltyRepository) : ViewModel() {
+                        private val loyaltyRepository: LoyaltyRepository,
+                        val finalTotalCartAmount: BehaviorSubject<Double>) : ViewModel() {
 
     companion object {
         @JvmStatic
@@ -67,6 +66,8 @@ class CashbackViewModel(private val userProfile: UserProfile,
                         })
 
     }
+
+    var currentTotalAmmount : Double = finalTotalCartAmount.value
 
     val isShown = ObservableBoolean(true)
 
@@ -118,16 +119,6 @@ class CashbackViewModel(private val userProfile: UserProfile,
     val validatedAmount = BehaviorSubject.createDefault<Double>(.0)
 
     /**
-     * Change this value to impose a maximum to the pre-filled value, when user activates the switch
-     */
-    var maxPrefilledValue: Double = Double.MAX_VALUE
-        @VisibleForTesting get
-        set(value) {
-            field = value
-            preFillDefaultAmount()
-        }
-
-    /**
      * Local loyalty balance
      */
     private var balance: Double = 0.0
@@ -140,9 +131,12 @@ class CashbackViewModel(private val userProfile: UserProfile,
      * Pre-fill default amount, only possible when amount is not folded.
      */
     private fun preFillDefaultAmount() {
-        if (!isCashbackActive.get()) {
-            usedAmount.set(Math.min(balance, maxPrefilledValue).round().toString())
-        }
+        usedAmount.set(Math.min(balance, currentTotalAmmount - 1).round().toString())
+    }
+
+    fun onCheckedChanged(isChecked: Boolean) {
+        currentTotalAmmount = finalTotalCartAmount.value
+        preFillDefaultAmount()
     }
 
     fun isValid(): Boolean = !isShown.get() || !isCashbackActive.get() || amountError.get() == 0
@@ -204,7 +198,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
                     !isActive -> Either(0.0, 0)
                     it == null -> Either(null, R.string.cashback_error_not_a_valid_amount)
                     it > maxCashbackAmount.get() -> Either(null, R.string.cashback_error_not_enough_balance)
-                    it > maxPrefilledValue -> Either(null, R.string.cashback_maximum_value)
+                    currentTotalAmmount - it < 1 -> Either(null, R.string.cashback_maximum_value)
                     else -> Either(it, 0)
                 }
             }
@@ -245,6 +239,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
                     amountError.set(errMessage)
                     validatedAmount.onNext(value ?: .0)
                 }
+        compositeDisposable += finalTotalCartAmount.subscribe({}, {})
     }
 
     fun reset() {

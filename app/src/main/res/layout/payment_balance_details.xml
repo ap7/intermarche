@@ -164,13 +164,7 @@
                 android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
                 tools:text="622,50 €"
                 android:text="@{paymentDetails.total}"
-                android:textColor="@{paymentDetails.isValid ? @color/black : @color/intermarche_red}"/>
+                android:textColor="@color/black"/>
         </TableRow>
-
-        <TextView
-            style="@style/AppTheme.TextAppearance.Warning"
-            android:text="@string/payment_total_error_must_be_positive"
-            visible="@{!paymentDetails.isValid}"/>
-
     </TableLayout>
 </layout>

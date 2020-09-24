@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.checkout
 
-import androidx.lifecycle.ViewModel
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
+import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -28,7 +28,8 @@ class DiscountViewModel(private val userProfile: UserProfile,
                         private val resources: AndroidResources,
                         private val deliveryType: String?,
                         private val cartAmount: Double,
-                        currentBenefitCode: PaymentBenefit?) : ViewModel() {
+                        currentBenefitCode: PaymentBenefit?,
+                        val finalTotalCartAmount: BehaviorSubject<Double>) : ViewModel() {
 
     /**
      * User-filled value
@@ -87,9 +88,9 @@ class DiscountViewModel(private val userProfile: UserProfile,
      */
     val benefitCode: BehaviorSubject<Optional<PaymentBenefit>> = BehaviorSubject.create<Optional<PaymentBenefit>>()
 
-    /* ****************************************
-     * Internal
-     * ****************************************/
+/* ****************************************
+ * Internal
+ * ****************************************/
 
     private fun onLoading() {
         isLoading.set(true)
@@ -126,9 +127,12 @@ class DiscountViewModel(private val userProfile: UserProfile,
 
     private fun onBenefitCodeValidated(benefitCode: BenefitCode) {
         isLoading.set(false)
+        if (finalTotalCartAmount.value - benefitCode.reductionAmount() < 1) {
+            onError(InvalidBenefitCodeException("", resources.getString(R.string.payment_total_error_must_be_positive)))
+            return
+        }
         isAddDiscountButtonVisible.set(false)
         isDeleteDiscountButtonVisible.set(true)
-
         benefitCode.run {
             when (this) {
                 is BenefitCode.DiscountBenefit -> validBenefitMessage.set(resources.getString(toDescriptionRes(), format()))
@@ -168,9 +172,10 @@ class DiscountViewModel(private val userProfile: UserProfile,
         Type.PERCENTAGE -> "${discountAmount.toInt()}%"
     }
 
-    /* ****************************************
-     * Lifecycle
-     * ****************************************/
+/* ****************************************
+ * Lifecycle
+ * ****************************************/
+    private val compositeDisposable = CompositeDisposable()
 
     init {
         currentBenefitCode?.let {
@@ -178,10 +183,8 @@ class DiscountViewModel(private val userProfile: UserProfile,
             benefitCodeValue.set(it.code)
             isTypingEnabled.set(false)
         }
+        compositeDisposable += finalTotalCartAmount.subscribe({}, {})
     }
-
-
-    private val compositeDisposable = CompositeDisposable()
 
     public override fun onCleared() {
         super.onCleared()

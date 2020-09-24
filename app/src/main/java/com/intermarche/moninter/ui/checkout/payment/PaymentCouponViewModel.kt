@@ -26,7 +26,8 @@ import java.util.Locale
 class PaymentCouponViewModel(private val interactor: ComputeAvailableCouponsAmountInteractor,
                              private val androidResources: AndroidResources,
                              private val accessMode: AccessMode,
-                             private val locale: Locale = Locale.getDefault()) : ViewModel() {
+                             private val locale: Locale = Locale.getDefault(),
+                             val finalTotalCartAmount: BehaviorSubject<Double>) : ViewModel() {
     /* ****************************************
      * Exposed values
      * ****************************************/
@@ -115,9 +116,19 @@ class PaymentCouponViewModel(private val interactor: ComputeAvailableCouponsAmou
     private val compositeDisposable = CompositeDisposable()
 
     init {
+        compositeDisposable += finalTotalCartAmount.subscribe({}, {})
         compositeDisposable += isChecked.observe()
                 .distinctUntilChanged()
                 .subscribe({ checked ->
+                               if (checked && finalTotalCartAmount.value - this.availableAmount < 1) {
+                                   showText(this.availableAmount)
+                                   isChecked.set(false)
+                                   isSwitchEnabled.set(true)
+                                   isMinimumWarningShown.set(true)
+                                   validatedAmount.onNext(0.0)
+                                   return@subscribe
+                               }
+                               isMinimumWarningShown.set(false)
                                validatedAmount.onNext(if (checked) availableAmount else 0.0)
                            }, {
                                Timber.e(it)

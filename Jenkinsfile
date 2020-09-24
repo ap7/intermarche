@@ -165,7 +165,7 @@ pipeline {
                         script {
                             sh """./gradlew -q apkName"""
                             appVersion = readFile("${WORKSPACE}/version.txt")
-                            sh """ ./release-publisher -v ${appVersion} """
+                            sh """ ./release-publisher -b ${env.BUILD_NUMBER} -v ${appVersion} """
                         }
                     }
                 }

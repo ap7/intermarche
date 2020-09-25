@@ -43,7 +43,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
                     throw Exception("not able to continue application flow")
                 }
             } ?: throw Exception("not able to handle deep link")
-        } catch (e: Throwable){
+        } catch (e: Throwable) {
             Timber.e(e)
             continueDispatching()
         }
@@ -52,7 +52,9 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
     private fun continueDispatching() {
         viewModel.deepLink = intent.data
         viewModel.shortcut = intent.action
-        splash_app_version_text.wording = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
+        splash_app_version_text.wording = if (BuildConfig.DEBUG) {
+            resources.getString(R.string.app_version_debug, BuildConfig.BUILD_TYPE, BuildConfig.HEADER_VERSION)
+        } else resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)
         prepareApplicationData(appAvailableAction = ::onAppVersionChecked)
     }
 

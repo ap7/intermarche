@@ -198,7 +198,8 @@ android {
         auto {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("", buildNumber)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "true"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
+            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()

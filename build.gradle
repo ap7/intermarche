@@ -99,7 +99,7 @@ ext {
     queue_it_version = "2.0.19"
     philology_version = "2.1.0"
     viewpump_version = "2.0.3"
-    appcompat_version = "1.2.0-rc01"
+    appcompat_version = "1.0.2"
     adjust_version = "4.22.0"
     usabilla_version = "7.0.6"
 }

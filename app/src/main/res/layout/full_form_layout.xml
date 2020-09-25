@@ -242,9 +242,12 @@
 
             </LinearLayout>
 
-            <LinearLayout visible="@{!model.isConsentManagementVisible()}"
+            <LinearLayout
+                android:id="@+id/optin_container_legacy"
+                visible="@{!model.isConsentManagementVisible()}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:visibility="gone"
                 android:orientation="vertical">
 
                 <!-- Title -->
@@ -386,7 +389,10 @@
 
             </LinearLayout>
 
-            <LinearLayout visible="@{model.isConsentManagementVisible()}"
+            <LinearLayout
+                android:id="@+id/optin_container"
+                visible="@{model.isConsentManagementVisible()}"
+                android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
@@ -408,7 +414,9 @@
                     android:text="@string/optin_account_creation_form_accept_message_itm" />
 
 
-                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup style="@style/AppTheme.BooleanRadioGroup"
+                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                    android:id="@+id/full_form_optin_email_itm"
+                    style="@style/AppTheme.BooleanRadioGroup"
                     value="@={model.form.optinEmailItm}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -419,6 +427,7 @@
 
 
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup style="@style/AppTheme.BooleanRadioGroup"
+                    android:id="@+id/full_form_optin_sms_itm"
                     fieldValidator="@{model.form.optinSmsValidator}"
                     value="@={model.form.optinSmsItm}"
                     android:layout_width="match_parent"
@@ -438,7 +447,9 @@
                     android:layout_marginBottom="@dimen/value_16dp"
                     android:onClick="@{() -> model.onPartnersLinkClicked()}" />
 
-                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup style="@style/AppTheme.BooleanRadioGroup"
+                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                    android:id="@+id/full_form_optin_email_partner"
+                    style="@style/AppTheme.BooleanRadioGroup"
                     value="@={model.form.optinEmailPartner}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -450,6 +461,7 @@
 
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup style="@style/AppTheme.BooleanRadioGroup"
                     fieldValidator="@{model.form.optinSmsValidator}"
+                    android:id="@+id/full_form_optin_sms_partner"
                     value="@={model.form.optinSmsPartner}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -470,6 +482,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_24dp"
+                        android:enabled="@{model.isConsentManagementVisible()}"
                         android:checked="@={model.form.optoutCommunications}"
                         android:text="@string/optin_account_creation_form_see_decline_personalisation" />
                 </com.intermarche.moninter.ui.widget.SeeMoreView>

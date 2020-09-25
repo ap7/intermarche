@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.*
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.loyalty.*
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -69,6 +70,11 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 optinGroupement = account.optins?.groupement
                 optinSms = account.optins?.sms
                 optinMail = account.optins?.mail
+                optinEmailItm = account.optins?.emailItm
+                optinSmsItm = account.optins?.smsItm
+                optinEmailPartner = account.optins?.emailPartner
+                optinSmsPartner = account.optins?.smsPartner
+                optoutCommunications = account.optOuts?.communications
             }
         }
 
@@ -151,16 +157,29 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 }
             }
 
-            optins {
-                mail = form.optinMail ?: false orAccountValue userAccount?.optins?.mail
-                sms = form.optinSms ?: false orAccountValue userAccount?.optins?.sms
-                email = form.optinEmail ?: false orAccountValue userAccount?.optins?.email
-                shareDetails = form.optinShareDetails ?: false orAccountValue userAccount ?. optins ?. shareDetails
-                groupement = form.optinGroupement ?: false orAccountValue userAccount ?. optins ?. groupement
-                phone = form.phone?.let {
-                    if (form.phone?.isMobilePhone(form.country) == true) null else false
-                } ?: kotlin.run {
-                    userAccount?.optins?.phone
+            if (!LocalFeatureFlipping.isConsentManagementEnabled()) {
+                optins {
+                    mail = form.optinMail ?: false
+                    sms = form.optinSms ?: false
+                    email = form.optinEmail ?: false
+                    shareDetails = form.optinShareDetails ?: false
+                    groupement = form.optinGroupement ?: false
+                    phone = form.phone?.let {
+                        if (form.phone?.isMobilePhone(form.country) == true) null else false
+                    } ?: kotlin.run {
+                        userAccount?.optins?.phone
+                    }
+                }
+            } else {
+                optins {
+                    emailPartner = form.optinEmailPartner ?: false
+                    smsPartner = form.optinSmsPartner ?: false
+                    emailItm = form.optinEmailItm
+                    smsItm = form.optinSmsItm
+                }
+                optouts {
+                    //If checked then optout -> false otherwise it's true (in reverse)
+                    communication = form.optoutCommunications?.not() ?: true
                 }
             }
         }

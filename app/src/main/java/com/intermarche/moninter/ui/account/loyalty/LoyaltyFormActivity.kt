@@ -6,12 +6,16 @@ import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.appcompat.widget.AppCompatCheckBox
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
@@ -45,6 +49,9 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
 
+    private val optinContainerLegacy by bindView<ViewGroup>(R.id.optin_container_legacy)
+    private val optinContainer by bindView<ViewGroup>(R.id.optin_container)
+
     private val scrollView by bindView<ScrollView>(R.id.full_form_scrollview)
     private val genderView by bindView<OptionalSpinner>(R.id.full_form_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_lastname)
@@ -63,6 +70,16 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val optinMail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_mail) }
     private val optinShareDetails by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_share_details) }
     private val optinGroupement by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_groupement) }
+
+
+    private val optinEmailItm by bindView<BooleanRadioGroup>(R.id.full_form_optin_email_itm)
+    private val optinSmsItm by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms_itm)
+    private val optinEmailPartner by bindView<BooleanRadioGroup>(R.id.full_form_optin_email_partner)
+    private val optinSmsPartner by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms_partner)
+    private val optinDecline by bindView<AppCompatCheckBox>(R.id.optin_decline_checkbox)
+    private val optinTitlePartners by bindView<TextView>(R.id.optin_message_partners)
+
+
 
     private val seeMore by bindView<LinearLayout>(R.id.see_more)
     private val tosTextViewForeground by bindView<View>(R.id.signup_terms_of_service_foreground)
@@ -115,33 +132,17 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             viewModel.form.gender?.let { selectedValue = it }
         }
 
-        optinSms.validator = SmsOptinField({ viewModel.form.country }, { viewModel.form.phone })
-        optinSms.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinSms = value }
-            viewModel.form.optinSms?.let { value = it }
-        }
-
-        optinEmail.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinEmail = value }
-            viewModel.form.optinEmail?.let { value = it }
-        }
-        optinMail.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinMail = value }
-            viewModel.form.optinMail?.let { value = it }
-        }
-        optinShareDetails.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinShareDetails = value }
-            viewModel.form.optinShareDetails?.let { value = it }
-        }
-
-        optinGroupement.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinGroupement = value }
-            viewModel.form.optinGroupement?.let { value = it }
+        if (LocalFeatureFlipping.isConsentManagementEnabled()){
+            optinContainerLegacy.enableContent(false)
+            setupOptins()
+        } else {
+            optinContainer.enableContent(false)
+            setupOptinsLegacy()
         }
 
         countryView.values = viewModel.form.selectableCountries
         countryView.addOnValueChangeListener { value ->
-            (value as Account.Country?).let { country ->
+            (value as Country?).let { country ->
                 viewModel.form.country = country
                 country?.let { postCodeInput.configureForPostalCode(it) }
             }
@@ -232,6 +233,72 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         button.setOnClickListener { attemptNext() }
+    }
+
+    private fun setupOptinsLegacy() {
+        optinContainerLegacy.show()
+        optinSms.validator = SmsOptinField({ viewModel.form.country }, { viewModel.form.phone })
+        optinSms.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinSms = value }
+            viewModel.form.optinSms?.let { value = it }
+        }
+
+        optinEmail.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinEmail = value }
+            viewModel.form.optinEmail?.let { value = it }
+        }
+        optinMail.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinMail = value }
+            viewModel.form.optinMail?.let { value = it }
+        }
+        optinShareDetails.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinShareDetails = value }
+            viewModel.form.optinShareDetails?.let { value = it }
+        }
+
+        optinGroupement.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinGroupement = value }
+            viewModel.form.optinGroupement?.let { value = it }
+        }
+    }
+
+    private fun setupOptins() {
+        optinContainer.show()
+        optinSmsItm.validator = SmsOptinField({ viewModel.form.country }, { viewModel.form.phone })
+        optinSmsItm.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinSmsItm = value }
+            viewModel.form.optinSmsItm?.let { value = it }
+        }
+        optinEmailItm.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinEmailItm = value }
+            viewModel.form.optinEmailItm?.let { value = it }
+        }
+        optinSmsPartner.validator = SmsOptinField({ viewModel.form.country }, { viewModel.form.phone })
+        optinSmsPartner.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinSmsPartner = value }
+            viewModel.form.optinSmsPartner?.let { value = it }
+        }
+        optinEmailPartner.apply {
+            addOnOptionChangeListener { value -> viewModel.form.optinEmailPartner = value }
+            viewModel.form.optinEmailPartner?.let { value = it }
+        }
+        optinDecline.apply {
+            setOnCheckedChangeListener { buttonView, isChecked ->
+                viewModel.form.optoutCommunications = isChecked
+            }
+            viewModel.form.optoutCommunications?.let { isChecked = it }
+        }
+
+        optinTitlePartners.text = getString(R.string.optin_account_creation_form_accept_message_partners).toHtmlSpanned()
+    }
+
+    private fun ViewGroup.enableContent(isEnabled: Boolean) {
+        for (child in children) {
+            child.isEnabled = isEnabled
+            if (child is ViewGroup) {
+                child.enableContent(isEnabled)
+            }
+        }
     }
 
     private fun attemptNext() {

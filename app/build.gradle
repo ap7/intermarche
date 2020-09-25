@@ -105,7 +105,7 @@ android {
 
         buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/home/mentions-legales.html\""
 
-        buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/home/donnees-personnelles-et-cookies.html\""
+        buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
 
         buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
 
@@ -382,7 +382,9 @@ dependencies {
     releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
     implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')
 
-    implementation "com.usabilla.sdk:ubform:$usabilla_version"
+    implementation ("com.usabilla.sdk:ubform:$usabilla_version"){
+        exclude group: 'androidx.appcompat', module: 'appcompat'
+    }
 
 
 }

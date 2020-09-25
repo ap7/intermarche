@@ -20,5 +20,5 @@ class SignUpTypeFragmentPagerAdapter(private val context: Context, fm: FragmentM
 
     override fun getCount() = forms.size
 
-    override fun getPageTitle(position: Int) = context.getString(forms[position])!!
+    override fun getPageTitle(position: Int) = context.getString(forms[position])
 }

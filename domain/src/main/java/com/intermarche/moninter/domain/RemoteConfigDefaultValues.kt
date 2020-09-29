@@ -173,6 +173,21 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "      \"name\": \"score Innit\",\n" +
                                          "      \"isEnabled\": true\n" +
                                          "    },\n" +
+                                       "    {\n" +
+                                         "      \"id\": \"smartconso_qestionnaire\",\n" +
+                                         "      \"name\": \"Smart Conso Questionnaire\",\n" +
+                                         "      \"isEnabled\": false\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"id\": \"smartconso_qestionnaire_filter\",\n" +
+                                         "      \"name\": \"Smart Conso Filtres\",\n" +
+                                         "      \"isEnabled\": false\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"id\": \"smartconso_qestionnaire_beta\",\n" +
+                                         "      \"name\": \"Smart Conso Beta\",\n" +
+                                         "      \"isEnabled\": false\n" +
+                                         "    },\n" +
                                          "    {\n" +
                                          "      \"id\": \"consent_management\",\n" +
                                          "      \"name\": \"Gestion des concentements\",\n" +
@@ -536,7 +551,425 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "      }\n" +
                                          "    ]\n" +
                                          "  }\n" +
-                                         "}"))
+                                         "}"),
+                                 Pair("questionnaireSES","{\n" +
+                                         "  \"questionnaireId\": 0,\n" +
+                                         "  \"questionnaireLabel\": \"Smart’Conso\",\n" +
+                                         "  \"description\": \"Questionnaire de Préférences\",\n" +
+                                         "  \"questionnaireType\": \"SES\",\n" +
+                                         "  \"referential\": {\n" +
+                                         "    \"themes\": [\n" +
+                                         "      {\n" +
+                                         "        \"id\": 0,\n" +
+                                         "        \"value\": \"Faisons votre connaissance\",\n" +
+                                         "        \"color\": \"#E68F18\",\n" +
+                                         "        \"description\": \"quo erat nemo fere senior temporibus illis, nemo prudentior.\"\n" +
+                                         "      },\n" +
+                                         "      {\n" +
+                                         "        \"id\": 1,\n" +
+                                         "        \"value\": \"Dans votre assiette\",\n" +
+                                         "        \"color\": \"#9B1437\",\n" +
+                                         "        \"description\": \"quo erat nemo fere senior temporibus illis, nemo prudentior.\"\n" +
+                                         "      },\n" +
+                                         "      {\n" +
+                                         "        \"id\": 2,\n" +
+                                         "        \"value\": \"Vos valeurs\",\n" +
+                                         "        \"color\": \"#4D963A\",\n" +
+                                         "        \"description\": \"quo erat nemo fere senior temporibus illis, nemo prudentior.\"\n" +
+                                         "      }\n" +
+                                         "    ],\n" +
+                                         "    \"responseTypes\": [\n" +
+                                         "      {\n" +
+                                         "        \"id\": 0,\n" +
+                                         "        \"value\": \"SINGLE_SELECT\"\n" +
+                                         "      },\n" +
+                                         "      {\n" +
+                                         "        \"id\": 1,\n" +
+                                         "        \"value\": \"MULTI_SELECT\"\n" +
+                                         "      },\n" +
+                                         "      {\n" +
+                                         "        \"id\": 2,\n" +
+                                         "        \"value\": \"NUMERIC\"\n" +
+                                         "      }\n" +
+                                         "    ]\n" +
+                                         "  },\n" +
+                                         "  \"questions\": [\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 0,\n" +
+                                         "      \"questionLabel\": \"Vous êtes nés en *\",\n" +
+                                         "      \"responseTypeId\": 2,\n" +
+                                         "      \"themeId\": 0,\n" +
+                                         "      \"styleId\": \"datePicker\",\n" +
+                                         "      \"mandatory\": true\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 1,\n" +
+                                         "      \"questionLabel\": \"Vous êtes  *\",\n" +
+                                         "      \"responseTypeId\": 0,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 0,\n" +
+                                         "          \"suggestion\": \"Une femme\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 1,\n" +
+                                         "          \"suggestion\": \"Un homme\"\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 0,\n" +
+                                         "      \"styleId\": \"collection\",\n" +
+                                         "      \"mandatory\": true\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 2,\n" +
+                                         "      \"questionLabel\": \"Lorsque c’est possible, vous choisissez plutôt des produits bio *\",\n" +
+                                         "      \"responseTypeId\": 0,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 2,\n" +
+                                         "          \"suggestion\": \"Oui\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 3,\n" +
+                                         "          \"suggestion\": \"Non\"\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 1,\n" +
+                                         "      \"styleId\": \"radio\",\n" +
+                                         "      \"mandatory\": true\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 3,\n" +
+                                         "      \"questionLabel\": \"Dans vos habitudes alimentaires, vous êtes plutôt :  \",\n" +
+                                         "      \"responseTypeId\": 0,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 4,\n" +
+                                         "          \"suggestion\": \"Flexitarien (peu de viande)\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 5,\n" +
+                                         "          \"suggestion\": \"Végétarien (pas de viande)\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 6,\n" +
+                                         "          \"suggestion\": \"Végétalien (pas de produits animaux)\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 7,\n" +
+                                         "          \"suggestion\": \"Aucune\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 1,\n" +
+                                         "      \"styleId\": \"radio\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 4,\n" +
+                                         "      \"questionLabel\": \"En général, vous adaptez votre alimentation à :\",\n" +
+                                         "      \"responseTypeId\": 1,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 8,\n" +
+                                         "          \"suggestion\": \"Une digestion difficile\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 9,\n" +
+                                         "          \"suggestion\": \"Un transit difficile\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 10,\n" +
+                                         "          \"suggestion\": \"Une surveillance de poids\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 11,\n" +
+                                         "          \"suggestion\": \"Aucun\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 1,\n" +
+                                         "      \"styleId\": \"checkbox\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 5,\n" +
+                                         "      \"questionLabel\": \"Vous adaptez votre alimentation à une pratique sportive régulière :\",\n" +
+                                         "      \"responseTypeId\": 0,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 2,\n" +
+                                         "          \"suggestion\": \"Oui\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 3,\n" +
+                                         "          \"suggestion\": \"Non\"\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 1,\n" +
+                                         "      \"styleId\": \"radio\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 6,\n" +
+                                         "      \"questionLabel\": \"Vous favorisez plutôt des produits dont les ingrédients contiennent :\",\n" +
+                                         "      \"responseTypeId\": 1,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 12,\n" +
+                                         "          \"suggestion\": \"Peu de matières grasses saturées\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 13,\n" +
+                                         "          \"suggestion\": \"Peu de sel\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 14,\n" +
+                                         "          \"suggestion\": \"Peu ou pas de sucre\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 15,\n" +
+                                         "          \"suggestion\": \"Pas de porc\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 16,\n" +
+                                         "          \"suggestion\": \"Un bon apport en protéines\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 11,\n" +
+                                         "          \"suggestion\": \"Aucun\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 1,\n" +
+                                         "      \"styleId\": \"checkbox\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 7,\n" +
+                                         "      \"questionLabel\": \"Parmi ces aliments, vous souhaitez éviter :\",\n" +
+                                         "      \"responseTypeId\": 1,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 17,\n" +
+                                         "          \"suggestion\": \"Les oeufs\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 18,\n" +
+                                         "          \"suggestion\": \"Le poisson\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 19,\n" +
+                                         "          \"suggestion\": \"Les crustacés\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 20,\n" +
+                                         "          \"suggestion\": \"Les mollusques\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 11,\n" +
+                                         "          \"suggestion\": \"Aucun\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 1,\n" +
+                                         "      \"styleId\": \"checkbox\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 8,\n" +
+                                         "      \"questionLabel\": \"Dans cette liste, vous souhaitez éviter :\",\n" +
+                                         "      \"responseTypeId\": 1,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 21,\n" +
+                                         "          \"suggestion\": \"Le gluten\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 22,\n" +
+                                         "          \"suggestion\": \"Le lait et le lactose\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 23,\n" +
+                                         "          \"suggestion\": \"Les arachides\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 24,\n" +
+                                         "          \"suggestion\": \"Le soja\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 25,\n" +
+                                         "          \"suggestion\": \"Les fruits à coques\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 11,\n" +
+                                         "          \"suggestion\": \"Aucun\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 1,\n" +
+                                         "      \"styleId\": \"checkbox\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 9,\n" +
+                                         "      \"questionLabel\": \"Dans cette liste, vous souhaitez éviter :\",\n" +
+                                         "      \"responseTypeId\": 1,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 26,\n" +
+                                         "          \"suggestion\": \"Le céleri\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 27,\n" +
+                                         "          \"suggestion\": \"La moutarde\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 28,\n" +
+                                         "          \"suggestion\": \"Les graines de sésame\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 29,\n" +
+                                         "          \"suggestion\": \"Le lupin\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 30,\n" +
+                                         "          \"suggestion\": \"Les sulfites et les anhydrides sulfureux\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 11,\n" +
+                                         "          \"suggestion\": \"Aucun\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 1,\n" +
+                                         "      \"styleId\": \"checkbox\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 10,\n" +
+                                         "      \"questionLabel\": \"Vous souhaitez que soient mis en avant :\",\n" +
+                                         "      \"responseTypeId\": 1,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 31,\n" +
+                                         "          \"suggestion\": \"Les produits Halal\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 32,\n" +
+                                         "          \"suggestion\": \"Les produits Kascher\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 11,\n" +
+                                         "          \"suggestion\": \"Aucun\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 1,\n" +
+                                         "      \"styleId\": \"checkbox\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 11,\n" +
+                                         "      \"questionLabel\": \"Vous cherchez plutôt des produits :\",\n" +
+                                         "      \"responseTypeId\": 1,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 33,\n" +
+                                         "          \"suggestion\": \"Français\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 34,\n" +
+                                         "          \"suggestion\": \"Réduisant l’impact sur l’environnement\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 35,\n" +
+                                         "          \"suggestion\": \"Issus du commerce équitable\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 36,\n" +
+                                         "          \"suggestion\": \"Respectueux du bien-être animal\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 11,\n" +
+                                         "          \"suggestion\": \"Aucun\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 2,\n" +
+                                         "      \"styleId\": \"checkbox\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 12,\n" +
+                                         "      \"questionLabel\": \"Vous cherchez plutôt des produits sans additifs, sans conservateurs, sans colorants, et sans substances controversées (OGM, pesticides, antibiotiques) :\",\n" +
+                                         "      \"responseTypeId\": 0,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 2,\n" +
+                                         "          \"suggestion\": \"Oui\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 3,\n" +
+                                         "          \"suggestion\": \"Non\"\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 2,\n" +
+                                         "      \"styleId\": \"collection\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 13,\n" +
+                                         "      \"questionLabel\": \"Parmi ces mentions, lesquelles sont importantes pour vous :\",\n" +
+                                         "      \"responseTypeId\": 1,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 37,\n" +
+                                         "          \"suggestion\": \"NutriScore\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 38,\n" +
+                                         "          \"suggestion\": \"Zéro Résidu de Pesticides (ZRP)\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 39,\n" +
+                                         "          \"suggestion\": \"Label Rouge\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 40,\n" +
+                                         "          \"suggestion\": \"Bleu Blanc Cœur\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 41,\n" +
+                                         "          \"suggestion\": \"100% pur jus\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 7,\n" +
+                                         "          \"suggestion\": \"Aucune\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 2,\n" +
+                                         "      \"styleId\": \"checkbox\"\n" +
+                                         "    },\n" +
+                                         "    {\n" +
+                                         "      \"questionId\": 14,\n" +
+                                         "      \"questionLabel\": \"Quand vous choisissez un produit, vous faites particulièrement attention à :\",\n" +
+                                         "      \"responseTypeId\": 0,\n" +
+                                         "      \"suggestions\": [\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 42,\n" +
+                                         "          \"suggestion\": \"Ses valeurs nutritionnelles\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 43,\n" +
+                                         "          \"suggestion\": \"Son impact sur l’environnement et la société\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 44,\n" +
+                                         "          \"suggestion\": \"Les deux\"\n" +
+                                         "        },\n" +
+                                         "        {\n" +
+                                         "          \"suggestionId\": 11,\n" +
+                                         "          \"suggestion\": \"Aucun\",\n" +
+                                         "          \"exclusive\": true\n" +
+                                         "        }\n" +
+                                         "      ],\n" +
+                                         "      \"themeId\": 2,\n" +
+                                         "      \"styleId\": \"radio\"\n" +
+                                         "    }\n" +
+                                         "  ]\n" +
+                                         "}" ))
 
 val RELEASE_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shopping_list\":\"Test\",\"txt_label_commandes_home\":\"Toutes vos courses commencent ici\",\"benefit_immediate_reduction_percentage_description\":\"Soit %1\$s de remise immédiate jusqu'au %2\$s. Le prix affiché tient compte de la réduction.\",\"benefit_immediate_reduction_percentage_description_without_end_date\":\"Soit %s de remise immédiate. Le prix affiché tient compte de la réduction.\",\"benefit_immediate_reduction_amount_description\":\"Pour l'achat de ce produit jusqu'au %1\$s. Le prix affiché tient compte de la réduction.\",\"benefit_loyalty_card_description\":\"Soit %1\$s en avantage carte pour une commande récupérée avant le %2\$s.\",\"benefit_bundle_discount_percentage_description\":\"Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.\",\"benefit_bundle_discount_amount_description\":\"Pour l'achat de %1\$d produits jusqu'au %2\$s.\",\"benefit_bundle_discount_unit_description\":\"Soit %1\$s de remise pour l'achat de %2\$d produits jusqu'au %3\$s.\",\"benefit_prospectus_description\":\"Offre valable jusqu'au %s.\",\"currently_benefit_description\":\"Offre valable jusqu'au %s.\",\"good_deal_benefit_description\":\"Pour l'achat de ce produit jusqu'au %1\$s. Le prix affiché tient compte de la réduction.\",\"benefit_immediate_reduction_text\":\"DE REMISE\\nIMMÉDIATE\",\"benefit_loyalty_card_text\":\"EN AVANTAGE CARTE\",\"post_address_intermarche_title\":\"Service client Intermarché\",\"post_address_intermarche\":\"CS61704\\n35517 Cesson Sévigné CEDEX\",\"associate_loyalty_card_title\":\"Associer ma carte\",\"activate_loyalty_card_title\":\"Activer ma carte\",\"loyalty_cta_create_card\":\"Créer ma carte\",\"loyalty_setup_linking_cta\":\"Activer ma carte\",\"loyalty_exceed_error_dialog_message\":\"Le montant du solde crédité sur votre carte de fidélité ne semble pas être à jour. Veuillez re saisir de nouveau le montant fidélité que vous souhaitez utiliser.\",\"loyalty_success_card_activation_page_title\":\"Ma carte de fidélité\",\"loyalty_ls_attach_success_button\":\"Continuer\",\"loyalty_ls_activation_success_button\":\"Voir ma fidélité\",\"loyalty_success_card_activation_title\":\"C’est tout bon !\",\"loyalty_success_card_attach_message\":\"Votre carte de fidélité a bien été activée.\\nL'association de votre carte de fidélité à votre compte digital peut prendre quelques minutes.\",\"loyalty_success_card_activation_message\":\"Votre carte de fidélité a bien été activée.\\nProfitez-en dès maintenant en magasin.\\nVous pouvez à tout moment associer votre carte de fidélité à votre compte pour profiter de tous ses avantages en ligne.\",\"loyalty_success_account_creation_card_attach_message\":\"<![CDATA[Votre carte de fidélité a bien été activée !<br/><br/>Terminez vite votre inscription pour profiter de tous vos avantages en ligne !<br/>Rendez-vous dans votre boîte mail <b>%s</b> pour confirmer la création de compte.<br/>L’association de votre carte de fidélité à votre compte digital peut prendre quelques minutes.<br/>Rendez-vous dans votre espace fidélité pour plus d’informations.]]>\"}"),
                                    Pair("FeatureFlipping", "{\n" +
@@ -1058,4 +1491,5 @@ val RELEASE_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shopp
 
 const val FEATURE_FLIPPING_REMOTE_KEY = "FeatureFlipping"
 const val INNIT_SCORE_LEVELS_REMOTE_KEY = "scoreInnitLevels"
+const val QUESTIONNAIRE_REMOTE_KEY="questionnaireSES"
 const val FAQ_REMOTE_KEY = "faq"

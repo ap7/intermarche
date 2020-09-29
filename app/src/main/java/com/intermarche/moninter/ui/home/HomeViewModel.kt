@@ -40,7 +40,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.State.Error
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
@@ -85,6 +84,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     private val pendingOrdersRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
     private val storeRetry = PublishSubject.create<Unit>()
+
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
@@ -261,5 +261,6 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     fun loadRemoteAsset(path: String): Observable<Uri> {
         return remoteAssetsRepo.fetchRemoteAsset(path)
     }
+
 
 }

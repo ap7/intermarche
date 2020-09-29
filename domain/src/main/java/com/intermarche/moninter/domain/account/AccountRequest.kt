@@ -51,6 +51,7 @@ class AccountRequestBuilder private constructor() {
         var smsItm: Boolean? = null
         var emailPartner: Boolean? = null
         var smsPartner: Boolean? = null
+        var smartConso: Boolean? = null
     }
 
     class OptoutBuilder {
@@ -146,7 +147,8 @@ class AccountRequestBuilder private constructor() {
                                                           emailItm = optinsBuilder.emailItm,
                                                           smsItm = optinsBuilder.smsItm,
                                                           emailPartner = optinsBuilder.emailPartner,
-                                                          smsPartner = optinsBuilder.smsPartner) else Optins(email = optinsBuilder.email,
+                                                          smsPartner = optinsBuilder.smsPartner,
+                                                          smartConso = optinsBuilder.smartConso) else Optins(email = optinsBuilder.email,
                                                                                                              mail = optinsBuilder.mail,
                                                                                                              sms = optinsBuilder.sms,
                                                                                                              shareDetails = optinsBuilder.shareDetails,
@@ -155,7 +157,8 @@ class AccountRequestBuilder private constructor() {
                                                                                                              emailItm = null,
                                                                                                              smsItm = null,
                                                                                                              emailPartner = null,
-                                                                                                             smsPartner = null)
+                                                                                                             smsPartner = null,
+                                                                                                             smartConso = null)
 
     }
 

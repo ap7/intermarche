@@ -721,25 +721,24 @@ class TagManager(private val tagLooper: TagLooper,
             if (tagContext.screensVariables.containsKey(it) && tagContext.screensVariables[it] == null) return
         }
         val screenTAG = getScreenTAG(appellant)
-        screenTAG?.let {
-            it.value.params.firstOrNull {
-                it.key == PAGE_TYPE_KEY
+        tagContext.updatePageName(pageName = screenTAG?.name ?: appellant)
+        tagContext.updateEventScreen(screenTAG?.name ?: appellant)
+        tagContext.screensVariables[PAGE_NAME_KEY].toString().apply {
+            screenTAG?.name = this
+            screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value = this
+        }
+        screenTAG?.let { tag ->
+            tag.value.params.firstOrNull { fieldJson ->
+                fieldJson.key == PAGE_TYPE_KEY
             }?.value.toString().let {
                 tagContext.screensVariables[PAGE_TYPE_KEY] = it
             }
-            it.name?.let {
-                tagContext.updateEventScreen(it)
-                tagContext.updatePageName(pageName = it)
-            } ?: kotlin.run {
-                tagContext.updateEventScreen(appellant)
-                tagContext.updatePageName(pageName = appellant)
-            }
             withContentSquare {
                 contentSquareTagManager.sendScreenView(screenName = contentSquareScreenName
-                        ?: it.name, technicalName = appellant)
+                        ?: tag.name, technicalName = appellant)
             }
             withFireBaseAnalytics {
-                fireBaseTagManager.sendScreenTag(it)
+                fireBaseTagManager.sendScreenTag(tag)
             }
         }
     }

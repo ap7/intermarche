@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingViewModel" />
+	</data>
+
+	<androidx.cardview.widget.CardView style="@style/AppTheme.smartconso.card">
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+
+			<TextView
+				android:id="@+id/title"
+				style="@style/title_onboarding_smart_conso"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:text="@string/smart_conso_scroll"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+
+			<ImageView
+				android:id="@+id/scroll_image"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:src="@{model.isFilterEnable?@drawable/ic_smart_conso_scroll:@drawable/ic_scroll_horizantal}"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/title"
+				tools:src="@drawable/ic_scroll_horizantal" />
+
+			<ImageView
+				android:id="@+id/filter"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="16dp"
+				android:src="@drawable/ic_filter"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/textView5" />
+
+			<TextView
+				android:id="@+id/textView5"
+				style="@style/text_onborading_smart_conso"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:text="@{model.isFilterEnable?@string/scroll_smart_conso_text:@string/scroll_smart_conso_text_horizantale_only}"
+				app:layout_constraintStart_toStartOf="@+id/filter"
+				app:layout_constraintTop_toBottomOf="@+id/scroll_image"
+				tools:text="@string/scroll_smart_conso_text_horizantale_only" />
+
+			<TextView
+				android:id="@+id/filter_text"
+				style="@style/text_onborading_smart_conso"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginStart="@dimen/value_16dp"
+				android:text="@string/scroll_smart_conso_filter"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toEndOf="@+id/filter"
+				app:layout_constraintTop_toBottomOf="@+id/scroll_image"
+				app:layout_constraintTop_toTopOf="@+id/filter" />
+
+
+			<Button
+				android:id="@+id/next"
+				style="@style/AppTheme.Button"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="@dimen/value_8dp"
+				android:minWidth="@dimen/value_120dp"
+				android:onClick="@{()->model.onNextClicked()}"
+				android:text="@string/next"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/filter_text"
+				app:layout_constraintVertical_bias="1" />
+
+			<androidx.constraintlayout.widget.Group
+				android:id="@+id/group"
+				visible="@{model.isFilterEnable}"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				app:constraint_referenced_ids="filter,filter_text" />
+
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+	</androidx.cardview.widget.CardView>
+</layout>

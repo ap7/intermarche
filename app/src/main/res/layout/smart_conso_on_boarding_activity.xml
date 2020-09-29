@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:bind="http://schemas.android.com/tools">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingViewModel" />
+	</data>
+
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:id="@+id/smart_conso_onboarding"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:background="@drawable/bg_smart_conso_recap_title"
+		android:fitsSystemWindows="true">
+
+
+		<include
+			android:id="@+id/toolbar"
+			layout="@layout/toolbar"
+			app:layout_constraintTop_toTopOf="parent" />
+
+		<ImageView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_gravity="top|end"
+			android:contentDescription="Beta"
+			android:src="@drawable/ic_beta"
+			visible="@{model.shouldDisplayBeta}"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior"
+			app:layout_constraintEnd_toEndOf="@+id/imageView4"
+			app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+
+		<ImageView
+			android:id="@+id/imageView4"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_gravity="end|top"
+			android:src="@drawable/ic_objet_question"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+
+		<androidx.constraintlayout.widget.Guideline
+			android:id="@+id/guideline2"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			app:layout_constraintGuide_percent="0.25"
+			app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+
+
+		<FrameLayout
+			android:id="@+id/frameLayout"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:background="@drawable/bg_body_smart_conso_recap"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="@+id/guideline2" />
+
+		<androidx.viewpager2.widget.ViewPager2
+			android:id="@+id/pager"
+			android:layout_width="match_parent"
+			android:layout_height="0dp"
+			android:clipChildren="false"
+			android:clipToPadding="false"
+			android:paddingHorizontal="@dimen/value_8dp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintHeight_percent="0.7"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+
+
+		<com.tbuonomo.viewpagerdotsindicator.DotsIndicator
+			android:id="@+id/indicator"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_gravity="center"
+			app:dotsColor="@color/grey_border"
+			app:dotsSize="10dp"
+			app:dotsSpacing="@dimen/value_8dp"
+			app:dotsWidthFactor="1"
+			app:layout_constraintBottom_toTopOf="@+id/skip"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/pager"
+			app:layout_constraintVertical_chainStyle="packed"
+			app:selectedDotColor="@color/smart_conso_accent_color" />
+
+
+		<com.intermarche.moninter.ui.widget.LoadingButton
+			android:id="@+id/skip"
+			style="@style/AppTheme.Button.Borderless"
+			visible="@{model.skipVisible}"
+			whenNotVisible='@{"invisible"}'
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_gravity="center"
+			android:fontFamily="@font/opensans_regular"
+			android:gravity="center"
+			android:onClick="@{()->model.onSkip()}"
+			android:paddingStart="@dimen/value_16dp"
+			android:paddingTop="@dimen/value_8dp"
+			android:paddingEnd="@dimen/value_16dp"
+			android:paddingBottom="@dimen/value_8dp"
+			android:text="@string/skip"
+			android:textColor="#303030"
+			android:textSize="15sp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/indicator" />
+
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

@@ -627,6 +627,14 @@
         <item name="android:secondaryProgressTint">@color/benefit_voucher_transparent</item>
     </style>
 
+    <style name="AppTheme.Progress.Horizontal.SmartConso">
+        <item name="android:progressBackgroundTint">@color/white</item>
+        <item name="android:progressTint">@color/smart_conso_progression_end_color</item>
+        <item name="android:secondaryProgressTint">@color/smart_conso_progression_start_color</item>
+
+    </style>
+
+
     <style name="AppTheme.VoucherToggler" parent="@android:style/Widget.Material.Button.Toggle">
         <item name="android:textOn">""</item>
         <item name="android:textOff">""</item>
@@ -952,5 +960,33 @@
         <item name="android:textSize">8sp</item>
         <item name="android:gravity">center</item>
     </style>
+
+    <style name="number_image_style">
+        <item name="android:layout_width">@dimen/value_24dp</item>
+        <item name="android:layout_height">@dimen/value_24dp</item>
+        <item name="android:background">@drawable/bg_number_text_smart_conso_recap</item>
+    </style>
+
+    <style name="AppTheme.smartconso.card" parent="AppTheme.CardView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginStart">@dimen/value_8dp</item>
+        <item name="android:layout_marginEnd">@dimen/value_8dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="cardUseCompatPadding">true</item>
+        <item name="cardElevation">4dp</item>
+        <item name="cardCornerRadius">@dimen/smart_conso_card_radius</item>
+        <item name="contentPadding">@dimen/value_16dp</item>
+    </style>
+
+    <style name="title_onboarding_smart_conso">
+        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:textColor">@color/text_smart_conso_title</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+	<style name="text_onborading_smart_conso">
+		<item name="android:fontFamily">@font/opensans_regular</item>
+		<item name="android:textSize">13sp</item>
+	</style>
 
 </resources>

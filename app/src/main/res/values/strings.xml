@@ -60,6 +60,8 @@
     <string name="account_item_orders_title">Mes commandes</string>
     <string name="account_item_preferences_subtitle">Contact et notifications</string>
     <string name="account_item_preferences_title">Mes préférences</string>
+    <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
+    <string name="account_item_score_title">@string/score_title</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
     <string name="account_item_meansOfPayment_title">Mes moyens de paiement</string>
@@ -1586,7 +1588,7 @@
 
     <string name="bonjour_home_screen">Bonjour</string>
     <string name="bonsoir_home_screen">Bonsoir</string>
-    <string name="label_search_product">Rechercher un produit...</string>
+    <string name="label_search_product">Rechercher un produit…</string>
     <string name="shop_animation_title">Animations commerciales</string>
     <string name="my_order_home_title">Ma commande</string>
     <string name="my_order_home_title_customisation">Ma commande en cours</string>
@@ -1672,6 +1674,27 @@
     <string name="rating_sav_dialog_message">Écrivez-nous ce qui vous a gêné ou paru compliqué dans votre expérience de courses. C’est la meilleure façon pour nous d’améliorer l’application afin qu’elle réponde vraiment à vos attentes.</string>
     <string name="rating_sav_dialog_positive_button">Oui</string>
     <string name="rating_sav_dialog_negative_button">Non</string>
+
+    <!--score-->
+    <string name="score_title">MesCoursesEnMieux</string>
+    <string name="score_custom_button">Personnaliser votre score</string>
+     <string name="score_filter">Filtrer</string>
+    <string name="score_filter_title">Filtres</string>
+    <string name="score_filter_delete">Réinitialiser</string>
+    <string name="score_filter_orientation_title">Affichage</string>
+    <string name="score_filter_themes_title">Par thèmes</string>
+    <string name="score_filter_questions_title">Par questions</string>
+    <string name="score_filter_questions_all">Toutes les questions</string>
+    <string name="score_filter_questions_answered">Déjà répondues</string>
+    <string name="score_filter_questions_unanswered">Sans réponses</string>
+    <string name="score_filter_themes_all">Tous les thèmes</string>
+    <plurals name="score_filter_button_questions_filtered">
+        <item quantity="zero">%d question disponible</item>
+        <item quantity="one">%d question disponible</item>
+        <item quantity="other">Voir les %d questions</item>
+    </plurals>
+
+
     <!--stock_changed-->
     <string name="stock_changed_dialog_title"><b>Stock(s) limité(s)</b></string>
     <string name="stock_changed_dialog_message">Les quantités des produits ci dessous ont été mis à jour en fonction des stocks disponibles dans votre magasin</string>
@@ -1748,11 +1771,8 @@
     <string name="score_highlight_product_2_title">OK, mais ça marche comment ?</string>
     <string name="score_highlight_product_2_desc">La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé.</string>
     <string name="score_indication_bold">%s sur 100, selon le score Innit</string>
-    <string name="score_description_text"><![CDATA[
-    Ce produit est un <b>%s</b> en termes de bien-être général.
-    ]]></string>
 
-    <string name="score_explanation_to">à</string>
+
     <string name="score_explanation_label">= %s</string>
     <string name="score_highlight_explanation_nutrition_desc">Innit vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur.\n\nLa couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.​Vous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.​</string>
     <string name="innit_explanation_nutrition_title">Innit vous propose une lecture simplifiée des valeurs nutritionnelles du produit.</string>
@@ -1761,6 +1781,22 @@
     <string name="innit_bio">Ce produit est <b>bio</b></string>
     <string name="none_additive_text">Pas d’additifs reconnus dans ce produit</string>
     <string name="to">à</string>
+    <!--smart_conso-->
+    <string name="smart_conso_validate">Valider</string>
+    <string name="smart_conso_modify">Modifier</string>
+    <string name="smart_conso_optin_uncheck_dialog_title">Etes-vous sur de vouloir désactiver ces préférences ?</string>
+    <string name="smart_conso_preferences_delet_dialog_title">Etes-vous sur de vouloir supprimer ces préférences ?</string>
+    <string name="smart_conso_optin_uncheck_dialog_message">Nullam elementum pretium porta. In lacinia nisl quis massa pellentesque, non porttitor sem tincidunt.</string>
+    <string name="smart_conso_preferences_delet_dialog_message">Nullam elementum pretium porta. In lacinia nisl quis massa pellentesque, non porttitor sem tincidunt.</string>
+    <string name="smart_conso_optin_uncheck_dialog_button_text">Je désactive</string>
+    <string name="smart_conso_preferences_delet_dialog_button_text">Je supprime</string>
+    <string name="smart_conso_delete_ok">Les prefrences ont été supprimées</string>
+    <string name="smart_progession_text">%1s/%2s questions </string>
+    <string name="smart_conso_recap_top_text">Quelques petites questions pour vraiment simplifier vos courses.\n\n​Vous verrez, ça vaut le coup de prendre le temps d’y répondre.​\n\n​Vos réponses permettent de prendre en compte vos préférences alimentaires et votre profil dans le calcul du score Innit. Ce score devient ainsi le vôtre, il est 100% personnalisé pour chaque produit. Il vous aide lors de vos courses pour choisir les produits qui correspondent le plus à vos attentes. Et ça, ça change tout.\n\n​​Vous pouvez compléter et modifier vos réponses à tout moment.\n\n​​Lancez-vous !</string>
+    <string name="conset_smart_conso_text">J\'accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
+    <string name="accept">J’accepte</string>
+    <string name="decline">Je refuse</string>
+
     <!-- Optins-->
     <!-- Account creation -->
     <string name="optin_account_creation_form_title">Profitez des offres et actualités</string>
@@ -1774,13 +1810,30 @@
     <string name="optin_account_creation_form_see_more">Voir plus</string>
     <string name="optin_account_creation_form_see_decline_personalisation">Je ne souhaite pas que mes communications soient personnalisées.</string>
 
-	<!-- FAQ -->
-	<string name="faq_choose_title">Choisissez une thématique</string>
-	<string name="faq_placeholder_title">Bienvenue dans notre FAQ</string>
-	<string name="faq_placeholder_message">Retrouvez ici les futurs thèmes qui pourront répondre à toutes vos questions sur l\'application Intermarché.</string>
+    <!-- FAQ -->
+    <string name="faq_choose_title">Choisissez une thématique</string>
+    <string name="faq_placeholder_title">Bienvenue dans notre FAQ</string>
+    <string name="faq_placeholder_message">Retrouvez ici les futurs thèmes qui pourront répondre à toutes vos questions sur l\'application Intermarché.</string>
 
     <string name="payment_validation_error_retry">Une erreur est survenue, veuillez réessayer</string>
     <string name="payment_validation_error_drop">Une erreur est survenue</string>
     <string name="usabilla_button_title">Votre avis ?</string>
-
+    <string name="beta">Beta</string>
+    <string name="smart_conso_beta_text_1">Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius</string>
+    <string name="smart_conso_beta_text_2">Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius</string>
+    <string name="smart_conso_scroll">Déplacement</string>
+    <string name="scroll_smart_conso_text">Vous pouvez déplacer les questions de façon horizontal ou vertical</string>
+    <string name="scroll_smart_conso_filter">Vous pouvez choisir de répondre aux questions que vous voulez, dans l’ordre que vous voulez</string>
+    <string name="scroll_smart_conso_text_horizantale_only">Vous pouvez déplacer les questions de façon horizontal</string>
+    <string name="smart_conso_theme">Les thèmes</string>
+    <string name="c_est_parti">C’est parti !</string>
+    <string name="skip"><u>Passer</u></string>
+	<string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez d’autres questions sur le score Innit ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
+    <string name="reset">Reinitialiser</string>
+    <string name="faq">FAQ</string>
+    <string name="customise_innit_score_empty">Personnalisez votre score !</string>
+    <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
+	<string name="recap_smart_conso_cgu">Données personnelles</string>
+	<string name="recap_smart_conso_delet_preferences">Effacer mes réponses</string>
+    <string name="consentements">Consentements</string>
 </resources>

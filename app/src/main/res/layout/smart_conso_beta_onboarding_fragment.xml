@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingViewModel" />
+	</data>
+
+	<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+		xmlns:app="http://schemas.android.com/apk/res-auto"
+		style="@style/AppTheme.smartconso.card">
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+
+			<TextView
+				android:id="@+id/title"
+				style="@style/title_onboarding_smart_conso"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:text="@string/beta"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+			<TextView
+				android:id="@+id/beta_smart_conso_text1"
+				style="@style/text_onborading_smart_conso"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_32dp"
+				android:text="@string/smart_conso_beta_text_1"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/title" />
+
+			<TextView
+				android:id="@+id/consent_smart_conso_text2"
+				style="@style/text_onborading_smart_conso"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_24dp"
+				android:text="@string/smart_conso_beta_text_2"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/beta_smart_conso_text1" />
+
+			<Button
+				android:id="@+id/next"
+				style="@style/AppTheme.Button"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="@dimen/value_8dp"
+				android:minWidth="@dimen/value_120dp"
+				android:onClick="@{()->model.onNextClicked()}"
+				android:text="@string/next"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/consent_smart_conso_text2"
+				app:layout_constraintVertical_bias="1" />
+
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+	</androidx.cardview.widget.CardView>
+</layout>

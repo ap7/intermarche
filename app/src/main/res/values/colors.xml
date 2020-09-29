@@ -100,8 +100,6 @@
     <!-- innit -->
     <color name="red_innit">#ce0100</color>
     <color name="orange_dark_innit">#fd6324</color>
-    <color name="orange_light_innit">#ffbd24</color>
-    <color name="green_light_innit">#82ce71</color>
     <color name="green_dark_innit">#3d9d28</color>
     <color name="red_init_explanation">#ef1033</color>
 
@@ -112,7 +110,12 @@
     <color name="smart_conso_feature_discovery">#1d1d1d</color>
     <color name="additive_level_name_text_color">#4B4B4B</color>
     <color name="none_additives_text_color">#4b4b4b</color>
+    <!--smart_conso-->
 
     <color name="stroke_score_color">#D8D8D8</color>
+    <color name="smart_conso_progression_start_color">#ffd000</color>
+    <color name="smart_conso_progression_end_color">#ffb400</color>
+    <color name="smart_conso_accent_color">#16641d</color>
+    <color name="text_smart_conso_title">#343434</color>
 
 </resources>

@@ -129,8 +129,5 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
         }
     }
 
-    override fun onBackPressed() {
-        handleBack(AccountActivity.createIntent(this))
-    }
 
 }

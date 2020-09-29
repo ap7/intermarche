@@ -21,9 +21,11 @@ class AccountFAQDetailActivity : NavigableActivity(R.layout.account_faq_detail_a
 
     companion object {
         const val FAQ_QUESTION_KEY = "faq_question"
+        const val OVERRIDE_BACK_KEY = "override_back"
 
-        fun createIntent(source: Context, entry: FAQEntry) = source.intentFor<AccountFAQDetailActivity>().apply {
+        fun createIntent(source: Context, entry: FAQEntry, overrideBack: Boolean = false) = source.intentFor<AccountFAQDetailActivity>().apply {
             putExtra(FAQ_QUESTION_KEY, entry)
+            putExtra(OVERRIDE_BACK_KEY, overrideBack)
         }
     }
 
@@ -39,6 +41,9 @@ class AccountFAQDetailActivity : NavigableActivity(R.layout.account_faq_detail_a
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        intent?.extras?.getBoolean(OVERRIDE_BACK_KEY, false)?.let {
+            if (it) toolbar?.setNavigationOnClickListener { finish() }
+        }
 
         intent?.extras?.getParcelable<FAQEntry>(FAQ_QUESTION_KEY)?.apply {
             faqEntry = this
@@ -57,7 +62,4 @@ class AccountFAQDetailActivity : NavigableActivity(R.layout.account_faq_detail_a
         })
     }
 
-    override fun onBackPressed() {
-        handleBack(AccountFAQActivity.createIntent(this))
-    }
 }

@@ -42,6 +42,9 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.RATING_POPUP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCAN_WITH_LIGHT_AND_BELL_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCORE_INNIT_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SMARTCONSO_QUESTIONNAIRE_BETA
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SMARTCONSO_QUESTIONNAIRE_FILTER_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SMARTCONSO_QUESTIONNAIRE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TGTG_REMOTE_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TOO_GOOD_TO_GO_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.TWO_BENEFIT_FEATURE_ID
@@ -74,6 +77,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun resetFeatureFlippingSharedPref() {
         sharedPreferences.edit().clear().apply()
     }
+
 
     private fun getDefaultFeatureValue(featureId: String): Boolean? {
         if (defaultFeatures.isEmpty()) {
@@ -142,6 +146,9 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isFeaturePELMeansOfPaymentEnabled() = isFeatureActivated(PEL_MEANS_OF_PAYMENT_ID)
     fun isAppVersionStatusCheckEnabled() = isFeatureActivated(APP_VERSION_STATUS_CHECK_ID)
     fun isFaqEnabled() = isFeatureActivated(FAQ_ID)
+    fun isSmartConsoQuestionnaireEnabled() = isFeatureActivated(SMARTCONSO_QUESTIONNAIRE_ID)
+    fun isSmartConsoQuestionnaireFilterEnabled() = isFeatureActivated(SMARTCONSO_QUESTIONNAIRE_FILTER_ID)
+    fun isSmartConsoQuestionnaireBetaEnabled() = isFeatureActivated(SMARTCONSO_QUESTIONNAIRE_BETA)
     fun isUsabillaEnabled() = isFeatureActivated(USABILLA_ID)
     fun isPaylineEnabled() = isFeatureActivated(PAYLINE_ID)
 }

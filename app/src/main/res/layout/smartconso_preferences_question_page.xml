@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<import type="android.view.View" />
+
+		<import type="android.graphics.Color" />
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesQuestionEntryViewModel" />
+	</data>
+
+	<androidx.cardview.widget.CardView
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:layout_marginTop="@dimen/value_16dp"
+		android:layout_marginBottom="@dimen/value_16dp"
+		app:cardCornerRadius="8dp"
+		app:cardElevation="4dp"
+		app:horizontalScrolling="@{model.horizontalScroll}"
+		app:layoutCardHeight="@{model.screenHeight}"
+		app:layoutCardWidth="@{model.screenWidth}"
+		app:layoutMarginBottom="@{model.bottomMargin(context)}"
+		app:layoutMarginLeft="@{model.leftMargin(context)}"
+		app:layoutMarginRight="@{model.rightMargin(context)}"
+		app:layoutMarginTop="@{model.topMargin(context)}"
+		app:verticalScrolling="@{!model.horizontalScroll}">
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+
+			<ImageView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_gravity="end|top"
+				android:layout_marginTop="?actionBarSize"
+				android:src="@drawable/ic_objet_question"
+				android:tint="@{model.getThemeColor()}"
+				app:layout_constraintRight_toRightOf="parent" />
+
+			<TextView
+				android:id="@+id/textTheme"
+				android:layout_width="0dp"
+				android:layout_height="27dp"
+				android:layout_marginLeft="@dimen/value_16dp"
+				android:layout_marginTop="@dimen/value_12dp"
+				android:layout_marginRight="@dimen/value_16dp"
+				android:fontFamily="@font/intermarche_bold"
+				android:gravity="center_vertical"
+				android:text="@{model.getThemeLabel()}"
+				android:textColor="@{model.getThemeColor()}"
+				android:textSize="14sp"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				tools:text="Thème - La composition du foyer" />
+
+			<View
+				android:id="@+id/divider"
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="1dp"
+				android:background="@{model.getThemeColor()}"
+				app:layout_constraintLeft_toLeftOf="@id/textTheme"
+				app:layout_constraintRight_toRightOf="@id/textTheme"
+				app:layout_constraintTop_toBottomOf="@id/textTheme" />
+
+			<TextView
+				android:id="@+id/textDescQuestionnaire"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginLeft="@dimen/value_16dp"
+				android:layout_marginTop="@dimen/value_24dp"
+				android:layout_marginRight="@dimen/value_16dp"
+				android:fontFamily="@font/intermarche_regular"
+				android:letterSpacing="0.1"
+				android:text="@{model.smartConsoPreferencesQuestionEntry.label}"
+				android:textSize="16sp"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toTopOf="@id/divider"
+				tools:text="Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius praecipi dum fuit praecipi dum fuit " />
+
+			<TextView
+				android:id="@+id/textSubDescQuestionnaire"
+				visible="@{model.smartConsoPreferencesQuestionEntry.description != null}"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginLeft="@dimen/value_16dp"
+				android:layout_marginTop="@dimen/value_8dp"
+				android:layout_marginRight="@dimen/value_16dp"
+				android:fontFamily="@font/intermarche_regular"
+				android:letterSpacing="0.1"
+				android:text="@{model.smartConsoPreferencesQuestionEntry.description}"
+				android:textColor="@color/text_light_shade"
+				android:textSize="13sp"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/textDescQuestionnaire"
+				tools:text="Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius praecipi dum fuit praecipi dum fuit " />
+
+
+			<androidx.recyclerview.widget.RecyclerView
+				android:id="@+id/container_answer"
+				autobind="@{model.answersAvailable}"
+				layoutManager=""
+				android:layout_width="0dp"
+				android:layout_height="0dp"
+				android:layout_marginLeft="@dimen/value_32dp"
+				android:layout_marginTop="@dimen/value_32dp"
+				android:layout_marginRight="@dimen/value_32dp"
+				android:layout_marginBottom="@dimen/value_8dp"
+				android:fillViewport="true"
+				app:layoutManager="@{model.getAnswersLayoutManager(containerAnswer)}"
+				app:layout_constraintBottom_toTopOf="@id/buttonQuestionnaireValidate"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/textSubDescQuestionnaire" />
+
+			<TextView
+				android:id="@+id/textQuestionnaireSkip"
+				visible="@{model.skipQuestionEnabled}"
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_marginLeft="@dimen/value_32dp"
+				android:layout_marginRight="@dimen/value_32dp"
+				android:fontFamily="@font/intermarche_regular"
+				android:gravity="center"
+				android:onClick="@{() -> model.onSkipQuestion()}"
+				android:text="Passer"
+				android:textColor="#303030"
+				android:textSize="15sp"
+				app:layout_constraintBottom_toBottomOf="@id/buttonQuestionnaireValidate"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toTopOf="@id/buttonQuestionnaireValidate" />
+
+			<TextView
+				android:id="@+id/textQuestionnaireMandatory"
+				visible="@{model.isMandatoryQuestionEnabled}"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginLeft="@dimen/value_32dp"
+				android:layout_marginRight="@dimen/value_32dp"
+				android:layout_marginBottom="@dimen/value_16dp"
+				android:fontFamily="@font/intermarche_regular"
+				android:text="* : Cette question est obligatoire"
+				android:textColor="#303030"
+				android:ellipsize="marquee"
+				android:textSize="15sp"
+				app:layout_constraintBottom_toTopOf="@id/buttonQuestionnaireValidate"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"/>
+
+			<Button
+				android:id="@+id/buttonQuestionnaireValidate"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginLeft="@dimen/value_32dp"
+				android:layout_marginRight="@dimen/value_32dp"
+				android:layout_marginBottom="@dimen/value_32dp"
+				android:alpha="@{model.validateAlpha}"
+				android:background="@{model.getThemeColor()}"
+				android:enabled="@{model.validateEnabled}"
+				android:fontFamily="@font/intermarche_regular"
+				android:onClick="@{() -> model.onValidateQuestion()}"
+				android:paddingLeft="@dimen/value_32dp"
+				android:paddingRight="@dimen/value_32dp"
+				android:text="@{model.validateMessage}"
+				android:textAllCaps="false"
+				android:textColor="@color/white"
+				android:textStyle="bold"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintRight_toRightOf="parent" />
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+	</androidx.cardview.widget.CardView>
+</layout>
+
+
+

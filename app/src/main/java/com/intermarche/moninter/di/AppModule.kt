@@ -15,6 +15,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
+import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
@@ -84,6 +85,8 @@ import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -129,6 +132,10 @@ import com.intermarche.moninter.ui.account.management.address.EditBillingAddress
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
+import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireViewModelFactory
+import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterViewModelFactory
+import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingViewModelFactory
+import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
@@ -388,6 +395,10 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
+    @Singleton
+    fun provideSmartConsoRefreshStrategy(smartConsoPreferencesRepository: SmartConsoPreferencesRepository, smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository, userProfile: UserProfile) = SmartConsoRefreshStrategy(smartConsoPreferencesRepository, smartConsoPreferencesQuestionnaireRepository, userProfile)
+
+    @Provides
     fun provideProductShelvesViewModel(productCategoryRepository: ProductCategoryRepository,
                                        shoppingCart: ShoppingCart,
                                        storesManager: UserStoresManager): ProductShelvesViewModel {
@@ -591,6 +602,21 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideChooseBetweenShoppingListsDialogViewModelFactory(favouriteListsRepository: FavouriteListsRepository): ChooseBetweenShoppingListsDialogViewModelFactory {
         return ChooseBetweenShoppingListsDialogViewModelFactory(favouriteListsRepository)
+    }
+
+    @Provides
+    fun provideScoreFormViewModelFactory(smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, userProfile: UserProfile): SmartConsoPreferencesQuestionnaireViewModelFactory {
+        return SmartConsoPreferencesQuestionnaireViewModelFactory(smartConsoPreferencesRepository, userProfile, questionnairePreferencesRepository)
+    }
+
+    @Provides
+    fun provideSmartConsoOnBoardingViewModelFactory(onlinePreferences: OnlinePreferences, smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository): SmartConsoOnBoardingViewModelFactory {
+        return SmartConsoOnBoardingViewModelFactory(onlinePreferences, smartConsoPreferencesQuestionnaireRepository)
+    }
+
+    @Provides
+    fun provideSmartConsoFilterViewModelFactory(): SmartConsoQuestionsFilterViewModelFactory {
+        return SmartConsoQuestionsFilterViewModelFactory()
     }
 
     @Provides
@@ -897,4 +923,7 @@ class AppModule(private val application: Application) {
     fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo): AppVersionStatusManager {
         return AppVersionStatusManager(versionStatusRepo)
     }
+
+    @Provides
+    fun provideSmartConsoRecapViewModelFactory(accountService: AccountService, userProfile: UserProfile, onlinePreferences: OnlinePreferences, smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, androidResources: AndroidResources): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(accountService, userProfile, onlinePreferences, smartConsoPreferencesRepository, questionnairePreferencesRepository, androidResources)
 }

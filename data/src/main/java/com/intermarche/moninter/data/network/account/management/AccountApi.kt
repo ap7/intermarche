@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
+import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredValueJson
 import com.intermarche.moninter.data.network.store.StoreJson
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import io.reactivex.Completable
@@ -56,6 +57,12 @@ interface AccountApi {
      * *****************************************************/
     @GET("gestiondecompte/v1/accounts/{accountId}/wallets")
     fun getPELWalletUrl(@Path("accountId") accountId: String): Single<MeansOfPaymentResponse>
+    /* *****************************************************
+   * Questionnaire Preferences
+     * *****************************************************/
+    @GET("preferences")
+    fun getQuestionnairePreferencesAnswered(): Single<List<SmartConsoPreferencesQuestionnaireAnsweredValueJson>>
+
 }
 
 

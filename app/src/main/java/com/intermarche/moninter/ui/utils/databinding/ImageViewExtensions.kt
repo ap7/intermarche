@@ -1,13 +1,16 @@
 package com.intermarche.moninter.ui.utils.databinding
 
+import android.content.res.ColorStateList
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
+import android.graphics.PorterDuff
 import android.graphics.drawable.Drawable
 import android.view.View
 import android.widget.ImageView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
+import androidx.core.widget.ImageViewCompat
 import androidx.databinding.BindingAdapter
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadUrl
@@ -23,6 +26,12 @@ fun drawableRes(view: ImageView, @DrawableRes drawableRes: Int?) {
 fun tintRes(view: ImageView, @ColorRes tintRes: Int) {
     if (tintRes == 0) return
     view.imageTintList = ContextCompat.getColorStateList(view.context, tintRes)
+}
+
+@BindingAdapter("tintColor")
+fun tintColor(view: ImageView, tintColor: Int) {
+    if (tintColor == 0) return
+    ImageViewCompat.setImageTintList(view, ColorStateList.valueOf(tintColor))
 }
 
 @BindingAdapter("imageVisibility")
@@ -53,4 +62,10 @@ fun setGray(view: ImageView, isGray: Boolean) {
     }
 }
 
+
+@BindingAdapter("colorFilter")
+fun setColorFilter(imageView: ImageView, color: Int) {
+    imageView.setColorFilter(color, PorterDuff.Mode.SRC_ATOP);
+
+}
 

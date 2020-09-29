@@ -11,10 +11,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.databinding.InverseBindingAdapter
 import androidx.databinding.InverseBindingListener
 import androidx.databinding.ViewDataBinding
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.*
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener
@@ -23,6 +20,8 @@ import androidx.recyclerview.widget.RecyclerView.VERTICAL
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.utils.OnSnapPositionChangeListener
+import com.intermarche.moninter.ui.utils.SnapOnScrollListener
 import com.intermarche.moninter.utils.convertDpToPixel
 import timber.log.Timber
 
@@ -61,10 +60,10 @@ fun autobind(recycler: RecyclerView,
              horizontalSpaceDp: Int?) {
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
-        recycler.layoutManager = layoutManager
-                ?: LinearLayoutManager(recycler.context, VERTICAL, false)
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }
+    recycler.layoutManager = layoutManager
+            ?: LinearLayoutManager(recycler.context, VERTICAL, false)
     (recycler.adapter!! as AutobindedViewModelAdapter).apply {
         this.replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate)
     }
@@ -297,4 +296,19 @@ class DiffUtilAutoBindedItemsCallback(private val oldItems: List<AutobindedViewM
     override fun getOldListSize() = oldItems.size
 
     override fun getNewListSize() = newItems.size
+}
+
+fun SnapHelper.getSnapPosition(recyclerView: RecyclerView): Int {
+    val layoutManager = recyclerView.layoutManager ?: return RecyclerView.NO_POSITION
+    val snapView = findSnapView(layoutManager) ?: return RecyclerView.NO_POSITION
+    return layoutManager.getPosition(snapView)
+}
+
+fun RecyclerView.attachSnapHelperWithListener(
+        snapHelper: SnapHelper,
+        behavior: SnapOnScrollListener.Behavior = SnapOnScrollListener.Behavior.NOTIFY_ON_SCROLL_STATE_IDLE,
+        onSnapPositionChangeListener: OnSnapPositionChangeListener) {
+    snapHelper.attachToRecyclerView(this)
+    val snapOnScrollListener = SnapOnScrollListener(snapHelper, behavior, onSnapPositionChangeListener)
+    addOnScrollListener(snapOnScrollListener)
 }

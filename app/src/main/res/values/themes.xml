@@ -7,7 +7,8 @@
         <!-- textAppearanceSmall is used by TextView -->
         <item name="android:textAppearanceSmall">@style/AppTheme.TextAppearance</item>
         <!-- textAppearanceMediumInverse is used by SearchView -->
-        <item name="android:textAppearanceMediumInverse">@style/AppTheme.TextAppearance.Medium</item>
+        <item name="android:textAppearanceMediumInverse">@style/AppTheme.TextAppearance.Medium
+        </item>
         <item name="colorPrimary">@color/primary</item>
         <item name="android:textColorPrimary">@color/text_normal</item>
         <item name="colorPrimaryDark">@color/primary_dark</item>
@@ -97,16 +98,17 @@
     <style name="AppTheme.Panel" parent="AppTheme">
         <item name="toolbarStyle">@style/AppTheme.Toolbar</item>
         <item name="android:actionMenuTextColor">@color/text_filter_clear</item>
-        <item name="android:actionMenuTextAppearance">@style/AppTheme.TextAppearance.ActionMenu</item>
+        <item name="android:actionMenuTextAppearance">@style/AppTheme.TextAppearance.ActionMenu
+        </item>
     </style>
 
     <style name="AppTheme.Modal.Toolbar" parent="AppTheme.Toolbar">
         <item name="navigationIcon">@drawable/ic_close</item>
     </style>
 
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar"/>
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
     <style name="AppTheme.Transparent">
         <item name="android:windowIsTranslucent">true</item>
@@ -139,6 +141,12 @@
     <!-- Navigable Activity -->
     <style name="AppTheme.NavigableActivity">
         <item name="android:windowAnimationStyle">@style/AppTheme.Animation.Fade</item>
+    </style>
+
+    <style name="AppTheme.SmartConso" parent="AppTheme.NavigableActivity">
+        <item name="colorAccent">@color/smart_conso_accent_color</item>
+        <item name="colorButtonNormal">@color/smart_conso_accent_color</item>
+        <item name="android:colorButtonNormal">@color/smart_conso_accent_color</item>
     </style>
 
     <!-- Home -->
@@ -181,7 +189,8 @@
         <!-- textAppearanceSmall is used by TextView -->
         <item name="android:textAppearanceSmall">@style/AppTheme.TextAppearance</item>
         <!-- textAppearanceMediumInverse is used by SearchView -->
-        <item name="android:textAppearanceMediumInverse">@style/AppTheme.TextAppearance.Medium</item>
+        <item name="android:textAppearanceMediumInverse">@style/AppTheme.TextAppearance.Medium
+        </item>
         <item name="colorPrimary">@color/primary</item>
         <item name="android:textColorPrimary">@color/text_normal</item>
         <item name="colorPrimaryDark">@color/primary_dark</item>
@@ -212,6 +221,14 @@
         <item name="android:spinnerStyle">@style/AppTheme.Spinner.Underlined</item>
         <item name="android:windowActivityTransitions">true</item>
 
+    </style>
+
+    <style name="switchOptin" parent="AppTheme">
+        <item name="colorControlActivated">#81B606</item>
+    </style>
+
+    <style name="progressWhite" parent="AppTheme">
+        <item name="colorControlActivated">@color/white</item>
     </style>
 
 </resources>

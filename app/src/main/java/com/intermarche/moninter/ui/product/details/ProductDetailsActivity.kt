@@ -7,7 +7,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.transition.TransitionManager
 import android.view.MenuItem
-import android.view.View
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
@@ -59,12 +58,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
-import com.intermarche.moninter.utils.rootView
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import com.usabilla.sdk.ubform.Usabilla
-import com.usabilla.sdk.ubform.UsabillaFormCallback
-import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
-import com.usabilla.sdk.ubform.sdk.form.FormClient
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.product_score_innit_section.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
@@ -207,6 +202,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                 tab?.position?.let {
                     viewModel.showInnitNutritionInfo(it == 1)
                 }
+
 
             }
 

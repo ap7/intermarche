@@ -52,6 +52,8 @@ import com.intermarche.moninter.data.network.account.newsletter.NewsletterPostAp
 import com.intermarche.moninter.data.network.account.sav.NetworkSavRepository
 import com.intermarche.moninter.data.network.account.sav.NetworkSavService
 import com.intermarche.moninter.data.network.account.sav.SavApi
+import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
+import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
@@ -211,6 +213,20 @@ class DataModule {
                 .addMigrations(*provideSQLiteMigrations().map { it.toRoomMigration() }.toTypedArray())
                 .build()
     }
+
+    @Provides
+    @Singleton
+    fun provideQuestionnaireDataBase(application: Application): SmartConsoPreferencesQuestionnaireDataBase {
+        return Room.databaseBuilder(application, SmartConsoPreferencesQuestionnaireDataBase::class.java, "QuestionnaireDataBase")
+                .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideQuestionnaireDao(questionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase): SmartConsoPreferencesQuestionnaireDao {
+        return questionnaireDataBase.questionnaireDab()
+    }
+
 
     @Provides
     @Singleton
@@ -593,7 +609,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender, tagContext: TagContext) = BatchTagManager(tagSender)
+    fun provideBatchTagManager(tagSender: BatchTagSender, onlinePreferences: OnlinePreferences) = BatchTagManager(tagSender, onlinePreferences = onlinePreferences)
 
 
     @Provides

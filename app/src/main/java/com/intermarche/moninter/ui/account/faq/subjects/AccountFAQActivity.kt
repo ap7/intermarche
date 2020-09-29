@@ -19,15 +19,17 @@ class AccountFAQActivity : NavigableActivity(R.layout.account_faq_activity, Type
 
     companion object {
         const val GO_TO_INNIT_FAQ_KEY = "go_to_innit_faq_key"
-        fun createIntent(source: Context, goToInnitFaq: Boolean = false) = source.intentFor<AccountFAQActivity>().apply {
+        const val FROM_RECAP_KEY = "from_recap_key"
+
+        fun createIntent(source: Context, goToInnitFaq: Boolean = false, fromRecap: Boolean = false) = source.intentFor<AccountFAQActivity>().apply {
             putExtra(GO_TO_INNIT_FAQ_KEY, goToInnitFaq)
+            putExtra(FROM_RECAP_KEY, fromRecap)
         }
     }
 
     @Inject
     lateinit var factory: AccountFAQViewModelFactory
     lateinit var viewModel: AccountFAQViewModel
-    var goToInnitFaq = false
 
     private val bindings by bind<AccountFaqActivityBinding>(R.id.faq_layout)
 
@@ -36,19 +38,21 @@ class AccountFAQActivity : NavigableActivity(R.layout.account_faq_activity, Type
         injector.appComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        goToInnitFaq = intent?.getBooleanExtra(GO_TO_INNIT_FAQ_KEY, false) ?: false
+        val goToInnitFaq = intent?.getBooleanExtra(GO_TO_INNIT_FAQ_KEY, false) ?: false
+        val fromRecap = intent?.getBooleanExtra(FROM_RECAP_KEY, false) ?: false
         viewModel = getViewModel { factory.supply() }
 
         bindings.model = viewModel
         viewModel.getFAQEntries(goToInnitFaq)
-        viewModel.faqEntryClicked.observe(this, Observer {
-            goTo(AccountFAQDetailActivity.createIntent(this@AccountFAQActivity, it))
+        viewModel.faqEntryClicked.observe(this, Observer { faqEntry ->
+            faqEntry?.label?.let {
+                tagContext.updateFaqEntry(it)
+
+            }
+            goTo(AccountFAQDetailActivity.createIntent(this@AccountFAQActivity, faqEntry, fromRecap))
             if (goToInnitFaq) finish()
         })
     }
 
-    override fun onBackPressed() {
-        handleBack(AccountHelpActivity.createIntent(this))
-    }
 
 }

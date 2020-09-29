@@ -1,0 +1,242 @@
+package com.intermarche.moninter.ui.account.management.smartconso.recap
+
+import android.animation.Animator
+import android.animation.Animator.AnimatorListener
+import android.animation.ValueAnimator
+import android.content.Context
+import android.os.Bundle
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
+import android.view.animation.DecelerateInterpolator
+import androidx.appcompat.widget.SwitchCompat
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.lifecycle.Observer
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.databinding.SmartconsoPreferencesScoreRecapActivityBinding
+import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
+import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.FAQ
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.ONBORDING
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.OPTIN
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.QUESTIONNAIRE
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
+import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
+import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.getViewModel
+import kotlinx.android.synthetic.main.smartconso_preferences_score_recap_activity.*
+import timber.log.Timber
+import javax.inject.Inject
+
+
+class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_preferences_score_recap_activity, Type.ACCOUNT, false) {
+    @Inject
+    lateinit var factory: SmartConsoOptinViewModelFactory
+
+    private val binding by bind<SmartconsoPreferencesScoreRecapActivityBinding>(R.id.score_recap)
+    lateinit var viewModel: SmartConsoRecapViewModel
+    /* ***************** */
+    /*     Life cycle    */
+    /* ***************** */
+
+    private val optinSwitchCompat by bindView<SwitchCompat>(R.id.optin_switcher)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
+        viewModel = getViewModel {
+            factory.supplyRecapView()
+        }
+        binding.model = viewModel
+        body_container?.apply {
+            this.post {
+                translationY = this.height.toFloat()
+                val slideUp = ValueAnimator.ofFloat(translationY, 0.0F)
+                slideUp.interpolator = DecelerateInterpolator()
+                slideUp.addUpdateListener { valueAnimator ->
+                    (valueAnimator.animatedValue as? Float)?.let {
+                        translationY = it
+
+                    }
+                }
+                slideUp.addListener(object : AnimatorListener {
+                    override fun onAnimationRepeat(animation: Animator?) {
+
+                    }
+
+                    override fun onAnimationEnd(animation: Animator?) {
+                        onStartAnimationEnded()
+                    }
+
+                    override fun onAnimationCancel(animation: Animator?) {
+                    }
+
+                    override fun onAnimationStart(animation: Animator?) {
+                    }
+
+                })
+                this.show()
+                slideUp.start()
+
+            }
+        }
+
+
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+    }
+
+    fun onStartAnimationEnded() {
+        viewModel.onStartAnimationEnd()
+        viewModel.thumbAnimation.observe(this, Observer { value ->
+            value?.let { it ->
+                val params = thumb.layoutParams as ConstraintLayout.LayoutParams
+                params.horizontalBias = it
+                thumb.layoutParams = params
+            }
+
+            if (value == 0F) {
+                thumb.setImageResource(R.drawable.smart_conso_thumb_start)
+            } else {
+                thumb.setImageResource(R.drawable.smart_conso_thumb_progression)
+            }
+
+        })
+        viewModel.optinStatus.observe(this, Observer { status ->
+            status?.let {
+                findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = it
+
+            }
+        })
+        optinSwitchCompat.setOnClickListener {
+            if (optinSwitchCompat.isChecked) {
+                updateOptin(true)
+            } else {
+                showAlertDialog {
+                    this.setIcon(R.drawable.img_warning)
+                    this.setTitle(R.string.smart_conso_optin_uncheck_dialog_title)
+                    this.setMessage(R.string.smart_conso_optin_uncheck_dialog_message)
+                    this.setCancelable(false)
+                    this.setPositiveButton(R.string.smart_conso_optin_uncheck_dialog_button_text) { dialogInterface, _ ->
+                        dialogInterface.dismiss()
+                        viewModel.deleteSmartConsoPreferences(true)
+                    }
+                    this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
+                        dialogInterface.dismiss()
+                        findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true
+                    }
+                }
+            }
+        }
+
+        viewModel.preferencesDeletedComplete.observe(this, Observer {
+            displaySnackbar(getString(string.smart_conso_delete_ok))
+        })
+        viewModel.preferencesDeletedFailed.observe(this, Observer {
+            optinSwitchCompat.isChecked = true
+            showAlertDialog {
+                this.setIcon(R.drawable.img_warning)
+                this.setMessage(it.first.toCommonErrorStringRes(true))
+                this.setNegativeButton(getString(R.string.cancel)) { dialogInterface, _ ->
+                    dialogInterface.dismiss()
+                    findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true
+                }
+                this.setPositiveButton(getString(R.string.retry)) { dialogInterface, _ ->
+                    dialogInterface.dismiss()
+                    viewModel.deleteSmartConsoPreferences(it.second)
+                }
+            }
+        })
+        viewModel.updateOptinFailed.observe(this, Observer {
+            val currentCheck = findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked
+                    ?: false
+            optinSwitchCompat.isChecked = !currentCheck
+            this.displaySnackbar(it.toCommonErrorStringRes(true), actionResId = R.string.retry, action = {
+                optinSwitchCompat.isChecked = currentCheck
+                updateOptin(currentCheck)
+            })
+        })
+        viewModel.redirectionLiveData.observe(this, Observer {
+            when (it) {
+                is OPTIN -> goTo(SmartConsoOptinActivity.createIntent(this))
+                is ONBORDING -> {
+                    goTo(SmartConsoOnBoardingActivity.createIntent(this))
+                }
+                is QUESTIONNAIRE -> goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this, viewModel.smartConsoPreferences))
+                is FAQ -> {
+                    goTo(AccountFAQActivity.createIntent(this, true, fromRecap = true))
+                }
+                is URL -> {
+                    openCustomTab(it.url)
+                }
+                else -> Timber.e("redirection unknown")
+            }
+
+        })
+
+    }
+
+    private fun updateOptin(status: Boolean) {
+        viewModel.updateOptinSmartConso(status)
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        val inflater: MenuInflater = menuInflater
+        inflater.inflate(R.menu.smart_conso_recap_menu, menu)
+
+
+        return true
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        if (::viewModel.isInitialized) {
+            menu.findItem(R.id.reset_smart_conso_questionnaire)?.isVisible = viewModel.hasPreferences()
+        }
+        return super.onPrepareOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+// Handle item selection
+        return when (item.itemId) {
+            R.id.reset_smart_conso_questionnaire -> {
+                showAlertDialog {
+                    this.setIcon(R.drawable.img_warning)
+                    this.setTitle(R.string.smart_conso_preferences_delet_dialog_title)
+                    this.setMessage(R.string.smart_conso_preferences_delet_dialog_message)
+                    this.setCancelable(false)
+                    this.setPositiveButton(R.string.smart_conso_preferences_delet_dialog_button_text) { dialogInterface, _ ->
+                        dialogInterface.dismiss()
+                        viewModel.deleteSmartConsoPreferences(false)
+                    }
+                    this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
+                        dialogInterface.dismiss()
+                    }
+                }
+                true
+            }
+            R.id.faq -> {
+                goTo(AccountFAQActivity.createIntent(this, true, true))
+                true
+            }
+            R.id.cgu -> {
+                viewModel.goToCGU()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+/* ***************** */
+/*       Static      */
+/* ***************** */
+
+    companion object {
+        fun createIntent(source: Context) = source.intentFor<SmartConsoPrefencesRecapActivity>()
+    }
+}
+

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<data>
+
+	</data>
+
+	<androidx.cardview.widget.CardView
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/value_40dp"
+		android:layout_marginTop="@dimen/value_8dp"
+		android:elevation="0dp"
+		app:cardBackgroundColor="@android:color/transparent"
+		app:cardCornerRadius="5dp"
+		app:cardElevation="0dp">
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:id="@+id/background"
+			android:layout_width="match_parent"
+			android:layout_height="@dimen/value_40dp"
+			android:background="@color/score_innit_text_background"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+			<ImageView
+				android:id="@+id/image_left"
+				android:layout_width="@dimen/value_16dp"
+				android:layout_height="0dp"
+				android:background="@drawable/smartconso_filter_image_left"
+				android:padding="@dimen/value_2dp"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+			<View
+				android:id="@+id/tile_background"
+				android:layout_width="0dp"
+				android:layout_height="0dp"
+				android:background="@drawable/smartconso_filter_tile"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+			<RadioButton
+				android:id="@+id/radio_button_questions_type_answered"
+				android:layout_width="0dp"
+				android:layout_height="0dp"
+				android:layout_marginLeft="@dimen/value_8dp"
+				android:layout_marginTop="1dp"
+				android:layout_marginBottom="1dp"
+				android:background="@color/transparent"
+				android:buttonTint="@color/text_normal_shade"
+				android:fontFamily="@font/opensans_semibold"
+				android:paddingLeft="@dimen/value_8dp"
+				android:textSize="13sp"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintLeft_toRightOf="@id/image_left"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+	</androidx.cardview.widget.CardView>
+</layout>

@@ -87,7 +87,7 @@ class NetworkShoppingCartSyncerTest {
 
     @After
     fun tearDown() {
-        syncer.terminate()
+        syncer.tearDown()
     }
 
     @Test

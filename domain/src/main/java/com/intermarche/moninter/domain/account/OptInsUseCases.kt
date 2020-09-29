@@ -27,7 +27,7 @@ class GetOptInsUseCase(private val accountService: AccountService,
             // Account is present on disk and force is not requested
             else -> Single.just(account)
 
-        }.map { val optins = it.optins ?: Optins(null, null, null, null, null, null, null, null, null, null)
+        }.map { val optins = it.optins ?: Optins(null, null, null, null, null, null, null, null, null, null,null)
             val optouts = it.optOuts ?: OptOuts(null, null, null)
             Pair(optins, optouts)}
 

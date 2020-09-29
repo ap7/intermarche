@@ -1,0 +1,3 @@
+package com.intermarche.moninter.domain.utils
+
+data class RadioButtonContainer(val name: String, val tag: Any?, val checked: Boolean?)

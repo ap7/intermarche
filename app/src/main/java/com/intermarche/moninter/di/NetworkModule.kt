@@ -20,6 +20,7 @@ import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterApi
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterPostApi
 import com.intermarche.moninter.data.network.account.sav.SavApi
+import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
@@ -34,6 +35,9 @@ import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
+import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesQuestionnaireRepositoryImp
+import com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp
+import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
@@ -44,15 +48,12 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeForced
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.HOMOLOGATION
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.POSTPROD
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig.Companion
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService
@@ -380,6 +381,22 @@ class NetworkModule {
         val isDebugMode = BuildConfig.DEBUG
         return RemoteConfigApi(if (isDebugMode) 60 else (60 * 15).toLong(), isDebugMode)// 1 minute for debug and for users the refresh will be every 15 minutes.
     }
+
+    @Provides
+    @Singleton
+    fun provideSmartConsoPreferencesApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): SmartConsoPreferencesApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.smartConsoPrefrencesUrl, gsonConverterFactory).create(SmartConsoPreferencesApi::class.java)
+    }
+
+    @Provides
+    fun provideSmartConsoPreferncesRepository(smartConsoPrefrencesApi: SmartConsoPreferencesApi, questionnaireDao: SmartConsoPreferencesQuestionnaireDao,exceptionReporter: ExceptionReporter): SmartConsoPreferencesRepository {
+        return SmartConsoPresencesRepositoryImp(smartConsoPrefrencesApi, questionnaireDao,exceptionReporter)
+
+    }
+
+    @Provides
+    @Singleton
+    fun provideQuestionnairePreferencesRepository(remoteConfigContract: RemoteConfigContract): SmartConsoPreferencesQuestionnaireRepository = SmartConsoPreferencesQuestionnaireRepositoryImp(remoteConfigContract)
 
     @Provides
     @Singleton

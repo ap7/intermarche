@@ -1,33 +1,18 @@
 package com.intermarche.moninter.ui.widget
 
-import android.app.Activity
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
-import androidx.appcompat.widget.AppCompatButton
 import android.util.AttributeSet
-import android.view.View
-import android.view.View.OnClickListener
-import android.widget.TextView
-import androidx.cardview.widget.CardView
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
-import com.apptentive.android.sdk.model.EventPayload.EventLabel
-import com.apptentive.android.sdk.network.HttpRequest.Injector
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.di.DaggerAppComponent
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton.State.IDLE
 import com.intermarche.moninter.ui.widget.LoadingButton.State.PROGRESS
 import com.intermarche.moninter.ui.widget.LoadingButton.State.STOPPED
-import com.intermarche.moninter.utils.activityContext
 import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.use
-import javax.inject.Inject
 
 @BindingMethods(
         BindingMethod(type = LoadingButton::class, attribute = "loading", method = "setLoading")
@@ -166,4 +151,3 @@ class LoadingButton : GATagButtonView {
     }
 
 }
-

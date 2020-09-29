@@ -191,41 +191,77 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_item_preferences"
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_item_score_ses"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/value_72dp"
                 android:background="@drawable/clickable_button_background">
 
-                <ImageView android:id="@+id/account_item_preferences_icon"
+                <ImageView android:id="@+id/account_item_score_icon"
                     android:layout_width="@dimen/value_56dp"
                     android:layout_height="wrap_content"
                     android:contentDescription="@null"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/ic_preferences" />
+                    app:srcCompat="@drawable/ic_score" />
 
-                <TextView android:id="@+id/account_item_preferences_title"
+                <TextView android:id="@+id/account_item_score_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
-                    android:text="@string/account_item_preferences_title"
+                    android:text="@string/account_item_score_title"
                     android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-                    app:layout_constraintBottom_toTopOf="@id/account_item_preferences_subtitle"
-                    app:layout_constraintStart_toEndOf="@id/account_item_preferences_icon"
+                    app:layout_constraintBottom_toTopOf="@id/account_item_score_subtitle"
+                    app:layout_constraintStart_toEndOf="@id/account_item_score_icon"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintVertical_chainStyle="packed" />
 
-                <TextView android:id="@+id/account_item_preferences_subtitle"
+                <TextView android:id="@+id/account_item_score_subtitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/account_item_preferences_subtitle"
+                    android:text="@string/account_item_score_subtitle"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintStart_toStartOf="@id/account_item_preferences_title"
-                    app:layout_constraintTop_toBottomOf="@id/account_item_preferences_title" />
+                    app:layout_constraintStart_toStartOf="@id/account_item_score_title"
+                    app:layout_constraintTop_toBottomOf="@id/account_item_score_title" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+			<androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_item_preferences"
+				android:layout_width="match_parent"
+				android:layout_height="@dimen/value_72dp"
+				android:background="@drawable/clickable_button_background">
+
+				<ImageView android:id="@+id/account_item_preferences_icon"
+					android:layout_width="@dimen/value_56dp"
+					android:layout_height="wrap_content"
+					android:contentDescription="@null"
+					app:layout_constraintBottom_toBottomOf="parent"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+					app:srcCompat="@drawable/ic_preferences" />
+
+				<TextView android:id="@+id/account_item_preferences_title"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:ellipsize="end"
+					android:text="@string/account_item_preferences_title"
+					android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+					app:layout_constraintBottom_toTopOf="@id/account_item_preferences_subtitle"
+					app:layout_constraintStart_toEndOf="@id/account_item_preferences_icon"
+					app:layout_constraintTop_toTopOf="parent"
+					app:layout_constraintVertical_chainStyle="packed" />
+
+				<TextView android:id="@+id/account_item_preferences_subtitle"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:text="@string/account_item_preferences_subtitle"
+					app:layout_constraintBottom_toBottomOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintStart_toStartOf="@id/account_item_preferences_title"
+					app:layout_constraintTop_toBottomOf="@id/account_item_preferences_title" />
+
+			</androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_item_param"
                 android:layout_width="match_parent"

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+	<item
+		android:id="@+id/faq"
+		android:icon="@null"
+		android:title="@string/faq"
+		app:showAsAction="never" />
+
+	<item
+		android:id="@+id/cgu"
+		android:icon="@null"
+		android:title="@string/recap_smart_conso_cgu"
+		app:showAsAction="never" />
+
+	<item
+		android:id="@+id/reset_smart_conso_questionnaire"
+		android:icon="@null"
+		android:title="@string/recap_smart_conso_delet_preferences"
+		app:showAsAction="never" />
+
+
+</menu>

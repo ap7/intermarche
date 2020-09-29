@@ -38,6 +38,7 @@ import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
+import com.intermarche.moninter.analytics.TagManager.PDMData.PREFIX_GA
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.util.toSlugify
@@ -83,20 +84,36 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                  private val dataLayerRepository: DataLayerRepository,
                  private val onlinePreferences: OnlinePreferences) {
 
+
     init {
         observeCategories()
         observeLoyaltyStore()
+        observeOptinSmartConso()
+    }
+
+
+    @SuppressLint("CheckResult")
+    private fun observeOptinSmartConso() {
+        onlinePreferences.observeAccount()
+                .subscribe({
+                    userProperties[USER_SES_OPTIN] = it.value?.optins?.smartConso
+                    updateUserPropertiesListener?.onUpdateUserProperties()
+                }, {
+
+                })
     }
 
     @SuppressLint("CheckResult")
     fun observeLoyaltyStore() {
-        onlinePreferences.observeLoyaltyStore().subscribe {
+        onlinePreferences.observeLoyaltyStore().subscribe({
             if (it is StorePresent) {
                 onLoyaltyStoreSaved(it.store)
             } else {
                 onLoyaltyStoreRemoved()
             }
-        }
+        }, {
+            Timber.e(it.toString())
+        })
     }
 
     var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
@@ -126,11 +143,15 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               updateProperties(it)
+                    updateProperties(it)
 
-                           }, {
-                               Timber.e("getDataLayer $it")
-                           })
+                }, {
+                    Timber.e("getDataLayer $it")
+                })
+    }
+
+    fun updateFaqEntry(faqTitle: String) {
+        screensVariables[THEMATIQUE_NAME_KEY] = faqTitle.toSlugify()
     }
 
     fun updateProductProperties(product: Product, position: Int) {
@@ -188,7 +209,24 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     }
 
     fun updatePageName(pageName: String) {
-        screensVariables[PAGE_NAME_KEY] = pageName
+        if (pageName.contains(PREFIX_GA)) {
+            val stringBuilder = StringBuilder()
+            val indexFirst = pageName.indexOfFirst { it.toString() == PREFIX_GA }
+            val indexLast = pageName.indexOfLast { it.toString() == PREFIX_GA }
+            if (indexFirst != -1 && indexLast != -1) {
+                stringBuilder.append(pageName.subSequence(0, indexFirst))
+                val key = pageName.subSequence(indexFirst + 1, indexLast)
+                stringBuilder.append(screensVariables[key] ?: "")
+                screensVariables[PAGE_NAME_KEY] = stringBuilder.toString()
+            } else {
+                screensVariables[PAGE_NAME_KEY] = pageName
+
+            }
+
+
+        } else {
+            screensVariables[PAGE_NAME_KEY] = pageName
+        }
     }
 
     fun updatePageType(pageType: String) {
@@ -369,10 +407,10 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.io())
                 .subscribe({ categories ->
-                               categoriesById = categories.associateBy { it.id }
-                           }, {
-                               Timber.e(it)
-                           })
+                    categoriesById = categories.associateBy { it.id }
+                }, {
+                    Timber.e(it)
+                })
     }
 
 
@@ -488,6 +526,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val QUERY_SEARCH_KEY = "QUERY_SEARCH"
         const val PAGE_FILTER_KEY = "page_filter"
         const val PAGE_SORT_KEY = "page_sort"
+        const val USER_SES_OPTIN = "user_ses_optin"
+        const val THEMATIQUE_NAME_KEY = "thematique_name"
 
         //Dimension Variables
         const val PRODUCT_DIMENSION_57 = "dimension57"

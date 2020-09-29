@@ -28,8 +28,11 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         private const val ANIMATION_CONSENT_KEY_DELIMITER = "."
         private const val STOCK_CHANGED_KEY = "stock_changed"
         private const val STOCK_CHANGED_DELIMITER = "."
+        private const val SMART_CONSO_ON_BOARDING_KEY = "smart_conso_on_boarding_key"
+        private const val SMART_CONSO_CONSET_SHOWED_KEY = "smart_conso_conset_showed_key"
 
     }
+
     val loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
 
     override fun getAuthProfile(): AuthProfile? {
@@ -144,7 +147,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         }
     }
 
-    override fun observeLoyaltyStore() : Observable<StoreStatus> {
+    override fun observeLoyaltyStore(): Observable<StoreStatus> {
         return loyaltyStoreSaveObservable
     }
 
@@ -223,4 +226,24 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         preferencesStorage.remove(STOCK_CHANGED_KEY)
     }
 
+    override fun isSmartConsoQuestionnaireOnBoardingShowed(): Boolean {
+        return preferencesStorage.getBoolean(SMART_CONSO_ON_BOARDING_KEY)
+    }
+
+    override fun onSmartConsoQuestionnaireOnBoardingShowed() {
+        preferencesStorage.save(SMART_CONSO_ON_BOARDING_KEY, true)
+    }
+
+    override fun isSmartConsoConsetShowed(): Boolean {
+        return preferencesStorage.getBoolean(SMART_CONSO_CONSET_SHOWED_KEY)
+    }
+
+    override fun onSmartConsoConsetShowed() {
+        preferencesStorage.save(SMART_CONSO_CONSET_SHOWED_KEY, true)
+    }
+
+    override fun clearSmartConsoPrefences() {
+        preferencesStorage.remove(SMART_CONSO_ON_BOARDING_KEY)
+        preferencesStorage.remove(SMART_CONSO_CONSET_SHOWED_KEY)
+    }
 }

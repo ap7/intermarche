@@ -42,7 +42,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store))
 
         // When
-        tagTasks.init()
+        tagTasks.work()
 
         // Then
         verify(tagManager).sendUserActiveStore()
@@ -55,7 +55,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store))
 
         // When
-        tagTasks.init()
+        tagTasks.work()
         status.onNext(StorePresent(store))
         status.onNext(StorePresent(store))
 
@@ -70,7 +70,7 @@ class TagTasksTest {
         status.onNext(StorePresent(store))
 
         // When
-        tagTasks.init()
+        tagTasks.work()
         status.onNext(StoreStatusUnknown(RuntimeException("test")))
         status.onNext(StorePresent(store))
         status.onNext(UserShouldChoose)

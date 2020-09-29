@@ -41,10 +41,12 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeUnit.MILLISECONDS
 
 class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepository,
@@ -53,14 +55,14 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 private val networkInfoStream: NetworkInfoStream,
                                 private val onlinePreferences: OnlinePreferences,
                                 private val checkoutApi: CheckoutApi,
-                                private val debounceTimeMillis: Long = 1000) : ShoppingCartSyncer {
+                                private val debounceTimeMillis: Long = 1000) : ShoppingCartSyncer() {
 
 
-    private val compositeDisposable = CompositeDisposable()
     private val needsUpdate = PublishSubject.create<Unit>()
 
     override val valorizationNeeded: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { onNext(false) }
     override val needReLoggingNeed: BehaviorSubject<Boolean> = BehaviorSubject.create<Boolean>().apply { onNext(false) }
+
     override fun initialize() {
         compositeDisposable.clear()
 
@@ -82,10 +84,6 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 .subscribe({ needsUpdate.onNext(Unit) }, {
                     Timber.e(it)
                 })
-    }
-
-    override fun terminate() {
-        compositeDisposable.clear()
     }
 
     override fun notifyChange() {
@@ -115,6 +113,12 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                     }
                 }
     }
+
+    override fun work() {
+        initialize()
+    }
+
+
     /* *********************************************
      * Core business
      * *********************************************/

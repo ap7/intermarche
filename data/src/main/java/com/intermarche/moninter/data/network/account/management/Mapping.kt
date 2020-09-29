@@ -93,7 +93,8 @@ internal fun AccountRequest.toJson() = AccountJson(
                           emailItm?.let { AccountJson.OptinJson(OPTIN_EMAIL_ITM, it) },
                           smsItm?.let { AccountJson.OptinJson(OPTIN_SMS_ITM, it) },
                           emailPartner?.let { AccountJson.OptinJson(OPTIN_EMAIL_PARTNER, it) },
-                          smsPartner?.let { AccountJson.OptinJson(OPTIN_SMS_PARTNER, it) }
+                          smsPartner?.let { AccountJson.OptinJson(OPTIN_SMS_PARTNER, it) },
+                          smartConso?.let { AccountJson.OptinJson(OPTIN_SMART_CONSO, it) }
             )
         },
         optOuts = optouts?.run {
@@ -209,7 +210,8 @@ internal fun List<AccountJson.OptinJson>.toOptIns() = Account.Optins(email = fin
                                                                      emailItm = find { it.name == OPTIN_EMAIL_ITM }?.value,
                                                                      smsItm = find { it.name == OPTIN_SMS_ITM }?.value,
                                                                      emailPartner = find { it.name == OPTIN_EMAIL_PARTNER }?.value,
-                                                                     smsPartner = find { it.name == OPTIN_SMS_PARTNER }?.value)
+                                                                     smsPartner = find { it.name == OPTIN_SMS_PARTNER }?.value,
+                                                                     smartConso = find { it.name == OPTIN_SMART_CONSO }?.value)
 
 internal fun List<AccountJson.OptoutJson>.toOptouts() = Account.OptOuts(communications = find { it.name == OPTOUT_COMMUNICATIONS }?.value,
                                                                         navigation = find { it.name == OPTOUT_NAVIGATION }?.value,
@@ -227,6 +229,7 @@ const val OPTIN_SMS = "mobile"
 const val OPTIN_GROUPEMENT = "optIn2"
 const val OPTIN_SHARE = "partenaires"
 const val OPTIN_PHONE = "fixe"
+const val OPTIN_SMART_CONSO = "prefSES"
 
 const val OPTIN_EMAIL_ITM = "emailITM"
 const val OPTIN_SMS_ITM = "smsITM"

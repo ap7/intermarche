@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterViewModel" />
+	</data>
+
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
+		android:id="@+id/questionnaire_layout"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent">
+
+		<com.google.android.material.appbar.AppBarLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+			<include layout="@layout/toolbar" />
+		</com.google.android.material.appbar.AppBarLayout>
+
+		<ScrollView
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:background="@color/white"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+			<androidx.constraintlayout.widget.ConstraintLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content">
+
+				<TextView
+					android:id="@+id/text_orientation_title"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_margin="@dimen/value_16dp"
+					android:fontFamily="@font/opensans_bold"
+					android:text="@string/score_filter_orientation_title"
+					android:textColor="#434343"
+					android:textSize="13sp"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintTop_toTopOf="parent" />
+
+				<ImageView
+					android:id="@+id/image_orientation_horizontal"
+					android:layout_width="50dp"
+					android:layout_height="50dp"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:alpha="@{model.alphaHorizontal}"
+					android:background="@{model.backgroundHorizontal}"
+					android:onClick="@{() -> model.onClickHorizontal(context)}"
+					android:padding="@dimen/value_16dp"
+					android:src="@drawable/ic_filter_orientation_horizontal"
+					app:layout_constraintLeft_toLeftOf="@id/text_orientation_title"
+					app:layout_constraintTop_toBottomOf="@id/text_orientation_title" />
+
+				<ImageView
+					android:id="@+id/image_orientation_vertical"
+					android:layout_width="50dp"
+					android:layout_height="50dp"
+					android:layout_marginLeft="@dimen/value_8dp"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:alpha="@{model.alphaVertical}"
+					android:background="@{model.backgroundVertical}"
+					android:onClick="@{() -> model.onClickVertical(context)}"
+					android:padding="@dimen/value_12dp"
+					android:src="@drawable/ic_filter_orientation_vertical"
+					app:layout_constraintLeft_toRightOf="@id/image_orientation_horizontal"
+					app:layout_constraintTop_toBottomOf="@id/text_orientation_title" />
+
+				<TextView
+					android:id="@+id/text_filter_themes"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_margin="@dimen/value_16dp"
+					android:fontFamily="@font/opensans_bold"
+					android:text="@string/score_filter_themes_title"
+					android:textColor="#434343"
+					android:textSize="13sp"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/image_orientation_vertical" />
+
+
+				<com.intermarche.moninter.ui.widget.SmartConsoRadioGroup
+					android:id="@+id/container_themes"
+					addCheckListener="@{model.onRadioCheckListener()}"
+					resolveThemesRadioButtons="@{model.smartConsoPreferencesQuestionnaire}"
+					themesSelected="@{model.actualFilters.themesSelected}"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="@dimen/value_16dp"
+					android:layout_marginTop="@dimen/value_8dp"
+					android:layout_marginRight="@dimen/value_16dp"
+					android:orientation="vertical"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/text_filter_themes">
+
+					<com.intermarche.moninter.ui.widget.SmartConsoRadioButton
+						android:id="@+id/radio_all_themes"
+						android:layout_width="match_parent"
+						android:layout_height="50dp"
+						app:radioCheck="@{model.areAllThemesSelected}"
+						app:radioLabel="@string/score_filter_themes_all" />
+
+					<View
+						android:layout_width="match_parent"
+						android:layout_height="1dp"
+						android:layout_marginLeft="@dimen/value_64dp"
+						android:layout_marginTop="@dimen/value_8dp"
+						android:layout_marginRight="@dimen/value_64dp"
+						android:background="@color/grey_border" />
+				</com.intermarche.moninter.ui.widget.SmartConsoRadioGroup>
+
+				<TextView
+					android:id="@+id/text_filter_types"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_margin="@dimen/value_16dp"
+					android:fontFamily="@font/opensans_bold"
+					android:text="@string/score_filter_questions_title"
+					android:textColor="#434343"
+					android:textSize="13sp"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/container_themes" />
+
+				<com.intermarche.moninter.ui.widget.SmartConsoRadioGroup
+					android:id="@+id/container_types"
+					addCheckListener="@{model.onRadioCheckListener()}"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="@dimen/value_16dp"
+					android:layout_marginTop="@dimen/value_8dp"
+					android:layout_marginRight="@dimen/value_16dp"
+					android:orientation="vertical"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/text_filter_types">
+
+					<com.intermarche.moninter.ui.widget.SmartConsoRadioButton
+						android:id="@+id/radio_all_questions"
+						android:layout_width="match_parent"
+						android:layout_height="50dp"
+						app:radioCheck="@{model.areAllAnswersSelected}"
+						app:radioLabel="@string/score_filter_questions_all"
+						app:radioLogo="@drawable/ic_filter_questions_all" />
+
+					<com.intermarche.moninter.ui.widget.SmartConsoRadioButton
+						android:id="@+id/radio_answered_questions"
+						android:layout_width="match_parent"
+						android:layout_height="50dp"
+						app:layout_constraintLeft_toLeftOf="parent"
+						app:layout_constraintRight_toRightOf="parent"
+						app:layout_constraintTop_toBottomOf="@id/radio_all_questions"
+						app:radioCheck="@{model.areAnsweredSelected}"
+						app:radioLabel="@string/score_filter_questions_answered"
+						app:radioLogo="@drawable/ic_filter_questions_answered" />
+
+					<com.intermarche.moninter.ui.widget.SmartConsoRadioButton
+						android:id="@+id/radio_unanswered_questions"
+						android:layout_width="match_parent"
+						android:layout_height="50dp"
+						app:layout_constraintLeft_toLeftOf="parent"
+						app:layout_constraintRight_toRightOf="parent"
+						app:layout_constraintTop_toBottomOf="@id/radio_answered_questions"
+						app:radioCheck="@{model.areUnansweredSelected}"
+						app:radioLabel="@string/score_filter_questions_unanswered"
+						app:radioLogo="@drawable/ic_filter_questions_unanswered" />
+
+				</com.intermarche.moninter.ui.widget.SmartConsoRadioGroup>
+
+				<Button
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_margin="@dimen/value_16dp"
+					android:alpha="@{model.getAvailableQuestionsAlpha}"
+					android:fontFamily="@font/opensans_bold"
+					android:onClick="@{() -> model.onValidateClick()}"
+					android:text="@{model.availableQuestionsButton}"
+					android:textColor="@color/white"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/container_types" />
+
+			</androidx.constraintlayout.widget.ConstraintLayout>
+		</ScrollView>
+	</androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+</layout>

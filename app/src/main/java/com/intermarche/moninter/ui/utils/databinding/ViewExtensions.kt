@@ -16,6 +16,7 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.card.MaterialCardView
+import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.deepEnable
@@ -147,6 +148,54 @@ fun setMargin(view: View, margin: Int) {
 fun setStrokeWidth(view: MaterialCardView,width:Int){
     view.strokeWidth= view.context.convertDpToPixel(width)
 }
+
+@BindingAdapter("layoutMarginTop")
+fun setLayoutMarginTop(view: View, dimen: Float) {
+    val layoutParams = view.layoutParams as MarginLayoutParams
+    layoutParams.topMargin = dimen.toInt()
+    view.layoutParams = layoutParams
+}
+
+@BindingAdapter("layoutMarginBottom")
+fun setLayoutMarginBottom(view: View, dimen: Float) {
+    val layoutParams = view.layoutParams as MarginLayoutParams
+    layoutParams.bottomMargin = dimen.toInt()
+    view.layoutParams = layoutParams
+}
+
+@BindingAdapter("layoutMarginLeft")
+fun setLayoutMarginLeft(view: View, dimen: Float) {
+    val layoutParams = view.layoutParams as MarginLayoutParams
+    layoutParams.leftMargin = dimen.toInt()
+    view.layoutParams = layoutParams
+}
+
+@BindingAdapter("layoutMarginRight")
+fun setLayoutMarginRight(view: View, dimen: Float) {
+    val layoutParams = view.layoutParams as MarginLayoutParams
+    layoutParams.rightMargin = dimen.toInt()
+    view.layoutParams = layoutParams
+}
+
+@BindingAdapter("layoutCardWidth", "horizontalScrolling", requireAll = true)
+fun setCardLayoutWidth(view: View, width: Int, horizontalScrolling: Boolean) {
+    if (horizontalScrolling) {
+        val offset = view.context.resources.getDimension(R.dimen.value_64dp)
+        val layoutParams = view.layoutParams as MarginLayoutParams
+        layoutParams.width = width - offset.toInt()
+        view.layoutParams = layoutParams
+    }
+}
+@BindingAdapter("layoutCardHeight", "verticalScrolling", requireAll = true)
+fun setCardLayoutHeight(view: View, height: Int, verticalScrolling: Boolean) {
+    if (verticalScrolling) {
+        val offset = view.context.resources.getDimension(R.dimen.value_152dp)
+        val layoutParams = view.layoutParams as MarginLayoutParams
+        layoutParams.height = height - offset.toInt()
+        view.layoutParams = layoutParams
+    }
+}
+
 
 fun View.isFullyVisible(): Boolean {
     val rect = Rect()

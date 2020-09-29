@@ -92,4 +92,5 @@
     <dimen name="flash_sale_text_size_cell">9sp</dimen>
     <dimen name="flash_sale_text_size_product_details">12sp</dimen>
     <dimen name="innit_explanation_dialog_height">500dp</dimen>
+    <dimen name="smart_conso_card_radius">4dp</dimen>
 </resources>

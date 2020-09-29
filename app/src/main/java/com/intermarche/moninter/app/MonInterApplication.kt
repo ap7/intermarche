@@ -37,10 +37,12 @@ import com.intermarche.moninter.app.Vendors.FaceBook
 import com.intermarche.moninter.app.Vendors.Google
 import com.intermarche.moninter.app.Vendors.Lucky_cart
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
+import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.di.DaggerComponentInjector
+import com.intermarche.moninter.domain.StartAppWorker
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -313,17 +315,26 @@ class MonInterApplication : BuildTypeApplication() {
         var dynatraceEnvConfig: DynatraceEnvConfig? = null
         @Inject lateinit var adsFactory: AdsFactory
         @Inject lateinit var criteoSdkManager: CriteoSdkManager
+        @Inject lateinit var smartConsoRefreshStrategy: SmartConsoRefreshStrategy
         var adjustInitialized = false
+
+        private val startAppWorkers = mutableListOf<StartAppWorker>()
 
         init {
             injector.appComponent().inject(this)
-            productCategoryRefreshStrategy.refreshProductCategories()
+            startAppWorkers.apply {
+                add(productCategoryRefreshStrategy)
+                add(tagTasks)
+                add(cartSyncer)
+                add(smartConsoRefreshStrategy)
+                forEach {
+                    it.work()
+                }
+            }
             registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
             initDynatrace()
-            tagTasks.init()
             tagManager.initDataLayer()
-            cartSyncer.initialize()
-            if (isUsabillaEnabled()) {
+            if (LocalFeatureFlipping.isUsabillaEnabled()) {
                 Usabilla.initialize(this@MonInterApplication, BuildConfig.USABILLA_APP_ID, null, object : UsabillaReadyCallback {
                     override fun onUsabillaInitialized() {
                         Timber.i("Usabilla initialized")
@@ -388,9 +399,9 @@ class MonInterApplication : BuildTypeApplication() {
 
         fun tearDown() {
             unregisterReceiver(tokenReceiver)
-            tagTasks.tearDown()
-            productCategoryRefreshStrategy.tearDown()
-            cartSyncer.terminate()
+            startAppWorkers.forEach {
+                it.tearDown()
+            }
         }
     }
 

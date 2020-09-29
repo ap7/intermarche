@@ -24,7 +24,7 @@ interface OnlinePreferences {
     fun getLoyaltyStore(): Store?
     fun removeLoyaltyStore()
     fun containsLoyaltyStore(): Boolean
-    fun observeLoyaltyStore() : Observable<StoreStatus>
+    fun observeLoyaltyStore(): Observable<StoreStatus>
 
     fun isAnimationConsentAccepted(animationId: Int): Boolean
     fun saveConsentAnimation(animationId: Int, accepted: Boolean)
@@ -34,4 +34,13 @@ interface OnlinePreferences {
     fun saveStockChanged(productIds: List<String>)
     fun getStockChanged(): List<String>
     fun removeStockChanged()
+
+    fun isSmartConsoQuestionnaireOnBoardingShowed(): Boolean
+    fun onSmartConsoQuestionnaireOnBoardingShowed()
+
+    fun isSmartConsoConsetShowed(): Boolean
+    fun onSmartConsoConsetShowed()
+
+    fun clearSmartConsoPrefences ()
+
 }

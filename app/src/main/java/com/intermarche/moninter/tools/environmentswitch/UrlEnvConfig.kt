@@ -33,6 +33,7 @@ class UrlEnvConfig private constructor(
         val luckyCartBaseUrl: String,
         val luckyCartGameUrl: String,
         val paymentBaseUrl: String,
+        val smartConsoPrefrencesUrl: String,
         val appVersionBaseUrl: String
 ) {
 
@@ -117,7 +118,6 @@ class UrlEnvConfig private constructor(
                                     luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                                     luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                                     paymentEnv = "/payment/v1/payments/")
-
         val POSTPROD = wsConfig(baseUrl = "https://postprod-api-red.mousquetaires.com",
                                 newsletterEnv = "/gestiondecompte/v1/moncompte/",
                                 activationEnv = "/gestiondecompte/v1/moncompte/",
@@ -206,6 +206,7 @@ class UrlEnvConfig private constructor(
                                                                 luckyCartBaseUrl = luckyCartUrl,
                                                                 luckyCartGameUrl = luckyCartGameUrl,
                                                                 paymentBaseUrl = baseUrl + paymentEnv,
+                                                                smartConsoPrefrencesUrl = "$baseUrl/consommateur/v1/customers/",
                                                                 appVersionBaseUrl = baseUrl)
     }
 }

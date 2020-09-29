@@ -35,7 +35,8 @@
 
         <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:animateLayoutChanges="true">
+            android:animateLayoutChanges="true"
+            android:background="@color/white">
 
             <com.google.android.material.appbar.AppBarLayout android:id="@+id/app_bar_layout"
                 android:layout_width="match_parent"
@@ -113,7 +114,7 @@
                         android:layout_marginTop="?attr/actionBarSize"
                         android:animateLayoutChanges="true">
 
-                        <RelativeLayout android:id="@+id/expandedContainer"
+                        <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/expandedContainer"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent">
 
@@ -121,28 +122,34 @@
                                 style="@style/AppTheme.TextAppearance.userNameHome"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/home_hello_title" />
+                                android:text="@string/home_hello_title"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
 
                             <TextView android:id="@+id/txtLabelCommande"
                                 style="@style/AppTheme.TextAppearance.labelCommandeHome"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_below="@+id/txtUserName"
-                                android:text="@string/txt_label_commandes_home" />
+                                android:layout_marginTop="@dimen/value_8dp"
+                                android:text="@string/txt_label_commandes_home"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/txtUserName" />
 
                             <ImageView android:id="@+id/btnConfigureHome"
                                 android:layout_width="@dimen/value_24dp"
                                 android:layout_height="@dimen/value_24dp"
-                                android:layout_alignTop="@+id/txtUserName"
-                                android:layout_alignParentEnd="true"
+                                android:layout_marginTop="@dimen/value_8dp"
                                 android:layout_marginEnd="@dimen/value_8dp"
-                                android:src="@drawable/ic_settings_home" />
+                                android:src="@drawable/ic_settings_home"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
 
                             <androidx.cardview.widget.CardView style="@style/card_view_search_app_bar_home"
-                                android:layout_alignParentBottom="true"
-                                android:layout_marginBottom="@dimen/value_16dp"
+                                android:layout_marginTop="@dimen/value_8dp"
                                 app:cardCornerRadius="@dimen/value_8dp"
                                 app:cardElevation="@dimen/value_4dp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/txtLabelCommande"
                                 bind:visible="@{searchAvailable}">
 
                                 <RelativeLayout android:id="@+id/searchContainerExpanded"
@@ -179,7 +186,7 @@
 
                                 </RelativeLayout>
                             </androidx.cardview.widget.CardView>
-                        </RelativeLayout>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
                     </com.intermarche.moninter.ui.home.v2.customView.HeadCollapsing>
 
                 </com.google.android.material.appbar.CollapsingToolbarLayout>
@@ -189,13 +196,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipChildren="false"
+                app:behavior_overlapTop="32dp"
                 app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
 
 
                 <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@color/white"
                     android:clipChildren="false"
                     android:scrollbars="none"
                     app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -211,8 +217,6 @@
 
                             <include layout="@layout/home_store" />
                         </androidx.cardview.widget.CardView>
-
-
 
 
                         <!-- Pending order -->

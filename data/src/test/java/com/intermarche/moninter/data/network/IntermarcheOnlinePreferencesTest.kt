@@ -145,8 +145,8 @@ class IntermarcheOnlinePreferencesTest {
             memoryStorageMap[key] = value.toString()
         }
 
-        override fun getBoolean(key: String): Boolean {
-            return memoryStorageMap[key]?.toBoolean() ?: false
+        override fun getBoolean(key: String, default: Boolean): Boolean {
+            return memoryStorageMap[key]?.toBoolean() ?: default
         }
 
         override fun getLong(key: String): Long {
@@ -340,14 +340,15 @@ class IntermarcheOnlinePreferencesTest {
         assertThat(preferencesStorage.get("stock_changed")).isEqualTo(null)
 
     }
+
     @Test
-    fun should_save_list_of_stock_changed_when_add_to_stock_cahnged(){
+    fun should_save_list_of_stock_changed_when_add_to_stock_cahnged() {
         val preferencesStorage = MemoryPreferenceStorage()
-         val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
+        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
         //when
-        onlinePreferences.saveStockChanged(listOf("123123","123123","124124","125125"))
+        onlinePreferences.saveStockChanged(listOf("123123", "123123", "124124", "125125"))
         //Then
         Truth.assertThat(preferencesStorage.get("stock_changed")).isEqualTo("123123.124124.125125")
-        Truth.assertThat(onlinePreferences.getStockChanged()).isEqualTo(listOf("123123","124124","125125"))
+        Truth.assertThat(onlinePreferences.getStockChanged()).isEqualTo(listOf("123123", "124124", "125125"))
     }
 }

@@ -23,7 +23,7 @@ data class TagAnalyticsResponseJson(@SerializedName("screen") val screens: List<
                                     @SerializedName("purchase") val purchases: List<EventTag>?) {
 
     data class ScreenTAG(
-            @SerializedName("name") val name: String?,
+            @SerializedName("name") var name: String?,
             @SerializedName("technicalName") val technicalName: String,
             @SerializedName("value") val value: ValueJson
     ) : Serializable

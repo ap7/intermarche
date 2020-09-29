@@ -102,6 +102,7 @@ ext {
     appcompat_version = "1.0.2"
     adjust_version = "4.22.0"
     usabilla_version = "7.0.6"
+    viewpagerdotsindicator_version="4.1.2"
 }
 
 allprojects {

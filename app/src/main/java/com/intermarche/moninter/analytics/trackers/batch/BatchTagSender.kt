@@ -14,6 +14,7 @@ class BatchTagSender(private val locationSource: LocationSource, val isNotificat
     companion object {
         const val BATCH_PUSH_OPTIN = "is_optin_push"
         const val BATCH_ECOM_ATTRIBUTE_NAME = "magasin_ecommerce"
+        const val BATCH_SMART_CONSO_IN = "consentement_smartconso"
         fun saveAttribute(attributeId: String,
                           value: Any) {
 
@@ -42,6 +43,13 @@ class BatchTagSender(private val locationSource: LocationSource, val isNotificat
 
     fun sendUserPushOptin() {
         saveAttribute(BATCH_PUSH_OPTIN, isNotificationEnabled)
+    }
+
+    fun sendSmartConsoOptin(isOptin: Boolean?) {
+        isOptin?.let {
+            saveAttribute(BATCH_SMART_CONSO_IN, isOptin)
+        } ?: Batch.User.editor().removeAttribute(BATCH_SMART_CONSO_IN).save()
+
     }
 
 

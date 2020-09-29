@@ -1,0 +1,273 @@
+package com.intermarche.moninter.ui.account.management.smartconso.questionnaire
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
+import android.util.DisplayMetrics
+import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
+import androidx.databinding.ObservableInt
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.MutableLiveData
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.score.*
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterOrientation
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
+import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesQuestionEntryViewModel
+import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
+import timber.log.Timber
+
+class SmartConsoPreferencesQuestionnaireViewModelFactory(private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository, val userProfile: UserProfile, private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository) {
+    fun supply(screenSize: DisplayMetrics, smartConsoPreferences: SmartConsoPreferences? = null) = SmartConsoPreferencesQuestionnaireViewModel(smartConsoPreferencesRepository = smartConsoPreferencesRepository, questionnairePreferencesRepository = questionnairePreferencesRepository, screenSize = screenSize, userProfile = userProfile, smartConsoPreferences = smartConsoPreferences)
+}
+
+const val SCROLL_NO_DELAY = 0
+const val SCROLL_SMALL_DELAY = 500
+
+class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository, val userProfile: UserProfile, val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
+                                                  private val screenSize: DisplayMetrics, var smartConsoPreferences: SmartConsoPreferences?) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
+
+    val scrollToPositionAfterUserAction = MutableLiveData<Pair<Int, Int>>()
+
+    private var lastPositionViewed = 0
+
+    val refreshFilters = MutableLiveData<SmartConsoPreferencesQuestionnaireFilters>().apply {
+        value = SmartConsoPreferencesQuestionnaireFilters()
+    }
+
+    // Questions & Answers
+    var smartConsoPreferencesQuestionnaire: SmartConsoPreferencesQuestionnaire? = null
+    private val rawDisplayedQuestionsEntriesList = ArrayList<SmartConsoPreferencesQuestion>()
+    val displayedQuestionsEntriesList = ObservableArrayList<AutobindedViewModel>()
+    private val answersFilled = HashMap<Int, SmartConsoPreferencesAnsweredValue>()
+
+    // Milestone triggers
+    val questionnaireEndReached = MutableLiveData<Pair<Int, Int>>()
+    val questionnaireHalfQuestionsRemaining = MutableLiveData<Pair<Int, Int>>()
+    val questionnaireEndReachedQuestionsRemaining = MutableLiveData<Pair<Int, Int>>()
+
+    private val half = SmartConsoQuestionnaireMilestone.HALF
+    private val beta = SmartConsoQuestionnaireMilestone.BETA
+    private val finished = SmartConsoQuestionnaireMilestone.FINISHED
+    private val finishedMissing = SmartConsoQuestionnaireMilestone.FINISHED_MISSING
+
+
+    //region Databinding Utils
+    var horizontalScroll = ObservableBoolean(refreshFilters.value?.orientation ?: SmartConsoPreferencesFilterOrientation.HORIZONTAL == SmartConsoPreferencesFilterOrientation.HORIZONTAL)
+    val themePictoUrl = ObservableString("")
+    val themeTint = ObservableInt(0)
+    val themeBackground = ObservableField<Drawable?>()
+    //endregion
+
+    //region RecyclerView Helpers
+    fun getLayoutManager(context: Context): LinearLayoutManager {
+        return LinearLayoutManager(context, if (horizontalScroll.get()) LinearLayoutManager.HORIZONTAL else LinearLayoutManager.VERTICAL, false)
+    }
+    //endregion
+
+    //region Fetching data
+    @SuppressLint("CheckResult")
+    fun getQuestionnaireData() {
+        questionnairePreferencesRepository.getQuestionnaire().subscribe({
+            smartConsoPreferencesQuestionnaire = it
+            setQuestionsSelection()
+            transformQuestionsForAdapter(it.smartConsoPreferencesQuestions)
+            refreshColorTheme()
+        }, {
+            Timber.e(it.toString())
+        })
+    }
+
+    /**
+     * Prefill answers from questions already saved
+     */
+    private fun setQuestionsSelection() {
+        smartConsoPreferences?.let {
+            it.answers?.forEach { answersPrefs ->
+                smartConsoPreferencesQuestionnaire?.smartConsoPreferencesQuestions?.firstOrNull { item ->
+                    item.questionId == answersPrefs.questionId
+                }?.apply {
+                    answeredValue = answersPrefs.text ?: ""
+                    answers?.forEach { item ->
+                        item.selected = item.answerId in answersPrefs.answersChosen ?: emptyList()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun sortQuestionnairesQuestions(smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>): ArrayList<SmartConsoPreferencesQuestion> {
+        val listAnsweredQuestions = arrayListOf<SmartConsoPreferencesQuestion>().apply {
+            addAll(smartConsoPreferencesQuestions.filter { question ->
+                question.answeredValue.isNotEmpty() || question.answers?.any { answers -> answers.selected } ?: false
+            })
+        }
+        val listUnansweredQuestions = arrayListOf<SmartConsoPreferencesQuestion>().apply {
+            addAll(smartConsoPreferencesQuestions.filter { question ->
+                question.answeredValue.isEmpty() && question.answers?.none { answers -> answers.selected } ?: true
+            })
+        }
+
+        lastPositionViewed = if (listUnansweredQuestions.size > 0 && listAnsweredQuestions.size > 0) listAnsweredQuestions.size else 0
+        return arrayListOf<SmartConsoPreferencesQuestion>().apply {
+            addAll(listAnsweredQuestions)
+            addAll(listUnansweredQuestions)
+        }
+    }
+
+    private fun transformQuestionsForAdapter(smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>) {
+        smartConsoPreferencesQuestionnaire?.let {
+            rawDisplayedQuestionsEntriesList.clear()
+            rawDisplayedQuestionsEntriesList.addAll(sortQuestionnairesQuestions(smartConsoPreferencesQuestions))
+            displayedQuestionsEntriesList.clear()
+            displayedQuestionsEntriesList.addAll(rawDisplayedQuestionsEntriesList.map { question ->
+                SmartConsoPreferencesQuestionEntryViewModel(question, it, rawDisplayedQuestionsEntriesList.indexOf(question), rawDisplayedQuestionsEntriesList.size, screenSize, horizontalScroll.get(), ::onQuestionIgnored, ::onQuestionValidated)
+            })
+            scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_SMALL_DELAY)
+        }
+    }
+    //endregion
+
+    //region Answers handling
+    private fun onQuestionIgnored(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion) {
+        goToNextQuestionIfPossible(smartConsoPreferencesQuestion)
+    }
+
+    private fun onQuestionValidated(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion) {
+        sendAnswer(smartConsoPreferencesQuestion.toAnsweredValues())
+        goToNextQuestionIfPossible(smartConsoPreferencesQuestion)
+    }
+
+    @SuppressLint("CheckResult")
+    private fun sendAnswer(answer: SmartConsoPreferencesAnsweredValue) {
+        storeAnswer(answer)
+        val accountId = userProfile.getAuthProfile()?.accountId
+        if (accountId == null) {
+            Single.error(Throwable(NoAccountFound()))
+        } else {
+            smartConsoPreferencesRepository.sendSmartConsoPreferencesResponse(accountId, questionnaireId = smartConsoPreferencesQuestionnaire?.questionnaireId
+                    ?: 0, questionnaireAnsweredValue = listOf(answer))
+        }.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    smartConsoPreferences = it
+                    setQuestionsSelection()
+                    Timber.e(it.toString())
+                }, {
+                    Timber.e(it)
+                })
+    }
+
+    private fun storeAnswer(answer: SmartConsoPreferencesAnsweredValue) {
+        if (!answersFilled.containsKey(answer.questionId)) {
+            answersFilled[answer.questionId] = answer
+        }
+    }
+    //endregion
+
+    //region Navigation through questions and related UI Updates
+
+    /**
+     * We are called here when the SnapHelper detected a change in the recyclerview displayed position
+     *
+     * 1/ If the previous question was mandatory and NOT answered, we trigger a livedata to go back to this question
+     * 2/ Otherwise, we try to store an empty answer (question is ignored) and go to the next item
+     */
+    fun onNewQuestionDisplayed(position: Int) {
+        // Don't trigger code if not needed
+        if (position != lastPositionViewed) {
+            if ((position > lastPositionViewed) && rawDisplayedQuestionsEntriesList[lastPositionViewed].mandatory && !rawDisplayedQuestionsEntriesList[lastPositionViewed].isAnswered()) {
+                scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_NO_DELAY)
+            } else {
+                lastPositionViewed = position
+                refreshColorTheme()
+            }
+        }
+    }
+
+    private fun refreshColorTheme() {
+        smartConsoPreferencesQuestionnaire?.let { safeQuestionnaire ->
+            val question = rawDisplayedQuestionsEntriesList[lastPositionViewed]
+            safeQuestionnaire.getThemeFromQuestion(question.themeId)?.let {
+                themePictoUrl.set(it.picto ?: "")
+                themeTint.set(Color.parseColor(it.color))
+                themeBackground.set(ColorDrawable(Color.parseColor(it.color)))
+            }
+        }
+    }
+
+    private fun goToNextQuestionIfPossible(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion) {
+        getCurrentPositionFromQuestion(smartConsoPreferencesQuestion)?.let { position ->
+            when {
+                position + 1 < rawDisplayedQuestionsEntriesList.size -> {
+                    scrollToPositionAfterUserAction.value = Pair(position + 1, SCROLL_NO_DELAY)
+                }
+                hasQuestionsRemaining() && !finishedMissing.seen -> {
+                    finishedMissing.seen = true
+                    questionnaireEndReachedQuestionsRemaining.value = Pair(questionsAnswered(), smartConsoPreferencesQuestionnaire?.smartConsoPreferencesQuestions?.size
+                            ?: 1)
+                }
+
+            }
+        }
+        hasReachedHalf()
+        if (!hasQuestionsRemaining() && !finished.seen) {
+            finished.seen = true
+            questionnaireEndReached.value = Pair(questionsAnswered(), smartConsoPreferencesQuestionnaire?.smartConsoPreferencesQuestions?.size
+                    ?: 1)
+        }
+    }
+
+    private fun hasReachedHalf() {
+        if (!half.seen && rawDisplayedQuestionsEntriesList.count { it.isAnswered() } > (rawDisplayedQuestionsEntriesList.size / 2)) {
+            half.seen = true
+            questionnaireHalfQuestionsRemaining.value = Pair(questionsAnswered(), smartConsoPreferencesQuestionnaire?.smartConsoPreferencesQuestions?.size
+                    ?: 1)
+        }
+    }
+
+    private fun hasQuestionsRemaining() = rawDisplayedQuestionsEntriesList.any { !it.isAnswered() }
+
+    private fun questionsAnswered() = smartConsoPreferencesQuestionnaire?.smartConsoPreferencesQuestions?.count { it.isAnswered() }
+            ?: 0
+
+    private fun getCurrentPositionFromQuestion(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion): Int? {
+        return rawDisplayedQuestionsEntriesList.indexOf(rawDisplayedQuestionsEntriesList.firstOrNull { it.questionId == smartConsoPreferencesQuestion.questionId })
+    }
+    //endregion
+
+    //region Filters Related
+    fun updateFilters(newFilters: SmartConsoPreferencesQuestionnaireFilters) {
+        horizontalScroll.set(newFilters.orientation == SmartConsoPreferencesFilterOrientation.HORIZONTAL)
+        smartConsoPreferencesQuestionnaire?.getAvailableQuestions(newFilters)?.let {
+            transformQuestionsForAdapter(sortQuestionnairesQuestions(it))
+        }
+        refreshFilters.value = newFilters
+        refreshColorTheme()
+        scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_SMALL_DELAY)
+    }
+
+    // We need to inform each of our adapter items the main scroll orientation of the Recyclerview so that they can properly compute their margins
+    fun switchScrollMode() {
+        displayedQuestionsEntriesList.forEach {
+            if (it is SmartConsoPreferencesQuestionEntryViewModel) {
+                it.horizontalScroll = horizontalScroll.get()
+            }
+        }
+    }
+    //endregion
+
+}

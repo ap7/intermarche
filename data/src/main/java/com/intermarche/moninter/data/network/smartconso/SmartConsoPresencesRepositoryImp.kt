@@ -1,0 +1,113 @@
+package com.intermarche.moninter.data.network.smartconso
+
+import android.annotation.SuppressLint
+import com.intermarche.moninter.data.network.BadRequestException
+import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredEvent
+import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredJson
+import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredValueJson
+import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
+import com.intermarche.moninter.data.network.account.score.toDomaine
+import com.intermarche.moninter.data.network.account.score.toEntityDb
+import com.intermarche.moninter.data.network.account.score.toJson
+import com.intermarche.moninter.data.network.account.score.toQuestionnaireAnsweredValue
+import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.tools.log.ExceptionReporter
+import io.reactivex.Completable
+import io.reactivex.Observable
+import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
+import timber.log.Timber
+
+class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: SmartConsoPreferencesApi, private val questionnaireDao: SmartConsoPreferencesQuestionnaireDao, val exceptionReporter: ExceptionReporter) : SmartConsoPreferencesRepository {
+
+    override fun getSmartConsoPreferencesResponse(accountId: String, questionnaireId: Int): Single<SmartConsoPreferences> {
+        return smartConsoPrefrencesApi.getSmartConsoPreferences(accountId, questionnaireId)
+                .map {
+                    it.responses?.map { it.toEntityDb(accountId = accountId, synced = true) }
+                            ?: emptyList()
+                }.flatMapCompletable {
+                    val arrayItem = Array<SmartConsoPreferencesQuestionnaireAnsweredEvent>(it.size) { index -> it[index] }
+                    questionnaireDao.insertAnswers(*arrayItem)
+                }.toSingleDefault(true)
+                .flatMap {
+                    questionnaireDao.getAllAnswers(accountId)
+                            .map {
+                                SmartConsoPreferences(questionnaireId, answers = it.map { it.toDomaine() })
+                            }
+                }.onErrorResumeNext {
+                    Timber.e(it.toString())
+                    questionnaireDao.getAllAnswers(accountId)
+                            .map {
+                                SmartConsoPreferences(questionnaireId, answers = it.map { it.toDomaine() })
+                            }
+                }
+
+    }
+
+
+    override fun sendSmartConsoPreferencesResponse(accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>): Single<SmartConsoPreferences> {
+        return questionnaireDao.getAllAnswers(accountId, synced = false).flatMap { localAnsewers ->
+            if (questionnaireAnsweredValue.isNotEmpty()) {
+                val answers: MutableList<SmartConsoPreferencesQuestionnaireAnsweredValueJson> = mutableListOf()
+                answers.addAll(questionnaireAnsweredValue.map { it.toJson() })
+                answers.addAll(localAnsewers.filterNot { it.questionId in questionnaireAnsweredValue.map { it.questionId } }.filter { !it.synced }.map { it.toJson() })
+                Single.just(answers)
+            } else {
+                Single.just(localAnsewers.map { it.toJson() })
+            }
+
+        }.flatMap { list ->
+            return@flatMap if (list.isEmpty()) Single.error(Throwable("EMPTY List"))
+            else smartConsoPrefrencesApi.sendSmartConsoPreferences(accountId, SmartConsoPreferencesQuestionnaireAnsweredJson(questionnaireId, list))
+                    .map { it.toDomaine() }
+        }
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .doOnError {
+                    if (it is BadRequestException) exceptionReporter.reportError("error 400 smartconso questionnaire")
+                    insetAnswersInDb(false, questionnaireAnsweredValue, accountId)
+                }
+                .doAfterSuccess {
+                    insetAnswersInDb(true, it.answers ?: emptyList(), accountId)
+
+                }
+
+
+    }
+
+    @SuppressLint("CheckResult")
+    fun insetAnswersInDb(synced: Boolean, items: List<SmartConsoPreferencesAnsweredValue>, accountId: String) {
+
+        val arrayItem = Array<SmartConsoPreferencesQuestionnaireAnsweredEvent>(items.size) { index -> items[index].toEntityDb(accountId, synced = synced) }
+        questionnaireDao.insertAnswers(*arrayItem)
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({
+                    Timber.d("event questionnaire insert")
+                }, {
+                    Timber.e(it.toString())
+                })
+    }
+
+
+    override fun deletePreferences(accountId: String, questionnaireId: Int): Completable {
+        return smartConsoPrefrencesApi.deletSmartConsoPreferences(accountId, questionnaireId).doOnComplete {
+            questionnaireDao.deleteAllAnswers(accountId)
+            Single.fromCallable {
+                questionnaireDao.deleteAllAnswers(accountId)
+            }.subscribeOn(Schedulers.io())
+                    .observeOn(AndroidSchedulers.mainThread()).subscribe({
+                        Timber.d("deleted row $it")
+
+                    }, {
+                        Timber.e(it.toString())
+
+                    })
+
+        }
+    }
+
+}

@@ -32,6 +32,12 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCo
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsMainFragment
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
+import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
+import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
+import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
+import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingFragment
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
+import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.InterMarcheOrderListFragment
@@ -140,6 +146,9 @@ interface AppComponent {
     fun inject(activity: OrderDetailActivity)
     fun inject(activity: AccountEditShippingAddressActivity)
     fun inject(activity: AccountEditBillingAddressActivity)
+    fun inject(activity: SmartConsoPrefencesRecapActivity)
+    fun inject(activity: SmartConsoPreferencesQuestionnaireActivity)
+    fun inject(activity: SmartConsoQuestionsFilterActivity)
     fun inject(activity: NotificationsActivity)
     fun inject(activity: ShopActivity)
     fun inject(activity: ShopCategoryFragment)
@@ -209,4 +218,7 @@ interface AppComponent {
     fun inject(queueActivity: QueueActivity)
     fun inject(scoreInnitExplanationDialogFragment: ScoreInnitExplanationDialogFragment)
     fun inject(paymentValidationActivity: PaymentValidationActivity)
+    fun inject(smartConsoOptinActivity: SmartConsoOptinActivity)
+    fun inject(smartConsoOnBoardingActivity: SmartConsoOnBoardingActivity)
+    fun inject(smartConsoOnBoardingFragment: SmartConsoOnBoardingFragment)
 }

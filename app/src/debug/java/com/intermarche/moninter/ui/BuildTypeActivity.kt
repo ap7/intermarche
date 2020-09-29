@@ -126,6 +126,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             }
             this.isVisible = BuildConfig.BUILD_TYPE != "rc"
         }
+
         val batchDebuggerButton = debugNavigationView.menu.findItem(R.id.batch_debugger_button)
         batchDebuggerButton.apply {
             setOnMenuItemClickListener {

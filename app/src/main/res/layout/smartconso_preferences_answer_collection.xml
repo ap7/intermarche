@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.management.smartconso.answers.SmartConsoAnswerListEntryViewHolder" />
+	</data>
+
+	<androidx.cardview.widget.CardView
+		android:layout_width="match_parent"
+		android:layout_height="86dp"
+		app:cardElevation="0dp"
+		android:layout_margin="@dimen/value_8dp"
+		android:onClick="@{() -> model.onClick(rootView)}">
+
+		<LinearLayout
+			android:id="@+id/root_view"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:background="@{model.getBackground(context)}"
+			android:gravity="center_horizontal"
+			android:orientation="vertical">
+
+			<ImageView
+				android:id="@+id/pictoTile"
+				backgroundUrl="@{model.urlPicto}"
+				visible="@{model.urlPicto != null}"
+				android:layout_width="50dp"
+				android:layout_height="50dp"
+				tools:src="@drawable/ic_score" />
+
+			<TextView
+				android:id="@+id/textTile"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:layout_marginLeft="@dimen/value_8dp"
+				android:layout_marginRight="@dimen/value_8dp"
+				android:gravity="center"
+				android:text="@{model.label}"
+				tools:text="Test" />
+
+		</LinearLayout>
+	</androidx.cardview.widget.CardView>
+</layout>
+
+
+

@@ -58,6 +58,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
                                  .toCompletable())
     }
 
+
     private fun wrapUpdateError(throwable: Throwable): Completable {
         if (throwable is ApiException) {
             throwable.errorBody?.let { errorBody ->

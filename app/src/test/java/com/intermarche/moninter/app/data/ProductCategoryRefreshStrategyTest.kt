@@ -51,7 +51,7 @@ class ProductCategoryRefreshStrategyTest {
                 .willReturn(Completable.complete(), Completable.error(Exception()), Completable.complete())
 
         // When
-        ProductCategoryRefreshStrategy(repository, storesManager).refreshProductCategories()
+        ProductCategoryRefreshStrategy(repository, storesManager).work()
 
         // Then
         then(repository).should(times(4)).refresh(any(), any())
@@ -72,7 +72,7 @@ class ProductCategoryRefreshStrategyTest {
                 )
 
         // When
-        ProductCategoryRefreshStrategy(repository, storesManager).refreshProductCategories()
+        ProductCategoryRefreshStrategy(repository, storesManager).work()
 
         // Then
         then(repository).should(once()).refresh(any(), any())
@@ -94,7 +94,7 @@ class ProductCategoryRefreshStrategyTest {
                 )
 
         // When
-        ProductCategoryRefreshStrategy(repository, storesManager).refreshProductCategories()
+        ProductCategoryRefreshStrategy(repository, storesManager).work()
 
         // Then
         assertThat(calls.get()).isEqualTo(4)
@@ -118,7 +118,7 @@ class ProductCategoryRefreshStrategyTest {
                 )
 
         // When
-        ProductCategoryRefreshStrategy(repository, storesManager).refreshProductCategories()
+        ProductCategoryRefreshStrategy(repository, storesManager).work()
 
         // Then
         assertThat(calls.get()).isEqualTo(2)

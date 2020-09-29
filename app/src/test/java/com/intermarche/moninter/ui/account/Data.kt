@@ -37,21 +37,21 @@ object Data {
 
 
     val store = Store("storeId",
-                      "tradeNameLabel",
-                      "modelLabel",
-                      Contact("tel", "mail", "fax", "mobile"),
-                      Address("address", null,
-                              LatLon(0.0, 0.0),
-                              "postCode",
-                              "townLabel",
-                              "region"),
-                      listOf(Service("serviceCode", "serviceName")),
-                      emptyList(),
-                      emptyList(),
-                      null,
-                      1,
-                      isPrivate = false,
-                      isEcommerceOnly = false)
+            "tradeNameLabel",
+            "modelLabel",
+            Contact("tel", "mail", "fax", "mobile"),
+            Address("address", null,
+                    LatLon(0.0, 0.0),
+                    "postCode",
+                    "townLabel",
+                    "region"),
+            listOf(Service("serviceCode", "serviceName")),
+            emptyList(),
+            emptyList(),
+            null,
+            1,
+            isPrivate = false,
+            isEcommerceOnly = false)
 
     private val country = Account.Country(Country.FRANCE_CODE, "France Métropolitaine et Corse")
     private val gender = Account.Gender(0, "gender")
@@ -67,7 +67,7 @@ object Data {
             phone = "0100000000",
             cellPhone = "0600000000",
             address = BillingAddress("Address", "zipcode", "city", country, null, null, null),
-            optins = Account.Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false),
+            optins = Account.Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, smartConso = false),
             corporation = Account.Corporation("companyName", "siren"),
             storeId = "storeId",
             isLoyaltyPending = false,

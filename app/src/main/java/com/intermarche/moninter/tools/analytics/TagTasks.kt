@@ -1,6 +1,7 @@
 package com.intermarche.moninter.tools.analytics
 
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.StartAppWorker
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -12,15 +13,10 @@ import timber.log.Timber
 /**
  * A set of tasks that will send tags upon certain events
  */
-class TagTasks(private val storesManager: UserStoresManager, private val tagManager: TagManager) {
+class TagTasks(private val storesManager: UserStoresManager, private val tagManager: TagManager) : StartAppWorker() {
 
-    private val compositeDisposable = CompositeDisposable()
 
-    /* *********************************************
-     * Lifecycle
-     * *********************************************/
-
-    fun init() {
+    override fun work() {
         compositeDisposable += storesManager.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.computation())
@@ -32,9 +28,10 @@ class TagTasks(private val storesManager: UserStoresManager, private val tagMana
                 })
     }
 
-    fun tearDown() {
+
+    override fun tearDown() {
         tagManager.sendTerminate()
-        compositeDisposable.clear()
+        super.tearDown()
     }
 
 }

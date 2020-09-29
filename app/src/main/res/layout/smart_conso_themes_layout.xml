@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingViewModel" />
+	</data>
+
+	<androidx.cardview.widget.CardView style="@style/AppTheme.smartconso.card">
+
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+
+			<TextView
+				android:id="@+id/title"
+				style="@style/title_onboarding_smart_conso"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:text="@string/smart_conso_theme"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+			<LinearLayout
+				android:id="@+id/themes_images"
+				autobind="@{model.themesImages}"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:minHeight="100dp"
+				android:clipChildren="false"
+				android:clipToPadding="false"
+				android:gravity="center"
+				android:orientation="horizontal"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/title">
+
+			</LinearLayout>
+
+			<ScrollView
+				android:id="@+id/themes"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:fillViewport="true"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/themes_images">
+
+				<LinearLayout
+					autobind="@{model.themesTexts}"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"></LinearLayout>
+			</ScrollView>
+
+			<com.intermarche.moninter.ui.widget.LoadingButton
+				android:id="@+id/next"
+				style="@style/AppTheme.Button"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:layout_marginBottom="@dimen/value_8dp"
+				android:minWidth="@dimen/value_120dp"
+				android:onClick="@{()->model.onSkip()}"
+				android:text="@string/c_est_parti"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@+id/themes"
+				app:layout_constraintVertical_bias="1" />
+
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+	</androidx.cardview.widget.CardView>
+
+</layout>

@@ -8,7 +8,7 @@ interface PreferencesStorage {
     fun save(key: String, value: String)
     fun save(key: String, value: Long)
     fun save (key: String,value: Boolean)
-    fun getBoolean(key: String):Boolean
+    fun getBoolean(key: String,default:Boolean=false):Boolean
     fun remove(key: String)
     fun getSet(key: String): Set<String>
     fun addToSet(key: String, value: String)

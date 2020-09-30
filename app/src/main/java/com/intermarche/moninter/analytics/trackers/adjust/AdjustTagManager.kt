@@ -2,6 +2,7 @@ package com.intermarche.moninter.analytics.trackers.adjust
 
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustEvent
+import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 
@@ -34,43 +35,48 @@ class AdjustTagManager(val onlinePreferences: OnlinePreferences, val isDebugMode
         private const val ADJUST_ORDER_RECAP_MKP_EVENT_RELEASE = "ai29er"
     }
 
+    fun getDebugger() = tagDebug
+
+    private val tagDebug = object :  TagDebug<Pair<String, List<String>>>(){
+        override val debugger = "ADJUST"
+        override fun Pair<String, List<String>>.format(): Pair<String, List<String>> = this
+
+    }
+
     var adjustProspectusTagAlreadySent = false
 
     fun orderRecap(amount: Double, orderId: String) {
         val orderRecapEvent = AdjustEvent(if (isDebugMode) ADJUST_ORDER_RECAP_EVENT_DEBUG else ADJUST_ORDER_RECAP_EVENT_RELEASE)
         Adjust.trackEvent(orderRecapEvent)
 
-        val revenueEvent = AdjustEvent(if (isDebugMode) ADJUST_REVENUE_EVENT_DEBUG else ADJUST_REVENUE_EVENT_RELEASE)
+        val eventToken = if (isDebugMode) ADJUST_REVENUE_EVENT_DEBUG else ADJUST_REVENUE_EVENT_RELEASE
+        val revenueEvent = AdjustEvent(eventToken)
         revenueEvent.setRevenue(amount, "EUR")
         revenueEvent.setOrderId(orderId)
         trackEvent(revenueEvent)
+        tagDebug.addTag("REVENUE_EVENT" to listOf("Event token: $eventToken", "Amount: $amount EUR", "Order Id: $orderId"))
 
     }
 
     fun signUpSuccess() {
-        val event = AdjustEvent(if (isDebugMode) ADJUST_SIGN_UP_EVENT_DEBUG else ADJUST_SIGN_UP_EVENT_RELEASE)
-        trackEvent(event)
+        trackEvent("Sign up", if (isDebugMode) ADJUST_SIGN_UP_EVENT_DEBUG else ADJUST_SIGN_UP_EVENT_RELEASE)
 
     }
 
     fun signInSuccess() {
-        val event = AdjustEvent(if (isDebugMode) ADJUST_SIGN_IN_EVENT_DEBUG else ADJUST_SIGN_IN_EVENT_RELEASE)
-        trackEvent(event)
+        trackEvent("Sign in", if (isDebugMode) ADJUST_SIGN_IN_EVENT_DEBUG else ADJUST_SIGN_IN_EVENT_RELEASE)
     }
 
     fun addToCart() {
-        val event = AdjustEvent(if (isDebugMode) ADJUST_ADD_TO_CART_EVENT_DEBUG else ADJUST_ADD_TO_CART_EVENT_RELEASE)
-        trackEvent(event)
+        trackEvent("Add to cart", if (isDebugMode) ADJUST_ADD_TO_CART_EVENT_DEBUG else ADJUST_ADD_TO_CART_EVENT_RELEASE)
     }
 
     fun addToMKPCart() {
-        val event = AdjustEvent(if (isDebugMode) ADJUST_ADD_TO_MKP_CART_EVENT_DEBUG else ADJUST_ADD_TO_MKP_CART_EVENT_RELEASE)
-        trackEvent(event)
+        trackEvent("Add to MKP cart", if (isDebugMode) ADJUST_ADD_TO_MKP_CART_EVENT_DEBUG else ADJUST_ADD_TO_MKP_CART_EVENT_RELEASE)
     }
 
     fun onMKPRecap() {
-        val event = AdjustEvent(if (isDebugMode) ADJUST_ORDER_RECAP_MKP_EVENT_DEBUG else ADJUST_ORDER_RECAP_MKP_EVENT_RELEASE)
-        trackEvent(event)
+        trackEvent("MKP Recap", if (isDebugMode) ADJUST_ORDER_RECAP_MKP_EVENT_DEBUG else ADJUST_ORDER_RECAP_MKP_EVENT_RELEASE)
     }
 
     fun adjustProspectusTag() {
@@ -78,23 +84,19 @@ class AdjustTagManager(val onlinePreferences: OnlinePreferences, val isDebugMode
             return
         }
         adjustProspectusTagAlreadySent = true
-        val event = AdjustEvent(if (isDebugMode) ADJUST_PROSPECTUS_EVENT_DEBUG else ADJUST_PROSPECTUS_EVENT_RELEASE)
-        trackEvent(event)
+        trackEvent("Prospectus", if (isDebugMode) ADJUST_PROSPECTUS_EVENT_DEBUG else ADJUST_PROSPECTUS_EVENT_RELEASE)
     }
 
     fun adjustFidCreationTag() {
-        val event = AdjustEvent(if (isDebugMode) ADJUST_FID_CREATION_EVENT_DEBUG else ADJUST_FID_CREATION_EVENT_RELEASE)
-        trackEvent(event)
+        trackEvent("Fid creation", if (isDebugMode) ADJUST_FID_CREATION_EVENT_DEBUG else ADJUST_FID_CREATION_EVENT_RELEASE)
     }
 
     fun adjustFidLinkingTag() {
-        val event = AdjustEvent(if (isDebugMode) ADJUST_FID_LINKING_EVENT_DEBUG else ADJUST_FID_LINKING_EVENT_RELEASE)
-        trackEvent(event)
+        trackEvent("Fid linking", if (isDebugMode) ADJUST_FID_LINKING_EVENT_DEBUG else ADJUST_FID_LINKING_EVENT_RELEASE)
     }
 
     fun adjustFirstOrderTag() {
-        val event = AdjustEvent(if (isDebugMode) ADJUST_FIRST_ORDER_EVENT_DEBUG else ADJUST_FIRST_ORDER_EVENT_RELEASE)
-        trackEvent(event)
+        trackEvent("First order", if (isDebugMode) ADJUST_FIRST_ORDER_EVENT_DEBUG else ADJUST_FIRST_ORDER_EVENT_RELEASE)
     }
 
     init {
@@ -106,6 +108,11 @@ class AdjustTagManager(val onlinePreferences: OnlinePreferences, val isDebugMode
                 queueEvents.clear()
             }
         }
+    }
+
+    private fun trackEvent(eventName: String, eventToken: String) {
+        tagDebug.addTag(eventName to listOf("Event Token: $eventToken"))
+        trackEvent(AdjustEvent(eventToken))
     }
 
     private fun trackEvent(event: AdjustEvent) {

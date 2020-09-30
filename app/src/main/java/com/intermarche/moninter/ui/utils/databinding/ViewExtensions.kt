@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.utils.databinding
 
+import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
@@ -10,6 +11,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.cardview.widget.CardView
 import androidx.core.content.res.ResourcesCompat
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
@@ -45,12 +47,17 @@ fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?) {
     }
 }
 
-@BindingAdapter("backgroundColorRes", "backgroundRes", requireAll = false)
-fun setBackgroundColor(view: View, @ColorRes color: Int?, @DrawableRes drawableRes: Int?) {
+@BindingAdapter("backgroundColorRes", "backgroundRes", "backgroundColorCode", requireAll = false)
+fun setBackgroundColor(view: View, @ColorRes color: Int?, @DrawableRes drawableRes: Int?, colorCode: String?) {
     when {
-        color == null && drawableRes == null -> view.background = null
+        color == null && drawableRes == null && colorCode == null -> view.background = null
         drawableRes != null -> view.setBackgroundResource(drawableRes)
         color != null -> view.setBackgroundColor(ResourcesCompat.getColor(view.resources, color, null))
+        colorCode != null -> if (view is CardView) {
+            view.setCardBackgroundColor(Color.parseColor(colorCode))
+        } else {
+            view.setBackgroundColor(Color.parseColor(colorCode))
+        }
     }
 }
 

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.analytics.trackers.batch
 
 import com.batch.android.Batch
+import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.domain.OnlinePreferences
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -21,12 +22,24 @@ class BatchTagManager(private val sender: BatchTagSender, private val onlinePref
                            })
     }
 
+
+    private val batchDebug = object : TagDebug<Pair<String, String>>() {
+        override val debugger: String = "BATCH"
+        override fun Pair<String, String>.format(): Pair<String, List<String>> = first to listOf(second)
+    }
+
+    fun getDebugger() = batchDebug
+
     fun appLaunch() {
         sender.sendUserPushOptin()
     }
 
 
-    private fun otherPageView(pageName: String) = sender.logEvent(id = "visited_page", tagLabel = pageName)
+    private fun otherPageView(pageName: String) {
+        val id = "visited_page"
+        batchDebug.addTag(id to pageName)
+        return sender.logEvent(id = id , tagLabel = pageName)
+    }
 
     /* *********************************************
      * Shopping

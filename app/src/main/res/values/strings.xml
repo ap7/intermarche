@@ -1647,6 +1647,7 @@
     <string name="drawer_reset_all_button_text">Reset all features</string>
     <string name="drawer_reset_highlight_button_text">Reset highlights</string>
     <string name="drawer_batch_debugger">Batch debugger</string>
+    <string name="drawer_analytics_button_text">Analytics</string>
 
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
@@ -1818,6 +1819,10 @@
     <string name="payment_validation_error_retry">Une erreur est survenue, veuillez réessayer</string>
     <string name="payment_validation_error_drop">Une erreur est survenue</string>
     <string name="usabilla_button_title">Votre avis ?</string>
+    <string name="analytics_debug_title">Analytics</string>
+    <string name="tag_detail_empty">TAG VIDE</string>
+
+
     <string name="beta">Beta</string>
     <string name="smart_conso_beta_text_1">Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius</string>
     <string name="smart_conso_beta_text_2">Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius</string>
@@ -1836,4 +1841,5 @@
 	<string name="recap_smart_conso_cgu">Données personnelles</string>
 	<string name="recap_smart_conso_delet_preferences">Effacer mes réponses</string>
     <string name="consentements">Consentements</string>
+
 </resources>

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.analytics.trackers.dynatrace
 
+import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionName.CHECKOUT
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionName.CHECKOUT_PAYMENT
@@ -13,44 +14,168 @@ import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionName
 class DynatraceTagManager(private val sender: DynatraceActionSender) {
 
 
-    fun launchCheckout() = sender.enterAction(CHECKOUT.actionName)
-    fun finishCheckout() = sender.leaveAction(CHECKOUT.actionName)
-    fun cancelCheckout(errorType: String, e: Throwable) = sender.cancelActionWithError(CHECKOUT.actionName, errorType, e)
-    fun abortCheckout() = sender.abortAction(CHECKOUT.actionName)
+    private val tagDebug = object : TagDebug<Pair<String, String>>() {
+        override val debugger = "DYNATRACE"
 
-    fun launchCheckoutTimeSlot() = sender.enterAction(CHECKOUT_TIME_SLOT.actionName)
-    fun finishCheckoutTimeSlot() = sender.leaveAction(CHECKOUT_TIME_SLOT.actionName)
-    fun cancelCheckoutTimeSlot() = sender.abortAction(CHECKOUT_TIME_SLOT.actionName)
-    fun cancelCheckoutTimeSlot(errorType: String, e: Throwable) = sender.cancelActionWithError(CHECKOUT_TIME_SLOT.actionName, errorType, e)
+        override fun Pair<String, String>.format(): Pair<String, List<String>> = first to listOf(second)
+    }
 
-    fun launchCheckoutRecap() = sender.enterAction(CHECKOUT_RECAP.actionName)
-    fun finishCheckoutRecap() = sender.leaveAction(CHECKOUT_RECAP.actionName)
-    fun cancelCheckoutRecap() = sender.abortAction(CHECKOUT_RECAP.actionName)
+    companion object {
+        const val ACTION_ENTER = "ENTER"
+        const val ACTION_LEAVE = "LEAVE"
+        const val ACTION_ABORT = "ABORT"
+        const val ACTION_CANCEL = "CANCEL"
+        const val ACTION_ERROR = "ERROR"
+    }
 
-    fun launchCheckoutPayment() = sender.enterAction(CHECKOUT_PAYMENT.actionName)
-    fun finishCheckoutPayment() = sender.leaveAction(CHECKOUT_PAYMENT.actionName)
-    fun cancelCheckoutPayment() = sender.abortAction(CHECKOUT_PAYMENT.actionName)
+    fun getDebugger() = tagDebug
 
-    fun launchCheckoutPaymentCB() = sender.enterAction(CHECKOUT_PAYMENT_CB.actionName)
-    fun finishCheckoutPaymentCB() = sender.leaveAction(CHECKOUT_PAYMENT_CB.actionName)
-    fun errorCheckoutPaymentCB(errorType: DynatraceErrorName) = sender.cancelActionWithError(CHECKOUT_PAYMENT_CB.actionName, errorType.errorName)
+    fun launchCheckout() {
+        tagDebug.addTag(ACTION_ENTER to CHECKOUT.actionName)
+        return sender.enterAction(CHECKOUT.actionName)
+    }
 
-    fun launchOrderRecap() = sender.enterAction(ORDER_RECAP.actionName)
-    fun finishOrderRecap() = sender.leaveAction(ORDER_RECAP.actionName)
+    fun finishCheckout() {
+        tagDebug.addTag(ACTION_LEAVE to CHECKOUT.actionName)
+        return sender.leaveAction(CHECKOUT.actionName)
+    }
 
-    fun launchDisplayProductsBySearch() = sender.enterAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
-    fun finishDisplayProductsBySearch() = sender.leaveAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
-    fun cancelDisplayProductsBySearch(throwable: Throwable?) = throwable?.let { sender.cancelActionWithError(DISPLAY_PRODUCTS_BY_SEARCH.actionName, it.toString(), it) }
-            ?: sender.abortAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
+    fun cancelCheckout(errorType: String, e: Throwable) {
+        tagDebug.addTag(ACTION_CANCEL to CHECKOUT.actionName)
+        return sender.cancelActionWithError(CHECKOUT.actionName, errorType, e)
+    }
 
-    fun reportErrorDisplayProductsBySearch(tagError: TagError) = sender.reportError(DISPLAY_PRODUCTS_BY_SEARCH.actionName, tagError.name)
+    fun abortCheckout() {
+        tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
+        return sender.abortAction(CHECKOUT.actionName)
+    }
 
-    fun launchDisplayProductsByCategory() = sender.enterAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
-    fun finishDisplayProductsByCategory() = sender.leaveAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
-    fun cancelDisplayProductsByCategory(throwable: Throwable?) = throwable?.let { sender.cancelActionWithError(DISPLAY_PRODUCTS_BY_CATEGORY.actionName, it.toString(), it) }
-            ?: sender.abortAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
+    fun launchCheckoutTimeSlot() {
+        tagDebug.addTag(ACTION_ENTER to CHECKOUT.actionName)
+        return sender.enterAction(CHECKOUT_TIME_SLOT.actionName)
+    }
 
-    fun reportErrorDisplayProductsByCategory(tagError: TagError) = sender.reportError(DISPLAY_PRODUCTS_BY_CATEGORY.actionName, tagError.name)
+    fun finishCheckoutTimeSlot() {
+        tagDebug.addTag(ACTION_LEAVE to CHECKOUT.actionName)
+        return sender.leaveAction(CHECKOUT_TIME_SLOT.actionName)
+    }
+
+    fun cancelCheckoutTimeSlot() {
+        tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
+        return sender.abortAction(CHECKOUT_TIME_SLOT.actionName)
+    }
+
+    fun cancelCheckoutTimeSlot(errorType: String, e: Throwable) {
+        tagDebug.addTag(ACTION_CANCEL to CHECKOUT.actionName)
+        return sender.cancelActionWithError(CHECKOUT_TIME_SLOT.actionName, errorType, e)
+    }
+
+    fun launchCheckoutRecap() {
+        tagDebug.addTag(ACTION_ENTER to CHECKOUT.actionName)
+        return sender.enterAction(CHECKOUT_RECAP.actionName)
+    }
+
+    fun finishCheckoutRecap() {
+        tagDebug.addTag(ACTION_LEAVE to CHECKOUT.actionName)
+        return sender.leaveAction(CHECKOUT_RECAP.actionName)
+    }
+
+    fun cancelCheckoutRecap() {
+        tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
+        return sender.abortAction(CHECKOUT_RECAP.actionName)
+    }
+
+    fun launchCheckoutPayment() {
+        tagDebug.addTag(ACTION_ENTER to CHECKOUT.actionName)
+        return sender.enterAction(CHECKOUT_PAYMENT.actionName)
+    }
+
+    fun finishCheckoutPayment() {
+        tagDebug.addTag(ACTION_LEAVE to CHECKOUT.actionName)
+        return sender.leaveAction(CHECKOUT_PAYMENT.actionName)
+    }
+
+    fun cancelCheckoutPayment() {
+        tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
+        return sender.abortAction(CHECKOUT_PAYMENT.actionName)
+    }
+
+    fun launchCheckoutPaymentCB() {
+        tagDebug.addTag(ACTION_ENTER to CHECKOUT.actionName)
+        return sender.enterAction(CHECKOUT_PAYMENT_CB.actionName)
+    }
+
+    fun finishCheckoutPaymentCB() {
+        tagDebug.addTag(ACTION_LEAVE to CHECKOUT.actionName)
+        return sender.leaveAction(CHECKOUT_PAYMENT_CB.actionName)
+    }
+
+    fun errorCheckoutPaymentCB(errorType: DynatraceErrorName) {
+        tagDebug.addTag(ACTION_CANCEL to CHECKOUT.actionName)
+        return sender.cancelActionWithError(CHECKOUT_PAYMENT_CB.actionName, errorType.errorName)
+    }
+
+    fun launchOrderRecap() {
+        tagDebug.addTag(ACTION_ENTER to CHECKOUT.actionName)
+        return sender.enterAction(ORDER_RECAP.actionName)
+    }
+
+    fun finishOrderRecap() {
+        tagDebug.addTag(ACTION_LEAVE to CHECKOUT.actionName)
+        return sender.leaveAction(ORDER_RECAP.actionName)
+    }
+
+    fun launchDisplayProductsBySearch() {
+        tagDebug.addTag(ACTION_ENTER to CHECKOUT.actionName)
+        return sender.enterAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
+    }
+
+    fun finishDisplayProductsBySearch() {
+        tagDebug.addTag(ACTION_LEAVE to CHECKOUT.actionName)
+        return sender.leaveAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
+    }
+
+    fun cancelDisplayProductsBySearch(throwable: Throwable?) {
+        return throwable?.let {
+            tagDebug.addTag(ACTION_CANCEL to CHECKOUT.actionName)
+            sender.cancelActionWithError(DISPLAY_PRODUCTS_BY_SEARCH.actionName, it.toString(), it)
+        }
+                ?: run {
+                    tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
+                    sender.abortAction(DISPLAY_PRODUCTS_BY_SEARCH.actionName)
+                }
+    }
+
+    fun reportErrorDisplayProductsBySearch(tagError: TagError): Int? {
+        tagDebug.addTag(ACTION_ERROR to CHECKOUT.actionName)
+        return sender.reportError(DISPLAY_PRODUCTS_BY_SEARCH.actionName, tagError.name)
+    }
+
+    fun launchDisplayProductsByCategory() {
+        tagDebug.addTag(ACTION_ENTER to CHECKOUT.actionName)
+        return sender.enterAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
+    }
+
+    fun finishDisplayProductsByCategory() {
+        tagDebug.addTag(ACTION_LEAVE to CHECKOUT.actionName)
+        return sender.leaveAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
+    }
+
+    fun cancelDisplayProductsByCategory(throwable: Throwable?) {
+        return throwable?.let {
+            tagDebug.addTag(ACTION_CANCEL to CHECKOUT.actionName)
+            sender.cancelActionWithError(DISPLAY_PRODUCTS_BY_CATEGORY.actionName, it.toString(), it)
+        }
+                ?: run {
+                    tagDebug.addTag(ACTION_ABORT to CHECKOUT.actionName)
+                    sender.abortAction(DISPLAY_PRODUCTS_BY_CATEGORY.actionName)
+                }
+    }
+
+    fun reportErrorDisplayProductsByCategory(tagError: TagError): Int? {
+        tagDebug.addTag(ACTION_ERROR to CHECKOUT.actionName)
+        return sender.reportError(DISPLAY_PRODUCTS_BY_CATEGORY.actionName, tagError.name)
+    }
 }
 
 enum class DynatraceActionName(val actionName: String) {

@@ -6,6 +6,7 @@ import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.SignOutActivity
+import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
@@ -99,6 +100,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
+import com.intermarche.moninter.ui.tagdebug.TagDebugDetailActivity
 import com.intermarche.moninter.ui.widget.GaClickListener
 import dagger.Component
 import javax.inject.Singleton
@@ -218,7 +220,12 @@ interface AppComponent {
     fun inject(queueActivity: QueueActivity)
     fun inject(scoreInnitExplanationDialogFragment: ScoreInnitExplanationDialogFragment)
     fun inject(paymentValidationActivity: PaymentValidationActivity)
+
+    fun inject(tagDebugActivity: TagDebugActivity)
+    fun inject(tagDebugDetailActivity: TagDebugDetailActivity)
+
     fun inject(smartConsoOptinActivity: SmartConsoOptinActivity)
     fun inject(smartConsoOnBoardingActivity: SmartConsoOnBoardingActivity)
     fun inject(smartConsoOnBoardingFragment: SmartConsoOnBoardingFragment)
+
 }

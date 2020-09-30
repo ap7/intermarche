@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="viewModel" type="com.intermarche.moninter.ui.tagdebug.TagDebugViewModel" />
+    </data>
+
+    <LinearLayout android:id="@+id/tag_debug_activity"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/toolbar" />
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView autobind="@{viewModel.debugList}"
+                visible="@{(viewModel.error != null) ? false : viewModel.isDebuggerSelected()}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+
+            <LinearLayout visible="@{ (viewModel.error != null) ? false : !viewModel.isDebuggerSelected()}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/value_12dp">
+
+                <Button android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.dataLayerDebugger)}"
+                    android:text='@{viewModel.tagManager.dataLayerDebugger.debugger + " : " + viewModel.tagManager.dataLayerDebugger.tags.size()}' />
+
+                <Button android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.fireBaseScreenDebugger, viewModel.tagManager.fireBaseUserDebugger, viewModel.tagManager.fireBaseEventDebugger)}"
+                    android:text='@{viewModel.tagManager.fireBaseScreenDebugger.debugger + " : " + (viewModel.tagManager.fireBaseScreenDebugger.tags.size() + viewModel.tagManager.fireBaseUserDebugger.tags.size() + viewModel.tagManager.fireBaseEventDebugger.tags.size())}' />
+
+                <Button android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.contentSquareDebugger)}"
+                    android:text='@{viewModel.tagManager.contentSquareDebugger.debugger + " : " + viewModel.tagManager.contentSquareDebugger.tags.size()}' />
+
+                <Button android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.adjustDebugger)}"
+                    android:text='@{viewModel.tagManager.adjustDebugger.debugger + " : " + viewModel.tagManager.adjustDebugger.tags.size()}' />
+
+                <Button android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.dynatraceDebugger)}"
+                    android:text='@{viewModel.tagManager.dynatraceDebugger.debugger + " : " + viewModel.tagManager.dynatraceDebugger.tags.size()}' />
+
+            </LinearLayout>
+
+
+            <include layout="@layout/commons_empty_state"
+                model="@{viewModel.error}"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="?attr/actionBarSize"
+                tools:visibility="gone" />
+
+
+        </FrameLayout>
+
+
+    </LinearLayout>
+
+</layout>
+

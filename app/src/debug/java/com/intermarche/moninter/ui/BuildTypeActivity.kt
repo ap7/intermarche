@@ -30,8 +30,11 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
+import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.utils.TapTargetUtils
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.intentFor
 import timber.log.Timber
 import kotlin.math.sqrt
 
@@ -131,6 +134,13 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         batchDebuggerButton.apply {
             setOnMenuItemClickListener {
                 startDebugActivity(this@BuildTypeActivity)
+                true
+            }
+        }
+        val analyticsDebuggerButton = debugNavigationView.menu.findItem(R.id.analytics)
+        analyticsDebuggerButton.apply {
+            setOnMenuItemClickListener {
+                goTo(intentFor<TagDebugActivity>())
                 true
             }
         }

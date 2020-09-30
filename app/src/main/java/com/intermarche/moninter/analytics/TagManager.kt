@@ -95,6 +95,52 @@ class TagManager(private val tagLooper: TagLooper,
         tagContext.getDataLayer()
     }
 
+    fun getDataLayerDebugger(): TagDebug<out Any> {
+        return object : TagDebug<Pair<String, Any?>>() {
+            override val debugger: String = "DATA LAYER"
+            override fun Pair<String, Any?>.format(): Pair<String, List<String>> {
+                return first to listOf(second.toString())
+            }
+        }.apply {
+            tagContext.screensVariables.entries.forEach {
+                addTag(it.key to it.value)
+            }
+
+            tagContext.userProperties.entries.forEach {
+                addTag(it.key to it.value)
+            }
+        }
+    }
+
+
+    fun getBatchDebugger() : TagDebug<out Any>{
+        return batchTagManager.getDebugger()
+    }
+
+    fun getAdjustDebugger() : TagDebug<out Any>{
+        return adjustTagManager.getDebugger()
+    }
+
+    fun getContentSquareDebugger() : TagDebug<out Any>{
+        return contentSquareTagManager.getDebugger()
+    }
+
+    fun getFireBaseScreenDebugger() : TagDebug<out Any>{
+        return fireBaseTagManager.getScreenDebug()
+    }
+
+    fun getFireBaseUserDebugger() : TagDebug<out Any>{
+        return fireBaseTagManager.getUserDebug()
+    }
+
+    fun getFireBaseEventDebugger() : TagDebug<out Any>{
+        return fireBaseTagManager.getEventDebug()
+    }
+
+    fun getDynatraceDebugger() : TagDebug<out Any>{
+        return dynatraceTagManager.getDebugger()
+    }
+
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }

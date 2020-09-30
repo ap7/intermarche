@@ -182,6 +182,10 @@ import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewMode
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
 import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
+import com.intermarche.moninter.ui.tagdebug.TagDebugDetailActivity
+import com.intermarche.moninter.ui.tagdebug.TagDebugDetailViewModelFactory
+import com.intermarche.moninter.ui.tagdebug.TagDebugViewModel
+import com.intermarche.moninter.ui.tagdebug.TagDebugViewModelFactory
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
@@ -922,6 +926,18 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo): AppVersionStatusManager {
         return AppVersionStatusManager(versionStatusRepo)
+    }
+
+    @Provides
+    @Singleton
+    fun provideTagViewModelFactory(tagManager: TagManager): TagDebugViewModelFactory {
+        return TagDebugViewModelFactory(tagManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideTagDetailViewModelFactory(): TagDebugDetailViewModelFactory {
+        return TagDebugDetailViewModelFactory()
     }
 
     @Provides

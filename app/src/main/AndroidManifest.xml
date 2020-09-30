@@ -416,7 +416,11 @@
 		<meta-data android:name="com.contentsquare.android.clientmode" android:value="${snapShotContentSquare}"/>
 
         <activity android:name=".system.PaymentValidationActivity"
-            android:launchMode="singleTask"/>
+            android:launchMode="singleTask" />
+        <activity android:name=".ui.tagdebug.TagDebugActivity"
+            android:screenOrientation="userPortrait" />
+        <activity android:name=".ui.tagdebug.TagDebugDetailActivity"
+            android:screenOrientation="userPortrait" />
 
 		<activity
 			android:name=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.tagdebug.TagDebugDetailViewModel" />
+    </data>
+
+    <LinearLayout android:id="@+id/activity_tag_debug_detail"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+
+        <include layout="@layout/toolbar" />
+
+        <androidx.recyclerview.widget.RecyclerView autobind="@{model.tagSent}"
+            visible="@{model.error == null}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <include layout="@layout/commons_empty_state"
+            model="@{model.error}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="?attr/actionBarSize"
+            tools:visibility="gone" />
+    </LinearLayout>
+
+
+</layout>
+

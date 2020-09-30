@@ -3,6 +3,7 @@ package com.intermarche.moninter.analytics.trackers.google
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.analytics.TagContext.Companion.USER_ID_KEY
+import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.analytics.TagManager.EComTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
@@ -12,6 +13,37 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
     companion object {
         const val UNDEFINED_VALUE = "undefined"
     }
+
+    private val screenDebug = object : TagDebug<Pair<String, Bundle>>() {
+        override val debugger: String = "Google Analytics"
+        override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
+
+            return first  to second.keySet().map {
+                "$it - ${second[it]} \n"
+            }
+        }
+    }
+
+    private val userDebug = object : TagDebug<Pair<String, String>>() {
+        override val debugger: String = "Google Analytics"
+        override fun Pair<String, String>.format(): Pair<String, List<String>> = first to listOf(second)
+    }
+
+    private val eventDebug = object : TagDebug<Pair<String, Bundle>>() {
+        override val debugger: String = "Google Analytics"
+        override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
+
+            return first  to second.keySet().map {
+                "$it - ${second[it]} \n"
+            }
+        }
+    }
+
+    fun getScreenDebug() = screenDebug
+
+    fun getUserDebug() = userDebug
+
+    fun getEventDebug() = eventDebug
 
     fun sendScreenTag(screenTAG: ScreenTAG) {
         val bundle = Bundle()
@@ -25,6 +57,8 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
                 null -> bundle.putString(it.key, UNDEFINED_VALUE)
             }
         }
+
+        screenDebug.addTag(screenTAG.value.name to bundle)
 
         if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
             fireBaseAnalytics.logEvent(screenTAG.value.name, bundle)
@@ -40,13 +74,16 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
                 if (it.key == USER_ID_KEY) {
                     fireBaseAnalytics.setUserId(it.value.toString())
                     fireBaseAnalytics.setUserProperty("user_id_itm", it.value.toString())
+                    userDebug.addTag("user_id_itm" to it.value.toString())
                 } else {
                     fireBaseAnalytics.setUserProperty(it.key, value?.toString()
                             ?: UNDEFINED_VALUE)
+                    userDebug.addTag(it.key to (value?.toString() ?: UNDEFINED_VALUE))
                 }
             } else {
                 userPropertiesTrace[it.key] = value?.toString()
                         ?: UNDEFINED_VALUE
+                userDebug.addTag("trace ${it.key}" to (value?.toString() ?: UNDEFINED_VALUE))
             }
         }
     }
@@ -74,6 +111,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
         eventTag.value.params.forEach {
             bundle.putString(it.key, it.value.toString())
         }
+        eventDebug.addTag(eventTag.value.name to bundle)
         if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
             fireBaseAnalytics.logEvent(eventTag.value.name, bundle)
         } else {
@@ -82,6 +120,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
     }
 
     fun sendEcomTag(eComTag: EComTag) {
+        eventDebug.addTag(eComTag.name to eComTag.eComBundle)
         if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
             fireBaseAnalytics.logEvent(eComTag.name, eComTag.eComBundle)
         } else {
@@ -90,6 +129,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
     }
 
     fun sendPurchaseTag(orderBundle: Bundle, name: String) {
+        eventDebug.addTag(name to orderBundle)
         if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
             fireBaseAnalytics.logEvent(name, orderBundle)
         } else {

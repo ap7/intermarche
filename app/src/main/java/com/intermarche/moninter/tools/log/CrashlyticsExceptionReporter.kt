@@ -8,7 +8,7 @@ class CrashlyticsExceptionReporter : ExceptionReporter {
 
     companion object {
         fun reportNotFatalException(throwable: Throwable, errorTag: String) {
-            if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE != "rc") {
+            if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")) {
                 Timber.wtf(throwable, "Unexpected error will be sent to Crashlytics")
             } else {
                 FirebaseCrashlytics.getInstance().recordException(Exception(errorTag, throwable))
@@ -17,7 +17,7 @@ class CrashlyticsExceptionReporter : ExceptionReporter {
     }
 
     override fun reportError(error: String) {
-        if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE != "rc") {
+        if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")) {
             Timber.wtf(error)
         } else {
             FirebaseCrashlytics.getInstance().log(error)
@@ -25,7 +25,7 @@ class CrashlyticsExceptionReporter : ExceptionReporter {
     }
 
     override fun reportException(throwable: Throwable) {
-        if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE != "rc") {
+        if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")) {
             Timber.wtf(throwable, "Unexpected error will be sent to Crashlytics")
         } else {
             FirebaseCrashlytics.getInstance().recordException(throwable)

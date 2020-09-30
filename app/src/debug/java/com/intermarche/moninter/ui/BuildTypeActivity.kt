@@ -116,7 +116,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 initializeFeatureToggleSection(debugContainerView)
                 true
             }
-            this.isVisible = BuildConfig.BUILD_TYPE != "rc"
+            this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
         }
         val resetHighlightButton = debugNavigationView.menu.findItem(R.id.reset_highlight)
         resetHighlightButton.apply {
@@ -124,7 +124,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 TapTargetUtils.resetHighlight()
                 true
             }
-            this.isVisible = BuildConfig.BUILD_TYPE != "rc"
+            this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
         }
 
         val batchDebuggerButton = debugNavigationView.menu.findItem(R.id.batch_debugger_button)
@@ -146,7 +146,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 menuItemSwitchView.isChecked = LocalEnvironmentSwitch.selectedEnvironment() == menuItem.itemId.environment()
             } else if (menuItem.groupId == R.id.features_flipping_group) {
                 val menuItemSwitchView = Switch(this)
-                if (BuildConfig.BUILD_TYPE == "rc") {
+                if (BuildConfig.BUILD_TYPE in arrayOf("rc", "ct")) {
                     menuItem?.isVisible = false
                 } else {
                     menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }

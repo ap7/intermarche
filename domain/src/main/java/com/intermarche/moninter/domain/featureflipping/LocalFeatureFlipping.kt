@@ -64,7 +64,7 @@ object LocalFeatureFlipping : FeatureFlipping {
 
     fun init(sharedPreferences: SharedPreferences) {
         LocalFeatureFlipping.sharedPreferences = sharedPreferences
-        if (BuildConfig.BUILD_TYPE == "rc") {
+        if (BuildConfig.BUILD_TYPE in arrayOf("rc", "ct")) {
             resetFeatureFlippingSharedPref()
         }
     }
@@ -92,7 +92,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     }
 
     private fun syncSharedPreferences() {
-        if (!BuildConfig.DEBUG || BuildConfig.BUILD_TYPE == "rc") {
+        if (!BuildConfig.DEBUG || BuildConfig.BUILD_TYPE in arrayOf("rc", "ct")) {
             appFeatures.forEach {
                 updateFeature(it.featureId, it.isEnabled)
             }

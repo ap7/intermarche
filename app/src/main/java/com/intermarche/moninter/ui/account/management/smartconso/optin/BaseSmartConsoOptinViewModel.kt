@@ -71,7 +71,7 @@ abstract class BaseSmartConsoOptinViewModel(val accountService: AccountService, 
 
 
     fun clearSharedPreferencesDebug() {
-        if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE != "rc") {
+        if (BuildConfig.DEBUG && BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")) {
             onlinePreferences.clearSmartConsoPrefences()
             updateOptinSmartConso(false)
         }

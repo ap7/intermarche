@@ -229,6 +229,42 @@ pipeline {
                         """
                     }
                 }
+                stage('Build CT') {
+                    when {
+                        anyOf {
+                            branch 'release/*'
+                        }
+                        not {
+                            anyOf {
+                                triggeredBy 'TimerTrigger'
+                                expression { params.type == 'Test Lab RC' }
+                            }
+                        }
+                    }
+                    steps {
+                        sh './gradlew clean assembleCt -P ct_number=$BUILD_NUMBER --info --stacktrace'
+                        script {
+                            UPLOAD_COMMAND = "appDistributionUploadCt"
+                        }
+                    }
+                }
+
+                stage('App Distribution Upload CT') {
+                    when {
+                        anyOf {
+                            branch 'release/*'
+                        }
+                        not {
+                            anyOf {
+                                triggeredBy 'TimerTrigger'
+                                expression { params.type == 'Test Lab RC' }
+                            }
+                        }
+                    }
+                    steps {
+                        sh """./gradlew ${UPLOAD_COMMAND} --stacktrace"""
+                    }
+                }
             }
             post {
                 always {

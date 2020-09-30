@@ -30,6 +30,7 @@ def usabilla_live_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
 def buildNumber = project.properties['build_number'] ?: "XX"
 def sprintNumber = project.properties['sprint_number'] ?: "XX"
 def releaseCandidate = project.properties['rc_number'] ?: 1
+def chargeTest = project.properties['ct_number'] ?: 1
 
 def app_scheme = "monintermarche"
 def app_host = "intermarche.com"
@@ -202,7 +203,6 @@ android {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
-            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
@@ -234,6 +234,18 @@ android {
             }
         }
 
+        ct {
+            initWith(buildTypes.debug)
+            versionNameSuffix = checkVersionNumber("CT", chargeTest)
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
+            buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
+
+            firebaseAppDistribution {
+                releaseNotes = releaseCommits()
+                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                groups = "team-mobile, tests-de-charge"
+            }
+        }
 
         release {
             signingConfig signingConfigs.debug
@@ -284,6 +296,8 @@ android {
         rc.java.srcDirs += "src/debug/java"
         rc.res.srcDirs += "src/debug/res"
 
+        ct.java.srcDirs += "src/debug/java"
+        ct.res.srcDirs += "src/debug/res"
     }
 
     testOptions {

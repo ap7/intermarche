@@ -22,7 +22,7 @@ import org.mockito.junit.MockitoJUnitRunner
 import kotlin.random.Random
 
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(MockitoJUnitRunner.Silent::class)
 class SmartConsoRecapViewModelTest {
     @Mock
     lateinit var onlinePreferences: OnlinePreferences

@@ -52,6 +52,9 @@ pipeline {
                         wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
                         mkdir GoogleCloudSDK;
                         tar -xvf google-cloud-sdk.tar.gz -C ./GoogleCloudSDK/;
+                        ./GoogleCloudSDK/google-cloud-sdk/install.sh -q;
+                        ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
+                        ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud config set project intermarche-development;
                         """
                     }
                 }
@@ -143,22 +146,22 @@ pipeline {
                             https://mousquetaires.atlassian.net/rest/api/3/issue/${jira}
                             done
                             '''
-                            }
                         }
                     }
+                }
 
                 stage('Update confluence page') {
                     when {
-                            anyOf {
-                                    branch 'release/*'
-                            }
+                        anyOf {
+                            branch 'release/*'
+                        }
 
-                            not {
-                                    anyOf {
-                                            triggeredBy 'TimerTrigger'
-                                            expression { params.type == 'Test Lab RC' }
-                                    }
+                        not {
+                            anyOf {
+                                triggeredBy 'TimerTrigger'
+                                expression { params.type == 'Test Lab RC' }
                             }
+                        }
                     }
 
                     steps {
@@ -167,28 +170,6 @@ pipeline {
                             appVersion = readFile("${WORKSPACE}/version.txt")
                             sh """ ./release-publisher -b ${env.BUILD_NUMBER} -v ${appVersion} """
                         }
-                    }
-                }
-
-                stage('Install Test Lab') {
-                    when {
-                        anyOf {
-                            allOf {
-                                branch 'develop'
-                                triggeredBy 'TimerTrigger'
-                            }
-                            allOf {
-                                branch 'release/*'
-                                expression { params.type == 'Test Lab RC' }
-                            }
-                        }
-                    }
-                    steps {
-                        sh """
-                            ./GoogleCloudSDK/google-cloud-sdk/install.sh -q;
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud config set project intermarche-development;
-                          """
                     }
                 }
                 stage('Upload APK') {
@@ -272,7 +253,7 @@ pipeline {
                             java()]
                 }
                 regression {
-                    office365ConnectorSend (message: "Build has failed...", status: "Failure", color: "#ff0000", webhookUrl: env.TEAMS_WEBHOOK)
+                    office365ConnectorSend(message: "Build has failed...", status: "Failure", color: "#ff0000", webhookUrl: env.TEAMS_WEBHOOK)
                 }
             }
         }

@@ -15,6 +15,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
@@ -67,6 +69,8 @@ class SmartConsoRecapViewModel(accountService: AccountService,
     val optinSwitchVisible: ObservableBoolean = ObservableBoolean(false)
     val optinStatus: MutableLiveData<Boolean> = MutableLiveData()
     val isQuestionnaireCompleted: ObservableBoolean = ObservableBoolean(false)
+    val questionnaireState: MutableLiveData<QUESTIONNAIRE_STATE> = MutableLiveData()
+    val eventLabel = ObservableString("")
     private var answeredQuestion by Delegates.observable<Int>(0) { _, _, newValue ->
         titleText.set(if (newValue > 0) androidResources.getString(R.string.customise_innit_score_not_empty) else androidResources.getString(R.string.customise_innit_score_empty))
         progressionText.set(androidResources.getString(R.string.smart_progession_text, newValue.toString(), max.get().toString()))
@@ -158,6 +162,14 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                         return@onErrorReturn 0
                     }
                     .subscribe({
+                        when (it) {
+                            0 -> QUESTIONNAIRE_STATE.START_QUESTIONNAIRE
+                            max.get() -> QUESTIONNAIRE_STATE.CONTINUE_QUESTIONNAIRE
+                            else -> QUESTIONNAIRE_STATE.END_QUESTIONNAIRE
+                        }.apply {
+                            this@SmartConsoRecapViewModel.eventLabel.set(eventLabel)
+                            questionnaireState.value = this
+                        }
                         isQuestionnaireCompleted.set(it == max.get())
                         loadingAnswers.set(false)
                         answeredQuestion = it
@@ -234,3 +246,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
 
 class NoAccountFound() : Throwable()
+
+enum class QUESTIONNAIRE_STATE(val screenName: String, val eventLabel: String) {
+    START_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL), CONTINUE_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL), END_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL)
+}

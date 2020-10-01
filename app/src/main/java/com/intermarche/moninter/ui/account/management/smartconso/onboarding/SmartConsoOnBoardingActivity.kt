@@ -12,6 +12,9 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_BETA_SMART_CONSO
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_SCROLL_SMART_CONSO
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_THEMES_SMART_CONSO
 import com.intermarche.moninter.databinding.SmartConsoBetaOnboardingFragmentBinding
 import com.intermarche.moninter.databinding.SmartConsoOnBoardingActivityBinding
 import com.intermarche.moninter.databinding.SmartConsoScrollLayoutBinding
@@ -19,34 +22,37 @@ import com.intermarche.moninter.databinding.SmartConsoThemesLayoutBinding
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import kotlinx.android.synthetic.main.smart_conso_on_boarding_activity.*
+import timber.log.Timber
 import javax.inject.Inject
 
 class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boarding_activity) {
 
     private val binding by bind<SmartConsoOnBoardingActivityBinding>(R.id.smart_conso_onboarding)
 
-    @Inject lateinit var factory: SmartConsoOnBoardingViewModelFactory
+    @Inject
+    lateinit var factory: SmartConsoOnBoardingViewModelFactory
     val viewModel by viewModels<SmartConsoOnBoardingViewModel> { factory }
-
+    var adapter: SmartConsoOnBoardingAdapter? = null
     val numberOfSlides = if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) 3 else 2
     private val onPageChangeCallback: OnPageChangeCallback = object : OnPageChangeCallback() {
         override fun onPageSelected(position: Int) {
             var needUpdate = true
             super.onPageSelected(position)
             viewModel.skipVisible.set(position < (numberOfSlides - 1))
-            if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
-                if (position == BETA_SLIDE_POSITION) {
+            sendScreenTag()
+            adapter?.getItem(position)?.let {
+                if (it is BETA) {
                     smart_conso_onboarding.setBackgroundResource(R.drawable.bg_smart_conso_beta)
                     needUpdate = true
                 } else {
                     if (needUpdate) {
-                        TransitionManager.beginDelayedTransition(smart_conso_onboarding, Fade(Fade.MODE_IN))
                         smart_conso_onboarding.setBackgroundResource(R.drawable.bg_smart_conso_recap_title)
                     } else {
                         needUpdate = false
@@ -55,8 +61,8 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
             }
         }
 
-
     }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,8 +70,10 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
         binding.model = viewModel
         initToolbar()
         displayUpAsBack(true)
+        adapter = SmartConsoOnBoardingAdapter(this@SmartConsoOnBoardingActivity)
         with(pager) {
-            adapter = SmartConsoOnBoardingAdapter(this@SmartConsoOnBoardingActivity)
+            adapter = this@SmartConsoOnBoardingActivity.adapter
+            sendScreenTag()
             clipToPadding = false
             clipChildren = false
             offscreenPageLimit = numberOfSlides
@@ -88,6 +96,15 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
         })
     }
 
+    override fun sendScreenTag() {
+        pager?.currentItem?.let {
+            adapter?.getItem(it)?.screenName?.let { screenName ->
+                Timber.e("tag screen tuto $screenName")
+                tagManager.tagScreenView(this@SmartConsoOnBoardingActivity, screenName)
+            }
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         pager.registerOnPageChangeCallback(onPageChangeCallback)
@@ -106,7 +123,6 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<SmartConsoOnBoardingActivity>()
-        const val BETA_SLIDE_POSITION = 0
     }
 }
 
@@ -118,12 +134,14 @@ class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) : Fragment
         return SmartConsoOnBoardingFragment(fragments[position].layout)
     }
 
+    fun getItem(position: Int) = fragments[position]
+
 }
 
-sealed class ONBARDING_FRAGEMENT(val layout: Int)
-object BETA : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_beta_onboarding_fragment)
-object SCROLL : ONBARDING_FRAGEMENT(R.layout.smart_conso_scroll_layout)
-object THEMES : ONBARDING_FRAGEMENT(R.layout.smart_conso_themes_layout)
+sealed class ONBARDING_FRAGEMENT(val layout: Int, val screenName: String)
+object BETA : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_beta_onboarding_fragment, screenName = SCREEN_TUTO_BETA_SMART_CONSO)
+object SCROLL : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_scroll_layout, screenName = SCREEN_TUTO_SCROLL_SMART_CONSO)
+object THEMES : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_themes_layout, screenName = SCREEN_TUTO_THEMES_SMART_CONSO)
 
 
 

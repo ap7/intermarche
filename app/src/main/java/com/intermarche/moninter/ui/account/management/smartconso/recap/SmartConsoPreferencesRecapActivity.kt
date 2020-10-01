@@ -86,7 +86,9 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
 
             }
         }
-
+        viewModel.questionnaireState.observe(this, Observer {
+            tagManager.tagScreenView(this, it.screenName)
+        })
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
@@ -124,10 +126,12 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                     this.setMessage(R.string.smart_conso_optin_uncheck_dialog_message)
                     this.setCancelable(false)
                     this.setPositiveButton(R.string.smart_conso_optin_uncheck_dialog_button_text) { dialogInterface, _ ->
+                        tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_optout), eventLabel = getString(R.string.event_label_disable))
                         dialogInterface.dismiss()
                         viewModel.deleteSmartConsoPreferences(true)
                     }
                     this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
+                        tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_optout), eventLabel = getString(R.string.event_label_cancel))
                         dialogInterface.dismiss()
                         findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true
                     }
@@ -182,6 +186,9 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
 
     }
 
+    override fun sendScreenTag() {
+    }
+
     private fun updateOptin(status: Boolean) {
         viewModel.updateOptinSmartConso(status)
     }
@@ -211,10 +218,12 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                     this.setMessage(R.string.smart_conso_preferences_delet_dialog_message)
                     this.setCancelable(false)
                     this.setPositiveButton(R.string.smart_conso_preferences_delet_dialog_button_text) { dialogInterface, _ ->
+                        tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_reset), getString(R.string.event_label_reset))
                         dialogInterface.dismiss()
                         viewModel.deleteSmartConsoPreferences(false)
                     }
                     this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
+                        tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_reset), getString(R.string.cancel))
                         dialogInterface.dismiss()
                     }
                 }
@@ -239,4 +248,5 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
         fun createIntent(source: Context) = source.intentFor<SmartConsoPrefencesRecapActivity>()
     }
 }
+
 

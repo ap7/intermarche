@@ -958,7 +958,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun getScreenTAG(name: String): ScreenTAG? {
         val screenTAG = screenList.firstOrNull {
-            it.technicalName == name
+            it.technicalName.trim() == name.trim()
         }
         screenTAG?.let { tag ->
             val newParams: ArrayList<FieldJson> = ArrayList()
@@ -1207,6 +1207,16 @@ class TagManager(private val tagLooper: TagLooper,
         const val ECOM_BUNDLE_KEY = "ecommerceBundle"
         const val UNDEFINED = "undefined"
         const val PREFIX_GA = "%"
+        const val SCREEN_TUTO_BETA_SMART_CONSO = "mon_score_innit_beta"
+        const val SCREEN_TUTO_SCROLL_SMART_CONSO = "mon_score_innit_tuto_scroll"
+        const val SCREEN_TUTO_THEMES_SMART_CONSO = "mon_score_innit_tuto_themes"
+        const val SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE = "mon_score_innit_commencer"
+        const val SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE = "mon_score_innit_continuer"
+        const val SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE = "mon_score_innit_modifier"
+        const val SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL = "commencer"
+        const val SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL = "continuer"
+        const val SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL = "modifier"
+
     }
 
     enum class GALLERIES_FROM_CALLED {

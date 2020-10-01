@@ -13,7 +13,8 @@ import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
 class SmartConsoOnBoardingFragment(val layout: Int) : BaseFragment() {
-    @Inject lateinit var factory: SmartConsoOnBoardingViewModelFactory
+    @Inject
+    lateinit var factory: SmartConsoOnBoardingViewModelFactory
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -28,4 +29,7 @@ class SmartConsoOnBoardingFragment(val layout: Int) : BaseFragment() {
 
     }
 
+    override fun sendScreenTag() {
+
+    }
 }

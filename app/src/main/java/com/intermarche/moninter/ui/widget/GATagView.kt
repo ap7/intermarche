@@ -9,6 +9,7 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
+import androidx.appcompat.widget.SwitchCompat
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.intermarche.moninter.R
@@ -33,6 +34,8 @@ open class GATagButtonView @JvmOverloads constructor(context: Context, attribute
         }
     }
 }
+
+
 open class GATagImageButtonView @JvmOverloads constructor(context: Context, attributeSet: AttributeSet? = null, defStyleAttr: Int = 0) : ImageButton(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
@@ -142,7 +145,8 @@ class GATAGUtils {
 }
 
 open class GaClickListener() : View.OnClickListener {
-    @Inject lateinit var tagManager: TagManager
+    @Inject
+    lateinit var tagManager: TagManager
     override fun onClick(v: View?) {
         if (v != null) {
             val eventParams: Pair<String?, String?>? = when (v) {
@@ -150,8 +154,8 @@ open class GaClickListener() : View.OnClickListener {
                 is GATagCardView -> v.eventLabel to v.eventName
                 is GATagLinearLayout -> v.eventLabel to v.eventName
                 is GATagTextView -> v.eventLabel to v.eventName
-                is GATagConstraintLayout-> v.eventLabel to v.eventName
-                is GATagImageButtonView-> v.eventLabel to v.eventName
+                is GATagConstraintLayout -> v.eventLabel to v.eventName
+                is GATagImageButtonView -> v.eventLabel to v.eventName
                 else -> null
             }
             val eventLabel = eventParams?.first

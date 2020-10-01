@@ -19,9 +19,9 @@
 
 
 		<com.google.android.material.appbar.AppBarLayout
+			android:id="@+id/app_bar"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:id="@+id/app_bar"
 			android:background="@null"
 			android:clipChildren="false"
 			android:fitsSystemWindows="true">
@@ -75,67 +75,69 @@
 
 						<ImageView
 							android:id="@+id/ic_complet"
+							visible="@{model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:layout_width="wrap_content"
 							android:layout_height="wrap_content"
-							visible="@{model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:src="@drawable/ic_questionnaire_complet"
 							app:layout_constraintEnd_toEndOf="parent"
 							app:layout_constraintStart_toStartOf="parent"
 							app:layout_constraintTop_toTopOf="parent" />
+
 						<TextView
 							android:id="@+id/text_complet"
+							visible="@{model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:layout_width="@dimen/value_0dp"
 							android:layout_height="wrap_content"
+							android:layout_marginTop="@dimen/value_12dp"
+							android:fontFamily="@font/opensans_bold"
+							android:gravity="center_horizontal"
+							android:text="Votre score est 100% personnalisé ! Bravo !"
+							android:textColor="#ffffff"
 							android:textSize="15sp"
 							app:layout_constraintEnd_toEndOf="parent"
 							app:layout_constraintStart_toStartOf="parent"
-							visible="@{model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
-							android:gravity="center_horizontal"
-							android:layout_marginTop="@dimen/value_12dp"
-							android:fontFamily="@font/opensans_bold"
-							app:layout_constraintTop_toBottomOf="@+id/ic_complet"
-							android:textColor="#ffffff"
-							android:text="Votre score est 100% personnalisé ! Bravo !"/>
+							app:layout_constraintTop_toBottomOf="@+id/ic_complet" />
+
 						<TextView
+							visible="@{model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:layout_width="wrap_content"
 							android:layout_height="wrap_content"
 							android:fontFamily="@font/opensans_semibold"
 							android:text="@{model.progressionText}"
 							android:textColor="@color/white"
-							app:layout_constraintStart_toStartOf="parent"
-							visible="@{model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:textSize="16sp"
 							app:layout_constraintEnd_toEndOf="parent"
+							app:layout_constraintStart_toStartOf="parent"
 							app:layout_constraintTop_toBottomOf="@+id/text_complet"
- 							tools:text="0/13 questions" />
+							tools:text="0/13 questions" />
 
 						<TextView
 							android:id="@+id/title"
+							visible="@{!model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:layout_width="@dimen/value_0dp"
 							android:layout_height="wrap_content"
 							android:fontFamily="@font/opensans_bold"
 							android:text="@{model.titleText}"
-							tools:visibility="gone"
-							visible="@{!model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:textAlignment="center"
 							android:textColor="@color/white"
 							android:textSize="16sp"
 							app:layout_constraintEnd_toEndOf="parent"
 							app:layout_constraintStart_toStartOf="parent"
 							app:layout_constraintTop_toTopOf="parent"
-							tools:text="@string/customise_innit_score_empty" />
+							tools:text="@string/customise_innit_score_empty"
+							tools:visibility="gone" />
 
 
 						<androidx.constraintlayout.widget.ConstraintLayout
 							android:id="@+id/progress"
+							visible="@{!model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:layout_width="@dimen/value_0dp"
 							android:layout_height="@dimen/value_16dp"
-							tools:visibility="gone"
-							visible="@{!model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:layout_marginTop="@dimen/value_16dp"
 							app:layout_constraintEnd_toEndOf="parent"
 							app:layout_constraintStart_toStartOf="parent"
-							app:layout_constraintTop_toBottomOf="@id/title">
+							app:layout_constraintTop_toBottomOf="@id/title"
+							tools:visibility="gone">
 
 							<FrameLayout
 								android:layout_width="0dp"
@@ -170,10 +172,10 @@
 
 						<TextView
 							android:id="@+id/percent"
+							visible="@{!model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:layout_width="wrap_content"
 							android:layout_height="wrap_content"
 							android:layout_marginTop="@dimen/value_16dp"
-							visible="@{!model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:fontFamily="@font/opensans_semibold"
 							android:text="@{model.progressionPercent}"
 							android:textColor="@color/white"
@@ -182,17 +184,17 @@
 							app:layout_constraintTop_toBottomOf="@id/progress" />
 
 						<TextView
+							visible="@{!model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							android:layout_width="wrap_content"
 							android:layout_height="wrap_content"
 							android:fontFamily="@font/opensans_semibold"
 							android:text="@{model.progressionText}"
 							android:textColor="@color/white"
 							android:textSize="16sp"
-							tools:visibility="gone"
-							visible="@{!model.isQuestionnaireCompleted &amp;&amp; !model.loadingAnswers}"
 							app:layout_constraintEnd_toEndOf="parent"
 							app:layout_constraintTop_toTopOf="@+id/percent"
-							tools:text="0/13 questions" />
+							tools:text="0/13 questions"
+							tools:visibility="gone" />
 
 					</androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -322,24 +324,27 @@
 				android:layout_height="wrap_content"
 				android:background="@color/white">
 
-				<Button
+				<com.intermarche.moninter.ui.widget.GATagButtonView
+					style="@style/AppTheme.Button"
 					android:layout_width="match_parent"
 					android:layout_height="@dimen/value_48dp"
 					android:layout_marginHorizontal="@dimen/value_16dp"
 					android:layout_marginBottom="@dimen/value_16dp"
 					android:onClick="@{()->model.onUpdatePreferencesClicked()}"
-					android:text="@string/score_custom_button" />
+					android:text="@string/score_custom_button"
+					app:eventLabel="@{model.eventLabel}"
+					app:eventName="@string/interaction_my_score_questionnaire" />
 			</FrameLayout>
 
 		</LinearLayout>
 
 
 		<ImageView
+			visible="@{model.shouldDisplayBeta}"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_gravity="top|end"
 			android:layout_marginTop="?actionBarSize"
-			visible="@{model.shouldDisplayBeta}"
 			android:onClick="@{()->model.clearSharedPreferencesDebug()}"
 			android:src="@drawable/ic_beta" />
 

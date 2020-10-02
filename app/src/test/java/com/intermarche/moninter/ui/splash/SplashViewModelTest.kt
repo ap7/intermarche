@@ -4,15 +4,9 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
-import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AppVersionManager
-import com.intermarche.moninter.tools.log.RemoteLogger
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.never
-import com.intermarche.moninter.utils.once
-import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before

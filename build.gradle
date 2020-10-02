@@ -26,7 +26,7 @@ buildscript {
         classpath "com.dynatrace.tools:android:$dynatrace_version"
         classpath "io.gitlab.arturbosch.detekt:detekt-gradle-plugin:$detekt_version"
         classpath "org.codehaus.groovy:groovy-all:$groovy_version"
-        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.2.1'
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.3.0'
     }
 
 }
@@ -72,7 +72,7 @@ ext {
     play_services_vision_version = "16.2.0"
     play_services_location_version = "16.0.0"
     play_services_maps_version = "16.0.0"
-    google_places_version = "2.0.0"
+    google_places_version = "2.4.0"
     plexus_utils_version = "1.5.15"
     retrofit_version = "2.3.0"
     robolectric_version = "4.3.1"

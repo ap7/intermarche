@@ -3,7 +3,6 @@ package com.intermarche.moninter.di
 import android.app.Application
 import android.content.Context
 import android.location.Geocoder
-import com.crashlytics.android.answers.Answers
 import com.criteo.storetailsdk.extras.interfaces.StoRetrieverInterface
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
@@ -116,7 +115,6 @@ import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
@@ -132,9 +130,9 @@ import com.intermarche.moninter.ui.account.management.address.EditBillingAddress
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
-import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingViewModelFactory
+import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModelFactory
@@ -182,9 +180,7 @@ import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewMode
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
 import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
-import com.intermarche.moninter.ui.tagdebug.TagDebugDetailActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugDetailViewModelFactory
-import com.intermarche.moninter.ui.tagdebug.TagDebugViewModel
 import com.intermarche.moninter.ui.tagdebug.TagDebugViewModelFactory
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
@@ -214,10 +210,6 @@ class AppModule(private val application: Application) {
     fun provideProdErrorReporter(): ExceptionReporter {
         return CrashlyticsExceptionReporter()
     }
-
-    @Provides
-    @Singleton
-    fun provideRemoteLogger(): RemoteLogger = RemoteLogger(Answers.getInstance())
 
     @Provides
     @Singleton
@@ -489,11 +481,9 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideAppVersionManager(repository: AppVersioningRepository,
-                                 applicationInfo: ApplicationInfo,
-                                 remoteLogger: RemoteLogger): AppVersionManager {
+                                 applicationInfo: ApplicationInfo): AppVersionManager {
         return AppVersionManager(repository = repository,
-                                 applicationInfo = applicationInfo,
-                                 remoteLogger = remoteLogger)
+                                 applicationInfo = applicationInfo)
     }
 
     @Provides

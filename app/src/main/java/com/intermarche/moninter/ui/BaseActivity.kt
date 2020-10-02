@@ -454,6 +454,25 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
+    fun forceLoadUsabilla(formId: String) {
+        if (isUsabillaEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
+            Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
+                override fun formLoadSuccess(formClient: FormClient) {
+                    if (!isFinishing) {
+                        usabillaFragment = formClient.fragment
+                        supportFragmentManager.beginTransaction().replace(R.id.usabilla_frame, formClient.fragment, "usabilla_frame_tag").commit()
+                    }
+                }
+
+                override fun mainButtonTextUpdated(p0: String?) { }
+
+                override fun formLoadFail() {
+                    Timber.e("Usabilla formLoadFail")
+                }
+            })
+        }
+    }
+
     /**
      * Override this method if the feedback button should be absent from this page
      */

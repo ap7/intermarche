@@ -38,6 +38,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartCo
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingFragment
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
+import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoMilestoneDialogFragment
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
@@ -140,6 +141,7 @@ interface AppComponent {
     fun inject(activity: FavouriteActivity)
     fun inject(fragment: ChooseBetweenShoppingListsDialogFragment)
     fun inject(fragment: GeneralEditTextDialogFragment)
+    fun inject(fragment: SmartConsoMilestoneDialogFragment)
     fun inject(activity: CheckoutAuthenticationActivity)
     fun inject(activity: CheckoutSignUpSuccessActivity)
     fun inject(fragment: ProductFamilyFragment)

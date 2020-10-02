@@ -108,6 +108,7 @@
     <color name="shortcut_fill_color">#252525</color>
     <color name="score_innit_text_background">#F7F7F7</color>
     <color name="smart_conso_feature_discovery">#1d1d1d</color>
+    <color name="smart_conso_usabilla">#63098b</color>
     <color name="additive_level_name_text_color">#4B4B4B</color>
     <color name="none_additives_text_color">#4b4b4b</color>
     <!--smart_conso-->

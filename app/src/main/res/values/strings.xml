@@ -1797,6 +1797,16 @@
     <string name="conset_smart_conso_text">J\'accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
     <string name="accept">J’accepte</string>
     <string name="decline">Je refuse</string>
+    <string name="milestone_continue">Continuer</string>
+    <string name="milestone_back">Retour</string>
+    <string name="milestone_half_title">Déjà à mi-parcours !</string>
+    <string name="milestone_half_message">Vous avez répondu à la moitié des questions. Ne vous arrêtez pas en si bon chemin !\n\nContinuez à répondre pour profiter prochainement d’un score 100% personnalisé.</string>
+    <string name="milestone_half_usabilla">Faites une pause en nous partageant votre avis.</string>
+    <string name="milestone_usabilla_cta">Donner mon avis</string>
+    <string name="milestone_finished_title_cta">Commencer vos courses</string>
+    <string name="milestone_finished_title">Bravo !</string>
+    <string name="milestone_finished_message">Merci d’avoir répondu à toutes les questions. Vous allez pouvoir profiter d’un score 100% personnalisé très bientôt !</string>
+    <string name="milestone_finished_usabilla">Alors, que pensez-vous de cet avant-goût du score Innit personnalisé ?</string>
 
     <string name="smart_conso_beta_title">Une avant-première, rien que pour vous.​</string>
     <string name="smart_conso_beta_text_1">Répondez dès maintenant aux questions qui vous feront bénéficier d’un score personnalisé très bientôt, selon votre profil et vos préférences.</string>

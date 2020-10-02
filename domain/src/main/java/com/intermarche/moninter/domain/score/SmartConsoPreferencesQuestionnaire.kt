@@ -82,6 +82,13 @@ fun SmartConsoPreferencesQuestion.hasAnswer(): Boolean {
     return answeredValue.isNotEmpty() || (answers?.any { it.selected } == true)
 }
 
+fun SmartConsoPreferencesQuestion.resetTemporaryAnswers() {
+    temporaryAnsweredValue = null
+    answers?.filter { it.temporarySelected != null }?.forEach {
+        it.temporarySelected = null
+    }
+}
+
 @Parcelize
 enum class SmartConsoPreferencesQuestionStyleType : Parcelable {
     NUMERIC,

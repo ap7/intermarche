@@ -1,24 +1,20 @@
 package com.intermarche.moninter.ui.account.management.smartconso.questionnaire
 
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.util.DisplayMetrics
-import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.PagerSnapHelper
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireActivityBinding
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
+import com.intermarche.moninter.system.USABILLA_FORM_100_ID_SES_SURVEY
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
@@ -30,11 +26,12 @@ import com.intermarche.moninter.ui.utils.databinding.attachSnapHelperWithListene
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.usabilla.sdk.ubform.Usabilla
+import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 import javax.inject.Inject
-import kotlin.math.roundToInt
 
-class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartconso_preferences_questionnaire_activity) {
+class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartconso_preferences_questionnaire_activity), OnMilestoneDialogActionListener {
 
     companion object {
         const val SMART_CONSO_PREFERENCES_KEY = "smart_conso_preferences_key"
@@ -49,6 +46,8 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     lateinit var viewModel: SmartConsoPreferencesQuestionnaireViewModel
 
     private val bindings by bind<SmartconsoPreferencesQuestionnaireActivityBinding>(R.id.questionnaire_layout)
+
+    private var lastUsabillaTokenOpened: String? = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,8 +71,16 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         recyclerViewQuestions.attachSnapHelperWithListener(PagerSnapHelper(), SnapOnScrollListener.Behavior.NOTIFY_ON_SCROLL_STATE_IDLE, object : OnSnapPositionChangeListener {
             override fun onSnapPositionChange(position: Int) {
                 viewModel.onNewQuestionDisplayed(position)
+
             }
         })
+    }
+
+    override fun onBackPressed() {
+        if (LocalFeatureFlipping.isUsabillaEnabled() && LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
+            Usabilla.sendEvent(this, USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT)
+        }
+        super.onBackPressed()
     }
 
     private fun observeViewModels() {
@@ -89,51 +96,27 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
             viewModel.switchScrollMode()
             refreshAfterFiltersChange()
         })
+        viewModel.forceRefreshPosition.observe(this, Observer {
+            recyclerViewQuestions.adapter?.notifyItemChanged(it)
+        })
 
         /**
          * Milestones
          */
-        viewModel.questionnaireHalfQuestionsRemaining.observe(this, Observer {
-            it?.let {
-                showMilestonePopup(R.layout.smartconso_milestone_half, it.first, it.second)
+        viewModel.milestoneLiveData.observe(this, Observer {
+            it?.let { pair ->
+                if (pair.second != null) {
+                    SmartConsoMilestoneDialogFragment.newInstance(pair.first, pair.second, supportFragmentManager, this)
+                }
             }
         })
-        viewModel.questionnaireEndReachedQuestionsRemaining.observe(this, Observer {
-            it?.let {
-                showMilestonePopup(R.layout.smartconso_milestone_finished_almost, it.first, it.second)
+        viewModel.finishedAllQuestionsLiveData.observe(this, Observer {
+            if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
+                openBeta(USABILLA_FORM_100_ID_SES_SURVEY)
+            } else {
+                viewModel.openFinishedDialog()
             }
         })
-        viewModel.questionnaireEndReached.observe(this, Observer {
-            it?.let {
-                showMilestonePopup(R.layout.smartconso_milestone_finished, it.first, it.second)
-            }
-        })
-    }
-
-    var dialogMilestone: AlertDialog? = null
-
-    private fun showMilestonePopup(layout: Int, questionsAnswered: Int, questionsTotal: Int) {
-        val dialogBuilder = AlertDialog.Builder(this)
-        val view = LayoutInflater.from(this).inflate(layout, null)
-        view.findViewById<TextView>(R.id.text_nb_questions).text = "$questionsAnswered/$questionsTotal questions"
-        val percent = (questionsAnswered.toFloat() / questionsTotal.toFloat() * 100f).roundToInt()
-        view.findViewById<TextView>(R.id.percent).text = "$percent%"
-        view.findViewById<Button>(R.id.button_start_shopping).setOnClickListener {
-            dialogMilestone?.dismiss()
-        }
-        view.findViewById<TextView>(R.id.text_back).setOnClickListener {
-            dialogMilestone?.dismiss()
-        }
-
-        val thumb = view.findViewById<ImageView>(R.id.thumb)
-        val params = thumb.layoutParams as ConstraintLayout.LayoutParams
-        params.horizontalBias = (questionsAnswered.toFloat() / questionsTotal.toFloat())
-        thumb.layoutParams = params
-
-        dialogBuilder.setView(view)
-
-        dialogMilestone = dialogBuilder.create()
-        dialogMilestone?.show()
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
@@ -167,13 +150,35 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         recyclerViewQuestions.adapter?.notifyDataSetChanged()
         recyclerViewQuestions.recycledViewPool.clear()
     }
+
+    //region Usabilla
+    override fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
+        super.onUsabillaFormClosed(feedbackResult)
+        if (lastUsabillaTokenOpened == USABILLA_FORM_100_ID_SES_SURVEY) {
+            viewModel.openFinishedDialog()
+        }
+    }
+
+    override fun openBeta(id: String) {
+        lastUsabillaTokenOpened = id
+        Handler().postDelayed({ forceLoadUsabilla(id) }, 100)
+    }
+    //endregion
+
+    override fun goBackToRecap() {
+        finish()
+    }
 }
 
-enum class SmartConsoQuestionnaireMilestone(var seen: Boolean = false) {
-    HALF,
-    FINISHED,
-    FINISHED_MISSING,
-    BETA
+enum class SmartConsoQuestionnaireMilestone(val textTitle: Int, val textMessage: Int, val textFeedback: Int,
+                                            var seen: Boolean = false) {
+    HALF(R.string.milestone_half_title, R.string.milestone_half_message, R.string.milestone_half_usabilla),
+    FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message, R.string.milestone_finished_usabilla),
+    FINISHED_MISSING(R.string.milestone_finished_title, R.string.milestone_finished_title, R.string.milestone_finished_usabilla)
 }
 
+interface OnMilestoneDialogActionListener {
+    fun openBeta(id: String)
+    fun goBackToRecap()
+}
 

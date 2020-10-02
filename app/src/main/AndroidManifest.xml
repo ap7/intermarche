@@ -431,7 +431,7 @@
 			android:name=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
 			android:label="@string/score_custom_button"
 			android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
-			android:theme="@style/AppTheme.SmartConso"></activity>
+			android:theme="@style/AppTheme.SmartConso"/>
 		<activity
 			android:name=".ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity"
 			android:label="@string/score_filter_title"

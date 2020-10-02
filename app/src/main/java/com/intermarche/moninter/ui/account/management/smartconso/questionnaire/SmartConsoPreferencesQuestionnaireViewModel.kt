@@ -14,12 +14,14 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.score.*
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterOrientation
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.system.USABILLA_FORM_100_ID_SES_SURVEY
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.getPictoTheme
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
 import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesQuestionEntryViewModel
@@ -41,6 +43,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
                                                   private val screenSize: DisplayMetrics, var smartConsoPreferences: SmartConsoPreferences?) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
 
     val scrollToPositionAfterUserAction = MutableLiveData<Pair<Int, Int>>()
+    val forceRefreshPosition = MutableLiveData<Int>()
 
     private var lastPositionViewed = 0
 
@@ -54,16 +57,13 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     val displayedQuestionsEntriesList = ObservableArrayList<AutobindedViewModel>()
     private val answersFilled = HashMap<Int, SmartConsoPreferencesAnsweredValue>()
 
-    // Milestone triggers
-    val questionnaireEndReached = MutableLiveData<Pair<Int, Int>>()
-    val questionnaireHalfQuestionsRemaining = MutableLiveData<Pair<Int, Int>>()
-    val questionnaireEndReachedQuestionsRemaining = MutableLiveData<Pair<Int, Int>>()
+    // Milestone trigger
+    val finishedAllQuestionsLiveData = MutableLiveData<Boolean>()
+    val milestoneLiveData = MutableLiveData<Pair<SmartConsoQuestionnaireMilestone, SmartConsoPreferencesQuestionnaire?>>()
 
     private val half = SmartConsoQuestionnaireMilestone.HALF
-    private val beta = SmartConsoQuestionnaireMilestone.BETA
     private val finished = SmartConsoQuestionnaireMilestone.FINISHED
     private val finishedMissing = SmartConsoQuestionnaireMilestone.FINISHED_MISSING
-
 
     //region Databinding Utils
     var horizontalScroll = ObservableBoolean(refreshFilters.value?.orientation ?: SmartConsoPreferencesFilterOrientation.HORIZONTAL == SmartConsoPreferencesFilterOrientation.HORIZONTAL)
@@ -85,6 +85,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
             setQuestionsSelection()
             transformQuestionsForAdapter(it.smartConsoPreferencesQuestions)
             refreshColorTheme()
+            initMilestonesStates()
         }, {
             Timber.e(it.toString())
         })
@@ -188,9 +189,14 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     fun onNewQuestionDisplayed(position: Int) {
         // Don't trigger code if not needed
         if (position != lastPositionViewed) {
-            if ((position > lastPositionViewed) && rawDisplayedQuestionsEntriesList[lastPositionViewed].mandatory && !rawDisplayedQuestionsEntriesList[lastPositionViewed].isAnswered()) {
+            if ((position > lastPositionViewed) && rawDisplayedQuestionsEntriesList[lastPositionViewed].mandatory && !rawDisplayedQuestionsEntriesList[lastPositionViewed].hasAnswer()) {
                 scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_NO_DELAY)
             } else {
+                if (rawDisplayedQuestionsEntriesList[lastPositionViewed].hasTemporaryAnswer()) {
+                    // If the question we swiped had temporary answers, we ignore them and refresh the cell through livedata
+                    rawDisplayedQuestionsEntriesList[lastPositionViewed].resetTemporaryAnswers()
+                    forceRefreshPosition.value = lastPositionViewed
+                }
                 lastPositionViewed = position
                 refreshColorTheme()
             }
@@ -215,34 +221,44 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
                 position + 1 < rawDisplayedQuestionsEntriesList.size -> {
                     scrollToPositionAfterUserAction.value = Pair(position + 1, SCROLL_NO_DELAY)
                 }
-                hasQuestionsRemaining() && !finishedMissing.seen -> {
-                    finishedMissing.seen = true
-                    questionnaireEndReachedQuestionsRemaining.value = Pair(questionsAnswered(), smartConsoPreferencesQuestionnaire?.smartConsoPreferencesQuestions?.size
-                            ?: 1)
-                }
 
             }
         }
-        hasReachedHalf()
-        if (!hasQuestionsRemaining() && !finished.seen) {
+        milestoneDisplay()
+    }
+
+    private fun initMilestonesStates() {
+        if (hasReachedHalfQuestions()) {
+            half.seen = true
+        }
+        if (hasFinishedAllQuestions()) {
             finished.seen = true
-            questionnaireEndReached.value = Pair(questionsAnswered(), smartConsoPreferencesQuestionnaire?.smartConsoPreferencesQuestions?.size
-                    ?: 1)
         }
     }
 
-    private fun hasReachedHalf() {
-        if (!half.seen && rawDisplayedQuestionsEntriesList.count { it.isAnswered() } > (rawDisplayedQuestionsEntriesList.size / 2)) {
+    private fun milestoneDisplay() {
+        if (hasReachedHalfQuestions()) {
             half.seen = true
-            questionnaireHalfQuestionsRemaining.value = Pair(questionsAnswered(), smartConsoPreferencesQuestionnaire?.smartConsoPreferencesQuestions?.size
-                    ?: 1)
+            milestoneLiveData.value = Pair(half, smartConsoPreferencesQuestionnaire)
+        }
+
+        if (hasFinishedAllQuestions()) {
+            finishedAllQuestionsLiveData.value = true
+        }
+    }
+
+    private fun hasReachedHalfQuestions() = !half.seen && rawDisplayedQuestionsEntriesList.count { it.isAnswered() } > (rawDisplayedQuestionsEntriesList.size / 2)
+
+    private fun hasFinishedAllQuestions() = !hasQuestionsRemaining() && !finished.seen
+
+    fun openFinishedDialog() {
+        if (!finished.seen) {
+            finished.seen = true
+            milestoneLiveData.value = Pair(finished, smartConsoPreferencesQuestionnaire)
         }
     }
 
     private fun hasQuestionsRemaining() = rawDisplayedQuestionsEntriesList.any { !it.isAnswered() }
-
-    private fun questionsAnswered() = smartConsoPreferencesQuestionnaire?.smartConsoPreferencesQuestions?.count { it.isAnswered() }
-            ?: 0
 
     private fun getCurrentPositionFromQuestion(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion): Int? {
         return rawDisplayedQuestionsEntriesList.indexOf(rawDisplayedQuestionsEntriesList.firstOrNull { it.questionId == smartConsoPreferencesQuestion.questionId })

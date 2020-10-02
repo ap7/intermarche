@@ -12,6 +12,7 @@ import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.cardview.widget.CardView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.res.ResourcesCompat
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
@@ -210,4 +211,11 @@ fun View.isFullyVisible(): Boolean {
         return true
     }
     return false
+}
+
+@BindingAdapter("setHorizontalBias")
+fun setHorizontalBias(view: View, bias: Float) {
+    val params = view.layoutParams as ConstraintLayout.LayoutParams
+    params.horizontalBias = bias
+    view.layoutParams = params
 }

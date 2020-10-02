@@ -123,7 +123,7 @@
 
 			<TextView
 				android:id="@+id/textQuestionnaireSkip"
-				visible="@{model.skipQuestionEnabled}"
+				visible="@{model.skipEnabled}"
 				android:layout_width="wrap_content"
 				android:layout_height="0dp"
 				android:layout_marginLeft="@dimen/value_32dp"
@@ -148,9 +148,9 @@
 				android:layout_marginBottom="@dimen/value_16dp"
 				android:fontFamily="@font/intermarche_regular"
 				android:text="* : Cette question est obligatoire"
-				android:textColor="#303030"
+				android:textColor="@color/text_light_shade"
 				android:ellipsize="marquee"
-				android:textSize="15sp"
+				android:textSize="12sp"
 				app:layout_constraintBottom_toTopOf="@id/buttonQuestionnaireValidate"
 				app:layout_constraintLeft_toLeftOf="parent"
 				app:layout_constraintRight_toRightOf="parent"/>

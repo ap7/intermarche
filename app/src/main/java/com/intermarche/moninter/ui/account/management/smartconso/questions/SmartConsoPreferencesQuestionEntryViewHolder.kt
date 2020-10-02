@@ -38,6 +38,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
                                                   override val layout: Int = R.layout.smartconso_preferences_question_page,
                                                   override val variable: Int = BR.model) : AutobindedViewModel {
 
+    val skipEnabled = ObservableBoolean(isSkipQuestionEnabled())
     val validateEnabled = ObservableBoolean(getEnableValueForButton())
     val validateAlpha = ObservableFloat(getAlphaValueForButton())
     val validateMessage = ObservableInt(getValidateMessage())
@@ -172,14 +173,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
 
     //region CTA Listeners
     fun onSkipQuestion() {
-        // When we skip, we uncheck all the unsaved answers
-        smartConsoPreferencesQuestionEntry.apply {
-            temporaryAnsweredValue = null
-            answers?.filter { it.temporarySelected != null }?.forEach {
-                it.temporarySelected = null
-            }
-        }
-
+        smartConsoPreferencesQuestionEntry.resetTemporaryAnswers()
         forceRefreshRecycler()
         updateValidateButton()
         onQuestionIgnored?.invoke(smartConsoPreferencesQuestionEntry)
@@ -242,8 +236,8 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
         return context.resources.getDimension(dimId)
     }
 
-    fun isSkipQuestionEnabled(): Boolean {
-        return !(smartConsoPreferencesQuestionEntry.mandatory || questionsSize == indexQuestionDisplayed + 1)
+    private fun isSkipQuestionEnabled(): Boolean {
+        return !((smartConsoPreferencesQuestionEntry.mandatory && !smartConsoPreferencesQuestionEntry.hasAnswer()) || questionsSize == indexQuestionDisplayed + 1)
     }
 
     fun isMandatoryQuestionEnabled(): Boolean {
@@ -273,6 +267,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(val smartConsoPreferencesQuest
         validateAlpha.set(getAlphaValueForButton())
         validateEnabled.set(getEnableValueForButton())
         validateMessage.set(getValidateMessage())
+        skipEnabled.set(isSkipQuestionEnabled())
     }
 
     private fun getAlphaValueForButton(): Float {

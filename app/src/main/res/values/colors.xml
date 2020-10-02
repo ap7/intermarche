@@ -118,5 +118,7 @@
     <color name="smart_conso_progression_end_color">#ffb400</color>
     <color name="smart_conso_accent_color">#16641d</color>
     <color name="text_smart_conso_title">#343434</color>
+    <color name="end_color_smart_conso">#16641d</color>
+    <color name="start_color_smart_conso">#549539</color>
 
 </resources>

@@ -40,29 +40,14 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
     lateinit var factory: SmartConsoOnBoardingViewModelFactory
     val viewModel by viewModels<SmartConsoOnBoardingViewModel> { factory }
     var adapter: SmartConsoOnBoardingAdapter? = null
-    val numberOfSlides = if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) 3 else 2
+
     private val onPageChangeCallback: OnPageChangeCallback = object : OnPageChangeCallback() {
         var needUpdate = true
         override fun onPageSelected(position: Int) {
             super.onPageSelected(position)
-            viewModel.skipVisible.set(position < (numberOfSlides - 1))
             sendScreenTag()
-            adapter?.getItem(position)?.let {
-                if (it is BETA) {
-                    smart_conso_onboarding.setBackgroundResource(R.drawable.bg_smart_conso_beta)
-                    needUpdate = true
-                } else {
-                    if (needUpdate) {
-                        smart_conso_onboarding.setBackgroundResource(R.drawable.bg_smart_conso_recap_title)
-                    } else {
-                        needUpdate = false
-                    }
-                }
-            }
         }
-
     }
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,7 +61,7 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
             sendScreenTag()
             clipToPadding = false
             clipChildren = false
-            offscreenPageLimit = numberOfSlides
+            offscreenPageLimit = adapter?.itemCount ?: 3
             pager.setPageTransformer(MarginPageTransformer(this@SmartConsoOnBoardingActivity.convertDpToPixel(8)))
             indicator.setViewPager2(pager)
         }

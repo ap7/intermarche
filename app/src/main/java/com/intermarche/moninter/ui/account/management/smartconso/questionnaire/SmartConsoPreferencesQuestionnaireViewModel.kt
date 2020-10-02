@@ -207,10 +207,9 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
         smartConsoPreferencesQuestionnaire?.let { safeQuestionnaire ->
             val question = rawDisplayedQuestionsEntriesList[lastPositionViewed]
             safeQuestionnaire.getThemeFromQuestion(question.themeId)?.let {
-                 it.getPictoTheme()?.let {pictoId->
-                     themePicto.set(pictoId)
-                 }
-                themeBackground.set(ColorDrawable(Color.parseColor(it.color)))
+                it.getPictoTheme()?.let { pictoId ->
+                    themePicto.set(pictoId)
+                }
             }
         }
     }

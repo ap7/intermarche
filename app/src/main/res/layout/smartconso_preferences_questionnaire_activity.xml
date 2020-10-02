@@ -56,8 +56,8 @@
 				whenNotVisible='@{"invisible"}'
 				android:layout_width="match_parent"
 				android:layout_height="0dp"
-				android:background="@{model.themeBackground}"
-				app:layout_constraintBottom_toBottomOf="@id/guidelineBackground"
+                android:background="@drawable/bg_smart_conso_recap_title"
+                app:layout_constraintBottom_toBottomOf="@id/guidelineBackground"
 				app:layout_constraintLeft_toLeftOf="parent"
 				app:layout_constraintRight_toRightOf="parent"
 				app:layout_constraintTop_toTopOf="parent" />

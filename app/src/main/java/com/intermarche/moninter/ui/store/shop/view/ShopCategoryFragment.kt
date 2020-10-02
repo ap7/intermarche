@@ -191,7 +191,7 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onShoppingCartClick(model: CellProductModel) {
-        dialog = activity!!.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
+        dialog = activity?.addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
         tagManager.sendAddToCartFromShop(model.product)
@@ -199,13 +199,16 @@ class ShopCategoryFragment : BaseFragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        delegate!!.showQuantityPicker(model.product,model.offerId)
+        delegate?.showQuantityPicker(model.product, model.offerId)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromShop(model.product)
     }
 
     override fun onInnitDisplayed(view: View) {
-        TapTargetUtils.showHighlight(activity as AppCompatActivity, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
+        (activity as? AppCompatActivity)?.let {
+            TapTargetUtils.showHighlight(it, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
+        }
+
     }
 
     override fun onQuickViewOpened(product: Product) {

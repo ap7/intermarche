@@ -20,7 +20,7 @@ import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterOri
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
-import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.account.management.smartconso.onboarding.getPictoTheme
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
 import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesQuestionEntryViewModel
 import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
@@ -67,8 +67,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
 
     //region Databinding Utils
     var horizontalScroll = ObservableBoolean(refreshFilters.value?.orientation ?: SmartConsoPreferencesFilterOrientation.HORIZONTAL == SmartConsoPreferencesFilterOrientation.HORIZONTAL)
-    val themePictoUrl = ObservableString("")
-    val themeTint = ObservableInt(0)
+    val themePicto = ObservableInt(0)
     val themeBackground = ObservableField<Drawable?>()
     //endregion
 
@@ -202,8 +201,9 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
         smartConsoPreferencesQuestionnaire?.let { safeQuestionnaire ->
             val question = rawDisplayedQuestionsEntriesList[lastPositionViewed]
             safeQuestionnaire.getThemeFromQuestion(question.themeId)?.let {
-                themePictoUrl.set(it.picto ?: "")
-                themeTint.set(Color.parseColor(it.color))
+                 it.getPictoTheme()?.let {pictoId->
+                     themePicto.set(pictoId)
+                 }
                 themeBackground.set(ColorDrawable(Color.parseColor(it.color)))
             }
         }

@@ -60,7 +60,7 @@
     <string name="account_item_orders_title">Mes commandes</string>
     <string name="account_item_preferences_subtitle">Contact et notifications</string>
     <string name="account_item_preferences_title">Mes préférences</string>
-    <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
+    <string name="account_item_score_subtitle">Personnaliser mon score</string>
     <string name="account_item_score_title">@string/score_title</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
@@ -1677,9 +1677,9 @@
     <string name="rating_sav_dialog_negative_button">Non</string>
 
     <!--score-->
-    <string name="score_title">MesCoursesEnMieux</string>
+    <string name="score_title">Mon score Innit</string>
     <string name="score_custom_button">Personnaliser votre score</string>
-     <string name="score_filter">Filtrer</string>
+    <string name="score_filter">Filtrer</string>
     <string name="score_filter_title">Filtres</string>
     <string name="score_filter_delete">Réinitialiser</string>
     <string name="score_filter_orientation_title">Affichage</string>
@@ -1785,18 +1785,41 @@
     <!--smart_conso-->
     <string name="smart_conso_validate">Valider</string>
     <string name="smart_conso_modify">Modifier</string>
-    <string name="smart_conso_optin_uncheck_dialog_title">Etes-vous sur de vouloir désactiver ces préférences ?</string>
-    <string name="smart_conso_preferences_delet_dialog_title">Etes-vous sur de vouloir supprimer ces préférences ?</string>
-    <string name="smart_conso_optin_uncheck_dialog_message">Nullam elementum pretium porta. In lacinia nisl quis massa pellentesque, non porttitor sem tincidunt.</string>
-    <string name="smart_conso_preferences_delet_dialog_message">Nullam elementum pretium porta. In lacinia nisl quis massa pellentesque, non porttitor sem tincidunt.</string>
-    <string name="smart_conso_optin_uncheck_dialog_button_text">Je désactive</string>
-    <string name="smart_conso_preferences_delet_dialog_button_text">Je supprime</string>
+    <string name="smart_conso_optin_uncheck_dialog_title">Êtes-vous certain de vouloir refuser l’utilisation de vos données ?​​</string>
+    <string name="smart_conso_preferences_delet_dialog_title">Êtes-vous certain de vouloir effacer vos réponses ?​</string>
+    <string name="smart_conso_optin_uncheck_dialog_message">En refusant que vos données de préférences alimentaires soient utilisées, vous perdrez toutes vos réponses et donc la personnalisation de votre score Innit.</string>
+    <string name="smart_conso_preferences_delet_dialog_message">En confirmant la réinitialisation des questions, vous perdrez toutes vos réponses et donc la personnalisation de votre score Innit.</string>
+    <string name="smart_conso_optin_uncheck_dialog_button_text">Confirmer</string>
+    <string name="smart_conso_preferences_delet_dialog_button_text">Confirmer</string>
     <string name="smart_conso_delete_ok">Les prefrences ont été supprimées</string>
     <string name="smart_progession_text">%1s/%2s questions </string>
-    <string name="smart_conso_recap_top_text">Quelques petites questions pour vraiment simplifier vos courses.\n\n​Vous verrez, ça vaut le coup de prendre le temps d’y répondre.​\n\n​Vos réponses permettent de prendre en compte vos préférences alimentaires et votre profil dans le calcul du score Innit. Ce score devient ainsi le vôtre, il est 100% personnalisé pour chaque produit. Il vous aide lors de vos courses pour choisir les produits qui correspondent le plus à vos attentes. Et ça, ça change tout.\n\n​​Vous pouvez compléter et modifier vos réponses à tout moment.\n\n​​Lancez-vous !</string>
+    <string name="smart_conso_recap_top_text">Parce que l’on ne fait pas tous les mêmes choix alimentaires.​\nParce que nos envies, nos valeurs et nos besoins ne sont pas ceux des autres. Et puis parce que savoir si ce que l’on consomme est bon pour nous ou pour la planète, c’est important.​\nAlors, on vous aide à choisir, un peu mieux, tous les jours, en fonction de vos préférences. Et cela, grâce à un score calculé en toute transparence, pour vous, par Innit, spécialiste indépendant de la nutrition.\n\n​Pour cela, Innit prend en compte votre profil, vos préférences alimentaires (allergies, régimes spéciaux, habitudes, etc), vos attentes… Il vous suffit donc de répondre à nos questions et de les modifier autant de fois que vous le souhaiterez.\n\n​A partir de vos réponses, le score alors personnalisé vous permet d’identifier, en un clin d’œil, les produits qui correspondent le mieux à vos attentes. ​</string>
     <string name="conset_smart_conso_text">J\'accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
     <string name="accept">J’accepte</string>
     <string name="decline">Je refuse</string>
+
+    <string name="smart_conso_beta_title">Une avant-première, rien que pour vous.​</string>
+    <string name="smart_conso_beta_text_1">Répondez dès maintenant aux questions qui vous feront bénéficier d’un score personnalisé très bientôt, selon votre profil et vos préférences.</string>
+    <string name="smart_conso_beta_text_2">Et comme c’est une avant-première, nous comptons sur vous pour nous ​partager votre avis !​</string>
+    <string name="smart_conso_scroll">Comment ça marche ?</string>
+    <string name="scroll_smart_conso_text">Vous pouvez déplacer les questions de façon horizontal ou vertical</string>
+    <string name="scroll_smart_conso_filter">Vous pouvez choisir de répondre aux questions que vous voulez, dans l’ordre que vous voulez</string>
+    <string name="scroll_smart_conso_text_horizantale_only">Baladez-vous pour répondre aux questions. C’est facile !\n\nVous pouvez choisir de répondre aux questions que vous voulez, dans l’ordre que vous voulez.</string>
+    <string name="smart_conso_theme">De quoi on parle ?</string>
+    <string name="c_est_parti">C’est parti !</string>
+    <string name="skip"><u>Passer</u></string>
+    <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez d’autres questions sur le score Innit ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
+    <string name="reset">Reinitialiser</string>
+    <string name="faq">FAQ</string>
+    <string name="smart_conso_title_recap">Pourquoi personnaliser mon score?</string>
+    <string name="customise_innit_score_empty">Personnalisez votre score !</string>
+    <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
+    <string name="recap_smart_conso_cgu">Données personnelles</string>
+    <string name="recap_smart_conso_delet_preferences">Effacer mes réponses</string>
+    <string name="consentements">Consentements</string>
+    <string name="smart_conso_start_questionnaire">Commencer</string>
+    <string name="smart_conso_continu_questionnaire">Continuer</string>
+    <string name="smart_conso_modify_questionnaire">Modifier mes réponses</string>
 
     <!-- Optins-->
     <!-- Account creation -->
@@ -1822,24 +1845,5 @@
     <string name="analytics_debug_title">Analytics</string>
     <string name="tag_detail_empty">TAG VIDE</string>
 
-
-    <string name="beta">Beta</string>
-    <string name="smart_conso_beta_text_1">Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius</string>
-    <string name="smart_conso_beta_text_2">Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius</string>
-    <string name="smart_conso_scroll">Déplacement</string>
-    <string name="scroll_smart_conso_text">Vous pouvez déplacer les questions de façon horizontal ou vertical</string>
-    <string name="scroll_smart_conso_filter">Vous pouvez choisir de répondre aux questions que vous voulez, dans l’ordre que vous voulez</string>
-    <string name="scroll_smart_conso_text_horizantale_only">Vous pouvez déplacer les questions de façon horizontal</string>
-    <string name="smart_conso_theme">Les thèmes</string>
-    <string name="c_est_parti">C’est parti !</string>
-    <string name="skip"><u>Passer</u></string>
-	<string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez d’autres questions sur le score Innit ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
-    <string name="reset">Reinitialiser</string>
-    <string name="faq">FAQ</string>
-    <string name="customise_innit_score_empty">Personnalisez votre score !</string>
-    <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
-	<string name="recap_smart_conso_cgu">Données personnelles</string>
-	<string name="recap_smart_conso_delet_preferences">Effacer mes réponses</string>
-    <string name="consentements">Consentements</string>
 
 </resources>

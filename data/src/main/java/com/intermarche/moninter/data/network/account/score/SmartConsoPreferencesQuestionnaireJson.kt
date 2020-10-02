@@ -23,7 +23,6 @@ data class SmartConsoPreferencesThemeJson(
         @SerializedName("id") val themeId: Int,
         @SerializedName("value") val name: String,
         @SerializedName("description") val description: String?,
-        @SerializedName("picto") val picto: String?,
         @SerializedName("color") val color: String)
 
 data class SmartConsoPreferencesResponseTypeJson(

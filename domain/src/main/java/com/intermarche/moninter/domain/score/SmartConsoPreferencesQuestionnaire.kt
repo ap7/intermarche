@@ -48,7 +48,7 @@ fun SmartConsoPreferencesQuestionnaire.getResponseTypeFromQuestion(typeId: Int):
 }
 
 @Parcelize
-data class SmartConsoPreferencesThemes(val themeId: Int, val name: String, val description: String?, val picto: String?, val color: String) : Parcelable
+data class SmartConsoPreferencesThemes(val themeId: Int, val name: String, val description: String?, val color: String) : Parcelable
 
 fun SmartConsoPreferencesThemes.getColorFromTheme() = Color.parseColor(color)
 

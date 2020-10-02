@@ -42,8 +42,8 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
     var adapter: SmartConsoOnBoardingAdapter? = null
     val numberOfSlides = if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) 3 else 2
     private val onPageChangeCallback: OnPageChangeCallback = object : OnPageChangeCallback() {
+        var needUpdate = true
         override fun onPageSelected(position: Int) {
-            var needUpdate = true
             super.onPageSelected(position)
             viewModel.skipVisible.set(position < (numberOfSlides - 1))
             sendScreenTag()

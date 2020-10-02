@@ -6,9 +6,7 @@ import android.animation.Animator.AnimatorListener
 import android.animation.ValueAnimator
 import android.net.Uri
 import android.view.animation.AccelerateDecelerateInterpolator
-import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableFloat
-import androidx.databinding.ObservableInt
+import androidx.databinding.*
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
@@ -16,18 +14,15 @@ import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseSmartConsoOptinViewModel
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.ONBORDING
@@ -65,14 +60,26 @@ class SmartConsoRecapViewModel(accountService: AccountService,
     val visibleAfterAnimation: ObservableFloat = ObservableFloat(0F)
     val preferencesDeletedComplete: MutableLiveData<Boolean> = MutableLiveData()
     val preferencesDeletedFailed: MutableLiveData<Pair<Throwable, Boolean>> = MutableLiveData()
-    val titleText: ObservableString = ObservableString(androidResources.getString(R.string.customise_innit_score_empty))
     val optinSwitchVisible: ObservableBoolean = ObservableBoolean(false)
     val optinStatus: MutableLiveData<Boolean> = MutableLiveData()
     val isQuestionnaireCompleted: ObservableBoolean = ObservableBoolean(false)
-    val questionnaireState: MutableLiveData<QUESTIONNAIRE_STATE> = MutableLiveData()
-    val eventLabel = ObservableString("")
+    val questionnaireStateObservable: MutableLiveData<QUESTIONNAIRE_STATE> = MutableLiveData()
+
+    val questionnaireState = ObservableField<QUESTIONNAIRE_STATE>()
+
+
+    init {
+        questionnaireState.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                questionnaireState.get()?.let {
+                    questionnaireStateObservable.value = it
+
+                }
+            }
+        })
+    }
+
     private var answeredQuestion by Delegates.observable<Int>(0) { _, _, newValue ->
-        titleText.set(if (newValue > 0) androidResources.getString(R.string.customise_innit_score_not_empty) else androidResources.getString(R.string.customise_innit_score_empty))
         progressionText.set(androidResources.getString(R.string.smart_progession_text, newValue.toString(), max.get().toString()))
         val progressionFloat = newValue.toFloat()
         val maxFloat = max.get().toFloat()
@@ -114,7 +121,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
     val progressionText: ObservableString = ObservableString("")
     var smartConsoPreferences: SmartConsoPreferences? = null
     var currentRatio = 0F
-    var startAnimationEnd = false
+    private var startAnimationEnd = false
 
     fun onStartAnimationEnd() {
         ValueAnimator.ofFloat(0.0F, 1.0F).apply {
@@ -162,14 +169,11 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                         return@onErrorReturn 0
                     }
                     .subscribe({
-                        when (it) {
+                        questionnaireState.set(when (it) {
                             0 -> QUESTIONNAIRE_STATE.START_QUESTIONNAIRE
-                            max.get() -> QUESTIONNAIRE_STATE.CONTINUE_QUESTIONNAIRE
-                            else -> QUESTIONNAIRE_STATE.END_QUESTIONNAIRE
-                        }.apply {
-                            this@SmartConsoRecapViewModel.eventLabel.set(eventLabel)
-                            questionnaireState.value = this
-                        }
+                            max.get() -> QUESTIONNAIRE_STATE.END_QUESTIONNAIRE
+                            else -> QUESTIONNAIRE_STATE.CONTINUE_QUESTIONNAIRE
+                        })
                         isQuestionnaireCompleted.set(it == max.get())
                         loadingAnswers.set(false)
                         answeredQuestion = it
@@ -203,6 +207,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                         smartConsoPreferences = null
                         answeredQuestion = 0
                         isQuestionnaireCompleted.set(false)
+                        questionnaireState.set(QUESTIONNAIRE_STATE.START_QUESTIONNAIRE)
                         if (updateOptin) updateOptinSmartConso(false)
                         preferencesDeletedComplete.postValue(true)
                     }, {
@@ -247,6 +252,6 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
 class NoAccountFound() : Throwable()
 
-enum class QUESTIONNAIRE_STATE(val screenName: String, val eventLabel: String) {
-    START_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL), CONTINUE_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL), END_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL)
+enum class QUESTIONNAIRE_STATE(val screenName: String, val eventLabel: String, val ctaStringId: Int) {
+    START_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL, R.string.smart_conso_start_questionnaire), CONTINUE_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL, R.string.smart_conso_continu_questionnaire), END_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL, R.string.smart_conso_modify_questionnaire)
 }

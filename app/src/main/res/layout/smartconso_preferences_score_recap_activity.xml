@@ -117,7 +117,7 @@
 							android:layout_width="@dimen/value_0dp"
 							android:layout_height="wrap_content"
 							android:fontFamily="@font/opensans_bold"
-							android:text="@{model.titleText}"
+							android:text="@string/smart_conso_title_recap"
 							android:textAlignment="center"
 							android:textColor="@color/white"
 							android:textSize="16sp"
@@ -330,9 +330,10 @@
 					android:layout_height="@dimen/value_48dp"
 					android:layout_marginHorizontal="@dimen/value_16dp"
 					android:layout_marginBottom="@dimen/value_16dp"
+					textRes="@{model.questionnaireState.ctaStringId}"
 					android:onClick="@{()->model.onUpdatePreferencesClicked()}"
-					android:text="@string/score_custom_button"
-					app:eventLabel="@{model.eventLabel}"
+					tools:text="@string/score_custom_button"
+					app:eventLabel="@{model.questionnaireState.eventLabel}"
 					app:eventName="@string/interaction_my_score_questionnaire" />
 			</FrameLayout>
 

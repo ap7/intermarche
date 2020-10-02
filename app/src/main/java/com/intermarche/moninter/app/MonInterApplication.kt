@@ -146,8 +146,7 @@ class MonInterApplication : BuildTypeApplication() {
                 val idField = R.string::class.java.getDeclaredField(key);
                 idField.getInt(idField);
             } catch (e: java.lang.Exception) {
-                e.printStackTrace();
-                -1;
+                 -1
             }
         }
     }

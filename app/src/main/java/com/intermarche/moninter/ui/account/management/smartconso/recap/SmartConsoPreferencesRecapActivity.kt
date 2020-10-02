@@ -86,7 +86,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
 
             }
         }
-        viewModel.questionnaireState.observe(this, Observer {
+        viewModel.questionnaireStateObservable.observe(this, Observer {
             tagManager.tagScreenView(this, it.screenName)
         })
 
@@ -120,21 +120,26 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
             if (optinSwitchCompat.isChecked) {
                 updateOptin(true)
             } else {
-                showAlertDialog {
-                    this.setIcon(R.drawable.img_warning)
-                    this.setTitle(R.string.smart_conso_optin_uncheck_dialog_title)
-                    this.setMessage(R.string.smart_conso_optin_uncheck_dialog_message)
-                    this.setCancelable(false)
-                    this.setPositiveButton(R.string.smart_conso_optin_uncheck_dialog_button_text) { dialogInterface, _ ->
-                        tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_optout), eventLabel = getString(R.string.event_label_disable))
-                        dialogInterface.dismiss()
-                        viewModel.deleteSmartConsoPreferences(true)
+                if (viewModel.hasPreferences()) {
+                    showAlertDialog {
+                        this.setIcon(R.drawable.img_warning)
+                        this.setTitle(R.string.smart_conso_optin_uncheck_dialog_title)
+                        this.setMessage(R.string.smart_conso_optin_uncheck_dialog_message)
+                        this.setCancelable(false)
+                        this.setPositiveButton(R.string.smart_conso_optin_uncheck_dialog_button_text) { dialogInterface, _ ->
+                            tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_optout), eventLabel = getString(R.string.event_label_disable))
+                            dialogInterface.dismiss()
+                            viewModel.deleteSmartConsoPreferences(true)
+                        }
+                        this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
+                            tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_optout), eventLabel = getString(R.string.event_label_cancel))
+                            dialogInterface.dismiss()
+                            findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true
+                        }
                     }
-                    this.setNegativeButton(R.string.cancel) { dialogInterface, _ ->
-                        tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_optout), eventLabel = getString(R.string.event_label_cancel))
-                        dialogInterface.dismiss()
-                        findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true
-                    }
+                } else {
+                    tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_optout), eventLabel = getString(R.string.event_label_disable))
+                    updateOptin(false)
                 }
             }
         }

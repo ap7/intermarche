@@ -21,9 +21,8 @@ fun SmartConsoPreferencesThemeJson.toQuestionnaireTheme(): SmartConsoPreferences
             themeId = themeId,
             name = name,
             description = description,
-            picto = picto,
             color = color
-     )
+    )
 }
 
 fun SmartConsoPreferencesResponseTypeJson.toQuestionnaireResponseType(): SmartConsoPreferencesResponseType {

@@ -324,9 +324,10 @@
 				android:layout_height="wrap_content"
 				android:background="@color/white">
 
-				<com.intermarche.moninter.ui.widget.GATagButtonView
+				<com.intermarche.moninter.ui.widget.LoadingButton
 					style="@style/AppTheme.Button"
 					android:layout_width="match_parent"
+                    loading="@{model.loadingAnswers}"
 					android:layout_height="@dimen/value_48dp"
 					android:layout_marginHorizontal="@dimen/value_16dp"
 					android:layout_marginBottom="@dimen/value_16dp"

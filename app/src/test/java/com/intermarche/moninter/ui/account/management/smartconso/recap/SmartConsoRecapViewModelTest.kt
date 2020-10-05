@@ -59,20 +59,6 @@ class SmartConsoRecapViewModelTest {
     @JvmField
     var instantTaskExecutorRule: InstantTaskExecutorRule = InstantTaskExecutorRule()
 
-    @Test
-    fun should_redirect_to_optin_when_option_screen_not_showed() {
-        val optins = Data.onlineAccount.optins?.copy(smartConso = Random.nextBoolean())
-        val account = Data.onlineAccount.copy(optins = optins)
-        given(onlinePreferences.isSmartConsoConsetShowed()).willReturn(false)
-        given(userProfile.getAccount()).willReturn(account)
-        viewModel.redirectionLiveData.observeForever {
-            Truth.assertThat(it).isInstanceOf(SmartConsoRedirection.OPTIN::class.java)
-        }
-
-        viewModel.onUpdatePreferencesClicked()
-
-
-    }
 
     @Test
     fun should_redirect_to_optin_when_option_is_off() {

@@ -219,9 +219,10 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun updateStatus() {
-        optinSwitchVisible.set(onlinePreferences.isSmartConsoConsetShowed())
+        val isOptin = getOptin()
+        optinStatus.value = isOptin
+        optinSwitchVisible.set(onlinePreferences.isSmartConsoConsetShowed()||isOptin)
         getRemoteData()
-        optinStatus.value = getOptin()
     }
 
 
@@ -235,7 +236,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
 
     private fun getRedirection(): SmartConsoRedirection {
-        return if (!getOptin() || !onlinePreferences.isSmartConsoConsetShowed()) {
+        return if (!getOptin()) {
             OPTIN()
         } else {
             if (!onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()) {

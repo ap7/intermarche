@@ -1251,7 +1251,7 @@
 
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
-    <string name="onboarding_cta_skip">Passer </string>
+    <string name="onboarding_cta_skip"><u>Passer</u></string>
     <string name="onboarding_cta_done">C\'est parti !</string>
 
     <string name="onboarding_step1_toolbar_title">Bienvenue dans la version bêta</string>
@@ -1678,7 +1678,7 @@
 
     <!--score-->
     <string name="score_title">Mon score Innit</string>
-    <string name="score_custom_button">Personnaliser votre score</string>
+    <string name="score_custom_button">Personnalisez votre score</string>
     <string name="score_filter">Filtrer</string>
     <string name="score_filter_title">Filtres</string>
     <string name="score_filter_delete">Réinitialiser</string>
@@ -1814,22 +1814,24 @@
     <string name="smart_conso_scroll">Comment ça marche ?</string>
     <string name="scroll_smart_conso_text">Vous pouvez déplacer les questions de façon horizontal ou vertical</string>
     <string name="scroll_smart_conso_filter">Vous pouvez choisir de répondre aux questions que vous voulez, dans l’ordre que vous voulez</string>
-    <string name="scroll_smart_conso_text_horizantale_only">Baladez-vous pour répondre aux questions. C’est facile !\n\nVous pouvez choisir de répondre aux questions que vous voulez, dans l’ordre que vous voulez.</string>
+    <string name="scroll_smart_conso_text_1">Baladez-vous pour répondre aux questions. C’est facile !</string>
+    <string name="scroll_smart_conso_text_2">Vous pouvez choisir de répondre aux questions que vous voulez, dans l’ordre que vous voulez.</string>
     <string name="smart_conso_theme">De quoi on parle ?</string>
     <string name="c_est_parti">C’est parti !</string>
     <string name="skip"><u>Passer</u></string>
     <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez d’autres questions sur le score Innit ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
     <string name="reset">Reinitialiser</string>
-    <string name="faq">FAQ</string>
+    <string name="faq">Consulter notre FAQ</string>
     <string name="smart_conso_title_recap">Pourquoi personnaliser mon score?</string>
     <string name="customise_innit_score_empty">Personnalisez votre score !</string>
     <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
     <string name="recap_smart_conso_cgu">Données personnelles</string>
-    <string name="recap_smart_conso_delet_preferences">Effacer mes réponses</string>
+    <string name="recap_smart_conso_delet_preferences">Réinitialiser</string>
     <string name="consentements">Consentements</string>
     <string name="smart_conso_start_questionnaire">Commencer</string>
     <string name="smart_conso_continu_questionnaire">Continuer</string>
     <string name="smart_conso_modify_questionnaire">Modifier mes réponses</string>
+    <string name="smart_conso_requried">* Cette question est indispensable pour continuer</string>
 
     <!-- Optins-->
     <!-- Account creation -->

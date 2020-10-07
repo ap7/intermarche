@@ -17,6 +17,7 @@ import com.intermarche.moninter.databinding.SmartConsoOnBoardingActivityBinding
 import com.intermarche.moninter.databinding.SmartConsoThemesLayoutBinding
 import com.intermarche.moninter.domain.featureflipping.FeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.system.USABILLA_EVENT_REQUEST_CODE
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.PagerViewBaseActivity
@@ -67,12 +68,12 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
             if (nextPosition < (pager?.adapter?.itemCount ?: 0)) {
                 pager.currentItem = nextPosition
             } else {
-                goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this, smartConsoPreferences = null))
+                goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this, smartConsoPreferences = null), USABILLA_EVENT_REQUEST_CODE)
                 finish()
             }
         })
         viewModel.skipClicked.observe(this, Observer {
-            goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this, smartConsoPreferences = null))
+            goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this, smartConsoPreferences = null), USABILLA_EVENT_REQUEST_CODE)
             finish()
         })
     }

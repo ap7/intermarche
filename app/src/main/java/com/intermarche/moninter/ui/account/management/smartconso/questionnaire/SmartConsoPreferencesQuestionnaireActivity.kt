@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management.smartconso.questionnaire
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -61,6 +62,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        displayUpAsBack(true)
 
         // We pass actual width screen to viewModel as it will be used later in the RecyclerView children
         val displayMetrics = DisplayMetrics()
@@ -101,10 +103,8 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     }
 
     override fun onBackPressed() {
-        if (LocalFeatureFlipping.isUsabillaEnabled() && LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
-            Usabilla.sendEvent(this, USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT)
-        }
-        super.onBackPressed()
+        setResult(Activity.RESULT_OK)
+        finish()
     }
 
     private fun observeViewModels() {
@@ -114,7 +114,6 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
             Handler().postDelayed({
                 recyclerViewQuestions.smoothScrollToPosition(position)
             }, delay.toLong())
-            recyclerViewQuestions.smoothScrollToPosition(position)
         })
         viewModel.refreshFilters.observe(this, Observer {
             viewModel.switchScrollMode()
@@ -157,6 +156,10 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
             R.id.filter -> {
                 startActivityForResult(SmartConsoQuestionsFilterActivity.createIntent(this, viewModel.refreshFilters.value, viewModel.smartConsoPreferencesQuestionnaire), FILTERS_ACTIVITY_RESULT_KEY)
             }
+            android.R.id.home -> {
+                onBackPressed()
+                return true
+            }
         }
         return super.onOptionsItemSelected(item)
     }
@@ -187,7 +190,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
 
     override fun openBeta(id: String) {
         lastUsabillaTokenOpened = id
-        Handler().postDelayed({ forceLoadUsabilla(id) }, 100)
+        forceLoadUsabilla(id)
     }
     //endregion
 

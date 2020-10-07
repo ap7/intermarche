@@ -14,6 +14,7 @@ import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
@@ -212,7 +213,8 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                         preferencesDeletedComplete.postValue(true)
                     }, {
                         loading.set(false)
-                        preferencesDeletedFailed.postValue(Pair(it, updateOptin))
+                        if (!(it is ServiceNotFoundException)){
+                            preferencesDeletedFailed.postValue(Pair(it, updateOptin))}
                     }))
         }
     }

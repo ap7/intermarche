@@ -7,6 +7,7 @@ import android.os.Handler
 import android.util.DisplayMetrics
 import android.view.Menu
 import android.view.MenuItem
+import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.PagerSnapHelper
 import com.intermarche.moninter.R
@@ -15,11 +16,14 @@ import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
 import com.intermarche.moninter.system.USABILLA_FORM_100_ID_SES_SURVEY
+import com.intermarche.moninter.system.USABILLA_FORM_50_ID_SES_SURVEY
+import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_ACTIVITY_RESULT_KEY
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_KEY
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.OnSnapPositionChangeListener
 import com.intermarche.moninter.ui.utils.SnapOnScrollListener
 import com.intermarche.moninter.ui.utils.databinding.attachSnapHelperWithListener
@@ -40,6 +44,8 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         }
     }
 
+    private  var reviewDialog: AlertDialog?=null
+
     @Inject
     lateinit var factoryViewModel: SmartConsoPreferencesQuestionnaireViewModelFactory
 
@@ -48,6 +54,8 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     private val bindings by bind<SmartconsoPreferencesQuestionnaireActivityBinding>(R.id.questionnaire_layout)
 
     private var lastUsabillaTokenOpened: String? = ""
+    var isMilestoneDialogFragmentShowing = false
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,6 +82,22 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
 
             }
         })
+    }
+
+    override fun onUserShakePhone() {
+        if (reviewDialog?.isShowing == true||isMilestoneDialogFragmentShowing) return
+        reviewDialog = showAlertDialog {
+            setIcon(R.drawable.ic_shake)
+            setTitle(R.string.smart_conso_review_dialog_title)
+            setMessage(R.string.smart_conso_review_dialog_message)
+            setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _->
+                dialog.dismiss()
+                openBeta(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY)
+            }
+            setNegativeButton(R.string.cancel){ dialog, _->
+                dialog.dismiss()
+            }
+        }
     }
 
     override fun onBackPressed() {
@@ -107,6 +131,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
             it?.let { pair ->
                 if (pair.second != null) {
                     SmartConsoMilestoneDialogFragment.newInstance(pair.first, pair.second, supportFragmentManager, this)
+                    isMilestoneDialogFragmentShowing=true
                 }
             }
         })
@@ -117,6 +142,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
                 viewModel.openFinishedDialog()
             }
         })
+
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
@@ -168,6 +194,10 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     override fun goBackToRecap() {
         finish()
     }
+
+    override fun onDismissMilestoneDialog() {
+        isMilestoneDialogFragmentShowing=false
+    }
 }
 
 enum class SmartConsoQuestionnaireMilestone(val textTitle: Int, val textMessage: Int, val textFeedback: Int,
@@ -180,5 +210,6 @@ enum class SmartConsoQuestionnaireMilestone(val textTitle: Int, val textMessage:
 interface OnMilestoneDialogActionListener {
     fun openBeta(id: String)
     fun goBackToRecap()
+    fun onDismissMilestoneDialog()
 }
 

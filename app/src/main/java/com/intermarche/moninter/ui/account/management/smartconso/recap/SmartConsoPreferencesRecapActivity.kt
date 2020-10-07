@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartCons
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
@@ -151,7 +152,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
             optinSwitchCompat.isChecked = true
             showAlertDialog {
                 this.setIcon(R.drawable.img_warning)
-                this.setMessage(it.first.toCommonErrorStringRes(true))
+                this.setMessage(it.first.toCommonErrorString(resources = resources,isWriteOperation = true,showServiceMessage = true))
                 this.setNegativeButton(getString(R.string.cancel)) { dialogInterface, _ ->
                     dialogInterface.dismiss()
                     findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true

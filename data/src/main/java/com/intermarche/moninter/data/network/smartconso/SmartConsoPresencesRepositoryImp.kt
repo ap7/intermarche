@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.smartconso
 
 import android.annotation.SuppressLint
 import com.intermarche.moninter.data.network.BadRequestException
+import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredEvent
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredJson
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredValueJson
@@ -13,6 +14,7 @@ import com.intermarche.moninter.data.network.account.score.toQuestionnaireAnswer
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -39,10 +41,27 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
                             }
                 }.onErrorResumeNext {
                     Timber.e(it.toString())
-                    questionnaireDao.getAllAnswers(accountId)
-                            .map {
-                                SmartConsoPreferences(questionnaireId, answers = it.map { it.toDomaine() })
-                            }
+                    if(it is ServiceNotFoundException){
+                        Observable.fromCallable {
+                            questionnaireDao.deleteAllAnswers(accountId)
+                        }
+                                .subscribeOn(ItmSchedulers.io())
+                                .observeOn(ItmSchedulers.mainThread()).subscribe({
+                                                                                     Timber.d("deleted row $it")
+
+                                                                                 }, {
+                                                                                     Timber.e(it.toString())
+
+                                                                                 })
+                        return@onErrorResumeNext Single.error(it)
+
+                    }else{
+                        questionnaireDao.getAllAnswers(accountId)
+                                .map {
+                                    SmartConsoPreferences(questionnaireId, answers = it.map { it.toDomaine() })
+                                }
+                    }
+
                 }
 
     }
@@ -86,26 +105,25 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
-                    Timber.d("event questionnaire insert")
-                }, {
-                    Timber.e(it.toString())
-                })
+                               Timber.d("event questionnaire insert")
+                           }, {
+                               Timber.e(it.toString())
+                           })
     }
 
 
     override fun deletePreferences(accountId: String, questionnaireId: Int): Completable {
         return smartConsoPrefrencesApi.deletSmartConsoPreferences(accountId, questionnaireId).doOnComplete {
-            questionnaireDao.deleteAllAnswers(accountId)
             Single.fromCallable {
                 questionnaireDao.deleteAllAnswers(accountId)
             }.subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread()).subscribe({
-                        Timber.d("deleted row $it")
+                                                                             Timber.d("deleted row $it")
 
-                    }, {
-                        Timber.e(it.toString())
+                                                                         }, {
+                                                                             Timber.e(it.toString())
 
-                    })
+                                                                         })
 
         }
     }

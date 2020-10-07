@@ -1809,6 +1809,9 @@
     <string name="milestone_finished_usabilla">Alors, que pensez-vous de cet avant-goût du score Innit personnalisé ?</string>
 
     <string name="smart_conso_beta_title">Une avant-première, rien que pour vous.​</string>
+    <string name="smart_conso_shake_title">Votre avis compte pour nous !​</string>
+    <string name="smart_conso_shake_message_1">Nous vous proposerons de donner votre avis tout au long des questions.</string>
+    <string name="smart_conso_shake_message_2">Si vous remarquez un problème, vous pouvez nous le partager directement en secouant votre téléphone. N’oubliez pas de joindre une capture d’écran à votre message. ​</string>
     <string name="smart_conso_beta_text_1">Répondez dès maintenant aux questions qui vous feront bénéficier d’un score personnalisé très bientôt, selon votre profil et vos préférences.</string>
     <string name="smart_conso_beta_text_2">Et comme c’est une avant-première, nous comptons sur vous pour nous ​partager votre avis !​</string>
     <string name="smart_conso_scroll">Comment ça marche ?</string>
@@ -1831,6 +1834,9 @@
     <string name="smart_conso_start_questionnaire">Commencer</string>
     <string name="smart_conso_continu_questionnaire">Continuer</string>
     <string name="smart_conso_modify_questionnaire">Modifier mes réponses</string>
+    <string name="smart_conso_review_dialog_message">Dites-nous tout ! Vous pouvez même nous joindre une capture d’écran à votre message.</string>
+    <string name="smart_conso_review_dialog_title">Vous avez remarqué un problème ?</string>
+    <string name="smart_conso_review_positive_button">Signaler un problème​</string>
     <string name="smart_conso_requried">* Cette question est indispensable pour continuer</string>
 
     <!-- Optins-->

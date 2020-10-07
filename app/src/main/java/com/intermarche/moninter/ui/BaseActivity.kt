@@ -9,6 +9,10 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -32,6 +36,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isUsabillaEnabled
@@ -81,6 +86,7 @@ import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
+import kotlin.math.abs
 
 
 abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Boolean = true) : NetworkBaseActivity() {
@@ -96,7 +102,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     lateinit var signOutViewModel: SignOutViewModel
 
     var screenName: String = javaClass.simpleName
-    var contentSquareScreenName : String? = null
+    var contentSquareScreenName: String? = null
     var dialogLoyaltyCanceled: AlertDialog? = null
 
     val baseCompositeDisposable = CompositeDisposable()
@@ -120,6 +126,51 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     private val closerFilter: IntentFilter = IntentFilter(UbConstants.INTENT_CLOSE_FORM)
     private val closerCampaignFilter: IntentFilter = IntentFilter(UbConstants.INTENT_CLOSE_CAMPAIGN)
+
+
+    lateinit var sensorManager: SensorManager
+    var lastShakeTimeStamp :Long? = null
+    var accel = 10F
+    var currentAccel = SensorManager.GRAVITY_EARTH
+    var lastAccel = SensorManager.GRAVITY_EARTH
+    val sensorListener = object : SensorEventListener {
+        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+
+        override fun onSensorChanged(event: SensorEvent) {
+            val y = event.values[1]
+            lastAccel = currentAccel
+            currentAccel = abs(y)
+            val delta = currentAccel - lastAccel
+            accel = accel * 0.9F + delta
+            if (accel > 10) {
+                Timber.d("shake! $accel $delta")
+                val eventTimeStamp = System.currentTimeMillis()
+                val lastEventTimeStamp = lastShakeTimeStamp
+                lastEventTimeStamp?.let{
+                    if (eventTimeStamp-it>500){
+                        onUserShakePhone()
+                        lastShakeTimeStamp=lastEventTimeStamp
+                    }
+                }?:kotlin.run {
+                    onUserShakePhone()
+                    lastShakeTimeStamp=lastEventTimeStamp
+                }
+            }
+        }
+    }
+
+    open fun onUserShakePhone() {
+        if (BuildConfig.DEBUG) {
+            val isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureFlippingIds.DISPLAY_WORDING_FEATURE_ID)
+            LocalFeatureFlipping.updateFeature(FeatureFlippingIds.DISPLAY_WORDING_FEATURE_ID, !isChecked)
+
+            // restart activity
+            finish()
+            overridePendingTransition(0, 0)
+            startActivity(intent)
+            overridePendingTransition(0, 0)
+        }
+    }
 
     private val usabillaReceiverClosePassive: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -148,6 +199,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
         if (shouldShowDidomi && LocalFeatureFlipping.isDidomiEnabled()) {
@@ -297,6 +349,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     override fun onResume() {
+        sensorManager.registerListener(sensorListener, sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER), SensorManager.SENSOR_DELAY_NORMAL)
         super.onResume()
         sendScreenTag()
         tagManager.setBatchDoNotDisturbMode(false)
@@ -360,6 +413,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     override fun onPause() {
+        sensorManager.unregisterListener(sensorListener)
         super.onPause()
         LocalBroadcastManager.getInstance(this).unregisterReceiver(ratingBroadcastReceiver)
     }
@@ -369,8 +423,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         super.onDestroy()
     }
 
-    lateinit var rootView : FrameLayout
-    var usabillaButton : TextView? = null
+    lateinit var rootView: FrameLayout
+    var usabillaButton: TextView? = null
 
     override fun setContentView(layoutResID: Int) {
         prepareView(layoutResID)
@@ -464,7 +518,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                     }
                 }
 
-                override fun mainButtonTextUpdated(p0: String?) { }
+                override fun mainButtonTextUpdated(p0: String?) {}
 
                 override fun formLoadFail() {
                     Timber.e("Usabilla formLoadFail")
@@ -522,7 +576,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                     .subscribe(
                             { appVersionInfo ->
                                 isCheckVersionServiceEmitting = false
-                                appVersionInfo.message ?: run{
+                                appVersionInfo.message ?: run {
                                     failureAction.invoke()
                                     return@subscribe
                                 }
@@ -661,7 +715,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
-    fun  isTagContextInitialized(): Boolean {
+    fun isTagContextInitialized(): Boolean {
         return ::tagContext.isInitialized
     }
 }

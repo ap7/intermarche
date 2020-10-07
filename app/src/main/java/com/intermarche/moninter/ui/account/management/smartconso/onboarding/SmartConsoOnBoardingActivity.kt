@@ -2,8 +2,6 @@ package com.intermarche.moninter.ui.account.management.smartconso.onboarding
 
 import android.content.Context
 import android.os.Bundle
-import android.transition.Fade
-import android.transition.TransitionManager
 import androidx.activity.viewModels
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
@@ -15,10 +13,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_BETA_SMART_CONSO
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_SCROLL_SMART_CONSO
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_THEMES_SMART_CONSO
-import com.intermarche.moninter.databinding.SmartConsoBetaOnboardingFragmentBinding
 import com.intermarche.moninter.databinding.SmartConsoOnBoardingActivityBinding
-import com.intermarche.moninter.databinding.SmartConsoScrollLayoutBinding
 import com.intermarche.moninter.databinding.SmartConsoThemesLayoutBinding
+import com.intermarche.moninter.domain.featureflipping.FeatureFlipping
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -42,7 +39,6 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
     var adapter: SmartConsoOnBoardingAdapter? = null
 
     private val onPageChangeCallback: OnPageChangeCallback = object : OnPageChangeCallback() {
-        var needUpdate = true
         override fun onPageSelected(position: Int) {
             super.onPageSelected(position)
             sendScreenTag()
@@ -112,7 +108,7 @@ class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boardi
 }
 
 class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) : FragmentStateAdapter(fragmentActivity) {
-    private val fragments: List<ONBARDING_FRAGEMENT> = if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) listOf(BETA, SCROLL, THEMES) else listOf(SCROLL, THEMES)
+    private val fragments: List<ONBARDING_FRAGEMENT> =listOf(BETA, SCROLL,SHAKE, THEMES).filter { it.enabled }
     override fun getItemCount(): Int = fragments.size
 
     override fun createFragment(position: Int): Fragment {
@@ -123,8 +119,9 @@ class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) : Fragment
 
 }
 
-sealed class ONBARDING_FRAGEMENT(val layout: Int, val screenName: String)
-object BETA : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_beta_onboarding_fragment, screenName = SCREEN_TUTO_BETA_SMART_CONSO)
+sealed class ONBARDING_FRAGEMENT(val layout: Int, val screenName: String?,val enabled : Boolean=true)
+object BETA : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_beta_onboarding_fragment, screenName = SCREEN_TUTO_BETA_SMART_CONSO,enabled = LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled())
+object SHAKE : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_shake_onboarding_fragment, screenName = null)
 object SCROLL : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_scroll_layout, screenName = SCREEN_TUTO_SCROLL_SMART_CONSO)
 object THEMES : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_themes_layout, screenName = SCREEN_TUTO_THEMES_SMART_CONSO)
 

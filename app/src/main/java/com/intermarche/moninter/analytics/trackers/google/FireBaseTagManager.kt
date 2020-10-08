@@ -119,6 +119,10 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
         }
     }
 
+    fun sendEventName(eventName: String) {
+        fireBaseAnalytics.logEvent(eventName, null)
+    }
+
     fun sendEcomTag(eComTag: EComTag) {
         eventDebug.addTag(eComTag.name to eComTag.eComBundle)
         if (DidomiFeatureFlipping.googleAnalyticsEnabled) {

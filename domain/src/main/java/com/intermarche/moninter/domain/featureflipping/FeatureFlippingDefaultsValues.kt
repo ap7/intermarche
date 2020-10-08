@@ -49,4 +49,5 @@ object FeatureFlippingIds {
     const val SMARTCONSO_QUESTIONNAIRE_ID = "smartconso_qestionnaire"
     const val SMARTCONSO_QUESTIONNAIRE_FILTER_ID = "smartconso_qestionnaire_filter"
     const val SMARTCONSO_QUESTIONNAIRE_BETA = "smartconso_qestionnaire_beta"
+    const val SMARTCONSO_QUESTIONNAIRE_50PERCENT = "smartconso_50percent"
 }

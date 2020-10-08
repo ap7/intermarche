@@ -15,10 +15,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireActivityBinding
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
-import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
-import com.intermarche.moninter.system.USABILLA_FORM_100_ID_SES_SURVEY
-import com.intermarche.moninter.system.USABILLA_FORM_50_ID_SES_SURVEY
 import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
+import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
@@ -31,7 +29,6 @@ import com.intermarche.moninter.ui.utils.databinding.attachSnapHelperWithListene
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 import javax.inject.Inject
@@ -45,7 +42,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         }
     }
 
-    private  var reviewDialog: AlertDialog?=null
+    private var reviewDialog: AlertDialog? = null
 
     @Inject
     lateinit var factoryViewModel: SmartConsoPreferencesQuestionnaireViewModelFactory
@@ -87,16 +84,16 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     }
 
     override fun onUserShakePhone() {
-        if (reviewDialog?.isShowing == true||isMilestoneDialogFragmentShowing) return
+        if (reviewDialog?.isShowing == true || isMilestoneDialogFragmentShowing) return
         reviewDialog = showAlertDialog {
             setIcon(R.drawable.ic_shake)
             setTitle(R.string.smart_conso_review_dialog_title)
             setMessage(R.string.smart_conso_review_dialog_message)
-            setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _->
+            setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _ ->
                 dialog.dismiss()
                 openBeta(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY)
             }
-            setNegativeButton(R.string.cancel){ dialog, _->
+            setNegativeButton(R.string.cancel) { dialog, _ ->
                 dialog.dismiss()
             }
         }
@@ -130,13 +127,14 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
             it?.let { pair ->
                 if (pair.second != null) {
                     SmartConsoMilestoneDialogFragment.newInstance(pair.first, pair.second, supportFragmentManager, this)
-                    isMilestoneDialogFragmentShowing=true
+                    isMilestoneDialogFragmentShowing = true
                 }
             }
         })
         viewModel.finishedAllQuestionsLiveData.observe(this, Observer {
+            tagManager.sendQuestionnaireFinished()
             if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
-                openBeta(USABILLA_FORM_100_ID_SES_SURVEY)
+                openBeta(getQuestionnaireFeedbackKey())
             } else {
                 viewModel.openFinishedDialog()
             }
@@ -183,7 +181,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     //region Usabilla
     override fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
         super.onUsabillaFormClosed(feedbackResult)
-        if (lastUsabillaTokenOpened == USABILLA_FORM_100_ID_SES_SURVEY) {
+        if (lastUsabillaTokenOpened == getQuestionnaireFeedbackKey()) {
             viewModel.openFinishedDialog()
         }
     }
@@ -199,7 +197,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     }
 
     override fun onDismissMilestoneDialog() {
-        isMilestoneDialogFragmentShowing=false
+        isMilestoneDialogFragmentShowing = false
     }
 }
 

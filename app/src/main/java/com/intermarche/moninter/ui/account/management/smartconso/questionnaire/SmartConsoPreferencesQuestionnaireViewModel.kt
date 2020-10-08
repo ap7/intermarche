@@ -2,8 +2,6 @@ package com.intermarche.moninter.ui.account.management.smartconso.questionnaire
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.util.DisplayMetrics
 import androidx.databinding.ObservableArrayList
@@ -16,12 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.score.*
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterOrientation
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
-import com.intermarche.moninter.system.USABILLA_FORM_100_ID_SES_SURVEY
+import com.intermarche.moninter.domain.smartconso.*
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.getPictoTheme
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
 import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesQuestionEntryViewModel
@@ -236,7 +229,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     }
 
     private fun milestoneDisplay() {
-        if (hasReachedHalfQuestions()) {
+        if (hasReachedHalfQuestions() && LocalFeatureFlipping.isSmartConsoQuestionnaire50PercentEnabled()) {
             half.seen = true
             milestoneLiveData.value = Pair(half, smartConsoPreferencesQuestionnaire)
         }

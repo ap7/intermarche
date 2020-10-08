@@ -1165,6 +1165,10 @@ class TagManager(private val tagLooper: TagLooper,
         criteoSdkManager.browseTag(stoFormat = stoFormat, productId = productId)
     }
 
+    fun sendQuestionnaireFinished() {
+        fireBaseTagManager.sendEventName(SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT)
+    }
+
     private fun updatePageProperties(context: Context) {
         if (context is Activity) {
             val screenTAG = screenList.firstOrNull {
@@ -1218,6 +1222,8 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL = "modifier"
         const val SCREEN_QUESTIONNAIRE_50 = "mon_score_innit_mi_parcours"
         const val SCREEN_QUESTIONNAIRE_100 = "mon_score_innit_fin_parcours"
+        const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT = "questionnaire_completed"
+
     }
 
     enum class GALLERIES_FROM_CALLED {

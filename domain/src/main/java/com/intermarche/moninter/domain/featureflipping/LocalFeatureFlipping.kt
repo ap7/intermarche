@@ -42,6 +42,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.RATING_POPUP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCAN_WITH_LIGHT_AND_BELL_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCORE_INNIT_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SMARTCONSO_QUESTIONNAIRE_50PERCENT
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SMARTCONSO_QUESTIONNAIRE_BETA
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SMARTCONSO_QUESTIONNAIRE_FILTER_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SMARTCONSO_QUESTIONNAIRE_ID
@@ -149,6 +150,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isSmartConsoQuestionnaireEnabled() = isFeatureActivated(SMARTCONSO_QUESTIONNAIRE_ID)
     fun isSmartConsoQuestionnaireFilterEnabled() = isFeatureActivated(SMARTCONSO_QUESTIONNAIRE_FILTER_ID)
     fun isSmartConsoQuestionnaireBetaEnabled() = isFeatureActivated(SMARTCONSO_QUESTIONNAIRE_BETA)
+    fun isSmartConsoQuestionnaire50PercentEnabled() = isFeatureActivated(SMARTCONSO_QUESTIONNAIRE_50PERCENT)
     fun isUsabillaEnabled() = isFeatureActivated(USABILLA_ID)
     fun isPaylineEnabled() = isFeatureActivated(PAYLINE_ID)
 }

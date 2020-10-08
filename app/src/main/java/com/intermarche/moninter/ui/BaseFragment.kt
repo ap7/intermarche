@@ -20,3 +20,4 @@ abstract class BaseFragment : Fragment() {
         Timber.e("called tagScreenView ${this.javaClass.simpleName}")
     }
 }
+

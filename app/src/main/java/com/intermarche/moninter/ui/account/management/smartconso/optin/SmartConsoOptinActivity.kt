@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management.smartconso.optin
 
 import android.content.Context
 import android.os.Bundle
+import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartConsoOptinActivityBinding
 import com.intermarche.moninter.system.USABILLA_EVENT_REQUEST_CODE
@@ -12,8 +13,12 @@ import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartCons
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.OPTIN
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.QUESTIONNAIRE
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.RECAP
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
+import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -31,7 +36,7 @@ class SmartConsoOptinActivity : BaseActivity(R.layout.smart_conso_optin_activity
         displayUpAsBack(true)
         with(factory.supplyOptinView()) {
             binding.model = this
-            redirectionLiveData.observe(this@SmartConsoOptinActivity, androidx.lifecycle.Observer {
+            redirectionLiveData.observe(this@SmartConsoOptinActivity,Observer {
                 when (it) {
                     is OPTIN -> Timber.e("redirection unknown")
                     is ONBORDING -> {
@@ -45,11 +50,19 @@ class SmartConsoOptinActivity : BaseActivity(R.layout.smart_conso_optin_activity
                     is RECAP -> {
                         finish()
                     }
+                    is URL -> {
+                        openCustomTab(it.url)
+                    }
                     else -> {
                         Timber.e("redirection unknown")
                     }
                 }
 
+            })
+            updateOptinFailed.observe(this@SmartConsoOptinActivity, Observer { throwable ->
+                throwable?.let {
+                    displaySnackbar(message = it.toCommonErrorString(resources,true,showServiceMessage = true))
+                }
             })
         }
 

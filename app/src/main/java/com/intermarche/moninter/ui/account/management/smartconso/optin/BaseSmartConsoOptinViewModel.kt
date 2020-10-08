@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
 import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -80,6 +81,9 @@ abstract class BaseSmartConsoOptinViewModel(val accountService: AccountService, 
     override fun onCleared() {
         compositeDisposable.clear()
         super.onCleared()
+    }
+    fun goToCGU() {
+        redirectionLiveData.value = URL(url = Uri.parse(com.intermarche.moninter.BuildConfig.PERSONAL_DATA_URL))
     }
 }
 

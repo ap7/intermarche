@@ -232,9 +232,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
         redirectionLiveData.value = SmartConsoRedirection.FAQ()
     }
 
-    fun goToCGU() {
-        redirectionLiveData.value = URL(url = Uri.parse(BuildConfig.PERSONAL_DATA_URL))
-    }
+
 
 
     private fun getRedirection(): SmartConsoRedirection {

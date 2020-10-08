@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.management.smartconso.optin
 
-import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
@@ -15,7 +14,7 @@ class SmartConsoOptinViewModel(accountService: AccountService,
                                onlinePreferences: OnlinePreferences) : BaseSmartConsoOptinViewModel(accountService, userProfile, onlinePreferences) {
 
 
-    val updateOptinFieldLiveData: MutableLiveData<Throwable> = MutableLiveData()
+
 
     init {
         onlinePreferences.onSmartConsoConsetShowed()
@@ -42,7 +41,7 @@ class SmartConsoOptinViewModel(accountService: AccountService,
 
     override fun onOptinUpdateFailed(optin: Boolean, throwable: Throwable) {
         super.onOptinUpdateFailed(optin, throwable)
-        updateOptinFieldLiveData.value = throwable
+        updateOptinFailed.value = throwable
     }
 
 }

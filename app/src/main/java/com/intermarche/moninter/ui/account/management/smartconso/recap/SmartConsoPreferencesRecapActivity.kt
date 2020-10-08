@@ -41,7 +41,6 @@ import kotlinx.android.synthetic.main.smartconso_preferences_score_recap_activit
 import timber.log.Timber
 import javax.inject.Inject
 
-
 class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_preferences_score_recap_activity, Type.ACCOUNT, false) {
     @Inject
     lateinit var factory: SmartConsoOptinViewModelFactory
@@ -172,7 +171,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
             val currentCheck = findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked
                     ?: false
             optinSwitchCompat.isChecked = !currentCheck
-            this.displaySnackbar(it.toCommonErrorStringRes(true), actionResId = R.string.retry, action = {
+            this.displaySnackbar(it.toCommonErrorString(resources=resources,isWriteOperation = true,showServiceMessage = true), actionResId = R.string.retry, action = {
                 optinSwitchCompat.isChecked = currentCheck
                 updateOptin(currentCheck)
             })

@@ -25,6 +25,7 @@ import javax.inject.Inject
 
 class SmartConsoMilestoneDialogFragment(val listener: OnMilestoneDialogActionListener?) : DialogFragment() {
 
+
     companion object {
         const val QUESTIONNAIRE_KEY = "QUESTIONNAIRE_KEY"
         const val MILESTONE_TYPE_KEY = "MILESTONE_KEY"

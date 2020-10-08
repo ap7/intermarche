@@ -7,7 +7,7 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import timber.log.Timber
 
-class BatchTagManager(private val sender: BatchTagSender, private val onlinePreferences: OnlinePreferences) {
+class BatchTagManager(private val sender: BatchTagSender, onlinePreferences: OnlinePreferences) {
     init {
         onlinePreferences.observeAccount()
                 .subscribe({

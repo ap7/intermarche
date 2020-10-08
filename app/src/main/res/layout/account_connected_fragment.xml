@@ -116,10 +116,17 @@
                     app:layout_constraintTop_toBottomOf="@id/account_item_orders_title" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-			<androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_item_score_ses"
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/account_item_score_ses"
 				android:layout_width="match_parent"
 				android:layout_height="@dimen/value_72dp"
 				android:background="@drawable/clickable_button_background">
+
+                <ImageView android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:src="@drawable/ic_beta"
+                    android:id="@+id/beta_smart_conso_entry"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
 				<ImageView android:id="@+id/account_item_score_icon"
 					android:layout_width="@dimen/value_56dp"

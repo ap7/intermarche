@@ -12,6 +12,7 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.browser.customtabs.CustomTabsCallback
@@ -80,6 +81,7 @@ class AccountConnectedFragment : BaseFragment() {
     private val scoreView by bindView<View>(R.id.account_item_score_ses)
     private val signOutView by bindView<View>(R.id.account_signout_textview)
     private val progressBar by bindView<View>(R.id.progressBar)
+    private val betaSmartConsoEntry by bindView<ImageView>(R.id.beta_smart_conso_entry)
 
     private val disposable = CompositeDisposable()
 
@@ -218,6 +220,11 @@ class AccountConnectedFragment : BaseFragment() {
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
         if (LocalFeatureFlipping.isSmartConsoQuestionnaireEnabled()) {
             scoreView.setOnClickListener { startActivity(SmartConsoPrefencesRecapActivity.createIntent(it.context)) }
+            if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()){
+                betaSmartConsoEntry.show()
+            }else{
+                betaSmartConsoEntry.go()
+            }
         } else {
             scoreView.go()
         }

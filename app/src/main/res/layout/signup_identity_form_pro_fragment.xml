@@ -42,7 +42,9 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/signup_pro_lastname"
+                        style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="lastName"
@@ -63,7 +65,9 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/signup_pro_firstname"
+                        style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="firstName"
@@ -103,7 +107,9 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/signup_pro_company_name"
+                        style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="companyName"
@@ -125,7 +131,9 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/signup_pro_siren"
+                        style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="siren"
@@ -205,7 +213,9 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/signup_pro_postal_code"
+                        style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="postalCode"
@@ -226,7 +236,9 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/signup_pro_city"
+                        style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="cityName"
@@ -259,7 +271,9 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/signup_pro_phone"
+                        style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="phone,phoneNumber"

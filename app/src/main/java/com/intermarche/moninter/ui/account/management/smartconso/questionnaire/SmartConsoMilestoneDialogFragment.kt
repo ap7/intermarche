@@ -14,12 +14,14 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import javax.inject.Inject
 
 class SmartConsoMilestoneDialogFragment(val listener: OnMilestoneDialogActionListener?) : DialogFragment() {
 
@@ -33,6 +35,9 @@ class SmartConsoMilestoneDialogFragment(val listener: OnMilestoneDialogActionLis
             }
         }.show(fragmentManager, this::class.java.simpleName)
     }
+
+    @Inject
+    lateinit var tagManager: TagManager
 
     val factory = SmartConsoMilestoneDialogViewModelFactory()
     lateinit var viewModel: SmartConsoMilestoneDialogViewModel
@@ -49,6 +54,9 @@ class SmartConsoMilestoneDialogFragment(val listener: OnMilestoneDialogActionLis
         }
         viewModel = getViewModel {
             factory.supply(type, questionnaire)
+        }
+        activity?.let {
+            tagManager.tagScreenView(it, viewModel.getScreenTrackingValue())
         }
         observeViewModels()
     }

@@ -6,6 +6,8 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIRE_100
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIRE_50
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.domain.score.isAnswered
@@ -53,6 +55,10 @@ class SmartConsoMilestoneDialogViewModel(val type: SmartConsoQuestionnaireMilest
 
     fun betaClick() {
         buttonBetaClick.value = if (type == SmartConsoQuestionnaireMilestone.FINISHED) USABILLA_FORM_100_ID_SES_SURVEY else USABILLA_FORM_50_ID_SES_SURVEY
+    }
+
+    fun getScreenTrackingValue(): String {
+        return if (type == SmartConsoQuestionnaireMilestone.FINISHED) SCREEN_QUESTIONNAIRE_100 else SCREEN_QUESTIONNAIRE_50
     }
 }
 

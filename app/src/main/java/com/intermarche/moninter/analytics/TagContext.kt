@@ -88,20 +88,9 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     init {
         observeCategories()
         observeLoyaltyStore()
-        observeOptinSmartConso()
     }
 
 
-    @SuppressLint("CheckResult")
-    private fun observeOptinSmartConso() {
-        onlinePreferences.observeAccount()
-                .subscribe({
-                    userProperties[USER_SES_OPTIN] = it.value?.optins?.smartConso
-                    updateUserPropertiesListener?.onUpdateUserProperties()
-                }, {
-
-                })
-    }
 
     @SuppressLint("CheckResult")
     fun observeLoyaltyStore() {

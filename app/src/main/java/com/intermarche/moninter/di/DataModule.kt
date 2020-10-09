@@ -609,7 +609,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBatchTagManager(tagSender: BatchTagSender, onlinePreferences: OnlinePreferences) = BatchTagManager(tagSender, onlinePreferences = onlinePreferences)
+    fun provideBatchTagManager(tagSender: BatchTagSender) = BatchTagManager(tagSender)
 
 
     @Provides
@@ -634,7 +634,7 @@ class DataModule {
 
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext, criteoSdkManager: CriteoSdkManager): TagManager {
+    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext, criteoSdkManager: CriteoSdkManager, onlinePreferences: OnlinePreferences): TagManager {
         return TagManager(
                 tagLooper = tagLooper,
                 batchTagManager = batchTagManager,
@@ -644,6 +644,7 @@ class DataModule {
                 isDynatraceEnabled = BuildConfig.DYNATRACE_ENABLED,
                 contentSquareTagManager = contentSquareTagManager,
                 fireBaseTagManager = fireBaseTagManager,
+                onlinePreferences = onlinePreferences,
                 tagContext = tagContext)
     }
 

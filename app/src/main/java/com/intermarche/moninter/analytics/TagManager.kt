@@ -27,6 +27,7 @@ import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ValueJson
 import com.intermarche.moninter.data.util.parsePDM
 import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.data.util.toSlugify
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -68,11 +69,23 @@ class TagManager(private val tagLooper: TagLooper,
                  private val contentSquareTagManager: ContentSquareTagManager,
                  private val isDynatraceEnabled: Boolean,
                  private val fireBaseTagManager: FireBaseTagManager,
+                 private val onlinePreferences: OnlinePreferences,
                  val tagContext: TagContext) : UpdateUserPropertiesListener {
 
 
     init {
         tagContext.updateUserPropertiesListener = this
+
+        onlinePreferences.observeAccount()
+                .subscribe({
+                               Timber.e("send optin smart conso ${it.value?.optins?.smartConso}")
+                               val optin = it.value?.optins?.smartConso
+                               tagContext.userProperties[TagContext.USER_SES_OPTIN]=optin
+                               batchTagManager.sendSmartConsoOptin(optin)
+
+                           }, {
+                               Timber.e(it.toString())
+                           })
     }
 
     private var startTimeChatBot: Long? = null

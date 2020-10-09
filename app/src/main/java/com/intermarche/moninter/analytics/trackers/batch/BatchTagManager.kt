@@ -2,24 +2,18 @@ package com.intermarche.moninter.analytics.trackers.batch
 
 import com.batch.android.Batch
 import com.intermarche.moninter.analytics.TagDebug
-import com.intermarche.moninter.domain.OnlinePreferences
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
-import timber.log.Timber
 
-class BatchTagManager(private val sender: BatchTagSender, onlinePreferences: OnlinePreferences) {
-    init {
-        onlinePreferences.observeAccount()
-                .subscribe({
-                               Timber.d("Send SmartConso Optin")
-                               it.value?.let {
-                                   sender.sendSmartConsoOptin(it.optins?.smartConso ?: false)
-                               } ?: kotlin.run {
-                                   sender.sendSmartConsoOptin(null)
-                               }
-                           }, {
+class BatchTagManager(private val sender: BatchTagSender) {
 
-                           })
+
+    fun sendSmartConsoOptin(optin:Boolean?){
+        optin?.let {
+            sender.sendSmartConsoOptin(optin)
+        } ?: kotlin.run {
+            sender.sendSmartConsoOptin(null)
+        }
     }
 
 

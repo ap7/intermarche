@@ -100,7 +100,7 @@ class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favo
 
     override fun onSuccessfulListOperation(popupContext: PopupContext) {
         if (popupContext == CREATE_LIST) {
-            tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_create_shopping_list), eventLabel = null)
+            tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_create_shopping_list), eventLabel =getString( R.string.event_label_succes))
         }
         displaySnackbar(view = shopping_list_layout, messageResId = if (popupContext == CREATE_LIST) R.string.add_shopping_list_snackbar_success else R.string.rename_shopping_list_snackbar_success, duration = Snackbar.LENGTH_LONG)
         favouriteListsViewModel.reloadLists()

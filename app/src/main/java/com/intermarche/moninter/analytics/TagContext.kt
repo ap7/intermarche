@@ -21,11 +21,11 @@ import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SLOT_TIME_K
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_TOTAL_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_CODE_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_104
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_107
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_108
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_109
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_117
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_118
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_TYPE_DIMENSION
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SOCRE_INNIT_VALUE_DIMENSION
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_VAPORIZATION_DIMENSION
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_57
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_58
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_59
@@ -529,13 +529,11 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val PRODUCT_DIMENSION_64 = "dimension64"
         const val PRODUCT_DIMENSION_65 = "dimension65"
         const val PRODUCT_DIMENSION_66 = "dimension66"
-        const val PRODUCT_DIMENSION_107 = "dimension107"
-        const val PRODUCT_DIMENSION_108 = "dimension108"
-        const val PRODUCT_DIMENSION_109 = "dimension109"
-        const val PRODUCT_DIMENSION_110 = "dimension110"
-        const val PRODUCT_DIMENSION_111 = "dimension111"
-        const val PRODUCT_DIMENSION_117 = "dimension117"
-        const val PRODUCT_DIMENSION_118 = "dimension118"
+        const val PRODUCT_SCORE_INNIT_TYPE_DIMENSION = "dimension108"
+        const val PRODUCT_SOCRE_INNIT_VALUE_DIMENSION = "dimension109"
+        const val PRODUCT_SCORE_INNIT_VAPORIZATION_DIMENSION = "dimension110"
+        const val PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION = "dimension120"
+        const val PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION = "dimension121"
 
     }
 
@@ -557,25 +555,20 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
     if (LocalFeatureFlipping.isScoreInitEnabled()) {
         this.productScoreInnit?.let { scoreInnit ->
-            bundle.putString(PRODUCT_DIMENSION_107, "0")
-            bundle.putFloat(PRODUCT_DIMENSION_108, scoreInnit.score)
+            bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, "0")
+            bundle.putFloat(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score)
             if (scoreInnit.isBio) {
-                bundle.putString(PRODUCT_DIMENSION_109, "bio")
+                bundle.putString(PRODUCT_SCORE_INNIT_VAPORIZATION_DIMENSION, "bio")
             }
 
             val countAvoidAdditives = scoreInnit.additives.count { it.rating == HIGH }
-            var badLevelNutritionSectionCount = 0
-            var levelNutritionSectionCount = 0
-            productNutrition?.sections?.flatMap { productNutritionSection ->
+            val badLevelNutritionSectionCount = productNutrition?.sections?.flatMap { productNutritionSection ->
                 productNutritionSection.groups?.map { it } ?: emptyList()
-            }?.flatten()?.filter { it.InnitRating != null }?.forEach { section ->
-                levelNutritionSectionCount += 1
-                if (section.InnitRating == BAD) badLevelNutritionSectionCount += 1
-            }
+            }?.flatten()?.filter { it.InnitRating == BAD }?.count()
             if (isInDetails) {
-                bundle.putString(PRODUCT_DIMENSION_117, "${scoreInnit.additives.size}::$countAvoidAdditives")
-                if (productNutrition != null) {
-                    bundle.putString(PRODUCT_DIMENSION_118, "${badLevelNutritionSectionCount}::$levelNutritionSectionCount")
+                bundle.putString(PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION, "${scoreInnit.additives.size}::$countAvoidAdditives")
+                if (badLevelNutritionSectionCount != null) {
+                    bundle.putString(PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION, "mauvais=${badLevelNutritionSectionCount}")
                 }
 
             }

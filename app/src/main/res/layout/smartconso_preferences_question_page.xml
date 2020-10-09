@@ -138,23 +138,6 @@
 				app:layout_constraintLeft_toLeftOf="parent"
 				app:layout_constraintTop_toTopOf="@id/buttonQuestionnaireValidate" />
 
-			<TextView
-				android:id="@+id/textQuestionnaireMandatory"
-				visible="@{model.isMandatoryQuestionEnabled}"
-				android:layout_width="0dp"
-				android:layout_height="wrap_content"
-				android:layout_marginLeft="@dimen/value_32dp"
-				android:layout_marginRight="@dimen/value_32dp"
-				android:layout_marginBottom="@dimen/value_16dp"
-				android:fontFamily="@font/intermarche_regular"
-				android:text="@string/smart_conso_requried"
-				android:textColor="@color/text_light_shade"
-				android:ellipsize="marquee"
-				android:textSize="12sp"
-				app:layout_constraintBottom_toTopOf="@id/buttonQuestionnaireValidate"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"/>
-
 			<Button
 				android:id="@+id/buttonQuestionnaireValidate"
 				android:layout_width="wrap_content"

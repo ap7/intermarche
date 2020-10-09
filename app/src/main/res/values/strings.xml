@@ -1838,7 +1838,6 @@
     <string name="smart_conso_review_dialog_message">Dites-nous tout ! Vous pouvez même nous joindre une capture d’écran à votre message.</string>
     <string name="smart_conso_review_dialog_title">Vous avez remarqué un problème ?</string>
     <string name="smart_conso_review_positive_button">Signaler un problème​</string>
-    <string name="smart_conso_requried">* Cette question est indispensable pour continuer</string>
 
     <!-- Optins-->
     <!-- Account creation -->

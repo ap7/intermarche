@@ -176,7 +176,7 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                        "    {\n" +
                                          "      \"id\": \"smartconso_qestionnaire\",\n" +
                                          "      \"name\": \"Smart Conso Questionnaire\",\n" +
-                                         "      \"isEnabled\": false\n" +
+                                         "      \"isEnabled\": true\n" +
                                          "    },\n" +
                                          "    {\n" +
                                          "      \"id\": \"smartconso_qestionnaire_filter\",\n" +
@@ -186,7 +186,7 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "    {\n" +
                                          "      \"id\": \"smartconso_qestionnaire_beta\",\n" +
                                          "      \"name\": \"Smart Conso Beta\",\n" +
-                                         "      \"isEnabled\": false\n" +
+                                         "      \"isEnabled\": true\n" +
                                          "    },\n" +
                                          "    {\n" +
                                          "      \"id\": \"consent_management\",\n" +
@@ -217,11 +217,6 @@ val DEBUG_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shoppin
                                          "      \"id\": \"faq\",\n" +
                                          "      \"name\": \"FAQ\",\n" +
                                          "      \"isEnabled\": true\n" +
-                                         "    },\n" +
-                                         "    {\n" +
-                                         "      \"id\": \"smartconso_qestionnaire\",\n" +
-                                         "      \"name\": \"Smart Conso Questionnaire\",\n" +
-                                         "      \"isEnabled\": false\n" +
                                          "    },\n" +
                                          "    {\n" +
                                          "      \"id\": \"TECH_PEL_means_of_payment\",\n" +

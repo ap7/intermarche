@@ -1,13 +1,21 @@
 package com.intermarche.moninter.data.analytics
 
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.twice
+import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Test
 import org.mockito.Mockito
+import org.threeten.bp.LocalDate
 
 class TagManagerTest {
 
@@ -17,7 +25,27 @@ class TagManagerTest {
     @Before
     fun setUp() {
         tagLooper = mock()
-        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), isDynatraceEnabled = false, fireBaseTagManager = mock(), tagContext = mock(), contentSquareTagManager = mock())
+        val onlinePreferences = mock<OnlinePreferences>()
+        val partAccount = Account(
+                isPro = false,
+                email = "part@part.fr",
+                password = "password",
+                gender = Gender(1, "Unknown"),
+                address = null,
+                birthDate = LocalDate.of(2000, 1, 1),
+                cellPhone = null,
+                corporation = null,
+                firstName = "FirstName",
+                lastName = "LastName",
+                isLoyaltyPending = false,
+                loyaltyCard = null,
+                optins = null,
+                phone = "0100000000",
+                storeId = "StoreId",
+                optOuts = OptOuts()
+        )
+        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
+        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), isDynatraceEnabled = false, fireBaseTagManager = mock(), tagContext = mock(), contentSquareTagManager = mock(),onlinePreferences = onlinePreferences)
     }
 
     @Test

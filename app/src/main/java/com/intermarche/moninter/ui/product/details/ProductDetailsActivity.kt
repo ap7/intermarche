@@ -246,7 +246,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private fun highLightInnitSmiley() {
         scroll_view.post {
             scroll_view.scrollTo(0, score_container.bottom)
-            TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_1, smilley, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc, object : TapTargetView.Listener() {
+            TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_1, score_label, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc, object : TapTargetView.Listener() {
                 override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
                     super.onTargetDismissed(view, userInitiated)
                     highLightInnitScore()
@@ -256,7 +256,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     }
 
     private fun highLightInnitScore() {
-        TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_2, score_text, R.string.score_highlight_product_2_title, R.string.score_highlight_product_2_desc)
+        TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_2, text_score_bot, R.string.score_highlight_product_2_title, R.string.score_highlight_product_2_desc)
     }
 
     override fun handleBack(intent: Intent) {

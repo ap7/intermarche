@@ -317,82 +317,58 @@
             bind:layout_constraintBottom_toBottomOf="parent"
             bind:layout_constraintTop_toTopOf="@id/score_container" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/score_container"
-            stroke="@{model.getScoreInnitColor()}"
-            visible="@{model.productScoreInnit!=null}"
-            android:layout_width="wrap_content"
-            android:layout_height="21dp"
-            android:layout_marginTop="@dimen/value_4dp"
-            android:background="@drawable/score_init_product_item_background"
-            android:orientation="vertical"
-            bind:layout_constraintStart_toEndOf="@id/score_border"
-            bind:layout_constraintTop_toTopOf="parent">
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:id="@+id/score_container"
+			visible="@{model.productScoreInnit!=null}"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="@dimen/value_4dp"
+			android:background="@drawable/score_init_product_item_background"
+			android:orientation="vertical"
+			android:paddingEnd="@dimen/value_8dp"
+			bind:layout_constraintStart_toEndOf="@id/score_border"
+			bind:layout_constraintTop_toTopOf="parent">
 
-            <FrameLayout android:id="@+id/innit_logo"
-                resolveScoreBorderColor="@{model.productScoreInnit}"
-                android:layout_width="27dp"
-                android:layout_height="match_parent"
-                android:background="@color/green_dark_innit"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+			<ImageView
+				android:id="@+id/image_circle"
+				resolveScoreSolidColor="@{model.productScoreInnit}"
+				android:layout_width="@dimen/value_24dp"
+				android:layout_height="@dimen/value_24dp"
+				android:src="@drawable/bg_score_innit"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				tools:tint="@color/green_dark_innit" />
 
-                <ImageView android:layout_width="7dp"
-                    android:layout_height="12dp"
-                    android:layout_gravity="center"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/ic_innit_rooted" />
-            </FrameLayout>
+			<TextView
+				android:id="@+id/score_text"
+				android:layout_width="0dp"
+				android:layout_height="0dp"
+				android:fontFamily="@font/opensans_bold"
+				android:gravity="center"
+				android:text="@{model.scoreInnitFormatted}"
+				android:textColor="@color/white"
+				android:textSize="12sp"
+				app:layout_constraintBottom_toBottomOf="@id/image_circle"
+				app:layout_constraintEnd_toEndOf="@+id/image_circle"
+				app:layout_constraintStart_toStartOf="@id/image_circle"
+				app:layout_constraintTop_toTopOf="@id/image_circle"
+				tools:text="80" />
 
+			<ImageView
+				android:id="@+id/init"
+				android:layout_width="28dp"
+				android:layout_height="18dp"
+				android:layout_marginStart="@dimen/value_4dp"
+				android:src="@drawable/ic_innit"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintStart_toEndOf="@id/image_circle"
+				app:layout_constraintTop_toTopOf="parent" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/score_text_container"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                android:orientation="horizontal"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:minWidth="50dp"
-                android:paddingStart="@dimen/value_8dp"
-                android:paddingEnd="@dimen/value_8dp"
-                app:layout_constraintStart_toEndOf="@id/innit_logo"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <TextView android:id="@+id/score_text"
-                    style="@style/AppTheme.TextAppearance.score"
-                    resolveScoreTextColor="@{model.productScoreInnit}"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                     android:text="@{model.scoreInnitFormatted}"
-                    android:textSize="14sp"
-                    android:gravity="end"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/score_text_max"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:text="80" />
-
-                <TextView android:id="@+id/score_text_max"
-                    style="@style/AppTheme.TextAppearance.scoreMax"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="@dimen/value_2dp"
-                    android:fontFamily="@font/opensans_semibold"
-                    android:text="/100"
-                    android:textSize="9sp"
-                    app:layout_constraintBaseline_toBaselineOf="@+id/score_text"
-                    app:layout_constraintBottom_toBottomOf="@id/score_text"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/score_text"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:ignore="SmallSp" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+		</androidx.constraintlayout.widget.ConstraintLayout>
 
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-        <include android:id="@+id/search_result_cell_benefit"
+		<include android:id="@+id/search_result_cell_benefit"
             style="@style/AppTheme.Benefit"
             layout="@layout/benefit_view"
             android:visibility="gone"

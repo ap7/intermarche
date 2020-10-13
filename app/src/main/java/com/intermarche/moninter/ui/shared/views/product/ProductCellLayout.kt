@@ -24,10 +24,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
-import com.intermarche.moninter.ui.product.formattedScore
-import com.intermarche.moninter.ui.product.setScoreBorderColor
-import com.intermarche.moninter.ui.product.setScoreStrokeColor
-import com.intermarche.moninter.ui.product.setScoreTextViewColor
+import com.intermarche.moninter.ui.product.*
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
@@ -37,6 +34,7 @@ import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toOriginFormat
+import kotlinx.android.synthetic.main.product_list_item.view.*
 import kotlin.properties.Delegates
 
 
@@ -83,7 +81,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val marketPlaceDeliveryView by bindView<TextView>(R.id.market_place_delivery)
     val addToShoppingListButton by bindView<ImageView>(R.id.add_product_to_list_button)
     val flashSaleContainer by bindView<ConstraintLayout>(R.id.flash_sale_container)
-    val initLogo by bindView<FrameLayout>(R.id.innit_logo)
     private val scoreText by bindView<TextView>(R.id.score_text)
     private val scoreContainer by bindView<View>(R.id.score_container)
     private val scoreBorder by bindView<View>(R.id.score_border)
@@ -111,10 +108,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
         model.product.getScoreInnit()?.let { productScoreInit ->
             scoreText.text = productScoreInit.formattedScore()
-            setScoreTextViewColor(scoreText, productScoreInnit = productScoreInit)
-            setScoreBorderColor(scoreBorder, productScoreInnit = productScoreInit)
-            setScoreStrokeColor(scoreContainer, productScoreInit)
-            setScoreBorderColor(initLogo, productScoreInit)
+            setScoreSolidColor(image_circle, productScoreInnit = productScoreInit)
             scoreContainer.show()
             scoreBorder.show()
 

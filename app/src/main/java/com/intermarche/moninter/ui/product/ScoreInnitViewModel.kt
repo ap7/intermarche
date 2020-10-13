@@ -1,12 +1,14 @@
 package com.intermarche.moninter.ui.product
 
 import android.annotation.SuppressLint
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.widget.ImageViewCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableField
@@ -154,9 +156,16 @@ fun setScoreStrokeColor(view: View, productScoreInnit: ProductScoreInnit?) {
 }
 
 @BindingAdapter("resolveScoreSolidColor")
-fun setScoreSolidColor(view: View, productScoreInnit: ProductScoreInnit?) {
+fun setScoreSolidColor(view: ImageView, productScoreInnit: ProductScoreInnit?) {
     productScoreInnit?.getScoreColor()?.let { color ->
-        view.setBackgroundColor(color)
+        ImageViewCompat.setImageTintList(view, ColorStateList.valueOf(color))
+    }
+}
+
+@BindingAdapter("setImageViewTintColorFromScore")
+fun setImageViewTintColorFromScore(view: ImageView, color: Int?) {
+    color?.let { safeColor ->
+        ImageViewCompat.setImageTintList(view, ColorStateList.valueOf(safeColor))
     }
 }
 

@@ -439,7 +439,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     private fun setDetails(productDetails: ProductDetails) {
         detailsLoadedObservable.postValue(productDetails)
-        productDetails.productScoreInnit?.let { productScoreInnit ->
+        productDetails.getScoreInnit()?.let { productScoreInnit ->
             scoreInnitReceivedObservable.value = true
             scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = productScoreInnit,
                                                                          explanationClicked = {
@@ -468,9 +468,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
         bindBenefits(productDetails.product.benefitList)
         manageLotProductsDisplay(productDetails)
-        hasSimilarOffer.set(productDetails.product.marketPlace?.offers?.any { !it.bestOffer }?.let {
-            it
-        } ?: false)
+        hasSimilarOffer.set(productDetails.product.marketPlace?.offers?.any { !it.bestOffer }?: false)
         similarOfferCountTitle.set(productDetails.product.marketPlace?.offers?.filter {
             !it.bestOffer
         }?.size?.let {

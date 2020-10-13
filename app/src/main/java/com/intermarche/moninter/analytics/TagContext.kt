@@ -554,8 +554,8 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     bundle.putDouble(FirebaseAnalytics.Param.PRICE, price)
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
     if (LocalFeatureFlipping.isScoreInitEnabled()) {
-        this.productScoreInnit?.let { scoreInnit ->
-            bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, "0")
+        this.getScoreInnit()?.let { scoreInnit ->
+            bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, getScoreInnitType()?.typeTag)
             bundle.putFloat(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score)
             if (scoreInnit.isBio) {
                 bundle.putString(PRODUCT_SCORE_INNIT_VAPORIZATION_DIMENSION, "bio")

@@ -1,16 +1,32 @@
 package com.intermarche.moninter.domain.product.details
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.ScoreNutritionLevel
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JOUR
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
+import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import java.util.Calendar
 
+enum class SCORE_INNIT_TYPE(val typeTag:String){
+    STANDARD("0"),CUSTOM("1")
+}
+
+open class BaseScoreInnitObject(open val standardProductScoreInnit: ProductScoreInnit? = null,
+                                open val customProductScoreInnit: ProductScoreInnit?=null){
+    fun getScoreInnit():ProductScoreInnit?{
+        return customProductScoreInnit ?: standardProductScoreInnit
+    }
+    fun getScoreInnitType():SCORE_INNIT_TYPE?{
+        return if (customProductScoreInnit!=null) SCORE_INNIT_TYPE.CUSTOM else STANDARD
+    }
+}
 @Parcelize
 data class ProductDetails(val productInfo: ProductInfo?,
                           val nutritionFacts: NutritionFacts?,
@@ -22,7 +38,9 @@ data class ProductDetails(val productInfo: ProductInfo?,
                           val ecoparticipationDeee: Double?,
                           val productBrandImage: String?,
                           val productHeterogeneous: List<Product> = emptyList(),
-                          val productScoreInnit: ProductScoreInnit? = null) : Parcelable
+                          override  val standardProductScoreInnit: ProductScoreInnit?,
+                          override val  customProductScoreInnit: ProductScoreInnit?=null): BaseScoreInnitObject(standardProductScoreInnit,customProductScoreInnit),Parcelable
+
 
 @Parcelize
 data class ProductNutriscore(val id: String?,

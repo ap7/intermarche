@@ -51,7 +51,8 @@ fun ProductDetailsJson.toDomain() =
                 ),
                 nutritionFacts = categories?.nutritionFacts?.toDomain(),
                 productHeterogeneous = productsHeterogeneous?.map { it.toProduct() } ?: emptyList(),
-                productScoreInnit = if (LocalFeatureFlipping.isScoreInitEnabled()) productScoreInnitDefaultJson.toDomain() else null
+                standardProductScoreInnit =   productScoreInnitDefaultJson.toDomain(featureFlipping = LocalFeatureFlipping.isScoreInitEnabled()) ,
+                customProductScoreInnit = customProductScoreInnitJson.toDomain(featureFlipping = LocalFeatureFlipping.isScoreInnitCustomEnabled())
         )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
@@ -143,8 +144,8 @@ private fun String.toIdType() = when (this) {
     else -> throw IllegalArgumentException("Product type code not known $this")
 }
 
-fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null): ProductScoreInnit? {
-    return if (!LocalFeatureFlipping.isScoreInitEnabled()) null
+fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null,featureFlipping:Boolean): ProductScoreInnit? {
+    return if (!featureFlipping) null
     else
         this?.default?.let { score ->
             this.scoreInnitRatingJson?.key?.let { key ->

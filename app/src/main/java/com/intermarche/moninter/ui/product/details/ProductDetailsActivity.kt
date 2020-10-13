@@ -158,7 +158,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             familyName = intent.getStringExtra(EXTRA_FAMILY_NAME)
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
-        contentSquareScreenName = product.productScoreInnit?.let {
+        contentSquareScreenName = product.getScoreInnit()?.let {
             INNIT_PRODUCT_DETAILS_SCREEN_NAME
         }
                 ?: if (product.isMarketPlace) MKP_PRODUCT_DETAILS_SCREEN_NAME else ITM_PRODUCT_DETAILS_SCREEN_NAME
@@ -298,7 +298,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
      * ****************************************/
     override fun onAddToCart(offerId: String?) {
         addToShoppingCart(product, tagManager = tagManager, isInDetails = true, productNutrition = productDetails?.nutrition, action = { quantity ->
-            product.productScoreInnit?.let {
+            product.getScoreInnit()?.let {
                 if (isUsabillaEnabled()) {
                     Usabilla.sendEvent(this, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT)
                 }

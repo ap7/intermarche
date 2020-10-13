@@ -25,7 +25,6 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.product.formattedScore
-import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.setScoreBorderColor
 import com.intermarche.moninter.ui.product.setScoreStrokeColor
 import com.intermarche.moninter.ui.product.setScoreTextViewColor
@@ -34,13 +33,10 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
-import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
-import com.intermarche.moninter.ui.utils.databinding.setSolid
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toOriginFormat
-import kotlinx.android.synthetic.main.product_list_item.view.*
 import kotlin.properties.Delegates
 
 
@@ -113,7 +109,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     fun bind(model: CellProductModel, isProductReplace: Boolean, isUserConnected: Boolean, onInnitDisplayedListener: ((view: View) -> Unit)? = null) {
 
-        model.product.productScoreInnit?.let { productScoreInit ->
+        model.product.getScoreInnit()?.let { productScoreInit ->
             scoreText.text = productScoreInit.formattedScore()
             setScoreTextViewColor(scoreText, productScoreInnit = productScoreInit)
             setScoreBorderColor(scoreBorder, productScoreInnit = productScoreInit)

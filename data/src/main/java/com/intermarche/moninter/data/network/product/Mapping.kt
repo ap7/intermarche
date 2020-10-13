@@ -79,7 +79,8 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList()): 
                    productsLotList = lotListProductsJson?.map {
                        it.toProduct()
                    } ?: emptyList(),
-                   productScoreInnit = productScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == productScoreInnitJson.scoreInnitRatingJson?.key }),
+                   standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == standardProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = LocalFeatureFlipping.isScoreInitEnabled()),
+                   customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == customProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = LocalFeatureFlipping.isScoreInnitCustomEnabled()),
                    weightUnit = weightUnit,
                    libelleGrammage = libelleGrammage)
 }

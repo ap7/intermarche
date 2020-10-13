@@ -29,7 +29,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -754,8 +753,8 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
     val origin = cellModel.productOrigin
     val flashSaleViewModel = FlashSaleViewModel(isInCell = true)
     private var countDownTimerFlashSale: CountDownTimer? = null
-    val scoreInnitFormatted: String = cellModel.product.productScoreInnit?.formattedScore() ?: ""
-    val productScoreInnit = cellModel.product.productScoreInnit
+    val scoreInnitFormatted: String = cellModel.product.getScoreInnit()?.formattedScore() ?: ""
+    val productScoreInnit = cellModel.product.getScoreInnit()
 
 
     init {

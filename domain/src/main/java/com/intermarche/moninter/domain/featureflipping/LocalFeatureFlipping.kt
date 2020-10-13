@@ -41,6 +41,7 @@ import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PEL_ME
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.QUEUE_IT_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.RATING_POPUP_FEATURE_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCAN_WITH_LIGHT_AND_BELL_ID
+import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCORE_INNIT_CUSTOM
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SCORE_INNIT_ID
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SMARTCONSO_QUESTIONNAIRE_50PERCENT
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.SMARTCONSO_QUESTIONNAIRE_BETA
@@ -153,6 +154,7 @@ object LocalFeatureFlipping : FeatureFlipping {
     fun isSmartConsoQuestionnaire50PercentEnabled() = isFeatureActivated(SMARTCONSO_QUESTIONNAIRE_50PERCENT)
     fun isUsabillaEnabled() = isFeatureActivated(USABILLA_ID)
     fun isPaylineEnabled() = isFeatureActivated(PAYLINE_ID)
+    fun isScoreInnitCustomEnabled()= isFeatureActivated(SCORE_INNIT_CUSTOM)
 }
 
 const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

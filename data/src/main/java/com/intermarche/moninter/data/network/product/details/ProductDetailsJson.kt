@@ -49,7 +49,8 @@ data class ProductDetailsJson(
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
-        @SerializedName("score") val productScoreInnitDefaultJson: ProductScoreInnitJson? = null)
+        @SerializedName("score") val productScoreInnitDefaultJson: ProductScoreInnitJson? = null,
+        @SerializedName("customScore")val customProductScoreInnitJson:ProductScoreInnitJson?=null)
 
 data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Double?,
                                      @SerializedName("valEnergieKj") val energyKJ: Double?,
@@ -131,7 +132,7 @@ data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
 @Parcelize
 data class ProductScoreInnitJson(@SerializedName("fit") val fit: Float?,
                                  @SerializedName("rating") val scoreInnitRatingJson: ScoreInnitRatingJson?,
-                                 @SerializedName("default") val default: Float?,
+                                 @SerializedName("default",alternate = ["innit"]) val default: Float?,
                                  @SerializedName("additives") val additiveJson: List<AdditiveJson>? = emptyList(),
                                  @SerializedName("qualifications") val qualificationJson: List<ProductInnitQualificationJson>? = emptyList()) : Parcelable
 

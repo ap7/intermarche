@@ -52,7 +52,8 @@ data class ProductJson(
         @SerializedName("typeLot") val typeLot: LotType? = null,
         @SerializedName("idLot") val idLot: Int? = null,
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
-        @SerializedName("score") val productScoreInnitJson: ProductScoreInnitJson? = null,
+        @SerializedName("score") val standardProductScoreInnitJson: ProductScoreInnitJson? = null,
+        @SerializedName("customScore") val customProductScoreInnitJson: ProductScoreInnitJson?=null,
         @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
         @SerializedName("poidsUnite") val weightUnit: Int? = null) : Parcelable {
 

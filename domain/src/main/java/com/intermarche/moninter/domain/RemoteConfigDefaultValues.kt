@@ -1417,10 +1417,22 @@ val RELEASE_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shopp
                                             "  ],\n" +
                                             "  \"additiveLevels\": [\n" +
                                             "    {\n" +
-                                            "      \"key\": \"safe\",\n" +
-                                            "      \"color\": \"#26A509\",\n" +
-                                            "      \"labelHeader\": \"Acceptable\",\n" +
-                                            "      \"labelHeaderPlural\": \"Acceptables\",\n" +
+                                            "      \"key\": \"high\",\n" +
+                                            "      \"color\": \"#CF0000\",\n" +
+                                            "      \"labelHeader\": \"À éviter\",\n" +
+                                            "      \"labelDescription\": \"\"\n" +
+                                            "    },\n" +
+                                            "    {\n" +
+                                            "      \"key\": \"high\",\n" +
+                                            "      \"color\": \"#CF0000\",\n" +
+                                            "      \"labelHeader\": \"À éviter\",\n" +
+                                            "      \"labelDescription\": \"\"\n" +
+                                            "    },\n" +
+                                            "    {\n" +
+                                            "      \"key\": \"moderate\",\n" +
+                                            "      \"color\": \"#F45E21\",\n" +
+                                            "      \"labelHeader\": \"Peu recommandable\",\n" +
+                                            "      \"labelHeaderPlural\": \"Peu recommandables\",\n" +
                                             "      \"labelDescription\": \"\"\n" +
                                             "    },\n" +
                                             "    {\n" +
@@ -1431,16 +1443,10 @@ val RELEASE_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shopp
                                             "      \"labelDescription\": \"Vigilance pour certaines populations\"\n" +
                                             "    },\n" +
                                             "    {\n" +
-                                            "      \"key\": \"moderate\",\n" +
-                                            "      \"color\": \"#F45E21\",\n" +
-                                            "      \"labelHeader\": \"Peu recommandable\",\n" +
-                                            "      \"labelHeaderPlural\": \"Peu recommandables\",\n" +
-                                            "      \"labelDescription\": \"\"\n" +
-                                            "    },\n" +
-                                            "    {\n" +
-                                            "      \"key\": \"high\",\n" +
-                                            "      \"color\": \"#CF0000\",\n" +
-                                            "      \"labelHeader\": \"À éviter\",\n" +
+                                            "      \"key\": \"safe\",\n" +
+                                            "      \"color\": \"#26A509\",\n" +
+                                            "      \"labelHeader\": \"Acceptable\",\n" +
+                                            "      \"labelHeaderPlural\": \"Acceptables\",\n" +
                                             "      \"labelDescription\": \"\"\n" +
                                             "    }\n" +
                                             "  ],\n" +

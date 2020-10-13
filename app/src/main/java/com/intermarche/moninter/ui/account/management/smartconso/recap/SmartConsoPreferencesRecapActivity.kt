@@ -13,12 +13,11 @@ import android.view.animation.DecelerateInterpolator
 import androidx.appcompat.widget.SwitchCompat
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.Observer
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.SmartconsoPreferencesScoreRecapActivityBinding
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
-import com.intermarche.moninter.system.USABILLA_EVENT_REQUEST_CODE
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
@@ -182,7 +181,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                 is ONBORDING -> {
                     goTo(SmartConsoOnBoardingActivity.createIntent(this))
                 }
-                is QUESTIONNAIRE -> goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this, viewModel.smartConsoPreferences), USABILLA_EVENT_REQUEST_CODE)
+                is QUESTIONNAIRE -> goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this, viewModel.smartConsoPreferences))
                 is FAQ -> {
                     goTo(AccountFAQActivity.createIntent(this, true, fromRecap = true))
                 }
@@ -194,15 +193,6 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
 
         })
 
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == USABILLA_EVENT_REQUEST_CODE) {
-            if (LocalFeatureFlipping.isUsabillaEnabled() && LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
-                Usabilla.sendEvent(this, USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT)
-            }
-        }
     }
 
     override fun sendScreenTag() {

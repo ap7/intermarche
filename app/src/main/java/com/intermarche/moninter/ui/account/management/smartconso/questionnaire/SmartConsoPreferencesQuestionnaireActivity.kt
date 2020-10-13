@@ -15,7 +15,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireActivityBinding
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
 import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
+import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
@@ -100,7 +102,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     }
 
     override fun onBackPressed() {
-        setResult(Activity.RESULT_OK)
+        UsabillaKeysUtils.prepareNextEventToBeSent(USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT)
         finish()
     }
 

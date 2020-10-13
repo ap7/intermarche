@@ -50,6 +50,7 @@ import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.QUI
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
+import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -358,6 +359,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
             RxErrorHandlerManager.setHandler()
         }
         observeOnRemoteConfig()
+        UsabillaKeysUtils.displayUsabillaEventIfNeeded(this)
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {

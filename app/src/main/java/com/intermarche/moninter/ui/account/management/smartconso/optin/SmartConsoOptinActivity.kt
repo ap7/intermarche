@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui.account.management.smartconso.optin
 
+import android.app.Activity
 import android.content.Context
 import android.os.Bundle
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartConsoOptinActivityBinding
-import com.intermarche.moninter.system.USABILLA_EVENT_REQUEST_CODE
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
@@ -44,7 +44,7 @@ class SmartConsoOptinActivity : BaseActivity(R.layout.smart_conso_optin_activity
                         finish()
                     }
                     is QUESTIONNAIRE -> {
-                        goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this@SmartConsoOptinActivity, smartConsoPreferences = null), USABILLA_EVENT_REQUEST_CODE)
+                        goTo(SmartConsoPreferencesQuestionnaireActivity.createIntent(this@SmartConsoOptinActivity, smartConsoPreferences = null))
                         finish()
                     }
                     is RECAP -> {

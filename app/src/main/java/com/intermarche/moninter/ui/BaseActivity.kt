@@ -510,7 +510,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
-    fun forceLoadUsabilla(formId: String) {
+    fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {}) {
         if (isUsabillaEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
@@ -524,6 +524,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
                 override fun formLoadFail() {
                     Timber.e("Usabilla formLoadFail")
+                    onLoadFail.invoke()
                 }
             })
         }

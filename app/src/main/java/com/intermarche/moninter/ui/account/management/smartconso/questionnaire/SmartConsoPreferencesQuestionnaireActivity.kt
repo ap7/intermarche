@@ -136,7 +136,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         viewModel.finishedAllQuestionsLiveData.observe(this, Observer {
             tagManager.sendQuestionnaireFinished()
             if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
-                openBeta(getQuestionnaireFeedbackKey())
+                openBeta(getQuestionnaireFeedbackKey()) { viewModel.openFinishedDialog() }
             } else {
                 viewModel.openFinishedDialog()
             }
@@ -188,9 +188,9 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         }
     }
 
-    override fun openBeta(id: String) {
+    override fun openBeta(id: String, failListener: () -> Unit) {
         lastUsabillaTokenOpened = id
-        forceLoadUsabilla(id)
+        forceLoadUsabilla(id, failListener)
     }
     //endregion
 
@@ -211,7 +211,7 @@ enum class SmartConsoQuestionnaireMilestone(val textTitle: Int, val textMessage:
 }
 
 interface OnMilestoneDialogActionListener {
-    fun openBeta(id: String)
+    fun openBeta(id: String, failListener: () -> Unit = {})
     fun goBackToRecap()
     fun onDismissMilestoneDialog()
 }

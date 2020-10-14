@@ -21,6 +21,7 @@ import androidx.browser.customtabs.CustomTabsIntent.Builder
 import androidx.browser.customtabs.CustomTabsServiceConnection
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.network.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
@@ -31,8 +32,8 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
-import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
+import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
@@ -210,7 +211,12 @@ class AccountConnectedFragment : BaseFragment() {
                             .subscribe({
                                            activity?.openCustomTab(it.redirectURL)
                                        }, {
-                                           activity?.displaySnackbar(it.toCommonErrorString(resources), Snackbar.LENGTH_LONG)
+                                           val message = if (it is PaylineNotConfiguredException) {
+                                               resources.getString(R.string.error_pel_not_configured)
+                                           } else {
+                                               it.toCommonErrorString(resources)
+                                           }
+                                           activity?.displaySnackbar(message, Snackbar.LENGTH_LONG)
                                        })
                 }
             } else go()
@@ -220,9 +226,9 @@ class AccountConnectedFragment : BaseFragment() {
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
         if (LocalFeatureFlipping.isSmartConsoQuestionnaireEnabled()) {
             scoreView.setOnClickListener { startActivity(SmartConsoPrefencesRecapActivity.createIntent(it.context)) }
-            if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()){
+            if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
                 betaSmartConsoEntry.show()
-            }else{
+            } else {
                 betaSmartConsoEntry.go()
             }
         } else {

@@ -295,6 +295,7 @@
     <string name="error_no_network_message">Pas de panique, vous allez la retrouver…</string>
     <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
+    <string name="error_pel_not_configured">Vos moyens de paiement enregistrés ne sont pas disponibles dans ce magasin.</string>
 
     <!-- favourite Products -->
     <string name="favourite_title">Mes produits habituels</string>

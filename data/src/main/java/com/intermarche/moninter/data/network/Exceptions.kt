@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import java.lang.RuntimeException
 
 open class NetworkBaseException : Exception {
     constructor()
@@ -54,4 +53,4 @@ class NotModifiedException : Exception()
 
 class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") : NetworkBaseException(message, throwable)
 
-class ShoppingCartNotSynced():BusinessException("Shopping cart never synced")
+class PaylineNotConfiguredException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)

@@ -1,6 +1,10 @@
 package com.intermarche.moninter.ui.account.management
 
+import com.google.gson.Gson
 import com.intermarche.moninter.data.advertisement.AdsFactory
+import com.intermarche.moninter.data.network.BadRequestException
+import com.intermarche.moninter.data.network.ErrorJson
+import com.intermarche.moninter.data.network.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -32,6 +36,10 @@ class AccountViewModel(val userSession: UserSession,
                        localPreferences: LocalPreferences,
                        private val accountService: AccountService) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences) {
 
+    companion object {
+        const val PEL_NOT_CONFIGURED_ERROR_CODE = "PAYLINE_NOT_CONFIGURED"
+    }
+
     val isConnected: Boolean
         get() = userSession.isSignedIn()
 
@@ -53,6 +61,16 @@ class AccountViewModel(val userSession: UserSession,
         return if (rcId.isBlank()) {
             Single.error(Throwable())
         } else accountService.getPELWalletUrl(rcId)
+                .onErrorResumeNext { throwable ->
+                    val exception = if (throwable is BadRequestException) {
+                        Gson().fromJson(throwable.errorBody, ErrorJson::class.java)?.errors?.firstOrNull()?.code?.let {
+                            if (it == PEL_NOT_CONFIGURED_ERROR_CODE) {
+                                PaylineNotConfiguredException(null, throwable)
+                            } else throwable
+                        } ?: throwable
+                    } else throwable
+                    Single.error(exception)
+                }
     }
 
 }

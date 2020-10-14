@@ -138,16 +138,14 @@ class TagManager(private val tagLooper: TagLooper,
         return contentSquareTagManager.getDebugger()
     }
 
-    fun getFireBaseScreenDebugger() : TagDebug<out Any>{
-        return fireBaseTagManager.getScreenDebug()
-    }
-
-    fun getFireBaseUserDebugger() : TagDebug<out Any>{
-        return fireBaseTagManager.getUserDebug()
-    }
-
-    fun getFireBaseEventDebugger() : TagDebug<out Any>{
-        return fireBaseTagManager.getEventDebug()
+    fun getFirebaseDebuggers(): List<TagDebug<out Any>> {
+        return ArrayList<TagDebug<out Any>>().apply {
+            add(fireBaseTagManager.getScreenDebug())
+            add(fireBaseTagManager.getInteractionDebug())
+            add(fireBaseTagManager.getPurchaseDebug())
+            add(fireBaseTagManager.getEcomDebug())
+            add(fireBaseTagManager.getUserDebug())
+        }
     }
 
     fun getDynatraceDebugger() : TagDebug<out Any>{

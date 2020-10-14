@@ -13,7 +13,7 @@
         android:layout_margin="@dimen/value_4dp">
 
 
-        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+        <LinearLayout android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:onClick="@{() -> model.showDetails()}"
             android:orientation="vertical"
@@ -23,38 +23,37 @@
                 style="@style/AppTheme.TextAppearance.Title.H3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
                 android:text="@{model.title}"
-                android:textColor="@color/black"
+                android:textColor="#292929"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:Text="Title" />
+                tools:text="home"/>
 
-            <TextView android:id="@+id/textView7"
+            <TextView
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{model.subtitle}"
+                android:layout_marginTop="@dimen/value_4dp"
+                android:layout_marginBottom="@dimen/value_4dp"
+                android:textColor="#292929"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="params"/>
+
+            <TextView
                 style="@style/AppTheme.TextAppearance.Title.H4.Regular"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:paddingStart="@dimen/value_8dp"
-                android:paddingEnd="@dimen/value_8dp"
                 android:text="@{model.details}"
-                app:layout_constraintStart_toEndOf="@+id/view2"
-                app:layout_constraintTop_toBottomOf="@+id/textView6"
-                tools:text="14/11/2020" />
-
-            <View android:id="@+id/view2"
-                backgroundColorCode="@{model.indicator}"
-                android:layout_width="20dp"
-                android:layout_height="@dimen/value_0dp"
-                app:layout_constraintBottom_toBottomOf="@id/textView7"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView6"
-                tools:background="@color/black" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                tools:text="14/11/2020" />
+        </LinearLayout>
     </androidx.cardview.widget.CardView>
 
 </layout>

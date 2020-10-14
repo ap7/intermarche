@@ -14,42 +14,29 @@ import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 
 class TagDebugViewModel(private val tagManager: TagManager) : ViewModel() {
-    val debugList = ObservableArrayList<TagDebugModel>()
+    val debugList = ObservableArrayList<TagDebug<out Any>>()
     val isDebuggerSelected = ObservableBoolean(false)
     val selectedDebugger = MutableLiveData<String?>()
-    var itemClickLive = MutableLiveData<LiveData<Pair<String, List<String>>>>()
 
     val error = ObservableField<EmptyStateViewModel>()
-
-    val colorIndicators = listOf("#FFD8D8D8", "#281F9849", "#FFBBD3FF", "#FFFFCFD4")
 
     fun getTagManager(): TagManager {
         return tagManager
     }
 
+    fun getFirebaseTagSize() : Int {
+        return tagManager.getFirebaseDebuggers().run {
+            var counter = 0
+            forEach{
+                counter += it.getTags().size
+            }
+            counter
+        }
+    }
+
     fun selectDebugger(vararg tagDebug: TagDebug<out Any>) {
         debugList.clear()
-        //Merge debuggers
-        var colorIndex = 0
-        tagDebug.forEach { debugger ->
-            selectedDebugger.value = debugger.debugger
-            debugList.addAll(debugger.getTags().map {
-                TagDebugModel(it, colorIndicators[colorIndex]).also { tagDebugModel ->
-                    itemClickLive.value = tagDebugModel.itemClickLive
-                }
-            })
-            if (colorIndex == 2) {
-                colorIndex = 0
-            } else {
-                colorIndex++
-            }
-        }
-
-        //Sort By Date
-        debugList.sortBy {
-            it.tag.first
-        }
-
+        debugList.addAll(tagDebug)
         if (debugList.isEmpty()){
             error.set(EmptyStateViewModel(
                     titleRes = R.string.tag_detail_empty,
@@ -63,6 +50,10 @@ class TagDebugViewModel(private val tagManager: TagManager) : ViewModel() {
         }
 
         isDebuggerSelected.set(true)
+    }
+
+    fun selectDebugger(tagDebug: List<TagDebug<out Any>>){
+        selectDebugger(*tagDebug.toTypedArray())
     }
 
     fun deSelectDebugger() {

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
@@ -16,10 +17,28 @@
 
         <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
 
-            <androidx.recyclerview.widget.RecyclerView autobind="@{viewModel.debugList}"
-                visible="@{(viewModel.error != null) ? false : viewModel.isDebuggerSelected()}"
+            <LinearLayout visible="@{(viewModel.error != null) ? false : viewModel.isDebuggerSelected()}"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <com.google.android.material.tabs.TabLayout android:id="@+id/analyticsDebugTab"
+                    style="@style/AppTheme.TabLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:background="@color/white"
+                    android:elevation="@dimen/value_8dp"
+                    android:visibility="visible"
+                    app:tabGravity="center"
+                    app:tabMode="scrollable" />
+
+                <androidx.viewpager.widget.ViewPager android:id="@+id/analyticsDebugPager"
+                    bindDebugPager="@{viewModel.debugList}"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </LinearLayout>
 
 
             <LinearLayout visible="@{ (viewModel.error != null) ? false : !viewModel.isDebuggerSelected()}"
@@ -36,8 +55,8 @@
 
                 <Button android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.fireBaseScreenDebugger, viewModel.tagManager.fireBaseUserDebugger, viewModel.tagManager.fireBaseEventDebugger)}"
-                    android:text='@{viewModel.tagManager.fireBaseScreenDebugger.debugger + " : " + (viewModel.tagManager.fireBaseScreenDebugger.tags.size() + viewModel.tagManager.fireBaseUserDebugger.tags.size() + viewModel.tagManager.fireBaseEventDebugger.tags.size())}' />
+                    android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.firebaseDebuggers)}"
+                    android:text='@{"Google Analytics : " + viewModel.firebaseTagSize}' />
 
                 <Button android:layout_width="match_parent"
                     android:layout_height="wrap_content"

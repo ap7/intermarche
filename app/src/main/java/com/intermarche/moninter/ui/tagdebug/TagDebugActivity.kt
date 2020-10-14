@@ -1,15 +1,19 @@
 package com.intermarche.moninter.ui.tagdebug
 
 import android.os.Bundle
+import androidx.databinding.BindingAdapter
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
+import androidx.viewpager.widget.ViewPager
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.databinding.ActivityTagDebugBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import kotlinx.android.synthetic.main.activity_tag_debug.*
 import javax.inject.Inject
 
 class TagDebugActivity : BaseActivity(layoutId = R.layout.activity_tag_debug) {
@@ -30,12 +34,6 @@ class TagDebugActivity : BaseActivity(layoutId = R.layout.activity_tag_debug) {
 
         bindings.viewModel = viewModel
 
-        viewModel.itemClickLive.observe(this, Observer<LiveData<Pair<String, List<String>>>> { t ->
-            t?.observe(this@TagDebugActivity, Observer<Pair<String, List<String>>> { tag ->
-                goTo(TagDebugDetailActivity.createIntent(this@TagDebugActivity, tag.second, tag.first))
-            })
-        })
-
         viewModel.selectedDebugger.observe(this, Observer {
             it?.let {
                 toolbar?.setTitle(it)
@@ -44,6 +42,7 @@ class TagDebugActivity : BaseActivity(layoutId = R.layout.activity_tag_debug) {
 
         toolbar?.setTitle(R.string.analytics_debug_title)
         setSupportActionBar(toolbar)
+        analyticsDebugTab.setupWithViewPager(analyticsDebugPager)
     }
 
     override fun onBackPressed() {
@@ -59,4 +58,10 @@ class TagDebugActivity : BaseActivity(layoutId = R.layout.activity_tag_debug) {
         return true
     }
 
+}
+
+
+@BindingAdapter("bindDebugPager")
+fun bindTagDebugPager(viewPager: ViewPager, tags: List<TagDebug<out Any>>) {
+    viewPager.adapter = TagDebugPagerAdapter(viewPager.context, tags)
 }

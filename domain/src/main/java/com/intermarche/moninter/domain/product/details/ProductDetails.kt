@@ -23,7 +23,7 @@ open class BaseScoreInnitObject(open val standardProductScoreInnit: ProductScore
     fun getScoreInnit():ProductScoreInnit?{
         return customProductScoreInnit ?: standardProductScoreInnit
     }
-    fun getScoreInnitType():SCORE_INNIT_TYPE?{
+    fun getScoreInnitType():SCORE_INNIT_TYPE{
         return if (customProductScoreInnit!=null) SCORE_INNIT_TYPE.CUSTOM else STANDARD
     }
 }

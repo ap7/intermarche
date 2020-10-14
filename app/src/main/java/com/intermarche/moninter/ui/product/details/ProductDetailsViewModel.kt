@@ -44,6 +44,7 @@ import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefitList
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
@@ -53,6 +54,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
@@ -198,6 +200,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val flashSaleViewModel = FlashSaleViewModel()
     val scoreInnitReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val goToSmartConsoPreferencesObservable  : MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val additiveClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val detailsLoadedObservable: MutableLiveData<ProductDetails?> = MutableLiveData()
@@ -442,13 +445,19 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         productDetails.getScoreInnit()?.let { productScoreInnit ->
             scoreInnitReceivedObservable.value = true
             scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = productScoreInnit,
+                                                                         scoreInnitType = productDetails.getScoreInnitType(),
+                                                                         goToSmartConsoPreferences ={
+                                                                             goToSmartConsoPreferencesObservable.value=true
+                                                                         },
                                                                          explanationClicked = {
                                                                              scoreInnitExplanationClickedObservable.value = true
-                                                                         }, scoreLevelsRepository = scoreLevelsRepository,
+                                                                         },
+                                                                         scoreLevelsRepository = scoreLevelsRepository,
                                                                          onAdditiveClicked = {
                                                                              additiveClickedObservable.value = true
 
-                                                                         })))
+                                                                         },
+                                                                         userSession = userSession)))
 
             hasScoreInnitNutrition.set(productDetails.nutrition?.sections?.flatMap { productNutritionSection ->
                 productNutritionSection.groups?.map { it } ?: emptyList()

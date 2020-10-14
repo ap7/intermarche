@@ -6,6 +6,7 @@
     <data>
 
         <variable name="model" type="com.intermarche.moninter.ui.product.ScoreInnitViewModel" />
+        <import type="com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE"/>
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout visible="@{model!=null}"
@@ -154,34 +155,48 @@
                     <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:onClick="@{()->model.onScoreExplanationClicked()}"
+                        android:paddingVertical="@dimen/value_8dp"
                         android:orientation="horizontal">
 
                         <View android:id="@+id/tapTargetText"
-                            android:layout_width="50dp"
+                            android:layout_width="@dimen/value_40dp"
                             android:layout_height="0dp"
-                            app:layout_constraintBottom_toBottomOf="@id/anchor_title"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintLeft_toLeftOf="@id/anchor_title"
-                            app:layout_constraintTop_toTopOf="@id/anchor_title" />
+                            app:layout_constraintTop_toTopOf="parent" />
 
                         <TextView android:id="@+id/anchor_title"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_margin="@dimen/value_8dp"
-                            android:fontFamily="@font/opensans_bold"
+                            android:fontFamily="@font/opensans_semibold"
                             android:textColor="@color/black"
-                            app:layout_constraintLeft_toLeftOf="parent"
+                            tools:text="98 points sur 100"
+                            app:layout_constraintEnd_toStartOf="@+id/tapTargetText"
                             app:layout_constraintTop_toTopOf="parent"
-                            tools:text="@{@string/score_indication_bold(model.scoreFormatted)}" />
-
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            android:textSize="16sp"
+                            android:text="@{@string/score_indication_bold(model.scoreFormatted)}" />
+                        <TextView android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintTop_toTopOf="parent"
+                            android:layout_marginStart="@dimen/value_8dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            android:fontFamily="@font/opensans_bold"
+                            android:textSize="13sp"
+                            android:text="@{model.scoreInnitType==SCORE_INNIT_TYPE.STANDARD?@string/socre_standard :@string/socre_custom}"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/anchor_title"
+                            tools:text="Votre score"
+                            />
                         <ImageView android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:paddingEnd="@dimen/value_4dp"
                             android:src="@drawable/ic_question"
-                            app:layout_constraintBottom_toBottomOf="@id/anchor_title"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/tapTargetText"
                             app:layout_constraintLeft_toRightOf="@id/anchor_title"
-                            app:layout_constraintTop_toTopOf="@id/anchor_title" />
+                            app:layout_constraintTop_toTopOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <LinearLayout visible="@{model.productScoreInnit.bio}"
@@ -239,6 +254,21 @@
         </com.google.android.material.card.MaterialCardView>
 
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:fontFamily="@font/opensans"
+            android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
+            android:text="@string/personalize_smartconso_preferences"
+            android:textColor="@color/red_init_explanation"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            visible="@{model.userSession.isSignedIn()}"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/score_container" />
+
+
         <TextView android:id="@+id/text_innit_explanation"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -248,18 +278,13 @@
             android:text="@string/score_highlight_explanation_title"
             android:textColor="@color/red_init_explanation"
             android:textSize="13sp"
+            tools:visibility="gone"
             android:textStyle="bold"
             app:layout_constraintLeft_toLeftOf="parent"
+            visible="@{!model.userSession.isSignedIn()}"
+            android:drawableEnd="@drawable/ic_question"
+            android:drawablePadding="8dp"
             app:layout_constraintTop_toBottomOf="@id/score_container" />
-
-        <ImageView android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/value_8dp"
-            android:onClick="@{()->model.onScoreExplanationClicked()}"
-            android:src="@drawable/ic_question"
-            app:layout_constraintBottom_toBottomOf="@id/text_innit_explanation"
-            app:layout_constraintLeft_toRightOf="@id/text_innit_explanation"
-            app:layout_constraintTop_toTopOf="@id/text_innit_explanation" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

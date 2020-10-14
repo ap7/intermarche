@@ -14,22 +14,22 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableField
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.details.Additive
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel.Companion.scoreInnitCDNUrl
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.setStroke
-import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.isNullOrEmpty
-import io.didomi.sdk.Log
 import io.reactivex.Observable
 import timber.log.Timber
 
 
-class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val explanationClicked: (() -> Unit)?, private val onAdditiveClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository) {
+class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInnitType: SCORE_INNIT_TYPE, private val explanationClicked: (() -> Unit)?, val goToSmartConsoPreferences :(() -> Unit)?,private val onAdditiveClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository, val userSession: UserSession) {
     companion object {
         const val scoreInnitCDNUrl: String = "https://cdn.intermarche.com/pastilles"
         const val bioInnit: String = "https://cdn.intermarche.com/pictos/BIO.png"
@@ -48,6 +48,9 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit, private val 
         explanationClicked?.invoke()
     }
 
+    fun goToSmartConsoPreferencesClicked(){
+        goToSmartConsoPreferences?.invoke()
+    }
     private var labelDescription: String
     val additiveViewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList<AutobindedViewModel>()
 

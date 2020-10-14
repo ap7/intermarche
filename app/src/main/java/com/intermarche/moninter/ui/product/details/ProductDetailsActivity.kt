@@ -28,6 +28,7 @@ import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCO
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
@@ -216,7 +217,9 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                 this.show(supportFragmentManager, "InnitExplanationDialogFragment")
             }
         })
-
+        viewModel.goToSmartConsoPreferencesObservable.observe(this, Observer {
+            goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
+        })
         viewModel.scoreInnitNutritionExplanationClickedObservable.observe(this, Observer {
             ScoreInnitExplanationDialogFragment.newInstance(true).apply {
                 this.show(supportFragmentManager, "InnitNutritionExplanationDialogFragment")

@@ -36,6 +36,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.getQuantity
@@ -52,9 +53,11 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList
+import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.Observable
 import org.json.JSONObject
 import timber.log.Timber
@@ -1005,8 +1008,19 @@ class TagManager(private val tagLooper: TagLooper,
                 SHOPPING_LIST -> "ecom_add_to_cart_from_shopping_list"
 
             }, singleElement = true)
+            if (oldQuantity == 0){
+                sendUsabillaScoreInnitEvent(product, context)
+            }
         } else {
             sendRemoveFromCartECom(product, context, quantityToRemove = oldQuantity - newQuantity)
+        }
+    }
+
+    private fun sendUsabillaScoreInnitEvent(product: Product, context: Context) {
+        product.getScoreInnit()?.let {
+            if (LocalFeatureFlipping.isUsabillaEnabled()) {
+                Usabilla.sendEvent(context, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT)
+            }
         }
     }
 

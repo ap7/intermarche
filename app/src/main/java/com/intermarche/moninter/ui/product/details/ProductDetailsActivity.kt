@@ -301,11 +301,6 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
      * ****************************************/
     override fun onAddToCart(offerId: String?) {
         addToShoppingCart(product, tagManager = tagManager, isInDetails = true, productNutrition = productDetails?.nutrition, action = { quantity ->
-            product.getScoreInnit()?.let {
-                if (isUsabillaEnabled()) {
-                    Usabilla.sendEvent(this, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT)
-                }
-            }
             viewModel.updateItemQuantity(product, quantity, offerId = offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(product)))
         tagManager.sendAddToCartFromProductDetails(product)

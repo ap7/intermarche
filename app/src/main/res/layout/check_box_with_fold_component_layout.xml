@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android">
     <data>
+        <variable name="eventLabelCheckbox" type="String" />
         <variable name="model" type="com.intermarche.moninter.ui.account.management.preferences.CheckBoxWithFoldViewModel" />
     </data>
 
@@ -10,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <androidx.appcompat.widget.AppCompatCheckBox
+        <com.intermarche.moninter.ui.shared.views.GaCheckbox
             android:id="@+id/optout_checkbox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -19,6 +20,7 @@
             android:paddingStart="@dimen/value_12dp"
             android:paddingEnd="@dimen/zero"
             android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
+            app:gaEventNameCheckbox="@{eventLabelCheckbox.toString()}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/optout_description_toggler"

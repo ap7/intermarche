@@ -88,6 +88,8 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+import com.intermarche.moninter.ui.shared.views.GaCheckbox
 import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
@@ -229,5 +231,7 @@ interface AppComponent {
     fun inject(smartConsoOptinActivity: SmartConsoOptinActivity)
     fun inject(smartConsoOnBoardingActivity: SmartConsoOnBoardingActivity)
     fun inject(smartConsoOnBoardingFragment: SmartConsoOnBoardingFragment)
+    fun inject(booleanRadioGroup: BooleanRadioGroup)
+    fun inject(gaCheckbox: GaCheckbox)
 
 }

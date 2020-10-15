@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views
 
+import android.app.Activity
 import android.content.Context
 import android.util.AttributeSet
 import android.view.View
@@ -14,14 +15,18 @@ import androidx.databinding.InverseBindingMethod
 import androidx.databinding.InverseBindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.styleable
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
+import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import kotlinx.android.synthetic.main.view_boolean_radio_group.view.*
+import javax.inject.Inject
 import kotlinx.android.synthetic.main.view_boolean_radio_group.view.error as errorView
 import kotlinx.android.synthetic.main.view_boolean_radio_group.view.title as titleView
 
@@ -56,12 +61,22 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
         )
     }
 
+    @Inject
+    lateinit var tagManager: TagManager
+
+    var gaName: String? = null
+
     private val listeners = mutableListOf<(Boolean?) -> Unit>()
 
     private lateinit var yesRadioButton: RadioButton
     private lateinit var noRadioButton: RadioButton
 
     init {
+        if (!::tagManager.isInitialized) {
+            if (context is Activity) {
+                context.injector.appComponent().inject(this)
+            }
+        }
         orientation = VERTICAL
         inflate(context, R.layout.view_boolean_radio_group, this)
 
@@ -72,6 +87,7 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
             val attributes = context.obtainStyledAttributes(it, R.styleable.BooleanRadioGroup)
 
             label = attributes.getString(styleable.BooleanRadioGroup_label)
+            gaName = attributes.getString(styleable.BooleanRadioGroup_gaName)
 
             val titleTextAppearance = attributes.getResourceId(R.styleable.BooleanRadioGroup_titleTextAppearance, -1)
             if (titleTextAppearance != -1) {
@@ -121,6 +137,13 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
                 true -> yesRadioButton.isChecked = true
                 false -> noRadioButton.isChecked = true
             }
+            gaName?.let { name ->
+                if (this.isFullyVisible()) {
+                    value?.let {
+                        tagManager.tagEvent(context, appellant = name, eventLabel = it.toFr())
+                    }
+                }
+            }
         }
 
     private fun Int.toBooleanValue(): Boolean? {
@@ -130,7 +153,6 @@ class BooleanRadioGroup @JvmOverloads constructor(context: Context, attrs: Attri
             else -> null
         }
     }
-
 
     fun addOnOptionChangeListener(listener: (Boolean?) -> Unit) {
         listeners.add(listener)

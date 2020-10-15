@@ -99,6 +99,7 @@
                             value="@={model.form.optinEmail}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            app:gaName="@string/interaction_consentement_email_itm"
                             app:label="@string/full_form_optin_email"
                             app:yesId="@id/full_form_optin_email_yes"
                             app:noId="@id/full_form_optin_email_no"/>
@@ -179,6 +180,7 @@
                             value="@={model.form.optinSms}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            app:gaName="@string/interaction_consentement_sms_itm"
                             app:label="@string/full_form_optin_sms"
                             app:yesId="@id/full_form_optin_sms_yes"
                             app:noId="@id/full_form_optin_sms_no"/>
@@ -190,6 +192,7 @@
                             value="@={model.form.optinMail}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            app:gaName="@string/interaction_consentement_courrier_itm"
                             app:label="@string/full_form_optin_mail"
                             app:yesId="@id/full_form_optin_mail_yes"
                             app:noId="@id/full_form_optin_mail_no"/>
@@ -220,6 +223,7 @@
                             value="@={model.form.optinPartnerEmail}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            app:gaName="@string/interaction_consentement_email_partenaires"
                             app:label="@string/full_form_optin_email"
                             app:yesId="@id/full_form_optin_email_partner_yes"
                             app:noId="@id/full_form_optin_email_partner_no"/>
@@ -230,6 +234,7 @@
                             value="@={model.form.optinPartnerSms}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            app:gaName="@string/interaction_consentement_sms_partenaires"
                             app:label="@string/full_form_optin_sms"
                             app:yesId="@id/full_form_optin_sms_partner_yes"
                             app:noId="@id/full_form_optin_sms_partner_no"/>
@@ -250,21 +255,24 @@
                         android:layout_height="wrap_content"
                         android:layout_margin="@dimen/value_16dp"
                         layout="@layout/check_box_with_fold_component_layout"
-                        bind:model="@{model.optOutCommunicationsModel}"/>
+                        bind:model="@{model.optOutCommunicationsModel}"
+                        bind:eventLabelCheckbox="@{@string/interaction_consentement_communication}"/>
 
                     <include
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_margin="@dimen/value_16dp"
                         layout="@layout/check_box_with_fold_component_layout"
-                        bind:model="@{model.optOutNavigationModel}"/>
+                        bind:model="@{model.optOutNavigationModel}"
+                        bind:eventLabelCheckbox="@{@string/interaction_consentement_navigation}"/>
 
                     <include
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_margin="@dimen/value_16dp"
                         layout="@layout/check_box_with_fold_component_layout"
-                        bind:model="@{model.optOutPubModel}"/>
+                        bind:model="@{model.optOutPubModel}"
+                        bind:eventLabelCheckbox="@{@string/interaction_consentement_ciblage_pub}"/>
 
                 </LinearLayout>
 

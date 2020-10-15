@@ -45,6 +45,11 @@
         <attr name="errorTextAppearance" format="reference" />
         <attr name="yesId" format="reference" />
         <attr name="noId" format="reference" />
+        <attr name="gaName" format="string" />
+    </declare-styleable>
+
+    <declare-styleable name="GaCheckbox">
+        <attr name="gaEventNameCheckbox" format="string" />
     </declare-styleable>
 
     <declare-styleable name="DateInputView">
@@ -52,10 +57,12 @@
         <attr name="calendarDrawable" format="reference" />
         <attr name="isRequired" />
     </declare-styleable>
+
     <declare-styleable name="GaEvent">
         <attr name="eventLabel" format="string" />
         <attr name="eventName" format="string" />
     </declare-styleable>
+
     <declare-styleable name="InnitGaugeView">
         <attr name="score" format="float" />
     </declare-styleable>
@@ -66,13 +73,14 @@
     </declare-styleable>
 
     <declare-styleable name="ViewPort">
-        <attr name="port_height" format="dimension"/>
-        <attr name="port_margins" format="dimension"/>
+        <attr name="port_height" format="dimension" />
+        <attr name="port_margins" format="dimension" />
     </declare-styleable>
-	<declare-styleable name="SmartConsoRadioButton">
-		<attr name="radioLabel" format="reference" />
-		<attr name="radioCheck" format="boolean" />
-		<attr name="radioLogo" format="reference" />
-		<attr name="radioTintColor" format="reference" />
-	</declare-styleable>
+
+    <declare-styleable name="SmartConsoRadioButton">
+        <attr name="radioLabel" format="reference" />
+        <attr name="radioCheck" format="boolean" />
+        <attr name="radioLogo" format="reference" />
+        <attr name="radioTintColor" format="reference" />
+    </declare-styleable>
 </resources>

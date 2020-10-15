@@ -9250,6 +9250,198 @@
           }
         ]
       }
+    },
+    {
+      "technicalName": "interaction_consentement_communication",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "personnalisation communication"
+          },
+          {
+            "key": "event_label",
+            "value": "%optin_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_consentement_navigation",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "personnalisation navigation"
+          },
+          {
+            "key": "event_label",
+            "value": "%optin_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_consentement_ciblage_pub",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "ciblage publicitaire"
+          },
+          {
+            "key": "event_label",
+            "value": "%optin_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_consentement_email_itm",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "optin email itm"
+          },
+          {
+            "key": "event_label",
+            "value": "%optin_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_consentement_sms_itm",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "option sms itm"
+          },
+          {
+            "key": "event_label",
+            "value": "%optin_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_consentement_courrier_itm",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "option courrier itm"
+          },
+          {
+            "key": "event_label",
+            "value": "%optin_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_consentement_email_partenaires",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "optin email partenaires"
+          },
+          {
+            "key": "event_label",
+            "value": "%optin_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_consentement_sms_partenaires",
+      "value": {
+        "type": "interaction",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "optin sms partenraires"
+          },
+          {
+            "key": "event_label",
+            "value": "%optin_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
     }
   ],
   "purchase": [

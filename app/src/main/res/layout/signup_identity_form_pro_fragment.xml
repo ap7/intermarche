@@ -412,6 +412,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{model.isConsentManagementVisible()}"
+                    app:gaName="@string/interaction_consentement_email_itm"
                     app:label="@string/full_form_optin_email"
                     app:yesId="@id/full_form_optin_email_yes"
                     app:noId="@id/full_form_optin_email_no"/>
@@ -423,6 +424,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{model.isConsentManagementVisible()}"
+                    app:gaName="@string/interaction_consentement_sms_itm"
                     app:label="@string/full_form_optin_sms"
                     app:yesId="@id/full_form_optin_sms_yes"
                     app:noId="@id/full_form_optin_sms_no"/>
@@ -442,6 +444,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{model.isConsentManagementVisible()}"
+                    app:gaName="@string/interaction_consentement_email_partenaires"
                     app:label="@string/full_form_optin_email"
                     app:yesId="@id/full_form_optin_email_partner_yes"
                     app:noId="@id/full_form_optin_email_partner_no"/>
@@ -453,6 +456,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:enabled="@{model.isConsentManagementVisible()}"
+                    app:gaName="@string/interaction_consentement_sms_partenaires"
                     app:label="@string/full_form_optin_sms"
                     app:yesId="@id/full_form_optin_sms_partner_yes"
                     app:noId="@id/full_form_optin_sms_partner_no"/>
@@ -465,12 +469,14 @@
                     app:text="@string/optin_account_creation_form_message">
 
 
-                    <androidx.appcompat.widget.AppCompatCheckBox android:id="@+id/optin_decline_checkbox"
+                    <com.intermarche.moninter.ui.shared.views.GaCheckbox
+                        android:id="@+id/optin_decline_checkbox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_24dp"
                         android:checked="@={model.form.optoutCommunications}"
-                        android:text="@string/optin_account_creation_form_see_decline_personalisation" />
+                        android:text="@string/optin_account_creation_form_see_decline_personalisation"
+                        app:gaEventNameCheckbox="@string/interaction_consentement_communication"/>
                 </com.intermarche.moninter.ui.widget.SeeMoreView>
 
 

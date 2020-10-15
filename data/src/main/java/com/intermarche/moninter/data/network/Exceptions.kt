@@ -56,4 +56,3 @@ class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, mess
 class ShoppingCartNotSynced : BusinessException("Shopping cart never synced")
 
 class PaylineNotConfiguredException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
-class ShoppingCartNotSynced():BusinessException("Shopping cart never synced")

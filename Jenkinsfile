@@ -39,22 +39,14 @@ pipeline {
                         }
                     }
                     steps {
-                        sh 'apt-get update && apt-get install git -y -qq'
                         withCredentials([usernamePassword(credentialsId: 'bitbucket-api-credentials', passwordVariable: 'password', usernameVariable: 'username')]) {
                             sh """git remote set-url origin  https://$username:$password@bitbucket.org/Stime_EDC/app-android-moninter.git/"""
                         }
                         sh 'git fetch'
-                        sh 'apt-get update && apt-get install curl -y'
-                        sh 'apt-get install -y jq'
-                        sh 'apt-get install -y python'
                         sh """
                         #!/bin/bash
-                        wget -O google-cloud-sdk.tar.gz https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-295.0.0-linux-x86_64.tar.gz;
-                        mkdir GoogleCloudSDK;
-                        tar -xvf google-cloud-sdk.tar.gz -C ./GoogleCloudSDK/;
-                        ./GoogleCloudSDK/google-cloud-sdk/install.sh -q;
-                        ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
-                        ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud config set project intermarche-development;
+                        gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
+                        gcloud config set project intermarche-development;
                         """
                     }
                 }
@@ -191,7 +183,7 @@ pipeline {
                             sh """./gradlew -q apkName  """
                             apkName = readFile("${WORKSPACE}/version.txt")
                             sh """
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gsutil cp ${APK_PATH} gs://intermarche-development.appspot.com/apk/intermarche_${apkName}_rc${BUILD_NUMBER}.apk
+                            gsutil cp ${APK_PATH} gs://intermarche-development.appspot.com/apk/intermarche_${apkName}_rc${BUILD_NUMBER}.apk
                             """
                         }
                     }
@@ -212,7 +204,7 @@ pipeline {
                     steps {
                         sh """
                             #!/bin/bash
-                            ./GoogleCloudSDK/google-cloud-sdk/bin/gcloud firebase test android run \
+                            gcloud firebase test android run \
                             --type robo \
                             --app ${APK_PATH} \
                             --device model=Nexus5,version=23,locale=fr,orientation=portrait \
@@ -270,7 +262,6 @@ pipeline {
                 always {
                     sh 'rm -rf .gradle *'
                     sh 'rm -rf .git'
-
                 }
                 success {
                     junit testResults: 'app/build/test-results/testAutoUnitTest/TEST-*.xml', allowEmptyResults: true

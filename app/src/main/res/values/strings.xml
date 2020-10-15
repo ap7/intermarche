@@ -1696,6 +1696,8 @@
         <item quantity="other">Voir les %d questions</item>
     </plurals>
 
+    <string name="to_avoid_title">A éviter</string>
+    <string name="avoidable_sub_title">Ce produit peut contenir :</string>
 
     <!--stock_changed-->
     <string name="stock_changed_dialog_title"><b>Stock(s) limité(s)</b></string>

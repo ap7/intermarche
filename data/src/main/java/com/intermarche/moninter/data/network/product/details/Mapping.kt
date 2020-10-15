@@ -145,6 +145,7 @@ private fun String.toIdType() = when (this) {
 }
 
 fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null,featureFlipping:Boolean): ProductScoreInnit? {
+
     return if (!featureFlipping) null
     else
         this?.default?.let { score ->
@@ -155,6 +156,7 @@ fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null,featureFlippi
                                   additives = this.additiveJson?.mapNotNull {
                                       it.toDomain()
                                   } ?: emptyList(),
+                                  avoidables = labelsJson?.avoidables?.mapNotNull { it.key?.toIntOrNull() }?.toIntArray(),
                                   isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
                                           ?: false)
             }

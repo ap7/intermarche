@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
+import android.view.Display
 import com.google.gson.annotations.SerializedName
 import kotlinx.android.parcel.Parcelize
 
@@ -12,3 +13,9 @@ data class ScoreNutritionLevel(val key: String?, val color: String?, val labelHe
 data class ScoreAdditiveLevel(val key: String?, val color: String?, val labelHeader: String?, val labelDescription: String?, val labelHeaderPlural: String?)
 
 data class ScoreLevelsContainer(val levels: List<ScoreLevel> = emptyList(), @SerializedName("chips") val nutritionLevels: List<ScoreNutritionLevel> = emptyList(), @SerializedName("additiveLevels") val additiveLevel: List<ScoreAdditiveLevel> = emptyList())
+
+@Parcelize
+data class InnitLabel (val key: Int, val display: String,val picto :String,val order:Int):Parcelable
+
+@Parcelize
+data class InnitLabelContainer (@SerializedName("labels")val labels:List<InnitLabel>) : Parcelable

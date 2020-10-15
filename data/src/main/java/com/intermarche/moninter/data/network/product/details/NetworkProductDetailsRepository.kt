@@ -16,6 +16,7 @@ import io.reactivex.Single
 class NetworkProductDetailsRepository(private val productSearchApi: ProductSearchApi) : ProductDetailsRepository {
 
     override fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean): Single<Optional<ProductDetails>> {
+
         return productSearchApi.productDetails(storeId, productId, listOf(CATEGORISATION.toString(),
                                                                           INFORMATIONS.toString(),
                                                                           NUTRISCORE.toString(),

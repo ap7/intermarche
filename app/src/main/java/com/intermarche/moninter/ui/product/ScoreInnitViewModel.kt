@@ -10,7 +10,9 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
 import androidx.databinding.BindingAdapter
+import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
@@ -20,12 +22,17 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.details.Additive
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel.Companion.scoreInnitCDNUrl
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.setStroke
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Observable
+import io.reactivex.Scheduler
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
 
@@ -43,6 +50,14 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
     val barsColors: ObservableField<IntArray> = ObservableField()
     val indicatorColor: ObservableField<Int?> = ObservableField()
 
+    val avoidablesVisibility :ObservableBoolean = ObservableBoolean(false)
+    val avoidables: ObservableField<String> = ObservableField("").apply {
+        addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: androidx.databinding.Observable?, propertyId: Int) {
+                avoidablesVisibility.set(this@apply.get()?.isNotBlank()?:false)
+            }
+        })
+    }
 
     fun onScoreExplanationClicked() {
         explanationClicked?.invoke()
@@ -58,9 +73,33 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
         setBarsColors()
         labelDescription = productScoreInnit.scoreLevel?.labelDescription ?: ""
         setAdditives()
+        setAvoidables()
 
     }
 
+    private fun setAvoidables(){
+        if (scoreInnitType==CUSTOM) {
+            productScoreInnit.avoidables?.let { keys ->
+                if (keys.isNotEmpty()) {
+                    scoreLevelsRepository.getLabelsByKey(keys=keys,sorted = false)
+                            .subscribeOn(Schedulers.io())
+                            .map { list ->
+                                list.map { it.display }.joinToString(", ")
+                            }
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .subscribe({
+                                           avoidables.set(it)
+                                       },{
+                                           Timber.e(it.toString())
+                                           avoidables.set("")
+                                       })
+                }
+            }
+        }else{
+            avoidables.set("")
+        }
+
+    }
     @SuppressLint("CheckResult")
     fun setAdditives() {
         if (!productScoreInnit.additives.isNullOrEmpty()) {

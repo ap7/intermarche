@@ -198,6 +198,41 @@
                             app:layout_constraintLeft_toRightOf="@id/anchor_title"
                             app:layout_constraintTop_toTopOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
+                    <LinearLayout
+                        visible="@{model.avoidablesVisibility}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/value_8dp"
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:layout_marginEnd="@dimen/value_8dp"
+                        tools:visible="true"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/to_avoid_title"
+                            style="@style/score_text_title" />
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/opensans"
+                            android:layout_marginTop="@dimen/value_8dp"
+                            android:text="@string/avoidable_sub_title"/>
+
+                        <TextView android:layout_width="match_parent"
+                            android:layout_marginTop="@dimen/value_8dp"
+                            android:layout_height="wrap_content"
+                            android:drawableStart="@drawable/ic_avoidable"
+                            android:paddingVertical="@dimen/value_4dp"
+                            android:paddingHorizontal="@dimen/value_4dp"
+                            android:background="@drawable/bg_additive_item"
+                            android:textColor="@color/text_color_title_score"
+                            android:textSize="13sp"
+                            android:drawablePadding="@dimen/value_16dp"
+                            android:fontFamily="@font/opensans_semibold"
+                            android:gravity="center_vertical"
+                            tools:text="Lait"
+                            android:text="@{model.avoidables}"/>
+
+                    </LinearLayout>
 
                     <LinearLayout visible="@{model.productScoreInnit.bio}"
                         android:layout_width="match_parent"

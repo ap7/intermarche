@@ -1492,5 +1492,6 @@ val RELEASE_DEFAULT_VALUES = mapOf(Pair("I18N", "{\"product_details_add_to_shopp
 
 const val FEATURE_FLIPPING_REMOTE_KEY = "FeatureFlipping"
 const val INNIT_SCORE_LEVELS_REMOTE_KEY = "scoreInnitLevels"
+const val INNIT_LABELS_REMOTE_KEY="InnitLabels"
 const val QUESTIONNAIRE_REMOTE_KEY="questionnaireSES"
 const val FAQ_REMOTE_KEY = "faq"

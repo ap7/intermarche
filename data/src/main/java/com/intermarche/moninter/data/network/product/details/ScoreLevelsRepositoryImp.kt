@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.product.details
 
-import android.net.Uri
 import com.google.gson.GsonBuilder
+import com.intermarche.moninter.domain.INNIT_LABELS_REMOTE_KEY
 import com.intermarche.moninter.domain.INNIT_SCORE_LEVELS_REMOTE_KEY
+import com.intermarche.moninter.domain.product.InnitLabel
+import com.intermarche.moninter.domain.product.InnitLabelContainer
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsContainer
@@ -16,6 +18,7 @@ import io.reactivex.Single
 class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigContract) : ScoreLevelsRepository {
     private var nutritionLevel: List<ScoreNutritionLevel> = emptyList()
     private var additiveLevels: List<ScoreAdditiveLevel> = emptyList()
+    private var innitLabels : List<InnitLabel> = emptyList()
     override fun getScoreLevelByKey(key: String): Single<Optional<ScoreLevel>> {
         return getScoreLevels()
                 .map {
@@ -60,5 +63,25 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
                         it
                     }
         }
+    }
+
+    override fun getLabelsByKey(keys:IntArray,sorted:Boolean):Single<List<InnitLabel>>{
+        if (innitLabels.isNotEmpty()){
+            return Single.just(innitLabels.filter { innitLabel -> innitLabel.key in keys }.sortedBy { it.order })
+        }
+        return remoteConfigContract.getRemoteConfigString(INNIT_LABELS_REMOTE_KEY)
+                .map {
+                    GsonBuilder().create().fromJson(it, InnitLabelContainer::class.java).labels
+
+                }
+                .firstOrError()
+                .map { list ->
+                    innitLabels=list
+                    val filteredList= list.filter { innitLabel -> innitLabel.key in keys }
+                    if (sorted) filteredList.sortedBy { it.order } else filteredList
+                }
+                .onErrorReturn {
+                    emptyList() }
+
     }
 }

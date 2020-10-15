@@ -107,10 +107,35 @@ data class ProductOrigin(val raisedAt: String?,
                          val origin: String?) : Parcelable
 
 @Parcelize
-data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false) : Parcelable
+data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false,val avoidables:IntArray?=null) : Parcelable {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
+
+        other as ProductScoreInnit
+
+        if (score != other.score) return false
+        if (keyRating != other.keyRating) return false
+        if (scoreLevel != other.scoreLevel) return false
+        if (additives != other.additives) return false
+        if (isBio != other.isBio) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = score.hashCode()
+        result = 31 * result + keyRating.hashCode()
+        result = 31 * result + (scoreLevel?.hashCode() ?: 0)
+        result = 31 * result + additives.hashCode()
+        result = 31 * result + isBio.hashCode()
+        return result
+    }
+}
 
 @Parcelize
 data class Additive(val name: String, val rating: INNIT_ADDITIVE_RATING) : Parcelable
+
 
 enum class ProductInfoSectionIdValues {
     INFORMATIONS_PRATIQUES,

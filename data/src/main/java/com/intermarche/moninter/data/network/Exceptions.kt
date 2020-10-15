@@ -54,3 +54,4 @@ class NotModifiedException : Exception()
 class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") : NetworkBaseException(message, throwable)
 
 class PaylineNotConfiguredException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+class ShoppingCartNotSynced():BusinessException("Shopping cart never synced")

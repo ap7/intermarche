@@ -40,6 +40,7 @@ import org.mockito.junit.MockitoJUnitRunner
 class NetworkProspectusRepositoryTest {
 
     @Mock private lateinit var api: ProspectusApi
+    @Mock private lateinit var apiLegacy: ProspectusApiLegacy
     @Mock private lateinit var homeProspectusCache: Cache<Array<HomeProspectus>>
     @Mock private lateinit var prospectusCache: Cache<Prospectus>
     @Mock private lateinit var prospectusListCache: Cache<ProspectusProductListResponseJson>
@@ -49,10 +50,11 @@ class NetworkProspectusRepositoryTest {
     private lateinit var repository: NetworkProspectusRepository
     @Before
     fun before() {
-        repository = NetworkProspectusRepository(api, homeProspectusCache, prospectusCache, prospectusListCache)
+        repository = NetworkProspectusRepository(api, apiLegacy, homeProspectusCache, prospectusCache, prospectusListCache)
         LocalFeatureFlipping.init(mockPrefs)
         given(mockPrefs.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { true }
         given(mockPrefs.getBoolean(FeatureFlippingIds.GOOD_DEAL_FEATURE_ID, false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingIds.CACOM_ID, false)).willAnswer { true }
     }
 
     @Test

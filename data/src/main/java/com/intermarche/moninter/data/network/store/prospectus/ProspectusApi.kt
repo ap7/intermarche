@@ -5,6 +5,8 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
 
+//CACOM
+//TODO : Change URL
 interface ProspectusApi {
 
     @GET("services/1ecfe476d4d17baf30175f1d0647b3e3ec824672/catalog_shop/{storeId}")

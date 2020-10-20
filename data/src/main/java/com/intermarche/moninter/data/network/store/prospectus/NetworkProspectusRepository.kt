@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
@@ -10,6 +11,7 @@ import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.Single
 
 class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
+                                  private val prospectusApiLegacy: ProspectusApiLegacy,
                                   private val cacheHomeProspectus: Cache<Array<HomeProspectus>>,
                                   private val cacheProspectus: Cache<Prospectus>,
                                   private val cacheProductList: Cache<ProspectusProductListResponseJson>) : ProspectusRepository {
@@ -23,7 +25,7 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
             }
         }
 
-        return prospectusApi.getProspectuses(storeId)
+        return (if (LocalFeatureFlipping.isCacomEnabled()) prospectusApi.getProspectuses(storeId) else prospectusApiLegacy.getProspectusesLegacy(storeId))
                 .flatMap { response ->
                     if (response.code == 200) Single.create<List<HomeProspectus>> { emitter -> emitter.onSuccess(response.homeProspectuses.map { it.toHomeProspectus() }) }
                     else Single.error(BusinessException())
@@ -39,7 +41,7 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
             }
         }
 
-        return prospectusApi.getProspectus(prospectusId)
+        return (if (LocalFeatureFlipping.isCacomEnabled()) prospectusApi.getProspectus(prospectusId) else prospectusApiLegacy.getProspectusLegacy(prospectusId))
                 .map { it.toProspectus() }
                 .doOnSuccess { cacheProspectus.put(prospectusId.toString(), it) }
                 .onErrorResumeNext {
@@ -57,9 +59,11 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
             }
         } else null
 
-        val finalCall = fromCache ?: prospectusApi
-                .getCatalog(prospectusId, query, brands.joinToString(",").nullIfEmpty(), universes.joinToString(",").nullIfEmpty())
-                .doOnSuccess { cacheProductList.put(key, it) }
+        val queryBrands = brands.joinToString(",").nullIfEmpty()
+        val queryUniverses = universes.joinToString(",").nullIfEmpty()
+        val finalCall = fromCache
+                ?: (if (LocalFeatureFlipping.isCacomEnabled()) prospectusApi.getCatalog(prospectusId, query, queryBrands, queryUniverses) else prospectusApiLegacy.getCatalogLegacy(prospectusId, query, queryBrands, queryUniverses))
+                        .doOnSuccess { cacheProductList.put(key, it) }
 
         return finalCall.map { it.toProspectusProducts() }
     }

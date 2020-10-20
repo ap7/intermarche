@@ -35,11 +35,12 @@ import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.remoteconfig.RemoteConfigApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
+import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesApi
 import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesQuestionnaireRepositoryImp
 import com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp
-import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
+import com.intermarche.moninter.data.network.store.prospectus.ProspectusApiLegacy
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
@@ -262,6 +263,15 @@ class NetworkModule {
 
     @Provides
     @Singleton
+    fun provideProspectusApiLegacy(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProspectusApiLegacy {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = urlEnvConfig.appProspectusApiBaseUrlLegacy,
+                             gsonConverterFactory = gsonConverterFactory).create(ProspectusApiLegacy::class.java)
+
+    }
+
+    @Provides
+    @Singleton
     fun provideProspectusApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProspectusApi {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = urlEnvConfig.appProspectusApiBaseUrl,
@@ -389,8 +399,8 @@ class NetworkModule {
     }
 
     @Provides
-    fun provideSmartConsoPreferncesRepository(smartConsoPrefrencesApi: SmartConsoPreferencesApi, questionnaireDao: SmartConsoPreferencesQuestionnaireDao,exceptionReporter: ExceptionReporter): SmartConsoPreferencesRepository {
-        return SmartConsoPresencesRepositoryImp(smartConsoPrefrencesApi, questionnaireDao,exceptionReporter)
+    fun provideSmartConsoPreferncesRepository(smartConsoPrefrencesApi: SmartConsoPreferencesApi, questionnaireDao: SmartConsoPreferencesQuestionnaireDao, exceptionReporter: ExceptionReporter): SmartConsoPreferencesRepository {
+        return SmartConsoPresencesRepositoryImp(smartConsoPrefrencesApi, questionnaireDao, exceptionReporter)
 
     }
 

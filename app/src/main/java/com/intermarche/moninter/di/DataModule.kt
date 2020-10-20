@@ -29,7 +29,11 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
-import com.intermarche.moninter.data.cart.*
+import com.intermarche.moninter.data.cart.LocalShoppingCartDao
+import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
+import com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer
+import com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter
+import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
 import com.intermarche.moninter.data.featureflipping.FeatureFlippingRepositoryImp
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.MonInterDatabase
@@ -91,14 +95,15 @@ import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
+import com.intermarche.moninter.data.network.store.prospectus.ProspectusApiLegacy
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductListResponseJson
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusRepoImpl
 import com.intermarche.moninter.data.order.PlaceOrderService
-import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.payment.PaymentApi
+import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
@@ -343,8 +348,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNetworkProspectusRepository(api: ProspectusApi, cacheHomeProspectus: Cache<Array<HomeProspectus>>, cacheProspectus: Cache<Prospectus>, cacheProducts: Cache<ProspectusProductListResponseJson>): ProspectusRepository {
-        return NetworkProspectusRepository(api, cacheHomeProspectus, cacheProspectus, cacheProducts)
+    fun provideNetworkProspectusRepository(api: ProspectusApi, apiLegacy: ProspectusApiLegacy, cacheHomeProspectus: Cache<Array<HomeProspectus>>, cacheProspectus: Cache<Prospectus>, cacheProducts: Cache<ProspectusProductListResponseJson>): ProspectusRepository {
+        return NetworkProspectusRepository(api, apiLegacy, cacheHomeProspectus, cacheProspectus, cacheProducts)
     }
 
     @Provides

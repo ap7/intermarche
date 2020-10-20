@@ -4,9 +4,9 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.featureflipping.Feature
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -35,8 +35,8 @@ class UpdateOptInsUseCaseTest {
 
     @Before
     fun init() {
-        LocalFeatureFlipping.init(mock())
-        LocalFeatureFlipping.appFeatures = listOf(Feature(featureId = FeatureFlippingIds.CONSENT_MANAGEMENT_ID, featureName = "", isEnabled = false))
+        FeatureFlippingLocal.init(mock())
+        FeatureFlippingLocal.appFeatures = listOf(Feature(id = FeatureFlippingConfig.getConsentManagementId(), name = "", isEnabled = false))
     }
 
     @Test

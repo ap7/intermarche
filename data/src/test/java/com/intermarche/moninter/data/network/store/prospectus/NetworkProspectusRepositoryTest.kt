@@ -13,8 +13,8 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.check
@@ -51,10 +51,10 @@ class NetworkProspectusRepositoryTest {
     @Before
     fun before() {
         repository = NetworkProspectusRepository(api, apiLegacy, homeProspectusCache, prospectusCache, prospectusListCache)
-        LocalFeatureFlipping.init(mockPrefs)
-        given(mockPrefs.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { true }
-        given(mockPrefs.getBoolean(FeatureFlippingIds.GOOD_DEAL_FEATURE_ID, false)).willAnswer { true }
-        given(mockPrefs.getBoolean(FeatureFlippingIds.CACOM_ID, false)).willAnswer { true }
+        FeatureFlippingLocal.init(mockPrefs)
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getBonPlanId(), false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getCacomId(), false)).willAnswer { true }
     }
 
     @Test
@@ -85,7 +85,7 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_data_from_cache_when_cache_has_prospectus() {
         // Given
-        LocalFeatureFlipping.isTesting=true
+        FeatureFlippingLocal.isTesting=true
         given(homeProspectusCache.get(eq("12345"))).willReturn(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3))
 
         // When
@@ -102,7 +102,7 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_not_get_data_from_cache_when_forceLoad_is_specified() {
         // Given
-        LocalFeatureFlipping.isTesting=true
+        FeatureFlippingLocal.isTesting=true
         given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
 
         // When
@@ -216,7 +216,7 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_prospectus_products_from_API_when_cache_is_empty_legacy() {
         // Given
-        given(mockPrefs.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { false }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { false }
         given(prospectusListCache.get(any())).willReturn(null)
         val p1 = Data.Json().prospectusProduct1
         val response = listOf(p1).toResponse()
@@ -263,7 +263,7 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_prospectus_from_cache_when_it_has_data() {
         // Given
-        LocalFeatureFlipping.isTesting=true
+        FeatureFlippingLocal.isTesting=true
         val p1 = Data.Domain().prospectusProduct1
         val products = listOf(p1).toProducts()
         given(prospectusListCache.get(any())).willReturn(Data.Json().prospectusProductListResponse)
@@ -283,8 +283,8 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_prospectus_products_from_API_when_cache_is_not_empty_but_force_leagacy() {
         // Given
-        given(LocalFeatureFlipping.isCurrentlyBenefitEnabled()).willAnswer { false }
-        given(LocalFeatureFlipping.isGoodDealBenefitEnabled()).willAnswer { false }
+        given(FeatureFlippingConfig.isEnCeMomentEnabled()).willAnswer { false }
+        given(FeatureFlippingConfig.isBonPlanEnabled()).willAnswer { false }
         val p1 = Json().prospectusProduct1
 
         val response = listOf(p1).toResponse()

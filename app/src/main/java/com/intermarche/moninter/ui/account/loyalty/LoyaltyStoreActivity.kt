@@ -14,8 +14,8 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNomadismEnabled
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isNomadismEnabled
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
@@ -33,7 +33,6 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.tint
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -181,7 +180,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     override fun onBackPressed() {
         super.onBackPressed()
-        if (!LocalFeatureFlipping.isFeatureLsCardEnabled() || viewModel.flowType !is LS_CARD_FLOW) injector.releaseSignUpComponent()
+        if (!FeatureFlippingConfig.isLsCardEnabled() || viewModel.flowType !is LS_CARD_FLOW) injector.releaseSignUpComponent()
     }
 
     private fun manageLoyaltyStore() {
@@ -210,7 +209,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) if (LocalFeatureFlipping.isFeatureLsCardEnabled()) {
+        if (item.itemId == android.R.id.home) if (FeatureFlippingConfig.isLsCardEnabled()) {
             onBackPressed()
             return true
         } else injector.releaseSignUpComponent()

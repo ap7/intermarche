@@ -2,9 +2,9 @@ package com.intermarche.moninter.app.data
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.StartAppWorker
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
@@ -16,7 +16,7 @@ class SmartConsoRefreshStrategy(private val smartConsoPreferencesRepository: Sma
 
 
     override fun work() {
-        if (!LocalFeatureFlipping.isSmartConsoQuestionnaireEnabled()) return
+        if (!FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()) return
         val accountId = userProfile.getAuthProfile()?.accountId
         compositeDisposable.add(
                 if (accountId == null) {

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.featureflipping
+package com.intermarche.moninter.feature_flipping
 
 interface FeatureFlipping {
     fun isFeatureActivated(featureId: String): Boolean

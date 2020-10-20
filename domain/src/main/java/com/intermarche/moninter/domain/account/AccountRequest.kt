@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isConsentManagementEnabled
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
 
@@ -138,17 +138,17 @@ class AccountRequestBuilder private constructor() {
     fun optins(f: OptinBuilder.() -> Unit) {
         val optinsBuilder = OptinBuilder()
         optinsBuilder.f()
-        optins = if (isConsentManagementEnabled()) Optins(email = null,
-                                                          mail = optinsBuilder.mail,
-                                                          sms = null,
-                                                          shareDetails = null,
-                                                          phone = null,
-                                                          groupement = null,
-                                                          emailItm = optinsBuilder.emailItm,
-                                                          smsItm = optinsBuilder.smsItm,
-                                                          emailPartner = optinsBuilder.emailPartner,
-                                                          smsPartner = optinsBuilder.smsPartner,
-                                                          smartConso = optinsBuilder.smartConso) else Optins(email = optinsBuilder.email,
+        optins = if (FeatureFlippingConfig.isConsentManagementEnabled()) Optins(email = null,
+                                                                                mail = optinsBuilder.mail,
+                                                                                sms = null,
+                                                                                shareDetails = null,
+                                                                                phone = null,
+                                                                                groupement = null,
+                                                                                emailItm = optinsBuilder.emailItm,
+                                                                                smsItm = optinsBuilder.smsItm,
+                                                                                emailPartner = optinsBuilder.emailPartner,
+                                                                                smsPartner = optinsBuilder.smsPartner,
+                                                                                smartConso = optinsBuilder.smartConso) else Optins(email = optinsBuilder.email,
                                                                                                              mail = optinsBuilder.mail,
                                                                                                              sms = optinsBuilder.sms,
                                                                                                              shareDetails = optinsBuilder.shareDetails,
@@ -165,7 +165,7 @@ class AccountRequestBuilder private constructor() {
     fun optouts(f: OptoutBuilder.() -> Unit) {
         val optoutBuilder = OptoutBuilder()
         optoutBuilder.f()
-        optOuts = if (isConsentManagementEnabled()) {
+        optOuts = if (FeatureFlippingConfig.isConsentManagementEnabled()) {
             OptOuts(communications = optoutBuilder.communication,
                     navigation = optoutBuilder.navigation,
                     cibling = optoutBuilder.cibling)

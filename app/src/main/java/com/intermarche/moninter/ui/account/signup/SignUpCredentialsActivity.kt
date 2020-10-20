@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.account.signup
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 
@@ -18,7 +18,7 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
                          isFromLoyalty: Boolean = false) = source.intentFor<SignUpCredentialsActivity>().apply {
             putExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
             putExtra(ARG_FROM_LOYALTY, isFromLoyalty)
-            if (!isFromLoyalty && LocalFeatureFlipping.isFeatureLsCardEnabled()) {
+            if (!isFromLoyalty && FeatureFlippingConfig.isLsCardEnabled()) {
                 addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
             }
 
@@ -26,7 +26,7 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
     }
 
     override val onValidationCallback = {
-        if (isFromLoyalty && LocalFeatureFlipping.isFeatureLsCardEnabled()) {
+        if (isFromLoyalty && FeatureFlippingConfig.isLsCardEnabled()) {
             setResult(Activity.RESULT_OK, Intent().apply {
                 putExtra(EMAIL_ARG, viewModel.form.email)
                 putExtra(PASSWORD_ARG,viewModel.form.password)

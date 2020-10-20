@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 
 val Product.isAvailable: Boolean
     get() = if (isMarketPlace) marketPlace?.offerId != null else {
@@ -52,7 +52,7 @@ fun getBenefitList(offerId: String?, product: Product): List<Benefit> {
         }
     } else product.benefits
 
-    return if (LocalFeatureFlipping.isTwoBenefitsEnabled()) {
+    return if (FeatureFlippingConfig.isTwoBenefitsEnabled()) {
         when (benefits.size) {
             0 -> benefits
             1 -> benefits.subList(0, 1)

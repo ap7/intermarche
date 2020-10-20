@@ -13,21 +13,19 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
@@ -92,7 +90,7 @@ class FavouriteProductsViewModelTest {
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
         ItmSchedulers.initForTests()
         shoppingCart = mock()
         given(storesManager.getStoreSafe()).willReturn(Single.just(Optional(store)))

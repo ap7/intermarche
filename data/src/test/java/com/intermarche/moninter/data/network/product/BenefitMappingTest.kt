@@ -2,8 +2,8 @@ package com.intermarche.moninter.data.network.product
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.given
 import org.junit.Before
 import org.junit.Test
@@ -19,7 +19,7 @@ class BenefitMappingTest {
     @Before
     fun before() {
         data = Data()
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
     }
 
     @Test
@@ -64,18 +64,18 @@ class BenefitMappingTest {
 
     @Test
     fun should_map_prospectus_benefit() {
-        LocalFeatureFlipping.isTesting=true
-        given(mockPreferences.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { true }
+        FeatureFlippingLocal.isTesting=true
+        given(mockPreferences.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { true }
         Truth.assertThat(data.json.prospectusBenefit.toBenefit()).isEqualTo(data.domain.currentlyBenefit)
-        given(mockPreferences.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { false }
+        given(mockPreferences.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { false }
 
         Truth.assertThat(data.json.prospectusBenefit.toBenefit()).isEqualTo(data.domain.prospectusBenefit)
     }
 
     @Test
     fun should_map_good_deal_benefit() {
-        LocalFeatureFlipping.isTesting=true
-        given(mockPreferences.getBoolean(FeatureFlippingIds.GOOD_DEAL_FEATURE_ID, false)).willAnswer { true }
+        FeatureFlippingLocal.isTesting=true
+        given(mockPreferences.getBoolean(FeatureFlippingConfig.getBonPlanId(), false)).willAnswer { true }
         Truth.assertThat(data.json.goodDealBenefit.toBenefit()).isEqualTo(data.domain.goodDealBenefit)
     }
 

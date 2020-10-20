@@ -3,13 +3,13 @@ package com.intermarche.moninter.ui.checkout
 import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
@@ -31,7 +31,7 @@ class UiFeeTest {
     fun before() {
         androidResources = AndroidResources(RuntimeEnvironment.application)
         locale = Locale.FRANCE
-        LocalFeatureFlipping.init(mock())
+        FeatureFlippingLocal.init(mock())
     }
 
     @Test

@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.UR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImage
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
@@ -32,7 +32,7 @@ class ShoppingCartAnimationViewModelTest {
     @Test
     fun should_have_shop_cta_when_animation_has_an_action_with_type_SHOP() {
         // Given
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
         val listener: ShoppingCartAnimationsListener = mock()
 
         val animation = ShopAnimation(title = "Title",
@@ -67,7 +67,7 @@ class ShoppingCartAnimationViewModelTest {
     @Test
     fun should_have_web_cta_when_animation_has_an_action_with_type_URL() {
         // Given
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
         val listener: ShoppingCartAnimationsListener = mock()
 
         val animation = ShopAnimation(title = "Title",

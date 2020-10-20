@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -56,7 +56,7 @@ class NetworkLoyaltyRepositoryTest {
     @Mock lateinit var mockPreferences: SharedPreferences
     @Before
     fun before() {
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         loyaltyApi = HttpApiFactory(mockServer.baseUrl).createHttpAPi()
     }

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.intermarche.moninter.data.network.product.toProduct
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.Additive
 import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
@@ -26,6 +25,7 @@ import com.intermarche.moninter.domain.product.details.ProductNutritionSection
 import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
 import com.intermarche.moninter.domain.product.details.ProductOrigin
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 
 // N.B. Tested in NetworkProductsDetailsRepository
@@ -51,8 +51,8 @@ fun ProductDetailsJson.toDomain() =
                 ),
                 nutritionFacts = categories?.nutritionFacts?.toDomain(),
                 productHeterogeneous = productsHeterogeneous?.map { it.toProduct() } ?: emptyList(),
-                standardProductScoreInnit =   productScoreInnitDefaultJson.toDomain(featureFlipping = LocalFeatureFlipping.isScoreInitEnabled()) ,
-                customProductScoreInnit = customProductScoreInnitJson.toDomain(featureFlipping = LocalFeatureFlipping.isScoreInnitCustomEnabled())
+                standardProductScoreInnit =   productScoreInnitDefaultJson.toDomain(featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()) ,
+                customProductScoreInnit = customProductScoreInnitJson.toDomain(featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled())
         )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
@@ -121,7 +121,7 @@ fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue
                                                                                  InnitRating = rating?.toInnitNutritionRating())
 
 private fun String.toInnitNutritionRating(): INNIT_NUTRITION_RATING? {
-    return if (LocalFeatureFlipping.isScoreInitEnabled()) INNIT_NUTRITION_RATING.values().firstOrNull { it.key == this } else null
+    return if (FeatureFlippingConfig.isScoreInnitEnabled()) INNIT_NUTRITION_RATING.values().firstOrNull { it.key == this } else null
 }
 
 private fun String.toAllergens(): List<String> = split(";")

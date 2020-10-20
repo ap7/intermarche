@@ -3,11 +3,10 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
-import com.intermarche.moninter.domain.featureflipping.Feature
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.utils.mock
 import org.junit.Assert
 import org.junit.Before
@@ -18,8 +17,8 @@ class AccountRequestTest {
 
     @Before
     fun init() {
-        LocalFeatureFlipping.init(mock())
-        LocalFeatureFlipping.appFeatures = listOf(Feature(featureId = FeatureFlippingIds.CONSENT_MANAGEMENT_ID, featureName = "", isEnabled = false))
+        FeatureFlippingLocal.init(mock())
+        FeatureFlippingLocal.appFeatures = listOf(Feature(id = FeatureFlippingConfig.getConsentManagementId(), name = "", isEnabled = false))
     }
 
     @Test

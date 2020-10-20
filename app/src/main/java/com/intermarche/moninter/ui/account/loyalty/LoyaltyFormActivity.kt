@@ -15,7 +15,7 @@ import androidx.appcompat.widget.AppCompatCheckBox
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
@@ -132,7 +132,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             viewModel.form.gender?.let { selectedValue = it }
         }
 
-        if (LocalFeatureFlipping.isConsentManagementEnabled()){
+        if (FeatureFlippingConfig.isConsentManagementEnabled()){
             optinContainerLegacy.enableContent(false)
             setupOptins()
         } else {

@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
@@ -20,6 +19,8 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.LOYALTY_CTA_CREATE_CARD
 import com.intermarche.moninter.ui.LOYALTY_SETUP_LINKING_CTA
@@ -73,7 +74,7 @@ class LoyaltyViewModelTest {
         ItmSchedulers.initForTests()
         Locale.setDefault(Locale.FRANCE)
         val account = mock<Account>()
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
         given(userProfile.getAccount()).willReturn(account)
         given(storeRepository.getStoreDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
         given(getUserVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
@@ -87,7 +88,7 @@ class LoyaltyViewModelTest {
     @Test
     fun should_get_an_empty_state_with_create_car_has_card_when_not_authenticated() {
         //Given
-        given(LocalFeatureFlipping.isFeatureLsCardEnabled()).willReturn(true)
+        given(FeatureFlippingConfig.isLsCardEnabled()).willReturn(true)
         given(userSession.isSignedIn()).willReturn(false)
         // When
         viewModel.refresh()
@@ -235,7 +236,7 @@ class LoyaltyViewModelTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(loyaltyCard = null))
-        given(LocalFeatureFlipping.isFeatureLsCardEnabled()).willReturn(true)
+        given(FeatureFlippingConfig.isLsCardEnabled()).willReturn(true)
         given(userSession.isSignedIn()).willReturn(true)
         val listener = mock<Listener>()
         viewModel.listener = listener

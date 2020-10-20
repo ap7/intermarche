@@ -13,8 +13,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
@@ -42,7 +42,7 @@ class ProductExtensionsTest {
     private val mockPreferences= mock<SharedPreferences>()
     @Before
     fun setup(){
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
     }
     @Test
     fun should_format_product_description() {

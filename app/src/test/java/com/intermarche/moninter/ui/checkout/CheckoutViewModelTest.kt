@@ -5,7 +5,6 @@ import android.os.Build
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.UserProfile
@@ -42,8 +41,9 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
@@ -67,9 +67,7 @@ import org.junit.Before
 import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
 import org.mockito.Mock
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -135,7 +133,7 @@ class CheckoutViewModelTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
         given(userProfile.getAccount()).willAnswer { userAccount }
         given(userAccount.cellPhone).willReturn(null)
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
@@ -396,7 +394,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_delivery_method_be_available_legacy() {
         //given
-        given(LocalFeatureFlipping.isMaxOnlinePaymentEnabled()).willAnswer { false }
+        given(FeatureFlippingConfig.isMaxPaymentReachedEnabled()).willAnswer { false }
 
         val deliveryMethod = mock<DeliveryMethod>()
 
@@ -410,7 +408,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_delivery_method_not_be_available_legacy() {
         //given
-        given(LocalFeatureFlipping.isMaxOnlinePaymentEnabled()).willAnswer { false }
+        given(FeatureFlippingConfig.isMaxPaymentReachedEnabled()).willAnswer { false }
         val deliveryMethod = mock<DeliveryMethod>()
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
         //when
@@ -423,7 +421,7 @@ class CheckoutViewModelTest {
     fun should_delivery_method_not_be_available() {
         //given
         val deliveryMethod = mock<DeliveryMethod>()
-        given(LocalFeatureFlipping.isMaxOnlinePaymentEnabled()).willAnswer { true }
+        given(FeatureFlippingConfig.isMaxPaymentReachedEnabled()).willAnswer { true }
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
         given(deliveryMethod.paymentsList).willAnswer { listOf(deliveryMethodsData.payment) }
         val deliveryMethod2 = deliveryMethodsData.shippingOption.copy(paymentsList = listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(10.0)))
@@ -438,7 +436,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_compute_min_amount_label() {
         //given
-        given(LocalFeatureFlipping.isMaxOnlinePaymentEnabled()).willAnswer { true }
+        given(FeatureFlippingConfig.isMaxPaymentReachedEnabled()).willAnswer { true }
         val deliveryMethod = mock<DeliveryMethod>()
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
         //when
@@ -724,7 +722,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_observe_placing_order_with_payment() {
         //given
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
         given(viewModel.onlinePreferences.getAnimationAcceptedId()).willReturn(null)
 
         val orderPaymentRedirection = OrderPaymentRedirection("url", shoppingCart.getItems().toList(), shoppingCart.cartId)

@@ -12,10 +12,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
-import com.intermarche.moninter.domain.featureflipping.Feature
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
@@ -26,7 +22,10 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.feature_flipping.DidomiFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -105,8 +104,8 @@ internal class UriToIntentMapperTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        LocalFeatureFlipping.init(mockPreferences)
-        LocalFeatureFlipping.appFeatures = listOf(Feature(featureId = MARKET_PLACE_FEATURE_ID, featureName = "", isEnabled = true))
+        FeatureFlippingLocal.init(mockPreferences)
+        FeatureFlippingLocal.appFeatures = listOf(Feature(id = FeatureFlippingConfig.getMarketplaceId(), name = "", isEnabled = true))
         DidomiFeatureFlipping.adjustEnabled = false
         intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock())
     }
@@ -114,7 +113,7 @@ internal class UriToIntentMapperTest {
     @Test
     fun shoudld_dispatch_to_HELP_CENTER() {
         //given
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
         given(userSession.isSignedIn()).willAnswer { true }
 
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(helpPathLink))
@@ -127,9 +126,9 @@ internal class UriToIntentMapperTest {
     @Test
     fun shoudld_dispatch_to_FAQ() {
         //given
-        LocalFeatureFlipping.isTesting = true
-        given(mockPreferences.getBoolean(FeatureFlippingIds.FAQ_ID, false)).willAnswer { true }
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.isTesting = true
+        given(mockPreferences.getBoolean(FeatureFlippingConfig.getFaqId(), false)).willAnswer { true }
+        FeatureFlippingLocal.init(mockPreferences)
         given(userSession.isSignedIn()).willAnswer { true }
 
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(faqPathLink))
@@ -142,9 +141,9 @@ internal class UriToIntentMapperTest {
     @Test
     fun shoudld_dispatch_to_FAQ_INNIT() {
         //given
-        LocalFeatureFlipping.isTesting = true
-        given(mockPreferences.getBoolean(FeatureFlippingIds.FAQ_ID, false)).willAnswer { true }
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.isTesting = true
+        given(mockPreferences.getBoolean(FeatureFlippingConfig.getFaqId(), false)).willAnswer { true }
+        FeatureFlippingLocal.init(mockPreferences)
         given(userSession.isSignedIn()).willAnswer { true }
 
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(faqInnitPathLink))
@@ -157,7 +156,7 @@ internal class UriToIntentMapperTest {
     @Test
     fun should_dispatch_link_to_home() {
         //given
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(homeLink))
         //when
         intentMapper.dispatchIntent(intent)
@@ -169,7 +168,7 @@ internal class UriToIntentMapperTest {
     @Test
     fun should_dispatch_link_to_cart() {
         //given
-        given(mockPreferences.getBoolean(FeatureFlippingIds.MARKET_PLACE_FEATURE_ID, false)).willAnswer { false }
+        given(mockPreferences.getBoolean(FeatureFlippingConfig.getMarketplaceId(), false)).willAnswer { false }
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(cartLink))
         //when
         intentMapper.dispatchIntent(intent)

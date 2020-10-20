@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.network.product.shops
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.toJson
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
@@ -14,6 +13,7 @@ import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import io.reactivex.Single
 
 
@@ -47,7 +47,7 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
                 return Single.just(it)
             }
         }
-        return if (LocalFeatureFlipping.isScoreInitEnabled()) {
+        return if (FeatureFlippingConfig.isScoreInnitEnabled()) {
             scoreLevelsRepository.getScoreLevels()
 
         } else {
@@ -63,7 +63,7 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
     }
 
     override fun getProductsByCategory(storeId: String, query: Query): Single<ProductList> {
-        return if (LocalFeatureFlipping.isScoreInitEnabled()) {
+        return if (FeatureFlippingConfig.isScoreInnitEnabled()) {
             scoreLevelsRepository.getScoreLevels()
 
         } else {

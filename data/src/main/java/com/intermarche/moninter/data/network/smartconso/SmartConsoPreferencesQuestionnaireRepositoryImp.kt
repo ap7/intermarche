@@ -3,7 +3,7 @@ package com.intermarche.moninter.data.network.smartconso
 import com.google.gson.GsonBuilder
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireJson
 import com.intermarche.moninter.data.network.account.score.toQuestionnaire
-import com.intermarche.moninter.domain.QUESTIONNAIRE_REMOTE_KEY
+import com.intermarche.moninter.feature_flipping.QUESTIONNAIRE_REMOTE_KEY
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository

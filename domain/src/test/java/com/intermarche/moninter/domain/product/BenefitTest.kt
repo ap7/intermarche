@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.product
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.product.details.FlashSale
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
 import kotlinx.android.parcel.Parcelize
 import org.junit.Before
@@ -18,7 +18,7 @@ class BenefitTest {
     @Before
     fun before() {
         data = Data()
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
     }
 
     @Test

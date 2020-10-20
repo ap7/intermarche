@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -41,7 +41,7 @@ class AccountFullFormViewModelTest {
     private lateinit var viewModel: AccountCompletionViewModel
     @Before
     fun before() {
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         viewModel = AccountCompletionViewModel(mockedAccountService,
                                                userProfile,

@@ -23,14 +23,14 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNetworkErrorCodeDisplayEnabled
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
 import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
 import com.intermarche.moninter.domain.loyalty.UnavailableProductException
 import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -51,7 +51,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
@@ -197,7 +196,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun validate() {
         if (!paymentViewModel.validate()) return
-        if (LocalFeatureFlipping.isMaxOnlinePaymentEnabled()) {
+        if (FeatureFlippingConfig.isMaxPaymentReachedEnabled()) {
             val maxOrderAmountReachedResult = viewModel.checkMaxAllowedOrderReached()
             if (maxOrderAmountReachedResult.first && maxOrderAmountReachedResult.second != null) {
                 showBusinessExceptionDialog(getString(R.string.shopping_cart_validation_warning_max_dialog_msg, maxOrderAmountReachedResult.second))

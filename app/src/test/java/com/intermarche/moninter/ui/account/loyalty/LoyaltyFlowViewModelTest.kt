@@ -22,8 +22,8 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
@@ -86,7 +86,7 @@ class LoyaltyFlowViewModelTest {
     @Before
     fun before() {
         ItmSchedulers.initForTests()
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         barcodeViewModel = BarCodeViewModeSearch(barcodeEmitter, mock())
         verifyLoyaltyCardUseCase = mock()

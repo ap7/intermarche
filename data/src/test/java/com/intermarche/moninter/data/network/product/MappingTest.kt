@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.price
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
@@ -295,7 +295,7 @@ class MappingTest {
     fun should_parse_product_correctly_when_it_is_PUP_with_discount_PER() {
         // Given
         val mockPreferences = mock<SharedPreferences>()
-        LocalFeatureFlipping.init(mockPreferences)
+        FeatureFlippingLocal.init(mockPreferences)
         val json = "{\n" +
                 "      \"idProduit\": \"3220035220007\",\n" +
                 "      \"produitEan13\": \"3220035220007\",\n" +

@@ -13,8 +13,8 @@ import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
 import timber.log.Timber
@@ -42,7 +42,7 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
 
     override fun getFavouriteShoppingListDetails(listId: String, query: Query): Single<List<Product>> {
         val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
-        return if (LocalFeatureFlipping.isScoreInitEnabled()) {
+        return if (FeatureFlippingConfig.isScoreInnitEnabled()) {
             scoreLevelsRepository.getScoreLevels()
         } else {
             Single.just(emptyList())
@@ -52,7 +52,7 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
                             .flatMap {
                                 favouriteListsApi.getShoppingListDetails(rcId = rcId, listId = listId, pdvId = it.id, body = query.toJson(true))
                             }.map { category ->
-                                category.toProductList(withFilter = false, isCurrentBenefitEnabled = LocalFeatureFlipping.isCurrentlyBenefitEnabled(), isGoodDealEnabled = LocalFeatureFlipping.isGoodDealBenefitEnabled(), scoreLevels = scoreLevels).products
+                                category.toProductList(withFilter = false, isCurrentBenefitEnabled = FeatureFlippingConfig.isEnCeMomentEnabled(), isGoodDealEnabled = FeatureFlippingConfig.isBonPlanEnabled(), scoreLevels = scoreLevels).products
                             }
                 }
 

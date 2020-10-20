@@ -13,8 +13,8 @@ import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.ProspectusBenefit
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.given
 import org.junit.Before
 import org.junit.Test
@@ -33,7 +33,7 @@ class ProductToDatabaseEntityConverterTest {
     private lateinit var converter: ProductToDatabaseEntityConverter
     @Before
     fun setup() {
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
         converter = ProductToDatabaseEntityConverter(gson)
     }
 
@@ -67,8 +67,8 @@ class ProductToDatabaseEntityConverterTest {
     @Test
     fun should_succeed_when_data_has_benefits_of_all_kinds_legacy() {
         // Given
-        LocalFeatureFlipping.isTesting=true
-        given(mockPrefs.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { false }
+        FeatureFlippingLocal.isTesting=true
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { false }
         val expirationDate = ZonedDateTime.now().withNano(0).withFixedOffsetZone() // To prevent mismatches due to nanoseconds or ZONE ID
         val product = data.puProduct.copy(benefits = listOf(
                 ProspectusBenefit(maxAllowedCount = 1, expirationDate = expirationDate),
@@ -92,8 +92,8 @@ class ProductToDatabaseEntityConverterTest {
     @Test
     fun should_succeed_when_data_has_benefits_of_all_kinds() {
         // Given
-        LocalFeatureFlipping.isTesting=true
-        given(mockPrefs.getBoolean(FeatureFlippingIds.CURRENTLY_BENEFIT_FEATURE_ID, false)).willAnswer { true }
+        FeatureFlippingLocal.isTesting=true
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { true }
         val expirationDate = ZonedDateTime.now().withNano(0).withFixedOffsetZone() // To prevent mismatches due to nanoseconds or ZONE ID
         val product = data.puProduct.copy(benefits = listOf(
                 CurrentlyBenefit(maxAllowedCount = 1, expirationDate = expirationDate),

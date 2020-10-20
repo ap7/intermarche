@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.UR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImage
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.withPredicates
 import org.junit.Test
@@ -31,7 +31,7 @@ class HomeShopAnimationsViewModelTest {
     @Test
     fun should_bind_horizontal_layout_when_1_animation() {
         //Given
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
         val animation1 = shopAnimation(text = "My text animation")
         val animations = listOf(animation1)
         val layoutId = R.layout.home_shop_animations_item_horizontal
@@ -52,7 +52,7 @@ class HomeShopAnimationsViewModelTest {
     @Test
     fun should_bind_vertical_layout_when_2_animations() {
         //Given
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
         val animation1 = shopAnimation(text = "My text animation")
         val animation2 = shopAnimation(text = "My text animation 2 ")
         val animations = listOf(animation1, animation2)
@@ -78,13 +78,13 @@ class HomeShopAnimationsViewModelTest {
     @Test
     fun should_bind_vertical_layout_when_more_than_2_animations() {
         //Given
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
         val animation1 = shopAnimation(text = "My text animation")
         val animation2 = shopAnimation(text = "My text animation 2 ")
         val animation3 = shopAnimation(text = "My text animation 2 ")
         val animations = listOf(animation1, animation2, animation3)
         val layoutId = R.layout.home_shop_animations_item_vertical
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
         //When
         val model = model(animations)
 
@@ -107,7 +107,7 @@ class HomeShopAnimationsViewModelTest {
     fun should_have_empty_view_when_animation_is_empty() {
         //When
         val model = model(emptyList())
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
 
         //Then
         Truth.assertThat(model.animations).hasSize(0)
@@ -125,7 +125,7 @@ class HomeShopAnimationsViewModelTest {
         val urlCTA = "http://www.google.com"
         val text = "text animation"
         val actionType = URL
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
 
 
         val shopAnimation = ShopAnimation(
@@ -168,7 +168,7 @@ class HomeShopAnimationsViewModelTest {
         val valueCTA = "1130"
         val text = "text animation"
         val actionType = SHOP
-        LocalFeatureFlipping.init(mockPrefs)
+        FeatureFlippingLocal.init(mockPrefs)
 
 
         val shopAnimation = ShopAnimation(

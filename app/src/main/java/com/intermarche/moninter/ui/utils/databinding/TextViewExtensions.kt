@@ -18,7 +18,7 @@ import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.containsHtml
@@ -155,7 +155,7 @@ fun setTextUrlSpan(textView: TextView, text: String) {
 var TextView.wording: CharSequence?
     get() = this.text
     set(value) {
-        if (LocalFeatureFlipping.isDisplayWordingIdEnabled()) {
+        if (FeatureFlippingConfig.isDisplayWordingIdEnabled()) {
             this.ellipsize = TextUtils.TruncateAt.MIDDLE
             this.text = context.getStringResourceId(this.text, this.id)
         } else {

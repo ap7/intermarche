@@ -9,16 +9,15 @@ import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.PDV_MESSAGE_FEATURE_ID
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
@@ -42,8 +41,8 @@ class MappingTest {
     @Before
     fun before() {
         data = Data()
-        LocalFeatureFlipping.init(mockPreferences)
-        given(mockPreferences.getBoolean(PDV_MESSAGE_FEATURE_ID,false)).willAnswer { true }
+        FeatureFlippingLocal.init(mockPreferences)
+        given(mockPreferences.getBoolean(FeatureFlippingConfig.getMessagePdvId(), false)).willAnswer { true }
     }
 
     @Test
@@ -207,8 +206,8 @@ class MappingTest {
         val onlinePreferences = mock<OnlinePreferences>()
         val repository = NetworkStoreRepository(storeApi, accountApi, noCache(), noCache(), onlinePreferences, mock())
         val responseCheckout = DeliveryMethodsData().json.responseCheckout
-        LocalFeatureFlipping.init(sharedPreferences = mockPreferences)
-        LocalFeatureFlipping.isTesting = true
+        FeatureFlippingLocal.init(sharedPreferences = mockPreferences)
+        FeatureFlippingLocal.isTesting = true
         given(mockPreferences.getBoolean("lad", false)).willAnswer { false }
         given(storeApi.storeTimeSlots(any(), lad = isNull())).willReturn(Single.just(responseCheckout))
 

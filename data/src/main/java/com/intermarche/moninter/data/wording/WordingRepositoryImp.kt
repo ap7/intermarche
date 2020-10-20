@@ -3,11 +3,11 @@ package com.intermarche.moninter.data.wording
 import android.annotation.SuppressLint
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import timber.log.Timber
 
 class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContract, val cache: Cache<WordingCache>) : WordingRepository {
@@ -19,7 +19,7 @@ class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContrac
     }
 
     override fun getStringByName(name: String): String? {
-        return if (LocalFeatureFlipping.isDisplayWordingIdEnabled()) {
+        return if (FeatureFlippingConfig.isDisplayWordingIdEnabled()) {
             "$RESID_PREFIX$name"
         } else {
             cache.get(cacheKey)?.map?.get(name)

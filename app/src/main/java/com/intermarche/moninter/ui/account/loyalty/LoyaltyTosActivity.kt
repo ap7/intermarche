@@ -16,9 +16,9 @@ import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
@@ -260,7 +260,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         injector.releaseSignUpComponent()
         compositeDisposable.clear()
         if (viewModel.flowType.withAccountCreation) {
-            val isLsCardFlow = LocalFeatureFlipping.isFeatureLsCardEnabled() && viewModel.flowType is LS_CARD_FLOW
+            val isLsCardFlow = FeatureFlippingConfig.isLsCardEnabled() && viewModel.flowType is LS_CARD_FLOW
             goTo(EmailActivationActivity.createFirstStepIntent(this, viewModel.getUserEmail(), isLsCardFlow))
             finishAffinity()
         } else {

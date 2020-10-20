@@ -45,12 +45,12 @@ import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeEnabled
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isDataDomeForced
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.feature_flipping.DEBUG_DEFAULT_VALUES
+import com.intermarche.moninter.feature_flipping.RELEASE_DEFAULT_VALUES
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -105,7 +105,7 @@ class NetworkModule {
     @Singleton
     fun provideDataDomeSdkInstance(application: Application): DataDomeSDK.Builder {
         return DataDomeSDK.with(application, BuildConfig.DATA_DOME_API_KEY, BuildConfig.VERSION_NAME).apply {
-            if (isDataDomeForced()) {
+            if (FeatureFlippingConfig.isDatadomeUserAgentEnabled()) {
                 agent(DATADOME_USER_AGENT)
             }
         }
@@ -132,9 +132,9 @@ class NetworkModule {
                 }
                 .cache(cache)
 
-        if (isDataDomeEnabled()) {
+        if (FeatureFlippingConfig.isDatadomeEnabled()) {
             builder.addInterceptor(dataDomeInterceptor)
-            if (isDataDomeForced()) {
+            if (FeatureFlippingConfig.isDatadomeUserAgentEnabled()) {
                 builder.addNetworkInterceptor(this@NetworkModule::addDatadomeHeader)
             }
         }
@@ -248,7 +248,7 @@ class NetworkModule {
     @Provides
     fun provideLoyaltyApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): LoyaltyApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = if (LocalFeatureFlipping.isFeatureLsCardEnabled()) urlEnvConfig.loyaltyApiBaseUrl else urlEnvConfig.loyaltyApiBaseUrlLegacy,
+                             baseUrl = if (FeatureFlippingConfig.isLsCardEnabled()) urlEnvConfig.loyaltyApiBaseUrl else urlEnvConfig.loyaltyApiBaseUrlLegacy,
                              gsonConverterFactory = gsonConverterFactory).create(LoyaltyApi::class.java)
     }
 
@@ -389,7 +389,7 @@ class NetworkModule {
     @Singleton
     fun provideRemoteConfigContract(): RemoteConfigContract {
         val isDebugMode = BuildConfig.DEBUG
-        return RemoteConfigApi(if (isDebugMode) 60 else (60 * 15).toLong(), isDebugMode)// 1 minute for debug and for users the refresh will be every 15 minutes.
+        return RemoteConfigApi(if (isDebugMode) 60 else (60 * 15).toLong(), if (BuildConfig.DEBUG) DEBUG_DEFAULT_VALUES else RELEASE_DEFAULT_VALUES) // 1 minute for debug and for users the refresh will be every 15 minutes.
     }
 
     @Provides

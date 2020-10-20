@@ -17,10 +17,10 @@ import androidx.core.content.ContextCompat
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isScanWithLightAndBellEnabled
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isScanWithLightAndBellEnabled
 import com.intermarche.moninter.utils.CameraSource
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.ViewPort

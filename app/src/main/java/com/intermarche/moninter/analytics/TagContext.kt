@@ -47,7 +47,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
@@ -71,6 +70,7 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.utils.isTablet
 import org.threeten.bp.format.DateTimeFormatter
@@ -553,7 +553,7 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     //        ?: TagManager.UNDEFINED)
     bundle.putDouble(FirebaseAnalytics.Param.PRICE, price)
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
-    if (LocalFeatureFlipping.isScoreInitEnabled()) {
+    if (FeatureFlippingConfig.isScoreInnitEnabled()) {
         this.getScoreInnit()?.let { scoreInnit ->
             bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, getScoreInnitType()?.typeTag)
             bundle.putFloat(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score)

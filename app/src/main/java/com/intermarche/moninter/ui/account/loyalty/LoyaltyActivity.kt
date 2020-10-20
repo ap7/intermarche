@@ -14,9 +14,9 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity.Companion.USER_SINGIN_SUCCESS_CODE
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
@@ -69,7 +69,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             return
         }
         if (requestCode == REQUEST_SIGN_IN) {
-            if (LocalFeatureFlipping.isFeatureLsCardEnabled()) {
+            if (FeatureFlippingConfig.isLsCardEnabled()) {
                 when (resultCode) {
                     Activity.RESULT_OK -> {
                         data?.let {
@@ -103,7 +103,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
     private fun forkWhenNotAuthenticated(): Boolean {
-        if (LocalFeatureFlipping.isFeatureLsCardEnabled()) return false
+        if (FeatureFlippingConfig.isLsCardEnabled()) return false
         if (!viewModel.isUserSignIn()) {
             // Route to authentication activity when no account exists
             goTo(LoyaltyAuthenticationLegacyActivity.createIntent(this), REQUEST_SIGN_IN)
@@ -189,7 +189,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (viewModel.hasData.get()) {
             menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
             menuInflater.inflate(R.menu.loyalty_conditions_menu, menu)
-            if (LocalFeatureFlipping.isFeatureLsCardEnabled()) {
+            if (FeatureFlippingConfig.isLsCardEnabled()) {
                 menuInflater.inflate(R.menu.loyalty_add_new_card, menu)
             }
 

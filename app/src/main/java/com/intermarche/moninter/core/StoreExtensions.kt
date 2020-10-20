@@ -10,8 +10,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.*
 import org.threeten.bp.*
 import org.threeten.bp.format.DateTimeFormatter
@@ -159,7 +159,7 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
         diffDays = quadruple.diffDays
     }
 
-    if (LocalFeatureFlipping.isExceptionalDatesEnabled()) {
+    if (FeatureFlippingConfig.isExceptionalDatesEnabled()) {
         // check if it's not an exceptional closing
         val closings = this.getExceptionalClosings()
         if (closings != null) {
@@ -239,7 +239,7 @@ enum class StoreState {
 fun Store.getNextExceptionalDateLabel(context: Context): String? {
     var result = ""
 
-    if (LocalFeatureFlipping.isExceptionalDatesEnabled()) {
+    if (FeatureFlippingConfig.isExceptionalDatesEnabled()) {
         this.exceptionalDates?.firstOrNull { it.date?.from?.month == now().month && it.date?.from?.year == now().year}
                 ?.let {
                     val dateLabel = (if (it.date?.from == it.date?.to) it.date?.getLabelFrom(true, true, forceShowYear = true)

@@ -125,8 +125,6 @@ import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureTgtgRemoteEnabled
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -168,6 +166,8 @@ import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
+import com.intermarche.moninter.feature_flipping.FeatureFlippingRepository
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
@@ -681,7 +681,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideTgtgRepository(assetsManager: AssetManager, remoteConfigApi: RemoteConfigContract): TGTGRepository = if (isFeatureTgtgRemoteEnabled()) TGTGRepositoryImpl(remoteConfigApi) else TGTGRepositoryImplLegacy(assetsManager)
+    fun provideTgtgRepository(assetsManager: AssetManager, remoteConfigApi: RemoteConfigContract): TGTGRepository = if (FeatureFlippingConfig.isTooGoodToGoRemoteEnabled()) TGTGRepositoryImpl(remoteConfigApi) else TGTGRepositoryImplLegacy(assetsManager)
 
     @Provides
     @Singleton

@@ -6,9 +6,9 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection
@@ -19,7 +19,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
-import kotlin.random.Random
 
 
 @RunWith(MockitoJUnitRunner.Silent::class)
@@ -49,8 +48,8 @@ class SmartConsoRecapViewModelTest {
 
     @Before
     fun setup() {
-        LocalFeatureFlipping.init(mockPreferences)
-        LocalFeatureFlipping.isTesting = true
+        FeatureFlippingLocal.init(mockPreferences)
+        FeatureFlippingLocal.isTesting = true
         given(androidResources.getString(any())).willReturn("test")
         viewModel = SmartConsoRecapViewModel(onlinePreferences = onlinePreferences, accountService = accountService, userProfile = userProfile, smartConsoPreferencesRepository = smartConsoPreferencesRepository, questionnairePreferencesRepository = questionnairePreferencesRepository, androidResources = androidResources)
     }

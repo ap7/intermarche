@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.getkeepsafe.taptargetview.TapTarget
 import com.getkeepsafe.taptargetview.TapTargetView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 
 const val SHARED_PREFS_HIGHLIGHT = "sharedprefs_highlight"
@@ -25,7 +25,7 @@ object TapTargetUtils {
     }
 
     fun canShowHighlight(key: String): Boolean {
-        return !sharedPreferences.contains(key) && LocalFeatureFlipping.isFeatureDiscoverySmartConso()
+        return !sharedPreferences.contains(key) && FeatureFlippingConfig.isFeatureDiscoverySmartConsoEnabled()
     }
 
     private fun asSeenHighlight(key: String) {

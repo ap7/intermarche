@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener

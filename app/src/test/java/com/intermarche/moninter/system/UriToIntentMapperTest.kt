@@ -12,10 +12,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
-import com.intermarche.moninter.domain.featureflipping.Feature
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds.MARKET_PLACE_FEATURE_ID
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
@@ -26,7 +22,8 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.feature_flipping.DidomiFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -105,8 +102,8 @@ internal class UriToIntentMapperTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        LocalFeatureFlipping.init(mockPreferences)
-        LocalFeatureFlipping.appFeatures = listOf(Feature(featureId = MARKET_PLACE_FEATURE_ID, featureName = "", isEnabled = true))
+        FeatureFlippingLocal.init(mockPreferences)
+        FeatureFlippingLocal.appFeatures = listOf(Feature(featureId = MARKET_PLACE_FEATURE_ID, featureName = "", isEnabled = true))
         DidomiFeatureFlipping.adjustEnabled = false
         intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock())
     }

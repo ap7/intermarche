@@ -19,8 +19,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFidOrderDateEnabled
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isLadEnabled
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
@@ -28,7 +27,6 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -139,7 +137,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean, accessMode: AccessMode?) {
-        if (!isFidOrderDateEnabled() && !validateBenefitExpiration(item)) return
+        if (!FeatureFlippingConfig.isExpiredAdvantagesTimeslotEnabled() && !validateBenefitExpiration(item)) return
 
         if (item.closedRayons.isNotEmpty()) {
             showClosedRayonDialog(item, accessMode)
@@ -161,7 +159,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         tagManager.sendTimeSlotChosen()
         val servicesProviders = slot.serviceProviders
         tagContext.updateStoreSelectedSlotDeliveryPartners(viewModel.getDeliveryServicesProvidersMetaDatas(), servicesProviders)
-        if (servicesProviders.size> 1 && isLadEnabled()) {
+        if (servicesProviders.size> 1 && FeatureFlippingConfig.isLadEnabled()) {
             goTo(DeliveryServicesProvidersActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
         } else {
             goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
@@ -233,7 +231,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     override fun onConfirm(timeSlot: TimeSlot, items: List<Item>, isClosedRyaon: Boolean, accessMode: AccessMode?) {
         val currentPositionViewPager = delivery_methods_viewpager?.currentItem
         if (isClosedRyaon) {
-            if (!isFidOrderDateEnabled() && !validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots)))
+            if (!FeatureFlippingConfig.isExpiredAdvantagesTimeslotEnabled() && !validateBenefitExpiration(UiTimeSlotItem(timeSlot, timeSlot.rayonTimeSlots)))
                 return
             compositeDisposable += viewModel.retryStepOne(items, accessMode)
                     .doOnSubscribe { progress_deleting.show(true) }

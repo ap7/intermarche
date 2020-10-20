@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.network.product
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.given
 import org.junit.Before
 import org.junit.Test

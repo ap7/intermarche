@@ -4,8 +4,6 @@ import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -13,7 +11,6 @@ import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import org.mockito.Mock
 import retrofit2.http.GET
 
 class HttpApiFactoryTest {

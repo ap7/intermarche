@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.UR
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL_JACKPOT
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.BACKGROUND
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationImageType.FOREGROUND
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isJackpotEnabled
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import timber.log.Timber
@@ -41,7 +41,7 @@ class ShoppingCartAnimationViewModel(private val animation: ShopAnimation,
         animation.images.firstOrNull { it.type == BACKGROUND }?.url
     }
     val imageUrl = animation.images.firstOrNull { it.type == FOREGROUND }?.url
-    val isJackpot = if (isJackpotEnabled()) animation.isJackpotGame else false
+    val isJackpot = if (FeatureFlippingConfig.isJackpotAnimationEnabled()) animation.isJackpotGame else false
     val isChecked: ObservableBoolean = ObservableBoolean(animation.consentChecked)
     private val cta = animation.actions.find {
         it.type != URL_JACKPOT

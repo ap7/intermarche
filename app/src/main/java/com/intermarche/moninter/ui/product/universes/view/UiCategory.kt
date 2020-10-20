@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.product.universes.view
 import android.content.Context
 import android.graphics.drawable.Drawable
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 

@@ -27,8 +27,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.StorePaimentOnlineOnlyMaxReachedException
@@ -244,7 +244,7 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
             paymentsOptions.maxBy {
                 it.maxOrderAmount
             }?.maxOrderAmount?.let {
-                if (shoppingCart.totalPriceItm > it && LocalFeatureFlipping.isMaxOnlinePaymentEnabled()) throw StorePaimentOnlineOnlyMaxReachedException(PriceFormatter.format(locale, currency, it))
+                if (shoppingCart.totalPriceItm > it && FeatureFlippingConfig.isMaxPaymentReachedEnabled()) throw StorePaimentOnlineOnlyMaxReachedException(PriceFormatter.format(locale, currency, it))
             }
 
         }

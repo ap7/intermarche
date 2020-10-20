@@ -3,15 +3,14 @@ package com.intermarche.moninter.data.network.product.search
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.toProduct
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -81,7 +80,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
     }
 
     private fun getUsualProductsFromNetwork(accountId: String, store: Optional<Store>): Single<List<Product>> {
-        return if (LocalFeatureFlipping.isScoreInitEnabled()) {
+        return if (FeatureFlippingConfig.isScoreInnitEnabled()) {
             scoreLevelsRepository.getScoreLevels()
         } else {
             Single.just(emptyList())
@@ -105,7 +104,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
             getUsualProductsFromNetwork(accountId, store)
         } else {
             cacheUsualProducts.get(buildKeyForUsualProducts(accountId, store))?.let {
-                if (LocalFeatureFlipping.isScoreInitEnabled()) {
+                if (FeatureFlippingConfig.isScoreInnitEnabled()) {
                     scoreLevelsRepository.getScoreLevels()
                 } else {
                     Single.just(emptyList())

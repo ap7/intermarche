@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -24,7 +23,8 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.feature_flipping.DidomiFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
@@ -422,7 +422,7 @@ class UriToIntentMapper(private val activity: Activity,
     @SuppressLint("CheckResult")
     private fun ordersIntent(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
-            if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
+            if (FeatureFlippingConfig.isMarketplaceEnabled()) {
                 emitter.onSuccess(AccountOrdersListWithMarketPlaceActivity.createIntent(activity))
             } else {
                 emitter.onSuccess(AccountOrdersActivity.createIntent(activity))

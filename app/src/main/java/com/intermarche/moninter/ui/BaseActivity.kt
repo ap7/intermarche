@@ -36,11 +36,6 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.domain.featureflipping.FeatureFlippingRepository
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isUsabillaEnabled
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isAppVersionStatusCheckEnabled
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
@@ -48,6 +43,9 @@ import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.CAN
 import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.LINK
 import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.QUIT
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.feature_flipping.FeatureFlippingRepository
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
 import com.intermarche.moninter.system.UsabillaKeysUtils
@@ -129,8 +127,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     private val closerCampaignFilter: IntentFilter = IntentFilter(UbConstants.INTENT_CLOSE_CAMPAIGN)
 
 
-    lateinit var sensorManager: SensorManager
     var lastShakeTimeStamp :Long? = null
+    lateinit var sensorManager: SensorManager
     var accel = 10F
     var currentAccel = SensorManager.GRAVITY_EARTH
     var lastAccel = SensorManager.GRAVITY_EARTH
@@ -162,8 +160,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     open fun onUserShakePhone() {
         if (BuildConfig.DEBUG) {
-            val isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureFlippingIds.DISPLAY_WORDING_FEATURE_ID)
-            LocalFeatureFlipping.updateFeature(FeatureFlippingIds.DISPLAY_WORDING_FEATURE_ID, !isChecked)
+            val isChecked = FeatureFlippingConfig.isDisplayWordingIdEnabled()
+            FeatureFlippingLocal.updateFeature(FeatureFlippingConfig.getDisplayWordingIdId(), !isChecked)
 
             // restart activity
             finish()
@@ -203,14 +201,14 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
-        if (shouldShowDidomi && LocalFeatureFlipping.isDidomiEnabled()) {
+        if (shouldShowDidomi && FeatureFlippingConfig.isDidomiEnabled()) {
             Didomi.getInstance().setupUI(this)
             shouldShowDidomi = false
         }
     }
 
     override fun onNetworkResumed() {
-        if (!wasBlockedStatusDialogDisplayed && isAppVersionStatusCheckEnabled()) {
+        if (!wasBlockedStatusDialogDisplayed && FeatureFlippingConfig.isAppVersionStatusCheckEnabled()) {
             baseCompositeDisposable += appVersionStatusManager.checkAppVersionStatus()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
@@ -363,7 +361,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        if (LocalFeatureFlipping.isDisplayWordingIdEnabled()) {
+        if (FeatureFlippingConfig.isDisplayWordingIdEnabled()) {
             for (i in 0 until menu.size()) {
                 val menuItem = menu.getItem(i)
                 menuItem.title = getStringResourceId(menuItem.title, menuItem.itemId)
@@ -389,7 +387,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         WordingServiceImp.syncWording()
         baseCompositeDisposable += featureFlippingRepository.fetchAppFeatures()
                 .map {
-                    LocalFeatureFlipping.initAppFeaturesList(it)
+                    FeatureFlippingLocal.initAppFeaturesList(it)
                 }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -472,14 +470,14 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         })
         rootView.addView(usabillaFrame)
 
-        if (isUsabillaEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
+        if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             Usabilla.updateFragmentManager(supportFragmentManager)
         }
     }
 
 
     fun loadUsabilla(formId: String, buttonTitle: String) {
-        if (isUsabillaEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
+        if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     Timber.i("Usabilla formLoadSuccess")
@@ -511,7 +509,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {}) {
-        if (isUsabillaEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
+        if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     if (!isFinishing) {
@@ -567,7 +565,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     protected fun prepareApplicationData(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable {
-        if (!isAppVersionStatusCheckEnabled()) {
+        if (!FeatureFlippingConfig.isAppVersionStatusCheckEnabled()) {
             return Single.timer(SPLASH_DELAY, SECONDS)
                     .flatMap {
                         appVersionManager.observeAppVersionInfo()

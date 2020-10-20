@@ -44,21 +44,19 @@ import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.domain.StartAppWorker
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
-import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.FEATURE_FLIPPING_KEY
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isUsabillaEnabled
+import com.intermarche.moninter.feature_flipping.DidomiFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FEATURE_FLIPPING_KEY
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.SHARED_PREFS_HIGHLIGHT
 import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
-import com.jcminarro.philology.*
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.UsabillaReadyCallback
 import com.jcminarro.philology.Philology
@@ -70,7 +68,6 @@ import io.didomi.sdk.events.ConsentChangedEvent
 import io.didomi.sdk.events.EventListener
 import io.github.inflationx.viewpump.ViewPump
 import io.reactivex.android.schedulers.AndroidSchedulers
-import okhttp3.OkHttpClient
 import org.json.JSONObject
 import timber.log.Timber
 import timber.log.Timber.DebugTree
@@ -97,6 +94,7 @@ class MonInterApplication : BuildTypeApplication() {
 
     override fun onCreate() {
         super.onCreate()
+        FeatureFlippingConfig.isDebug = BuildConfig.DEBUG
         registerActivityLifecycleCallbacks(lifecycleInterceptor)
         initBatch()
         WordingServiceImp.init(injector)
@@ -106,7 +104,7 @@ class MonInterApplication : BuildTypeApplication() {
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
-        LocalFeatureFlipping.init(getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE))
+        FeatureFlippingLocal.init(getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE))
         TapTargetUtils.init(getSharedPreferences(SHARED_PREFS_HIGHLIGHT, Context.MODE_PRIVATE))
 
 
@@ -153,7 +151,7 @@ class MonInterApplication : BuildTypeApplication() {
 
     fun initApp() {
         appInitializer = AppInitializer()
-        if (LocalFeatureFlipping.isDidomiEnabled()) {
+        if (FeatureFlippingConfig.isDidomiEnabled()) {
             try {
                 Didomi.getInstance().initialize(this,
                                                 BuildConfig.Didomi_KEY,
@@ -182,7 +180,7 @@ class MonInterApplication : BuildTypeApplication() {
             }
 
             override fun onBatchInAppMessageReady(inApp: BatchInAppMessage): Boolean {
-                if (!LocalFeatureFlipping.isRatingPopupEnabled()) return false
+                if (!FeatureFlippingConfig.isAppRatingPopupEnabled()) return false
                 val content = inApp.content
                 if (content is BatchModalContent) {
                     return if (content.title == RATING_POPUP_TITLE) {
@@ -333,7 +331,7 @@ class MonInterApplication : BuildTypeApplication() {
             registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
             initDynatrace()
             tagManager.initDataLayer()
-            if (LocalFeatureFlipping.isUsabillaEnabled()) {
+            if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
                 Usabilla.initialize(this@MonInterApplication, BuildConfig.USABILLA_APP_ID, null, object : UsabillaReadyCallback {
                     override fun onUsabillaInitialized() {
                         Timber.i("Usabilla initialized")

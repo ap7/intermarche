@@ -41,9 +41,6 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureMaxVolumeEnabled
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isPaylineEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
 import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
 import com.intermarche.moninter.domain.loyalty.OrderException
@@ -76,6 +73,7 @@ import com.intermarche.moninter.domain.store.delivery.toSortedList
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
@@ -254,11 +252,11 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             is BadRequestException -> {
                 val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
                 return if (errorObject != null) {
-                    if (LocalFeatureFlipping.isFeatureUnavailableSlotEnabled() && UnavailableTimeSlotException.isUnavailableTimeSlotException(errorObject.code)) {
+                    if (FeatureFlippingConfig.isUnavailableSlotsEnabled() && UnavailableTimeSlotException.isUnavailableTimeSlotException(errorObject.code)) {
                         UnavailableTimeSlotException(errorObject.code, throwable)
                     } else if (LoyaltyBalanceExceededException.isLoyaltyBalanceExceededException(errorObject.code)) {
                         LoyaltyBalanceExceededException(throwable)
-                    } else if (isFeatureMaxVolumeEnabled() && MaxVolumeExceededException.isMaxVolumeExceededException(errorObject.code)) {
+                    } else if (FeatureFlippingConfig.is60lErrorManagementEnabled() && MaxVolumeExceededException.isMaxVolumeExceededException(errorObject.code)) {
                         MaxVolumeExceededException(throwable)
                     } else {
                         OrderException(throwable)
@@ -284,7 +282,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
         return storesManager.getStoreOrError()
                 .flatMap {
-                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted, deliveryServiceProviderPicked?.first), isPaylineEnabled())
+                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted, deliveryServiceProviderPicked?.first), FeatureFlippingConfig.isPaylineIdEnabled())
                 }
                 .onErrorResumeNext {
                     Single.error(mapOrderError(it))
@@ -651,7 +649,7 @@ class OnlineMaximumOrderAmountReached(val maxOrderAmount: String?) : DeliveryMet
 fun PaymentBenefit.reductionAmount() = if (isImmediate) (this as BenefitCode.DiscountBenefit).discountAmount else .0
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): DeliveryMethodAvailabilityStatus {
-    return if (paymentsList.size == 1 && LocalFeatureFlipping.isMaxOnlinePaymentEnabled()) {
+    return if (paymentsList.size == 1 && FeatureFlippingConfig.isMaxPaymentReachedEnabled()) {
         val paymentOption = paymentsList[0]
         if (paymentOption.type == ONLINE && paymentOption.isBlockingOrderAmount && paymentOption.maxOrderAmount < amountCart) {
             OnlineMaximumOrderAmountReached(maxOrderAmount = PriceFormatter.format(Locale.FRANCE, currency, paymentOption.maxOrderAmount))

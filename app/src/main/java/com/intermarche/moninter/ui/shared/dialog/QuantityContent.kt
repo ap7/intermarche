@@ -9,12 +9,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.formatQuantityWithUnitWeight
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isWeightUnitsEnabled
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getQuantity
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.isLessThan
@@ -56,7 +56,7 @@ class QuantityContent(context: Context) {
         return (product.firstQuantityIncrement..product.getQuantity(max) step product.quantityIncrement).mapIndexedTo(items) { i, quantity ->
             val index = i + 1
             Item(index,
-                 if (isWeightUnitsEnabled()) product.formatQuantityWithUnitWeight(quantity, locale) else product.formatQuantity(quantity, locale),
+                 if (FeatureFlippingConfig.isGrammageUnitsEnabled()) product.formatQuantityWithUnitWeight(quantity, locale) else product.formatQuantity(quantity, locale),
                  benefitLabels[index])
         }
     }

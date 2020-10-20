@@ -2,10 +2,10 @@ package com.intermarche.moninter.ui.store.delivery
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.RayonTimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
@@ -15,7 +15,7 @@ data class UiTimeSlotItem(val slot: TimeSlot,val closedRayons:List<RayonTimeSlot
     override val viewType = R.id.type_delivery_slot_item
 
     val label = slot.formattedSlot
-    val fees = if (!LocalFeatureFlipping.isLadEnabled()) "+${PriceFormatter.format(Locale.FRANCE, currency, slot.fees)}" else {
+    val fees = if (!FeatureFlippingConfig.isLadEnabled()) "+${PriceFormatter.format(Locale.FRANCE, currency, slot.fees)}" else {
         if (slot.serviceProviders.size == 1) {
             "+${PriceFormatter.format(Locale.FRANCE, currency, slot.serviceProviders[0].deliveryCost.totalCost)}"
         } else ""

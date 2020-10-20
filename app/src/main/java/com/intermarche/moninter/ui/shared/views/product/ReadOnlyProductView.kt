@@ -5,9 +5,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.getUnitsPerWeight
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getQuantity
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
@@ -70,7 +70,7 @@ class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = fa
             }
 
             unitsPerWeightView.apply {
-                if (LocalFeatureFlipping.isWeightUnitsEnabled()) {
+                if (FeatureFlippingConfig.isGrammageUnitsEnabled()) {
                     val product = item.product
                     item.quantityIncrementCount?.let { quantity ->
                         val unitsPerWeight = product?.getUnitsPerWeight(product.getQuantity(quantity))

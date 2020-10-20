@@ -8,8 +8,8 @@ import com.intermarche.moninter.data.network.UnexpectedException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.loyalty.*
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.SingleSource
@@ -37,9 +37,9 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
             }
         }
 
-        return Single.fromCallable { createLoyaltyQuery(LocalFeatureFlipping.isFeatureLsCardEnabled(), loyaltyNumber, firstName, lastName, birthDate, dateTime) }
+        return Single.fromCallable { createLoyaltyQuery(FeatureFlippingConfig.isLsCardEnabled(), loyaltyNumber, firstName, lastName, birthDate, dateTime) }
                 .flatMap { request ->
-                    if (LocalFeatureFlipping.isFeatureLsCardEnabled()) if (verifyCardStatus) loyaltyApi.checkCardStatus(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request) else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
+                    if (FeatureFlippingConfig.isLsCardEnabled()) if (verifyCardStatus) loyaltyApi.checkCardStatus(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request) else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
                     else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_LEGACY, request)
                 }
                 .map { response ->
@@ -70,12 +70,12 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     private fun handleLoyaltyStateResponse(response: Response<out LoyaltyResponse>): LoyaltyState {
         return when {
             response.isSuccessful -> {
-                response.body()?.toLoyaltyState(LocalFeatureFlipping.isFeatureLsCardEnabled())
+                response.body()?.toLoyaltyState(FeatureFlippingConfig.isLsCardEnabled())
                         ?: throw UnexpectedException("Body null")
             }
             response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
             else -> {
-                if (LocalFeatureFlipping.isFeatureLsCardEnabled()) {
+                if (FeatureFlippingConfig.isLsCardEnabled()) {
                     throw response.parseError(gson).toException()
                 } else {
                     throw response.parseErrorLegacy(gson).toException()

@@ -6,12 +6,12 @@ import androidx.annotation.ColorRes
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.ScoreNutritionLevel
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductNutritionSection
 import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.isNullOrEmpty
 
@@ -108,13 +108,13 @@ class NutritionFact(@ColorRes val backgroundColor: Int,
                     val title: String,
                     val value: CharSequence,
                     val colorInit: Int? = null,
-                    override val layout: Int = if (!LocalFeatureFlipping.isScoreInitEnabled()) R.layout.product_detail_nutrition_fact_line_legacy else R.layout.product_detail_nutrition_fact_line,
+                    override val layout: Int = if (!FeatureFlippingConfig.isScoreInnitEnabled()) R.layout.product_detail_nutrition_fact_line_legacy else R.layout.product_detail_nutrition_fact_line,
                     override val variable: Int = BR.model
 ) : AutobindedViewModel
 
 class NutritionGroup(val title: String,
                      val list: List<AutobindedViewModel>,
-                     override val layout: Int = if (!LocalFeatureFlipping.isScoreInitEnabled()) R.layout.product_details_nutrition_legacy else R.layout.product_details_nutrition,
+                     override val layout: Int = if (!FeatureFlippingConfig.isScoreInnitEnabled()) R.layout.product_details_nutrition_legacy else R.layout.product_details_nutrition,
                      override val variable: Int = BR.model) : AutobindedViewModel
 
 class InnitNutritionExplanationViewModel(override val layout: Int = R.layout.innit_nutrition_explanation_view,

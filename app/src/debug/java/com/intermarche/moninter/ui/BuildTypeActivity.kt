@@ -1,6 +1,12 @@
 package com.intermarche.moninter.ui
 
 
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -13,8 +19,9 @@ import com.batch.android.Batch.Debug.startDebugActivity
 import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.featureflipping.Feature
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.i_annotation.Feature
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.HOMOLOGATION
@@ -29,7 +36,8 @@ import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.intentFor
-
+import timber.log.Timber
+import java.lang.Math.sqrt
 
 
 abstract class BuildTypeActivity : AppCompatActivity() {
@@ -48,7 +56,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     }
 
     private fun initializeDebugDrawer(nestedView: View?): View {
-        appFeatures = LocalFeatureFlipping.appFeatures
+        appFeatures = FeatureFlippingLocal.appFeatures
         val debugContainerView = inflate(R.layout.debug_drawer_layout, null, false)
         val debugContentView = debugContainerView.findViewById<FrameLayout>(R.id.debug_content_view)
         nestedView?.let { debugContentView.addView(it, ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)) }
@@ -63,8 +71,8 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         val resetAllButton = debugNavigationView.menu.findItem(R.id.reset_all_features_button)
         resetAllButton.apply {
             setOnMenuItemClickListener {
-                appFeatures = LocalFeatureFlipping.appFeatures
-                LocalFeatureFlipping.resetFeatureFlippingSharedPref()
+                appFeatures = FeatureFlippingLocal.appFeatures
+                FeatureFlippingLocal.resetFeatureFlippingSharedPref()
                 debugNavigationView.menu.removeGroup(R.id.features_flipping_group)
                 initializeFeatureToggleSection(debugContainerView)
                 true
@@ -114,9 +122,9 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
                     // Display toggled features as checked in the menu
                 }
-                val currentFeature = appFeatures.firstOrNull { it.featureName == menuItem.title.toString() }
+                val currentFeature = appFeatures.firstOrNull { it.name == menuItem.title.toString() }
                 currentFeature?.let {
-                    menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(it.featureId)
+                    menuItemSwitchView.isChecked = FeatureFlippingLocal.isFeatureActivated(it.id)
                 }
             }
             i++
@@ -128,15 +136,15 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
         var i = 200
         appFeatures.map {
-            debugNavigationView.menu.add(groupId, Menu.NONE, i++, it.featureName)
+            debugNavigationView.menu.add(groupId, Menu.NONE, i++, it.name)
         }
     }
 
     private fun toggleFeature(menuItem: MenuItem) {
         val menuItemSwitchView: Switch = menuItem.actionView as Switch
-        val clickedFeature = appFeatures.firstOrNull { it.featureName == menuItem.title.toString() }
+        val clickedFeature = appFeatures.firstOrNull { it.name == menuItem.title.toString() }
         clickedFeature?.let {
-            LocalFeatureFlipping.updateFeature(it.featureId, menuItemSwitchView.isChecked)
+            FeatureFlippingLocal.updateFeature(it.id, menuItemSwitchView.isChecked)
 
         }
     }

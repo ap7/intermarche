@@ -14,12 +14,9 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_BETA_SM
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_SCROLL_SMART_CONSO
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_THEMES_SMART_CONSO
 import com.intermarche.moninter.databinding.SmartConsoOnBoardingActivityBinding
-import com.intermarche.moninter.databinding.SmartConsoThemesLayoutBinding
-import com.intermarche.moninter.domain.featureflipping.FeatureFlipping
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.goTo
@@ -120,7 +117,7 @@ class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) : Fragment
 }
 
 sealed class ONBARDING_FRAGEMENT(val layout: Int, val screenName: String?,val enabled : Boolean=true)
-object BETA : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_beta_onboarding_fragment, screenName = SCREEN_TUTO_BETA_SMART_CONSO,enabled = LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled())
+object BETA : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_beta_onboarding_fragment, screenName = SCREEN_TUTO_BETA_SMART_CONSO,enabled = FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled())
 object SHAKE : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_shake_onboarding_fragment, screenName = null)
 object SCROLL : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_scroll_layout, screenName = SCREEN_TUTO_SCROLL_SMART_CONSO)
 object THEMES : ONBARDING_FRAGEMENT(layout = R.layout.smart_conso_themes_layout, screenName = SCREEN_TUTO_THEMES_SMART_CONSO)

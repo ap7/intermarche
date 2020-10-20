@@ -125,4 +125,6 @@ dependencies {
     implementation "com.google.firebase:firebase-config:$firebase_config_version"
     implementation "com.google.firebase:firebase-storage:$firebase_storage_version"
 
+    implementation project(':feature-flipping')
+    implementation project(':i-annotation')
 }

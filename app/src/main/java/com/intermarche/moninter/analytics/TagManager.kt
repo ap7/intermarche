@@ -1130,16 +1130,6 @@ class TagManager(private val tagLooper: TagLooper,
             it.technicalName == "ecom_checkout_complete"
         }.firstOrNull()?.let { eventTag ->
             val name = eventTag.value.name
-            eventTag.value.params.firstOrNull()?.values?.forEach { param ->
-                param.key?.let {
-                    if (param.key?.toUpperCase(Locale.FRANCE) == EVENT_LABEL_KEY.toUpperCase(Locale.FRANCE)) {
-                        orderBundle.putString(param.key, orderTag.orderId ?: UNDEFINED)
-                    } else {
-                        orderBundle.putString(it, param.value)
-                    }
-                }
-
-            }
             withFireBaseAnalytics {
                 fireBaseTagManager.sendEcomTag(EComTag(name = name, eComBundle = orderBundle))
             }

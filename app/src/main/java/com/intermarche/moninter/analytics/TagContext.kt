@@ -609,6 +609,7 @@ fun OrderTag.toBundle(): Bundle {
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.TRANSACTION_ID, orderId
             ?: TagManager.UNDEFINED)
+    bundle.putString(FirebaseAnalytics.Param.CURRENCY, "eur")
     bundle.putDouble(FirebaseAnalytics.Param.VALUE, orderTotal
             ?: 0.0)
     bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping)

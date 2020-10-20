@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2.0"
+    "version": "2.1"
   },
   "screen": [
     {
@@ -10450,93 +10450,88 @@
             "key": "items",
             "values": [
               {
-                "key": "product1",
-                "values": [
-                  {
-                    "key": "dimension108",
-                    "value": "%product_score_innit_type%"
-                  },
-                  {
-                    "key": "dimension109",
-                    "value": "%product_score_innit%"
-                  },
-                  {
-                    "key": "dimension110",
-                    "value": "%product_labels%"
-                  },
-                  {
-                    "key": "dimension120",
-                    "value": "%product_additives_to_avoid%"
-                  },
-                  {
-                    "key": "dimension121",
-                    "value": "%product_poor_nutritional_value%"
-                  },
-                  {
-                    "key": "dimension57",
-                    "value": "%product_promo_type%"
-                  },
-                  {
-                    "key": "dimension58",
-                    "value": "%product_promo_mechanics%"
-                  },
-                  {
-                    "key": "dimension59",
-                    "value": "%product_add_to_basket_device%"
-                  },
-                  {
-                    "key": "dimension60",
-                    "value": "%product_add_to_basket_page_context% "
-                  },
-                  {
-                    "key": "dimension61",
-                    "value": "%product_list_position%"
-                  },
-                  {
-                    "key": "dimension62",
-                    "value": "%product_seller_name%"
-                  },
-                  {
-                    "key": "dimension63",
-                    "value": "%product_seller_ranking%"
-                  },
-                  {
-                    "key": "dimension64",
-                    "value": "%product_seller_rating_number%"
-                  },
-                  {
-                    "key": "dimension65",
-                    "value": "%product_offer_number%"
-                  },
-                  {
-                    "key": "dimension61",
-                    "value": "%product_list_position%"
-                  },
-                  {
-                    "key": "ITEM_BRAND",
-                    "value": "%product_brand%"
-                  },
-                  {
-                    "key": "ITEM_CATEGORY",
-                    "value": "%product_category%"
-                  },
-                  {
-                    "key": "ITEM_NAME",
-                    "value": "%product_name%"
-                  },
-                  {
-                    "key": "ITEM_VARIANT",
-                    "value": "%product_type%"
-                  },
-                  {
-                    "key": "PRICE",
-                    "value": "%product_price%"
-                  },
-                  {
-                    "key": "QUANTITY",
-                    "value": "%product_quantity%"
-                  }
-                ]
+                "key": "dimension108",
+                "value": "%product_score_innit_type%"
+              },
+              {
+                "key": "dimension109",
+                "value": "%product_score_innit%"
+              },
+              {
+                "key": "dimension110",
+                "value": "%product_labels%"
+              },
+              {
+                "key": "dimension120",
+                "value": "%product_additives_to_avoid%"
+              },
+              {
+                "key": "dimension121",
+                "value": "%product_poor_nutritional_value%"
+              },
+              {
+                "key": "dimension57",
+                "value": "%product_promo_type%"
+              },
+              {
+                "key": "dimension58",
+                "value": "%product_promo_mechanics%"
+              },
+              {
+                "key": "dimension59",
+                "value": "%product_add_to_basket_device%"
+              },
+              {
+                "key": "dimension60",
+                "value": "%product_add_to_basket_page_context% "
+              },
+              {
+                "key": "dimension61",
+                "value": "%product_list_position%"
+              },
+              {
+                "key": "dimension62",
+                "value": "%product_seller_name%"
+              },
+              {
+                "key": "dimension63",
+                "value": "%product_seller_ranking%"
+              },
+              {
+                "key": "dimension64",
+                "value": "%product_seller_rating_number%"
+              },
+              {
+                "key": "dimension65",
+                "value": "%product_offer_number%"
+              },
+              {
+                "key": "dimension61",
+                "value": "%product_list_position%"
+              },
+              {
+                "key": "ITEM_BRAND",
+                "value": "%product_brand%"
+              },
+              {
+                "key": "ITEM_CATEGORY",
+                "value": "%product_category%"
+              },
+              {
+                "key": "ITEM_NAME",
+                "value": "%product_name%"
+              },
+              {
+                "key": "ITEM_VARIANT",
+                "value": "%product_type%"
+              },
+              {
+                "key": "PRICE",
+                "value": "%product_price%"
+              },
+              {
+                "key": "QUANTITY",
+                "value": "%product_quantity%"
               }
             ]
           },
@@ -11373,6 +11368,18 @@
                 "value": "%product_seller_name%"
               },
               {
+                "key": "dimension63",
+                "value": "%product_seller_ranking%"
+              },
+              {
+                "key": "dimension64",
+                "value": "%product_seller_rating_number%"
+              },
+              {
+                "key": "dimension65",
+                "value": "%product_offer_number%"
+              },
+              {
                 "key": "ITEM_BRAND",
                 "value": "%product_brand%"
               },
@@ -11430,21 +11437,270 @@
       "technicalName": "ecom_cart_display",
       "value": {
         "type": "BEGIN_CHECKOUT",
-        "params": []
+        "params": [
+          {
+            "key": "items",
+            "values": [
+              {
+                "key": "dimension57",
+                "value": "%product_promo_type%"
+              },
+              {
+                "key": "dimension58",
+                "value": "%product_promo_mechanics%"
+              },
+              {
+                "key": "dimension62",
+                "value": "%product_seller_name%"
+              },
+              {
+                "key": "dimension63",
+                "value": "%product_seller_ranking%"
+              },
+              {
+                "key": "dimension64",
+                "value": "%product_seller_rating_number%"
+              },
+              {
+                "key": "dimension65",
+                "value": "%product_offer_number%"
+              },
+              {
+                "key": "ITEM_BRAND",
+                "value": "%product_brand%"
+              },
+              {
+                "key": "ITEM_CATEGORY",
+                "value": "%product_category%"
+              },
+              {
+                "key": "ITEM_ID",
+                "value": "%product_id%"
+              },
+              {
+                "key": "ITEM_NAME",
+                "value": "%product_name%"
+              },
+              {
+                "key": "ITEM_VARIANT",
+                "value": "%product_type%"
+              },
+              {
+                "key": "PRICE",
+                "value": "%product_price%"
+              },
+              {
+                "key": "QUANTITY",
+                "value": "%product_quantity%"
+              }
+            ]
+          },
+          {
+            "key": "ecommerceBundle",
+            "values": [
+              {
+                "key": "EVENT_ACTION",
+                "value": "checkout"
+              },
+              {
+                "key": "EVENT_CATEGORY",
+                "value": "ecommerce"
+              },
+              {
+                "key": "EVENT_LABEL",
+                "value": "1"
+              },
+              {
+                "key": "PAGE_NAME",
+                "value": "commandes_mon_panier"
+              }
+            ]
+          }
+        ]
       }
     },
     {
       "technicalName": "ecom_checkout_step",
       "value": {
         "type": "CHECKOUT_PROGRESS",
-        "params": []
+        "params": [
+          {
+            "key": "items",
+            "values": [
+              {
+                "key": "dimension57",
+                "value": "%product_promo_type%"
+              },
+              {
+                "key": "dimension58",
+                "value": "%product_promo_mechanics%"
+              },
+              {
+                "key": "dimension62",
+                "value": "%product_seller_name%"
+              },
+              {
+                "key": "dimension63",
+                "value": "%product_seller_ranking%"
+              },
+              {
+                "key": "dimension64",
+                "value": "%product_seller_rating_number%"
+              },
+              {
+                "key": "dimension65",
+                "value": "%product_offer_number%"
+              },
+              {
+                "key": "ITEM_BRAND",
+                "value": "%product_brand%"
+              },
+              {
+                "key": "ITEM_CATEGORY",
+                "value": "%product_category%"
+              },
+              {
+                "key": "ITEM_ID",
+                "value": "%product_id%"
+              },
+              {
+                "key": "ITEM_NAME",
+                "value": "%product_name%"
+              },
+              {
+                "key": "ITEM_VARIANT",
+                "value": "%product_type%"
+              },
+              {
+                "key": "PRICE",
+                "value": "%product_price%"
+              },
+              {
+                "key": "QUANTITY",
+                "value": "%product_quantity%"
+              }
+            ]
+          },
+          {
+            "key": "ecommerceBundle",
+            "values": [
+              {
+                "key": "EVENT_ACTION",
+                "value": "checkout"
+              },
+              {
+                "key": "EVENT_CATEGORY",
+                "value": "ecommerce"
+              },
+              {
+                "key": "EVENT_LABEL",
+                "value": "%checkout_step%"
+              },
+              {
+                "key": "PAGE_NAME",
+                "value": "%page_name%"
+              }
+            ]
+          }
+        ]
       }
     },
     {
       "technicalName": "ecom_checkout_complete",
       "value": {
-        "type": "ECOMMERCE_PURCHASE",
-        "params": []
+        "type": "purchase",
+        "params": [
+          {
+            "key": "items",
+            "values": [
+              {
+                "key": "dimension108",
+                "value": "%product_score_innit_type%"
+              },
+              {
+                "key": "dimension109",
+                "value": "%product_score_innit%"
+              },
+              {
+                "key": "dimension110",
+                "value": "%product_labels%"
+              },
+              {
+                "key": "dimension57",
+                "value": "%product_promo_type%"
+              },
+              {
+                "key": "dimension58",
+                "value": "%product_promo_mechanics%"
+              },
+              {
+                "key": "dimension62",
+                "value": "%product_seller_name%"
+              },
+              {
+                "key": "dimension63",
+                "value": "%product_seller_ranking%"
+              },
+              {
+                "key": "dimension64",
+                "value": "%product_seller_rating_number%"
+              },
+              {
+                "key": "dimension65",
+                "value": "%product_offer_number%"
+              },
+              {
+                "key": "ITEM_BRAND",
+                "value": "%product_brand%"
+              },
+              {
+                "key": "ITEM_CATEGORY",
+                "value": "%product_category%"
+              },
+              {
+                "key": "ITEM_ID",
+                "value": "%product_id%"
+              },
+              {
+                "key": "ITEM_NAME",
+                "value": "%product_name%"
+              },
+              {
+                "key": "ITEM_VARIANT",
+                "value": "%product_type%"
+              },
+              {
+                "key": "PRICE",
+                "value": "%product_price%"
+              },
+              {
+                "key": "QUANTITY",
+                "value": "%product_quantity%"
+              }
+            ]
+          },
+          {
+            "key": "ecommerceBundle",
+            "values": [
+              {
+                "key": "EVENT_ACTION",
+                "value": "purchase"
+              },
+              {
+                "key": "EVENT_CATEGORY",
+                "value": "ecommerce"
+              },
+              {
+                "key": "EVENT_LABEL",
+                "value": "%order_id%"
+              },
+              {
+                "key": "PAGE_NAME",
+                "value": "%page_name%"
+              }
+            ]
+          }
+        ]
       }
     }
   ]

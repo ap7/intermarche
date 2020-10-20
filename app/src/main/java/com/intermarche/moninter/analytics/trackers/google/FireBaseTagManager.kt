@@ -7,7 +7,7 @@ import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.analytics.TagManager.EComTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
-import com.intermarche.moninter.feature_flipping.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 
 class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
     companion object {

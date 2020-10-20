@@ -20,9 +20,10 @@ import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isImageProductZoomEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isUsabillaEnabled
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -239,7 +240,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                     ?: 0, productNutrition = productDetails?.nutrition)
         })
 
-        pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled())
+        pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, isImageProductZoomEnabled())
         viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
 

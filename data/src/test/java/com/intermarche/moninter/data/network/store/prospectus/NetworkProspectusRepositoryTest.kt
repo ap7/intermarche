@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.check

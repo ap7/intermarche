@@ -6,12 +6,13 @@ import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureNotificationCenterEnabled
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
@@ -65,7 +66,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        if (FeatureFlippingConfig.isChatbotEnabled()) {
+        if (LocalFeatureFlipping.isFeatureMessengerEnabled()) {
             messenger?.show(true)
             messenger?.setOnClickListener {
                 tagManager.tagEvent(this, getString(R.string.interaction_start_chatbot), eventLabel = null)
@@ -106,7 +107,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     }
 
     private fun updateNotificationBell() {
-        if (FeatureFlippingConfig.isNotificationCenterEnabled()) {
+        if (isFeatureNotificationCenterEnabled()) {
             toolbar_notification.show()
             val unreadNotificationCount = notificationRepository.getAvailableNotifications()
                     .count { it.isUnread }

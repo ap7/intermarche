@@ -7,13 +7,13 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
 import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -39,7 +39,7 @@ class SlotInfoView(val view: View, accessMode: AccessMode, timeSlot: TimeSlot, v
     }
 
     private fun managePartnerSection() {
-        if (!FeatureFlippingConfig.isLadEnabled()) {
+        if (!LocalFeatureFlipping.isLadEnabled()) {
             hidePartnerSection()
             return
         }

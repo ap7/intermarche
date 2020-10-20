@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.account.NewsletterOptions
 import com.intermarche.moninter.domain.account.NoMobilePhoneNumberException
 import com.intermarche.moninter.domain.account.OptinStatus
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.MobileNotificationsManager

@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.shops
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.utils.mock
 import org.junit.Test

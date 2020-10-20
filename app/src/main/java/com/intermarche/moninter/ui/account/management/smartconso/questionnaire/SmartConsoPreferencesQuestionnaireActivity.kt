@@ -13,8 +13,8 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.PagerSnapHelper
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireActivityBinding
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
 import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
 import com.intermarche.moninter.system.UsabillaKeysUtils
@@ -135,7 +135,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         })
         viewModel.finishedAllQuestionsLiveData.observe(this, Observer {
             tagManager.sendQuestionnaireFinished()
-            if (FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled()) {
+            if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
                 openBeta(getQuestionnaireFeedbackKey()) { viewModel.openFinishedDialog() }
             } else {
                 viewModel.openFinishedDialog()
@@ -145,7 +145,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        if (FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled()) {
+        if (LocalFeatureFlipping.isSmartConsoQuestionnaireFilterEnabled()) {
             menuInflater.inflate(R.menu.smartconso_preferences_questionnaire, menu)
         }
         return true

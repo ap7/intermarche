@@ -14,8 +14,9 @@ import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
 import com.intermarche.moninter.domain.store.delivery.unavailableSlots
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFidOrderDateEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isLadEnabled
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.MoreInfo
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
@@ -87,7 +88,7 @@ class TimeSlotsView(private val view: RecyclerView,
         var isLoyaltyWarningAlreadyShown = false
         val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
             acc.apply {
-                if (!FeatureFlippingConfig.isExpiredAdvantagesTimeslotEnabled()) {
+                if (!isFidOrderDateEnabled()) {
                     benefitExpirationDate?.let {
                         if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
                             add(BonusExpirationErrorMessage())
@@ -128,7 +129,7 @@ class TimeSlotsView(private val view: RecyclerView,
         private val countNewFormat = view.findViewById<TextView>(R.id.delivery_slot_picker_slots_count_new_format)
 
         override fun bindItem(item: Header) {
-            if (FeatureFlippingConfig.isLadEnabled() && accessMode == AccessMode.SHIPPING){
+            if (isLadEnabled() && accessMode == AccessMode.SHIPPING){
                 newContainer.show()
                 oldContainer.go()
                 dayOfWeek.apply {
@@ -177,7 +178,7 @@ class TimeSlotsView(private val view: RecyclerView,
 fun DeliveryMethod.Day.toSlotsAvailableCount(resources: AndroidResources) = when {
     unavailableSlots.size == timeSlots.size -> resources.getString(R.string.delivery_slot_picker_list_header_unavailable)
     availableSlots.isEmpty() -> resources.getString(R.string.delivery_slot_picker_list_header_full)
-    else -> if (!FeatureFlippingConfig.isLadEnabled()){
+    else -> if (!isLadEnabled()){
         resources.getString(R.string.delivery_slot_picker_list_header_count, availableSlots.size, timeSlots.size)
     } else {
         resources.getString(R.string.delivery_shipping_slots_left, availableSlots.size)

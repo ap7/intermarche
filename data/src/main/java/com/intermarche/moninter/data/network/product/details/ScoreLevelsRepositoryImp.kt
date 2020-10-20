@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.google.gson.GsonBuilder
+import com.intermarche.moninter.domain.INNIT_LABELS_REMOTE_KEY
+import com.intermarche.moninter.domain.INNIT_SCORE_LEVELS_REMOTE_KEY
 import com.intermarche.moninter.domain.product.InnitLabel
 import com.intermarche.moninter.domain.product.InnitLabelContainer
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
@@ -9,8 +11,6 @@ import com.intermarche.moninter.domain.product.ScoreLevelsContainer
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.ScoreNutritionLevel
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
-import com.intermarche.moninter.feature_flipping.INNIT_LABELS_REMOTE_KEY
-import com.intermarche.moninter.feature_flipping.INNIT_SCORE_LEVELS_REMOTE_KEY
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import io.reactivex.Single

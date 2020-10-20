@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.featureflipping.Feature
 import com.intermarche.moninter.domain.featureflipping.FeatureFlippingIds
-import com.intermarche.moninter.feature_flipping.FeatureFlippingIds
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq

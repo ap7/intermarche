@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq

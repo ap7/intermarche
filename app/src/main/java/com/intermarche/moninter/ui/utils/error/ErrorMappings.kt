@@ -11,7 +11,7 @@ import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.data.network.account.activation.ErrorBody
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ui.account.loyalty.toMessageRes
 

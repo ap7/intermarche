@@ -407,9 +407,6 @@ dependencies {
     }
 
 
-
-    implementation project(':feature-flipping')
-    implementation project(':i-annotation')
 }
 
 private String generateVersion() {

@@ -23,6 +23,10 @@ import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureCriteoFlagShipEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeEditoEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureHomeHeaderRemoteEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isTooGoodToGoEnabled
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
@@ -44,7 +48,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.tools.databinding.bind
@@ -212,7 +215,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)
         binding.productUniversesViewModel = productUniversesViewModel
-        binding.flagshipViewModel = if (FeatureFlippingConfig.isCriteoFlagshipEnabled()) {
+        binding.flagshipViewModel = if (isFeatureCriteoFlagShipEnabled()) {
             getViewModel {
                 stoFormatViewModelFactory.supplyFlagship(flagShipProductListener = object : ProductRegularListener {
                     override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
@@ -452,15 +455,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun loadHeaderRemoteImage() {
-        if (FeatureFlippingConfig.isHomeHeaderRemoteEnabled()) {
+        if (isFeatureHomeHeaderRemoteEnabled()) {
             disposables += viewModel.loadHomeHeaderImage()
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({
-                                   if (FeatureFlippingConfig.isHomeHeaderRemoteEnabled()) {
+                                   if (isFeatureHomeHeaderRemoteEnabled()) {
                                        Glide.with(this@HomeActivity).load(it).into(placeholderParallax)
                                    }
                                }, {
-                                   if (FeatureFlippingConfig.isHomeHeaderRemoteEnabled()) {
+                                   if (isFeatureHomeHeaderRemoteEnabled()) {
                                        Timber.e(it)
                                    }
                                })
@@ -470,16 +473,16 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun loadEditoRemoteConfig() {
-        if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
+        if (isFeatureHomeEditoEnabled()) {
             disposables += viewModel.loadHomeRemoteItems()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({
-                                   if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
+                                   if (isFeatureHomeEditoEnabled()) {
                                        updateItemsPositions(it)
                                    }
                                }, {
-                                   if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
+                                   if (isFeatureHomeEditoEnabled()) {
                                        Timber.e(it, "Could not reach home remote items")
                                    }
                                })
@@ -526,7 +529,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun updateRemoteItemsPosition(homeRowList: List<HomeRemoteRowModel>) {
-        if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
+        if (isFeatureHomeEditoEnabled()) {
             homeRowList.filter {
                 it.position.from == Position.FROM_TOP
             }.sortedBy { it.position.index }.let { list ->
@@ -617,7 +620,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun checkTgt(storeId: String?) {
-        if (FeatureFlippingConfig.isTooGoodToGoEnabled()) {
+        if (isTooGoodToGoEnabled()) {
             storeId?.let { store ->
                 disposables += viewModel.observeTgt(store).subscribe({ tgtgLink ->
                                                                          tgtgContainner.show()

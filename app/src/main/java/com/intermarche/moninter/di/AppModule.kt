@@ -63,6 +63,7 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
@@ -101,7 +102,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
@@ -828,7 +828,7 @@ class AppModule(private val application: Application) {
     fun provideAdsFactory(luckyCartRepository: LuckyCartRepository): AdsFactory {
         return AdsFactory().apply {
             addPartner(LUCKY_CART, luckyCartRepository)
-            if (FeatureFlippingConfig.isLuckyCartGameEnabled()) {
+            if (LocalFeatureFlipping.isLuckyCartGameEnabled()) {
                 addPartner(LUCKY_CART_GAME, luckyCartRepository)
             }
         }

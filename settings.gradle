@@ -1,4 +1,1 @@
-include ':i-annotation'
-include ':i-processor'
-include ':feature-flipping'
 include ':app', ':domain', ':data', ':commons', ':commons-test'

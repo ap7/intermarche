@@ -2,14 +2,16 @@ package com.intermarche.moninter.ui.account.management.smartconso.optin
 
 import android.net.Uri
 import androidx.databinding.ObservableBoolean
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.BuildConfig
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
 import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
@@ -19,7 +21,7 @@ import io.reactivex.disposables.CompositeDisposable
 
 
 abstract class BaseBetaSmartConsoViewModel : ViewModel() {
-    val shouldDisplayBeta = FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled()
+    val shouldDisplayBeta = LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()
 }
 
 abstract class BaseSmartConsoOptinViewModel(val accountService: AccountService, val userProfile: UserProfile, val onlinePreferences: OnlinePreferences) : BaseBetaSmartConsoViewModel() {

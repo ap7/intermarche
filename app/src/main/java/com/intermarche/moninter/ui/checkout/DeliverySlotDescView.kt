@@ -5,8 +5,8 @@ import android.view.View
 import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
@@ -19,7 +19,7 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
         view.delivery_slot_desc_icon.setImageResource(item.imgRes)
         view.delivery_slot_desc_title.wording = item.title
 
-        if (item.accessMode == Store.AccessMode.SHIPPING && FeatureFlippingConfig.isLadEnabled()) {
+        if (item.accessMode == Store.AccessMode.SHIPPING && LocalFeatureFlipping.isLadEnabled()) {
             item.moreInfo?.let {
 
                 view.delivery_slot_desc_content.wording = view.context.getString(item.descRes, PriceFormatter.format(

@@ -30,7 +30,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.constraintlayout.widget.Group
 import androidx.databinding.BindingAdapter
 import com.google.android.material.textfield.TextInputLayout
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
@@ -145,7 +145,7 @@ fun View.showPopupMenu(resId: Int, onMenuItemClickListener: (MenuItem) -> Unit) 
         true
     }
 
-    if (FeatureFlippingConfig.isDisplayWordingIdEnabled()) {
+    if (LocalFeatureFlipping.isDisplayWordingIdEnabled()) {
         for (i in 0 until popup.menu.size()) {
             val menuItem = popup.menu.getItem(i)
             menuItem.title = context.getStringResourceId(menuItem.title, menuItem.itemId)

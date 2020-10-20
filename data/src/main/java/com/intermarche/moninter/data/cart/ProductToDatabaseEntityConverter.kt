@@ -25,13 +25,13 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import org.threeten.bp.ZonedDateTime
 
 class ProductToDatabaseEntityConverter(private val gson: Gson) {
     fun toJson(product: Product): String = gson.toJson(product.asEntity())
 
-    fun fromJson(productJson: String): Product = gson.fromJson(productJson, ProductEntity::class.java).asDomain(FeatureFlippingConfig.isEnCeMomentEnabled())
+    fun fromJson(productJson: String): Product = gson.fromJson(productJson, ProductEntity::class.java).asDomain(LocalFeatureFlipping.isCurrentlyBenefitEnabled())
 }
 
 private fun ProductEntity.asDomain(isCurrentBenefitEnabled: Boolean = false) = Product(

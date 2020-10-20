@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.ServiceJson
 import com.intermarche.moninter.data.network.store.StoreJson.StoreNewsJson
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -19,9 +20,9 @@ import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate.ExceptionalDateType
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.toLocalDate
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.domain.store.StoreNews
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -49,7 +50,7 @@ internal fun StoreJson.toStore(): Store {
                      GeoIdentity(region = it.region, countryCode = it.countryCode, department = it.department, departmentCode = it.departmentCode)
                  },
                  exceptionalDates = exceptionalDates,
-                 storeNewsList = if (FeatureFlippingConfig.isMessagePdvEnabled()) mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons) else emptyList())
+                 storeNewsList = if (LocalFeatureFlipping.isFeaturePDVMessageEnabled()) mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons) else emptyList())
 
 }
 

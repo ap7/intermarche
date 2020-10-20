@@ -17,9 +17,9 @@ import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -171,7 +171,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
 
             }
         }
-        if (FeatureFlippingConfig.isMarketplaceEnabled()) {
+        if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
             manageRemainingOrderProducts()
         }
     }
@@ -211,7 +211,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
 
 
     override fun onDestroy() {
-        if (FeatureFlippingConfig.isLadEnabled() && isTagContextInitialized()) {
+        if (LocalFeatureFlipping.isLadEnabled() && isTagContextInitialized()) {
             tagContext.updateUserDeliveryPartnerProperties(null)
             tagContext.updateStoreDeliveryPartners()
             tagContext.updateStoreSelectedSlotDeliveryPartners()

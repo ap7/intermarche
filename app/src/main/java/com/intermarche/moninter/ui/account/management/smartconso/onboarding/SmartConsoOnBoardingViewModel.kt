@@ -6,8 +6,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.Observable
@@ -20,7 +20,7 @@ class SmartConsoOnBoardingViewModel(onlinePreferences: OnlinePreferences, smartC
     val themesTexts: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val themesImages: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val skipVisible = ObservableBoolean(true)
-    val isFilterEnable = ObservableBoolean(FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled())
+    val isFilterEnable = ObservableBoolean(LocalFeatureFlipping.isSmartConsoQuestionnaireFilterEnabled())
     val compositeDisposable = CompositeDisposable().apply {
         this.add(
                 smartConsoPreferencesQuestionnaireRepository.getQuestionnaire()

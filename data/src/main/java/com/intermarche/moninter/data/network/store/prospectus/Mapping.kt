@@ -22,7 +22,7 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.ZonedDateTime
@@ -76,7 +76,7 @@ private fun makeDescription(desc1: String?, desc2: String?, desc3: String?): Str
 private val benefitDateFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ")
 
 private fun ProspectusBenefitJson.toBenefit(details: ProspectusBenefitDetailsJson?): Benefit? = when (this.category) {
-    BENEFIT_CATEGORY_PROSPECTUS -> if (FeatureFlippingConfig.isEnCeMomentEnabled()) CurrentlyBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now()) else ProspectusBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now())
+    BENEFIT_CATEGORY_PROSPECTUS -> if (LocalFeatureFlipping.isCurrentlyBenefitEnabled()) CurrentlyBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now()) else ProspectusBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now())
     BENEFIT_CATEGORY_BUNDLE -> details?.type?.let {
         BundleDiscount(it.toBundleDiscountType(), details.value?.toDouble() ?: details.amount?.toDoubleSafe() ?: 0.0, details.amount?.toDoubleSafe()
                 ?: 0.0, details.bundleQuantity
@@ -90,7 +90,7 @@ private fun ProspectusBenefitJson.toBenefit(details: ProspectusBenefitDetailsJso
         LoyaltyCardBenefit(it, details.value?.toDouble() ?: details.amount?.toDoubleSafe() ?: 0.0, details.amount?.toDoubleSafe()
                 ?: 0.0, null, expirationDate?.toZonedDateTime(benefitDateFormatter)?: ZonedDateTime.now())
     }
-    BENEFIT_CATEGORY_GOOD_DEAL -> if(FeatureFlippingConfig.isBonPlanEnabled()) GoodDealBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now()) else null
+    BENEFIT_CATEGORY_GOOD_DEAL -> if(LocalFeatureFlipping.isGoodDealBenefitEnabled()) GoodDealBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now()) else null
     else -> {
         Timber.w("Unknown benefit of type : <$category> was ignored for prospectus")
         null

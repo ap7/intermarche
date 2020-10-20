@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -50,7 +50,7 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
 
     override fun onDestroy() {
         disposables.clear()
-        if (!FeatureFlippingConfig.isQueueitEnabled()) tagManager.setBatchDoNotDisturbMode(false)
+        if (!LocalFeatureFlipping.isQueueItEnabled()) tagManager.setBatchDoNotDisturbMode(false)
         super.onDestroy()
     }
 

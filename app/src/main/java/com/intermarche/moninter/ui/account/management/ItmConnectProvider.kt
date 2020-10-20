@@ -5,7 +5,7 @@ import android.net.Uri
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -45,7 +45,7 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
     private fun observeInitAuthService(): Completable {
         return Completable.create { emitter ->
             AuthorizationServiceConfiguration.fetchFromUrl(
-                    Uri.parse(if (FeatureFlippingConfig.isNewItmConnectEnabled()) urlEnvConfig.itmConnectDiscoveryUrl else urlEnvConfig.itmConnectDiscoveryUrlLegacy)
+                    Uri.parse(if (LocalFeatureFlipping.isFeatureItmConnectMigrationEnabled()) urlEnvConfig.itmConnectDiscoveryUrl else urlEnvConfig.itmConnectDiscoveryUrlLegacy)
             ) { serviceConfiguration, authorizationException ->
                 if ((authorizationException == null)) {
                     authServiceConfig = serviceConfiguration!!

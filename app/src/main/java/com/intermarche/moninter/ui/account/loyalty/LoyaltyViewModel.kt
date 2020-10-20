@@ -29,8 +29,8 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isNomadismEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isNomadismEnabled
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.LOYALTY_CTA_CREATE_CARD
@@ -174,7 +174,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     fun refreshData(force: Boolean) {
 
 
-        if (!userSession.isSignedIn() && FeatureFlippingConfig.isLsCardEnabled()) {
+        if (!userSession.isSignedIn() && LocalFeatureFlipping.isFeatureLsCardEnabled()) {
             manageNoLoyalty()
             listener?.sendLoyaltyScreenTag()
             return
@@ -412,7 +412,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * *********************************************/
 
     private fun manageNoLoyalty() {
-        if (FeatureFlippingConfig.isLsCardEnabled()) {
+        if (LocalFeatureFlipping.isFeatureLsCardEnabled()) {
             emptyState.set(EmptyStateViewModel(
                     titleRes = R.string.loyalty_setup_title,
                     infoRes = R.string.loyalty_setup_text,

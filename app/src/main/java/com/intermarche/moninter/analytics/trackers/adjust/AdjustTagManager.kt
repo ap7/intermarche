@@ -4,7 +4,7 @@ import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustEvent
 import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.feature_flipping.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.DidomiFeatureFlipping
 
 class AdjustTagManager(val onlinePreferences: OnlinePreferences, val isDebugMode: Boolean) {
     companion object {

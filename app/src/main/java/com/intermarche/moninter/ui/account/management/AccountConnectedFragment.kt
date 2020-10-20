@@ -24,10 +24,11 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeaturePELMeansOfPaymentEnabled
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
@@ -98,7 +99,7 @@ class AccountConnectedFragment : BaseFragment() {
         val safeActivity = activity
         if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
             val intent =
-                    if (FeatureFlippingConfig.isMarketplaceEnabled()) {
+                    if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
                         AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
                     } else {
                         AccountOrdersActivity.createIntent(safeActivity)
@@ -191,7 +192,7 @@ class AccountConnectedFragment : BaseFragment() {
         profileView.setOnClickListener { startActivity(AccountInfoActivity.createIntent(it.context)) }
         ordersView.setOnClickListener {
             val intent =
-                    if (FeatureFlippingConfig.isMarketplaceEnabled()) {
+                    if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
                         AccountOrdersListWithMarketPlaceActivity.createIntent(it.context)
                     } else {
                         AccountOrdersActivity.createIntent(it.context)
@@ -199,7 +200,7 @@ class AccountConnectedFragment : BaseFragment() {
             startActivity(intent)
         }
         meansOfPayment.apply {
-            if (FeatureFlippingConfig.isPelMeansOfPaymentEnabled()) {
+            if (isFeaturePELMeansOfPaymentEnabled()) {
                 show()
                 meansOfPayment.setOnClickListener {
                     disposable += viewModel.observeMeansOfPayments()
@@ -223,9 +224,9 @@ class AccountConnectedFragment : BaseFragment() {
         preferencesView.setOnClickListener { startActivity(NotificationsActivity.createIntent(requireActivity())) }
         discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
-        if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()) {
+        if (LocalFeatureFlipping.isSmartConsoQuestionnaireEnabled()) {
             scoreView.setOnClickListener { startActivity(SmartConsoPrefencesRecapActivity.createIntent(it.context)) }
-            if (FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled()){
+            if (LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled()) {
                 betaSmartConsoEntry.show()
             } else {
                 betaSmartConsoEntry.go()

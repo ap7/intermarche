@@ -9,7 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isUniversesImagesEnabled
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isUniversesImagesEnabled
 import com.intermarche.moninter.ui.product.universes.UiShop
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadResource

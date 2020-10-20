@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product
 
 import com.intermarche.moninter.data.network.product.details.toDomain
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
@@ -18,7 +19,6 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import timber.log.Timber
@@ -79,8 +79,8 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList()): 
                    productsLotList = lotListProductsJson?.map {
                        it.toProduct()
                    } ?: emptyList(),
-                   standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == standardProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
-                   customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == customProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
+                   standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == standardProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = LocalFeatureFlipping.isScoreInitEnabled()),
+                   customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == customProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = LocalFeatureFlipping.isScoreInnitCustomEnabled()),
                    weightUnit = weightUnit,
                    libelleGrammage = libelleGrammage)
 }
@@ -149,8 +149,8 @@ internal fun ProductJson.BenefitJson.toBenefit() = when (category) {
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction()
     BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit()
     BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount()
-    BENEFIT_CATEGORY_PROSPECTUS -> if (FeatureFlippingConfig.isEnCeMomentEnabled()) toCurrentlyBenefit() else toProspectusBenefit()
-    BENEFIT_CATEGORY_GOOD_DEAL -> if (FeatureFlippingConfig.isBonPlanEnabled()) toGOODDEALBenefit() else throw IllegalArgumentException("Benefit type not known $this")
+    BENEFIT_CATEGORY_PROSPECTUS -> if (LocalFeatureFlipping.isCurrentlyBenefitEnabled()) toCurrentlyBenefit() else toProspectusBenefit()
+    BENEFIT_CATEGORY_GOOD_DEAL -> if (LocalFeatureFlipping.isGoodDealBenefitEnabled()) toGOODDEALBenefit() else throw IllegalArgumentException("Benefit type not known $this")
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 

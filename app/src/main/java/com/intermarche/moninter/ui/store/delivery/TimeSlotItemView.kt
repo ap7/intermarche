@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.store.delivery
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagLinearLayout
@@ -22,7 +22,7 @@ class TimeSlotItemView(override val view: View,
             view.eventLabel=DateFormatter.formatSlotTag(item.slot.start)
         }
         timeSlotView.wording = item.label
-        if (FeatureFlippingConfig.isLadEnabled()) {
+        if (LocalFeatureFlipping.isLadEnabled()) {
             if (item.slot.minFees > 0 && !item.slot.freeShipping) {
                 item.multipleFees?.let {
                     timeSlotFeesView.show()

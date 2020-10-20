@@ -22,9 +22,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
-import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.*
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
@@ -123,7 +122,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
         model.apply {
-            if (FeatureFlippingConfig.isMarketplaceEnabled()) {
+            if (LocalFeatureFlipping.isMarketPlaceEnabled()) {
                 marketPlaceSeller?.let {
                     marketPlaceSellerView.wording = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
                     marketPlaceSellerView.show()

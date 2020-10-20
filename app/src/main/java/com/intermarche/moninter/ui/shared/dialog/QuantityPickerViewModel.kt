@@ -6,11 +6,11 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureLotPicnicEnabled
 import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
 import com.intermarche.moninter.domain.product.hasPicnicLotProducts
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import io.reactivex.CompletableObserver
 
 open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, val userSession: UserSession, val tagContext: TagContext) : ViewModel() {
@@ -20,7 +20,7 @@ open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, val user
 
     fun updateItemQuantity(product: Product, newQuantity: Int, oldQuantity: Int = 0, withSync: Boolean = true, observer: CompletableObserver? = null, offerId: String? = null) {
         tagContext.updateProductQuantity(newQuantity)
-        if (FeatureFlippingConfig.isLotPicnicEnabled() && product.hasPicnicLotProducts()) {
+        if (isFeatureLotPicnicEnabled() && product.hasPicnicLotProducts()) {
             addLotProductIntoCart(product, newQuantity, oldQuantity, withSync, observer, offerId)
         } else addProductIntoCart(product, newQuantity, oldQuantity, withSync, observer, offerId)
     }

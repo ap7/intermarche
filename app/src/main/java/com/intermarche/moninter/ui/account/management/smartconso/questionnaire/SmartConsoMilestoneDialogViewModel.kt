@@ -6,9 +6,9 @@ import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIRE_100
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIRE_50
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.domain.score.isAnswered
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_50_PERCENT_ID_SES_SURVEY
 import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import kotlin.math.roundToInt
@@ -32,7 +32,7 @@ class SmartConsoMilestoneDialogViewModel(val type: SmartConsoQuestionnaireMilest
     val nbQuestionsText = "${questionsAnswered}/$nbQuestions questions"
     val textCta = if (isFinished) R.string.milestone_finished_title_cta else R.string.milestone_continue
     val getHorizontalBiasThumb = (questionsAnswered.toFloat() / nbQuestions.toFloat())
-    val isBetaVisible = FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled() && type != SmartConsoQuestionnaireMilestone.FINISHED
+    val isBetaVisible = LocalFeatureFlipping.isSmartConsoQuestionnaireBetaEnabled() && type != SmartConsoQuestionnaireMilestone.FINISHED
 
     fun percentQuestionsText(): String {
         val percent = (questionsAnswered.toFloat() / nbQuestions.toFloat() * 100f).roundToInt()

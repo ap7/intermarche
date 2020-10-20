@@ -2,7 +2,7 @@ package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.network.store.delivery.NextTimeSlotJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.Response
@@ -27,7 +27,7 @@ interface StoreApi {
     fun storeDetails(@Path("idStore") id: String): Single<StoreJson>
 
     @GET("creneaux/v1/pdvs/{storeId}/creneaux")
-    fun storeTimeSlots(@Path("storeId") id: String, @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) true else null): Single<StoreDeliveryJson>
+    fun storeTimeSlots(@Path("storeId") id: String, @Query("externalLad") lad: Boolean? = if (LocalFeatureFlipping.isLadEnabled()) true else null): Single<StoreDeliveryJson>
 
     @GET("creneaux/v1/pdvs/{storeId}/prochains-creneaux")
     fun storeNextTimeSlots(@Path("storeId") id: String): Single<List<NextTimeSlotJson>>

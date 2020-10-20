@@ -31,6 +31,8 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping.isFeatureLotPicnicEnabled
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Mode
@@ -49,7 +51,6 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -95,7 +96,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val scoreLevelsRepository: ScoreLevelsRepository) {
     fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext): ProductDetailsViewModel {
 
-        if (!FeatureFlippingConfig.isMarketplaceEnabled()) {
+        if (!LocalFeatureFlipping.isMarketPlaceEnabled()) {
             product.marketPlace = null
             product.isMarketPlace = false
         }
@@ -131,7 +132,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     private fun manageLotProductsDisplay(productDetails: ProductDetails) {
-        val lotProductsList = if (productDetails.product.productsLotList.isNullOrEmpty() || !FeatureFlippingConfig.isLotPicnicEnabled()) productDetails.productHeterogeneous else productDetails.product.productsLotList
+        val lotProductsList = if (productDetails.product.productsLotList.isNullOrEmpty() || !isFeatureLotPicnicEnabled()) productDetails.productHeterogeneous else productDetails.product.productsLotList
         if (lotProductsList.isNullOrEmpty()) {
             hasLotProduct.set(false)
             return
@@ -510,7 +511,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
         productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
         nutritionFacts.set(productDetails.nutrition?.let {
-            ProductNutritionFactsViewModel(it, scoreLevelsRepository, innit = FeatureFlippingConfig.isScoreInnitEnabled() && hasScoreInnitNutrition.get()) {
+            ProductNutritionFactsViewModel(it, scoreLevelsRepository, innit = LocalFeatureFlipping.isScoreInitEnabled() && hasScoreInnitNutrition.get()) {
                 scoreInnitNutritionExplanationClickedObservable.value = true
             }
         })

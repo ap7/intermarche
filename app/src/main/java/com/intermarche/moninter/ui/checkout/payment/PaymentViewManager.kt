@@ -7,6 +7,7 @@ import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
@@ -35,6 +36,7 @@ class PaymentViewManager(val view: View,
     private val paymentMethodView by view.bindView<OptionalSpinner>(R.id.payment_method_spinner)
     private val paymentCardGroup by view.bindView<Group>(R.id.payment_card_group)
     private val paymentCardsLayout by view.bindView<GridLayout>(R.id.payment_cards_layout)
+    private val paymentCardSecurityGroup by view.bindView<Group>(R.id.payment_card_security_group)
     private val paymentCardSeeMoreSecurityView by view.bindView<TextView>(R.id.payment_security_3d_secure_see_more)
     private val paymentCardSeeMoreSecurityContentView by view.bindView<TextView>(R.id.payment_security_3d_secure_desc)
     private val paymentTypeDesc by view.bindView<TextView>(R.id.payment_type_desc)
@@ -78,16 +80,26 @@ class PaymentViewManager(val view: View,
         selectedPaymentType = selectedPaymentOption.value.type
         selectedPaymentMethods = model.paymentOptions.filter { it.value.type == selectedPaymentType }.map { it.value.method }
 
+        if (LocalFeatureFlipping.isPaylineEnabled()){
+            paymentScrollView.post { paymentScrollView.fullScroll(View.FOCUS_DOWN) }
+        }
+
         updatePaymentCardsVisibility()
         updatePaymentInfoDescription()
     }
 
     private fun updatePaymentCardsVisibility() {
-        if (selectedPaymentType == ONLINE) {
-            paymentCardGroup.visibility = View.VISIBLE
+
+        if (LocalFeatureFlipping.isPaylineEnabled() && selectedPaymentType == ONLINE ){
+            paymentCardGroup.go()
+            paymentCardSecurityGroup.show()
+        } else if (selectedPaymentType == ONLINE){
+            paymentCardGroup.show()
+            paymentCardSecurityGroup.show()
             scrollToTopOfPaymentCards()
         } else {
-            paymentCardGroup.visibility = View.GONE
+            paymentCardGroup.go()
+            paymentCardSecurityGroup.go()
             clearPaymentCardSelection()
         }
     }

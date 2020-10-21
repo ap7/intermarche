@@ -374,8 +374,11 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun isPaymentValid(): Boolean {
         val validationResult = viewModel.validatePaymentOption()
-        val paymentCardResult = viewModel.validatePaymentCard().apply { viewManager.showCardSelectionError(!value) }
-        return validationResult.value && paymentCardResult.value
+        val paymentCardResult = viewModel.validatePaymentCard()
+        if (!LocalFeatureFlipping.isPaylineEnabled()){
+            viewManager.showCardSelectionError(!paymentCardResult.value)
+        }
+        return validationResult.value && (paymentCardResult.value || LocalFeatureFlipping.isPaylineEnabled())
     }
 
     private fun displayPaymentErrorDialog(status: CBPaymentStatus) {

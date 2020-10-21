@@ -38,12 +38,11 @@ def app_host = "intermarche.com"
 def releaseCommits = { ->
     def result = new ByteArrayOutputStream()
     exec {
-        commandLine 'bash', '-c', 'git log `git describe --tags --abbrev=0`..HEAD --pretty="%B" | grep -E "\\[|\\("'
+        commandLine 'bash', '-c', 'git log `git describe --tags --abbrev=0`..HEAD --pretty="%B" | grep -E "\\[|\\(" | grep -v "^  " |grep -v "^*" |grep -v "^Merged"'
         standardOutput = result
     }
 
     return result.toString().trim()
-
 }
 
 buildscript {

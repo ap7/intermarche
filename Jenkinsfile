@@ -60,7 +60,6 @@ pipeline {
                 stage('Build Auto') {
                     when {
                         branch 'develop'
-                        branch 'beta/*'
                         anyOf {
                             expression { params.type == 'Auto' }
                             triggeredBy 'TimerTrigger'

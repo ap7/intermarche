@@ -7,10 +7,10 @@ import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.UiPaymentOption
 import com.intermarche.moninter.ui.checkout.UiPaymentSummary
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
@@ -80,7 +80,7 @@ class PaymentViewManager(val view: View,
         selectedPaymentType = selectedPaymentOption.value.type
         selectedPaymentMethods = model.paymentOptions.filter { it.value.type == selectedPaymentType }.map { it.value.method }
 
-        if (LocalFeatureFlipping.isPaylineEnabled()){
+        if (FeatureFlippingConfig.isPaylineIdEnabled()){
             paymentScrollView.post { paymentScrollView.fullScroll(View.FOCUS_DOWN) }
         }
 
@@ -90,7 +90,7 @@ class PaymentViewManager(val view: View,
 
     private fun updatePaymentCardsVisibility() {
 
-        if (LocalFeatureFlipping.isPaylineEnabled() && selectedPaymentType == ONLINE ){
+        if (FeatureFlippingConfig.isPaylineIdEnabled() && selectedPaymentType == ONLINE ){
             paymentCardGroup.go()
             paymentCardSecurityGroup.show()
         } else if (selectedPaymentType == ONLINE){

@@ -57,6 +57,7 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companion.REQUEST_SHOW_SAV
+import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
@@ -125,6 +126,11 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     private val closerFilter: IntentFilter = IntentFilter(UbConstants.INTENT_CLOSE_FORM)
     private val closerCampaignFilter: IntentFilter = IntentFilter(UbConstants.INTENT_CLOSE_CAMPAIGN)
+
+    //When a mandatory update is requested but not displayed
+    //because the activity was not visible, this object will be set to the value of the dialog.
+    //otherwise it will be null
+    var requestedMandatoryUpdate : MandatoryUpdateDialog? = null
 
 
     var lastShakeTimeStamp :Long? = null
@@ -358,6 +364,10 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
         observeOnRemoteConfig()
         UsabillaKeysUtils.displayUsabillaEventIfNeeded(this)
+
+        requestedMandatoryUpdate?.show(supportFragmentManager, "MandatoryUpdateDialog")
+        requestedMandatoryUpdate = null
+
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
@@ -633,8 +643,13 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         setCancelable(false)
     }.also { dialog = it }
 
-    private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) =
+    private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) {
+        if ((application as MonInterApplication).isActivityVisible(javaClass.name)) {
             MandatoryUpdateDialog.newInstance(message, updateUrl).show(supportFragmentManager, "MandatoryUpdateDialog")
+        } else {
+            requestedMandatoryUpdate = MandatoryUpdateDialog.newInstance(message, updateUrl)
+        }
+    }
 
     private fun displayBlockedDialog(message: AppVersionInfos.Message) = showAlertDialog {
         setTitle(message.title)

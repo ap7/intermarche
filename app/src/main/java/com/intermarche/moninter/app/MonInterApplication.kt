@@ -423,6 +423,11 @@ class MonInterApplication : BuildTypeApplication() {
                 ?: false
     }
 
+    fun isActivityVisible(activity: String): Boolean {
+        return lifecycleInterceptor.visibleActivities.firstOrNull { it.javaClass.name == activity }?.let { true }
+                ?: false
+    }
+
     fun closeApp() {
         for (activity in lifecycleInterceptor.runningActivities) {
             activity.finish()
@@ -435,6 +440,7 @@ private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
 
     private var isAdjustCyclesEnabled = false
     var runningActivities = mutableListOf<Activity>()
+    var visibleActivities = mutableListOf<Activity>()
 
     fun addAdjustCycles() {
         isAdjustCyclesEnabled = true
@@ -449,13 +455,16 @@ private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
 
     override fun onActivitySaveInstanceState(p0: Activity?, p1: Bundle?) {}
 
-    override fun onActivityStopped(p0: Activity?) {}
+    override fun onActivityStopped(activity: Activity?) {
+        visibleActivities.remove(activity)
+    }
 
     override fun onActivityCreated(activity: Activity, p1: Bundle?) {
         runningActivities.add(activity)
     }
 
     override fun onActivityResumed(activity: Activity) {
+        visibleActivities.add(activity)
         if (isAdjustCyclesEnabled) {
             Adjust.onResume()
         }

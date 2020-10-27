@@ -17,7 +17,7 @@ pipeline {
         TEAMS_WEBHOOK = "https://outlook.office.com/webhook/c51e9ac4-b41a-47bb-b61e-ba3f0f85185a@ebaeb74c-eeae-40f8-b755-10b0e2bf7528/JenkinsCI/af78def22c6941f9b66f870d01ce2d7c/9d144553-79f1-4bfb-a2cf-357aa1b02c58"
     }
     triggers {
-        cron('0 6 * * 1-5')
+        cron('0 6 * * 2,4,6,7')
     }
     stages {
         stage('Init') {
@@ -45,8 +45,8 @@ pipeline {
                         sh 'git fetch'
                         sh """
                         #!/bin/bash
-                        gcloud auth activate-service-account jenkins-testlab@intermarche-development.iam.gserviceaccount.com --key-file=app/src/debug/jenkins-dev.json;
-                        gcloud config set project intermarche-development;
+                        gcloud auth activate-service-account testlab@intermarche-tools.iam.gserviceaccount.com --key-file=app/intermarche-tools-b73ad099e1ee.json
+                        gcloud config set project intermarche-tools;
                         """
                     }
                 }
@@ -264,18 +264,18 @@ pipeline {
                     sh 'rm -rf .git'
                 }
                 success {
-                    junit testResults: 'app/build/test-results/testAutoUnitTest/TEST-*.xml', allowEmptyResults: true
+                    junit testResults: 'app/build/test-results/testDebugUnitTest/TEST-*.xml', allowEmptyResults: true
 
                     jacoco(
                             execPattern: 'app/build/jacoco/*.exec',
-                            classPattern: 'app/build/tmp/kotlin-classes/auto/com/intermarche/moninter',
-                            sourcePattern: 'app/src,data/src,domain/src,common/src',
+                            classPattern: 'app/build/tmp/kotlin-classes/debug/com/intermarche/moninter',
+                            sourcePattern: 'app/src,data/src,domain/src,commons/src',
                             exclusionPattern: '**/R.class,**/R$*.class,**/*$ViewInjector*.*,**/*$ViewBinder*.*,**/BuildConfig.*,**/Manifest*.*,**/*$Lambda$*.*,**/*Module.*,**/*Dagger*.*,**/*MembersInjector*.*,**/*_Provide*Factory*.*,**/*_Factory.*,**/*$*$*.*,**/*Activity.*,**/*ActivityKt.*,**/*Activity$Companion.class,**/*View.*,**/*ViewManager.*,**/*ViewExtension.*,**/*ViewHolder.*,**/*Layout*.*,**/*Adapter*.*,**/*Intent*.*,**/*Fragment*.*,**/com/intermarche/moninter/*.class,**/com/intermarche/moninter/data/model/*.class,**/com/intermarche/moninter/data/database,**/com/intermarche/moninter/data/constants,**/com/intermarche/moninter/extensions/android,**/com/intermarche/moninter/extensions/view,**/com/intermarche/moninter/scan,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/ui,**/com/intermarche/moninter/auth,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/network/json/*.class,**/com/intermarche/moninter/network/service,**/com/intermarche/moninter/network/error,**/com/intermarche/moninter/network/exception,**/com/intermarche/moninter/util/ProductTypeConverter.class',
                             sourceExclusionPattern: '**/R.class,**/R$*.class,**/*$ViewInjector*.*,**/*$ViewBinder*.*,**/BuildConfig.*,**/Manifest*.*,**/*$Lambda$*.*,**/*Module.*,**/*Dagger*.*,**/*MembersInjector*.*,**/*_Provide*Factory*.*,**/*_Factory.*,**/*$*$*.*,**/*Activity.*,**/*ActivityKt.*,**/*Activity$Companion.class,**/*View.*,**/*ViewManager.*,**/*ViewExtension.*,**/*ViewHolder.*,**/*Layout*.*,**/*Adapter*.*,**/*Intent*.*,**/*Fragment*.*,**/com/intermarche/moninter/*.class,**/com/intermarche/moninter/data/model/*.class,**/com/intermarche/moninter/data/database,**/com/intermarche/moninter/data/constants,**/com/intermarche/moninter/extensions/android,**/com/intermarche/moninter/extensions/view,**/com/intermarche/moninter/scan,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/ui,**/com/intermarche/moninter/auth,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/network/json/*.class,**/com/intermarche/moninter/network/service,**/com/intermarche/moninter/network/error,**/com/intermarche/moninter/network/exception,**/com/intermarche/moninter/util/ProductTypeConverter.class'
                     )
                     office365ConnectorSend(message: "[${env.JOB_NAME}][${env.BUILD_NUMBER}] Build succeeded... Please check the report at ${env.RUN_DISPLAY_URL}", status: "Success", color: "#00ff00", webhookUrl: env.TEAMS_WEBHOOK)
                     recordIssues enabledForFailure: true, tools: [
-                            androidLintParser(pattern: 'app/build/reports/lint-results*.xml'),
+                            androidLintParser(pattern: 'app/build/reports/lint-results-debug.xml'),
                             checkStyle(pattern: 'build/reports/detekt/detekt.xml'),
                             java()]
                 }

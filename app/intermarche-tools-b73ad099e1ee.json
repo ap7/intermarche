@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "intermarche-tools",
+  "private_key_id": "b73ad099e1ee20ff0e27aaca9fb5ffa23b9c843b",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDFOrZCmUEoDtXo\noC3L/n9+PEHqGcrp+6Yr/qc8cF2kfpeX9T95cCG54MEytdqlGXnfn/YPPpWKPi9y\nKxgDtVoXOwkI4uM5zSHNjgPy9D8OcBo42M4MfHI5svzIwTbmYer7XDuznCU+6H2H\np3D5oyIr4RP38RK0QLhRP1DcJP8MsEkCCK8i0Ts/XXiFYONVL1GqMwg0jHLRro97\neMMUjE/FF43tFGBB5LggxSU+H6AqzgjsGyhZZwwTMdrbkYOjYL5aKKE5SvZDEpv4\nGmBxOUuEMFabWA6mKwwQeVuZ1X/dDjdfA1vDbwQMfVa/20DbtVsq2Dnny2a9/89g\n5E7ZF8b5AgMBAAECggEACGhxuWpa45wpTJjahvQnJ4CmXzZhBwNQQNci9kHEjjUK\n3aKqBXFtMKVHGzQzOV9aCZliRiFZAusWfvedFxhhujSNNKymevH2p1KO8sosj38i\nMQr2EsRx4qmRmvXYsy7Ys4VJssUc9d73rgMqfuvwUp5OaX8kmNxa9zS7q9zkZhwh\nFDedG8v0JLcb1MH+7hfFc0OH4zSg63bz1X2iq38+8jxK2Hydl7p1XaVwquTxTrZU\nOOqeM+u+8N2Wc/ItPEbAccCdh80MJlCufbNFq3RfnbaxRvKD/5o6Jf0UGDWbKhCZ\nTp8d5/pplHon6d71Dl4fAlutTEDxKNlKB9fHR7LJMQKBgQDyOnj/Dvk6I3Bb/xdJ\nD4h9QXIIQLwJ1jVwaVtt1eYySVTw4J9K2NqLMews7Zr5ahm/3xnkMv9TnyMnEBzb\nRHqLJ+Q05i9t8EjyaQfEEGLJ/a/eIzCDwiw6o2o1GaCQcqKtDWFC2CT75AbdXm0m\n/YKf1roaRxYUN0srcsN9IFlzaQKBgQDQcUw97WwvdTfvCBKtPhuy1dzl/+45TcSH\nED0uqCIPX9B84lt9K+sjlrTuV5YfYS4Q+Wk1WS8Ml8pFp1GvQjWE3y1dLd1a9Or2\n3sb7ptO6SwSN/UaqwVbFODbaPTUkOWLKPokXbtD8D8sAHlun66Dkfqx6Uu152q1G\nd8udqsOVEQKBgQCAMpwo+UbEE097EPXE8Bifmgx8+63JUvpzZP9DkSpEwPTYizkj\nBsQbWS+S06nqiNHZ73ynfqoNGrMjEG8FSSfGEDXCHXVKrRoeWaIHjViLaN00JtGd\nWh3IZwZl1gtZh6I7DlLEatqgCZ3sePYx5YfFioJyN98ikeURuKpnxcAxyQKBgQDE\nFHBWKQwGMMxnLT70fWJs/sWIDxM4ELH5JAuJ4lv3/ngPopfRzgiqN9EIDJiJ+E7v\nZM/VgYnC3N9IWrd6mFvkHFV+O/Do6VBG3xZsEGlH693i/AkIBEvtxo3DCqT86IbI\nHb+0rWgmVWzvNZ+e/QcjKw5xG6WNZWpuya5fKQ5HIQKBgGybKjXmnQp41Y5JUd/Y\nlJ9wq+/XXCI9lZCPta6L6iyYN7CKDsVtX5Yn6V4YguKbbpk/ElqAgLTrsM8/XfKV\noPAZ3nycudmFnbgJFQ1xWHBeWdzo+6AhZGT6+yVodK1gpd9M+Bxbnmr7WxXnpehT\nbOBdkq9RTw3gC73oNFzYnYvA\n-----END PRIVATE KEY-----\n",
+  "client_email": "testlab@intermarche-tools.iam.gserviceaccount.com",
+  "client_id": "110759272146112714694",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/testlab%40intermarche-tools.iam.gserviceaccount.com"
+}

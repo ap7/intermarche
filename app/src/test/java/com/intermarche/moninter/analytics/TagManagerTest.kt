@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.analytics
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.OptOuts
@@ -26,6 +27,7 @@ class TagManagerTest {
     fun setUp() {
         tagLooper = mock()
         val onlinePreferences = mock<OnlinePreferences>()
+        val userProfile = mock<UserProfile>()
         val partAccount = Account(
                 isPro = false,
                 email = "part@part.fr",
@@ -45,7 +47,7 @@ class TagManagerTest {
                 optOuts = OptOuts()
         )
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount)))
-        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), isDynatraceEnabled = false, fireBaseTagManager = mock(), tagContext = mock(), contentSquareTagManager = mock(),onlinePreferences = onlinePreferences)
+        tagManager = com.intermarche.moninter.analytics.TagManager(tagLooper, mock(), mock(), mock(), mock(), isDynatraceEnabled = false, fireBaseTagManager = mock(), tagContext = mock(), contentSquareTagManager = mock(), onlinePreferences = onlinePreferences, userProfile = userProfile)
     }
 
     @Test

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.product.ProductInnitQualificationViewModel" />
+    </data>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+    layoutMarginTopDp="@{model.first?0:8}"
+    visible="@{model.isVisible}"
+     android:layout_height="wrap_content">
+    <FrameLayout android:layout_width="@dimen/value_40dp"
+        android:layout_height="@dimen/value_40dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:id="@+id/picto"
+        android:background="@drawable/rectangle_with_white_background_grey_stroke"
+        android:paddingHorizontal="@dimen/value_1dp"
+        android:paddingVertical="@dimen/value_8dp">
+
+        <ImageView imageUrl="@{model.pictoUrl}"
+            android:layout_width="match_parent"
+            placeholder="@{@drawable/ic_qualification_placeholder}"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
+            tools:src="@drawable/ic_qualification_placeholder" />
+    </FrameLayout>
+
+    <TextView android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        app:layout_constraintBottom_toBottomOf="@+id/picto"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="13sp"
+        android:fontFamily="@font/opensans_regular"
+        tools:text="Sans OGM"
+        android:text="@{model.label}"
+        android:layout_marginStart="@dimen/value_16dp"
+        app:layout_constraintStart_toEndOf="@id/picto"
+        android:textColor="@color/text_color_title_score"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -67,7 +67,7 @@
                 android:orientation="vertical"
                 android:transitionGroup="false">
 
-                <include layout="@layout/product_details_header" bind:model="@{model}" />
+                <include layout="@layout/product_details_header" bind:model="@{model}" bind:modelNutriscore="@{model.productNutriscore}" bind:modelInnit="@{model.scoreInnitViewModel.value}" />
 
                 <View style="@style/separatorHorizontal" />
 
@@ -275,7 +275,7 @@
 
                                 <com.google.android.material.tabs.TabItem android:layout_width="match_parent"
                                     android:layout_height="match_parent"
-                                    android:icon="@drawable/ic_innit_tab_icon" />
+                                    android:icon="@drawable/ic_score_innit" />
                             </com.google.android.material.tabs.TabLayout>
 
                             <LinearLayout android:id="@+id/nutrition_table"

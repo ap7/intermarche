@@ -161,6 +161,7 @@ import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFacto
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.InnitExplanationViewModelFactory
+import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingViewModelFactory
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
@@ -932,4 +933,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideSmartConsoRecapViewModelFactory(accountService: AccountService, userProfile: UserProfile, onlinePreferences: OnlinePreferences, smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, androidResources: AndroidResources): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(accountService, userProfile, onlinePreferences, smartConsoPreferencesRepository, questionnairePreferencesRepository, androidResources)
+    @Provides
+    fun providePreferencesNutritionInnitListingViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): PreferencesNutritionInnitListingViewModelFactory {
+        return PreferencesNutritionInnitListingViewModelFactory(scoreLevelsRepository)
+    }
 }

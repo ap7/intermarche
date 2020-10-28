@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.cache
 
 import com.google.gson.Gson
+import com.intermarche.moninter.data.util.toSlugify
+import com.intermarche.moninter.utils.toZonedDateTime
 import com.jakewharton.disklrucache.DiskLruCache
 import com.jakewharton.disklrucache.DiskLruCache.Snapshot
 import timber.log.Timber
@@ -17,16 +19,28 @@ class LRUPersistentCache<T>(private val gson: Gson,
     companion object {
         private const val VALUE_INDEX = 0
         private const val EXPIRATION_INDEX = 1
+        private const val TIME_STAMP_INDEX =2
     }
+
+
 
     override fun get(key: String): T? {
         val lruKey = key.toLruCacheKey()
         val snapshot: Snapshot = diskLruCache[lruKey]
                 ?: return null.also { Timber.i("LRU cache not found for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')") }
+
+        val lastClearTimeStamp = diskLruCache[getClearKey()]?.getString(VALUE_INDEX)?.toLongOrNull()
+        val timeStamp= snapshot.getString(TIME_STAMP_INDEX)?.toLong()?:System.currentTimeMillis()
+        lastClearTimeStamp?.let {
+            if (timeStamp<it){
+                diskLruCache.remove(lruKey)
+                return null
+            }
+        }
         if (shouldExpire) {
             val expiration = snapshot.getString(EXPIRATION_INDEX).toLong()
             if (expiration < System.currentTimeMillis()) {
-                Timber.d("LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') was removed because ttl was expired ($expiration)")
+                Timber.d("LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') was removed because ttl was expired (${expiration.toZonedDateTime().toString()})")
                 diskLruCache.remove(lruKey)
                 return null
             }
@@ -44,10 +58,12 @@ class LRUPersistentCache<T>(private val gson: Gson,
     }
 
     override fun put(key: String, value: T, ttl: TTL) {
+
         val lruKey = key.toLruCacheKey()
-        diskLruCache.edit(lruKey).apply {
+        diskLruCache.edit(lruKey)?.apply {
             set(VALUE_INDEX, gson.toJson(value))
             set(EXPIRATION_INDEX, ttl.expirationEpochMillis().toString())
+            set(TIME_STAMP_INDEX,System.currentTimeMillis().toString())
             commit()
         }
         Timber.i("LRU cache was written for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')")
@@ -79,5 +95,18 @@ class LRUPersistentCache<T>(private val gson: Gson,
         }
     }
 
+    private fun  getClearKey ():String {
+        val key = "${type.simpleName.toLowerCase().toSlugify()}_clear"
+        return  if (key.length>64) key.substring(0,63) else key
+    }
+
+    override fun clear() {
+        diskLruCache.edit(getClearKey())?.apply {
+            set(VALUE_INDEX,gson.toJson(System.currentTimeMillis()))
+            set(EXPIRATION_INDEX, defaultTtl.expirationEpochMillis().toString())
+            set(TIME_STAMP_INDEX,System.currentTimeMillis().toString())
+            commit()
+        }
+     }
 }
 

@@ -85,7 +85,10 @@ class Data {
                 origin = null,
                 ecoparticipationDeee = 3.9,
                 productBrandImage = "brandImageUrl",
-                standardProductScoreInnit = null)
+                customProductScoreInnit = null,
+                standardProductScoreInnit = null,
+                productHeterogeneous = emptyList()
+        )
 
         val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(idProduit = "1", isCumbersome = false), quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable, isSynced = true),
                                          ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true),

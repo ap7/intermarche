@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.product.details
 import android.annotation.SuppressLint
 import android.graphics.Color
 import androidx.annotation.ColorRes
+import androidx.annotation.LayoutRes
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -72,7 +73,9 @@ class ProductNutritionFactsViewModel(private val productNutrition: ProductNutrit
                                    title = energyKJ.label,
                                    colorInit = energyKJ.getColorInit(scoreNutritionLevels)
                                            ?: energyKCal.getColorInit(scoreNutritionLevels),
-                                   value = "${energyKJ.value}\n(${energyKCal.value})"))
+                                   value = "${energyKJ.value}\n(${energyKCal.value})",
+                                   layout = getLayoutLine())
+            )
         }
         it.groups?.filterNot {
             it.firstOrNull()?.label == NUTRITION_ENERGY_Label
@@ -89,10 +92,15 @@ class ProductNutritionFactsViewModel(private val productNutrition: ProductNutrit
             data.add(NutritionFact(backgroundColor = currentLine.toColor(),
                                    title = item.label,
                                    colorInit = item.getColorInit(scoreNutritionLevels),
-                                   value = item.value))
+                                   value = item.value,
+                                   layout = getLayoutLine()))
         }
     }
 
+    @LayoutRes
+    private fun getLayoutLine():Int{
+        return if (!FeatureFlippingConfig.isScoreInnitEnabled()) R.layout.product_detail_nutrition_fact_line_legacy else if (innit)R.layout.product_detail_nutrition_fact_innit_line else R.layout.product_detail_nutrition_fact_line
+    }
     private fun ProductNutritionSectionValue.getColorInit(scoreNutritionLevels: List<ScoreNutritionLevel>?): Int? {
         return scoreNutritionLevels?.filter { it.key != null }?.find {
             it.key == this.InnitRating?.key
@@ -108,9 +116,11 @@ class NutritionFact(@ColorRes val backgroundColor: Int,
                     val title: String,
                     val value: CharSequence,
                     val colorInit: Int? = null,
-                    override val layout: Int = if (!FeatureFlippingConfig.isScoreInnitEnabled()) R.layout.product_detail_nutrition_fact_line_legacy else R.layout.product_detail_nutrition_fact_line,
+                    override val layout: Int,
                     override val variable: Int = BR.model
 ) : AutobindedViewModel
+
+
 
 class NutritionGroup(val title: String,
                      val list: List<AutobindedViewModel>,

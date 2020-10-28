@@ -12,6 +12,7 @@ import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import java.util.Calendar
+import java.util.prefs.AbstractPreferences
 
 enum class SCORE_INNIT_TYPE(val typeTag:String){
     STANDARD("0"),CUSTOM("1")
@@ -106,7 +107,7 @@ data class ProductOrigin(val raisedAt: String?,
                          val origin: String?) : Parcelable
 
 @Parcelize
-data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false,val avoidables:IntArray?=null) : Parcelable {
+data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false,val avoidables:IntArray?=null , val productInnitQualifications :IntArray?) : Parcelable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
@@ -130,6 +131,10 @@ data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreL
         result = 31 * result + isBio.hashCode()
         return result
     }
+}
+
+fun ProductScoreInnit.isAvoidableScore(): Boolean {
+    return (score < 0f)
 }
 
 @Parcelize

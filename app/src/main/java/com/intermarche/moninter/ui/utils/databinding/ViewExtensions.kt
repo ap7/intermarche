@@ -164,6 +164,13 @@ fun setLayoutMarginTop(view: View, dimen: Float) {
     view.layoutParams = layoutParams
 }
 
+@BindingAdapter("layoutMarginTopDp")
+fun setLayoutMarginTopDp(view: View, dimenDp: Int) {
+    val layoutParams = view.layoutParams as MarginLayoutParams
+    layoutParams.topMargin = view.context.convertDpToPixel(dimenDp)
+    view.layoutParams = layoutParams
+}
+
 @BindingAdapter("layoutMarginBottom")
 fun setLayoutMarginBottom(view: View, dimen: Float) {
     val layoutParams = view.layoutParams as MarginLayoutParams

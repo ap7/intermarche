@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.product.details.NutritionFact" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout backgroundColorRes="@{model.backgroundColor}"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_16dp">
+
+        <FrameLayout android:id="@+id/init_indicator"
+            solid="@{model.colorInit}"
+            visible="@{model.colorInit!=null}"
+            whenNotVisible='@{"invisible"}'
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="@dimen/value_8dp"
+            tools:visibility="visible"
+            android:background="@drawable/init_nutrition_indicator"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView android:fontFamily="@font/opensans_semibold"
+            android:id="@+id/label"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:text="@{model.title}"
+            android:textColor="@color/text_normal_shade"
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/value"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Glucides" />
+
+        <TextView android:id="@+id/value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:fontFamily="@font/opensans_semibold"
+            android:gravity="end"
+            android:text="@{model.value}"
+            android:textColor="@color/text_normal_shade"
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/init_indicator"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="27.1g" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

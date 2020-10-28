@@ -10,7 +10,12 @@ interface ScoreLevelsRepository {
     fun getScoreLevels(): Single<List<ScoreLevel>>
     fun getScoreNutritionInitLevel(): Single<List<ScoreNutritionLevel>>
     fun getScoreAdditiveLevel(): Single<List<ScoreAdditiveLevel>>
-    fun getLabelsByKey(keys:IntArray,sorted:Boolean):Single<List<InnitLabel>>
+    fun getQualificationsInnit():Single<List<InnitLabel>>
+    fun getLabelsByKey(keys:IntArray,sortTypeLabels: SORT_TYPE_LABELS):Single<List<InnitLabel>>
 
 }
 
+
+enum class SORT_TYPE_LABELS{
+    ORDER,ALPHABETIC
+}

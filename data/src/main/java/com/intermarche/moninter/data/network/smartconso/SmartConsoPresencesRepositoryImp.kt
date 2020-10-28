@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.smartconso
 
 import android.annotation.SuppressLint
+import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredEvent
@@ -11,6 +12,9 @@ import com.intermarche.moninter.data.network.account.score.toDomaine
 import com.intermarche.moninter.data.network.account.score.toEntityDb
 import com.intermarche.moninter.data.network.account.score.toJson
 import com.intermarche.moninter.data.network.account.score.toQuestionnaireAnsweredValue
+import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
+import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
@@ -23,7 +27,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
 
-class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: SmartConsoPreferencesApi, private val questionnaireDao: SmartConsoPreferencesQuestionnaireDao, val exceptionReporter: ExceptionReporter) : SmartConsoPreferencesRepository {
+class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: SmartConsoPreferencesApi, private val questionnaireDao: SmartConsoPreferencesQuestionnaireDao, val exceptionReporter: ExceptionReporter, private val userCacheService: UserCacheService) : SmartConsoPreferencesRepository {
 
     override fun getSmartConsoPreferencesResponse(accountId: String, questionnaireId: Int): Single<SmartConsoPreferences> {
         return smartConsoPrefrencesApi.getSmartConsoPreferences(accountId, questionnaireId)
@@ -91,7 +95,7 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
                 }
                 .doAfterSuccess {
                     insetAnswersInDb(true, it.answers ?: emptyList(), accountId)
-
+                    dropUserCache()
                 }
 
 
@@ -119,6 +123,7 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
             }.subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread()).subscribe({
                                                                              Timber.d("deleted row $it")
+                                                                             dropUserCache()
 
                                                                          }, {
                                                                              Timber.e(it.toString())
@@ -126,6 +131,10 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
                                                                          })
 
         }
+    }
+
+    private fun dropUserCache (){
+        userCacheService.dropUserCache()
     }
 
 }

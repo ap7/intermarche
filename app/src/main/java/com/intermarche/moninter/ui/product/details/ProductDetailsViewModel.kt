@@ -15,6 +15,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -42,6 +43,7 @@ import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefitList
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.hasUnitDiscount
@@ -202,7 +204,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val goToSmartConsoPreferencesObservable  : MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val additiveClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val innitTopClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val detailsLoadedObservable: MutableLiveData<ProductDetails?> = MutableLiveData()
+    val goToPreferencesNutritionInnitListingObservable :MutableLiveData<Boolean> = MutableLiveData()
 
     val scoreInnitViewModel: ObservableField<Optional<ScoreInnitViewModel>> = ObservableField(Optional(null))
 
@@ -358,6 +362,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         listener?.onEcoTaxClick()
     }
 
+    fun onInnitTopClicked() {
+        innitTopClickedObservable.value = true
+    }
+
     /* ****************************************
      * Async fetched productInfo
      * ****************************************/
@@ -449,12 +457,15 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                                              goToSmartConsoPreferencesObservable.value=true
                                                                          },
                                                                          explanationClicked = {
-                                                                             scoreInnitExplanationClickedObservable.value = true
+                                                                             scoreInnitExplanationClickedObservable.value = productDetails.getScoreInnitType() == CUSTOM
                                                                          },
                                                                          scoreLevelsRepository = scoreLevelsRepository,
                                                                          onAdditiveClicked = {
                                                                              additiveClickedObservable.value = true
 
+                                                                         },
+                                                                         goToPreferencesNutritionInnit = {
+                                                                             goToPreferencesNutritionInnitListingObservable.value=true
                                                                          },
                                                                          userSession = userSession)))
 

@@ -10,6 +10,7 @@ import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.local.AuthStateManager
+import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
@@ -399,8 +400,8 @@ class NetworkModule {
     }
 
     @Provides
-    fun provideSmartConsoPreferncesRepository(smartConsoPrefrencesApi: SmartConsoPreferencesApi, questionnaireDao: SmartConsoPreferencesQuestionnaireDao, exceptionReporter: ExceptionReporter): SmartConsoPreferencesRepository {
-        return SmartConsoPresencesRepositoryImp(smartConsoPrefrencesApi, questionnaireDao, exceptionReporter)
+    fun provideSmartConsoPreferncesRepository(smartConsoPrefrencesApi: SmartConsoPreferencesApi, questionnaireDao: SmartConsoPreferencesQuestionnaireDao, exceptionReporter: ExceptionReporter,userCacheService: UserCacheService): SmartConsoPreferencesRepository {
+        return SmartConsoPresencesRepositoryImp(smartConsoPrefrencesApi, questionnaireDao, exceptionReporter,userCacheService)
 
     }
 

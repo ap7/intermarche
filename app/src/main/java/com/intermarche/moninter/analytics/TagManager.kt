@@ -28,6 +28,7 @@ import com.intermarche.moninter.data.util.parsePDM
 import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -73,6 +74,7 @@ class TagManager(private val tagLooper: TagLooper,
                  private val isDynatraceEnabled: Boolean,
                  private val fireBaseTagManager: FireBaseTagManager,
                  private val onlinePreferences: OnlinePreferences,
+                 private val userProfile: UserProfile,
                  val tagContext: TagContext) : UpdateUserPropertiesListener {
 
 
@@ -1125,7 +1127,7 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     fun sendOrderRecapECom(orderTag: OrderTag) {
-        val orderBundle = orderTag.toBundle()
+        val orderBundle = orderTag.toBundle(tagContext.screensVariables[PAGE_NAME_KEY].toString())
         eComTagList.filter {
             it.technicalName == "ecom_checkout_complete"
         }.firstOrNull()?.let { eventTag ->
@@ -1184,6 +1186,15 @@ class TagManager(private val tagLooper: TagLooper,
         fireBaseTagManager.sendEventName(SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT)
     }
 
+    fun tagUsabillaAcccount() {
+        onlinePreferences.getAccount()?.email?.let {
+            Usabilla.customVariables["user_email"] = it
+        }
+        userProfile.getAuthProfile()?.accountId?.let {
+            Usabilla.customVariables["user_id"] = it
+        }
+    }
+
     private fun updatePageProperties(context: Context) {
         if (context is Activity) {
             val screenTAG = screenList.firstOrNull {
@@ -1222,6 +1233,8 @@ class TagManager(private val tagLooper: TagLooper,
         const val ALERT_CARD_CANCELED = "card_canceled" // not on tag.json (new and old)
         const val INTERACTION_ALERT = "interaction_alert"
         const val EVENT_LABEL_KEY = "event_label"
+        const val EVENT_ACTION_KEY = "event_action"
+        const val EVENT_CATEGORY_KEY = "event_category"
         const val EVENT_SCREEN_KEY = "event_screen"
         const val ECOM_BUNDLE_KEY = "ecommerceBundle"
         const val UNDEFINED = "undefined"

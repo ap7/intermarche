@@ -61,6 +61,10 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
                 }
     }
 
+    override fun inValidateSearchProductCache() {
+        cacheSearch.clear()
+     }
+
     private fun buildKeyForUsualProducts(accountId: String, store: Optional<Store>): String {
         val keyBuilder = StringBuilder("")
         keyBuilder.append("$accountId.")

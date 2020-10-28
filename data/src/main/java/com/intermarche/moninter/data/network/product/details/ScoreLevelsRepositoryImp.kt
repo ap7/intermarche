@@ -3,6 +3,9 @@ package com.intermarche.moninter.data.network.product.details
 import com.google.gson.GsonBuilder
 import com.intermarche.moninter.domain.product.InnitLabel
 import com.intermarche.moninter.domain.product.InnitLabelContainer
+import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS
+import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ALPHABETIC
+import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsContainer
@@ -65,7 +68,7 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
         }
     }
 
-    override fun getLabelsByKey(keys:IntArray,sorted:Boolean):Single<List<InnitLabel>>{
+    override fun getLabelsByKey(keys:IntArray, sortTypeLabels: SORT_TYPE_LABELS):Single<List<InnitLabel>>{
         if (innitLabels.isNotEmpty()){
             return Single.just(innitLabels.filter { innitLabel -> innitLabel.key in keys }.sortedBy { it.order })
         }
@@ -78,10 +81,35 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
                 .map { list ->
                     innitLabels=list
                     val filteredList= list.filter { innitLabel -> innitLabel.key in keys }
-                    if (sorted) filteredList.sortedBy { it.order } else filteredList
+                   return@map when(sortTypeLabels){
+                        ORDER->filteredList.sortedBy { it.order }
+                        ALPHABETIC->filteredList.sortedBy { it.display }
+                    }
+
                 }
                 .onErrorReturn {
                     emptyList() }
 
     }
+
+    override fun getQualificationsInnit(): Single<List<InnitLabel>> {
+        return if (innitLabels.isNotEmpty()) {
+            Single.just(innitLabels.filter { innitLabel -> innitLabel.order > 0 }.sortedBy { it.order })
+        } else {
+            remoteConfigContract.getRemoteConfigString(INNIT_LABELS_REMOTE_KEY)
+                    .map {
+                        GsonBuilder().create().fromJson(it, InnitLabelContainer::class.java).labels
+
+                    }
+                    .firstOrError()
+                    .map { list ->
+                        list.filter { it.order > 0 }
+
+                    }
+                    .onErrorReturn {
+                        emptyList()
+                    }
+        }
+    }
 }
+

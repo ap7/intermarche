@@ -98,6 +98,7 @@
     <!--too good to go -->
     <color name="tgtg_red">#E7F5F5</color>
     <!-- innit -->
+    <color name="red_innit_avoid">#cd0000</color>
     <color name="red_innit">#ce0100</color>
     <color name="orange_dark_innit">#fd6324</color>
     <color name="green_dark_innit">#3d9d28</color>

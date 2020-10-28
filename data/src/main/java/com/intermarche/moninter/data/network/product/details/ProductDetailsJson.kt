@@ -144,7 +144,7 @@ data class ProductInnitQualificationJson(val key: String?) : Parcelable
 data class ProductInnitKeyValueJson(@SerializedName("key") val key: String?, @SerializedName("display") val label: String?, @SerializedName("type") val type: String?):Parcelable
 
 @Parcelize
-data class ProductInnitLabelsJson(@SerializedName("desirable") val desirables:List<ProductInnitKeyValueJson>?,@SerializedName("undesirable") val undesirable:List<ProductInnitKeyValueJson>?,@SerializedName("avoidable") val avoidables:List<ProductInnitKeyValueJson>?) : Parcelable
+data class ProductInnitLabelsJson(@SerializedName("desirable") val desirables:List<ProductInnitKeyValueJson>?,@SerializedName("undesirable") val undesirable:List<ProductInnitKeyValueJson>?,@SerializedName("avoidable") val avoidables:List<ProductInnitKeyValueJson>?,@SerializedName("qualification")val  qualification:List<ProductInnitKeyValueJson>?) : Parcelable
 
 @Parcelize
 data class AdditiveLevelJson(@SerializedName("key") val key: String?) : Parcelable

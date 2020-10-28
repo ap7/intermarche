@@ -9,6 +9,7 @@ import io.reactivex.Single
 
 interface ProductSearchRepository {
     fun searchProduct(storeId: String, query: Query, withCache: Boolean = true): Single<ProductList>
+    fun inValidateSearchProductCache ()
     fun usualProducts(accountId: String, store: Optional<Store>, noCache: Boolean = false): Single<List<Product>>
     fun autocomplete(storeId: String, keyword: String): Single<List<String>>
     fun invalidateCacheUsualProducts(accountId: String, store: Optional<Store>): Observable<Unit>

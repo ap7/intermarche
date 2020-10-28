@@ -30,15 +30,17 @@
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/innit_desc_2" />
 
-                <TextView android:id="@+id/innit_desc_1"
-                    style="@style/AppTheme.TextAppearance"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_12dp"
-                    android:text="@string/score_highlight_list_desc"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/innit_title_1" />
+				<TextView
+					android:id="@+id/innit_desc_1"
+					style="@style/AppTheme.TextAppearance"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_12dp"
+					android:text="@{model.getWhatIsScoreText()}"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@+id/innit_title_1"
+					tools:text="@string/score_highlight_list_desc" />
 
                 <TextView android:id="@+id/innit_title_2"
                     style="@style/AppTheme.TextAppearance.Title.H3"
@@ -50,26 +52,30 @@
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/innit_desc_1" />
 
-                <TextView android:id="@+id/innit_desc_2"
-                    style="@style/AppTheme.TextAppearance"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_12dp"
-                    android:text="@string/score_highlight_product_1_desc"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/innit_title_2" />
+				<TextView
+					android:id="@+id/innit_desc_2"
+					style="@style/AppTheme.TextAppearance"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_12dp"
+					android:text="@{model.getColorText()}"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@+id/innit_title_2"
+					tools:text="@string/score_highlight_product_1_desc" />
 
-                <TextView android:id="@+id/innit_explanation_title"
-                    style="@style/AppTheme.TextAppearance.Title.H3"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/score_highlight_explanation_title"
-                    android:textAllCaps="true"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+				<TextView
+					android:id="@+id/innit_explanation_title"
+					style="@style/AppTheme.TextAppearance.Title.H3"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:gravity="center"
+					android:text="@{model.getTitleText()}"
+					android:textAllCaps="true"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+					tools:text="@string/score_highlight_explanation_title" />
 
                 <TextView android:id="@+id/innit_title_3"
                     style="@style/AppTheme.TextAppearance.Title.H3"
@@ -81,17 +87,19 @@
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/containerInnitScores" />
 
-                <TextView android:id="@+id/innit_desc_3"
-                    style="@style/AppTheme.TextAppearance"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_16dp"
-                    android:text="@string/score_highlight_product_2_desc"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/innit_title_3" />
+				<TextView
+					android:id="@+id/innit_desc_3"
+					style="@style/AppTheme.TextAppearance"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:text="@{model.getExplanationText()}"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@+id/innit_title_3"
+					tools:text="@string/score_highlight_product_2_desc" />
 
-                <TextView android:id="@+id/innit_title_1"
+				<TextView android:id="@+id/innit_title_1"
                     style="@style/AppTheme.TextAppearance.Title.H3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

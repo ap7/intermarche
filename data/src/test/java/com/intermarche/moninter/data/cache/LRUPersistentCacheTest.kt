@@ -26,7 +26,7 @@ class LRUPersistentCacheTest : CommonCacheTests() {
         val diskLruCache = DiskLruCache.open(
                 RuntimeEnvironment.application.cacheDir,
                 BuildConfig.VERSION_CODE,
-                2,
+                3,
                 1 * 1024 * 1024
         )
 

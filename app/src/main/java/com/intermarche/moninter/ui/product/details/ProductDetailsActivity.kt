@@ -10,11 +10,11 @@ import android.view.MenuItem
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import androidx.core.view.isVisible
 import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
-import com.getkeepsafe.taptargetview.TapTargetView
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
@@ -59,9 +59,9 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
 import com.pixelcan.inkpageindicator.InkPageIndicator
-import com.usabilla.sdk.ubform.Usabilla
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.product_score_innit_section.*
+import kotlinx.android.synthetic.main.score_level_explanation_avoid_item.*
 import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 import timber.log.Timber
 import javax.inject.Inject
@@ -212,7 +212,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             this.select()
         }
         viewModel.scoreInnitExplanationClickedObservable.observe(this, Observer {
-            ScoreInnitExplanationDialogFragment.newInstance().apply {
+            ScoreInnitExplanationDialogFragment.newInstance(customScore = it).apply {
                 this.show(supportFragmentManager, "InnitExplanationDialogFragment")
             }
         })
@@ -220,7 +220,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
         })
         viewModel.scoreInnitNutritionExplanationClickedObservable.observe(this, Observer {
-            ScoreInnitExplanationDialogFragment.newInstance(true).apply {
+            ScoreInnitExplanationDialogFragment.newInstance(nutritionMode = true).apply {
                 this.show(supportFragmentManager, "InnitNutritionExplanationDialogFragment")
             }
         })
@@ -239,6 +239,17 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                     ?: 0, productNutrition = productDetails?.nutrition)
         })
 
+        viewModel.innitTopClickedObservable.observe(this, Observer {
+            scroll_view.post {
+                scroll_view.scrollTo(0, score_container.bottom)
+            }
+        })
+
+
+        viewModel.goToPreferencesNutritionInnitListingObservable.observe(this, Observer {
+            goTo(Intent(this,PreferencesNutritionInnitListingActivity::class.java))
+        })
+
         pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled())
         viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
@@ -248,18 +259,15 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private fun highLightInnitSmiley() {
         scroll_view.post {
             scroll_view.scrollTo(0, score_container.bottom)
-            TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_1, score_label, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc, object : TapTargetView.Listener() {
-                override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
-                    super.onTargetDismissed(view, userInitiated)
-                    highLightInnitScore()
-                }
-            })
+            viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
+                val viewHighlighted =  if (it)  image_avoid_score else divider_score_container
+                TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_1, viewHighlighted, R.string.score_highlight_product_2_title, R.string.score_highlight_product_2_desc)
+
+            }
+
         }
     }
 
-    private fun highLightInnitScore() {
-        TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_2, text_score_bot, R.string.score_highlight_product_2_title, R.string.score_highlight_product_2_desc)
-    }
 
     override fun handleBack(intent: Intent) {
         supportFinishAfterTransition()

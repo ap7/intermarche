@@ -1697,8 +1697,12 @@
     </plurals>
 
     <string name="to_avoid_title">A éviter</string>
+    <string name="to_avoid_warning">Attention...</string>
     <string name="avoidable_sub_title">Ce produit peut contenir :</string>
-
+    <string name="preferences_innit_title">Les plus de ce produit pour vous</string>
+    <string name="preferences_innit_subtitle">Les caractéristiques de ce produit qui correspondent à vos préférences :</string>
+    <string name="preferences_innit_hide">Masquer</string>
+    <string name="preferences_innit_total">Voir les %d préférences</string>
     <!--stock_changed-->
     <string name="stock_changed_dialog_title"><b>Stock(s) limité(s)</b></string>
     <string name="stock_changed_dialog_message">Les quantités des produits ci dessous ont été mis à jour en fonction des stocks disponibles dans votre magasin</string>
@@ -1767,21 +1771,28 @@
     <string name="shortcut_basket_label_long">Ouvrir mon panier</string>
     <!--init_score-->
     <string name="score_highlight_explanation_title">En savoir plus sur le score Innit</string>
+    <string name="score_highlight_explanation_title_custom">Mieux manger avec le score personnalisé</string>
     <string name="personalize_smartconso_preferences">Personnaliser mes préférences alimentaires</string>
     <string name="score_highlight_explanation_nutrition_title">MIEUX COMPRENDRE LES VALEURS\nNUTRITIONNELLES ​AVEC INNIT</string>
     <string name="score_highlight_list_title">Qu’est-ce que c’est, ce score ?</string>
     <string name="score_highlight_list_desc">C’est une évaluation, indépendante, de la qualité nutritionnelle des produits alimentaires.\nIntermarché, associé à la start-up Innit, propose ce nouveau service pour vous aider à mieux choisir les produits qui vous conviennent.</string>
+    <string name="score_highlight_list_desc_custom">Intermarché, associé à la start-up Innit, vous propose un score personnalisé sur une majorité de produits alimentaires pour vous aider à mieux choisir. C’est un score basé sur les préférences que vous avez renseignées dans l’espace dédié de votre compte. ​</string>
     <string name="score_highlight_product_1_title">Et, comment se repérer ?</string>
     <string name="score_highlight_product_1_desc">Grâce aux codes couleur du score Innit, vous pouvez, en un clin d’œil, identifier les produits les mieux notés. </string>
+    <string name="score_highlight_product_1_desc_custom">Grâce aux codes couleur, vous pouvez, en un clin d’œil, identifier les produits qui correspondent le mieux à vos préférences.​</string>
     <string name="score_highlight_product_2_title">OK, mais ça marche comment ?</string>
     <string name="score_highlight_product_2_desc">La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé.</string>
     <string name="score_indication_bold">%s points sur 100</string>
 
     <string name="socre_standard">Score Standard</string>
     <string name="socre_custom">Votre Score</string>
+    <string name="score_highlight_product_2_desc_custom">La note est calculée sur 100. Elle prend en compte vos préférences personnelles, votre âge et sexe, en plus des valeurs nutritionnelles du produit et la présence d’additifs. En clair, plus le score est élevé, plus le produit correspond à vos attentes.</string>
+    <string name="score_complete_prefs">Complétez ou modifiez vos préférences pour personnaliser au mieux votre score Innit.</string>
+    <string name="score_custom_knowmore"><![CDATA[Vous avez d’autres questions sur Innit ?<br/><b>en savoir plus</b>]]></string>
 
 
     <string name="score_explanation_label">= %s</string>
+    <string name="score_explanation_avoid">= à éviter</string>
     <string name="score_highlight_explanation_nutrition_desc">Innit vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur.\n\nLa couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.​Vous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.​</string>
     <string name="innit_explanation_nutrition_title">Innit vous propose une lecture simplifiée des valeurs nutritionnelles du produit.</string>
     <string name="nutrition_tab_itm">Votre Produit</string>

@@ -8,6 +8,6 @@
         android:minWidth="87dp"
         android:layout_marginTop="11dp"
         android:layout_gravity="center_horizontal"
-        android:src="@drawable/ic_innit_tab_icon" />
+        android:src="@drawable/ic_score_innit" />
 
 </FrameLayout>

@@ -27,4 +27,8 @@ class InMemoryCache<T>(override val defaultTtl: TTL) : Cache<T> {
     override fun drop(key: String) {
         store.remove(key)
     }
+
+    override fun clear() {
+        store.clear()
+    }
 }

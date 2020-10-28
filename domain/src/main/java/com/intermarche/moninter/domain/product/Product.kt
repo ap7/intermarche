@@ -45,8 +45,8 @@ data class Product(
         val lotItemQuantity: Int? = null,
         val lotId: Int? = null,
         val productsLotList: List<Product>? = emptyList(),
-        override val standardProductScoreInnit: ProductScoreInnit? = null,
-        override val customProductScoreInnit:ProductScoreInnit?=null,
+        @Transient override val standardProductScoreInnit: ProductScoreInnit?=null,
+        @Transient override val customProductScoreInnit:ProductScoreInnit?=null,
         val libelleGrammage: String? = null,
         val weightUnit: Int? = null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit,standardProductScoreInnit = standardProductScoreInnit) {
 

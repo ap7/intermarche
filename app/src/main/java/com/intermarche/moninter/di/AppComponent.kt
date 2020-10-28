@@ -73,6 +73,7 @@ import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
+import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsImageFragment
 import com.intermarche.moninter.ui.product.details.ProductImageZoomActivity
@@ -233,5 +234,6 @@ interface AppComponent {
     fun inject(smartConsoOnBoardingFragment: SmartConsoOnBoardingFragment)
     fun inject(booleanRadioGroup: BooleanRadioGroup)
     fun inject(gaCheckbox: GaCheckbox)
+    fun inject(preferencesNutritionInnitListingActivity: PreferencesNutritionInnitListingActivity)
 
 }

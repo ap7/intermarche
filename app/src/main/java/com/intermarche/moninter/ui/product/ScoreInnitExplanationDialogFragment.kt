@@ -21,6 +21,7 @@ import javax.inject.Inject
 
 class ScoreInnitExplanationDialogFragment : DialogFragment() {
     private var nutritionMode: Boolean = false
+    private var customScore: Boolean = false
     @Inject lateinit var viewModelFactory: InnitExplanationViewModelFactory
     lateinit var viewModel: InnitExplanationViewModel
     @Inject lateinit var tagManager: TagManager
@@ -28,10 +29,12 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
 
     companion object {
         const val NUTRITION_MODE_KEY = "nutrition_mode_key"
-        fun newInstance(nutritionMode: Boolean = false): ScoreInnitExplanationDialogFragment {
+        const val CUSTOM_SCORE_MODE_KEY = "custom_score_mode_key"
+        fun newInstance(nutritionMode: Boolean = false, customScore: Boolean = false): ScoreInnitExplanationDialogFragment {
             return ScoreInnitExplanationDialogFragment().apply {
                 arguments = Bundle().apply {
                     this.putBoolean(NUTRITION_MODE_KEY, nutritionMode)
+                    this.putBoolean(CUSTOM_SCORE_MODE_KEY, customScore)
                 }
             }
 
@@ -50,8 +53,9 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         nutritionMode = arguments?.getBoolean(NUTRITION_MODE_KEY, false) ?: true
+        customScore = arguments?.getBoolean(CUSTOM_SCORE_MODE_KEY, false) ?: true
         viewModel = getViewModel {
-            viewModelFactory.supply(nutritionMode)
+            viewModelFactory.supply(nutritionMode, customScore)
         }
     }
 

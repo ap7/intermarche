@@ -196,7 +196,6 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
 
     }
 
-
     override fun sendScreenTag() {
     }
 

@@ -29,13 +29,14 @@ interface Cache<T> {
      * Drop an entry from the cache.
      */
     fun drop(key: String)
+
+    fun clear()
 }
 
 /**
  * Represents the time to live of a cache.
  */
 class TTL private constructor(val expiration: () -> Instant) {
-
     fun expirationEpochMillis() = expiration().toEpochMilli()
 
     companion object {

@@ -23,8 +23,8 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
-import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.*
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
@@ -81,10 +81,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val marketPlaceSellerView by bindView<TextView>(R.id.market_place_seller)
     val marketPlaceDeliveryView by bindView<TextView>(R.id.market_place_delivery)
     val addToShoppingListButton by bindView<ImageView>(R.id.add_product_to_list_button)
+    val imageAvoid by bindView<ImageView>(R.id.image_avoid)
     val flashSaleContainer by bindView<ConstraintLayout>(R.id.flash_sale_container)
     private val scoreText by bindView<TextView>(R.id.score_text)
     private val scoreContainer by bindView<View>(R.id.score_container)
     private val scoreBorder by bindView<View>(R.id.score_border)
+    private val innitBorder by bindView<ImageView>(R.id.innit_border_color)
 
     private var listener: ProductClickListener? = null
     var hasImportantPicto: Boolean = false
@@ -110,8 +112,15 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         model.product.getScoreInnit()?.let { productScoreInit ->
             scoreText.text = productScoreInit.formattedScore()
             setScoreSolidColor(image_circle, productScoreInnit = productScoreInit)
+            setScoreBorderColor(innitBorder, productScoreInnit = productScoreInit)
+            if (productScoreInit.isAvoidableScore()) {
+                imageAvoid.show()
+            } else {
+                imageAvoid.go()
+            }
             scoreContainer.show()
             scoreBorder.show()
+            innitBorder.show()
 
             // We delay the listener call to allow the view some time to be displayed on screen
             Handler().postDelayed({ onInnitDisplayedListener?.invoke(scoreText)}, 500)
@@ -119,6 +128,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         } ?: kotlin.run {
             scoreContainer.go()
             scoreBorder.go()
+            innitBorder.go()
         }
 
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)

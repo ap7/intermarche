@@ -149,6 +149,11 @@ fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null,featureFlippi
     return if (!featureFlipping) null
     else
         this?.default?.let { score ->
+            val qualificationList : MutableList<Int> = mutableListOf()
+            qualificationList.addAll(labelsJson?.desirables?.mapNotNull { it.key?.toIntOrNull() }?: emptyList())
+            qualificationList.addAll(labelsJson?.qualification?.mapNotNull { it.key?.toIntOrNull() }?: emptyList())
+
+
             this.scoreInnitRatingJson?.key?.let { key ->
                 ProductScoreInnit(score = score,
                                   keyRating = key,
@@ -158,7 +163,8 @@ fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null,featureFlippi
                                   } ?: emptyList(),
                                   avoidables = labelsJson?.avoidables?.mapNotNull { it.key?.toIntOrNull() }?.toIntArray(),
                                   isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
-                                          ?: false)
+                                          ?: false,
+                                  productInnitQualifications = if (qualificationList.isNotEmpty())qualificationList.distinct().toIntArray() else null)
             }
         }
 }

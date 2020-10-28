@@ -315,7 +315,7 @@
             android:layout_width="4dp"
             android:layout_height="0dp"
             bind:layout_constraintBottom_toBottomOf="parent"
-            bind:layout_constraintTop_toTopOf="@id/score_container" />
+            bind:layout_constraintTop_toTopOf="parent" />
 
 		<androidx.constraintlayout.widget.ConstraintLayout
 			android:id="@+id/score_container"
@@ -323,6 +323,7 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_marginTop="@dimen/value_4dp"
+			android:layout_marginStart="@dimen/value_4dp"
 			android:background="@drawable/score_init_product_item_background"
 			android:orientation="vertical"
 			android:paddingEnd="@dimen/value_8dp"
@@ -356,6 +357,20 @@
 				tools:text="80" />
 
 			<ImageView
+				android:layout_width="@dimen/value_24dp"
+				android:layout_height="@dimen/value_24dp"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				android:background="@drawable/bg_score_innit"
+				android:backgroundTint="@color/red_innit_avoid"
+				android:src="@drawable/ic_avoid"
+				visible="@{model.avoidableScore}"
+				android:padding="@dimen/value_4dp"
+				android:id="@+id/image_avoid"
+				tools:visibility="visible" />
+
+			<ImageView
 				android:id="@+id/init"
 				android:layout_width="28dp"
 				android:layout_height="18dp"
@@ -378,6 +393,15 @@
             bind:layout_constraintTop_toTopOf="@id/cart_buttons_container"
             bind:transitionName="@{model.transitionName(@string/shared_elt_benefit)}"
             tools:visibility="visible" />
+
+		<ImageView
+			android:id="@+id/innit_border_color"
+			android:layout_width="@dimen/value_4dp"
+			android:layout_height="0dp"
+			android:visibility="gone"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
 
     </com.intermarche.moninter.ui.shared.views.product.ProductCellLayout>
 </layout>

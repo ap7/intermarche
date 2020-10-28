@@ -36,6 +36,7 @@ pipeline {
                         anyOf {
                             branch 'develop'
                             branch 'release/*'
+                            branch 'beta/*'
                         }
                     }
                     steps {
@@ -60,6 +61,21 @@ pipeline {
                 stage('Build Auto') {
                     when {
                         branch 'develop'
+                        anyOf {
+                            expression { params.type == 'Auto' }
+                            triggeredBy 'TimerTrigger'
+                        }
+                    }
+                    steps {
+                        sh './gradlew assembleAuto -P build_number=$BUILD_NUMBER --info --stacktrace'
+                        script {
+                            UPLOAD_COMMAND = "appDistributionUploadAuto"
+                        }
+                    }
+                }
+                stage('Build Beta') {
+                    when {
+                        branch 'beta/*'
                         anyOf {
                             expression { params.type == 'Auto' }
                             triggeredBy 'TimerTrigger'
@@ -119,6 +135,7 @@ pipeline {
                     when {
                         anyOf {
                             branch 'develop'
+                            branch 'beta/*'
                             branch 'release/*'
                         }
                     }

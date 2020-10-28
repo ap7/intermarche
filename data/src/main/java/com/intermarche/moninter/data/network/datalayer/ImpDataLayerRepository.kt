@@ -24,7 +24,7 @@ class ImpDataLayerRepository(private val dataLayerApi: DataLayerApi, private val
                                         storeItmRegion = store.geoIdentity?.region,
                                         storePostalcode = store.address.postCode,
                                         storeVocation = store.modelLabel,
-                                        storeOrderServices = store.services.map { it.serviceName }.joinToString("::"),
+                                        storeOrderServices = store.eCommerceServices.map { it.accessMode.value }.joinToString("::"),
                                         storeEcommerceStatus = if (store.eCommerceIsAvailable()) 1 else 0,
                                         storeCity = store.address.townLabel,
                                         userLogin = if (onlinePreferences.getAccount() != null) "1" else "0",

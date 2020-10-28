@@ -488,6 +488,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     fun loadUsabilla(formId: String, buttonTitle: String) {
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
+            tagManager.tagUsabillaAcccount()
             Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     Timber.i("Usabilla formLoadSuccess")
@@ -518,8 +519,14 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
+    fun sendUsabillaEvent(context: Context, event: String) {
+        tagManager.tagUsabillaAcccount()
+        Usabilla.sendEvent(this, event)
+    }
+
     fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {}) {
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
+            tagManager.tagUsabillaAcccount()
             Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     if (!isFinishing) {

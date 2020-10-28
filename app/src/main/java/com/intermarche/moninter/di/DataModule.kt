@@ -37,6 +37,7 @@ import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
 import com.intermarche.moninter.data.featureflipping.FeatureFlippingRepositoryImp
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.MonInterDatabase
+import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.product.ProductLocalSharedPreferences
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
@@ -108,10 +109,7 @@ import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
-import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.NetworkInfoStream
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.*
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
@@ -207,8 +205,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideUserSession(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, newsletterOptionsStorage: LocalNewsletterOptionsStorage, shoppingCartSyncer: ShoppingCartSyncer): UserSession {
-        return ItmUserSession(onlinePreferences, authStateManager, newsletterOptionsStorage, shoppingCartSyncer)
+    fun provideUserSession(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, newsletterOptionsStorage: LocalNewsletterOptionsStorage, shoppingCartSyncer: ShoppingCartSyncer,userCacheService: UserCacheService): UserSession {
+        return ItmUserSession(onlinePreferences, authStateManager, newsletterOptionsStorage, shoppingCartSyncer,userCacheService)
     }
 
     @Provides
@@ -239,7 +237,7 @@ class DataModule {
         return DiskLruCache.open(
                 File("${application.cacheDir.path}/repositories/${LocalEnvironmentSwitch.selectedEnvironment()}"),
                 BuildConfig.VERSION_CODE,
-                2,
+                3,
                 1 * 1024 * 1024 // 1Mo maximum (for all persisted data)
         )
     }
@@ -639,7 +637,7 @@ class DataModule {
 
     @Singleton
     @Provides
-    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext, criteoSdkManager: CriteoSdkManager, onlinePreferences: OnlinePreferences): TagManager {
+    fun provideTagManager(tagLooper: TagLooper, batchTagManager: BatchTagManager, dynatraceTagManager: DynatraceTagManager, adjustTagManager: AdjustTagManager, contentSquareTagManager: ContentSquareTagManager, fireBaseTagManager: FireBaseTagManager, tagContext: TagContext, criteoSdkManager: CriteoSdkManager, onlinePreferences: OnlinePreferences, userProfile: UserProfile): TagManager {
         return TagManager(
                 tagLooper = tagLooper,
                 batchTagManager = batchTagManager,
@@ -650,6 +648,7 @@ class DataModule {
                 contentSquareTagManager = contentSquareTagManager,
                 fireBaseTagManager = fireBaseTagManager,
                 onlinePreferences = onlinePreferences,
+                userProfile = userProfile,
                 tagContext = tagContext)
     }
 
@@ -731,5 +730,11 @@ class DataModule {
     @Singleton
     fun provideAppVersionStatusRepository(appVersionStatusApi: VersionStatusApi, remoteConfigContract: RemoteConfigContract): VersionStatusRepo {
         return VersionStatusRepoImpl(appVersionStatusApi, remoteConfigContract)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserCacheService(productSearchRepository: ProductSearchRepository,  favouriteListsRepository: FavouriteListsRepository, onlinePreference : OnlinePreferences, storesManager: UserStoresManager): UserCacheService{
+        return UserCacheService(productSearchRepository,favouriteListsRepository,onlinePreference,storesManager)
     }
 }

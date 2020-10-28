@@ -259,8 +259,8 @@
     </style>
 
     <style name="AppTheme.TabLayout" parent="Widget.Design.TabLayout">
-        <item name="tabSelectedTextColor">?attr/colorAccent</item>
-        <item name="tabIndicatorColor">?attr/colorAccent</item>
+        <item name="tabSelectedTextColor">@color/intermarche_red</item>
+        <item name="tabIndicatorColor">@color/intermarche_red</item>
         <item name="tabTextAppearance">@style/AppTheme.TabLayout.Text</item>
         <item name="android:scrollbars">horizontal</item>
     </style>

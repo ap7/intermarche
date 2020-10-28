@@ -20,12 +20,8 @@ import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SERVICE_TYP
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SLOT_TIME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_TOTAL_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_CODE_VALUE_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_104
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_TYPE_DIMENSION
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SOCRE_INNIT_VALUE_DIMENSION
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_VAPORIZATION_DIMENSION
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_57
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_58
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_59
@@ -35,9 +31,17 @@ import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_64
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_65
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_DIMENSION_66
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_TYPE_DIMENSION
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_VAPORIZATION_DIMENSION
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SOCRE_INNIT_VALUE_DIMENSION
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
+import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_ACTION_KEY
+import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_CATEGORY_KEY
+import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_LABEL_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.PREFIX_GA
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.core.product.Sort
@@ -78,6 +82,7 @@ import timber.log.Timber
 import java.security.MessageDigest
 import java.util.ArrayList
 import java.util.Locale
+import kotlin.math.roundToInt
 
 class TagContext(private val productCategoryRepository: ProductCategoryRepository,
                  private val shoppingCartRepository: ShoppingCartRepository,
@@ -91,18 +96,17 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     }
 
 
-
     @SuppressLint("CheckResult")
     fun observeLoyaltyStore() {
         onlinePreferences.observeLoyaltyStore().subscribe({
-            if (it is StorePresent) {
-                onLoyaltyStoreSaved(it.store)
-            } else {
-                onLoyaltyStoreRemoved()
-            }
-        }, {
-            Timber.e(it.toString())
-        })
+                                                              if (it is StorePresent) {
+                                                                  onLoyaltyStoreSaved(it.store)
+                                                              } else {
+                                                                  onLoyaltyStoreRemoved()
+                                                              }
+                                                          }, {
+                                                              Timber.e(it.toString())
+                                                          })
     }
 
     var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
@@ -132,11 +136,11 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    updateProperties(it)
+                               updateProperties(it)
 
-                }, {
-                    Timber.e("getDataLayer $it")
-                })
+                           }, {
+                               Timber.e("getDataLayer $it")
+                           })
     }
 
     fun updateFaqEntry(faqTitle: String) {
@@ -396,10 +400,10 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.io())
                 .subscribe({ categories ->
-                    categoriesById = categories.associateBy { it.id }
-                }, {
-                    Timber.e(it)
-                })
+                               categoriesById = categories.associateBy { it.id }
+                           }, {
+                               Timber.e(it)
+                           })
     }
 
 
@@ -555,12 +559,8 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
     if (FeatureFlippingConfig.isScoreInnitEnabled()) {
         this.getScoreInnit()?.let { scoreInnit ->
-            bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, getScoreInnitType()?.typeTag)
-            bundle.putFloat(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score)
-            if (scoreInnit.isBio) {
-                bundle.putString(PRODUCT_SCORE_INNIT_VAPORIZATION_DIMENSION, "bio")
-            }
-
+            bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, getScoreInnitType().typeTag)
+            bundle.putInt(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score.roundToInt())
             val countAvoidAdditives = scoreInnit.additives.count { it.rating == HIGH }
             val badLevelNutritionSectionCount = productNutrition?.sections?.flatMap { productNutritionSection ->
                 productNutritionSection.groups?.map { it } ?: emptyList()
@@ -576,21 +576,23 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     }
 
 
-    bundle.putString(PRODUCT_DIMENSION_57, getBenefitTag(this))
-    bundle.putString(PRODUCT_DIMENSION_58, getBenefitTag(this))
-    bundle.putString(PRODUCT_DIMENSION_59, if (context?.isTablet() == true) "Tablet" else "Mobile")
-    bundle.putLong(PRODUCT_DIMENSION_104, if (isAvailable) 1 else 0)
-    bundle.putString(PRODUCT_DIMENSION_60, context?.javaClass?.simpleName ?: "")
-    if (isMarketPlace) {
-        bundle.putString(PRODUCT_DIMENSION_62, marketPlace?.seller?.name ?: "")
-        bundle.putString(PRODUCT_DIMENSION_63, marketPlace?.seller?.ratings?.rate?.toString() ?: "")
-        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString()
-                ?: "")
-        bundle.putString(PRODUCT_DIMENSION_65, marketPlace?.offers?.size.toString())
-    }
-    acceptSubstitution?.let {
-        bundle.putString(PRODUCT_DIMENSION_66, it.toString())
-    }
+//    bundle.putString(PRODUCT_DIMENSION_57, getBenefitTag(this))
+//    bundle.putString(PRODUCT_DIMENSION_58, getBenefitTag(this))
+//    bundle.putString(PRODUCT_DIMENSION_59, if (context?.isTablet() == true) "Tablet" else "Mobile")
+//    bundle.putLong(PRODUCT_DIMENSION_104, if (isAvailable) 1 else 0)
+//    context?.javaClass?.simpleName?.let {
+//        bundle.putString(PRODUCT_DIMENSION_60, it)
+//    }
+//    if (isMarketPlace) {
+//        bundle.putString(PRODUCT_DIMENSION_62, marketPlace?.seller?.name ?: "")
+//        bundle.putString(PRODUCT_DIMENSION_63, marketPlace?.seller?.ratings?.rate?.toString() ?: "")
+//        bundle.putString(PRODUCT_DIMENSION_64, marketPlace?.seller?.ratings?.reviewsCount?.toString()
+//                ?: "")
+//        bundle.putString(PRODUCT_DIMENSION_65, marketPlace?.offers?.size.toString())
+//    }
+//    acceptSubstitution?.let {
+//        bundle.putString(PRODUCT_DIMENSION_66, it.toString())
+//    }
     return bundle
 }
 
@@ -601,15 +603,19 @@ fun getBenefitTag(product: Product): String {
         product.benefit is LoyaltyCardBenefit -> "avantage carte"
         product.benefit is ProspectusBenefit -> "prospectus"
         product.benefit is ImmediateReduction -> "remise immediate"
-        else -> ""
+        else -> "no benefit"
     }
 }
 
-fun OrderTag.toBundle(): Bundle {
+fun OrderTag.toBundle(pageName: String): Bundle {
     val bundle = Bundle()
+    bundle.putString(EVENT_LABEL_KEY, orderId)
+    bundle.putString(EVENT_ACTION_KEY, "purchase")
+    bundle.putString(EVENT_CATEGORY_KEY, "ecommerce")
+    bundle.putString(PAGE_NAME_KEY, pageName)
     bundle.putString(FirebaseAnalytics.Param.TRANSACTION_ID, orderId
             ?: TagManager.UNDEFINED)
-    bundle.putString(FirebaseAnalytics.Param.CURRENCY, "eur")
+    bundle.putString(FirebaseAnalytics.Param.CURRENCY, "EUR")
     bundle.putDouble(FirebaseAnalytics.Param.VALUE, orderTotal
             ?: 0.0)
     bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping)

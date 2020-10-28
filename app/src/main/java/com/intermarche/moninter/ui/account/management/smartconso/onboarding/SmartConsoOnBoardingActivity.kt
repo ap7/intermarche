@@ -15,6 +15,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_SCROLL_
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_THEMES_SMART_CONSO
 import com.intermarche.moninter.databinding.SmartConsoOnBoardingActivityBinding
 import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.databinding.SmartConsoThemesLayoutBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity

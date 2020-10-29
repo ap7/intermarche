@@ -20,13 +20,18 @@ import io.reactivex.schedulers.Schedulers
 
 class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi, private val cacheSearch: Cache<ProductsSearchResponseJson>, private val cacheUsualProducts: Cache<Array<ProductJson>>, private val scoreLevelsRepository: ScoreLevelsRepository) : ProductSearchRepository {
     override fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>> {
-        return productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = productsIds)
+        return scoreLevelsRepository.getScoreLevels()
+                .onErrorReturn { emptyList() }
+                .flatMap {scoreLevels->
+                return@flatMap    productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = productsIds)
+                            .flatMapObservable {
+                                Observable.fromIterable(it.products)
+                            }.map {
+                                it.toProduct(scoreLevels)
+                            }.toList()
+                }
                 .subscribeOn(Schedulers.io())
-                .flatMapObservable {
-                    Observable.fromIterable(it.products)
-                }.map {
-                    it.toProduct()
-                }.toList()
+
 
 
     }

@@ -71,6 +71,7 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
     }
 
 
+    @SuppressLint("CheckResult")
     override fun sendSmartConsoPreferencesResponse(accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>): Single<SmartConsoPreferences> {
         return questionnaireDao.getAllAnswers(accountId, synced = false).flatMap { localAnsewers ->
             if (questionnaireAnsweredValue.isNotEmpty()) {
@@ -81,7 +82,6 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
             } else {
                 Single.just(localAnsewers.map { it.toJson() })
             }
-
         }.flatMap { list ->
             return@flatMap if (list.isEmpty()) Single.error(Throwable("EMPTY List"))
             else smartConsoPrefrencesApi.sendSmartConsoPreferences(accountId, SmartConsoPreferencesQuestionnaireAnsweredJson(questionnaireId, list))
@@ -93,9 +93,38 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
                     if (it is BadRequestException) exceptionReporter.reportError("error 400 smartconso questionnaire")
                     insetAnswersInDb(false, questionnaireAnsweredValue, accountId)
                 }
-                .doAfterSuccess {
-                    insetAnswersInDb(true, it.answers ?: emptyList(), accountId)
-                    dropUserCache()
+                .doAfterSuccess {remotePreferences ->
+                    insetAnswersInDb(true, remotePreferences.answers ?: emptyList(), accountId)
+                    val remoteQuestionnaireIds = remotePreferences.answers?.map { it.questionId }?: emptyList()
+                    if (remoteQuestionnaireIds.isEmpty()){
+                        dropUserDataBase(accountId)
+                    }else{
+                        Observable.fromIterable(questionnaireAnsweredValue)
+                                .filter {
+                                    it.questionId !in remoteQuestionnaireIds
+                                }
+                                .map {
+                                    it.toEntityDb(accountId ,synced = true)
+                                }
+                                .toList()
+                                .map {
+                                    it.toList().filterNotNull()
+                                }
+                                .flatMap {
+                                    questionnaireDao.deleteAnswers(*it.toTypedArray())
+
+                                }
+                                .subscribeOn(ItmSchedulers.io())
+                                .observeOn(ItmSchedulers.io())
+                                .subscribe({
+                                    Timber.d("extra ${it} event questionnaire deleted")
+                                           },{
+                                    Timber.e(it.toString())
+
+                                })
+
+                    }
+
                 }
 
 
@@ -118,19 +147,23 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
 
     override fun deletePreferences(accountId: String, questionnaireId: Int): Completable {
         return smartConsoPrefrencesApi.deletSmartConsoPreferences(accountId, questionnaireId).doOnComplete {
-            Single.fromCallable {
+            dropUserDataBase(accountId)
+
+        }
+    }
+
+    @SuppressLint("CheckResult")
+    private fun  dropUserDataBase(accountId: String){Single.fromCallable {
                 questionnaireDao.deleteAllAnswers(accountId)
             }.subscribeOn(Schedulers.io())
                     .observeOn(AndroidSchedulers.mainThread()).subscribe({
                                                                              Timber.d("deleted row $it")
                                                                              dropUserCache()
 
-                                                                         }, {
-                                                                             Timber.e(it.toString())
+                                                                     }, {
+                                                                         Timber.e(it.toString())
 
-                                                                         })
-
-        }
+                                                                     })
     }
 
     private fun dropUserCache (){

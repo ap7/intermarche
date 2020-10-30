@@ -108,6 +108,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
     fun bind(model: CellProductModel, isProductReplace: Boolean, isUserConnected: Boolean, onInnitDisplayedListener: ((view: View) -> Unit)? = null) {
+        val isProductAvailable = model.product.isAvailable
 
         model.product.getScoreInnit()?.let { productScoreInit ->
             scoreText.text = productScoreInit.formattedScore()
@@ -156,7 +157,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             descriptionTextView.wording = description
             conditioningTextView.wording = product.conditioning
             priceTextView.wording = price
-            if (pricePerUnit != null) {
+            if (pricePerUnit != null && isProductAvailable) {
                 volumePriceTextView.wording = pricePerUnit
             } else {
                 volumePriceTextView.go()
@@ -169,9 +170,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             } ?: volumeTextView.go()
             productOriginTextView.apply {
                 productOrigin?.let {
-                    wording = it.toOriginFormat(this.context)
-                    show()
-                } ?: go()
+                        wording = it.toOriginFormat(this.context)
+                        show()
+                    } ?: go()
             }
             pictogramView.apply {
                 model.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.let {
@@ -194,7 +195,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this@ProductCellLayout, model) }
 
             this@ProductCellLayout.quantity = quantity
-            val isProductAvailable = product.isAvailable
             setProductAvailable(this, isProductAvailable)
             imageView.apply {
                 product.imageUrl.let {

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart.view
 
 import android.app.Activity
+import android.app.AppComponentFactory
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -22,6 +23,7 @@ import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
+import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -52,7 +54,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     }
 
     @Inject
-    lateinit var viewModel: ProductListViewModel
+    lateinit var viewModelFactory:ProductListViewModelFamilyFactory
+    val viewModel by lazy {
+        viewModelFactory.supply()
+    }
 
     private val disposables = CompositeDisposable()
 
@@ -206,7 +211,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     }
 
     override fun onRetryRequested() {
-        viewModel.retrySearch()
+        viewModel.retry()
     }
 
     override fun onFilterDelete(filter: Query.Filter) {

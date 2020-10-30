@@ -10,7 +10,6 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -35,7 +34,7 @@ class NetworkProductSearchRepositoryTest {
         given(api.search(any(), any())).willReturn(Single.create<ProductsSearchResponseJson> { emitter -> emitter.onSuccess(data.json.response) })
         given(scoreLevelsRepository.getScoreLevels()).willReturn(Single.just(emptyList()))
         // Then
-        repository.searchProduct("1", data.domain.query)
+        repository.getProductByQuery("1", data.domain.query)
                 .test()
                 .assertValue(data.domain.productList)
                 .assertNoErrors()

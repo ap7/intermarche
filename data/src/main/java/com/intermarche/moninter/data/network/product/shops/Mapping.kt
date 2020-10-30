@@ -3,7 +3,7 @@ package com.intermarche.moninter.data.network.product.shops
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.search.ProductSearchFilterJson
 import com.intermarche.moninter.data.network.product.search.toFilterType
-import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.hasBenefit
@@ -27,32 +27,24 @@ fun ShopLightJson.toHomeShop() = HomeShop(shopId = shopId,
                                           description = if (description.isNullOrBlank()) null else description,
                                           images = ShopImages(imageUrls?.shopMain, imageUrls?.shopHeader))
 
-fun ShopJson.toShop(imageUrl: String?, isCurrentBenefitEnabled: Boolean = false, isGoodDealEnabled: Boolean = false, scoreLevels: List<ScoreLevel>) = Shop(shopId = shopId,
-                                                                                                                                                           title = title,
-                                                                                                                                                           imageUrl = imageUrl,
-                                                                                                                                                           categories = categories.map { it.toCategory() },
-                                                                                                                                                           defaultCategoryProducts = defaultCategoryProducts.toShopProducts(isCurrentBenefitEnabled = isCurrentBenefitEnabled, isGoodDealEnabled = isGoodDealEnabled, scoreLevels = scoreLevels),
-                                                                                                                                                           images = ShopImg(imageUrls?.shopMain, imageUrls?.shopHeader))
+fun ShopJson.toShop(imageUrl: String?, scoreLevels: List<ScoreLevel>) = Shop(shopId = shopId,
+                                                                             title = title,
+                                                                             imageUrl = imageUrl,
+                                                                             categories = categories.map { it.toCategory() },
+                                                                             defaultCategoryProducts = defaultCategoryProducts.toProducts(withFilter = true,scoreLevels = scoreLevels),
+                                                                             images = ShopImg(imageUrls?.shopMain, imageUrls?.shopHeader))
 
 
 fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title, productsCount = productsCount)
 
-fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int = 0, currentPage: Int = 0, withFilter: Boolean = false, isCurrentBenefitEnabled: Boolean = false, isGoodDealEnabled: Boolean = false, scoreLevels: List<ScoreLevel> = emptyList()) =
+fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int = 0, currentPage: Int = 0, withFilter: Boolean = false, scoreLevels: List<ScoreLevel> = emptyList()) =
         ProductList(totalCount = metadata?.totalProductCount ?: newTotalCountProduct,
                     lastPageIndex = metadata?.currentPage ?: currentPage,
                     totalPageCount = metadata?.totalPages ?: 1,
-                    products = products?.toShopProducts(withFilter, isCurrentBenefitEnabled, isGoodDealEnabled = isGoodDealEnabled, scoreLevels = scoreLevels)
+                    products = products?.toProducts(withFilter, scoreLevels = scoreLevels)
                             ?: emptyList(),
                     filters = filters?.map { it.toFilter() } ?: emptyList())
 
-private fun List<ProductJson>.toShopProducts(withFilter: Boolean = true, isCurrentBenefitEnabled: Boolean, isGoodDealEnabled: Boolean, scoreLevels: List<ScoreLevel>): List<Product> {
-    return if (withFilter) {
-        asSequence()
-                .map { it.toProduct(scoreLevels) }
-                .filterNot { !it.isAvailable && it.hasBenefit }.toList()
-    } else asSequence()
-            .map { it.toProduct(scoreLevels) }.toList()
-}
 
 
 private fun ProductSearchFilterJson.toFilter() = Query.Filter(id = id,

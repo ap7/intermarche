@@ -18,6 +18,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.shared.views.product.filter.Data
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -65,13 +66,13 @@ class ProductListViewModelTest {
         given(shoppingCart.getItems()).willReturn(emptyList())
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock(), exceptionReporter,tagContext = mock(), adsFactory = adsFactory)
+        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, mock(), exceptionReporter,tagContext = mock(), adsFactory = adsFactory,modeFilter = CATEGORY)
     }
 
     @Test
     fun should_trigger_product_list() {
         // Given
-        given(repository.searchProduct(any(), any(), any())).willReturn(Single.just(monoProductList))
+        given(repository.getProductByQuery(any(), any(), any())).willReturn(Single.just(monoProductList))
 
         // When
         val observer = viewModel.productList.test()
@@ -88,7 +89,7 @@ class ProductListViewModelTest {
     @Test
     fun should_trigger_error() {
         // Given
-        given(repository.searchProduct(any(), any(), any())).willReturn(Single.error(Exception()))
+        given(repository.getProductByQuery(any(), any(), any())).willReturn(Single.error(Exception()))
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(category)
@@ -103,7 +104,7 @@ class ProductListViewModelTest {
     @Test
     fun should_not_observe_error_on_searchProductObservable_but_on_error_relay_when_inconsistent_result() {
         // Given
-        given(repository.searchProduct(any(), any(), any())).willReturn(Single.just(ProductList(totalCount = 1, filters = emptyList(), totalPageCount = 1, lastPageIndex = 2, products = listOf(product))))
+        given(repository.getProductByQuery(any(), any(), any())).willReturn(Single.just(ProductList(totalCount = 1, filters = emptyList(), totalPageCount = 1, lastPageIndex = 2, products = listOf(product))))
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(category)
@@ -120,7 +121,7 @@ class ProductListViewModelTest {
     fun should_retry() {
         // Given
         var triggerError = true
-        given(repository.searchProduct(any(), any(), any()))
+        given(repository.getProductByQuery(any(), any(), any()))
                 .willReturn(Single.fromObservable(Observable.fromCallable<ProductList> {
                     when (triggerError) {
                         true -> {
@@ -135,7 +136,7 @@ class ProductListViewModelTest {
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(category)
-        viewModel.retrySearch()
+        viewModel.retry()
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -149,7 +150,7 @@ class ProductListViewModelTest {
     @Test
     fun should_sort() {
         // Given
-        given(repository.searchProduct(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(repository.getProductByQuery(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(category)
@@ -163,7 +164,7 @@ class ProductListViewModelTest {
     @Test
     fun should_filter() {
         // Given
-        given(repository.searchProduct(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(repository.getProductByQuery(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(category)
@@ -191,9 +192,9 @@ class ProductListViewModelTest {
         val product1 = product
         val product2 = product.copy(idProduit = "anotherOne")
         val product3 = product.copy(idProduit = "yetAnotherOne")
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 1 }, any())).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 3 }, any())).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 }, any())).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 3 }, any())).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
 
         val observer = viewModel.productList.test()
         viewModel.setCategory(category)
@@ -219,9 +220,9 @@ class ProductListViewModelTest {
         val product2 = product.copy(idProduit = "anotherOne")
         val filteredProduct1 = product.copy(idProduit = "filteredOne")
 
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
 
         val observer = viewModel.productList.test()
         viewModel.setCategory(category)
@@ -247,9 +248,9 @@ class ProductListViewModelTest {
         val product2 = product.copy(idProduit = "anotherOne")
         val filteredProduct1 = product.copy(idProduit = "filteredOne")
 
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
 
         val observer1 = viewModel.productList.test()
         viewModel.setCategory(category)
@@ -278,8 +279,8 @@ class ProductListViewModelTest {
         val product1 = product
         val product2 = product.copy(idProduit = "anotherOne")
 
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
         val observer1 = viewModel.productList.test()
 
         // When
@@ -298,7 +299,7 @@ class ProductListViewModelTest {
         observer2.assertValueCount(1)
                 .assertValueAt(0) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
 
-        verify(repository, times(2)).searchProduct(any(), any(), any())
+        verify(repository, times(2)).getProductByQuery(any(), any(), any())
     }
 
     @Test
@@ -307,12 +308,12 @@ class ProductListViewModelTest {
         val product1 = product
         val product2 = product.copy(idProduit = "anotherOne")
 
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any()))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any()))
                 .willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
-        given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any()))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any()))
                 .willReturn(Single.error<ProductList>(NetworkUnavailableException("For testing")))
                 .willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
-        given(repository.searchProduct(any(), argThat { it.pageIndex > 2 }, any()))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex > 2 }, any()))
                 .willThrow(IllegalStateException("Should never ask for page > 2 in this test"))
         val observer = viewModel.productList.test(false)
 
@@ -330,7 +331,7 @@ class ProductListViewModelTest {
                 .assertValueAt(4) { it.loading }
                 .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
 
-        verify(repository, times(3)).searchProduct(any(), any(), any())
+        verify(repository, times(3)).getProductByQuery(any(), any(), any())
     }
 
     @Test
@@ -344,7 +345,7 @@ class ProductListViewModelTest {
         val uiFiltersWithOneFiltersSelected = uiFiltersAvailable.clone().apply {
             forEach { it.filters.forEach { if (it.name == filterData.ui.filter11.name) it.isSelected = true } }
         }
-        given(repository.searchProduct(any(), any(), any())).will {
+        given(repository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
                                               lastPageIndex = 1,

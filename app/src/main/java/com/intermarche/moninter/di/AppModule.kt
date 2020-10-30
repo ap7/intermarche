@@ -93,7 +93,6 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsIntera
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
-import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -164,12 +163,12 @@ import com.intermarche.moninter.ui.product.InnitExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingViewModelFactory
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
-import com.intermarche.moninter.ui.product.families.ProductListViewModel
+import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
-import com.intermarche.moninter.ui.search.SearchViewModel
+import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
@@ -178,6 +177,7 @@ import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
+import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
 import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
@@ -305,7 +305,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSearchViewModel(networkInfoStream: NetworkInfoStream,
+    fun provideSearchViewModelFactory(networkInfoStream: NetworkInfoStream,
                                productSearchRepository: ProductSearchRepository,
                                shoppingCart: ShoppingCart,
                                storesManager: UserStoresManager,
@@ -314,8 +314,8 @@ class AppModule(private val application: Application) {
                                exceptionReporter: ExceptionReporter,
                                userSession: UserSession,
                                tagContext: TagContext,
-                               homeGalleriesInteractor: GetHomeGalleriesInteractor): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, getHomeGalleriesInteractor = homeGalleriesInteractor)
+                               homeGalleriesInteractor: GetHomeGalleriesInteractor): SearchViewModelFactory {
+        return SearchViewModelFactory(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, getHomeGalleriesInteractor = homeGalleriesInteractor)
     }
 
     @Provides
@@ -423,16 +423,16 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideFamilyProductListViewModel(productSearchRepository: ProductSearchRepository,
-                                          shoppingCart: ShoppingCart,
-                                          locale: Locale,
-                                          storesManager: UserStoresManager,
-                                          resources: AndroidResources,
-                                          exceptionReporter: ExceptionReporter,
-                                          userSession: UserSession,
-                                          tagContext: TagContext,
-                                          adsFactory: AdsFactory): ProductListViewModel {
-        return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
+    fun provideProductListViewModelFamilyFactory(productSearchRepository: ProductSearchRepository,
+                                                 shoppingCart: ShoppingCart,
+                                                 locale: Locale,
+                                                 storesManager: UserStoresManager,
+                                                 resources: AndroidResources,
+                                                 exceptionReporter: ExceptionReporter,
+                                                 userSession: UserSession,
+                                                 tagContext: TagContext,
+                                                 adsFactory: AdsFactory): ProductListViewModelFamilyFactory {
+        return ProductListViewModelFamilyFactory(productSearchRepository=productSearchRepository, shoppingCart=shoppingCart, locale=locale,storesManager= storesManager, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
     }
 
     @Singleton
@@ -645,15 +645,17 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideShopProductListViewModel(productsByCategoryUseCase: GetProductsByCategoryUseCase,
-                                        shoppingCart: ShoppingCart,
-                                        locale: Locale,
-                                        resources: AndroidResources,
-                                        exceptionReporter: ExceptionReporter,
-                                        userSession: UserSession,
-                                        tagContext: TagContext,
-                                        adsFactory: AdsFactory): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
-        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
+    @Singleton
+    fun provideProductListViewModelShopFactory(shopRepository: ShopRepository,
+                                               shoppingCart: ShoppingCart,
+                                               locale: Locale,
+                                               resources: AndroidResources,
+                                               exceptionReporter: ExceptionReporter,
+                                               userSession: UserSession,
+                                               tagContext: TagContext,
+                                               storesManager: UserStoresManager,
+                                               adsFactory: AdsFactory): ProductListViewModelShopFactory {
+        return ProductListViewModelShopFactory(shopRepository, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory,storesManager =storesManager )
     }
 
     @Provides

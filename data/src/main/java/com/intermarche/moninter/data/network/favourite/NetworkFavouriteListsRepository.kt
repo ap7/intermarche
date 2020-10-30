@@ -52,7 +52,7 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
                             .flatMap {
                                 favouriteListsApi.getShoppingListDetails(rcId = rcId, listId = listId, pdvId = it.id, body = query.toJson(true))
                             }.map { category ->
-                                category.toProductList(withFilter = false, isCurrentBenefitEnabled = FeatureFlippingConfig.isEnCeMomentEnabled(), isGoodDealEnabled = FeatureFlippingConfig.isBonPlanEnabled(), scoreLevels = scoreLevels).products
+                                category.toProductList(withFilter = false, scoreLevels = scoreLevels).products
                             }
                 }
 

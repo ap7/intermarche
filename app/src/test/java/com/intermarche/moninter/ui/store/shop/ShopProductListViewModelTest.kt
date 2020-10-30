@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store.shop
 
+import android.content.SharedPreferences
 import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
@@ -8,14 +9,22 @@ import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
-import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.Shop.ShopImg
+import com.intermarche.moninter.domain.store.shop.ShopRepository
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.shared.views.product.filter.Data
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -36,14 +45,15 @@ import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
-class ProductListViewModelTest {
+class ShopProductListViewModelTest {
 
     private val locale: Locale = Locale.FRANCE
     private val shoppingCart: ShoppingCart = mock()
-    private val productsByCategoryUseCase: GetProductsByCategoryUseCase = mock()
-    private lateinit var viewModel: ProductListViewModel
+    private val shopRepository: ShopRepository = mock()
+    private lateinit var viewModel: BaseViewModelProductList
     private lateinit var resources: AndroidResources
     private lateinit var adsFactory: AdsFactory
+    private lateinit var storesManager: UserStoresManager
 
     @Before
     fun before() {
@@ -51,13 +61,17 @@ class ProductListViewModelTest {
         resources = AndroidResources(RuntimeEnvironment.application)
         givenCart(emptyList())
         adsFactory = mock()
-        viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, mock(), mock(),userSession = mock(), adsFactory = adsFactory)
+        storesManager= mock()
+        val mockPref = mock<SharedPreferences>()
+        FeatureFlippingLocal.init(mockPref)
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
+        viewModel = BaseViewModelProductList(shopRepository, shoppingCart, locale, resources, mock(), mock(), adsFactory = adsFactory,storesManager = storesManager,tagContext = mock(),modeFilter = CATEGORY)
     }
 
     @Test
     fun should_trigger_product_list() {
         // Given
-        given(productsByCategoryUseCase.execute(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
 
         // When
@@ -74,7 +88,7 @@ class ProductListViewModelTest {
     @Test
     fun should_trigger_error() {
         // Given
-        given(productsByCategoryUseCase.execute(any())).willReturn(Single.error(Exception()))
+        given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(Single.error(Exception()))
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(shop, "12")
@@ -90,7 +104,7 @@ class ProductListViewModelTest {
     fun should_retry() {
         // Given
         var triggerError = true
-        given(productsByCategoryUseCase.execute(any()))
+        given(shopRepository.getProductByQuery(any(), any(), any()))
                 .willReturn(Single.fromObservable(Observable.fromCallable<ProductList> {
                     when (triggerError) {
                         true -> {
@@ -119,7 +133,7 @@ class ProductListViewModelTest {
     @Test
     fun should_sort() {
         // Given
-        given(productsByCategoryUseCase.execute(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
         // When
@@ -137,7 +151,7 @@ class ProductListViewModelTest {
     @Test
     fun should_filter() {
         // Given
-        given(productsByCategoryUseCase.execute(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
 
@@ -157,7 +171,7 @@ class ProductListViewModelTest {
     @Test
     fun should_add_or_update_shopping_cart_item() {
         // Given
-        given(productsByCategoryUseCase.execute(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
 
@@ -175,9 +189,9 @@ class ProductListViewModelTest {
         val product1 = product
         val product2 = product.copy(idProduit = "anotherOne")
         val product3 = product.copy(idProduit = "yetAnotherOne")
-        given(productsByCategoryUseCase.execute(argThat { it.pageIndex == 1 })).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
-        given(productsByCategoryUseCase.execute(argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
-        given(productsByCategoryUseCase.execute(argThat { it.pageIndex == 3 })).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
+        given(shopRepository.getProductByQuery(any<String>(), argThat { it.pageIndex == 1 }, any())).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
+        given(shopRepository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
+        given(shopRepository.getProductByQuery(any(),argThat { it.pageIndex == 3 }, any())).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
         // When
@@ -206,7 +220,7 @@ class ProductListViewModelTest {
         val uiFiltersWithOneFiltersSelected = uiFiltersAvailable.clone().apply {
             forEach { it.filters.forEach { if (it.name == filterData.ui.filter11.name) it.isSelected = true } }
         }
-        given(productsByCategoryUseCase.execute(any())).will {
+        given(shopRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
                                               lastPageIndex = 1,
@@ -253,3 +267,18 @@ private val product = com.intermarche.moninter.ui.product.Data().domain.product
 
 private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList())
 
+val store = Store(
+        id = "storeId",
+        tradeNameLabel = "tradeNameLabel",
+        modelLabel = "modelLabel",
+        contact = null,
+        address = Address(address = "address",
+                          latLon = LatLon(0.0, 0.0),
+                          townLabel = "townLabel",
+                          postCode = "12345"),
+        services = emptyList(),
+        eCommerceServices = emptyList(),
+        openingDays = emptyList(),
+        distance = null,
+        exceptionalDates = emptyList()
+)

@@ -49,6 +49,7 @@ import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Lis
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.SearchViewModel
+import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.product.ButterFlyModel
@@ -107,8 +108,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Parcelize
     data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
 
-    @Inject
-    lateinit var viewModel: SearchViewModel
+    @Inject lateinit var viewModelFactory:SearchViewModelFactory
+
+    val viewModel by lazy {
+        viewModelFactory.supply()
+      }
 
     @Inject
     lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
@@ -307,7 +311,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeNetworkInfo()")
                            })
         if (!blockReload) {
-            disposables += viewModel.searchResults
+            disposables += viewModel.productList
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({ state ->
                                    snackbars.forEach { it.dismiss() }
@@ -381,7 +385,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     }
 
-    fun showBarCodeEmptyState(barCodeText: String) {
+    private fun showBarCodeEmptyState(barCodeText: String) {
         scan.go(true)
         search_last_layout.go(true)
         scan_divider.go(true)
@@ -563,7 +567,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onRetryRequested() {
-        viewModel.retrySearch()
+        viewModel.retry()
     }
 
     override fun onFilterDelete(filter: Query.Filter) {

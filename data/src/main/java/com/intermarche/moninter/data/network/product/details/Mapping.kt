@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.details
 
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.Additive
 import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
@@ -50,7 +51,7 @@ fun ProductDetailsJson.toDomain() =
                         packaging = categories?.usefulInfo?.packaging
                 ),
                 nutritionFacts = categories?.nutritionFacts?.toDomain(),
-                productHeterogeneous = productsHeterogeneous?.map { it.toProduct() } ?: emptyList(),
+                productHeterogeneous = productsHeterogeneous?.toProducts(scoreLevels = emptyList()) ?: emptyList(),
                 standardProductScoreInnit =   productScoreInnitDefaultJson.toDomain(featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()) ,
                 customProductScoreInnit = customProductScoreInnitJson.toDomain(featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled())
         )

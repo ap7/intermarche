@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.search
 import com.intermarche.moninter.data.network.cart.Catalogue.MKP
 import com.intermarche.moninter.data.network.cart.Catalogue.PDV
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
@@ -53,7 +54,7 @@ internal fun Query.Filter.toJson() = ProductSearchFilterJson(id, type.toJson(), 
 internal fun ProductsSearchResponseJson.toProductList(scoreLevelList: List<ScoreLevel> = emptyList()) = ProductList(metadata.totalProductCount,
                                                                       metadata.currentPage,
                                                                       metadata.totalPages,
-                                                                      products.map { it.toProduct(scoreLevelList) },
+                                                                      products.toProducts(scoreLevels = scoreLevelList),
                                                                       filters.map { it.toFilter() },
                                                                       metadata.resultsPerPage)
 

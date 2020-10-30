@@ -1,11 +1,12 @@
 package com.intermarche.moninter.ui.widget
 
 import android.annotation.SuppressLint
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
+import android.os.Bundle
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.BuildTypeActivity
 import com.intermarche.moninter.utils.networkInfo
 
@@ -17,38 +18,71 @@ import com.intermarche.moninter.utils.networkInfo
 @SuppressLint("Registered")
 abstract class NetworkBaseActivity : BuildTypeActivity() {
 
-    private var wasConnected = false
-    private var networkChangeReceiver: NetworkChangeReceiver? = null
-
-    /**
-     * The network broadcast receiver is a sticky receiver, so even if the connection is lost while the
-     * activity is in the background, it will receive the latest status when it is registered again,
-     * and it will continue to be notified.
-     */
-    override fun onStart() {
-        super.onStart()
-        wasConnected = networkInfo.isConnected
-        registerReceiver(networkChangeReceiver
-                                 ?: NetworkChangeReceiver {
-                                     val isConnected = networkInfo.isConnected
-                                     if (!wasConnected && isConnected) {
-                                         onNetworkResumed()
-                                     }
-                                     wasConnected = isConnected
-                                 }.also { networkChangeReceiver = it },
-                         IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION))
+    companion object {
+        //This flag is shared between all the activities, so we don't get the callback
+        //over all open activities.
+        private var activatedOnBackground = false
     }
 
-    override fun onStop() {
-        networkChangeReceiver?.let {
-            unregisterReceiver(it)
+    private val connectivityManager: ConnectivityManager by lazy {
+        getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+    }
+
+    //The first time the "networkCallback" is registered one of the availability methods gets called
+    //This flag checks the state at creation time and lets us handle the unnecessary calls.
+    private var wasConnected = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        wasConnected = networkInfo.isConnected
+
+        val builder = NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_CELLULAR).addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+        connectivityManager.registerNetworkCallback(builder.build(), networkCallback)
+
+    }
+
+    private val networkCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            super.onAvailable(network)
+            //the first time the callback is set it calls onAvailable if the network is available
+            //We don't need it if we already know it
+            if (wasConnected) {
+                return
+            }
+
+            val app = application as MonInterApplication
+
+            //checks that the activity (child activity name) is visible
+            if (app.isActivityVisible(this@NetworkBaseActivity::class.java.name)) {
+                activatedOnBackground = false
+                onNetworkResumed()
+            } else if (!app.isAppOnForeground()) {
+                activatedOnBackground = true
+            }
+
         }
-        super.onStop()
+
+
+        override fun onLost(network: Network) {
+            super.onLost(network)
+            activatedOnBackground = false
+            wasConnected = false
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        //The first activity that becomes visible is the only one that gets the callback
+        if (activatedOnBackground) {
+            activatedOnBackground = false
+            onNetworkResumed()
+        }
     }
 
     override fun onDestroy() {
+        connectivityManager.unregisterNetworkCallback(networkCallback)
         super.onDestroy()
-        networkChangeReceiver = null
     }
 
     /**
@@ -58,10 +92,4 @@ abstract class NetworkBaseActivity : BuildTypeActivity() {
      */
     abstract fun onNetworkResumed()
 
-}
-
-class NetworkChangeReceiver(private val connectedAction: () -> Unit) : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
-        connectedAction.invoke()
-    }
 }

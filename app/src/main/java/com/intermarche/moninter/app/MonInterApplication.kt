@@ -418,13 +418,17 @@ class MonInterApplication : BuildTypeApplication() {
         }
     }
 
-    fun isActivityOpen(activity: String): Boolean {
-        return lifecycleInterceptor.runningActivities.firstOrNull { it.javaClass.name == activity }?.let { true }
+    fun isAppOnForeground() : Boolean {
+        return lifecycleInterceptor.visibleActivities.size > 0
+    }
+
+    fun isActivityOpen(activityName: String): Boolean {
+        return lifecycleInterceptor.runningActivities.firstOrNull { it.javaClass.name == activityName }?.let { true }
                 ?: false
     }
 
-    fun isActivityVisible(activity: String): Boolean {
-        return lifecycleInterceptor.visibleActivities.firstOrNull { it.javaClass.name == activity }?.let { true }
+    fun isActivityVisible(activityName: String): Boolean {
+        return lifecycleInterceptor.visibleActivities.firstOrNull { it.javaClass.name == activityName }?.let { true }
                 ?: false
     }
 
@@ -440,6 +444,8 @@ private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
 
     private var isAdjustCyclesEnabled = false
     var runningActivities = mutableListOf<Activity>()
+
+    //More then one only in case one activity is transparent
     var visibleActivities = mutableListOf<Activity>()
 
     fun addAdjustCycles() {

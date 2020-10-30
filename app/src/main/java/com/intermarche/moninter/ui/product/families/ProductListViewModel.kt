@@ -1,14 +1,11 @@
 package com.intermarche.moninter.ui.product.families
 
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
-import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -47,6 +44,6 @@ class ProductListViewModelFamilyFactory(private val productSearchRepository: Pro
                                         private val storesManager: UserStoresManager,
                                         val adsFactory: AdsFactory): ProductListViewModelFactory(){
    override fun supply(): BaseViewModelProductList {
-       return BaseViewModelProductList(productSearchRepository,shoppingCart,locale,resources,exceptionReporter,userSession,tagContext,storesManager,adsFactory,modeFilter = CATEGORY)
+        return BaseViewModelProductList(productSearchRepository,shoppingCart,locale,resources,exceptionReporter,userSession,tagContext,storesManager,adsFactory,modeFilter = CATEGORY)
     }
 }

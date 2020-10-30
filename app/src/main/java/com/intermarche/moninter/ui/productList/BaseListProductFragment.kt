@@ -15,6 +15,7 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseFragment
@@ -157,11 +158,13 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
     /* ***************** */
 
     private fun onSuccess(productListResult: ProductListResult) {
+        tagManager.sendFilterTypesUsage(productListResult.filters.toSelectedFilters().toSet())
         productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
                                        filterCount = productListResult.filters.size,
                                        selectedFilters = productListResult.filters.toSelectedFilters(),
                                        items = productListResult.products)
     }
+
 
     private fun onLoading() {
         productListViewManager.onLoading()
@@ -244,6 +247,8 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
     /* ***************** */
 
     fun applyFilters(filters: List<UiFilterGroup>) {
+        sendScreenTag()
+        productListViewManager.onLoading()
         viewModel.setFilters(filters)
     }
 
@@ -252,6 +257,8 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
     /* ***************** */
 
     fun applySort(sort: Sort) {
+        tagContext.updatePageSort(sort)
+        productListViewManager.onLoading()
         productListViewManager.shouldResetRecyclerPosition.set(true)
         viewModel.setSort(sort)
     }

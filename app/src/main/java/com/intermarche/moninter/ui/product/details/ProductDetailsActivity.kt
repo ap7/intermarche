@@ -343,7 +343,6 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         alertDialogBuilder.setNegativeButton(getString(R.string.close_dialog)) { dialog, which ->
             dialog.dismiss()
         }
-        dialogView.message.wording = getString(R.string.marketplace_state_guide).toHtmlSpanned()
         alertDialogBuilder.setCancelable(true)
         alertDialogBuilder.show()
     }

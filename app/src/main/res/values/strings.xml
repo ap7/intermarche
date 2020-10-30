@@ -1552,31 +1552,17 @@
     <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
     <string name="market_place_delivery">Livraison à partir %s</string>
     <string name="marketplace_state"><![CDATA[État du produit : <b>%s</b>]]></string>
-    <string name="marketplace_state_guide">
-       <![CDATA[
- <font face="Open Sans"><big><b>NEUF</b></big><br/><br/>
- <big><b>RECONDITIONNÉ</b></big><br/>
-<b>Article</b> : article pouvant avoir déjà été utilisé, et réparé selon les standards du fabriquant.<br/>
-<b>Si accessoires fournis :</b> en parfait état de marche.<br/>
+    <string name="marketplace_state_new_title">NEUF</string>
+    <string name="marketplace_state_new_description">Désigne les produits sortie d\’usine.</string>
+    <string name="marketplace_state_refurbished_like_new_title">Reconditionné - Comme neuf</string>
+    <string name="marketplace_state_refurbished_like_new_description">Désigne les produits qui ne présentent aucune trace d’utilisation. C\’est l\’équivalent du grade A+ ou « Shiny ».</string>
+    <string name="marketplace_state_refurbished_very_good_title">Reconditionné - Très bon état</string>
+    <string name="marketplace_state_refurbished_very_good_description">Désigne les produits qui présentent des traces d\’utilisation minime. Il n\’y a aucune trace d’utilisation sur la face avant ou l\’écran. La face arrière ainsi que les tranches peuvent comporter des micros-rayures superficielles. C’est l\’équivalent du grade A ou « Or »</string>
+    <string name="marketplace_state_refurbished_good_title">Reconditionné - Bon état</string>
+    <string name="marketplace_state_refurbished_good_description">Désigne les produits qui comportent de légères rayures sur les faces avant et arrière. C\’est l\’équivalent du grade B ou « Argent ».</string>
+    <string name="marketplace_state_refurbished_fair_title">Reconditionné - Etat Correct</string>
+    <string name="marketplace_state_refurbished_fair_description">Désigne les produits qui présentent des marques d\’usures évidentes dont de légers éclats de peintures, des rayures visibles. C’est l\’équivalent du grade C ou « Bronze/Stallone ».</string>
 
-<br/><big><b>OCCASION – COMME NEUF</b></big><br/>
-<b>Article :</b> état optimal.<br/>
-<b>Si accessoires fournis :</b> éléments en parfait état.<br/>
-
- <br/><big> <b>OCCASION – TRÈS BON ETAT</b></big>  <br/>
-<b>Article :</b> a déjà été utilisé et reste parfaitement fonctionnel.<br/>
-<b>Si accessoires fournis :</b> éléments pouvant présenter quelques légers défauts esthétiques mais restant fonctionnels.<br/>
-
- <br/> <big><b>OCCASION – BON ETAT</b></big>    <br/>
-<b>Article :</b> a déjà servi et peut présenter quelques rayures, mais étant parfaitement fonctionnel.<br/>
-<b>Si accessoires fournis :</b> éléments pouvant présenter quelques marques d’utilisation mais restant fonctionnels.<br/>
-
- <br/><big><b>OCCASION – ETAT CORRECT</b></big> <br/>
-<b>Article :</b> fonctionnel malgré des marques d’usures plus prononcées.<br/>
-<b>Si accessoires fournis :</b> éléments pouvant être utilisés malgré des défauts esthétiques marqués.<br/>
-</font>
-       ]]>
-    </string>
     <string name="states_popup_title">Guide des états</string>
     <string name="about_seller_title">À propos du vendeur partenaire</string>
     <string name="similar_offer_title_plural">%s offres disponibles</string>

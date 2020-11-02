@@ -2,7 +2,7 @@
   "features": [
     {
       "id": "queueit",
-      "name": "Queue It",
+      "name": "Queue ",
       "isEnabled": false
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "id": "app_rating_popup",
-      "name": "notation de l'app",
+      "name": "notation app",
       "isEnabled": true
     },
     {

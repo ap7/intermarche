@@ -5,6 +5,7 @@ import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.i_annotation.FeaturesData
 import com.squareup.kotlinpoet.BOOLEAN
 import com.squareup.kotlinpoet.FunSpec
+import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.STRING
 import com.squareup.kotlinpoet.TypeSpec
@@ -36,7 +37,6 @@ internal class ConfigBuilder(private val featureFlippingDebugFile: File, private
         val ffModelDebug = Gson().fromJson(featureFlippingJsonDebug, FeaturesData::class.java)
         val ffModelRelease = Gson().fromJson(featureFlippingJsonRelease, FeaturesData::class.java)
 
-
         return TypeSpec.objectBuilder(fileName)
                 .addProperty(PropertySpec.builder("isDebug", BOOLEAN)
                                      .mutable(true)
@@ -48,30 +48,27 @@ internal class ConfigBuilder(private val featureFlippingDebugFile: File, private
 
                 .addType(TypeSpec.objectBuilder("Debug")
                                  .addFunctions(ffModelDebug.features)
-                                 .addFunction(FunSpec.builder("getFeatureFlippingPair")
-                                                      .addStatement("return " +
-                                                                            "\"${featureFlippingDebugFile.getBaseName()}\" " +
-                                                                            "to" +
-                                                                            " \"${featureFlippingJsonDebug.formatLineBreak()}\"")
+                                 .addProperty(PropertySpec.builder("defaultValues",List::class.parameterizedBy(Feature::class))
+                                                      .mutable(false)
+                                                      .initializer("%L","listOf<Feature>(\n${ffModelDebug.toFormattedString()})")
                                                       .build())
                                  .build())
                 .addType(TypeSpec.objectBuilder("Release")
                                  .addFunctions(ffModelRelease.features)
-                                 .addFunction(FunSpec.builder("getFeatureFlippingPair")
-                                                      .addStatement("return " +
-                                                                            "\"${featureFlippingReleaseFile.getBaseName()}\" " +
-                                                                            "to" +
-                                                                            " \"${featureFlippingJsonRelease.formatLineBreak()}\"")
+                                 .addProperty(PropertySpec.builder("defaultValues",List::class.parameterizedBy(Feature::class))
+                                                      .mutable(false)
+                                                      .initializer("%L","listOf<Feature>(\n${ffModelRelease.toFormattedString()})")
                                                       .build())
                                  .build())
 
-                .addFunction(FunSpec.builder("getFeatureFlippingPair")
-                                     .addStatement("return if(isDebug) Debug.getFeatureFlippingPair() else Release.getFeatureFlippingPair()")
-                                     .build())
-
                 .build()
     }
+    private fun FeaturesData.toFormattedString():String=this.features.joinToString(separator = ",\n") { it.toFormattedString() }
 
+
+    private fun Feature.toFormattedString():String{
+        return "Feature(id=\"${this.id}\",\n name=\"${this.name}\" ,\n isEnabled=${this.isEnabled})"
+    }
     private fun TypeSpec.Builder.addFunctions(features: List<Feature>): TypeSpec.Builder = apply {
 
         features.forEach {

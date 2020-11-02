@@ -14,7 +14,6 @@ object FeatureFlippingLocal : FeatureFlipping {
 
     private lateinit var sharedPreferences: SharedPreferences
     var appFeatures: List<Feature> = emptyList()
-    var defaultFeatures: List<Feature> = emptyList()
     var isTesting: Boolean = false
 
     fun init(sharedPreferences: SharedPreferences) {
@@ -35,13 +34,7 @@ object FeatureFlippingLocal : FeatureFlipping {
 
 
     private fun getDefaultFeatureValue(featureId: String): Boolean? {
-        if (defaultFeatures.isEmpty()) {
-            val map = if (BuildConfig.DEBUG) DEBUG_DEFAULT_VALUES else RELEASE_DEFAULT_VALUES
-            map[FEATURE_FLIPPING_REMOTE_KEY]?.let {
-                val defaultAppFeatures = Gson().fromJson(it, FeaturesData::class.java)
-                defaultFeatures = defaultAppFeatures.features
-            }
-        }
+        val  defaultFeatures=if (BuildConfig.DEBUG) FeatureFlippingConfig.Debug.defaultValues else FeatureFlippingConfig.Release.defaultValues
         return defaultFeatures.firstOrNull { it.id == featureId }?.isEnabled
 
     }

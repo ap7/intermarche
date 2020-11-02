@@ -4,10 +4,12 @@ import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.widget.ImageViewCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.Observable.OnPropertyChangedCallback
@@ -270,6 +272,18 @@ fun setImageViewTintColorFromScore(view: ImageView, color: Int?) {
     color?.let { safeColor ->
         ImageViewCompat.setImageTintList(view, ColorStateList.valueOf(safeColor))
     }
+}
+
+@BindingAdapter ("colorIndicator")
+fun setColorIndicator(view: ImageView, color:Int?){
+    view.context?.let {context->
+        (ResourcesCompat.getDrawable(context.resources, R.drawable.innit_gauge_indicator, null) as? LayerDrawable)?.apply {
+            color?.let {   (this.findDrawableByLayerId(R.id.init_indicator_color) as? GradientDrawable)?.setColor(color)
+                view.setImageDrawable(this)}
+        }
+    }
+
+
 }
 
 fun ProductScoreInnit?.getScoreColor(): Int? {

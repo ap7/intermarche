@@ -63,9 +63,7 @@
         <attr name="eventName" format="string" />
     </declare-styleable>
 
-    <declare-styleable name="InnitGaugeView">
-        <attr name="score" format="float" />
-    </declare-styleable>
+
 
     <declare-styleable name="SeeMoreView">
         <attr name="text" format="string" />

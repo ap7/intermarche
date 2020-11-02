@@ -107,7 +107,7 @@ data class ProductOrigin(val raisedAt: String?,
                          val origin: String?) : Parcelable
 
 @Parcelize
-data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false,val avoidables:IntArray?=null , val productInnitQualifications :IntArray?) : Parcelable {
+data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false,val avoidables:IntArray?=null , val productInnitQualifications : List<ProductInnitQualification>?) : Parcelable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
@@ -136,6 +136,8 @@ data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreL
 fun ProductScoreInnit.isAvoidableScore(): Boolean {
     return (score < 0f)
 }
+@Parcelize
+data class ProductInnitQualification (val key: Int, val details:String?):Parcelable
 
 @Parcelize
 data class Additive(val name: String, val rating: INNIT_ADDITIVE_RATING) : Parcelable

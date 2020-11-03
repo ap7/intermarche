@@ -21,6 +21,7 @@ import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_ACTIVITY_RESULT_KEY
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_KEY
@@ -35,7 +36,7 @@ import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 import javax.inject.Inject
 
-class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartconso_preferences_questionnaire_activity), OnMilestoneDialogActionListener {
+class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layout.smartconso_preferences_questionnaire_activity), OnMilestoneDialogActionListener {
 
     companion object {
         const val SMART_CONSO_PREFERENCES_KEY = "smart_conso_preferences_key"
@@ -145,23 +146,20 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        if (FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled()) {
+      return  if (FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled()) {
             menuInflater.inflate(R.menu.smartconso_preferences_questionnaire, menu)
+          true
+        }else{
+            super.onCreateOptionsMenu(menu)
         }
-        return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.filter -> {
-                startActivityForResult(SmartConsoQuestionsFilterActivity.createIntent(this, viewModel.refreshFilters.value, viewModel.smartConsoPreferencesQuestionnaire), FILTERS_ACTIVITY_RESULT_KEY)
-            }
-            android.R.id.home -> {
-                onBackPressed()
-                return true
-            }
+        if (item.itemId == R.id.filter){
+            startActivityForResult(SmartConsoQuestionsFilterActivity.createIntent(this, viewModel.refreshFilters.value, viewModel.smartConsoPreferencesQuestionnaire), FILTERS_ACTIVITY_RESULT_KEY)
         }
         return super.onOptionsItemSelected(item)
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

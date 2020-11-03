@@ -60,6 +60,7 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companio
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.tos.TosActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.VerticalLayout
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
@@ -272,6 +273,16 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 showReviewDialog()
             }
         }
+    }
+
+    fun goToCookies(){
+        openCustomTab(Uri.parse(BuildConfig.PERSONAL_DATA_URL))
+
+    }
+
+    fun goToCGU(){
+        goTo(Intent(this, TosActivity::class.java))
+
     }
 
     private fun showReviewDialog() {

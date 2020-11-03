@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationLegacyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
+import com.intermarche.moninter.ui.tos.TosFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFragment
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.LoadedVouchersFragment
@@ -105,6 +106,7 @@ import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugDetailActivity
+import com.intermarche.moninter.ui.tos.TosActivity
 import com.intermarche.moninter.ui.widget.GaClickListener
 import dagger.Component
 import javax.inject.Singleton
@@ -235,5 +237,7 @@ interface AppComponent {
     fun inject(booleanRadioGroup: BooleanRadioGroup)
     fun inject(gaCheckbox: GaCheckbox)
     fun inject(preferencesNutritionInnitListingActivity: PreferencesNutritionInnitListingActivity)
+    fun inject(tosFragment: TosFragment)
+    fun inject (tosActivity: TosActivity)
 
 }

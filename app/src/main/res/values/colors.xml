@@ -118,7 +118,7 @@
     <color name="stroke_score_color">#D8D8D8</color>
     <color name="smart_conso_progression_start_color">#ffd000</color>
     <color name="smart_conso_progression_end_color">#ffb400</color>
-    <color name="smart_conso_accent_color">#16641d</color>
+    <color name="smart_conso_accent_color">#16641D</color>
     <color name="text_smart_conso_title">#343434</color>
     <color name="end_color_smart_conso">#16641d</color>
     <color name="start_color_smart_conso">#549539</color>

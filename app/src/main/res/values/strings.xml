@@ -71,7 +71,7 @@
     <string name="account_menu_general_sales_conditions">CGV</string>
     <string name="account_menu_personal_data">Données personnelles</string>
     <string name="account_menu_signout">Déconnexion</string>
-    <string name="account_menu_terms_of_service">Conditions d\'utilisation</string>
+    <string name="account_menu_terms_of_service">Conditions générales d\'utilisation</string>
     <string name="account_signout">Déconnexion</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
@@ -1799,7 +1799,7 @@
     <string name="smart_progession_text">%1s/%2s questions </string>
     <string name="smart_conso_recap_top_text">Parce que l’on ne fait pas tous les mêmes choix alimentaires.​\nParce que nos envies, nos valeurs et nos besoins ne sont pas ceux des autres. Et puis parce que savoir si ce que l’on consomme est bon pour nous ou pour la planète, c’est important.​\nAlors, on vous aide à choisir, un peu mieux, tous les jours, en fonction de vos préférences. Et cela, grâce à un score calculé en toute transparence, pour vous, par Innit, spécialiste indépendant de la nutrition.\n\n​Pour cela, Innit prend en compte votre profil, vos préférences alimentaires (allergies, régimes spéciaux, habitudes, etc), vos attentes… Il vous suffit donc de répondre à nos questions et de les modifier autant de fois que vous le souhaiterez.\n\n​A partir de vos réponses, le score alors personnalisé vous permet d’identifier, en un clin d’œil, les produits qui correspondent le mieux à vos attentes. ​</string>
     <string name="conset_smart_conso_text">J\'accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
-    <string name="conset_smart_conso_text_html"><![CDATA[J\'accepte que mes <b><font color="#16641D" >données de préférences alimentaires</b> soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.  ]]></string>
+    <string name="conset_smart_conso_text_html"><![CDATA[J\'accepte que <font color="#5B8D5E"> <a href="tos"> <b>  les Conditions générales d’utilisation</b></a></font> ainsi que la <font color="#5B8D5E"><b><a href="https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies">Politique données personnelles et cookies</a></b></font>]]></string>
     <string name="accept">J’accepte</string>
     <string name="decline">Je refuse</string>
     <string name="milestone_continue">Continuer</string>
@@ -1829,12 +1829,12 @@
     <string name="skip"><u>Passer</u></string>
     <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez d’autres questions sur le score Innit ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
     <string name="reset">Reinitialiser</string>
-    <string name="faq">Consulter notre FAQ</string>
+    <string name="faq">Consulter la FAQ</string>
     <string name="smart_conso_title_recap">Pourquoi personnaliser mon score?</string>
     <string name="customise_innit_score_empty">Personnalisez votre score !</string>
     <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
-    <string name="recap_smart_conso_cgu">Données personnelles</string>
-    <string name="recap_smart_conso_delet_preferences">Réinitialiser</string>
+    <string name="recap_smart_conso_cookies">Politique des données personnelles</string>
+    <string name="recap_smart_conso_delet_preferences">Réinitialiser mes réponses</string>
     <string name="consentements">Consentements</string>
     <string name="smart_conso_start_questionnaire">Commencer</string>
     <string name="smart_conso_continu_questionnaire">Continuer</string>
@@ -1842,6 +1842,7 @@
     <string name="smart_conso_review_dialog_message">Dites-nous tout ! Vous pouvez même nous joindre une capture d’écran à votre message.</string>
     <string name="smart_conso_review_dialog_title">Vous avez remarqué un problème ?</string>
     <string name="smart_conso_review_positive_button">Signaler un problème​</string>
+    <string name="smart_conso_cgu_more_menu">@string/account_menu_terms_of_service</string>
 
     <!-- Optins-->
     <!-- Account creation -->

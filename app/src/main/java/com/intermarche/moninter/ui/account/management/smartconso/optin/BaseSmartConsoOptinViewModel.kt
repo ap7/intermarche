@@ -80,18 +80,18 @@ abstract class BaseSmartConsoOptinViewModel(val accountService: AccountService, 
         compositeDisposable.clear()
         super.onCleared()
     }
-    fun goToCGU() {
-        redirectionLiveData.value = URL(url = Uri.parse(com.intermarche.moninter.BuildConfig.PERSONAL_DATA_URL))
-    }
+
 }
 
 sealed class SmartConsoRedirection {
-    class OPTIN : SmartConsoRedirection()
-    class ONBORDING : SmartConsoRedirection()
-    class QUESTIONNAIRE : SmartConsoRedirection()
-    class RECAP : SmartConsoRedirection()
-    class FAQ : SmartConsoRedirection()
+    object OPTIN : SmartConsoRedirection()
+    object ONBORDING : SmartConsoRedirection()
+    object QUESTIONNAIRE : SmartConsoRedirection()
+    object RECAP : SmartConsoRedirection()
+    object FAQ : SmartConsoRedirection()
+    object CGU :SmartConsoRedirection()
     data class URL(val url: Uri) : SmartConsoRedirection()
+
 }
 
 

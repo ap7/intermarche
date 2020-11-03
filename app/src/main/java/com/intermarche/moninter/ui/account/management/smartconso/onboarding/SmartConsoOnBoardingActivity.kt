@@ -18,6 +18,7 @@ import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.databinding.SmartConsoThemesLayoutBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoActivity
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.goTo
@@ -27,7 +28,7 @@ import kotlinx.android.synthetic.main.smart_conso_on_boarding_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
-class SmartConsoOnBoardingActivity : BaseActivity(R.layout.smart_conso_on_boarding_activity) {
+class SmartConsoOnBoardingActivity : BaseSmartConsoActivity(R.layout.smart_conso_on_boarding_activity) {
 
     private val binding by bind<SmartConsoOnBoardingActivityBinding>(R.id.smart_conso_onboarding)
 

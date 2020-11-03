@@ -229,7 +229,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
 
     fun onFaqClicked() {
-        redirectionLiveData.value = SmartConsoRedirection.FAQ()
+        redirectionLiveData.value = SmartConsoRedirection.FAQ
     }
 
 
@@ -237,12 +237,12 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
     private fun getRedirection(): SmartConsoRedirection {
         return if (!getOptin()) {
-            OPTIN()
+            OPTIN
         } else {
             if (!onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()) {
-                ONBORDING()
+                ONBORDING
             } else {
-                QUESTIONNAIRE()
+                QUESTIONNAIRE
             }
         }
     }

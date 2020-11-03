@@ -450,6 +450,9 @@
         <activity android:name=".ui.product.details.PreferencesNutritionInnitListingActivity"
             android:parentActivityName=".ui.product.details.ProductDetailsActivity"
             />
+        <activity android:name=".ui.tos.TosActivity"
+            android:screenOrientation="portrait"
+            android:label="@string/loyalty_tos_title" />
 
     </application>
 

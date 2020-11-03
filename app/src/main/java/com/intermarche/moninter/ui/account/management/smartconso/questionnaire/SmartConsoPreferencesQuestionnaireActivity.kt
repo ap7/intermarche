@@ -37,6 +37,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
+import kotlinx.android.synthetic.main.smartconso_milestone.*
 import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 import javax.inject.Inject
 
@@ -202,7 +203,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
 
     private fun openBeta(id: String, failListener: () -> Unit = {}) {
         lastUsabillaTokenOpened = id
-        forceLoadUsabilla(id, failListener)
+        forceLoadUsabilla(id, failListener, milestone_layout)
     }
     //endregion
 

@@ -4,6 +4,8 @@ import android.app.Activity
 import android.app.Dialog
 import android.content.*
 import android.content.pm.ActivityInfo
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -14,6 +16,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.view.Menu
+import android.view.View
 import android.view.ViewGroup.LayoutParams
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -520,10 +523,10 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         Usabilla.sendEvent(this, event)
     }
 
-    fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {}) {
+    fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {}, viewToScreenshot: View? = null) {
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
-            Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
+            Usabilla.loadFeedbackForm(formId, getScreenshotBitmapFromView(viewToScreenshot), null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     if (!isFinishing) {
                         usabillaFragment = formClient.fragment
@@ -539,6 +542,16 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 }
             })
         }
+    }
+
+    protected fun getScreenshotBitmapFromView(view: View?): Bitmap? {
+        view?.let {
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            view.draw(canvas)
+            return bitmap
+        }
+        return null
     }
 
     /**

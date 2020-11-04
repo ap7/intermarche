@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq

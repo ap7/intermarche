@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.*
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.SingleSource

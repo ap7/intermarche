@@ -13,7 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

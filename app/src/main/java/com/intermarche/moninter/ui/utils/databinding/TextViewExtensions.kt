@@ -23,7 +23,7 @@ import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.utils.PriceFormatter

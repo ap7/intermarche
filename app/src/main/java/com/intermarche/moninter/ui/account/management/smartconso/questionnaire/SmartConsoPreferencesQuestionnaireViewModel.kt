@@ -18,7 +18,7 @@ import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterOri
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.getPictoTheme
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
 import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesQuestionEntryViewModel

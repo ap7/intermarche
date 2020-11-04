@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.store.delivery
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagLinearLayout

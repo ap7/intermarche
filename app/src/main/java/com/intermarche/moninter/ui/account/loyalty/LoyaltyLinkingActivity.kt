@@ -15,7 +15,7 @@ import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.ACTIVATE_LOYALTY_CARD_TITLE
 import com.intermarche.moninter.ui.ASSOCIATE_LOYALTY_CARD_TITLE

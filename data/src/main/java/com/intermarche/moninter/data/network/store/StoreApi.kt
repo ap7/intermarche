@@ -2,7 +2,7 @@ package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.network.store.delivery.NextTimeSlotJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.Response

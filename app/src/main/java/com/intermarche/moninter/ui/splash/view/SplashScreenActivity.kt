@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.utils.databinding.wording

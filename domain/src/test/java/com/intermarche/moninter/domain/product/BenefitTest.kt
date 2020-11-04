@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.product
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.product.details.FlashSale
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
 import kotlinx.android.parcel.Parcelize
 import org.junit.Before

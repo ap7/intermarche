@@ -1,4 +1,4 @@
-package com.intermarche.moninter.feature_flipping
+package com.intermarche.moninter.featureflipping
 import kotlin.properties.Delegates
 
 object DidomiFeatureFlipping {

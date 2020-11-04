@@ -10,10 +10,9 @@ import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.STRING
 import com.squareup.kotlinpoet.TypeSpec
 import java.io.File
-import java.lang.IllegalStateException
 import java.util.Locale
 
-internal class ConfigBuilder(private val featureFlippingDebugFile: File, private val featureFlippingReleaseFile: File) {
+internal class ConfigBuilder(private val featureFlippingFile: File) {
 
     companion object {
         const val TEMPORARY_FEATURE_PREFIX = "tech"
@@ -22,53 +21,33 @@ internal class ConfigBuilder(private val featureFlippingDebugFile: File, private
     fun build(fileName: String): TypeSpec {
 
 
-        val featureFlippingJsonDebug = featureFlippingDebugFile.readText()
-        val featureFlippingJsonRelease = featureFlippingReleaseFile.readText()
+        val featureFlippingJson = featureFlippingFile.readText()
 
 
-        if (featureFlippingJsonDebug.isEmpty()){
+        if (featureFlippingJson.isEmpty()) {
             throw IllegalStateException("Resource debug file $fileName is empty")
         }
 
-        if (featureFlippingJsonRelease.isEmpty()){
-            throw IllegalStateException("Resource release file $fileName is empty")
-        }
 
-        val ffModelDebug = Gson().fromJson(featureFlippingJsonDebug, FeaturesData::class.java)
-        val ffModelRelease = Gson().fromJson(featureFlippingJsonRelease, FeaturesData::class.java)
+        val ffModel = Gson().fromJson(featureFlippingJson, FeaturesData::class.java)
 
         return TypeSpec.objectBuilder(fileName)
-                .addProperty(PropertySpec.builder("isDebug", BOOLEAN)
-                                     .mutable(true)
-                                     .initializer("false")
+                .addFunctions(ffModel.features)
+                .addProperty(PropertySpec.builder("defaultValues", List::class.parameterizedBy(Feature::class))
+                                     .mutable(false)
+                                     .initializer("%L", "listOf<Feature>(\n${ffModel.toFormattedString()})")
                                      .build())
-
-                .mergedFunctions(ffModelDebug.features, ffModelRelease.features)
-
-
-                .addType(TypeSpec.objectBuilder("Debug")
-                                 .addFunctions(ffModelDebug.features)
-                                 .addProperty(PropertySpec.builder("defaultValues",List::class.parameterizedBy(Feature::class))
-                                                      .mutable(false)
-                                                      .initializer("%L","listOf<Feature>(\n${ffModelDebug.toFormattedString()})")
-                                                      .build())
-                                 .build())
-                .addType(TypeSpec.objectBuilder("Release")
-                                 .addFunctions(ffModelRelease.features)
-                                 .addProperty(PropertySpec.builder("defaultValues",List::class.parameterizedBy(Feature::class))
-                                                      .mutable(false)
-                                                      .initializer("%L","listOf<Feature>(\n${ffModelRelease.toFormattedString()})")
-                                                      .build())
-                                 .build())
 
                 .build()
     }
-    private fun FeaturesData.toFormattedString():String=this.features.joinToString(separator = ",\n") { it.toFormattedString() }
+
+    private fun FeaturesData.toFormattedString(): String = this.features.joinToString(separator = ",\n") { it.toFormattedString() }
 
 
-    private fun Feature.toFormattedString():String{
+    private fun Feature.toFormattedString(): String {
         return "Feature(id=\"${this.id}\",\n name=\"${this.name}\" ,\n isEnabled=${this.isEnabled})"
     }
+
     private fun TypeSpec.Builder.addFunctions(features: List<Feature>): TypeSpec.Builder = apply {
 
         features.forEach {
@@ -90,68 +69,6 @@ internal class ConfigBuilder(private val featureFlippingDebugFile: File, private
         }
     }
 
-    private fun TypeSpec.Builder.mergedFunctions(featuresDebug: List<Feature>, featuresRelease: List<Feature>): TypeSpec.Builder = apply {
-
-        featuresRelease.forEach { release ->
-            var isCommonId = false
-
-            featuresDebug.forEach debug@{ debug ->
-                if (release.hasSameId(debug)) {
-                    addFeatureFunSpec(getFeatureFunName(release.id), true, true)
-                    isCommonId = true
-                    return@debug
-                }
-            }
-
-            if (!isCommonId) {
-                addFeatureFunSpec(getFeatureFunName(release.id), false, true)
-            }
-        }
-
-        mutableListOf<Feature>().apply {
-            featuresDebug.forEach debug@{ debug ->
-                var isCommonId = false
-                featuresRelease.forEach release@{ release ->
-                    if (debug.hasSameId(release)) {
-                        isCommonId = true
-                        return@release
-                    }
-                }
-                if (!isCommonId) {
-                    addFeatureFunSpec(getFeatureFunName(debug.id), true, false)
-                }
-            }
-        }
-    }
-
-    private fun TypeSpec.Builder.addFeatureFunSpec(functionName: String, forDebug: Boolean, forRelease: Boolean) {
-        val statementFeatureEnabled = if (forDebug && forRelease) {
-            "return if (isDebug) Debug.is${functionName}Enabled() else Release.is${functionName}Enabled()"
-        } else if (forDebug) {
-            "return Debug.is${functionName}Enabled()"
-        } else {
-            "return Release.is${functionName}Enabled()"
-        }
-        addFunction(FunSpec.builder("is${functionName}Enabled") // 2
-                            .returns(BOOLEAN) // 4
-                            .addStatement(statementFeatureEnabled) // 5
-                            .build())
-
-        val statementFeatureId = if (forDebug && forRelease) {
-            "return if (isDebug) Debug.get${functionName}Id() else Release.get${functionName}Id()"
-        } else if (forDebug) {
-            "return Debug.get${functionName}Id()"
-        } else {
-            "return Release.get${functionName}Id()"
-        }
-
-        addFunction(FunSpec.builder("get${functionName}Id") // 2
-                            .returns(STRING) // 4
-                            .addStatement(statementFeatureId) // 5
-                            .build())
-    }
-
-
     private fun getFeatureFunName(nameOrigin: String): String {
         var functionName = nameOrigin.toLowerCase(Locale.US).removePrefix(TEMPORARY_FEATURE_PREFIX + "_").replace("_", " ")
         functionName = functionName.replaceRange(0, 1, functionName[0].toUpperCase().toString())
@@ -169,25 +86,4 @@ internal class ConfigBuilder(private val featureFlippingDebugFile: File, private
         }
         return functionName
     }
-
-    private fun File.getBaseName(): String {
-        val index = name.lastIndexOf('.')
-        return if (index == -1) {
-            name
-        } else {
-            name.substring(0, index)
-        }
-    }
-
-
-    private fun String.formatLineBreak(): String {
-        try {
-            return replace("\"", "\\\"").replace("\n", "\" + \n\"")
-        } catch (e : Exception){
-            throw Exception("Could not format json file.")
-        }
-    }
-
-    private fun Feature.hasSameId(feature: Feature) = id == feature.id || id == "${TEMPORARY_FEATURE_PREFIX}_${feature.id}" || "${TEMPORARY_FEATURE_PREFIX}_${id}" == feature.id
-
 }

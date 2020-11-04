@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
 import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.utils.databinding.wording

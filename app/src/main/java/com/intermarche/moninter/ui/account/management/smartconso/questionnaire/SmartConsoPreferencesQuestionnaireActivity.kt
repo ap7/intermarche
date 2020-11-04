@@ -2,27 +2,23 @@ package com.intermarche.moninter.ui.account.management.smartconso.questionnaire
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.os.Bundle
 import android.os.Handler
 import android.util.DisplayMetrics
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.PagerSnapHelper
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireActivityBinding
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
 import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_ACTIVITY_RESULT_KEY
@@ -35,7 +31,6 @@ import com.intermarche.moninter.ui.utils.databinding.attachSnapHelperWithListene
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import kotlinx.android.synthetic.main.smartconso_milestone.*
 import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*

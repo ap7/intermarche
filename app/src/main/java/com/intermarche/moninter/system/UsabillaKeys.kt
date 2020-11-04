@@ -1,7 +1,7 @@
 package com.intermarche.moninter.system
 
 import android.content.Context
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.usabilla.sdk.ubform.Usabilla
 
 

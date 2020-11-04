@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.Observable

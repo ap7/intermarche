@@ -1,11 +1,9 @@
-package com.intermarche.moninter.feature_flipping
+package com.intermarche.moninter.featureflipping
 
 import android.content.SharedPreferences
-import com.google.gson.Gson
 import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.i_annotation.FeatureFlippingSource
-import com.intermarche.moninter.i_annotation.FeaturesData
-import com.intermarche.moninter.feature_flipping.BuildConfig
+import com.intermarche.moninter.featureflipping.BuildConfig
 
 
 @FeatureFlippingSource(source = "FeatureFlipping.json")
@@ -34,8 +32,7 @@ object FeatureFlippingLocal : FeatureFlipping {
 
 
     private fun getDefaultFeatureValue(featureId: String): Boolean? {
-        val  defaultFeatures=if (BuildConfig.DEBUG) FeatureFlippingConfig.Debug.defaultValues else FeatureFlippingConfig.Release.defaultValues
-        return defaultFeatures.firstOrNull { it.id == featureId }?.isEnabled
+        return FeatureFlippingConfig.defaultValues.firstOrNull { it.id == featureId }?.isEnabled
 
     }
 

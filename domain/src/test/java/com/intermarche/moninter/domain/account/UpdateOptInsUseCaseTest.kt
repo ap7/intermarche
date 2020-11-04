@@ -4,8 +4,8 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat

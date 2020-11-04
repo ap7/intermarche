@@ -48,10 +48,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
-import com.intermarche.moninter.feature_flipping.DidomiFeatureFlipping
-import com.intermarche.moninter.feature_flipping.FEATURE_FLIPPING_KEY
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.featureflipping.FEATURE_FLIPPING_KEY
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.SHARED_PREFS_HIGHLIGHT
 import com.intermarche.moninter.utils.TapTargetUtils
@@ -94,7 +94,6 @@ class MonInterApplication : BuildTypeApplication() {
 
     override fun onCreate() {
         super.onCreate()
-        FeatureFlippingConfig.isDebug = BuildConfig.DEBUG
         registerActivityLifecycleCallbacks(lifecycleInterceptor)
         initBatch()
         WordingServiceImp.init(injector)

@@ -7,7 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.getUnitsPerWeight
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getQuantity
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate

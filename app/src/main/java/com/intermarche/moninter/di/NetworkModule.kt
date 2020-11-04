@@ -49,9 +49,9 @@ import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
-import com.intermarche.moninter.feature_flipping.DEBUG_DEFAULT_VALUES
-import com.intermarche.moninter.feature_flipping.RELEASE_DEFAULT_VALUES
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.DEBUG_DEFAULT_VALUES
+import com.intermarche.moninter.featureflipping.RELEASE_DEFAULT_VALUES
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig

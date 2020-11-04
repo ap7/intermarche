@@ -21,7 +21,7 @@ import com.intermarche.moninter.domain.store.Store.ExceptionalDate.ExceptionalDa
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.domain.store.StoreNews
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime

@@ -8,7 +8,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIR
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIRE_50
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.domain.score.isAnswered
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_50_PERCENT_ID_SES_SURVEY
 import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import kotlin.math.roundToInt

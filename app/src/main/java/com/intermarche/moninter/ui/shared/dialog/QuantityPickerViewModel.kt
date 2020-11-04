@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
 import com.intermarche.moninter.domain.product.hasPicnicLotProducts
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.CompletableObserver
 
 open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, val userSession: UserSession, val tagContext: TagContext) : ViewModel() {

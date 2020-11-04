@@ -413,8 +413,6 @@
         <activity android:name=".system.ShortcutInterceptorActivity"/>
 
 
-		<meta-data android:name="com.contentsquare.android.clientmode" android:value="${snapShotContentSquare}"/>
-
         <activity android:name=".system.PaymentValidationActivity"
             android:launchMode="singleTask" />
         <activity android:name=".ui.tagdebug.TagDebugActivity"

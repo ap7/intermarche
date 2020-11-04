@@ -274,8 +274,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     fun goToCGU(){
-        goTo(Intent(this, TosActivity::class.java))
-
+        openCustomTab(BuildConfig.LEGAL_MENTIONS_URL)
     }
 
     private fun showReviewDialog() {

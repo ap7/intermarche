@@ -47,7 +47,7 @@ class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLev
                                         }
                                         .map {
                                             if (customScore && it.isAvoidableLevel()) {
-                                                ScoreInnitExplanationLevelAvoidViewHolder(color = Color.parseColor(it.color))
+                                                ScoreInnitExplanationLevelAvoidViewHolder(color = Color.parseColor(it.color),label = it.labelHeader?:"")
                                             } else {
                                                 ScoreInnitExplanationLevelViewModel(it.min.toString(), it.max.toString(), color = Color.parseColor(it.color), label = it.labelHeader
                                                         ?: "")
@@ -103,7 +103,7 @@ class NutritionInnitExplanationViewModel(private val scoreLevelsRepository: Scor
 class ScoreInnitExplanationLevelViewModel(val min: String, val max: String, val label: String, val color: Int, override val layout: Int = R.layout.score_level_explanation_item,
                                           override val variable: Int = BR.model) : AutobindedViewModel
 
-class ScoreInnitExplanationLevelAvoidViewHolder(val color: Int, override val layout: Int = R.layout.score_level_explanation_avoid_item,
+class ScoreInnitExplanationLevelAvoidViewHolder(val color: Int, val label: String, override val layout: Int = R.layout.score_level_explanation_avoid_item,
                                           override val variable: Int = BR.model) : AutobindedViewModel
 
 class NutritionInnitExplanationLevelViewModel(val color: Int, val label: String, val description: String, override val layout: Int = R.layout.nutrition_level_explanation_item,

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -7,10 +9,7 @@
             type="com.intermarche.moninter.ui.product.ScoreInnitExplanationLevelViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="@dimen/value_16dp">
 
@@ -67,7 +66,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_16dp"
-            android:fontFamily="@font/opensans"
+            android:fontFamily="@font/opensans_bold"
             android:text="@string/to"
             android:textColor="@color/black"
             android:textSize="14sp"
@@ -75,65 +74,67 @@
             app:layout_constraintStart_toEndOf="@id/min"
             app:layout_constraintTop_toTopOf="@id/min" />
 
-		<androidx.constraintlayout.widget.ConstraintLayout
-			android:id="@+id/max"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/value_4dp"
-			android:layout_marginStart="@dimen/value_16dp"
-			android:background="@drawable/score_init_product_item_background"
-			android:orientation="vertical"
-			android:paddingEnd="@dimen/value_8dp"
-			app:layout_constraintStart_toEndOf="@+id/to"
-			app:layout_constraintTop_toTopOf="parent">
-
-			<ImageView
-				android:id="@+id/image_circle_2"
-				setImageViewTintColorFromScore="@{model.color}"
-				android:layout_width="@dimen/value_24dp"
-				android:layout_height="@dimen/value_24dp"
-				android:src="@drawable/bg_score_innit"
-				app:layout_constraintBottom_toBottomOf="parent"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintTop_toTopOf="parent"
-				tools:tint="@color/green_dark_innit" />
-
-			<TextView
-				android:layout_width="0dp"
-				android:layout_height="0dp"
-				android:fontFamily="@font/opensans_bold"
-				android:gravity="center"
-				android:text="@{model.max}"
-				android:textColor="@color/white"
-				android:textSize="12sp"
-				app:layout_constraintBottom_toBottomOf="@id/image_circle_2"
-				app:layout_constraintEnd_toEndOf="@+id/image_circle_2"
-				app:layout_constraintStart_toStartOf="@id/image_circle_2"
-				app:layout_constraintTop_toTopOf="@id/image_circle_2"
-				tools:text="80" />
-
-			<ImageView
-				android:layout_width="28dp"
-				android:layout_height="18dp"
-				android:layout_marginStart="@dimen/value_4dp"
-				android:src="@drawable/ic_innit"
-				app:layout_constraintBottom_toBottomOf="parent"
-				app:layout_constraintStart_toEndOf="@id/image_circle_2"
-				app:layout_constraintTop_toTopOf="parent" />
-
-		</androidx.constraintlayout.widget.ConstraintLayout>
-
-        <TextView android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/score_init_product_item_background"
+            android:id="@+id/max"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_16dp"
-            android:fontFamily="@font/opensans_bold"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:layout_width="wrap_content"
+            app:layout_constraintHorizontal_bias="0"
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/value_8dp"
+            app:layout_constraintEnd_toStartOf="@+id/guideline"
+            app:layout_constraintStart_toEndOf="@+id/to"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView setImageViewTintColorFromScore="@{model.color}"
+                android:id="@+id/image_circle_2"
+                android:layout_height="@dimen/value_24dp"
+                android:layout_width="@dimen/value_24dp"
+                android:src="@drawable/bg_score_innit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:tint="@color/green_dark_innit" />
+
+            <ImageView android:layout_height="18dp"
+                android:layout_marginStart="@dimen/value_4dp"
+                android:layout_width="28dp"
+                android:src="@drawable/ic_innit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/image_circle_2"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView android:fontFamily="@font/opensans_bold"
+                android:gravity="center"
+                android:layout_height="0dp"
+                android:layout_width="0dp"
+                android:text="@{model.max}"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="@id/image_circle_2"
+                app:layout_constraintEnd_toEndOf="@+id/image_circle_2"
+                app:layout_constraintStart_toStartOf="@id/image_circle_2"
+                app:layout_constraintTop_toTopOf="@id/image_circle_2"
+                tools:text="80" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.Guideline android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:id="@+id/guideline"
+            app:layout_constraintGuide_percent="0.587"/>
+
+        <TextView android:fontFamily="@font/opensans_bold"
+            android:id="@+id/textView8" android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
             android:text="@{@string/score_explanation_label(model.label)}"
             android:textColor="@color/black"
             android:textSize="14sp"
             app:layout_constraintBottom_toBottomOf="@id/max"
-            app:layout_constraintStart_toEndOf="@id/max"
-            app:layout_constraintTop_toTopOf="@id/max"
-            tools:text="= trés bien" />
+            app:layout_constraintStart_toEndOf="@id/guideline"
+            app:layout_constraintTop_toTopOf="@id/max" tools:text="= trés bien" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

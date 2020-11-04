@@ -106,7 +106,7 @@ android {
 
         buildConfigField "String", "LOYALTY_TOS_URL", "\"https://www.intermarche.com/home/conditions-generales.html\""
 
-        buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/home/mentions-legales.html\""
+        buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
 
         buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
 

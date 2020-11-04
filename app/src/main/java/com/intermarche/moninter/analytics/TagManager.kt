@@ -55,6 +55,7 @@ import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT
+import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT_CUSTOM
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList

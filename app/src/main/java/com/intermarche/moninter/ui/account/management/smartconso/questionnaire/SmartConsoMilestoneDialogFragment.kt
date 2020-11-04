@@ -5,10 +5,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.Gravity
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.view.*
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
@@ -53,6 +50,8 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        displayUpAsBack(true)
         injector.appComponent().inject(this)
         questionnaire = intent.getParcelableExtra(QUESTIONNAIRE_KEY)!!
         type = intent.getSerializableExtra(MILESTONE_TYPE_KEY) as SmartConsoQuestionnaireMilestone
@@ -64,6 +63,23 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
         observeViewModels()
     }
 
+    override fun onBackPressed() {
+        finishScreen()
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) finishScreen()
+        return true
+    }
+
+    private fun finishScreen() {
+        if (viewModel.isFinished) {
+            val intent = Intent()
+            setResult(SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_MILESTONE_REQUEST_CODE, intent)
+        }
+        finish()
+    }
+
     private fun observeViewModels() {
         viewModel.buttonContinueClick.observe(this, Observer {
             finish()
@@ -73,9 +89,7 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
             finish()
         })
         viewModel.buttonBackClick.observe(this, Observer {
-            val intent = Intent()
-            setResult(SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_MILESTONE_REQUEST_CODE, intent)
-            finish()
+            finishScreen()
         })
         viewModel.buttonBetaClick.observe(this, Observer {
             val intent = Intent()

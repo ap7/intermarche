@@ -439,7 +439,7 @@
 			android:theme="@style/AppTheme.SmartConso" />
 		<activity
 			android:name=".ui.account.management.smartconso.questionnaire.SmartConsoMilestoneActivity"
-			android:label="@string/score_filter_title"
+			android:label="@string/score_custom_button"
 			android:parentActivityName=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
 			android:theme="@style/AppTheme.SmartConso" />
 		<activity

@@ -82,6 +82,8 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
             setQuestionsSelection()
             transformQuestionsForAdapter(it.smartConsoPreferencesQuestions)
             refreshColorTheme()
+            half.seen = false
+            finished.seen = false
             initMilestonesStates()
         }, {
             Timber.e(it.toString())
@@ -224,12 +226,8 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     }
 
     private fun initMilestonesStates() {
-        if (hasReachedHalfQuestions()) {
-            half.seen = true
-        }
-        if (hasFinishedAllQuestions()) {
-            finished.seen = true
-        }
+        half.seen = hasReachedHalfQuestions()
+        finished.seen = hasFinishedAllQuestions()
     }
 
     private fun milestoneDisplay() {

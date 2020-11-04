@@ -10,280 +10,306 @@
 			type="com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoMilestoneDialogViewModel" />
 	</data>
 
-	<androidx.constraintlayout.widget.ConstraintLayout
-		android:layout_width="match_parent"
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
 		android:id="@+id/milestone_layout"
-		android:layout_height="match_parent"
-		android:background="@color/white"
-		android:paddingBottom="@dimen/value_16dp">
+		android:layout_width="match_parent"
+		android:layout_height="match_parent">
 
-		<ImageView
-			android:id="@+id/image_background"
+		<com.google.android.material.appbar.AppBarLayout
 			android:layout_width="match_parent"
-			android:layout_height="0dp"
-			android:adjustViewBounds="true"
-			android:scaleType="centerCrop"
-			android:src="@drawable/ic_smart_conso_header"
-			app:layout_constraintBottom_toTopOf="@id/anchor_bot_background"
-			app:layout_constraintTop_toTopOf="parent" />
-
-		<View
-			android:id="@+id/anchor_top"
-			android:layout_width="wrap_content"
-			android:layout_height="1dp"
-			android:layout_marginTop="@dimen/value_8dp"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintTop_toTopOf="parent" />
-
-		<ImageView
-			android:id="@+id/image_crown"
-			visible="@{model.isFinished}"
-			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/value_8dp"
-			android:src="@drawable/ic_questionnaire_complet"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toTopOf="@id/anchor_top" />
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+			<include layout="@layout/toolbar" />
+		</com.google.android.material.appbar.AppBarLayout>
 
 		<androidx.constraintlayout.widget.ConstraintLayout
-			android:id="@+id/progress"
-			android:layout_width="@dimen/value_0dp"
-			android:layout_height="@dimen/value_16dp"
-			android:layout_marginLeft="@dimen/value_16dp"
-			android:layout_marginTop="@dimen/value_24dp"
-			android:layout_marginRight="@dimen/value_16dp"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/image_crown">
-
-			<FrameLayout
-				android:layout_width="0dp"
-				android:layout_height="8dp"
-				android:background="@drawable/bg_smart_conso_progress_white"
-				app:layout_constraintBottom_toBottomOf="parent"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent" />
-
-			<FrameLayout
-				android:layout_width="0dp"
-				android:layout_height="8dp"
-				android:background="@drawable/bg_smart_conso_progress"
-				app:layout_constraintBottom_toBottomOf="parent"
-				app:layout_constraintEnd_toEndOf="@id/thumb"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent" />
-
-			<ImageView
-				android:id="@+id/thumb"
-				setHorizontalBias="@{model.getHorizontalBiasThumb}"
-				android:layout_width="@dimen/value_8dp"
-				android:layout_height="@dimen/value_16dp"
-				android:elevation="@dimen/value_4dp"
-				android:src="@drawable/smart_conso_thumb_progression"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent" />
-		</androidx.constraintlayout.widget.ConstraintLayout>
-
-		<TextView
-			android:id="@+id/percent"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/value_16dp"
-			android:fontFamily="@font/opensans_semibold"
-			android:text="@{model.percentQuestionsText()}"
-			android:textColor="@color/white"
-			android:textSize="16sp"
-			app:layout_constraintStart_toStartOf="@id/progress"
-			app:layout_constraintTop_toBottomOf="@id/progress"
-			tools:text="100%" />
-
-		<TextView
-			android:id="@+id/text_nb_questions"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:fontFamily="@font/opensans_semibold"
-			android:text="@{model.nbQuestionsText}"
-			android:textColor="@color/white"
-			android:textSize="16sp"
-			app:layout_constraintEnd_toEndOf="@id/progress"
-			app:layout_constraintTop_toTopOf="@+id/percent"
-			tools:text="16/16 questions" />
-
-		<View
-			android:id="@+id/anchor_bot_background"
-			android:layout_width="wrap_content"
-			android:layout_height="1dp"
-			android:layout_marginTop="@dimen/value_16dp"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/percent" />
-
-		<TextView
-			android:id="@+id/text_title"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginLeft="@dimen/value_16dp"
-			android:layout_marginTop="@dimen/value_16dp"
-			android:layout_marginRight="@dimen/value_16dp"
-			android:fontFamily="@font/opensans_bold"
-			android:text="@{model.type.textTitle}"
-			android:textColor="@color/black"
-			android:textSize="14sp"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toTopOf="@id/anchor_bot_background"
-			tools:text="Vous êtes déjà à mi-parcours !" />
-
-		<TextView
-			android:id="@+id/text_message"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginLeft="@dimen/value_16dp"
-			android:layout_marginTop="@dimen/value_16dp"
-			android:layout_marginRight="@dimen/value_16dp"
-			android:fontFamily="@font/opensans"
-			android:text="@{model.type.textMessage}"
-			android:textColor="@color/black"
-			android:textSize="13sp"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/text_title"
-			tools:text="Vous avez dépassé la moitié des questions ! Votre score personnalisé est proche !" />
-
-		<RelativeLayout
-			android:id="@+id/container_action"
-			visible="@{model.betaVisible}"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginLeft="@dimen/value_16dp"
-			android:layout_marginTop="@dimen/value_16dp"
-			android:layout_marginRight="@dimen/value_16dp"
-			android:background="@color/light_background_grey"
-			android:orientation="vertical"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:background="@color/white"
 			android:paddingBottom="@dimen/value_16dp"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/text_message">
-
-			<TextView
-				android:id="@+id/text_usabilla"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:layout_margin="@dimen/value_16dp"
-				android:fontFamily="@font/opensans_semibold"
-				android:text="@{model.type.textFeedback}"
-				android:textColor="@color/black"
-				android:textSize="13sp" />
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
 			<ImageView
+				android:id="@+id/image_background"
+				android:layout_width="match_parent"
+				android:layout_height="0dp"
+				android:adjustViewBounds="true"
+				android:scaleType="centerCrop"
+				android:src="@drawable/ic_smart_conso_header"
+				app:layout_constraintBottom_toTopOf="@id/anchor_bot_background"
+				app:layout_constraintTop_toTopOf="parent" />
+
+			<View
+				android:id="@+id/anchor_top"
+				android:layout_width="wrap_content"
+				android:layout_height="1dp"
+				android:layout_marginTop="@dimen/value_8dp"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+			<ImageView
+				android:id="@+id/image_crown"
+				visible="@{model.isFinished}"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_alignParentTop="true"
-				android:layout_alignParentRight="true"
-				android:src="@drawable/ic_beta" />
+				android:layout_marginTop="@dimen/value_8dp"
+				android:src="@drawable/ic_questionnaire_complet"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toTopOf="@id/anchor_top" />
+
+
+			<androidx.constraintlayout.widget.ConstraintLayout
+				android:id="@+id/progress"
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="@dimen/value_16dp"
+				android:layout_marginLeft="@dimen/value_16dp"
+				android:layout_marginTop="@dimen/value_24dp"
+				android:layout_marginRight="@dimen/value_16dp"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/image_crown">
+
+				<FrameLayout
+					android:layout_width="0dp"
+					android:layout_height="8dp"
+					android:background="@drawable/bg_smart_conso_progress_white"
+					app:layout_constraintBottom_toBottomOf="parent"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintTop_toTopOf="parent" />
+
+				<FrameLayout
+					android:layout_width="0dp"
+					android:layout_height="8dp"
+					android:background="@drawable/bg_smart_conso_progress"
+					app:layout_constraintBottom_toBottomOf="parent"
+					app:layout_constraintEnd_toEndOf="@id/thumb"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintTop_toTopOf="parent" />
+
+				<ImageView
+					android:id="@+id/thumb"
+					setHorizontalBias="@{model.getHorizontalBiasThumb}"
+					android:layout_width="@dimen/value_8dp"
+					android:layout_height="@dimen/value_16dp"
+					android:elevation="@dimen/value_4dp"
+					android:src="@drawable/smart_conso_thumb_progression"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintTop_toTopOf="parent" />
+			</androidx.constraintlayout.widget.ConstraintLayout>
 
 			<TextView
-				android:layout_width="match_parent"
+				android:id="@+id/percent"
+				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_below="@id/text_usabilla"
-				android:layout_marginLeft="@dimen/value_12dp"
-				android:layout_marginRight="@dimen/value_12dp"
-				android:background="@drawable/milestone_usabilla_background"
-				android:fontFamily="@font/opensans_bold"
-				android:gravity="center"
-				android:onClick="@{() -> model.betaClick()}"
-				android:paddingTop="@dimen/value_8dp"
-				android:paddingBottom="@dimen/value_8dp"
-				android:text="@string/milestone_usabilla_cta"
-				android:textColor="@color/smart_conso_usabilla"
-				android:textSize="15sp" />
+				android:layout_marginTop="@dimen/value_16dp"
+				android:fontFamily="@font/opensans_semibold"
+				android:text="@{model.percentQuestionsText()}"
+				android:textColor="@color/white"
+				android:textSize="16sp"
+				app:layout_constraintStart_toStartOf="@id/progress"
+				app:layout_constraintTop_toBottomOf="@id/progress"
+				tools:text="100%" />
 
-		</RelativeLayout>
+			<TextView
+				android:id="@+id/text_nb_questions"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:fontFamily="@font/opensans_semibold"
+				android:text="@{model.nbQuestionsText}"
+				android:textColor="@color/white"
+				android:textSize="16sp"
+				app:layout_constraintEnd_toEndOf="@id/progress"
+				app:layout_constraintTop_toTopOf="@+id/percent"
+				tools:text="16/16 questions" />
 
-		<ImageView
-			android:id="@+id/image_illustration"
-			visible="@{model.isFinished}"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginTop="@dimen/value_8dp"
-			android:src="@drawable/ic_innit_score_all"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/container_action"/>
+			<View
+				android:id="@+id/anchor_bot_background"
+				android:layout_width="wrap_content"
+				android:layout_height="1dp"
+				android:layout_marginTop="@dimen/value_16dp"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/percent" />
+
+			<androidx.constraintlayout.widget.ConstraintLayout
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toTopOf="@id/anchor_bot_background">
 
 
-		<TextView
-			android:id="@+id/text_submessage"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginLeft="@dimen/value_32dp"
-			android:layout_marginTop="@dimen/value_16dp"
-			android:layout_marginRight="@dimen/value_32dp"
-			android:fontFamily="@font/opensans"
-			android:gravity="center"
-			android:textColor="@color/black"
-			android:textSize="13sp"
-			android:visibility="gone"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/image_illustration"
-			tools:text="Retrouvez votre score personnalisé, directement en faisant vos courses sur l’application mobile" />
+				<TextView
+					android:id="@+id/text_title"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="@dimen/value_16dp"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:layout_marginRight="@dimen/value_16dp"
+					android:fontFamily="@font/opensans_bold"
+					android:text="@{model.type.textTitle}"
+					android:textColor="@color/black"
+					android:textSize="14sp"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toTopOf="parent"
+					tools:text="Vous êtes déjà à mi-parcours !" />
 
-		<Button
-			android:id="@+id/button_go"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginLeft="@dimen/value_16dp"
-			android:layout_marginTop="@dimen/value_32dp"
-			android:layout_marginRight="@dimen/value_16dp"
-			android:background="@color/smart_conso_accent_color"
-			android:onClick="@{() -> model.goClick()}"
-			android:paddingLeft="@dimen/value_16dp"
-			android:paddingRight="@dimen/value_16dp"
-			android:text="@{model.textCta}"
-			android:textAllCaps="false"
-			android:textColor="@color/white"
-			android:textSize="15sp"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/text_submessage"
-			tools:text="Continuer" />
+				<TextView
+					android:id="@+id/text_message"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="@dimen/value_16dp"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:layout_marginRight="@dimen/value_16dp"
+					android:fontFamily="@font/opensans"
+					android:text="@{model.type.textMessage}"
+					android:textColor="@color/black"
+					android:textSize="13sp"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/text_title"
+					tools:text="Vous avez dépassé la moitié des questions ! Votre score personnalisé est proche !" />
 
-		<TextView
-			android:id="@+id/text_back"
-			visible="@{model.isFinished}"
-			android:layout_width="0dp"
-			android:layout_height="wrap_content"
-			android:layout_marginLeft="@dimen/value_32dp"
-			android:layout_marginTop="@dimen/value_16dp"
-			android:layout_marginRight="@dimen/value_32dp"
-			android:fontFamily="@font/opensans_bold"
-			android:gravity="center"
-			android:onClick="@{() -> model.backClick()}"
-			android:text="@string/milestone_back"
-			android:textColor="@color/text_normal_shade"
-			android:textSize="15sp"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:layout_constraintTop_toBottomOf="@id/button_go" />
+				<RelativeLayout
+					android:id="@+id/container_action"
+					visible="@{model.betaVisible}"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="@dimen/value_16dp"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:layout_marginRight="@dimen/value_16dp"
+					android:background="@color/light_background_grey"
+					android:orientation="vertical"
+					android:paddingBottom="@dimen/value_16dp"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/text_message">
 
-		<com.airbnb.lottie.LottieAnimationView
-			android:id="@+id/confetti_animation"
-			startAnimation="@{model.isFinished}"
-			android:layout_width="0dp"
-			android:layout_height="@dimen/value_240dp"
-			android:layout_gravity="center"
-			android:visibility="gone"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			app:lottie_loop="true"
-			app:lottie_rawRes="@raw/ic_confetti_v2" />
+					<TextView
+						android:id="@+id/text_usabilla"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_margin="@dimen/value_16dp"
+						android:fontFamily="@font/opensans_semibold"
+						android:text="@{model.type.textFeedback}"
+						android:textColor="@color/black"
+						android:textSize="13sp" />
 
-	</androidx.constraintlayout.widget.ConstraintLayout>
+					<ImageView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_alignParentTop="true"
+						android:layout_alignParentRight="true"
+						android:src="@drawable/ic_beta" />
+
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_below="@id/text_usabilla"
+						android:layout_marginLeft="@dimen/value_12dp"
+						android:layout_marginRight="@dimen/value_12dp"
+						android:background="@drawable/milestone_usabilla_background"
+						android:fontFamily="@font/opensans_bold"
+						android:gravity="center"
+						android:onClick="@{() -> model.betaClick()}"
+						android:paddingTop="@dimen/value_8dp"
+						android:paddingBottom="@dimen/value_8dp"
+						android:text="@string/milestone_usabilla_cta"
+						android:textColor="@color/smart_conso_usabilla"
+						android:textSize="15sp" />
+
+				</RelativeLayout>
+
+				<ImageView
+					android:id="@+id/image_illustration"
+					visible="@{model.isFinished}"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_8dp"
+					android:src="@drawable/ic_innit_score_all"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/container_action" />
+
+
+				<TextView
+					android:id="@+id/text_submessage"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="@dimen/value_32dp"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:layout_marginRight="@dimen/value_32dp"
+					android:fontFamily="@font/opensans"
+					android:gravity="center"
+					android:textColor="@color/black"
+					android:textSize="13sp"
+					android:visibility="gone"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/image_illustration"
+					tools:text="Retrouvez votre score personnalisé, directement en faisant vos courses sur l’application mobile" />
+
+				<Button
+					android:id="@+id/button_go"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="@dimen/value_16dp"
+					android:layout_marginTop="@dimen/value_32dp"
+					android:layout_marginRight="@dimen/value_16dp"
+					android:background="@color/smart_conso_accent_color"
+					android:onClick="@{() -> model.goClick()}"
+					android:paddingLeft="@dimen/value_16dp"
+					android:paddingRight="@dimen/value_16dp"
+					android:text="@{model.textCta}"
+					android:textAllCaps="false"
+					android:textColor="@color/white"
+					android:textSize="15sp"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/text_submessage"
+					tools:text="Continuer" />
+
+				<TextView
+					android:id="@+id/text_back"
+					visible="@{model.isFinished}"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="@dimen/value_32dp"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:layout_marginRight="@dimen/value_32dp"
+					android:fontFamily="@font/opensans_bold"
+					android:gravity="center"
+					android:onClick="@{() -> model.backClick()}"
+					android:text="@string/milestone_back"
+					android:textColor="@color/text_normal_shade"
+					android:textSize="15sp"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/button_go" />
+
+			</androidx.constraintlayout.widget.ConstraintLayout>
+
+			<com.airbnb.lottie.LottieAnimationView
+				android:id="@+id/confetti_animation"
+				startAnimation="@{model.isFinished}"
+				android:layout_width="0dp"
+				android:layout_height="@dimen/value_240dp"
+				android:layout_gravity="center"
+				android:visibility="gone"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				app:lottie_loop="true"
+				app:lottie_rawRes="@raw/ic_confetti_v2" />
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+	</androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 </layout>
 

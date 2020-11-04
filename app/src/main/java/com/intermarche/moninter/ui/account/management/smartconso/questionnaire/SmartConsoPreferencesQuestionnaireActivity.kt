@@ -91,21 +91,6 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
         })
     }
 
-    override fun onUserShakePhone() {
-        if (reviewDialog?.isShowing == true) return
-        reviewDialog = showAlertDialog {
-            setIcon(R.drawable.ic_shake)
-            setTitle(R.string.smart_conso_review_dialog_title)
-            setMessage(R.string.smart_conso_review_dialog_message)
-            setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _ ->
-                dialog.dismiss()
-                openBeta(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY)
-            }
-            setNegativeButton(R.string.cancel) { dialog, _ ->
-                dialog.dismiss()
-            }
-        }
-    }
 
     override fun onBackPressed() {
         UsabillaKeysUtils.prepareNextEventToBeSent(USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT)
@@ -203,7 +188,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
 
     private fun openBeta(id: String, failListener: () -> Unit = {}) {
         lastUsabillaTokenOpened = id
-        forceLoadUsabilla(id, failListener, milestone_layout)
+        forceLoadUsabilla(id, failListener)
     }
     //endregion
 

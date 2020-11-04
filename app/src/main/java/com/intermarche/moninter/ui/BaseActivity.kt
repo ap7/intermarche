@@ -6,6 +6,7 @@ import android.content.*
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -44,6 +45,7 @@ import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
 import com.intermarche.moninter.feature_flipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
+import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -95,7 +97,6 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     var dialogLoyaltyCanceled: AlertDialog? = null
 
     val baseCompositeDisposable = CompositeDisposable()
-
     companion object {
         private const val SPLASH_DELAY: Long = 2
         private const val REQUEST_SIGN_OUT = 3
@@ -154,15 +155,19 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     open fun onUserShakePhone() {
-        if (BuildConfig.DEBUG) {
-            val isChecked = FeatureFlippingConfig.isDisplayWordingIdEnabled()
-            FeatureFlippingLocal.updateFeature(FeatureFlippingConfig.getDisplayWordingIdId(), !isChecked)
-
-            // restart activity
-            finish()
-            overridePendingTransition(0, 0)
-            startActivity(intent)
-            overridePendingTransition(0, 0)
+        if (dialog?.isShowing == true) return
+        val screenShot = getScreenshotBitmapFromView(rootView)
+        dialog = showAlertDialog {
+            setIcon(R.drawable.ic_shake)
+            setTitle(R.string.smart_conso_review_dialog_title)
+            setMessage(R.string.smart_conso_review_dialog_message)
+            setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _ ->
+                dialog.dismiss()
+                forceLoadUsabilla(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY,screenShot= screenShot)
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ ->
+                dialog.dismiss()
+            }
         }
     }
 
@@ -486,12 +491,12 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
 
     fun loadUsabilla(formId: String, buttonTitle: String) {
+
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
             Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     Timber.i("Usabilla formLoadSuccess")
-
                     if (!isFinishing) {
                         usabillaButton?.text = buttonTitle
                         usabillaButton?.show(true)
@@ -518,15 +523,16 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
-    fun sendUsabillaEvent(context: Context, event: String) {
+    fun sendUsabillaEvent(event: String) {
         tagManager.tagUsabillaAcccount()
         Usabilla.sendEvent(this, event)
     }
 
-    fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {}, viewToScreenshot: View? = null) {
+    fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {},screenShot:Bitmap?=null) {
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
-            Usabilla.loadFeedbackForm(formId, getScreenshotBitmapFromView(viewToScreenshot), null, object : UsabillaFormCallback {
+
+            Usabilla.loadFeedbackForm(formId,screenShot, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     if (!isFinishing) {
                         usabillaFragment = formClient.fragment
@@ -547,6 +553,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     protected fun getScreenshotBitmapFromView(view: View?): Bitmap? {
         view?.let {
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            bitmap.eraseColor(Color.WHITE)
             val canvas = Canvas(bitmap)
             view.draw(canvas)
             return bitmap

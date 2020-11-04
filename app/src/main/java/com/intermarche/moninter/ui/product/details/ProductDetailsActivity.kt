@@ -14,7 +14,6 @@ import android.view.View.VISIBLE
 import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
-import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
@@ -131,10 +130,12 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
     private val nutritionFactTab by bindView<TabLayout>(R.id.nutrition_tabs)
+    private val nutritionTable by bindView<LinearLayout>(R.id.nutrition_table)
     private var universeName: String? = null
     private var shelfName: String? = null
     private var familyName: String? = null
     private var sendTag = false
+    private var isScrollToNutritionTableEnabled = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
@@ -199,6 +200,16 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                 tab?.position?.let {
                     viewModel.showInnitNutritionInfo(it == 1)
                 }
+
+                if (isScrollToNutritionTableEnabled){
+                    Handler().postDelayed({if (!isFinishing) scrollToView(nutritionTable,true)
+
+                                          },200)
+
+                }else{
+                    isScrollToNutritionTableEnabled=true
+                }
+
 
             }
 

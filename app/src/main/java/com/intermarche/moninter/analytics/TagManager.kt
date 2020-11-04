@@ -1021,7 +1021,11 @@ class TagManager(private val tagLooper: TagLooper,
     private fun sendUsabillaScoreInnitEvent(product: Product, context: Context) {
         product.getScoreInnit()?.let {
             if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
-                Usabilla.sendEvent(context, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT)
+                if (product.customProductScoreInnit != null) {
+                    Usabilla.sendEvent(context, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT_CUSTOM)
+                } else {
+                    Usabilla.sendEvent(context, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT)
+                }
             }
         }
     }

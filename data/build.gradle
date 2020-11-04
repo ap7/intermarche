@@ -90,7 +90,6 @@ dependencies {
 
     api "com.apptentive:apptentive-android:$apptentive_version"
 
-    implementation "com.contentsquare.android:library:$contentsquare_version"
 
     // JJWT : implementation of JWT compatible with Android @see https://github.com/jwtk/jjwt for explanations
     api "io.jsonwebtoken:jjwt-api:$jjwt_version"

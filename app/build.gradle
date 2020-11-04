@@ -362,7 +362,9 @@ dependencies {
 
     implementation "com.android.installreferrer:installreferrer:$installreferer_version"
 
-    implementation "com.contentsquare.android:library:$contentsquare_version"
+    implementation ("com.contentsquare.android:library:$contentsquare_version"){
+        exclude group: 'androidx.appcompat', module: 'appcompat'
+    }
 
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"

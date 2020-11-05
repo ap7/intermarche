@@ -6,7 +6,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

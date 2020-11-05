@@ -17,31 +17,13 @@ import com.intermarche.moninter.utils.dpToPx
 class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attrs) {
 
     private var shapes = mutableListOf<GradientDrawable>()
-    private var indicatorColor: Int? = null
     private val paintSeparator = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
         color = Color.WHITE
     }
-    var score = -1F
-        set(value) {
-            field = if (score > 1.0F) 1.0F else value
-            invalidate()
-        }
 
 
-    init {
-        context.theme.obtainStyledAttributes(
-                attrs,
-                R.styleable.InnitGaugeView,
-                0, 0).apply {
 
-            try {
-                score = getFloat(R.styleable.InnitGaugeView_score, -1.0F)
-            } finally {
-                recycle()
-            }
-        }
-    }
 
 
     private var numberOfBars = shapes.size
@@ -71,18 +53,12 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
 
     }
 
-    fun setIndicatorColor(color: Int) {
-        indicatorColor = color
-        invalidate()
-    }
 
     private val spaceBetweenBars = context.dpToPx(1F)
     private val radiusBar = context.dpToPx(3F)
     private val heightBar = context.dpToPx(6F)
     private val widthIndicator = context.dpToPx(8F)
-    private val topBar = context.convertDpToPixel(8)
-
-
+    private val topBar = context.convertDpToPixel(6)
     private fun getStartOfBar(index: Int, width: Int) = index * (getWidthBar(width) + spaceBetweenBars) + (widthIndicator / 2)
     private fun getEndOfBar(index: Int, width: Int) = (index + 1) * getWidthBar(width) + (index * spaceBetweenBars) + (widthIndicator / 2)
     private fun getWidthBar(width: Int): Float {
@@ -93,7 +69,7 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
         super.onDraw(canvas)
         canvas?.let {
             ResourcesCompat.getDrawable(context.resources, R.drawable.innit_gauge_background, null)?.apply {
-                setBounds(0, context.convertDpToPixel(2), width, height - context.convertDpToPixel(2))
+                setBounds(0, 0, width, height)
                 draw(canvas)
             }
             if (shapes.isNotEmpty()) {
@@ -115,40 +91,16 @@ class InnitGaugeView(context: Context, attrs: AttributeSet) : View(context, attr
                         )
                     }
                 }
-
-                if (score in 0.0..1.0) {
-                    (ResourcesCompat.getDrawable(context.resources, R.drawable.innit_gauge_indicator, null) as? LayerDrawable)?.apply {
-                        indicatorColor?.let {
-                            (this.findDrawableByLayerId(R.id.init_indicator_color) as? GradientDrawable)?.setColor(it)
-                        }
-                        setBounds(
-                                0,
-                                0,
-                                widthIndicator.toInt(),
-                                height
-                        )
-                        elevation=context.dpToPx(4F)
-                        canvas.translate(
-                                (width - widthIndicator) * score,
-                                0F
-                        )
-                        draw(canvas)
-                    }
-                }
             }
         }
     }
-
 }
+
+
 
 @BindingAdapter("colors")
 fun setBarsColors(innitGaugeView: InnitGaugeView, colors: IntArray?) {
     if (colors != null) innitGaugeView.setColors(colors)
 
-}
-
-@BindingAdapter("indicatorColor")
-fun setIndicatorColor(innitGaugeView: InnitGaugeView, color: Int?) {
-    if (color != null) innitGaugeView.setIndicatorColor(color)
 }
 

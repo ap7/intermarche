@@ -34,6 +34,7 @@ import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
+import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -100,7 +101,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
@@ -119,6 +120,7 @@ import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
+import com.intermarche.moninter.ui.tos.TosViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
@@ -938,5 +940,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun providePreferencesNutritionInnitListingViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): PreferencesNutritionInnitListingViewModelFactory {
         return PreferencesNutritionInnitListingViewModelFactory(scoreLevelsRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideTosViewModelFactory( termsOfServiceApi: TermsOfServiceApi,  urlEnvConfig: UrlEnvConfig): TosViewModelFactory {
+        return TosViewModelFactory(termsOfServiceApi, urlEnvConfig)
     }
 }

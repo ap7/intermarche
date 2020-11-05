@@ -6,8 +6,8 @@ import android.view.View
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isHelpCenterV2Enabled
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isHelpCenterV2Enabled
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.NavigableActivity

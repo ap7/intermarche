@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValue
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_PRATIQUES
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATION_FABRICANT
 import com.intermarche.moninter.domain.product.details.ProductInformations
+import com.intermarche.moninter.domain.product.details.ProductInnitQualification
 import com.intermarche.moninter.domain.product.details.ProductNutriscore
 import com.intermarche.moninter.domain.product.details.ProductNutriscoreDetails
 import com.intermarche.moninter.domain.product.details.ProductNutrition
@@ -26,7 +27,7 @@ import com.intermarche.moninter.domain.product.details.ProductNutritionSection
 import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
 import com.intermarche.moninter.domain.product.details.ProductOrigin
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 
 // N.B. Tested in NetworkProductsDetailsRepository
@@ -150,9 +151,9 @@ fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null,featureFlippi
     return if (!featureFlipping) null
     else
         this?.default?.let { score ->
-            val qualificationList : MutableList<Int> = mutableListOf()
-            qualificationList.addAll(labelsJson?.desirables?.mapNotNull { it.key?.toIntOrNull() }?: emptyList())
-            qualificationList.addAll(labelsJson?.qualification?.mapNotNull { it.key?.toIntOrNull() }?: emptyList())
+            val qualificationList : MutableList<ProductInnitQualification> = mutableListOf()
+            qualificationList.addAll(labelsJson?.qualification?.mapNotNull { it.toProductInnitQualification() }?: emptyList())
+            qualificationList.addAll(labelsJson?.desirables?.mapNotNull {it.toProductInnitQualification()}?.filter { it !in qualificationList }?: emptyList())
 
 
             this.scoreInnitRatingJson?.key?.let { key ->
@@ -165,11 +166,16 @@ fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null,featureFlippi
                                   avoidables = labelsJson?.avoidables?.mapNotNull { it.key?.toIntOrNull() }?.toIntArray(),
                                   isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
                                           ?: false,
-                                  productInnitQualifications = if (qualificationList.isNotEmpty())qualificationList.distinct().toIntArray() else null)
+                                  productInnitQualifications = if (qualificationList.isNotEmpty())qualificationList else null)
             }
         }
 }
 
+fun ProductInnitKeyValueJson.toProductInnitQualification () : ProductInnitQualification?{
+    return key?.toIntOrNull()?.let {
+        ProductInnitQualification(it,displayDetails)
+    }
+}
 fun AdditiveJson.toDomain(): Additive? {
 
     val label = this.nameJson?.label

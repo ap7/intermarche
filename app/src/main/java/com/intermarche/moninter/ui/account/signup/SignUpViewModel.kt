@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isConsentManagementEnabled
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isConsentManagementEnabled
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers

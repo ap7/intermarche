@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.management.smartconso.questionnaire
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -14,16 +13,17 @@ import androidx.recyclerview.widget.PagerSnapHelper
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireActivityBinding
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
 import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_ACTIVITY_RESULT_KEY
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_KEY
+import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoMilestoneActivity.Companion.BETA_KEY
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.OnSnapPositionChangeListener
 import com.intermarche.moninter.ui.utils.SnapOnScrollListener
@@ -32,13 +32,15 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
+import kotlinx.android.synthetic.main.smartconso_milestone.*
 import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 import javax.inject.Inject
 
-class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartconso_preferences_questionnaire_activity), OnMilestoneDialogActionListener {
+class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layout.smartconso_preferences_questionnaire_activity) {
 
     companion object {
         const val SMART_CONSO_PREFERENCES_KEY = "smart_conso_preferences_key"
+        const val SMART_CONSO_MILESTONE_REQUEST_CODE = 145
         fun createIntent(source: Context, smartConsoPreferences: SmartConsoPreferences?) = source.intentFor<SmartConsoPreferencesQuestionnaireActivity>().apply {
             putExtra(SMART_CONSO_PREFERENCES_KEY, smartConsoPreferences)
         }
@@ -54,7 +56,6 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     private val bindings by bind<SmartconsoPreferencesQuestionnaireActivityBinding>(R.id.questionnaire_layout)
 
     private var lastUsabillaTokenOpened: String? = ""
-    var isMilestoneDialogFragmentShowing = false
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -85,21 +86,6 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         })
     }
 
-    override fun onUserShakePhone() {
-        if (reviewDialog?.isShowing == true || isMilestoneDialogFragmentShowing) return
-        reviewDialog = showAlertDialog {
-            setIcon(R.drawable.ic_shake)
-            setTitle(R.string.smart_conso_review_dialog_title)
-            setMessage(R.string.smart_conso_review_dialog_message)
-            setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _ ->
-                dialog.dismiss()
-                openBeta(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY)
-            }
-            setNegativeButton(R.string.cancel) { dialog, _ ->
-                dialog.dismiss()
-            }
-        }
-    }
 
     override fun onBackPressed() {
         UsabillaKeysUtils.prepareNextEventToBeSent(USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT)
@@ -128,8 +114,8 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         viewModel.milestoneLiveData.observe(this, Observer {
             it?.let { pair ->
                 if (pair.second != null) {
-                    SmartConsoMilestoneDialogFragment.newInstance(pair.first, pair.second, supportFragmentManager, this)
-                    isMilestoneDialogFragmentShowing = true
+                    val intent = SmartConsoMilestoneActivity.createIntent(this, pair.first, pair.second)
+                    startActivityForResult(intent, SMART_CONSO_MILESTONE_REQUEST_CODE)
                 }
             }
         })
@@ -145,31 +131,38 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        if (FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled()) {
+      return  if (FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled()) {
             menuInflater.inflate(R.menu.smartconso_preferences_questionnaire, menu)
+          true
+        }else{
+            super.onCreateOptionsMenu(menu)
         }
-        return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.filter -> {
-                startActivityForResult(SmartConsoQuestionsFilterActivity.createIntent(this, viewModel.refreshFilters.value, viewModel.smartConsoPreferencesQuestionnaire), FILTERS_ACTIVITY_RESULT_KEY)
-            }
-            android.R.id.home -> {
-                onBackPressed()
-                return true
-            }
+        if (item.itemId == R.id.filter){
+            startActivityForResult(SmartConsoQuestionsFilterActivity.createIntent(this, viewModel.refreshFilters.value, viewModel.smartConsoPreferencesQuestionnaire), FILTERS_ACTIVITY_RESULT_KEY)
         }
         return super.onOptionsItemSelected(item)
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == FILTERS_ACTIVITY_RESULT_KEY) {
-            if (data != null && data.hasExtra(FILTERS_KEY)) {
-                overridePendingTransition(0, R.anim.bottom_down)
-                viewModel.updateFilters(data.getParcelableExtra(FILTERS_KEY)!!)
+
+        when (resultCode) {
+            FILTERS_ACTIVITY_RESULT_KEY -> {
+                if (data != null && data.hasExtra(FILTERS_KEY)) {
+                    overridePendingTransition(0, R.anim.bottom_down)
+                    viewModel.updateFilters(data.getParcelableExtra(FILTERS_KEY)!!)
+                }
+            }
+            SMART_CONSO_MILESTONE_REQUEST_CODE -> {
+                if (data != null && data.hasExtra(BETA_KEY)) {
+                    openBeta(data.getStringExtra(BETA_KEY)!!)
+                } else {
+                    goBackToRecap()
+                }
             }
         }
     }
@@ -188,18 +181,14 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseActivity(R.layout.smartco
         }
     }
 
-    override fun openBeta(id: String, failListener: () -> Unit) {
+    private fun openBeta(id: String, failListener: () -> Unit = {}) {
         lastUsabillaTokenOpened = id
         forceLoadUsabilla(id, failListener)
     }
     //endregion
 
-    override fun goBackToRecap() {
+    private fun goBackToRecap() {
         finish()
-    }
-
-    override fun onDismissMilestoneDialog() {
-        isMilestoneDialogFragmentShowing = false
     }
 }
 
@@ -208,11 +197,5 @@ enum class SmartConsoQuestionnaireMilestone(val textTitle: Int, val textMessage:
     HALF(R.string.milestone_half_title, R.string.milestone_half_message, R.string.milestone_half_usabilla),
     FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message, R.string.milestone_finished_usabilla),
     FINISHED_MISSING(R.string.milestone_finished_title, R.string.milestone_finished_title, R.string.milestone_finished_usabilla)
-}
-
-interface OnMilestoneDialogActionListener {
-    fun openBeta(id: String, failListener: () -> Unit = {})
-    fun goBackToRecap()
-    fun onDismissMilestoneDialog()
 }
 

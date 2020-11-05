@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView

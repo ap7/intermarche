@@ -10,7 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.UiPaymentOption
 import com.intermarche.moninter.ui.checkout.UiPaymentSummary
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner

@@ -1,12 +1,6 @@
 package com.intermarche.moninter.ui
 
 
-import android.content.Context
-import android.hardware.Sensor
-import android.hardware.SensorEvent
-import android.hardware.SensorEventListener
-import android.hardware.SensorManager
-import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -20,8 +14,7 @@ import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.i_annotation.Feature
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.HOMOLOGATION
@@ -36,8 +29,6 @@ import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.intentFor
-import timber.log.Timber
-import java.lang.Math.sqrt
 
 
 abstract class BuildTypeActivity : AppCompatActivity() {

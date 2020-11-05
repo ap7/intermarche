@@ -20,7 +20,7 @@ import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isScanWithLightAndBellEnabled
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isScanWithLightAndBellEnabled
 import com.intermarche.moninter.utils.CameraSource
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.ViewPort

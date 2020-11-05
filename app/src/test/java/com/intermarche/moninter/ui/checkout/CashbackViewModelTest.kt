@@ -5,12 +5,12 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isNomadismEnabled
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNomadismEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data.loyaltyState
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store

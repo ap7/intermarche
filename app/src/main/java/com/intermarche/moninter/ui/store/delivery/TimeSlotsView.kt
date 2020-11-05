@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.store.delivery.format
 import com.intermarche.moninter.domain.store.delivery.unavailableSlots
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.MoreInfo
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc

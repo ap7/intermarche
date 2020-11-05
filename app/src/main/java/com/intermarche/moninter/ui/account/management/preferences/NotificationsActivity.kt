@@ -9,7 +9,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountPreferencesNotificationsActivityBinding
 import com.intermarche.moninter.databinding.AccountPreferencesNotificationsActivityLegacyBinding
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isConsentManagementEnabled
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isConsentManagementEnabled
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModel.Listener
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment

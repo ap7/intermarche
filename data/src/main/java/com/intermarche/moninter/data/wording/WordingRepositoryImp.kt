@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import timber.log.Timber
 
 class WordingRepositoryImp(private val remoteConfigContract: RemoteConfigContract, val cache: Cache<WordingCache>) : WordingRepository {

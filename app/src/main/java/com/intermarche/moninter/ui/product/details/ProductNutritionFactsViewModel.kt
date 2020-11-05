@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.product.ScoreNutritionLevel
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductNutritionSection
 import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.isNullOrEmpty
 

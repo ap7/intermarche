@@ -71,7 +71,7 @@
     <string name="account_menu_general_sales_conditions">CGV</string>
     <string name="account_menu_personal_data">Données personnelles</string>
     <string name="account_menu_signout">Déconnexion</string>
-    <string name="account_menu_terms_of_service">Conditions d\'utilisation</string>
+    <string name="account_menu_terms_of_service">Conditions générales d\'utilisation</string>
     <string name="account_signout">Déconnexion</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
@@ -1552,31 +1552,17 @@
     <string name="market_place_from_price_mode"><![CDATA[<font face="Open Sans">À partir de<br/><b>%s</b></font>]]></string>
     <string name="market_place_delivery">Livraison à partir %s</string>
     <string name="marketplace_state"><![CDATA[État du produit : <b>%s</b>]]></string>
-    <string name="marketplace_state_guide">
-       <![CDATA[
- <font face="Open Sans"><big><b>NEUF</b></big><br/><br/>
- <big><b>RECONDITIONNÉ</b></big><br/>
-<b>Article</b> : article pouvant avoir déjà été utilisé, et réparé selon les standards du fabriquant.<br/>
-<b>Si accessoires fournis :</b> en parfait état de marche.<br/>
+    <string name="marketplace_state_new_title">NEUF</string>
+    <string name="marketplace_state_new_description">Désigne les produits sortie d\’usine.</string>
+    <string name="marketplace_state_refurbished_like_new_title">Reconditionné - Comme neuf</string>
+    <string name="marketplace_state_refurbished_like_new_description">Désigne les produits qui ne présentent aucune trace d’utilisation. C\’est l\’équivalent du grade A+ ou « Shiny ».</string>
+    <string name="marketplace_state_refurbished_very_good_title">Reconditionné - Très bon état</string>
+    <string name="marketplace_state_refurbished_very_good_description">Désigne les produits qui présentent des traces d\’utilisation minime. Il n\’y a aucune trace d’utilisation sur la face avant ou l\’écran. La face arrière ainsi que les tranches peuvent comporter des micros-rayures superficielles. C’est l\’équivalent du grade A ou « Or »</string>
+    <string name="marketplace_state_refurbished_good_title">Reconditionné - Bon état</string>
+    <string name="marketplace_state_refurbished_good_description">Désigne les produits qui comportent de légères rayures sur les faces avant et arrière. C\’est l\’équivalent du grade B ou « Argent ».</string>
+    <string name="marketplace_state_refurbished_fair_title">Reconditionné - Etat Correct</string>
+    <string name="marketplace_state_refurbished_fair_description">Désigne les produits qui présentent des marques d\’usures évidentes dont de légers éclats de peintures, des rayures visibles. C’est l\’équivalent du grade C ou « Bronze/Stallone ».</string>
 
-<br/><big><b>OCCASION – COMME NEUF</b></big><br/>
-<b>Article :</b> état optimal.<br/>
-<b>Si accessoires fournis :</b> éléments en parfait état.<br/>
-
- <br/><big> <b>OCCASION – TRÈS BON ETAT</b></big>  <br/>
-<b>Article :</b> a déjà été utilisé et reste parfaitement fonctionnel.<br/>
-<b>Si accessoires fournis :</b> éléments pouvant présenter quelques légers défauts esthétiques mais restant fonctionnels.<br/>
-
- <br/> <big><b>OCCASION – BON ETAT</b></big>    <br/>
-<b>Article :</b> a déjà servi et peut présenter quelques rayures, mais étant parfaitement fonctionnel.<br/>
-<b>Si accessoires fournis :</b> éléments pouvant présenter quelques marques d’utilisation mais restant fonctionnels.<br/>
-
- <br/><big><b>OCCASION – ETAT CORRECT</b></big> <br/>
-<b>Article :</b> fonctionnel malgré des marques d’usures plus prononcées.<br/>
-<b>Si accessoires fournis :</b> éléments pouvant être utilisés malgré des défauts esthétiques marqués.<br/>
-</font>
-       ]]>
-    </string>
     <string name="states_popup_title">Guide des états</string>
     <string name="about_seller_title">À propos du vendeur partenaire</string>
     <string name="similar_offer_title_plural">%s offres disponibles</string>
@@ -1697,10 +1683,10 @@
     </plurals>
 
     <string name="to_avoid_title">A éviter</string>
-    <string name="to_avoid_warning">Attention...</string>
-    <string name="avoidable_sub_title">Ce produit peut contenir :</string>
+    <string name="to_avoid_warning">Attention</string>
+    <string name="avoidable_sub_title">Ce produit peut contenir</string>
     <string name="preferences_innit_title">Les plus de ce produit pour vous</string>
-    <string name="preferences_innit_subtitle">Les caractéristiques de ce produit qui correspondent à vos préférences :</string>
+    <string name="preferences_innit_subtitle">Les caractéristiques de ce produit qui correspondent à vos préférences</string>
     <string name="preferences_innit_hide">Masquer</string>
     <string name="preferences_innit_total">Voir les %d préférences</string>
     <!--stock_changed-->
@@ -1772,16 +1758,16 @@
     <!--init_score-->
     <string name="score_highlight_explanation_title">En savoir plus sur le score Innit</string>
     <string name="score_highlight_explanation_title_custom">Mieux manger avec le score personnalisé</string>
-    <string name="personalize_smartconso_preferences">Personnaliser mes préférences alimentaires</string>
+    <string name="personalize_smartconso_preferences">Compléter mes préférences​</string>
     <string name="score_highlight_explanation_nutrition_title">MIEUX COMPRENDRE LES VALEURS\nNUTRITIONNELLES ​AVEC INNIT</string>
     <string name="score_highlight_list_title">Qu’est-ce que c’est, ce score ?</string>
-    <string name="score_highlight_list_desc">C’est une évaluation, indépendante, de la qualité nutritionnelle des produits alimentaires.\nIntermarché, associé à la start-up Innit, propose ce nouveau service pour vous aider à mieux choisir les produits qui vous conviennent.</string>
-    <string name="score_highlight_list_desc_custom">Intermarché, associé à la start-up Innit, vous propose un score personnalisé sur une majorité de produits alimentaires pour vous aider à mieux choisir. C’est un score basé sur les préférences que vous avez renseignées dans l’espace dédié de votre compte. ​</string>
-    <string name="score_highlight_product_1_title">Et, comment se repérer ?</string>
-    <string name="score_highlight_product_1_desc">Grâce aux codes couleur du score Innit, vous pouvez, en un clin d’œil, identifier les produits les mieux notés. </string>
-    <string name="score_highlight_product_1_desc_custom">Grâce aux codes couleur, vous pouvez, en un clin d’œil, identifier les produits qui correspondent le mieux à vos préférences.​</string>
-    <string name="score_highlight_product_2_title">OK, mais ça marche comment ?</string>
-    <string name="score_highlight_product_2_desc">La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé.</string>
+    <string name="score_highlight_list_desc">C’est une évaluation de la qualité nutritionnelle des produits alimentaires.\nIntermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger.​</string>
+    <string name="score_highlight_list_desc_custom">Intermarché, avec Innit, spécialiste indépendant de la nutrition, vous propose un score personnalisé sur une majorité de produits alimentaires pour vous aider à choisir vos produits pour mieux manger. C’est un score basé sur les préférences que vous avez renseignées dans l’espace dédié de votre compte.​</string>
+    <string name="score_highlight_product_1_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
+    <string name="score_highlight_product_1_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger. Les détails en cliquant sur les articles.</string>
+    <string name="score_highlight_product_1_desc_custom">Grâce aux codes couleur, vous pouvez, en un clin d’œil, identifier les produits qui correspondent le mieux à vos préférences.​​</string>
+    <string name="score_highlight_product_2_title">Votre produit en plus clair !​</string>
+    <string name="score_highlight_product_2_desc">Avec Innit, spécialiste indépendant de la nutrition, on vous aide à en savoir plus sur votre produit. Ce score prend en compte la qualité nutritionnelle, la présence d’additifs et la certification bio.</string>
     <string name="score_indication_bold">%s points sur 100</string>
 
     <string name="socre_standard">Score Standard</string>
@@ -1792,9 +1778,8 @@
 
 
     <string name="score_explanation_label">= %s</string>
-    <string name="score_explanation_avoid">= à éviter</string>
-    <string name="score_highlight_explanation_nutrition_desc">Innit vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur.\n\nLa couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.​Vous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.​</string>
-    <string name="innit_explanation_nutrition_title">Innit vous propose une lecture simplifiée des valeurs nutritionnelles du produit.</string>
+    <string name="score_highlight_explanation_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur.\n\nLa couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.​Vous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.​</string>
+    <string name="innit_explanation_nutrition_title">Grâce aux codes couleur Innit, vous pouvez analyser les valeurs nutritionnelles du produit en un clin d’œil.</string>
     <string name="nutrition_tab_itm">Votre Produit</string>
     <string name="additifs">Additifs</string>
     <string name="innit_bio">Ce produit est <b>bio</b></string>
@@ -1813,7 +1798,7 @@
     <string name="smart_progession_text">%1s/%2s questions </string>
     <string name="smart_conso_recap_top_text">Parce que l’on ne fait pas tous les mêmes choix alimentaires.​\nParce que nos envies, nos valeurs et nos besoins ne sont pas ceux des autres. Et puis parce que savoir si ce que l’on consomme est bon pour nous ou pour la planète, c’est important.​\nAlors, on vous aide à choisir, un peu mieux, tous les jours, en fonction de vos préférences. Et cela, grâce à un score calculé en toute transparence, pour vous, par Innit, spécialiste indépendant de la nutrition.\n\n​Pour cela, Innit prend en compte votre profil, vos préférences alimentaires (allergies, régimes spéciaux, habitudes, etc), vos attentes… Il vous suffit donc de répondre à nos questions et de les modifier autant de fois que vous le souhaiterez.\n\n​A partir de vos réponses, le score alors personnalisé vous permet d’identifier, en un clin d’œil, les produits qui correspondent le mieux à vos attentes. ​</string>
     <string name="conset_smart_conso_text">J\'accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
-    <string name="conset_smart_conso_text_html"><![CDATA[J\'accepte que mes <b><font color="#16641D" >données de préférences alimentaires</b> soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.  ]]></string>
+    <string name="conset_smart_conso_text_html"><![CDATA[J\'accepte que <font color="#5B8D5E"> <a href="tos"> <b>  les Conditions générales d’utilisation</b></a></font> ainsi que la <font color="#5B8D5E"><b><a href="https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies">Politique données personnelles et cookies</a></b></font>]]></string>
     <string name="accept">J’accepte</string>
     <string name="decline">Je refuse</string>
     <string name="milestone_continue">Continuer</string>
@@ -1843,12 +1828,12 @@
     <string name="skip"><u>Passer</u></string>
     <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez d’autres questions sur le score Innit ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
     <string name="reset">Reinitialiser</string>
-    <string name="faq">Consulter notre FAQ</string>
+    <string name="faq">Consulter la FAQ</string>
     <string name="smart_conso_title_recap">Pourquoi personnaliser mon score?</string>
     <string name="customise_innit_score_empty">Personnalisez votre score !</string>
     <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
-    <string name="recap_smart_conso_cgu">Données personnelles</string>
-    <string name="recap_smart_conso_delet_preferences">Réinitialiser</string>
+    <string name="recap_smart_conso_cookies">Politique des données personnelles</string>
+    <string name="recap_smart_conso_delet_preferences">Réinitialiser mes réponses</string>
     <string name="consentements">Consentements</string>
     <string name="smart_conso_start_questionnaire">Commencer</string>
     <string name="smart_conso_continu_questionnaire">Continuer</string>
@@ -1856,6 +1841,7 @@
     <string name="smart_conso_review_dialog_message">Dites-nous tout ! Vous pouvez même nous joindre une capture d’écran à votre message.</string>
     <string name="smart_conso_review_dialog_title">Vous avez remarqué un problème ?</string>
     <string name="smart_conso_review_positive_button">Signaler un problème​</string>
+    <string name="smart_conso_cgu_more_menu">@string/account_menu_terms_of_service</string>
 
     <!-- Optins-->
     <!-- Account creation -->

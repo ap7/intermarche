@@ -2,13 +2,11 @@ package com.intermarche.moninter.ui
 
 import android.app.Activity
 import android.app.Dialog
-import android.content.ActivityNotFoundException
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.DialogInterface
-import android.content.Intent
-import android.content.IntentFilter
+import android.content.*
 import android.content.pm.ActivityInfo
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -19,6 +17,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.view.Menu
+import android.view.View
 import android.view.ViewGroup.LayoutParams
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -39,15 +38,14 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
-import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.CANCEL
-import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.LINK
-import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.QUIT
+import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.*
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
-import com.intermarche.moninter.feature_flipping.FeatureFlippingRepository
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
+import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -57,20 +55,13 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companion.REQUEST_SHOW_SAV
-import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
+import com.intermarche.moninter.ui.tos.TosActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
-import com.intermarche.moninter.ui.widget.VerticalLayout
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
-import com.intermarche.moninter.utils.getStringResourceId
-import com.intermarche.moninter.utils.RxErrorHandlerManager
-import com.intermarche.moninter.utils.dpToPx
-import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.spToPx
+import com.intermarche.moninter.ui.widget.VerticalLayout
+import com.intermarche.moninter.utils.*
 import com.jcminarro.philology.Philology
 import com.usabilla.sdk.ubform.UbConstants
 import com.usabilla.sdk.ubform.Usabilla
@@ -106,7 +97,6 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     var dialogLoyaltyCanceled: AlertDialog? = null
 
     val baseCompositeDisposable = CompositeDisposable()
-
     companion object {
         private const val SPLASH_DELAY: Long = 2
         private const val REQUEST_SIGN_OUT = 3
@@ -165,15 +155,19 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     open fun onUserShakePhone() {
-        if (BuildConfig.DEBUG) {
-            val isChecked = FeatureFlippingConfig.isDisplayWordingIdEnabled()
-            FeatureFlippingLocal.updateFeature(FeatureFlippingConfig.getDisplayWordingIdId(), !isChecked)
-
-            // restart activity
-            finish()
-            overridePendingTransition(0, 0)
-            startActivity(intent)
-            overridePendingTransition(0, 0)
+        if (dialog?.isShowing == true) return
+        val screenShot = getScreenshotBitmapFromView(rootView)
+        dialog = showAlertDialog {
+            setIcon(R.drawable.ic_shake)
+            setTitle(R.string.smart_conso_review_dialog_title)
+            setMessage(R.string.smart_conso_review_dialog_message)
+            setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _ ->
+                dialog.dismiss()
+                forceLoadUsabilla(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY,screenShot= screenShot)
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ ->
+                dialog.dismiss()
+            }
         }
     }
 
@@ -272,6 +266,15 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 showReviewDialog()
             }
         }
+    }
+
+    fun goToCookies(){
+        openCustomTab(Uri.parse(BuildConfig.PERSONAL_DATA_URL))
+
+    }
+
+    fun goToCGU(){
+        openCustomTab(BuildConfig.LEGAL_MENTIONS_URL)
     }
 
     private fun showReviewDialog() {
@@ -487,12 +490,12 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
 
     fun loadUsabilla(formId: String, buttonTitle: String) {
+
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
             Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     Timber.i("Usabilla formLoadSuccess")
-
                     if (!isFinishing) {
                         usabillaButton?.text = buttonTitle
                         usabillaButton?.show(true)
@@ -519,15 +522,16 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
-    fun sendUsabillaEvent(context: Context, event: String) {
+    fun sendUsabillaEvent(event: String) {
         tagManager.tagUsabillaAcccount()
         Usabilla.sendEvent(this, event)
     }
 
-    fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {}) {
+    fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {},screenShot:Bitmap?=null) {
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
-            Usabilla.loadFeedbackForm(formId, null, null, object : UsabillaFormCallback {
+
+            Usabilla.loadFeedbackForm(formId,screenShot, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     if (!isFinishing) {
                         usabillaFragment = formClient.fragment
@@ -543,6 +547,17 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 }
             })
         }
+    }
+
+    protected fun getScreenshotBitmapFromView(view: View?): Bitmap? {
+        view?.let {
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            bitmap.eraseColor(Color.WHITE)
+            val canvas = Canvas(bitmap)
+            view.draw(canvas)
+            return bitmap
+        }
+        return null
     }
 
     /**

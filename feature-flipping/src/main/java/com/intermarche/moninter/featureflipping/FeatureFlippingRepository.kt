@@ -1,4 +1,4 @@
-package com.intermarche.moninter.feature_flipping
+package com.intermarche.moninter.featureflipping
 
 import com.intermarche.moninter.i_annotation.Feature
 import io.reactivex.Observable

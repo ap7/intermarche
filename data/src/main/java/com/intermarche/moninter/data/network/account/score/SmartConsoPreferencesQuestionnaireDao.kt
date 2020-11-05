@@ -1,12 +1,14 @@
 package com.intermarche.moninter.data.network.account.score
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Single
+import retrofit2.http.DELETE
 
 @Dao
 interface SmartConsoPreferencesQuestionnaireDao {
@@ -27,6 +29,9 @@ interface SmartConsoPreferencesQuestionnaireDao {
 
     @Query("delete from QUESTION_ANSWERS_EVENT where accountId=:accountId")
     fun deleteAllAnswers(accountId: String): Int
+
+    @Delete
+    fun deleteAnswers (vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?):Single<Int>
 
 
 }

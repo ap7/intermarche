@@ -25,7 +25,7 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import org.threeten.bp.ZonedDateTime
 
 class ProductToDatabaseEntityConverter(private val gson: Gson) {

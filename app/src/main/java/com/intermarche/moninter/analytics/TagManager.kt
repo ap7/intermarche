@@ -53,8 +53,9 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT
+import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT_CUSTOM
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList
@@ -1021,7 +1022,11 @@ class TagManager(private val tagLooper: TagLooper,
     private fun sendUsabillaScoreInnitEvent(product: Product, context: Context) {
         product.getScoreInnit()?.let {
             if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
-                Usabilla.sendEvent(context, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT)
+                if (product.customProductScoreInnit != null) {
+                    Usabilla.sendEvent(context, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT_CUSTOM)
+                } else {
+                    Usabilla.sendEvent(context, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT)
+                }
             }
         }
     }

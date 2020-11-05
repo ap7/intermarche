@@ -34,25 +34,21 @@ class Processor : AbstractProcessor() {
                     val annotation = it.getAnnotation(FeatureFlippingSource::class.java)
 
 
-                    val featureFlippingFiles = findResource(annotation.source)
+                    val featureFlippingFile = findResource(annotation.source)
 
-                    if (!featureFlippingFiles.first.exists()){
-                        throw IllegalStateException("Resource debug file with the name ${annotation.source} does not exist")
-                    }
-
-                    if (!featureFlippingFiles.second.exists()){
-                        throw IllegalStateException("Resource release file with the name ${annotation.source} does not exist")
+                    if (!featureFlippingFile.exists()){
+                        throw IllegalStateException("Resource file with the name ${annotation.source} does not exist")
                     }
 
                     FileSpec.builder(processingEnv.elementUtils.getPackageOf(it).toString(), FEATURE_FLIPPING_CONFIG_FILE_NAME)
-                            .addType(ConfigBuilder(featureFlippingFiles.first, featureFlippingFiles.second).build(FEATURE_FLIPPING_CONFIG_FILE_NAME))
+                            .addType(ConfigBuilder(featureFlippingFile).build(FEATURE_FLIPPING_CONFIG_FILE_NAME))
                             .build()
                             .writeTo(File(kaptKotlinGeneratedDir))
                 }
         return true // 5
     }
 
-    private fun findResource(filename: String): Pair<File, File> {
+    private fun findResource(filename: String): File {
         val filer = processingEnv.filer
         val dummySourceFile = filer.createSourceFile("dummy" + System.currentTimeMillis())
         var dummySourceFilePath = dummySourceFile.toUri().toString()
@@ -66,9 +62,8 @@ class Processor : AbstractProcessor() {
         val cleanURI = URI(dummySourceFilePath)
         val dummyFile = File(cleanURI)
         val projectRoot = dummyFile.parentFile.parentFile.parentFile.parentFile.parentFile.parentFile
-        val debugPath = projectRoot.absolutePath + "/src/main/resources/debug/$filename"
-        val releasePath = projectRoot.absolutePath + "/src/main/resources/release/$filename"
-        return File(debugPath) to File(releasePath)
+
+        return File(projectRoot.absolutePath + "/src/main/resources/$filename")
     }
 
 }

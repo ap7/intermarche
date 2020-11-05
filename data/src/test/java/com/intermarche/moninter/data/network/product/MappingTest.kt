@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.price
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test

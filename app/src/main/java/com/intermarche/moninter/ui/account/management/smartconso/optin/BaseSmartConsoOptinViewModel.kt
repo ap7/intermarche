@@ -9,9 +9,8 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
 import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -80,18 +79,18 @@ abstract class BaseSmartConsoOptinViewModel(val accountService: AccountService, 
         compositeDisposable.clear()
         super.onCleared()
     }
-    fun goToCGU() {
-        redirectionLiveData.value = URL(url = Uri.parse(com.intermarche.moninter.BuildConfig.PERSONAL_DATA_URL))
-    }
+
 }
 
 sealed class SmartConsoRedirection {
-    class OPTIN : SmartConsoRedirection()
-    class ONBORDING : SmartConsoRedirection()
-    class QUESTIONNAIRE : SmartConsoRedirection()
-    class RECAP : SmartConsoRedirection()
-    class FAQ : SmartConsoRedirection()
+    object OPTIN : SmartConsoRedirection()
+    object ONBORDING : SmartConsoRedirection()
+    object QUESTIONNAIRE : SmartConsoRedirection()
+    object RECAP : SmartConsoRedirection()
+    object FAQ : SmartConsoRedirection()
+    object CGU :SmartConsoRedirection()
     data class URL(val url: Uri) : SmartConsoRedirection()
+
 }
 
 

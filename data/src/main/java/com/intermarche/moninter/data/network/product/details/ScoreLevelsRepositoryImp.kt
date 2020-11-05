@@ -12,8 +12,8 @@ import com.intermarche.moninter.domain.product.ScoreLevelsContainer
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.ScoreNutritionLevel
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
-import com.intermarche.moninter.feature_flipping.INNIT_LABELS_REMOTE_KEY
-import com.intermarche.moninter.feature_flipping.INNIT_SCORE_LEVELS_REMOTE_KEY
+import com.intermarche.moninter.featureflipping.INNIT_LABELS_REMOTE_KEY
+import com.intermarche.moninter.featureflipping.INNIT_SCORE_LEVELS_REMOTE_KEY
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import io.reactivex.Single

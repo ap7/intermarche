@@ -69,57 +69,69 @@
 				app:layout_constraintRight_toRightOf="@id/textTheme"
 				app:layout_constraintTop_toBottomOf="@id/textTheme" />
 
-			<TextView
-				android:id="@+id/textDescQuestionnaire"
+			<androidx.core.widget.NestedScrollView
 				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:layout_marginLeft="@dimen/value_16dp"
-				android:layout_marginTop="@dimen/value_24dp"
-				android:layout_marginRight="@dimen/value_16dp"
-				android:fontFamily="@font/intermarche_regular"
-				android:letterSpacing="0.1"
-				android:text="@{model.smartConsoPreferencesQuestionEntry.label}"
-				android:textSize="16sp"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toTopOf="@id/divider"
-				tools:text="Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius praecipi dum fuit praecipi dum fuit " />
-
-			<TextView
-				android:id="@+id/textSubDescQuestionnaire"
-				visible="@{model.smartConsoPreferencesQuestionEntry.description != null}"
-				android:layout_width="match_parent"
-				android:layout_height="wrap_content"
-				android:layout_marginLeft="@dimen/value_16dp"
-				android:layout_marginTop="@dimen/value_8dp"
-				android:layout_marginRight="@dimen/value_16dp"
-				android:fontFamily="@font/intermarche_regular"
-				android:letterSpacing="0.1"
-				android:text="@{model.smartConsoPreferencesQuestionEntry.description}"
-				android:textColor="@color/text_light_shade"
-				android:textSize="13sp"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/textDescQuestionnaire"
-				tools:text="Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius praecipi dum fuit praecipi dum fuit " />
-
-
-			<androidx.recyclerview.widget.RecyclerView
-				android:id="@+id/container_answer"
-				autobind="@{model.answersAvailable}"
-				layoutManager=""
-				android:layout_width="0dp"
 				android:layout_height="0dp"
-				android:layout_marginLeft="@dimen/value_32dp"
-				android:layout_marginTop="@dimen/value_32dp"
-				android:layout_marginRight="@dimen/value_32dp"
-				android:layout_marginBottom="@dimen/value_8dp"
-				android:fillViewport="true"
-				app:layoutManager="@{model.getAnswersLayoutManager(containerAnswer)}"
-				app:layout_constraintBottom_toTopOf="@id/buttonQuestionnaireValidate"
 				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/textSubDescQuestionnaire" />
+				app:layout_constraintBottom_toTopOf="@id/buttonQuestionnaireValidate"
+				app:layout_constraintTop_toTopOf="@id/divider"
+				app:layout_constraintRight_toRightOf="parent">
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:orientation="vertical"
+					android:layout_height="wrap_content">
+
+					<TextView
+						android:id="@+id/textDescQuestionnaire"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginLeft="@dimen/value_16dp"
+						android:layout_marginTop="@dimen/value_24dp"
+						android:layout_marginRight="@dimen/value_16dp"
+						android:fontFamily="@font/intermarche_regular"
+						android:letterSpacing="0.1"
+						android:text="@{model.smartConsoPreferencesQuestionEntry.label}"
+						android:textSize="16sp"
+						app:layout_constraintLeft_toLeftOf="parent"
+						app:layout_constraintRight_toRightOf="parent"
+						app:layout_constraintTop_toTopOf="@id/divider"
+						tools:text="Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius praecipi dum fuit praecipi dum fuit " />
+
+					<TextView
+						android:id="@+id/textSubDescQuestionnaire"
+						visible="@{model.smartConsoPreferencesQuestionEntry.description != null}"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginLeft="@dimen/value_16dp"
+						android:layout_marginTop="@dimen/value_8dp"
+						android:layout_marginRight="@dimen/value_16dp"
+						android:fontFamily="@font/intermarche_regular"
+						android:letterSpacing="0.1"
+						android:text="@{model.smartConsoPreferencesQuestionEntry.description}"
+						android:textColor="@color/text_light_shade"
+						android:textSize="13sp"
+						app:layout_constraintLeft_toLeftOf="parent"
+						app:layout_constraintRight_toRightOf="parent"
+						app:layout_constraintTop_toBottomOf="@id/textDescQuestionnaire"
+						tools:text="Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius praecipi dum fuit praecipi dum fuit " />
+
+					<androidx.recyclerview.widget.RecyclerView
+						android:id="@+id/container_answer"
+						autobind="@{model.answersAvailable}"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginLeft="@dimen/value_32dp"
+						android:layout_marginTop="@dimen/value_32dp"
+						android:layout_marginRight="@dimen/value_32dp"
+						android:layout_marginBottom="@dimen/value_8dp"
+						android:fillViewport="true"
+						android:nestedScrollingEnabled="false"
+						app:layoutManager="@{model.getAnswersLayoutManager(containerAnswer)}"
+						app:layout_constraintTop_toBottomOf="@id/textSubDescQuestionnaire" />
+				</LinearLayout>
+
+			</androidx.core.widget.NestedScrollView>
 
 			<TextView
 				android:id="@+id/textQuestionnaireSkip"

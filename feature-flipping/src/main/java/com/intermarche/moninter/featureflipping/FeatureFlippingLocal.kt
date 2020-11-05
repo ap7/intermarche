@@ -1,11 +1,9 @@
-package com.intermarche.moninter.feature_flipping
+package com.intermarche.moninter.featureflipping
 
 import android.content.SharedPreferences
-import com.google.gson.Gson
 import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.i_annotation.FeatureFlippingSource
-import com.intermarche.moninter.i_annotation.FeaturesData
-import com.intermarche.moninter.feature_flipping.BuildConfig
+import com.intermarche.moninter.featureflipping.BuildConfig
 
 
 @FeatureFlippingSource(source = "FeatureFlipping.json")
@@ -14,7 +12,6 @@ object FeatureFlippingLocal : FeatureFlipping {
 
     private lateinit var sharedPreferences: SharedPreferences
     var appFeatures: List<Feature> = emptyList()
-    var defaultFeatures: List<Feature> = emptyList()
     var isTesting: Boolean = false
 
     fun init(sharedPreferences: SharedPreferences) {
@@ -35,14 +32,7 @@ object FeatureFlippingLocal : FeatureFlipping {
 
 
     private fun getDefaultFeatureValue(featureId: String): Boolean? {
-        if (defaultFeatures.isEmpty()) {
-            val map = if (BuildConfig.DEBUG) DEBUG_DEFAULT_VALUES else RELEASE_DEFAULT_VALUES
-            map[FEATURE_FLIPPING_REMOTE_KEY]?.let {
-                val defaultAppFeatures = Gson().fromJson(it, FeaturesData::class.java)
-                defaultFeatures = defaultAppFeatures.features
-            }
-        }
-        return defaultFeatures.firstOrNull { it.id == featureId }?.isEnabled
+        return FeatureFlippingConfig.defaultValues.firstOrNull { it.id == featureId }?.isEnabled
 
     }
 

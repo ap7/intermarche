@@ -4,7 +4,7 @@ import android.animation.Animator
 import android.animation.Animator.AnimatorListener
 import android.animation.ValueAnimator
 import android.content.Context
-import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -13,12 +13,9 @@ import android.view.animation.DecelerateInterpolator
 import androidx.appcompat.widget.SwitchCompat
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.Observer
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.SmartconsoPreferencesScoreRecapActivityBinding
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
@@ -33,10 +30,8 @@ import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.S
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.usabilla.sdk.ubform.Usabilla
 import kotlinx.android.synthetic.main.smartconso_preferences_score_recap_activity.*
 import timber.log.Timber
 import javax.inject.Inject
@@ -243,8 +238,12 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                 goTo(AccountFAQActivity.createIntent(this, true, true))
                 true
             }
-            R.id.cgu -> {
-                viewModel.goToCGU()
+            R.id.cookies -> {
+                goToCookies()
+                true
+            }
+            R.id.cgu->{
+                goToCGU()
                 true
             }
             else -> super.onOptionsItemSelected(item)

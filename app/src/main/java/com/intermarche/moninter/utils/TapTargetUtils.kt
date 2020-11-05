@@ -7,14 +7,13 @@ import androidx.appcompat.app.AppCompatActivity
 import com.getkeepsafe.taptargetview.TapTarget
 import com.getkeepsafe.taptargetview.TapTargetView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 
 const val SHARED_PREFS_HIGHLIGHT = "sharedprefs_highlight"
 
 const val HIGHLIGHT_LIST = "highlight_1"
-const val HIGHLIGHT_PRODUCT_1 = "highlight_2"
-const val HIGHLIGHT_PRODUCT_2 = "highlight_3"
+const val HIGHLIGHT_PRODUCT_DETAILS = "highlight_2"
 
 object TapTargetUtils {
 

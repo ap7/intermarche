@@ -5,9 +5,14 @@ import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
+import android.text.Layout
+import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.TextUtils
+import android.text.method.LinkMovementMethod
 import android.text.style.ImageSpan
+import android.text.style.URLSpan
+import android.view.MotionEvent
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
@@ -18,7 +23,8 @@ import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.setTextUrlSpan
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.containsHtml
@@ -144,13 +150,46 @@ fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
 
 @BindingAdapter("textHtml")
 fun setTextHtml(textView: TextView, textHtml: String) {
-    textView.text = textHtml.toHtmlSpanned()
+    val spannable = textHtml.toHtmlSpanned() as Spannable
+    for (urlSpan in spannable.getSpans(0, spannable.length, URLSpan::class.java)) {
+        spannable.setSpan(ItmLinkSpan(), spannable.getSpanStart(urlSpan), spannable.getSpanEnd(urlSpan), 0)
+    }
+    textView.text = spannable
 }
 
 @BindingAdapter("textUrlSpan")
 fun setTextUrlSpan(textView: TextView, text: String) {
     textView.setTextUrlSpan(text)
 }
+
+@BindingAdapter("setLinkClickInterceptor")
+fun setLinkClickInterceptor( textView: TextView,textViewLinkHandler: TextViewLinkHandler){
+    textView.movementMethod = textViewLinkHandler
+}
+
+abstract class TextViewLinkHandler : LinkMovementMethod() {
+    override fun onTouchEvent(widget: TextView, buffer: Spannable, event: MotionEvent): Boolean {
+        if (event.action != MotionEvent.ACTION_UP) return super.onTouchEvent(widget, buffer, event)
+        var x = event.x.toInt()
+        var y = event.y.toInt()
+        x -= widget.getTotalPaddingLeft()
+        y -= widget.getTotalPaddingTop()
+        x += widget.getScrollX()
+        y += widget.getScrollY()
+        val layout: Layout = widget.getLayout()
+        val line = layout.getLineForVertical(y)
+        val off = layout.getOffsetForHorizontal(line, x.toFloat())
+        val link = buffer.getSpans(off, off, URLSpan::class.java)
+        if (link.isNotEmpty()) {
+            onLinkClick(link[0].url)
+        }
+        return true
+    }
+
+    abstract fun onLinkClick(url: String?)
+}
+
+
 
 var TextView.wording: CharSequence?
     get() = this.text
@@ -162,3 +201,5 @@ var TextView.wording: CharSequence?
             this.text = value
         }
     }
+
+

@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -21,13 +21,18 @@ import io.reactivex.schedulers.Schedulers
 
 class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi, private val cacheSearch: Cache<ProductsSearchResponseJson>, private val cacheUsualProducts: Cache<Array<ProductJson>>, private val scoreLevelsRepository: ScoreLevelsRepository) : ProductSearchRepository {
     override fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>> {
-        return productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = productsIds)
+        return scoreLevelsRepository.getScoreLevels()
+                .onErrorReturn { emptyList() }
+                .flatMap {scoreLevels->
+                return@flatMap    productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = productsIds)
+                            .flatMapObservable {
+                                Observable.fromIterable(it.products)
+                            }.map {
+                                it.toProduct(scoreLevels)
+                            }.toList()
+                }
                 .subscribeOn(Schedulers.io())
-                .flatMapObservable {
-                    Observable.fromIterable(it.products)
-                }.map {
-                    it.toProduct()
-                }.toList()
+
 
 
     }

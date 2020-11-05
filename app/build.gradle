@@ -106,7 +106,7 @@ android {
 
         buildConfigField "String", "LOYALTY_TOS_URL", "\"https://www.intermarche.com/home/conditions-generales.html\""
 
-        buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/home/mentions-legales.html\""
+        buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
 
         buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
 
@@ -183,7 +183,7 @@ android {
             buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app_dev\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "true"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_dev_site_key}\""
 
@@ -201,7 +201,7 @@ android {
         auto {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("", buildNumber)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
@@ -212,7 +212,7 @@ android {
         sprint {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("SP", sprintNumber)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
@@ -224,7 +224,7 @@ android {
         rc {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("RC", releaseCandidate)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
@@ -236,7 +236,7 @@ android {
         ct {
             initWith(buildTypes.debug)
             versionNameSuffix = checkVersionNumber("CT", chargeTest)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug", "snapShotContentSquare": "false"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
             buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
 
             firebaseAppDistribution {
@@ -265,7 +265,7 @@ android {
             buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app\""
 
             buildConfigField "String", "GOOGLE_PLACES_KEY", "\"${google_places_api_key}\""
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher", "snapShotContentSquare": "false"]
+            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher"]
 
             buildConfigField "String", "LUCKY_CART_SITE_KEY", "\"${lucky_cart_live_site_key}\""
 
@@ -362,7 +362,9 @@ dependencies {
 
     implementation "com.android.installreferrer:installreferrer:$installreferer_version"
 
-    implementation "com.contentsquare.android:library:$contentsquare_version"
+    implementation ("com.contentsquare.android:library:$contentsquare_version"){
+        exclude group: 'androidx.appcompat', module: 'appcompat'
+    }
 
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"

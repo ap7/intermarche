@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
+import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceResponseJson
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.*
@@ -10,26 +11,28 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.signup.FullFormModel
+import com.intermarche.moninter.ui.tos.TosViewModel
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+
 
 class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
                            private val userProfile: UserProfile,
                            private val termsOfServiceApi: TermsOfServiceApi,
-                           val urlEnvConfig: UrlEnvConfig,
+                           urlEnvConfig: UrlEnvConfig,
                            val form: FullFormModel,
                            val storesManager: UserStoresManager,
                            var shouldResetLoyaltyFlow: Boolean,
                            private val loyaltyRepository: LoyaltyRepository,
-                           private val localPreferences: LocalPreferences) {
+                           private val localPreferences: LocalPreferences): TosViewModel(termsOfServiceApi=termsOfServiceApi, urlEnvConfig = urlEnvConfig) {
 
     sealed class FlowType(open val withAccountCreation: Boolean) {
         data class CREATION(override val withAccountCreation: Boolean = false) : FlowType(withAccountCreation)
@@ -95,13 +98,9 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
 
     fun observeLoyaltyStore(): Single<Store> = getOrCreateLoyaltyStore()
 
-    fun observeTermsOfService(): Single<String> {
-        return termsOfServiceApi.getTermsOfService(urlEnvConfig.termsOfServiceUrl).map {
-            tosCode = it.termsOfService.codeTermsOfService
-            tosVersion = it.termsOfService.versionTermsOfService
-            return@map it.termsOfService.termsOfServiceRaw
-        }
-
+    override fun onTermsOfServiceGot(termsOfServiceResponseJson: TermsOfServiceResponseJson) {
+        tosCode = termsOfServiceResponseJson.termsOfService.codeTermsOfService
+        tosVersion = termsOfServiceResponseJson.termsOfService.versionTermsOfService
     }
 
     fun observeStore(): Observable<Store> {

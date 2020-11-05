@@ -4,14 +4,16 @@ import android.app.Activity
 import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
+import android.graphics.Rect
 import android.os.Bundle
+import android.os.Handler
 import android.transition.TransitionManager
 import android.view.MenuItem
+import android.view.View
 import android.view.View.VISIBLE
+import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
-import androidx.core.view.isVisible
-import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.Observer
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
@@ -22,8 +24,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
@@ -47,11 +48,8 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
-import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.HIGHLIGHT_PRODUCT_1
-import com.intermarche.moninter.utils.HIGHLIGHT_PRODUCT_2
+import com.intermarche.moninter.utils.HIGHLIGHT_PRODUCT_DETAILS
 import com.intermarche.moninter.utils.TapTargetUtils
-import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -61,8 +59,6 @@ import com.intermarche.moninter.utils.into
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.product_score_innit_section.*
-import kotlinx.android.synthetic.main.score_level_explanation_avoid_item.*
-import kotlinx.android.synthetic.main.state_marketplace_dialog.view.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -134,11 +130,13 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
     private val nutritionFactTab by bindView<TabLayout>(R.id.nutrition_tabs)
-    private val scrollView by bindView<NestedScrollView>(R.id.scroll_view)
+    private val nutritionTable by bindView<LinearLayout>(R.id.nutrition_table)
     private var universeName: String? = null
     private var shelfName: String? = null
     private var familyName: String? = null
     private var sendTag = false
+    private var isScrollToNutritionTableEnabled = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
         super.onCreate(savedInstanceState)
@@ -184,7 +182,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
-        if (TapTargetUtils.canShowHighlight(HIGHLIGHT_PRODUCT_1)) {
+        if (TapTargetUtils.canShowHighlight(HIGHLIGHT_PRODUCT_DETAILS)) {
             viewModel.scoreInnitReceivedObservable.observe(this, Observer {
                 highLightInnitSmiley()
             })
@@ -201,6 +199,15 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             override fun onTabSelected(tab: Tab?) {
                 tab?.position?.let {
                     viewModel.showInnitNutritionInfo(it == 1)
+                }
+
+                if (isScrollToNutritionTableEnabled){
+                    Handler().postDelayed({if (!isFinishing) scrollToView(nutritionTable,true)
+
+                                          },200)
+
+                }else{
+                    isScrollToNutritionTableEnabled=true
                 }
 
 
@@ -240,14 +247,12 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         })
 
         viewModel.innitTopClickedObservable.observe(this, Observer {
-            scroll_view.post {
-                scroll_view.scrollTo(0, score_container.bottom)
-            }
+            scrollToView(score_container,true)
         })
 
 
         viewModel.goToPreferencesNutritionInnitListingObservable.observe(this, Observer {
-            goTo(Intent(this,PreferencesNutritionInnitListingActivity::class.java))
+            goTo(Intent(this, PreferencesNutritionInnitListingActivity::class.java))
         })
 
         pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled())
@@ -258,14 +263,22 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
     private fun highLightInnitSmiley() {
         scroll_view.post {
-            scroll_view.scrollTo(0, score_container.bottom)
+            scrollToView(score_container,false)
             viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                 val viewHighlighted =  if (it)  image_avoid_score else divider_score_container
-                TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_1, viewHighlighted, R.string.score_highlight_product_2_title, R.string.score_highlight_product_2_desc)
+                TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_2_title, R.string.score_highlight_product_2_desc)
 
             }
 
         }
+    }
+
+    private fun scrollToView(view:View?, smoothScroll:Boolean){
+        view?.let {
+            val rect = Rect(0, 0, view.width, view.height)
+            view.requestRectangleOnScreen(rect, !smoothScroll)
+        }
+
     }
 
 
@@ -343,7 +356,6 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         alertDialogBuilder.setNegativeButton(getString(R.string.close_dialog)) { dialog, which ->
             dialog.dismiss()
         }
-        dialogView.message.wording = getString(R.string.marketplace_state_guide).toHtmlSpanned()
         alertDialogBuilder.setCancelable(true)
         alertDialogBuilder.show()
     }

@@ -413,8 +413,6 @@
         <activity android:name=".system.ShortcutInterceptorActivity"/>
 
 
-		<meta-data android:name="com.contentsquare.android.clientmode" android:value="${snapShotContentSquare}"/>
-
         <activity android:name=".system.PaymentValidationActivity"
             android:launchMode="singleTask" />
         <activity android:name=".ui.tagdebug.TagDebugActivity"
@@ -438,6 +436,11 @@
 			android:parentActivityName=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
 			android:theme="@style/AppTheme.SmartConso" />
 		<activity
+			android:name=".ui.account.management.smartconso.questionnaire.SmartConsoMilestoneActivity"
+			android:label="@string/score_custom_button"
+			android:parentActivityName=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
+			android:theme="@style/AppTheme.SmartConso" />
+		<activity
 			android:name=".ui.account.management.smartconso.optin.SmartConsoOptinActivity"
 			android:label="@string/score_custom_button"
             android:theme="@style/AppTheme.SmartConso"
@@ -450,6 +453,9 @@
         <activity android:name=".ui.product.details.PreferencesNutritionInnitListingActivity"
             android:parentActivityName=".ui.product.details.ProductDetailsActivity"
             />
+        <activity android:name=".ui.tos.TosActivity"
+            android:screenOrientation="portrait"
+            android:label="@string/loyalty_tos_title" />
 
     </application>
 

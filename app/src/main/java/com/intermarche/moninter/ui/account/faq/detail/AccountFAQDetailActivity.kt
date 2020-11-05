@@ -9,15 +9,14 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountFaqDetailActivityBinding
 import com.intermarche.moninter.domain.faq.FAQEntry
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class AccountFAQDetailActivity : NavigableActivity(R.layout.account_faq_detail_activity, Type.ACCOUNT) {
+class AccountFAQDetailActivity : BaseActivity(R.layout.account_faq_detail_activity) {
 
     companion object {
         const val FAQ_QUESTION_KEY = "faq_question"
@@ -36,12 +35,13 @@ class AccountFAQDetailActivity : NavigableActivity(R.layout.account_faq_detail_a
     private val bindings by bind<AccountFaqDetailActivityBinding>(R.id.faq_details_layout)
     private lateinit var faqEntry: FAQEntry
 
-
+    var overrideBack :Boolean =false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         intent?.extras?.getBoolean(OVERRIDE_BACK_KEY, false)?.let {
+            overrideBack=it
             if (it) toolbar?.setNavigationOnClickListener { finish() }
         }
 
@@ -60,6 +60,14 @@ class AccountFAQDetailActivity : NavigableActivity(R.layout.account_faq_detail_a
             val emailIntent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", it, null))
             startActivity(Intent.createChooser(emailIntent, "Email"))
         })
+    }
+
+    override fun onBackPressed() {
+        if (overrideBack){
+            super.onBackPressed()
+        }else{
+            finish()
+        }
     }
 
 }

@@ -41,7 +41,7 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
         }
         const val screenNameGA="ScoreInnitExplanationDialogFragment"
         const val screenNameNutritionGA="ScoreInnitNuttritionExplanationDialogFragment"
-        const val screenNameNutritionContentSquare="infos_valeurs_nutrionelles_innit"
+        const val screenNameNutritionContentSquare="infos_valeurs_nutritionnelles_innit"
         const val screenNameContentSquare="infos_score_innit"
     }
 

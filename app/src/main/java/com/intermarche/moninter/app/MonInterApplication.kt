@@ -48,10 +48,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
-import com.intermarche.moninter.feature_flipping.DidomiFeatureFlipping
-import com.intermarche.moninter.feature_flipping.FEATURE_FLIPPING_KEY
-import com.intermarche.moninter.feature_flipping.FeatureFlippingLocal
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.featureflipping.FEATURE_FLIPPING_KEY
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.SHARED_PREFS_HIGHLIGHT
 import com.intermarche.moninter.utils.TapTargetUtils
@@ -94,7 +94,6 @@ class MonInterApplication : BuildTypeApplication() {
 
     override fun onCreate() {
         super.onCreate()
-        FeatureFlippingConfig.isDebug = BuildConfig.DEBUG
         registerActivityLifecycleCallbacks(lifecycleInterceptor)
         initBatch()
         WordingServiceImp.init(injector)
@@ -418,13 +417,17 @@ class MonInterApplication : BuildTypeApplication() {
         }
     }
 
-    fun isActivityOpen(activity: String): Boolean {
-        return lifecycleInterceptor.runningActivities.firstOrNull { it.javaClass.name == activity }?.let { true }
+    fun isAppOnForeground() : Boolean {
+        return lifecycleInterceptor.visibleActivities.size > 0
+    }
+
+    fun isActivityOpen(activityName: String): Boolean {
+        return lifecycleInterceptor.runningActivities.firstOrNull { it.javaClass.name == activityName }?.let { true }
                 ?: false
     }
 
-    fun isActivityVisible(activity: String): Boolean {
-        return lifecycleInterceptor.visibleActivities.firstOrNull { it.javaClass.name == activity }?.let { true }
+    fun isActivityVisible(activityName: String): Boolean {
+        return lifecycleInterceptor.visibleActivities.firstOrNull { it.javaClass.name == activityName }?.let { true }
                 ?: false
     }
 
@@ -440,6 +443,8 @@ private class LifeCycleInterceptor : ActivityLifecycleCallbacks {
 
     private var isAdjustCyclesEnabled = false
     var runningActivities = mutableListOf<Activity>()
+
+    //More then one only in case one activity is transparent
     var visibleActivities = mutableListOf<Activity>()
 
     fun addAdjustCycles() {

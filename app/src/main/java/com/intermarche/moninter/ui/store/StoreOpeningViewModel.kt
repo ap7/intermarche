@@ -5,7 +5,7 @@ import com.intermarche.moninter.core.*
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate
 import com.intermarche.moninter.domain.store.Store.OpeningDay
-import com.intermarche.moninter.feature_flipping.FeatureFlippingConfig.isExceptionalDatesEnabled
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isExceptionalDatesEnabled
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.uiFormat

@@ -282,7 +282,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
         return storesManager.getStoreOrError()
                 .flatMap {
-                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted, deliveryServiceProviderPicked?.first), FeatureFlippingConfig.isPaylineIdEnabled())
+                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted, deliveryServiceProviderPicked?.first), FeatureFlippingConfig.isPaylineEnabled())
                 }
                 .onErrorResumeNext {
                     Single.error(mapOrderError(it))

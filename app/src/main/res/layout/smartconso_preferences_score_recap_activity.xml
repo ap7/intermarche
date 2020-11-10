@@ -300,6 +300,23 @@
 						android:theme="@style/switchOptin" />
 				</FrameLayout>
 
+                <TextView setLinkClickInterceptor="@{model.linkClickInterceptor}"
+                    textHtml="@{@string/conset_smart_conso_text_html}"
+                    android:fontFamily="@font/opensans_regular"
+                    android:id="@+id/links"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:layout_marginBottom="@dimen/value_8dp"
+                    android:layout_width="match_parent"
+                    android:textColor="@color/text_light_shade"
+                    android:textSize="13sp"
+                    app:layout_constraintBottom_toTopOf="@+id/buttons_container"
+                    app:layout_constraintEnd_toEndOf="@id/title"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="@id/title"
+                    app:layout_constraintTop_toBottomOf="@id/title"
+                    tools:text="@string/conset_smart_conso_text" />
+
 
 			</LinearLayout>
 

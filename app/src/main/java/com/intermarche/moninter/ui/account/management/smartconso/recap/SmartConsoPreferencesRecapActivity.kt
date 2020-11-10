@@ -25,6 +25,8 @@ import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartCons
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.OPTIN
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.QUESTIONNAIRE
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.CGU
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.RECAP
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -184,7 +186,9 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                 is URL -> {
                     openCustomTab(it.url)
                 }
-                else -> Timber.e("redirection unknown")
+                 is CGU ->{
+                     goToCGU()
+                 }
             }
 
         })

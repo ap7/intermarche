@@ -29,7 +29,7 @@ class PlaceOrderServiceTest {
     @Mock private lateinit var shoppingCartRepository: LocalShoppingCartRepository
     @Mock private lateinit var cartSyncer: ShoppingCartSyncer
 
-    private val service by lazy { PlaceOrderService(shoppingCartRepository, checkoutApi, cartSyncer) }
+    private val service by lazy { PlaceOrderService(shoppingCartRepository, checkoutApi, cartSyncer, mock()) }
 
     @Before
     fun setUp() {

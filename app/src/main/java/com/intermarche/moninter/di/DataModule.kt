@@ -654,7 +654,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun providePlaceOrderService(shoppingCartRepository: ShoppingCartRepository, checkoutApi: CheckoutApi, cartSyncer: ShoppingCartSyncer) = PlaceOrderService(shoppingCartRepository, checkoutApi, cartSyncer)
+    fun providePlaceOrderService(shoppingCartRepository: ShoppingCartRepository, checkoutApi: CheckoutApi, cartSyncer: ShoppingCartSyncer, onlinePreferences: OnlinePreferences) = PlaceOrderService(shoppingCartRepository, checkoutApi, cartSyncer, onlinePreferences)
 
     @Provides
     @Singleton

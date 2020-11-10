@@ -35,7 +35,7 @@ data class ShoppingCartJson(
         @SerializedName("events") val events: List<EventJson>)
 
 
-data class OrderRequestJson(@SerializedName("paymentApi") val paymentTag : String? = null,
+data class OrderRequestJson(@SerializedName("paymentApi") val paymentTag: String? = null,
                             @SerializedName("panier") val shoppingCart: ShoppingCartJson,
                             @SerializedName("pdv") val storeId: String,
                             @SerializedName("utiliserAvoir") val useCoupons: Boolean = false,
@@ -51,10 +51,14 @@ data class OrderRequestJson(@SerializedName("paymentApi") val paymentTag : Strin
                             @SerializedName("typePaiement") val paymentOptionId: String,
                             @SerializedName("identifiantsJeux") val idJackpotAccepted: List<Int>? = null,
                             @SerializedName("typeCarte") val paymentCard: String? = null,
-                            @SerializedName("livraisonADomicile") val deliveryServiceProviderRequestJson: DeliveryServiceProviderRequestJson? = null) {
+                            @SerializedName("livraisonADomicile") val deliveryServiceProviderRequestJson: DeliveryServiceProviderRequestJson? = null,
+                            @SerializedName("customerInfos") val customerInfosJson: CustomerInfosJson? = null) {
 
     data class SmsInfosJson(@SerializedName("optinSMS") val optin: Boolean,
                             @SerializedName("numeroTelephoneSms") val phoneNumber: String?)
+
+    data class CustomerInfosJson(@SerializedName("firstName") val firstName: String,
+                                 @SerializedName("lastName") val lastName: String)
 
     data class DeliveryServiceProviderRequestJson(@SerializedName("identifiantPrestataire") val id: String, @SerializedName("privateData") val privateData: String)
 }

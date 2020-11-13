@@ -122,7 +122,7 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
                                     Timber.e(it.toString())
 
                                 })
-
+                        dropUserCache()
                     }
 
                 }

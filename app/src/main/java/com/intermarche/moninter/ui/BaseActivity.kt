@@ -101,6 +101,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         private const val SPLASH_DELAY: Long = 2
         private const val REQUEST_SIGN_OUT = 3
         private const val REQUEST_SEND_REVIEW_MESSAGE = 4
+        const val USABILLA_FRAME_TAG="usabilla_frame_tag"
         var shouldShowDidomi: Boolean = false
         private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
         private var wasBlockedStatusDialogDisplayed: Boolean = false
@@ -155,7 +156,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     open fun onUserShakePhone() {
-        if (dialog?.isShowing == true) return
+        if (dialog?.isShowing == true||usabillaFragment!=null) return
         val screenShot = getScreenshotBitmapFromView(rootView)
         dialog = showAlertDialog {
             setIcon(R.drawable.ic_shake)
@@ -503,7 +504,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
                         usabillaButton?.setOnClickListener {
                             if (!isFinishing) {
-                                supportFragmentManager.beginTransaction().replace(R.id.usabilla_frame, formClient.fragment, "usabilla_frame_tag").commit()
+                                supportFragmentManager.beginTransaction().replace(R.id.usabilla_frame, formClient.fragment, USABILLA_FRAME_TAG).commit()
                             }
                         }
                     }
@@ -535,7 +536,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 override fun formLoadSuccess(formClient: FormClient) {
                     if (!isFinishing) {
                         usabillaFragment = formClient.fragment
-                        supportFragmentManager.beginTransaction().replace(R.id.usabilla_frame, formClient.fragment, "usabilla_frame_tag").commit()
+                        supportFragmentManager.beginTransaction().replace(R.id.usabilla_frame, formClient.fragment, USABILLA_FRAME_TAG).commit()
                     }
                 }
 
@@ -719,6 +720,11 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         super.onBackPressed()
     }
 
+    override fun onBackPressed() {
+        if (!dismissUsabileFragmentsIfNeeded()){
+            super.onBackPressed()
+        }
+    }
     fun showLogoutTab() {
         goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
@@ -755,6 +761,14 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     fun isTagContextInitialized(): Boolean {
         return ::tagContext.isInitialized
+    }
+
+     fun dismissUsabileFragmentsIfNeeded():Boolean{
+       return  usabillaFragment?.let {
+             Usabilla.dismiss(this)
+             true
+         }?:false
+
     }
 }
 
@@ -813,10 +827,12 @@ class MandatoryUpdateDialog : DialogFragment() {
 
     }
 
+
     interface Delegate {
         fun onUpdate(url: String)
         fun onCancel()
     }
+
 
 
 }

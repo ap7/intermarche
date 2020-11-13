@@ -46,6 +46,7 @@ import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
@@ -99,8 +100,8 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideItmInterceptor(tokenProvider: TokenProvider) =
-            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION))
+    fun provideItmInterceptor(tokenProvider: TokenProvider,reporter: ExceptionReporter,onlinePreferences: OnlinePreferences) =
+            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION),reporter,onlinePreferences)
 
     @Provides
     @Singleton

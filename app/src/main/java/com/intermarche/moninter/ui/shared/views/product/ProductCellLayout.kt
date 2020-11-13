@@ -305,7 +305,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     }
                 }
             }
+            volumePriceTextView.show()
+            originPriceTextView.show()
         } else {
+            volumePriceTextView.go()
+            originPriceTextView.go()
             unavailableProductTextView.visibility = VISIBLE
             unavailableProductTextView.wording = context.getString(R.string.search_product_unavailable)
             this@ProductCellLayout.isEnabled = false

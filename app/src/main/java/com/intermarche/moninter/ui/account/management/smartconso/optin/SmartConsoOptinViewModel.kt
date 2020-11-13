@@ -18,16 +18,7 @@ class SmartConsoOptinViewModel(accountService: AccountService,
 
 
 
-    val linkClickInterceptor = ObservableField<TextViewLinkHandler>().apply {
-        this.set(object : TextViewLinkHandler() {
-            override fun onLinkClick(url: String?) {
-                url?.let{ it ->
-                    redirectionLiveData.value= if (it=="tos") CGU else URL(Uri.parse(it))
-                }
-            }
 
-        })
-    }
     init {
         onlinePreferences.onSmartConsoConsetShowed()
     }

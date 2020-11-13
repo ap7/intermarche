@@ -107,12 +107,15 @@ abstract class NavigableActivity(private val layoutId: Int,
     }
 
     override fun onBackPressed() {
-        if (isRootActivity) {
-            NavigationBehaviour.onBackPressed(this)
-        } else {
-            super.onBackPressed()
+        if (!dismissUsabileFragmentsIfNeeded()){
+            if (isRootActivity) {
+                NavigationBehaviour.onBackPressed(this)
+            } else {
+                super.onBackPressed()
+            }
         }
     }
+
 
     fun initBottomBar() {
         bottomNavigationTab.apply {

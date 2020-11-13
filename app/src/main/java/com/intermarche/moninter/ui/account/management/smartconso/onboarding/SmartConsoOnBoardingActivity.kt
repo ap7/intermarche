@@ -109,7 +109,7 @@ class SmartConsoOnBoardingAdapter(fragmentActivity: FragmentActivity) : Fragment
     override fun getItemCount(): Int = fragments.size
 
     override fun createFragment(position: Int): Fragment {
-        return SmartConsoOnBoardingFragment(fragments[position].layout)
+        return SmartConsoOnBoardingFragment.newInstance(fragments[position].layout)
     }
 
     fun getItem(position: Int) = fragments[position]

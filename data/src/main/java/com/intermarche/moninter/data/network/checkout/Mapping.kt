@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.checkout
 
-import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
+import com.intermarche.moninter.data.network.checkout.OrderRequestJson.CustomerInfosJson
 import com.intermarche.moninter.data.network.checkout.OrderRequestJson.DeliveryServiceProviderRequestJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 
 
-internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJson, dateClient: String, isPaylineEnabled: Boolean = false) = OrderRequestJson(
+internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJson, dateClient: String, isPaylineEnabled: Boolean = false, customerInfosJson: CustomerInfosJson? = null) = OrderRequestJson(
         paymentTag = if (isPaylineEnabled) "PAYLINE" else null,
         shoppingCart = ShoppingCartJson(cartSnapshot = shoppingCart, events = listOf(), dateClient = dateClient),
         storeId = storeId,
@@ -29,7 +29,8 @@ internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJso
         useCoupons = useCoupons,
         idJackpotAccepted = idJackpotAccepted,
         usingLoyalty = usingLoyalty,
-        deliveryServiceProviderRequestJson = serviceProvider.toRequest())
+        deliveryServiceProviderRequestJson = serviceProvider.toRequest(),
+        customerInfosJson = customerInfosJson)
 
 internal fun OrderPlacement.SmsInfos.toJson(): OrderRequestJson.SmsInfosJson? = if (optin) OrderRequestJson.SmsInfosJson(optin = optin, phoneNumber = phoneNumber) else null
 

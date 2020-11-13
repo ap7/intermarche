@@ -1,12 +1,16 @@
 package com.intermarche.moninter.data.network
 
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import okhttp3.*
 import okhttp3.Interceptor.Chain
 import timber.log.Timber
 
 
 class ItmInterceptor(private val tokenProvider: TokenProvider,
-                     private val config: Config) : Interceptor {
+                     private val config: Config,
+                     private val reporter: ExceptionReporter,
+                     private val onlinePreferences: OnlinePreferences) : Interceptor {
 
     companion object {
         const val PLATFORM_HEADER = "X-Red-Device"
@@ -34,15 +38,16 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
-        if (!tokenProvider.isUserConnected() || !baseRequest.isTokenRequired()) {
+        if (!tokenProvider.isUserConnected()) {
             return chain.proceed(addHeaders(baseRequest, null))
         }
 
         var firstToken = tokenProvider.getAccessToken()
 
-        if (tokenProvider.needRefresh) {
+        if (tokenProvider.needRefresh||firstToken==null) {
             firstToken = blockRefresh(false)
             if (firstToken == null) {
+                reporter.reportError("Token is null\nrcId:${onlinePreferences.getAuthProfile()?.accountId}\napi:${chain.request().url()}")
                 Timber.e("Fake Response")
                 return Response.Builder()
                         .addHeader("content-type", "text")
@@ -118,10 +123,3 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
 
 
-val PATHS_REQUIRED_TOKEN = listOf("produits/v2/pdvs","animations-commerciales", "bonachat", "cartefidelite", "codereduction", "commandes", "consommateur", "data-layer", "gestiondecompte", "produits/v2/consommateurs", "relation-client/v1/client", "tunnelachat", "panier", "prochains-creneaux", "byKeywordAndCategory", "payment")
-
-fun Request.isTokenRequired(): Boolean {
-    return PATHS_REQUIRED_TOKEN.any {
-        this.url().toString().contains(it)
-    }
-}

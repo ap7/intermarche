@@ -56,7 +56,7 @@ class SmartConsoOptinActivity : BaseSmartConsoActivity(R.layout.smart_conso_opti
                         finish()
                     }
                     is URL -> {
-                        goToCookies()
+                        openCustomTab(uri = it.url)
                     }
                     is CGU->{
                         goToCGU()

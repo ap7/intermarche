@@ -203,7 +203,7 @@
     {
       "id": "smartconso_qestionnaire",
       "name": "Smart Conso Questionnaire",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "smartconso_qestionnaire_filter",
@@ -223,17 +223,17 @@
     {
       "id": "score_innit_perso",
       "name": "score innit personnalisee",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
-      "id": "TECH_PEL_means_of_payment",
+      "id": "PEL_means_of_payment",
       "name": "PEL moyen de payment",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
-      "id": "Tech_app_version_status_check",
+      "id": "app_version_status_check",
       "name": "Statut par version",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "usabilla_id",
@@ -241,9 +241,9 @@
       "isEnabled": true
     },
     {
-      "id": "payline_id",
+      "id": "payline",
       "name": "PAYLINE",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "cacom",

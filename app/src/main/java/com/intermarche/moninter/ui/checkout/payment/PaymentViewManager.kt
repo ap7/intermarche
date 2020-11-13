@@ -80,7 +80,7 @@ class PaymentViewManager(val view: View,
         selectedPaymentType = selectedPaymentOption.value.type
         selectedPaymentMethods = model.paymentOptions.filter { it.value.type == selectedPaymentType }.map { it.value.method }
 
-        if (FeatureFlippingConfig.isPaylineIdEnabled()){
+        if (FeatureFlippingConfig.isPaylineEnabled()){
             paymentScrollView.post { paymentScrollView.fullScroll(View.FOCUS_DOWN) }
         }
 
@@ -90,7 +90,7 @@ class PaymentViewManager(val view: View,
 
     private fun updatePaymentCardsVisibility() {
 
-        if (FeatureFlippingConfig.isPaylineIdEnabled() && selectedPaymentType == ONLINE ){
+        if (FeatureFlippingConfig.isPaylineEnabled() && selectedPaymentType == ONLINE ){
             paymentCardGroup.go()
             paymentCardSecurityGroup.show()
         } else if (selectedPaymentType == ONLINE){

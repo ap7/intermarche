@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management.smartconso.optin
 
 import android.net.Uri
 import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.BuildConfig
@@ -11,7 +12,10 @@ import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.CGU
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
 import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
+import com.intermarche.moninter.ui.utils.databinding.TextViewLinkHandler
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -26,7 +30,16 @@ abstract class BaseSmartConsoOptinViewModel(val accountService: AccountService, 
     val compositeDisposable = CompositeDisposable()
     val updateOptinFailed: MutableLiveData<Throwable> = MutableLiveData()
     val redirectionLiveData: MutableLiveData<SmartConsoRedirection> = MutableLiveData()
+    val linkClickInterceptor = ObservableField<TextViewLinkHandler>().apply {
+        this.set(object : TextViewLinkHandler() {
+            override fun onLinkClick(url: String?) {
+                url?.let{ it ->
+                    redirectionLiveData.value= if (it=="tos") CGU else URL(Uri.parse(it))
+                }
+            }
 
+        })
+    }
 
     fun getOptin() = userProfile.getAccount()?.optins?.smartConso ?: false
 

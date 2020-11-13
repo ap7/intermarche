@@ -2,10 +2,12 @@ package com.intermarche.moninter.ui.search
 
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
@@ -62,9 +64,14 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                                                                     modeFilter = modeFilter) {
 
 
-
-
-
+    override fun onProductListUpdated(productList: ProductList): ProductList {
+      return  if (productList.lastPageIndex <= productList.totalPageCount) {
+            tagContext.updateSearchResult(totalPageNumber = productList.lastPageIndex, totalResult = productList.totalCount)
+            lastProductList.addPage(productList, exceptionReporter)
+        } else {
+            ProductList.EMPTY_PRODUCT_LIST
+        }
+    }
 
     val galleries by lazy {
         HomeGalleryViewModel(getHomeGalleriesInteractor)

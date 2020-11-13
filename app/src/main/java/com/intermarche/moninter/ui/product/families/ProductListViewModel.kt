@@ -28,8 +28,9 @@ class ProductListViewModel(val productSearchRepository: ProductSearchRepository,
                            modeFilter:Mode) : BaseViewModelProductList(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager, adsFactory,modeFilter) {
 
 
-    override fun onProductListUpdated(productList: ProductList) {
+    override fun onProductListUpdated(productList: ProductList): ProductList {
         tagContext.updateSearchResult(productList.lastPageIndex, productList.totalCount)
+        return super.onProductListUpdated(productList)
     }
 }
 

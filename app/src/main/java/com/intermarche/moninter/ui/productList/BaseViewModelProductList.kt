@@ -62,8 +62,8 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     protected var lastProductList = ProductList.EMPTY_PRODUCT_LIST
     private val retry = PublishRelay.create<Unit>()
 
-    open fun onProductListUpdated(productList: ProductList){
-
+    open fun onProductListUpdated(productList: ProductList):ProductList{
+       return lastProductList.addPage(productList, exceptionReporter)
     }
 
 
@@ -78,7 +78,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                             .subscribeOn(ItmSchedulers.io())
                             .map {
                                 onProductListUpdated(it)
-                                lastProductList.addPage(it, exceptionReporter) }
+                                }
                             .doOnNext { productList -> lastProductList = productList }
                             .switchMap { productList ->
                                 productList.products

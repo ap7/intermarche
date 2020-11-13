@@ -42,7 +42,7 @@ class MockServer : ExternalResource() {
 
     fun takeRequest(): RecordedRequest {
         return server.takeRequest() ?: throw IllegalStateException("Call Start before")
-    }
+     }
 
     class DefaultTestDispatcher : Dispatcher() {
         override fun dispatch(request: RecordedRequest?): MockResponse {

@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.ItmInterceptor.Config
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNull
 import okhttp3.OkHttpClient
@@ -34,7 +35,7 @@ class ItmInterceptorTest {
         mockServer = MockServer().apply { start() }
         appVersion = "v1"
         platformId = "platformId"
-        itmInterceptor = ItmInterceptor(tokenProvider, Config(platformId, appVersion))
+        itmInterceptor = ItmInterceptor(tokenProvider, Config(platformId, appVersion),mock(),mock())
         given(tokenProvider.isUserConnected()).willAnswer { true }
         okHttpClient = OkHttpClient()
                 .newBuilder()
@@ -49,6 +50,7 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_platform_id_to_request() {
+        given(tokenProvider.getAccessToken()).willReturn("token")
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 
@@ -58,6 +60,7 @@ class ItmInterceptorTest {
 
     @Test
     fun should_add_header_app_version_to_request() {
+        given(tokenProvider.getAccessToken()).willReturn("token")
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 
@@ -79,12 +82,14 @@ class ItmInterceptorTest {
 
     @Test
     fun should_not_add_header_authorization_to_request_when_not_logged() {
+        given(tokenProvider.isUserConnected()).willAnswer { false }
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 
         val request = mockServer.takeRequest()
         assertNull(request.getHeader("Authorization"))
     }
+
 
 
 }

@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
+import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -184,12 +185,24 @@ class UriToIntentMapper(private val activity: Activity,
                     it.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(emitter)
                     it.matches(PAYMENT_VALIDATION.toRegex()) -> paymentValidation(uri, emitter)
                     it.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri, emitter)
+                    it.startsWith(SMART_CONSO_RECAP_PATH)->manageSmartConso(emitter)
                     else -> emitter.onSuccess(splashScreenIntent)
                 }
             } ?: emitter.onSuccess(splashScreenIntent)
         }
     }
 
+    private fun manageSmartConso(emitter: SingleEmitter<Intent>){
+        if (userSession.isSignedIn() ){
+            if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()){
+                emitter.onSuccess(SmartConsoPrefencesRecapActivity.createIntent(activity))
+            }else{
+                emitter.onError(Throwable("Smart conso disabled"))
+            }
+        }else{
+            emitter.onError(Throwable("User not connected"))
+        }
+    }
     private fun manageHelpCenter(uri: Uri, emitter: SingleEmitter<Intent>) {
         val pathSegment = uri.pathSegments
         when (pathSegment.size) {

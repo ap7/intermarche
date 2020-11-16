@@ -20,6 +20,7 @@ internal const val FEEDBACK_CALLBACK_PATH = "/feedback"
 internal const val OPTIN_USER_PATH = "/optin/.*"
 internal const val NOTIFICATION_CENTER_PATH ="/centredenotifications"
 internal const val HELP_CENTER_PATH="/aide"
+internal const val SMART_CONSO_RECAP_PATH = "/preferencesSes"
 
 internal const val ORDER_HISTORY_PATH = "/commandes"
 internal const val DETAILS_PRODUCT_PATH = "/produits/.*"

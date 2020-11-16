@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -97,6 +98,7 @@ internal class UriToIntentMapperTest {
     private val helpPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide"
     private val faqPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide/faq"
     private val faqInnitPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide/faq/innit"
+    private val smartConsoRecapPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/preferencesSes"
 
     private val feedbackCallbackWebLink = "https://intermarche.com/feedback"
 
@@ -109,7 +111,21 @@ internal class UriToIntentMapperTest {
         DidomiFeatureFlipping.adjustEnabled = false
         intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock())
     }
+    @Test
+    fun should_dispatch_to_smart_conso_recap(){
+        //given
+        FeatureFlippingLocal.isTesting = true
+        FeatureFlippingLocal.init(mockPreferences)
+        given(mockPreferences.getBoolean("smartconso_qestionnaire",false)).willAnswer { true }
+        given(userSession.isSignedIn()).willAnswer { true }
+        //when
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(smartConsoRecapPathLink))
+        intentMapper.dispatchIntent(intent)
+        // then
+        verify(activity).startActivity(argThat { it.component?.className == SmartConsoPrefencesRecapActivity::class.java.canonicalName })
 
+
+    }
     @Test
     fun shoudld_dispatch_to_HELP_CENTER() {
         //given

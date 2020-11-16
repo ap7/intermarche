@@ -37,11 +37,8 @@ import timber.log.Timber
  */
 @BindingAdapter("visible", "whenNotVisible", requireAll = false)
 fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?) {
-    if (visible == null) {
-        Timber.wtf("Missing visible annotation in BindingAdapter")
-        return
-    }
-    view.visibility = if (visible) View.VISIBLE else when (whenNotVisible?.toLowerCase()) {
+
+    view.visibility = if (visible==true) View.VISIBLE else when (whenNotVisible?.toLowerCase()) {
         "gone", null -> View.GONE
         "invisible" -> View.INVISIBLE
         else -> throw IllegalStateException("Unknown visibility $whenNotVisible")

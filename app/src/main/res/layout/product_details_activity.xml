@@ -182,6 +182,7 @@
                     visible="@{model.productDetailsInfoVisibility}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:id="@+id/details_product_header"
                     android:text="@string/product_details_header_title" />
 
                 <LinearLayout visible="@{model.productNutriscore.hasNutriscore || model.scoreInnitViewModel.value!=null}"
@@ -253,6 +254,7 @@
                         strokeWidth="@{model.hasScoreInnitNutrition?1:0}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        visible="@{model.productNutritionSectionVisibility}"
                         android:layout_margin="@dimen/value_16dp"
                         app:cardCornerRadius="@dimen/value_4dp"
                         app:cardElevation="0dp"
@@ -287,8 +289,8 @@
                         </LinearLayout>
 
                     </com.google.android.material.card.MaterialCardView>
-
-
+                    <include layout="@layout/product_qualifaction_details_container_layout"
+                        bind:model="@{model.productInnitQualificationViewModel}"/>
                     <TextView android:id="@+id/similar_offer_title"
                         style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                         visible="@{model.hasSimilarOffer}"

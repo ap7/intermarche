@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.product.details.InnitLabelViewModel" />
+    </data>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="50dp"
+    android:layout_height="wrap_content">
+
+    <FrameLayout android:background="@{model.selected?@drawable/rectange_with_white_background_black_stroke:@drawable/rectangle_with_white_background_grey_stroke}"
+        android:id="@+id/picto_container"
+        android:layout_height="50dp"
+        android:layout_width="0dp"
+        android:onClick="@{()->model.onClicked()}"
+        android:paddingHorizontal="@dimen/value_1dp"
+        android:paddingVertical="@dimen/value_8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" tools:background="@drawable/rectange_with_white_background_black_stroke">
+
+        <ImageView imageUrl="@{model.imageUrl}"
+            placeholder="@{@drawable/ic_qualification_placeholder}"
+            android:adjustViewBounds="true"
+            android:layout_gravity="center"
+            android:layout_height="match_parent"
+            android:layout_width="match_parent"
+            tools:src="@drawable/ic_service_bio" />
+    </FrameLayout>
+
+    <ImageView android:layout_width="22dp" android:layout_height="11dp"
+        app:layout_constraintTop_toBottomOf="@+id/picto_container"
+        app:layout_constraintStart_toStartOf="@id/picto_container"
+        android:layout_marginTop="@dimen/value_8dp"
+        app:layout_constraintEnd_toEndOf="@id/picto_container"
+        visible="@{model.selected}"
+        whenNotVisible='@{"invisible"}'
+        android:src="@drawable/product_qualification_indicator"/>
+</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

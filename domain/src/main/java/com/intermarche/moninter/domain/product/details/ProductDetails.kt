@@ -107,7 +107,7 @@ data class ProductOrigin(val raisedAt: String?,
                          val origin: String?) : Parcelable
 
 @Parcelize
-data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false,val avoidables:IntArray?=null , val productInnitQualifications : List<ProductInnitQualification>?) : Parcelable {
+data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false,val avoidables:List<ProductInnitQualification>?=null , val productInnitQualifications : List<ProductInnitQualification>?) : Parcelable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
@@ -204,3 +204,4 @@ enum class INNIT_ADDITIVE_RATING(val key: String) {
 }
 
 const val INNIT_BIO_KEY="BIO"
+const val BIO_KEY_JSON=69

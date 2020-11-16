@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductInnitQualificationDetailsViewModel" />
+    </data>
+    <merge
+        xmlns:tools="http://schemas.android.com/tools">
+
+        <Button style="@style/AppTheme.Button.Borderless.Toggler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_labels"
+            android:paddingStart="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_8dp"
+            visible="@{model!=null &amp;&amp; model.visibile}"
+            android:paddingEnd="@dimen/value_16dp"
+            android:text="@string/product_qualification_details_header"
+            android:drawableEnd="@{model.isExpended ?@drawable/ic_keyboard_arrow_up:@drawable/ic_keyboard_arrow_down}"
+            android:onClick="@{()->model.onToggleClicked()}"
+            android:paddingBottom="@dimen/value_8dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:visibility="visible" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:paddingVertical="@dimen/value_16dp"
+            android:layout_width="match_parent"
+            visible="@{model.isExpended() &amp;&amp; model!=null &amp;&amp; model.visibile}"
+            android:id="@+id/product_qualification_details"
+            android:layout_height="wrap_content">
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/pictos"
+                android:layout_height="match_parent"
+                android:layout_width="0dp"
+                layoutManager="@{model.getLayoutManager(context)}"
+                app:layout_constraintEnd_toEndOf="parent"
+                autobind="@{model.innitLabelViewModels}"
+                itemDecoration="@{model.getItemDecoration}"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <LinearLayout android:layout_width="0dp"
+                app:layout_constraintTop_toBottomOf="@+id/pictos"
+                android:layout_height="wrap_content"
+                android:id="@+id/description_label_innit"
+                android:background="@drawable/bg_valoration_mention_text"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:padding="@dimen/value_16dp"
+                android:orientation="vertical"
+                android:layout_marginEnd="@dimen/value_16dp"
+                app:layout_constraintStart_toStartOf="parent">
+                <TextView android:layout_width="wrap_content"
+                    android:id="@+id/mention"
+                    tools:text="Ecolabel"
+                    android:text="@{model.labelTitle}"
+                    android:fontFamily="@font/opensans_bold"
+                    android:textColor="@color/black"
+                    android:textSize="13sp"
+                    android:layout_height="wrap_content"/>
+                <TextView android:layout_width="match_parent"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/opensans_regular"
+                    android:textSize="13sp"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:text="@{model.descriptionLabel}"
+                    tools:text="Label certifiant qu'un produit est issu de l'agriculture biologique telle que pratiquée sur le territoire européen.
+Ce nouveau label a été sélectionné par les européens à l'issue d'un vote public. Il s'applique à tous les produits biologiques de l'Union Européenne depuis juillet 2010."
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </merge>
+
+</layout>

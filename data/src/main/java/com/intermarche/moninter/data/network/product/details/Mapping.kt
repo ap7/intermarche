@@ -162,7 +162,7 @@ fun ProductScoreInnitJson?.toDomain(scoreLevel: ScoreLevel? = null,featureFlippi
                                   additives = this.additiveJson?.mapNotNull {
                                       it.toDomain()
                                   } ?: emptyList(),
-                                  avoidables = labelsJson?.avoidables?.mapNotNull { it.key?.toIntOrNull() }?.toIntArray(),
+                                  avoidables = labelsJson?.avoidables?.mapNotNull { it.toProductInnitQualification() },
                                   isBio = qualificationJson?.any { it.key == INNIT_BIO_KEY }
                                           ?: false,
                                   productInnitQualifications = if (qualificationList.isNotEmpty())qualificationList else null)

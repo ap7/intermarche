@@ -18,7 +18,7 @@ const val AVOIDABLE_KEY = "avoid"
 fun ScoreLevel.isAvoidableLevel() = key.equals(AVOIDABLE_KEY, true)
 
 @Parcelize
-data class InnitLabel (val key: Int, val display: String,val picto :String,val order:Int):Parcelable
+data class InnitLabel (val key: Int, val display: String,val picto :String,val order:Int,val description:String?):Parcelable
 
 @Parcelize
 data class InnitLabelContainer (@SerializedName("labels")val labels:List<InnitLabel>) : Parcelable

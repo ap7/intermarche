@@ -1871,6 +1871,7 @@
     <string name="usabilla_button_title">Votre avis ?</string>
     <string name="analytics_debug_title">Analytics</string>
     <string name="tag_detail_empty">TAG VIDE</string>
+    <string name="product_qualification_details_header">Labels</string>
 
 
 </resources>

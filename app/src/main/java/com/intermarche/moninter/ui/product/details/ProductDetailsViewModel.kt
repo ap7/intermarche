@@ -40,9 +40,12 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefitList
+import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.ProductInnitQualification
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
@@ -173,6 +176,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         fun onAddToCart(offerId: String?)
         fun onAddToShoppingListClick(product: Product)
         fun onLotProductCompositionClick(product: Product)
+        fun onExpendLabels(expanded:Boolean)
+        fun onLabelClicked(position:Int,oldPosition:Int)
     }
 
 
@@ -385,6 +390,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val layoutWeightSum = ObservableField<Float>()
     val lotProductsViewModelList = ObservableArrayList<FavouriteProductsItemViewModel>()
     val hasLotProduct = ObservableBoolean(false)
+    val productInnitQualificationViewModel = ObservableField<ProductInnitQualificationDetailsViewModel>()
 
 
     /* ****************************************
@@ -447,6 +453,22 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun setDetails(productDetails: ProductDetails) {
         detailsLoadedObservable.postValue(productDetails)
         productDetails.getScoreInnit()?.let { productScoreInnit ->
+            if (FeatureFlippingConfig.isProductQualificationEnabled()){
+                val productInnitLabelsKeys  = mutableListOf<Int>()
+                if (productDetails.getScoreInnitType()==STANDARD) {
+                    if (productScoreInnit.isBio) {productInnitLabelsKeys.add(BIO_KEY_JSON)}
+                }
+                //In case if we have "one day" avoidables in scroe Standard also
+                productInnitLabelsKeys.addAll( listOf(productScoreInnit.avoidables?: emptyList(), productScoreInnit.productInnitQualifications?: emptyList()).flatten().distinct().map { it.key })
+
+
+                if (productInnitLabelsKeys.isNotEmpty())productInnitQualificationViewModel.set(ProductInnitQualificationDetailsViewModel(labelsKeys = productInnitLabelsKeys.toIntArray(),scoreLevelsRepository= scoreLevelsRepository,onExpendView = {
+                        listener?.onExpendLabels(it)
+                },onLabelClicked = {oldValue:Int , newValue:Int ->
+                    listener?.onLabelClicked(position = newValue,oldPosition = oldValue)
+                }))
+            }
+
             scoreInnitReceivedObservable.value = true
             scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = productScoreInnit,
                                                                          scoreInnitType = productDetails.getScoreInnitType(),
@@ -670,6 +692,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         super.onCleared()
         countDownTimerFlashSale?.cancel()
         compositeDisposable.clear()
+        productInnitQualificationViewModel.get()?.compositeDisposable?.clear()
     }
 
 

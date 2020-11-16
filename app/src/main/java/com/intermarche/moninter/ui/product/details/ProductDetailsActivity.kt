@@ -15,6 +15,8 @@ import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.google.android.material.tabs.TabLayout
@@ -58,6 +60,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
+import kotlinx.android.synthetic.main.product_qualifaction_details_container_layout.*
 import kotlinx.android.synthetic.main.product_score_innit_section.*
 import timber.log.Timber
 import javax.inject.Inject
@@ -79,6 +82,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         private const val EXTRA_UNIVERSE_NAME = "universe_name"
         private const val EXTRA_SHELF_NAME = "shelf_name"
         private const val EXTRA_FAMILY_NAME = "family_name"
+        private const val DELAY_TIME_SCROLL:Long = 200
 
         fun createIntent(context: Context, product: Product, from: OpenedFrom?, universeName: String? = null, shelfName: String? = null, familyName: String? = null): Intent =
                 context.intentFor<ProductDetailsActivity>()
@@ -256,14 +260,13 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         })
 
         pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled())
-        viewModel.imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
 
 
     }
 
     private fun highLightInnitSmiley() {
         scroll_view.post {
-            scrollToView(score_container,false)
+            scrollToView(details_product_header,false)
             viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                 val viewHighlighted =  if (it)  image_avoid_score else divider_score_container
                 TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_2_title, R.string.score_highlight_product_2_desc)
@@ -274,9 +277,10 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     }
 
     private fun scrollToView(view:View?, smoothScroll:Boolean){
-        view?.let {
+        view?.post {
             val rect = Rect(0, 0, view.width, view.height)
-            view.requestRectangleOnScreen(rect, !smoothScroll)
+            if (!isFinishing){
+                view.requestRectangleOnScreen(rect, !smoothScroll)}
         }
 
     }
@@ -400,6 +404,31 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
     override fun onLotProductCompositionClick(product: Product) {
         goTo(createIntent(this, product = product, from = null))
+    }
+
+    override fun onExpendLabels(expanded:Boolean) {
+        if (expanded){
+            Handler().postDelayed({
+                                      scrollToView(product_qualification_details,false)
+                                  }, DELAY_TIME_SCROLL)
+        }
+    }
+
+    override fun onLabelClicked(position: Int,oldPosition:Int) {
+        val layoutManager = pictos.layoutManager
+       val  smoothScroller  =  object : LinearSmoothScroller(this) {
+            override fun getHorizontalSnapPreference(): Int {
+                return if (position>oldPosition) SNAP_TO_START else SNAP_TO_END
+            }
+        }
+        (layoutManager as? LinearLayoutManager)?.let {
+            smoothScroller.targetPosition=position
+            it.startSmoothScroll(smoothScroller)
+        }
+        Handler().postDelayed({
+                                  scrollToView(description_label_innit,true)
+                              },DELAY_TIME_SCROLL)
+
     }
 
 }

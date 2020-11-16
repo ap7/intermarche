@@ -141,7 +141,7 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
 
     private fun setAvoidables(){
         if (scoreInnitType==CUSTOM) {
-            productScoreInnit.avoidables?.let { keys ->
+            productScoreInnit.avoidables?.map { it.key }?.toIntArray()?.let { keys ->
                 if (keys.isNotEmpty()) {
                     scoreLevelsRepository.getLabelsByKey(keys=keys,sortTypeLabels = ALPHABETIC)
                             .subscribeOn(Schedulers.io())

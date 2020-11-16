@@ -264,10 +264,26 @@
                         android:layout_marginEnd="@dimen/value_8dp"
                         tools:visible="true"
                         android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/to_avoid_warning"
-                            style="@style/score_text_title" />
+
+						<RelativeLayout
+							android:layout_width="match_parent"
+							android:layout_height="wrap_content">
+
+							<TextView
+								style="@style/score_text_title"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:text="@string/to_avoid_warning" />
+
+							<ImageView
+								visible="@{model.avoidableScore}"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:layout_alignParentRight="true"
+								android:onClick="@{()->model.onScoreExplanationClicked()}"
+								android:paddingEnd="@dimen/value_4dp"
+								android:src="@drawable/ic_question" />
+						</RelativeLayout>
                         <TextView android:text="@string/avoidable_sub_title"
                             android:layout_marginTop="@dimen/value_8dp"
                             style="@style/score_text_sub_title" />

@@ -161,7 +161,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     }
 
     override fun onInnitDisplayed(view: View) {
-        TapTargetUtils.showHighlight(this, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
+        TapTargetUtils.showHighlight(this, HIGHLIGHT_LIST, view, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc)
     }
 
     override fun onQuickViewOpened(product: Product) {}

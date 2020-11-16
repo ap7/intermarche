@@ -67,9 +67,9 @@ class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLev
 
     fun getWhatIsScoreText() = if (customScore) R.string.score_highlight_list_desc_custom else R.string.score_highlight_list_desc
 
-    fun getColorText() = if (customScore) R.string.score_highlight_product_1_desc_custom else R.string.score_highlight_product_1_desc
+    fun getColorText() = if (customScore) R.string.score_explanation_desc_custom else R.string.score_explanation_desc
 
-    fun getExplanationText() = if (customScore) R.string.score_highlight_product_2_desc_custom else R.string.score_highlight_product_2_desc
+    fun getExplanationText() = if (customScore) R.string.score_explanation_custom_3_desc else R.string.score_explanation_3_desc
 
 }
 

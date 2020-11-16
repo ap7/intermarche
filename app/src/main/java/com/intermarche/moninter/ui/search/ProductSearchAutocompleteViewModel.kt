@@ -9,6 +9,7 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -57,7 +58,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
             field = value
             currentTermsBehavior.onNext(value)
         }
-    val onClickLastQueryBehaviorSubject: BehaviorRelay<String> = BehaviorRelay.create<String>()
+    val onClickLastQueryBehaviorSubject: MutableLiveData<String> = MutableLiveData<String>()
     fun getDecorations(context: Context): Collection<ItemDecoration> = listOf(
             DividerItemDecoration(context, VERTICAL).apply {
                 ContextCompat.getDrawable(context, R.drawable.recyclerview_horizontal_divider)?.let {
@@ -129,7 +130,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                                 lastUserSearchQueryViewModels.add(LastQueryViewModel(lastSearchQuery = lastSearchQuery,
                                                                                      accountId = accountId,
                                                                                      queryClicked = { query ->
-                                                                                         onClickLastQueryBehaviorSubject.accept(query)
+                                                                                         onClickLastQueryBehaviorSubject.value=query
                                                                                      },
                                                                                      queryRemoveClicked = { id ->
                                                                                          idsToRemove.add(id)

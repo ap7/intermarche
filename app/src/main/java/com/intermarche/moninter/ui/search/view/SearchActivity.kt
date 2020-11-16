@@ -237,6 +237,15 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BARCODE_SCAN)
             isCommingFromHome = true
         }
+        autocompleteViewModel.onClickLastQueryBehaviorSubject.observe(this, Observer {
+            if (it.isNotBlank()){
+                search_last_layout.go(true)
+                scan.go(true)
+                scan_divider.go(true)
+                setResultsMode(it)
+
+            }
+        })
     }
 
     private fun setUpDisplayMode(savedInstanceState: Bundle?) {
@@ -286,17 +295,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onResume() {
         super.onResume()
-        disposables += autocompleteViewModel.onClickLastQueryBehaviorSubject.subscribe({
-                                                                                           search_last_layout.go(true)
-                                                                                           scan.go(true)
-                                                                                           scan_divider.go(true)
-                                                                                           setResultsMode(it)
-
-                                                                                       },
-                                                                                       {
-                                                                                           search_last_layout.go(true)
-                                                                                           Timber.e(it.toString())
-                                                                                       })
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe({
@@ -547,7 +545,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onInnitDisplayed(view: View) {
-        TapTargetUtils.showHighlight(this, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
+        TapTargetUtils.showHighlight(this, HIGHLIGHT_LIST, view, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc)
     }
 
     override fun onQuickViewOpened(product: Product) {

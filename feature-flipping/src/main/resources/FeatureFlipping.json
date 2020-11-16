@@ -249,10 +249,16 @@
       "id": "cacom",
       "name": "Cacom (Prospectus)",
       "isEnabled": false
-    },{
+    },
+    {
       "id": "product_qualification",
       "name": "Mentions valorisantes",
       "isEnabled": false
+    },
+    {
+      "id": "additives_explanations",
+      "name": "Expl. Additifs",
+      "isEnabled": true
     }
   ]
 }

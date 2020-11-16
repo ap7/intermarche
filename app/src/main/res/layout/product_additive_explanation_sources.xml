@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.product.additives.ProductAdditiveSourcesViewHolder" />
+	</data>
+
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="@drawable/white_background"
+		android:paddingHorizontal="@dimen/value_16dp"
+		android:paddingTop="@dimen/value_16dp"
+		android:paddingBottom="@dimen/value_16dp">
+
+		<TextView
+			android:id="@+id/text_source_name"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:fontFamily="@font/opensans_bold"
+			android:text="@{model.additiveSource.title}"
+			android:textSize="14sp"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toTopOf="parent"
+			tools:text="Scientific Opinion of the re-evaluation Sulfites (E221)" />
+
+		<TextView
+			android:id="@+id/text_source_author"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="@dimen/value_8dp"
+			android:fontFamily="@font/opensans_regular"
+			android:text="@{model.additiveSource.author}"
+			android:textSize="14sp"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/text_source_name"
+			tools:text="Nom des auteurs a dignissim erat, vel scelerisque, lorem  vivamus,  nibh sem, laoreet eu mollis eget, elementum sed turpis. Autorité européenne de sécurité des aliments 2019 " />
+
+		<TextView
+			android:id="@+id/text_additive_publisher"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="@dimen/value_4dp"
+			android:fontFamily="@font/opensans_regular"
+			android:text="@{model.additiveSource.publisher}"
+			android:textSize="14sp"
+			android:textColor="@color/text_normal_shade"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/text_source_author"
+			tools:text="Autorité européenne de sécurité des aliments" />
+
+		<TextView
+			android:id="@+id/text_additive_year"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="@dimen/value_4dp"
+			android:fontFamily="@font/opensans_regular"
+			android:text="@{model.additiveSource.year}"
+			android:textSize="14sp"
+			android:textColor="@color/text_normal_shade"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/text_additive_publisher"
+			tools:text="2019" />
+
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.product.additives.ProductAdditiveViewHolder" />
+	</data>
+
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:onClick="@{() -> model.onClick()}"
+		android:background="@drawable/white_background"
+		android:paddingTop="@dimen/value_16dp"
+		android:paddingBottom="@dimen/value_16dp">
+
+		<ImageView
+			android:id="@+id/image_circle"
+			android:layout_width="15dp"
+			android:layout_height="15dp"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:background="@{model.color}"
+			app:layout_constraintBottom_toBottomOf="@id/text_additive_name"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintTop_toTopOf="@id/text_additive_name"
+			tools:background="@color/red" />
+
+		<TextView
+			android:id="@+id/text_additive_name"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginRight="@dimen/value_8dp"
+			android:fontFamily="@font/intermarche_bold"
+			android:text="@{model.title}"
+			android:textSize="15sp"
+			app:layout_constraintLeft_toRightOf="@id/image_circle"
+			app:layout_constraintRight_toLeftOf="@id/image_arrow_expand"
+			app:layout_constraintTop_toTopOf="parent"
+			tools:text="Sulfite de Sodium" />
+
+		<ImageView
+			android:id="@+id/image_arrow_expand"
+			android:layout_width="15dp"
+			android:layout_height="15dp"
+			android:layout_marginRight="@dimen/value_16dp"
+			android:rotation="@{model.arrowRotation}"
+			android:src="@drawable/ic_expandable_arrow"
+			app:layout_constraintBottom_toBottomOf="@id/text_additive_name"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toTopOf="@id/text_additive_name"
+			app:tint="@color/red" />
+
+		<TextView
+			android:id="@+id/text_additive_rating"
+			visible="@{model.tileExpanded}"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginTop="@dimen/value_4dp"
+			android:layout_marginRight="@dimen/value_8dp"
+			android:fontFamily="@font/opensans_regular"
+			android:text="@{model.additiveLevel.labelHeader}"
+			android:textColor="@color/grey_shade"
+			android:textSize="14sp"
+			app:layout_constraintLeft_toRightOf="@id/image_circle"
+			app:layout_constraintRight_toLeftOf="@id/image_arrow_expand"
+			app:layout_constraintTop_toBottomOf="@id/text_additive_name"
+			tools:text="A éviter" />
+
+		<TextView
+			android:id="@+id/text_additive_desc"
+			visible="@{model.tileExpanded}"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginTop="@dimen/value_16dp"
+			android:layout_marginRight="@dimen/value_8dp"
+			android:fontFamily="@font/opensans_regular"
+			android:text="@{model.additive.name.description}"
+			android:textSize="14sp"
+			app:layout_constraintLeft_toRightOf="@id/image_circle"
+			app:layout_constraintRight_toLeftOf="@id/image_arrow_expand"
+			app:layout_constraintTop_toBottomOf="@id/text_additive_rating"
+			tools:text="Cet additif dolor sit amet, consectetur adipiscing elit. Donec a dignissim erat, vel scelerisque lorem. Vivamus nibh sem, laoreet eu mollis eget, elementum sed turpis." />
+
+		<LinearLayout
+			android:id="@+id/container_type_rating"
+			visible="@{model.tileExpanded}"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="@dimen/value_16dp"
+			android:background="@color/score_innit_text_background"
+			android:orientation="vertical"
+			android:paddingLeft="@dimen/value_16dp"
+			android:paddingBottom="@dimen/value_16dp"
+			app:layout_constraintLeft_toLeftOf="@id/image_circle"
+			app:layout_constraintRight_toRightOf="@id/image_arrow_expand"
+			app:layout_constraintTop_toBottomOf="@id/text_additive_desc">
+
+			<TextView
+				android:id="@+id/text_rating_name"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginLeft="@dimen/value_16dp"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:layout_marginRight="@dimen/value_8dp"
+				android:fontFamily="@font/opensans_semibold"
+				android:text="@{model.additive.type.display}"
+				android:textSize="14sp"
+				tools:text="Sulfite de Sodium" />
+
+			<TextView
+				android:id="@+id/text_rating_desctipyion"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginLeft="@dimen/value_16dp"
+				android:layout_marginTop="@dimen/value_8dp"
+				android:layout_marginRight="@dimen/value_8dp"
+				android:fontFamily="@font/opensans_regular"
+				android:text="@{model.additive.type.description}"
+				android:textSize="14sp"
+				tools:text="Sulfite de Sodium" />
+
+		</LinearLayout>
+
+		<TextView
+			android:id="@+id/text_additive_sources"
+			visible="@{model.tileExpanded}"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginTop="@dimen/value_16dp"
+			android:layout_marginRight="@dimen/value_8dp"
+			android:fontFamily="@font/opensans_regular"
+			android:onClick="@{() -> model.onSeeSources()}"
+			android:text="@string/score_additives_sources"
+			android:textColor="@color/red_init_explanation"
+			android:textSize="13sp"
+			android:textStyle="bold"
+			app:layout_constraintLeft_toRightOf="@id/image_circle"
+			app:layout_constraintRight_toLeftOf="@id/image_arrow_expand"
+			app:layout_constraintTop_toBottomOf="@id/container_type_rating" />
+
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

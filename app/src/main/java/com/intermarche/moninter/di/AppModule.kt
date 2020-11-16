@@ -163,6 +163,7 @@ import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFacto
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.InnitExplanationViewModelFactory
+import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingViewModelFactory
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
@@ -696,6 +697,12 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideAccountFAQDetailViewModelFactory(): AccountFAQDetailViewModelFactory {
         return AccountFAQDetailViewModelFactory()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAdditivesExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository, getProductDetailsInteractor: GetProductDetailsInteractor): ProductAdditivesExplanationViewModelFactory {
+        return ProductAdditivesExplanationViewModelFactory(scoreLevelsRepository, getProductDetailsInteractor)
     }
 
     @Provides

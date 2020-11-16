@@ -73,7 +73,9 @@ import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
+import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationSourcesActivity
 import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsImageFragment
@@ -224,6 +226,8 @@ interface AppComponent {
     fun inject(navigableActivity: NavigableActivity)
     fun inject(faqActivity: AccountFAQActivity)
     fun inject(faqActivity: AccountFAQDetailActivity)
+    fun inject(additivesActivity: ProductAdditivesExplanationActivity)
+    fun inject(additivesSourcesActivity: ProductAdditivesExplanationSourcesActivity)
     fun inject(queueActivity: QueueActivity)
     fun inject(scoreInnitExplanationDialogFragment: ScoreInnitExplanationDialogFragment)
     fun inject(paymentValidationActivity: PaymentValidationActivity)

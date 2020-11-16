@@ -38,6 +38,7 @@ import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
@@ -229,6 +230,9 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         })
         viewModel.goToSmartConsoPreferencesObservable.observe(this, Observer {
             goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
+        })
+       viewModel.goToAdditivesExplanationObservable.observe(this, Observer {
+            goTo(ProductAdditivesExplanationActivity.createIntent(this, it))
         })
         viewModel.scoreInnitNutritionExplanationClickedObservable.observe(this, Observer {
             ScoreInnitExplanationDialogFragment.newInstance(nutritionMode = true).apply {

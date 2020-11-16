@@ -44,6 +44,7 @@ import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductInnitQualification
+import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.getBenefitList
@@ -204,6 +205,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val scoreInnitReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val goToSmartConsoPreferencesObservable  : MutableLiveData<Boolean> = MutableLiveData()
+    val goToAdditivesExplanationObservable  : MutableLiveData<ProductScoreInnit> = MutableLiveData()
     val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val additiveClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val innitTopClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
@@ -471,22 +473,25 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
             scoreInnitReceivedObservable.value = true
             scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = productScoreInnit,
-                                                                         scoreInnitType = productDetails.getScoreInnitType(),
-                                                                         goToSmartConsoPreferences ={
-                                                                             goToSmartConsoPreferencesObservable.value=true
-                                                                         },
-                                                                         explanationClicked = {
-                                                                             scoreInnitExplanationClickedObservable.value = productDetails.getScoreInnitType() == CUSTOM
-                                                                         },
-                                                                         scoreLevelsRepository = scoreLevelsRepository,
-                                                                         onAdditiveClicked = {
-                                                                             additiveClickedObservable.value = true
+                    scoreInnitType = productDetails.getScoreInnitType(),
+                    goToSmartConsoPreferences = {
+                        goToSmartConsoPreferencesObservable.value = true
+                    },
+                    explanationClicked = {
+                        scoreInnitExplanationClickedObservable.value = productDetails.getScoreInnitType() == CUSTOM
+                    },
+                    scoreLevelsRepository = scoreLevelsRepository,
+                    onAdditiveClicked = {
+                        additiveClickedObservable.value = true
 
-                                                                         },
-                                                                         goToPreferencesNutritionInnit = {
-                                                                             goToPreferencesNutritionInnitListingObservable.value=true
-                                                                         },
-                                                                         userSession = userSession)))
+                    },
+                    goToPreferencesNutritionInnit = {
+                        goToPreferencesNutritionInnitListingObservable.value = true
+                    },
+                    goToAdditivesExplanation = {
+                        goToAdditivesExplanationObservable.value = productScoreInnit
+                    },
+                    userSession = userSession)))
 
             hasScoreInnitNutrition.set(productDetails.nutrition?.sections?.flatMap { productNutritionSection ->
                 productNutritionSection.groups?.map { it } ?: emptyList()

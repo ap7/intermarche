@@ -31,6 +31,7 @@ import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel.Companion.scoreInnitCDNUrl
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -44,7 +45,7 @@ import timber.log.Timber
 import kotlin.math.roundToInt
 
 
-class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInnitType: SCORE_INNIT_TYPE, private val explanationClicked: (() -> Unit)?, val goToSmartConsoPreferences :(() -> Unit)?,private val onAdditiveClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository, val userSession: UserSession,private val goToPreferencesNutritionInnit:(()->Unit)?) {
+class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInnitType: SCORE_INNIT_TYPE, private val explanationClicked: (() -> Unit)?, val goToSmartConsoPreferences :(() -> Unit)?,private val onAdditiveClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository, val userSession: UserSession, private val goToPreferencesNutritionInnit:(()->Unit)?, private val goToAdditivesExplanation: (()->Unit)?) {
     companion object {
         const val pictoCDNBaseUrl ="https://cdn.intermarche.com/pictos"
         const val scoreInnitCDNUrl: String = "https://cdn.intermarche.com/pastilles"
@@ -68,6 +69,8 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
         })
     }
 
+    fun isAdditivesExplanationsEnabled() = FeatureFlippingConfig.isAdditivesExplanationsEnabled()
+
     fun isAvoidableScore() = productScoreInnit.isAvoidableScore()
 
     fun onScoreExplanationClicked() {
@@ -76,6 +79,10 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
 
     fun goToSmartConsoPreferencesClicked(){
         goToSmartConsoPreferences?.invoke()
+    }
+
+    fun goToAdditivesExplanation() {
+        goToAdditivesExplanation?.invoke()
     }
     private var labelDescription: String
     val additiveViewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()

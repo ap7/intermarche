@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
+import com.intermarche.moninter.data.network.product.AdditiveDetailJson
+import com.intermarche.moninter.data.network.product.AdditiveDetailResponseJson
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.details.ProductDetailsJson
 import com.intermarche.moninter.data.network.product.shops.ShopGaleriesJson
@@ -8,12 +10,7 @@ import com.intermarche.moninter.data.network.product.shops.ShopJson
 import com.intermarche.moninter.data.network.product.shops.ShopsLightJson
 import io.reactivex.Completable
 import io.reactivex.Single
-import retrofit2.http.Body
-import retrofit2.http.DELETE
-import retrofit2.http.GET
-import retrofit2.http.POST
-import retrofit2.http.Path
-import retrofit2.http.Query
+import retrofit2.http.*
 
 interface ProductSearchApi {
 
@@ -62,5 +59,9 @@ interface ProductSearchApi {
 
     @GET("produits/v2/pdvs/{pdvId}/galeries?scope=BOUTIQUES")
     fun shopGalleries(@Path("pdvId") storeId: String): Single<ShopGaleriesJson>
+
+    //TODO change that when WS is available
+    @GET
+    fun additiveDetails(@Url url: String): Single<AdditiveDetailResponseJson>
 
  }

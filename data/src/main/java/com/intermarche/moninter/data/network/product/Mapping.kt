@@ -1,23 +1,13 @@
 package com.intermarche.moninter.data.network.product
 
 import com.intermarche.moninter.data.network.product.details.toDomain
-import com.intermarche.moninter.domain.product.BenefitType
-import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.CurrentlyBenefit
-import com.intermarche.moninter.domain.product.GoodDealBenefit
-import com.intermarche.moninter.domain.product.ImmediateReduction
-import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
-import com.intermarche.moninter.domain.product.ProductMarketPlace
-import com.intermarche.moninter.domain.product.ProspectusBenefit
-import com.intermarche.moninter.domain.product.ScoreLevel
-import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -183,6 +173,14 @@ private fun ProductJson.BenefitJson.toProspectusBenefit() = ProspectusBenefit(ma
 
 private fun ProductJson.BenefitJson.toCurrentlyBenefit() = CurrentlyBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime())
 private fun ProductJson.BenefitJson.toGOODDEALBenefit() = GoodDealBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime())
+
+
+fun AdditiveDetailResponseJson.toAdditiveDetailResponse() = additives?.map { it.toAdditiveDetail() }
+private fun AdditiveDetailJson.toAdditiveDetail() = AdditiveDetail(name?.toAdditiveDetailName(), type?.toAdditiveDetailType(), level?.toAdditiveDetailLevel(), sources?.map { it.toAdditiveDetailSource() })
+private fun AdditiveDetailNameJson.toAdditiveDetailName() = AdditiveDetailName(key, display, code, description)
+private fun AdditiveDetailTypeJson.toAdditiveDetailType() = AdditiveDetailType(key, displayGroup, display, description, image)
+private fun AdditiveDetailLevelJson.toAdditiveDetailLevel() = AdditiveDetailLevel(key, display)
+private fun AdditiveDetailSourceJson.toAdditiveDetailSource() = AdditiveDetailSource(title, author, publisher, year)
 
 internal fun String.toBenefitType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT

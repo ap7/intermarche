@@ -8,6 +8,8 @@ import com.intermarche.moninter.data.network.product.details.NetworkProductDetai
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.ORIGINE
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.PRIX
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
+import com.intermarche.moninter.data.network.product.toAdditiveDetailResponse
+import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.utils.Optional
@@ -24,6 +26,15 @@ class NetworkProductDetailsRepository(private val productSearchApi: ProductSearc
                                                                           PRIX.toString(),
                                                                           ORIGINE.toString()),
                                                if (isMarketPlace) Catalogue.MKP.value else null).map { Optional(it.toDomain()) }
+    }
+
+    override fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>> {
+        return productSearchApi
+                //TODO change here once WS is available
+                .additiveDetails("https://run.mocky.io/v3/e80911e9-53f7-46f3-a21a-e386c7ad8cfb")
+                .map {
+                   it.toAdditiveDetailResponse() ?: arrayListOf()
+                }
     }
 
     enum class ProductDetailsApiExtensions {

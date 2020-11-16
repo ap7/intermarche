@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.details
 
+import android.util.Log
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.Additive
@@ -181,7 +182,7 @@ fun AdditiveJson.toDomain(): Additive? {
     val code = this.nameJson?.code
     val rating = INNIT_ADDITIVE_RATING.values().firstOrNull { it.key == this.levelJson?.key }
     return if (label != null && rating != null) {
-        Additive(name = if (code == null) label else "$label ($code)", rating = rating)
+        Additive(name = if (code == null) label else "$label ($code)", rating = rating, key = this.nameJson?.key ?: "")
     } else {
         null
     }

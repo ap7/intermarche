@@ -451,8 +451,15 @@
             android:theme="@style/AppTheme.SmartConso"
             android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity" />
         <activity android:name=".ui.product.details.PreferencesNutritionInnitListingActivity"
-            android:parentActivityName=".ui.product.details.ProductDetailsActivity"
-            />
+            android:parentActivityName=".ui.product.details.ProductDetailsActivity" />
+		<activity
+			android:name=".ui.product.additives.ProductAdditivesExplanationActivity"
+			android:parentActivityName=".ui.product.details.ProductDetailsActivity"
+			android:screenOrientation="userPortrait" />
+		<activity
+			android:name=".ui.product.additives.ProductAdditivesExplanationSourcesActivity"
+			android:parentActivityName=".ui.product.additives.ProductAdditivesExplanationActivity"
+			android:screenOrientation="userPortrait" />
         <activity android:name=".ui.tos.TosActivity"
             android:screenOrientation="portrait"
             android:label="@string/loyalty_tos_title" />

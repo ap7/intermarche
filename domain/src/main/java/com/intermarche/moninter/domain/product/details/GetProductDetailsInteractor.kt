@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.product.details
 
+import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -69,6 +70,10 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                 .map {
                     it.id
                 }
+    }
+
+    fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>> {
+        return productDetailsRepository.getAdditiveDetails(ids)
     }
 
 }

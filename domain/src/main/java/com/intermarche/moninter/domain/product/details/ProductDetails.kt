@@ -140,7 +140,7 @@ fun ProductScoreInnit.isAvoidableScore(): Boolean {
 data class ProductInnitQualification (val key: Int, val details:String?):Parcelable
 
 @Parcelize
-data class Additive(val name: String, val rating: INNIT_ADDITIVE_RATING) : Parcelable
+data class Additive(val name: String, val rating: INNIT_ADDITIVE_RATING, val key: String = "") : Parcelable
 
 
 enum class ProductInfoSectionIdValues {

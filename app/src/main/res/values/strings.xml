@@ -1787,6 +1787,9 @@
     <string name="innit_explanation_nutrition_title">Grâce aux codes couleur Innit, vous pouvez analyser les valeurs nutritionnelles du produit en un clin d’œil.</string>
     <string name="nutrition_tab_itm">Votre Produit</string>
     <string name="additifs">Additifs</string>
+    <string name="score_additives_title">Liste des additifs</string>
+    <string name="score_additives_know_more">En savoir plus</string>
+    <string name="score_additives_sources">Sources</string>
     <string name="innit_bio">Ce produit est <b>bio</b></string>
     <string name="none_additive_text">Pas d’additifs reconnus dans ce produit</string>
     <string name="to">à</string>

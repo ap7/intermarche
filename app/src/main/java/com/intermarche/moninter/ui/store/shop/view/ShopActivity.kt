@@ -17,8 +17,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.account.management.SignOutViewModel
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
@@ -28,6 +26,7 @@ import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -45,13 +44,11 @@ import com.intermarche.moninter.ui.store.shop.ShopViewModelListener
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isNullOrEmpty
-import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
@@ -61,7 +58,8 @@ import javax.inject.Inject
 
 class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHELVES, useNavigableCoordinatorLayout = false),
         QuantityPickerDialog.OnDialogInteractionListener,
-        ShopCategoryFragment.Delegate, ShopViewModelListener,
+        BaseListProductFragment.Delegate,
+        ShopViewModelListener,
         ChooseBetweenShoppingListsDialogFragmentCallback {
 
 

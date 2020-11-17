@@ -8,6 +8,12 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.ProductMarketPlace
+import com.intermarche.moninter.domain.product.ProspectusBenefit
+import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.hasBenefit
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -66,14 +72,22 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList()): 
                    typeLot = typeLot,
                    lotItemQuantity = lotItemQuantity,
                    lotId = idLot,
-                   productsLotList = lotListProductsJson?.map {
-                       it.toProduct()
-                   } ?: emptyList(),
+                   productsLotList = lotListProductsJson?.toProducts(scoreLevels = emptyList())?: emptyList(),
                    standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == standardProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
                    customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == customProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
                    weightUnit = weightUnit,
                    libelleGrammage = libelleGrammage)
 }
+
+fun List<ProductJson>.toProducts(withFilter: Boolean = false, scoreLevels: List<ScoreLevel>): List<Product> {
+    return if (withFilter) {
+        asSequence()
+                .map { it.toProduct(scoreLevels) }
+                .filterNot { !it.isAvailable && it.hasBenefit }.toList()
+    } else asSequence()
+            .map { it.toProduct(scoreLevels) }.toList()
+}
+
 
 private fun Double?.nullIfZero(): Double? = when (this) {
     null, 0.0 -> null

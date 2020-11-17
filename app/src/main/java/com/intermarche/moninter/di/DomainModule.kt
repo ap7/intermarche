@@ -52,7 +52,6 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
-import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -184,10 +183,6 @@ class DomainModule {
         return GetShopUseCase(shopRepository, storesManager)
     }
 
-    @Provides
-    fun provideGetProductsByCategoryUseCase(shopRepository: ShopRepository, storesManager: UserStoresManager): GetProductsByCategoryUseCase {
-        return GetProductsByCategoryUseCase(shopRepository, storesManager)
-    }
 
     @Provides
     fun provideGetUniversesUseCase(categoryRepository: ProductCategoryRepository,

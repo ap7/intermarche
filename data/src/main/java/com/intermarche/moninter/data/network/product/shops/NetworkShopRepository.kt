@@ -62,7 +62,7 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
 
     }
 
-    override fun getProductsByCategory(storeId: String, query: Query): Single<ProductList> {
+    override fun getProductByQuery(storeId: String, query: Query,withCache: Boolean): Single<ProductList> {
         return if (FeatureFlippingConfig.isScoreInnitEnabled()) {
             scoreLevelsRepository.getScoreLevels()
 
@@ -141,6 +141,7 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
 
 
     }
+
 
 }
 

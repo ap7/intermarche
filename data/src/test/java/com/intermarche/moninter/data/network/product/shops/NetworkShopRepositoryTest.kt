@@ -154,7 +154,7 @@ class NetworkShopRepositoryTest {
                 .willReturn(Single.just(data.json.shopProductsByCategory))
 
         // Then
-        repository.getProductsByCategory("storeId", Query(pageIndex = 1, shopCategory = Query.ShopCategory("14421", "2875")))
+        repository.getProductByQuery("storeId", Query(pageIndex = 1, shopCategory = Query.ShopCategory("14421", "2875")))
                 .test()
                 .assertValue(data.domain.productList)
                 .assertNoErrors()
@@ -179,7 +179,7 @@ class NetworkShopRepositoryTest {
 
         val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product, data.domain.product))
         //When
-        val expectedValue = repository.getProductsByCategory("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+        val expectedValue = repository.getProductByQuery("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
                 .test()
 
         //Then
@@ -199,7 +199,7 @@ class NetworkShopRepositoryTest {
 
         val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product))
         //When
-        val expectedValue = repository.getProductsByCategory("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+        val expectedValue = repository.getProductByQuery("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
                 .test()
 
         //Then
@@ -219,7 +219,7 @@ class NetworkShopRepositoryTest {
 
         val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product, data.domain.product))
         //When
-        val expectedValue = repository.getProductsByCategory("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+        val expectedValue = repository.getProductByQuery("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
                 .test()
 
         //Then
@@ -239,7 +239,7 @@ class NetworkShopRepositoryTest {
 
         val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product))
         //When
-        val expectedValue = repository.getProductsByCategory("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+        val expectedValue = repository.getProductByQuery("storeId", Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
                 .test()
 
         //Then

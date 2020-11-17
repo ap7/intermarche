@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.search
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.search.ProductList
@@ -36,8 +37,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
 
     }
 
-
-    override fun searchProduct(storeId: String, query: Query, withCache: Boolean): Single<ProductList> {
+    override fun getProductByQuery(storeId: String, query: Query, withCache: Boolean): Single<ProductList> {
         val keyBuilder = StringBuilder("")
         query.text?.let {
             keyBuilder.append(it)
@@ -68,7 +68,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
 
     override fun inValidateSearchProductCache() {
         cacheSearch.clear()
-     }
+    }
 
     private fun buildKeyForUsualProducts(accountId: String, store: Optional<Store>): String {
         val keyBuilder = StringBuilder("")
@@ -101,7 +101,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
                                     list[index]
                                 }
                                 cacheUsualProducts.put(buildKeyForUsualProducts(accountId, store), arrayCache)
-                                val resultList = list.map { it.toProduct(scoreLevels) }
+                                val resultList = list.toProducts(scoreLevels = scoreLevels)
                                 return@map resultList
                             }
                 }
@@ -118,10 +118,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
                 } else {
                     Single.just(emptyList())
                 }.flatMap { scoreLevels ->
-                    Single.just(it.toList()
-                                        .map {
-                                            it.toProduct(scoreLevels)
-                                        })
+                    Single.just(it.toList().toProducts(scoreLevels = scoreLevels))
                 }
 
             } ?: kotlin.run {

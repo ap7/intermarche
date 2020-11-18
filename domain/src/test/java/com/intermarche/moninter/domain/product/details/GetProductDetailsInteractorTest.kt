@@ -68,7 +68,7 @@ class GetProductDetailsInteractorTest {
     fun should_get_an_error_when_store_is_not_set() {
         // Given
         given(storesManager.getStoreOrError()).willReturn(Single.error(StoreStatusException(UserShouldChoose)))
-
+        given(scoreLevelsRepository.getScoreLevels()).willAnswer{Single.just(emptyList<ScoreLevel>())}
         // When
         val test = interactor.get(product).test()
 
@@ -82,9 +82,9 @@ class GetProductDetailsInteractorTest {
          val productDetails = deepMock<ProductDetails>()
         val myProduct = product.copy(idProduit = "myProductId")
         given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(id = "myStoreId")))
-        given(repository.getProductDetails(eq("myStoreId"), eq("myProductId"), eq(false)))
+        given(scoreLevelsRepository.getScoreLevels()).willAnswer{Single.just(emptyList<ScoreLevel>())}
+        given(repository.getProductDetails(eq("myStoreId"), eq("myProductId"), eq(false), eq(emptyList())))
                 .willReturn(Single.just(Optional(productDetails)))
-        given(scoreLevelsRepository.getScoreLevelByKey(any())).willAnswer { Single.just<Optional<ScoreLevel>>(empty()) }
 
         // When
         val test = interactor.get(myProduct).test()

@@ -434,6 +434,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                     }
                 }.subscribe({
                                 handler.post {
+                                    //TODO handel alternatives products
+                                    Timber.e(it.alternativesProducts.joinToString("::") { "${it.idProduit},${it.getScoreInnit()?.scoreLevel?.labelHeader?: "pas de score"}" })
                                     setDetails(it)
                                     isLoading.set(false)
                                 }

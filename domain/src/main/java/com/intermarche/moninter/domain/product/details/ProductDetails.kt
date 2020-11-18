@@ -14,19 +14,21 @@ import timber.log.Timber
 import java.util.Calendar
 import java.util.prefs.AbstractPreferences
 
-enum class SCORE_INNIT_TYPE(val typeTag:String){
-    STANDARD("0"),CUSTOM("1")
+enum class SCORE_INNIT_TYPE(val typeTag: String) {
+    STANDARD("0"), CUSTOM("1")
 }
 
 open class BaseScoreInnitObject(open val standardProductScoreInnit: ProductScoreInnit? = null,
-                                open val customProductScoreInnit: ProductScoreInnit?=null){
-    fun getScoreInnit():ProductScoreInnit?{
+                                open val customProductScoreInnit: ProductScoreInnit? = null) {
+    fun getScoreInnit(): ProductScoreInnit? {
         return customProductScoreInnit ?: standardProductScoreInnit
     }
-    fun getScoreInnitType():SCORE_INNIT_TYPE{
-        return if (customProductScoreInnit!=null) SCORE_INNIT_TYPE.CUSTOM else STANDARD
+
+    fun getScoreInnitType(): SCORE_INNIT_TYPE {
+        return if (customProductScoreInnit != null) SCORE_INNIT_TYPE.CUSTOM else STANDARD
     }
 }
+
 @Parcelize
 data class ProductDetails(val productInfo: ProductInfo?,
                           val nutritionFacts: NutritionFacts?,
@@ -38,8 +40,9 @@ data class ProductDetails(val productInfo: ProductInfo?,
                           val ecoparticipationDeee: Double?,
                           val productBrandImage: String?,
                           val productHeterogeneous: List<Product> = emptyList(),
-                          override  val standardProductScoreInnit: ProductScoreInnit?,
-                          override val  customProductScoreInnit: ProductScoreInnit?=null): BaseScoreInnitObject(standardProductScoreInnit,customProductScoreInnit),Parcelable
+                          val alternativesProducts: List<Product> = emptyList(),
+                          override val standardProductScoreInnit: ProductScoreInnit?,
+                          override val customProductScoreInnit: ProductScoreInnit? = null) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
 
 
 @Parcelize
@@ -107,7 +110,7 @@ data class ProductOrigin(val raisedAt: String?,
                          val origin: String?) : Parcelable
 
 @Parcelize
-data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(),val isBio: Boolean=false,val avoidables:List<ProductInnitQualification>?=null , val productInnitQualifications : List<ProductInnitQualification>?) : Parcelable {
+data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(), val isBio: Boolean = false, val avoidables: List<ProductInnitQualification>? = null, val productInnitQualifications: List<ProductInnitQualification>?) : Parcelable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
@@ -136,8 +139,9 @@ data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreL
 fun ProductScoreInnit.isAvoidableScore(): Boolean {
     return (score < 0f)
 }
+
 @Parcelize
-data class ProductInnitQualification (val key: Int, val details:String?):Parcelable
+data class ProductInnitQualification(val key: Int, val details: String?) : Parcelable
 
 @Parcelize
 data class Additive(val name: String, val rating: INNIT_ADDITIVE_RATING, val key: String = "") : Parcelable
@@ -203,5 +207,5 @@ enum class INNIT_ADDITIVE_RATING(val key: String) {
     SAFE("safe"), LOW("low"), MODERATE("moderate"), HIGH("high")
 }
 
-const val INNIT_BIO_KEY="BIO"
-const val BIO_KEY_JSON=69
+const val INNIT_BIO_KEY = "BIO"
+const val BIO_KEY_JSON = 69

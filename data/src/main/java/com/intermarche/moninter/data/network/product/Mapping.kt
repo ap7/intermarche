@@ -12,8 +12,6 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.hasBenefit
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -73,8 +71,8 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList()): 
                    lotItemQuantity = lotItemQuantity,
                    lotId = idLot,
                    productsLotList = lotListProductsJson?.toProducts(scoreLevels = emptyList())?: emptyList(),
-                   standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == standardProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
-                   customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel = scoreLevel.firstOrNull { it.key == customProductScoreInnitJson.scoreInnitRatingJson?.key },featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
+                   standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel,featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
+                   customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel,featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
                    weightUnit = weightUnit,
                    libelleGrammage = libelleGrammage)
 }

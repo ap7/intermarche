@@ -15,53 +15,28 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                                   private val scoreLevelsRepository: ScoreLevelsRepository) {
 
     fun get(product: Product): Single<ProductDetails> {
-        return storesManager.getStoreOrError()
-                .flatMap { store ->
-                    productDetailsRepository.getProductDetails(
-                            storeId = store.id,
-                            productId = product.idProduit,
-                            isMarketPlace = product.marketPlace != null
-                    )
-                }.map {
+        return getProductById(productId = product.idProduit, isMarketPlace = product.marketPlace != null)
+                .map {
                     it.get()
                 }
-                .flatMap { productDetails ->
-                    return@flatMap productDetails.getScoreInnit()?.let {
-                        Single.zip<Optional<ScoreLevel>, ProductDetails, ProductDetails>(scoreLevelsRepository.getScoreLevelByKey(it.keyRating), Single.just(productDetails), BiFunction { scoreLevel, productDetailsLocal ->
-                            productDetailsLocal.getScoreInnit()?.scoreLevel = scoreLevel.value
-                            return@BiFunction productDetailsLocal
-                        }).onErrorReturn { t ->
-                            Timber.e(t.toString())
-                            productDetails
-                        }
-                    } ?: kotlin.run {
-                        Single.just(productDetails)
-                    }
-                }
-
-
     }
 
 
-    fun getProductById(productId: String): Single<Optional<ProductDetails>> {
-        return storesManager.getStoreOrError()
-                .flatMap {
-                    productDetailsRepository.getProductDetails(
-                            storeId = it.id,
-                            productId = productId
-                    )
-                }.flatMap { productDetails ->
-                    return@flatMap productDetails.get().getScoreInnit()?.let {
-                        Single.zip<Optional<ScoreLevel>, Optional<ProductDetails>, Optional<ProductDetails>>(scoreLevelsRepository.getScoreLevelByKey(it.keyRating), Single.just(productDetails), BiFunction { scoreLevel, productDetailsLocal ->
-                            productDetailsLocal.get().getScoreInnit()?.scoreLevel = scoreLevel.value
-                            return@BiFunction productDetailsLocal
-                        }).onErrorReturn { t ->
-                            Timber.e(t.toString())
-                            productDetails
-                        }
-                    } ?: kotlin.run {
-                        Single.just(productDetails)
-                    }
+    fun getProductById(productId: String, isMarketPlace: Boolean = false): Single<Optional<ProductDetails>> {
+        return scoreLevelsRepository.getScoreLevels()
+                .onErrorReturn {
+                    Timber.e(it)
+                    emptyList()
+                }.flatMap { scoreLevels ->
+                    storesManager.getStoreOrError()
+                            .flatMap {
+                                productDetailsRepository.getProductDetails(
+                                        storeId = it.id,
+                                        productId = productId,
+                                        isMarketPlace = isMarketPlace,
+                                        scoreLevels = scoreLevels
+                                )
+                            }
                 }
     }
 

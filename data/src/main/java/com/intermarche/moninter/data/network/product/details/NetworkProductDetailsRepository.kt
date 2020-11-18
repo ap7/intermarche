@@ -10,6 +10,7 @@ import com.intermarche.moninter.data.network.product.details.NetworkProductDetai
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.toAdditiveDetailResponse
 import com.intermarche.moninter.domain.product.AdditiveDetail
+import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.utils.Optional
@@ -17,15 +18,14 @@ import io.reactivex.Single
 
 class NetworkProductDetailsRepository(private val productSearchApi: ProductSearchApi) : ProductDetailsRepository {
 
-    override fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean): Single<Optional<ProductDetails>> {
-
+    override fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean,scoreLevels:List<ScoreLevel> ): Single<Optional<ProductDetails>> {
         return productSearchApi.productDetails(storeId, productId, listOf(CATEGORISATION.toString(),
                                                                           INFORMATIONS.toString(),
                                                                           NUTRISCORE.toString(),
                                                                           NUTRITION.toString(),
                                                                           PRIX.toString(),
                                                                           ORIGINE.toString()),
-                                               if (isMarketPlace) Catalogue.MKP.value else null).map { Optional(it.toDomain()) }
+                                               if (isMarketPlace) Catalogue.MKP.value else null).map { Optional(it.toDomain(scoreLevels)) }
     }
 
     override fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>> {

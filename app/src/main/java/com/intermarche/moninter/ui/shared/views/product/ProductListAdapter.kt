@@ -296,7 +296,6 @@ class ProductListAdapter(private val context: Context,
             butterFlyModel?.let { safeButterFlyModel ->
 
                 butterFlyModel.stoButterfly.position = 0
-                tagManager.sendStoFormatBind(butterFlyModel.stoButterfly, butterFlyModel.buttonsButterfly.size)
 
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.getBackgroundImageURL(false)).into(view.banner)
                 Glide.with(view.context).load(butterFlyModel.stoButterfly.logoImageURL).into(view.logo_butterfly)

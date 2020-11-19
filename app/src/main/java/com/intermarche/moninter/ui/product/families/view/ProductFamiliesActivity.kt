@@ -107,7 +107,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         getViewModel {
-            stoFormatViewModelFactory.supply()
+            stoFormatViewModelFactory.supply(tagManager)
         }
         shelf = intent.extras?.getParcelable(ARG_SHELF_CATEGORY)!!
         universe = intent.extras?.getParcelable(ARG_UNIVERSE_CATEGORY)!!

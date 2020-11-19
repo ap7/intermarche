@@ -138,7 +138,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         butterFlyViewModel = getViewModel {
-            stoFormatViewModelFactory.supply()
+            stoFormatViewModelFactory.supply(tagManager)
         }
         butterFlyViewModel.stoFormat.observe(this, Observer<ButterFlyModel?> {
             searchViewManager.productListViewManager.addCriteoButterFly(it)

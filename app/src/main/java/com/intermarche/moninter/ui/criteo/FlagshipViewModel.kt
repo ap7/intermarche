@@ -43,7 +43,7 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                         private val resources: AndroidResources,
                         private val productListener: ProductRegularListener,
                         private val flagShipBannerClickListener: FlagShipBannerClickListener?,
-                        private val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository) {
+                        private val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository,tagManager) {
     val productsViewModelList = ObservableArrayList<FavouriteProductsItemViewModel>()
     val productsList = mutableListOf<Product>()
     var visible: ObservableBoolean = ObservableBoolean(false)

@@ -10,6 +10,7 @@ import com.criteo.storetailsdk.extras.StoEventCommunicator
 import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.models.StoButtonContent
 import com.criteo.storetailsdk.view.models.StoFormat
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -29,24 +30,26 @@ import timber.log.Timber
 abstract class StoFormatViewModel(
         private val shoppingCart: ShoppingCart,
         private val storesManager: UserStoresManager,
-        private val productSearchRepository: ProductSearchRepository) : ViewModel(), LifecycleObserver, StoFormatsListener {
+        private val productSearchRepository: ProductSearchRepository,
+        private val tagManager: TagManager) : ViewModel(), LifecycleObserver, StoFormatsListener {
     val compositeDisposable = CompositeDisposable()
 
     @OnLifecycleEvent(ON_CREATE)
     fun observeShoppingCartChange() {
         Timber.d("StoFormatViewModel init")
         compositeDisposable.add(shoppingCart.observeChanges(ITM)
-                                        .distinctUntilChanged()
-                                        .observeOn(AndroidSchedulers.mainThread())
-                                        .subscribe({ items ->
-                                                       onShoppingCartChanged(items)
-                                                   }, {
+                .distinctUntilChanged()
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({ items ->
+                    onShoppingCartChanged(items)
+                }, {
 
-                                                   }))
+                }))
 
     }
 
     abstract fun onShoppingCartChanged(items: Collection<Item>)
+
     @OnLifecycleEvent(ON_RESUME)
     fun addSotFormatsListener() {
         Timber.d("StoFormatViewModel add listener")

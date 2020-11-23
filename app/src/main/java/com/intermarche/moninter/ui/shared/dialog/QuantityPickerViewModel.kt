@@ -45,7 +45,7 @@ open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, val user
         val numberOfProductsToBeAdded = products.filter { !it.isMarketPlace && !cartProductsIds.contains(it.idProduit) }.size
         return (numberOfProductsToBeAdded + shoppingCartProductsCount) > MAXIMUM_ITM_PRODUCTS_COUNT
     }
-    fun getShoppingCartItem(ean13: String, offerId: String?=null): Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId]
+    fun getShoppingCartItem(ean13: String, offerId: String?=null, sellerId: String? = null): Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId, sellerId]
 
     private fun addLotProductIntoCart(product: Product, newQuantity: Int, oldQuantity: Int, withSync: Boolean, observer: CompletableObserver?, offerId: String?) {
         val productInCartIndex = shoppingCart.lotListProducts?.indexOfFirst {

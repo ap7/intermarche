@@ -50,7 +50,7 @@ class Data {
                 delivery = null,
                 offerId = offerId,
                 offers = emptyList(),
-                seller = Vendeur("Test", Ratings(3.5F, 12), ""),
+                seller = Vendeur(name = "Test", ratings = Ratings(3.5F, 12), detailSeller = ""),
                 state = "Neuf",
                 benefits = emptyList()
         )

@@ -19,5 +19,9 @@ data class SnapshotItem(val productId: String,
                         val acceptSubstitution: Boolean,
                         val quantity: Int,
                         val price: Double,
-                        val offers : List<SimilarOffer>?= emptyList(),
-                        val comment: String)
+                        val offers: List<SimilarOffer>? = emptyList(),
+                        val comment: String,
+                        val itemId: String? = null,
+                        val itemParentId: String? = null,
+                        val catalog: CatalogType? = null,
+                        val sellerId: String? = null)

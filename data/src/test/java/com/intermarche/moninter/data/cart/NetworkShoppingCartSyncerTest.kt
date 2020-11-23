@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.cart.EventJson.QuantityEventJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequestJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.ValorizationJson
+import com.intermarche.moninter.data.network.cart.newcart.CartApi
 import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -24,6 +25,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -56,12 +58,19 @@ import com.intermarche.moninter.data.network.store.Data as StoreData
 class NetworkShoppingCartSyncerTest {
     @Mock
     private lateinit var shoppingCartAPI: ShoppingCartApi
+
+    @Mock
+    private lateinit var cartApi: CartApi
+
     @Mock
     private lateinit var shoppingCartRepository: LocalShoppingCartRepository
+
     @Mock
     private lateinit var networkInfoStream: NetworkInfoStream
+
     @Mock
     private lateinit var onlinePreferences: OnlinePreferences
+
     @Mock
     private lateinit var storesManager: UserStoresManager
 
@@ -71,7 +80,7 @@ class NetworkShoppingCartSyncerTest {
     private val store = StoreData.Domain().store
 
     private val syncer by lazy {
-        NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, networkInfoStream, onlinePreferences, debounceTimeMillis = 100, checkoutApi = mock())
+        NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, cartApi, networkInfoStream, onlinePreferences, debounceTimeMillis = 100, checkoutApi = mock())
     }
 
     private val networkState = PublishSubject.create<Boolean>()
@@ -79,6 +88,7 @@ class NetworkShoppingCartSyncerTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        FeatureFlippingLocal.init(mock())
         given(networkInfoStream.observeNetworkInfo()).willReturn(networkState.map { NetworkInfo(it) })
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         syncer.initialize()

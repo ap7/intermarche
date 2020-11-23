@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.cart
 
+import android.content.SharedPreferences
 import android.os.Build
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
@@ -8,6 +9,8 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -16,6 +19,7 @@ import com.intermarche.moninter.utils.once
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment.application
@@ -32,8 +36,12 @@ class LocalShoppingCartDaoTest {
         LocalShoppingCartDao(wrappedDao = wrappedDao, context = application)
     }
 
+    @Mock
+    private val sharedPreferences = mock<SharedPreferences>()
+
     @Before
     fun setUp() {
+        FeatureFlippingLocal.init(sharedPreferences)
         ItmSchedulers.initForTests()
     }
 
@@ -90,7 +98,34 @@ class LocalShoppingCartDaoTest {
 
     }
 
-    private fun cartEvent(id: Long, type: DaoCartEventType) =
+    @Test
+    fun should_getEvents_fetch_SNAPSHOT_first_then_other_events_in_order_when_both_exist_in_DB_when_MKP_is_ON() {
+        // Given
+        given(sharedPreferences.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willReturn(true)
+        given(wrappedDao.getAllEventsV2()).willReturn(listOf(
+                cartEvent(5L, QUANTITY, "1"),
+                cartEvent(6L, QUANTITY, "1"),
+                cartEvent(7L, SNAPSHOT, "1"),
+                cartEvent(8L, SNAPSHOT, "1"),
+                cartEvent(9L, SNAPSHOT, "1"),
+                cartEvent(10L, CLEAR, "1"),
+                cartEvent(11L, QUANTITY, "1"),
+                cartEvent(12L, QUANTITY, "1")
+        ))
+
+        // When
+        val allEvents = dao.getAllEvents().test()
+
+        // Then
+        val result = allEvents.values()[0]
+        assertThat(result.map { it.id }).containsExactly(
+                7L, 8L, 9L, // SNAPSHOT
+                5L, 6L, 10L, 11L, 12L // Other events in order
+        ).inOrder()
+
+    }
+
+    private fun cartEvent(id: Long, type: DaoCartEventType, itemId: String? = null) =
             DaoCartEvent(
                     productId = "product$id",
                     privateData = "privateData$id",
@@ -101,6 +136,7 @@ class LocalShoppingCartDaoTest {
                     date = System.currentTimeMillis(),
                     amount = null,
                     id = id,
-                    comment = ""
+                    comment = "",
+                    itemId = itemId
             )
 }

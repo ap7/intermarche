@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.check
@@ -46,13 +47,15 @@ import org.threeten.bp.ZonedDateTime
 class LocalShoppingCartRepositoryTest {
 
     private val repository: LocalShoppingCartRepository by lazy {
-        LocalShoppingCartRepository(dao, converter, uuid, true)
+        LocalShoppingCartRepository(dao, converter, uuid, true, mock(), mock())
     }
 
     @Mock
     private lateinit var dao: LocalShoppingCartDao
+
     @Mock
     private lateinit var converter: ProductToDatabaseEntityConverter
+
     @Mock
     private lateinit var uuid: UUIDWrapper
 
@@ -61,6 +64,7 @@ class LocalShoppingCartRepositoryTest {
 
     @Before
     fun init() {
+        FeatureFlippingLocal.init(mock())
         given(converter.toJson(any())).willReturn("____product____")
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
         given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
@@ -79,6 +83,7 @@ class LocalShoppingCartRepositoryTest {
         Truth.assertThat(repository[defaultProduct.idProduit]!!.product).isEqualTo(defaultProduct)
         Mockito.verify(dao).insert(argThat {
             it.productId == defaultProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY
+                    && it.itemId == null
         })
     }
 
@@ -89,6 +94,7 @@ class LocalShoppingCartRepositoryTest {
         //Then
         Mockito.verify(dao).insert(argThat {
             it.productId == defaultProduct.idProduit && it.type == COMMENT && it.comment == "test"
+                    && it.itemId == null
         })
 
     }
@@ -127,9 +133,9 @@ class LocalShoppingCartRepositoryTest {
         val item = repository[defaultProduct.idProduit]
 
         // Then
-        Truth.assertThat(item).isNotNull()
-        Truth.assertThat(item!!.product).isEqualTo(defaultProduct)
-        Truth.assertThat(item.quantityIncrementCount).isEqualTo(2)
+        assertThat(item).isNotNull()
+        assertThat(item!!.product).isEqualTo(defaultProduct)
+        assertThat(item.quantityIncrementCount).isEqualTo(2)
     }
 
     @Test

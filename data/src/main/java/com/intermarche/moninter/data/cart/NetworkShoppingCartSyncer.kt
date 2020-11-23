@@ -14,6 +14,15 @@ import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJs
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequestJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
+import com.intermarche.moninter.data.network.cart.newcart.CartApi
+import com.intermarche.moninter.data.network.cart.newcart.EventJsonV2
+import com.intermarche.moninter.data.network.cart.newcart.EventJsonV2.CartSubstitutionEventJsonV2
+import com.intermarche.moninter.data.network.cart.newcart.EventJsonV2.ProductCommentEventJsonV2
+import com.intermarche.moninter.data.network.cart.newcart.EventJsonV2.ProductSubstitutionEventJsonV2
+import com.intermarche.moninter.data.network.cart.newcart.EventJsonV2.QuantityEventJsonV2
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRequestJson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2
+import com.intermarche.moninter.data.network.cart.newcart.toSynchronizedItems
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
@@ -38,20 +47,20 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
+import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeUnit.MILLISECONDS
 
 class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepository,
                                 private val storeManager: UserStoresManager,
                                 private val shoppingCartApi: ShoppingCartApi,
+                                private val cartApi: CartApi,
                                 private val networkInfoStream: NetworkInfoStream,
                                 private val onlinePreferences: OnlinePreferences,
                                 private val checkoutApi: CheckoutApi,
@@ -136,17 +145,18 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
         return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
-                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
-                            .map { it.toSynchronizedItems() }
-                            .onErrorResumeNext { throwable ->
-                                if (throwable is ShoppingCartConflictFoundException) {
-                                    throwable.synchronizedItems.conflict?.stockChanged?.let {
-                                        onlinePreferences.saveStockChanged(it)
-                                    }
-                                    return@onErrorResumeNext Single.just(throwable.synchronizedItems)
-                                } else {
-                                    Single.error(throwable)
+                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                        synchronizeAndWriteRepositoryV2(cartSnapshot, events, valorisationNeeded)
+                                .map { it.toSynchronizedItems() }
+                    } else {
+                        synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
+                                .map { it.toSynchronizedItems() }
+                    }
+                            .map {
+                                it.conflict?.stockChanged?.let { ids ->
+                                    onlinePreferences.saveStockChanged(ids)
                                 }
+                                it
                             }
                             .doOnSuccess {
                                 cartRepository.setSnapshotAfterSync(
@@ -157,7 +167,6 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 )
                             }
                 }
-
     }
 
     private fun getElementsForSync(isUserConnected: Boolean): Single<ElementsForSync> {
@@ -172,8 +181,13 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         val isUserConnected = onlinePreferences.getAuthProfile() != null
         return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
-                    synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
-                            .map { it.toSynchronizedItems() }
+                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                        synchronizeAndWriteRepositoryV2(cartSnapshot = cartSnapshot, events = events, valorisationNeeded = valorisationNeeded)
+                                .map { it.toSynchronizedItems() }
+                    } else {
+                        synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
+                                .map { it.toSynchronizedItems() }
+                    }
                             .onErrorResumeNext {
                                 if (it is ShoppingCartConflictFoundException) {
                                     return@onErrorResumeNext Single.just(it.synchronizedItems)
@@ -192,6 +206,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 }
     }
 
+    //TODO use synchronizeAndWriteRepositoryV2 for firstStep service call
     private fun forceSyncBlocking(): Single<ShoppingCartJson> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
         return cartRepository.getElementsForSync(isUserConnected)
@@ -233,8 +248,26 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 }.subscribeOn(ItmSchedulers.io())
     }
 
+    private fun synchronizeAndWriteRepositoryV2(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean): Single<ShoppingCartJsonV2> {
+        val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
+        val rcId = onlinePreferences.getAuthProfile()?.accountId
+        val keptEvents = (
+                events.filter { it.type != CLEAR }
+                ).map { it.toJsonV2(minimumEventDate) }
+        return storeManager.getStoreOrError()
+                .flatMap {
+                    cartApi.synchronizeCart(
+                            storeId = it.id,
+                            actions = getActions(valorisationNeeded),
+                            synchronizeCartRequestJson = SynchronizeCartRequestJson(
+                                    events = keptEvents
+                            ),
+                            rcId = rcId)
+                }.subscribeOn(ItmSchedulers.io())
+    }
+
     private fun getActions(valorisationNeeded: Boolean): List<String> =
-            if (!valorisationNeeded) emptyList() else listOf("VALORISATION", "ANIMATIONS")
+            if (!valorisationNeeded) emptyList() else if (FeatureFlippingConfig.isMarketplacev2Enabled()) listOf("VALUATION", "ANIMATIONS") else listOf("VALORISATION", "ANIMATIONS")
 
 
     private fun clearBasketIfNeeded(elementsForSync: ElementsForSync): Completable {
@@ -248,9 +281,18 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
             authProfile == null -> Completable.complete()
 
             // User is logged AND a clear event is in the pipe => process an API call to "clearItm shopping cart"
-            else -> shoppingCartApi
-                    .clear(authProfile.accountId)
-                    .subscribeOn(ItmSchedulers.io())
+            else -> if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                val cartSellers = elementsForSync.events.filter { it.type == CLEAR }.mapNotNull { it.sellerId }.toList()
+                Observable.fromIterable(cartSellers)
+                        .flatMapCompletable {
+                            cartApi.clearSellerCart(authProfile.accountId, it)
+                                    .subscribeOn(ItmSchedulers.io())
+                        }
+            } else {
+                shoppingCartApi
+                        .clear(authProfile.accountId)
+                        .subscribeOn(ItmSchedulers.io())
+            }
         }
     }
 
@@ -301,6 +343,51 @@ private fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
                 quantityCount = quantityCount ?: 0,
                 quantityIncrementation = quantityDiff,
                 productId = productId
+        )
+
+        CLEAR -> throw IllegalStateException("CLEAR events should not be sent as events inside sync !")
+    }
+}
+
+private fun CartEvent.toJsonV2(minimumEventDate: ZonedDateTime?): EventJsonV2 {
+    val eventDate = when {
+        minimumEventDate == null -> date
+        minimumEventDate > date -> minimumEventDate
+        else -> date
+    }
+
+    return when (type) {
+        QUANTITY -> QuantityEventJsonV2(
+                catalog = catalog,
+                itemId = itemId,
+                itemParentId = itemParentId,
+                modificationDate = eventDate,
+                quantityDiff = this.quantityDiff
+        )
+
+        SUBSTITUTION -> ProductSubstitutionEventJsonV2(
+                catalog = catalog,
+                itemId = itemId,
+                itemParentId = itemParentId,
+                acceptsSubstitution = acceptsSubstitution,
+                modificationDate = eventDate
+        )
+
+        COMMENT -> ProductCommentEventJsonV2(
+                catalog = catalog,
+                itemId = itemId,
+                itemParentId = itemParentId,
+                modificationDate = eventDate,
+                comment = this.comment
+        )
+
+        //Should not happen we do not have this events with V2
+        QUANTITY_MKP -> throw IllegalStateException("QUANTITY_MKP events should not exist with cart V2 !")
+
+        CART_SUBSTITUTION -> CartSubstitutionEventJsonV2(
+                catalog = catalog,
+                modificationDate = eventDate,
+                acceptsSubstitution = acceptsSubstitution
         )
 
         CLEAR -> throw IllegalStateException("CLEAR events should not be sent as events inside sync !")

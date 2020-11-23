@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
@@ -39,7 +40,7 @@ interface UserShoppingCartRepository {
      */
     operator fun get(ean13: String): Item?
 
-    operator fun get(idProduct: String, offerId: String): Item?
+    operator fun get(idProduct: String, offerId: String, sellerId: String? = null): Item?
 
     /**
      * Get all items in the basket.
@@ -47,9 +48,15 @@ interface UserShoppingCartRepository {
     fun getAll(cartType: CartType): Collection<Item>
 
     /**
+     * Get all items in the new basket V2.
+     * @return map of <Seller, List<products>>
+     */
+    fun getAllCartItemsV2(): MutableMap<CartSeller, List<Item>>
+
+    /**
      * Delete an element in the basket if it is present. Otherwise does nothing.
      */
-    fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)? = null)
+    fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)? = null, sellerId: String? = null)
 
     /**
      * Add products into cart.
@@ -62,12 +69,18 @@ interface UserShoppingCartRepository {
     fun deleteListOfProductsToCart(products: List<Product>): Completable
 
     fun addOrUpdateComment(product: Product, comment: String): Item
+
     /**
      * Clear the basket.
      */
     fun clearBasketItm(isUserConnected: Boolean)
 
+    fun clearSellerCart(isUserConnected: Boolean, sellerId: String)
+
     fun getTotalItems(): Int
+
+    //Get new cart total items count
+    fun getTotalItemsV2(): Int
 
 }
 

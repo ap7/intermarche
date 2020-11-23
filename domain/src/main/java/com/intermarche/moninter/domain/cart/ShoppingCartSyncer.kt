@@ -7,7 +7,7 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 
-abstract class ShoppingCartSyncer() : StartAppWorker() {
+abstract class ShoppingCartSyncer : StartAppWorker() {
 
     abstract val valorizationNeeded: BehaviorSubject<Boolean>
     abstract val needReLoggingNeed: BehaviorSubject<Boolean>

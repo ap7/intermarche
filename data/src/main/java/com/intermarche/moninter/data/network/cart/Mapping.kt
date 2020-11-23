@@ -61,7 +61,7 @@ internal fun ZonedDateTime.toJson(): String = format(DateTimeFormatter.ISO_OFFSE
 // SynchronizedItems
 internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
-        items = products.map { it.toItem() }.toJavaArrayList(),
+        items = products.map { it.toItem() },
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,

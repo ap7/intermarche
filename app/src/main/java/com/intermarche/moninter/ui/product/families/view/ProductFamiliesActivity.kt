@@ -226,7 +226,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.idProduit, product.marketPlace?.offerId)?.quantityIncrementCount
+        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.idProduit, product.marketPlace?.offerId, product.marketPlace?.seller?.id)?.quantityIncrementCount
                 ?: 0)
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY, universeName = universe.name, shelfName = shelf.name, familyName = viewManager.getCurrentFamilyName()), activityOptions.toBundle())
     }

@@ -15,7 +15,7 @@ sealed class SynchronizedItems {
     @Parcelize
     data class FilledSynchronizedItems(
             val lastSynchronizedDateTime: ZonedDateTime,
-            val items: ArrayList<Item>,
+            val items: List<Item>,
             val totalLoyaltyCardBenefit: Double?,
             val totalDiscount: Double?,
             val acceptsSubstitution: Boolean,
@@ -25,7 +25,8 @@ sealed class SynchronizedItems {
             val cartId: String? = null,
             val conflict: CheckoutConflicts? = null,
             val detailPaniers: DetailsPaniers? = null,
-            val lotProductsList: List<LotProductItem>? = null) : SynchronizedItems(), Parcelable
+            val lotProductsList: List<LotProductItem>? = null,
+            val carts: List<Cart>? = null) : SynchronizedItems(), Parcelable
 
     @Parcelize
     data class DetailsPaniers(
@@ -56,5 +57,36 @@ sealed class SynchronizedItems {
             val statutCalculCollectors: String?,
             val statutCalculFID: String?
     ) : Parcelable
+
+    @Parcelize
+    data class Cart(
+            val cartId: String?,
+            val lotProductsList: List<LotProductItem>? = null,
+            val animations: List<ShopAnimation>?,
+            val valorization: Valorization?,
+            val items: List<Item>,
+            val acceptsSubstitution: Boolean,
+            val cartType: CartType,
+            val amount: Double,
+            val numberItems: Int,
+            val seller: CartSeller?,
+            val conflict: CheckoutConflicts? = null
+    ) : Parcelable
+
+    @Parcelize
+    data class Valorization(
+            val totalDiscount: Double,
+            val totalLoyaltyCardBenefit: Double,
+            val collectors: List<Collector>) : Parcelable
+
+    @Parcelize
+    data class CartSeller(
+            val id: String?,
+            val name: String?
+    ) : Parcelable
+
+    enum class CartType {
+        PDV, MKP
+    }
 
 }

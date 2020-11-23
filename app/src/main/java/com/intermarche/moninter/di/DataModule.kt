@@ -60,6 +60,7 @@ import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
+import com.intermarche.moninter.data.network.cart.newcart.CartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
@@ -109,7 +110,11 @@ import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
-import com.intermarche.moninter.domain.*
+import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
@@ -164,8 +169,8 @@ import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import com.intermarche.moninter.domain.wording.WordingCache
 import com.intermarche.moninter.domain.wording.WordingRepository
-import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
@@ -205,8 +210,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideUserSession(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, newsletterOptionsStorage: LocalNewsletterOptionsStorage, shoppingCartSyncer: ShoppingCartSyncer,userCacheService: UserCacheService): UserSession {
-        return ItmUserSession(onlinePreferences, authStateManager, newsletterOptionsStorage, shoppingCartSyncer,userCacheService)
+    fun provideUserSession(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, newsletterOptionsStorage: LocalNewsletterOptionsStorage, shoppingCartSyncer: ShoppingCartSyncer, userCacheService: UserCacheService): UserSession {
+        return ItmUserSession(onlinePreferences, authStateManager, newsletterOptionsStorage, shoppingCartSyncer, userCacheService)
     }
 
     @Provides
@@ -279,8 +284,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideLocalShoppingCartRepository(localShoppingCartDao: LocalShoppingCartDao, converter: ProductToDatabaseEntityConverter, onlinePreferences: OnlinePreferences): ShoppingCartRepository {
-        return LocalShoppingCartRepository(localShoppingCartDao, converter, isUserConnectedInit = onlinePreferences.containsAccount())
+    fun provideLocalShoppingCartRepository(localShoppingCartDao: LocalShoppingCartDao, converter: ProductToDatabaseEntityConverter, onlinePreferences: OnlinePreferences, cartApi: CartApi): ShoppingCartRepository {
+        return LocalShoppingCartRepository(localShoppingCartDao, converter, isUserConnectedInit = onlinePreferences.containsAccount(), onlinePreferences = onlinePreferences, cartApi = cartApi)
     }
 
     @Provides
@@ -304,8 +309,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideShoppingCartSyncer(cartRepository: ShoppingCartRepository, checkoutApi: CheckoutApi, storesManager: UserStoresManager, shoppingCartApi: ShoppingCartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
-        return NetworkShoppingCartSyncer(cartRepository, storesManager, shoppingCartApi, networkInfoStream, onlinePreferences, checkoutApi)
+    fun provideShoppingCartSyncer(cartRepository: ShoppingCartRepository, checkoutApi: CheckoutApi, storesManager: UserStoresManager, shoppingCartApi: ShoppingCartApi, cartApi: CartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
+        return NetworkShoppingCartSyncer(cartRepository, storesManager, shoppingCartApi, cartApi, networkInfoStream, onlinePreferences, checkoutApi)
     }
 
     @Provides
@@ -734,7 +739,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideUserCacheService(productSearchRepository: ProductSearchRepository,  favouriteListsRepository: FavouriteListsRepository, onlinePreference : OnlinePreferences, storesManager: UserStoresManager): UserCacheService{
-        return UserCacheService(productSearchRepository,favouriteListsRepository,onlinePreference,storesManager)
+    fun provideUserCacheService(productSearchRepository: ProductSearchRepository, favouriteListsRepository: FavouriteListsRepository, onlinePreference: OnlinePreferences, storesManager: UserStoresManager): UserCacheService {
+        return UserCacheService(productSearchRepository, favouriteListsRepository, onlinePreference, storesManager)
     }
 }

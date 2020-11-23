@@ -1,0 +1,19 @@
+package com.intermarche.moninter.data.network.cart.newcart
+
+import io.reactivex.Completable
+import io.reactivex.Single
+import retrofit2.http.Body
+import retrofit2.http.DELETE
+import retrofit2.http.POST
+import retrofit2.http.Path
+import retrofit2.http.Query
+
+interface CartApi {
+    @POST("panier/v1/stores/{storeId}/carts")
+    fun synchronizeCart(@Path("storeId") storeId: String, @Query("actions") actions: List<String>, @Body synchronizeCartRequestJson: SynchronizeCartRequestJson,
+                        @Query("customerId") rcId: String?): Single<SynchronizeCartResponseJson.ShoppingCartJsonV2>
+
+    @DELETE("panier/v1/customer/{customerId}/carts")
+    fun clearSellerCart(@Path("customerId") accountId: String,
+                          @Query("sellerId") sellerId: String): Completable
+}

@@ -25,6 +25,7 @@ import com.intermarche.moninter.data.network.account.score.SmartConsoPreferences
 import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
+import com.intermarche.moninter.data.network.cart.newcart.CartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
@@ -233,6 +234,14 @@ class NetworkModule {
 
     @Provides
     @Singleton
+    fun provideCartApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): CartApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = urlEnvConfig.cartApiBaseUrl,
+                             gsonConverterFactory = gsonConverterFactory).create(CartApi::class.java)
+    }
+
+    @Provides
+    @Singleton
     fun provideCheckoutApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): CheckoutApi {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = urlEnvConfig.checkoutApiBaseUrl,
@@ -401,8 +410,8 @@ class NetworkModule {
     }
 
     @Provides
-    fun provideSmartConsoPreferncesRepository(smartConsoPrefrencesApi: SmartConsoPreferencesApi, questionnaireDao: SmartConsoPreferencesQuestionnaireDao, exceptionReporter: ExceptionReporter,userCacheService: UserCacheService): SmartConsoPreferencesRepository {
-        return SmartConsoPresencesRepositoryImp(smartConsoPrefrencesApi, questionnaireDao, exceptionReporter,userCacheService)
+    fun provideSmartConsoPreferncesRepository(smartConsoPrefrencesApi: SmartConsoPreferencesApi, questionnaireDao: SmartConsoPreferencesQuestionnaireDao, exceptionReporter: ExceptionReporter, userCacheService: UserCacheService): SmartConsoPreferencesRepository {
+        return SmartConsoPresencesRepositoryImp(smartConsoPrefrencesApi, questionnaireDao, exceptionReporter, userCacheService)
 
     }
 

@@ -15,6 +15,8 @@ import kotlinx.android.parcel.Parcelize
 data class ProductJson(
         @SerializedName("idProduit") val productId: String? = null,
         @SerializedName("identifier") val productIdNtf: String? = null,
+        @SerializedName("itemId") val itemId: String? = null,
+        @SerializedName("itemParentId") val itemParentId: String? = null,
         @SerializedName("produitEan13") val ean13: String?,
         @SerializedName("marque") val brand: String?,
         @SerializedName("libelle") val label: String?,
@@ -53,7 +55,7 @@ data class ProductJson(
         @SerializedName("idLot") val idLot: Int? = null,
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("score") val standardProductScoreInnitJson: ProductScoreInnitJson? = null,
-        @SerializedName("customScore") val customProductScoreInnitJson: ProductScoreInnitJson?=null,
+        @SerializedName("customScore") val customProductScoreInnitJson: ProductScoreInnitJson? = null,
         @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
         @SerializedName("poidsUnite") val weightUnit: Int? = null) : Parcelable {
 
@@ -97,6 +99,8 @@ data class ProductMarketPlaceJson(
 data class SimilarOfferJson(
         val bestOffer: Boolean,
         val delivery: Delivery?,
+        @SerializedName("itemId") val itemId: String? = null,
+        @SerializedName("itemParentId") val itemParentId: String? = null,
         @SerializedName("offerId", alternate = arrayOf("offer_id")) val offerId: String?,
         @SerializedName("unit_price", alternate = arrayOf("prix", "unitPrice")) val price: Double,
         @SerializedName("price") val amount: Double?,

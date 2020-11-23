@@ -66,7 +66,9 @@ private fun ProductEntity.asDomain(isCurrentBenefitEnabled: Boolean = false) = P
         isMarketPlace = marketPlace != null,
         marketPlace = marketPlace?.asDomaine(),
         libelleGrammage = libelleGrammage,
-        weightUnit = weightUnit
+        weightUnit = weightUnit,
+        itemId = itemId,
+        itemParentId = itemParentId
 )
 
 private fun Product.asEntity() = ProductEntity(
@@ -101,12 +103,16 @@ private fun Product.asEntity() = ProductEntity(
         catalog = if (marketPlace != null) "MKP" else "PDV",
         marketPlace = marketPlace?.asEntity(),
         libelleGrammage = libelleGrammage,
-        weightUnit = weightUnit
+        weightUnit = weightUnit,
+        itemId = itemId,
+        itemParentId = itemParentId
 )
 
 data class SimilarOfferEntity(val bestOffer: Boolean,
                               val delivery: Delivery?,
                               val offerId: String?,
+                              val itemId: String? = null,
+                              val itemParentId: String? = null,
                               val price: Double,
                               val amount: Double?,
                               val state: String?,
@@ -124,7 +130,7 @@ data class ProductMarketPlaceEntity(val delivery: Delivery?,
                                     val seller: Vendeur?)
 
 fun SimilarOffer.asEntity(): SimilarOfferEntity {
-    return SimilarOfferEntity(bestOffer, delivery, offerId, price, amount, state, seller, prixBarre, quantity, stock, benefits?.map { it.toBenefitEntity() })
+    return SimilarOfferEntity(bestOffer, delivery, offerId, itemId, itemParentId, price, amount, state, seller, prixBarre, quantity, stock, benefits?.map { it.toBenefitEntity() })
 }
 
 fun ProductMarketPlace.asEntity(): ProductMarketPlaceEntity {
@@ -132,7 +138,7 @@ fun ProductMarketPlace.asEntity(): ProductMarketPlaceEntity {
 }
 
 fun SimilarOfferEntity.asDomaine(): SimilarOffer {
-    return SimilarOffer(bestOffer, delivery, offerId, price, amount, state, seller, prixBarre, quantity, stock, benefits?.map { it.fromBenefitEntity() })
+    return SimilarOffer(bestOffer, itemId, itemParentId, delivery, offerId, price, amount, state, seller, prixBarre, quantity, stock, benefits?.map { it.fromBenefitEntity() })
 
 }
 
@@ -281,7 +287,9 @@ data class ProductEntity(
         @SerializedName("catalog") val catalog: String,
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceEntity?,
         @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
-        @SerializedName("poidsUnite") val weightUnit: Int? = null)
+        @SerializedName("poidsUnite") val weightUnit: Int? = null,
+        @SerializedName("itemId") val itemId: String? = null,
+        @SerializedName("itemParentId") val itemParentId: String? = null)
 
 data class CollectorEntity(
         @SerializedName("collectorLabel") val collectorLabel: String,

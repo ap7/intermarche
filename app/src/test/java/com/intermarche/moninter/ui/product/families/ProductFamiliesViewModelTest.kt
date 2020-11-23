@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.families
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -20,7 +19,6 @@ import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
-import org.mockito.BDDMockito
 import org.mockito.Mockito.verify
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as productData
@@ -48,7 +46,7 @@ class ProductFamiliesViewModelTest {
         shoppingCart = mock()
         localPreferences = mock()
         storesManager = mock()
-        viewModel = ProductFamiliesViewModel(repository, shoppingCart, storesManager, userSession = mock(),tagContext = mock())
+        viewModel = ProductFamiliesViewModel(repository, shoppingCart, storesManager, userSession = mock(), tagContext = mock())
     }
 
     @Test
@@ -84,10 +82,10 @@ class ProductFamiliesViewModelTest {
     fun should_get_shopping_cart_item_mkp() {
         // Given
         val product = productData.domain.product
-        given(shoppingCart[eq(product.idProduit), eq("091313")]).willReturn(Item(product, 2, true, true, offerId = "091313"))
+        given(shoppingCart[eq(product.idProduit), eq("091313"), eq("13")]).willReturn(Item(product, 2, true, true, offerId = "091313"))
 
         // When
-        val cartItem = viewModel.getShoppingCartItem("3571492480009", "091313")
+        val cartItem = viewModel.getShoppingCartItem("3571492480009", "091313", "13")
 
         // Then
         assertThat(cartItem).isNotNull()
@@ -112,7 +110,7 @@ class ProductFamiliesViewModelTest {
         val product = productData.domain.product.copy(marketPlace = productData.domain.marketPlace)
 
         // When
-        viewModel.updateItemQuantity(product, 2,offerId = productData.domain.marketPlace.offerId)
+        viewModel.updateItemQuantity(product, 2, offerId = productData.domain.marketPlace.offerId)
 
         // Then
         verify(shoppingCart).addProductIntoCart(eq(product), eq(2), eq(true), ArgumentMatchers.isNull(), eq(productData.domain.offerId))

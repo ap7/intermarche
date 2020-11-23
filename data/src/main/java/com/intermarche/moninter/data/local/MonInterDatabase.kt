@@ -13,11 +13,12 @@ import com.intermarche.moninter.data.local.product.category.ProductCategoryDao
 import com.intermarche.moninter.data.local.product.category.ProductCategoryEntity
 import com.intermarche.moninter.data.search.UserQuery
 import com.intermarche.moninter.data.search.UserQueryDao
+import com.intermarche.moninter.domain.cart.CatalogType
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 
-@TypeConverters(Converters::class, DaoCartEventTypeConverters::class)
+@TypeConverters(Converters::class, DaoCartEventTypeConverters::class, DaoCatalogTypeConverters::class)
 @Database(entities = [
     ProductCategoryEntity::class,
     ConfigEntity::class,
@@ -28,7 +29,7 @@ import org.threeten.bp.format.DateTimeFormatter
 
 abstract class MonInterDatabase : RoomDatabase(), DaoProvider {
     companion object {
-        const val VERSION = 16
+        const val VERSION = 17
     }
 }
 
@@ -51,4 +52,12 @@ class Converters {
         return LocalDateTime.parse(dateTime, DateTimeFormatter.ISO_LOCAL_DATE_TIME)
     }
 
+}
+
+class DaoCatalogTypeConverters {
+    @TypeConverter
+    fun enumToString(enum: CatalogType): String = enum.name
+
+    @TypeConverter
+    fun stringToEnum(string: String): CatalogType = CatalogType.valueOf(string)
 }

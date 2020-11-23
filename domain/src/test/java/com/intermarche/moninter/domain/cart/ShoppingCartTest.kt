@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
@@ -13,6 +14,7 @@ import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
@@ -38,6 +40,7 @@ class ShoppingCartTest {
     @Mock lateinit var cartRepository: ShoppingCartRepository
     @Mock lateinit var syncer: ShoppingCartSyncer
     @Mock lateinit var userSession: UserSession
+    @Mock lateinit var sharedPreferences: SharedPreferences
     private val localShoppingCart by lazy {
         ShoppingCart(shoppingCartRepository = cartRepository,
                      syncer = syncer,
@@ -55,6 +58,7 @@ class ShoppingCartTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        FeatureFlippingLocal.init(sharedPreferences)
         given(syncer.valorizationNeeded).willReturn(BehaviorSubject.createDefault(false))
     }
 
@@ -69,7 +73,7 @@ class ShoppingCartTest {
         localShoppingCart.delete(product, true, null, null)
 
         //Then
-        verify(cartRepository).delete(eq(product.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
+        verify(cartRepository).delete(eq(product.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
         verify(syncer).notifyChange()
     }
 
@@ -82,9 +86,7 @@ class ShoppingCartTest {
         val item1 = Item(product1, price = product1.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = null, quantityIncrementCount = 2)
         val item2 = Item(product2, price = product2.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = null, quantityIncrementCount = 2)
         val item3 = Item(product2, price = product2.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = "09193", quantityIncrementCount = 2)
-        val onSuccess1 = {
 
-        }
         //When
         localShoppingCart.delete(listOf(item1, item2, item3))
 
@@ -92,15 +94,15 @@ class ShoppingCartTest {
         verify(cartRepository).delete(productId = eq(product1.idProduit), offerId = ArgumentMatchers.isNull(), onSuccess = ArgumentMatchers.argThat {
             it?.invoke()
             true
-        })
+        }, sellerId = ArgumentMatchers.isNull())
         verify(cartRepository).delete(eq(product2.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.argThat {
             it?.invoke()
             true
-        })
+        }, sellerId = ArgumentMatchers.isNull())
         verify(cartRepository).delete(eq(product2.idProduit), eq("09193"), ArgumentMatchers.argThat {
             it?.invoke()
             true
-        })
+        }, sellerId = ArgumentMatchers.isNull())
         verify(syncer, once()).notifyChange()
     }
 

@@ -35,6 +35,8 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList()): 
     val productType = type?.toType()
     val quantityIncrement = if (productType != PVI) 1 else (pviIncrement ?: 0)
     return Product(idProduit = productId ?: ean13 ?: "",
+                   itemId = itemId,
+                   itemParentId = itemParentId,
                    brand = brand.nullIfEmpty(),
                    label = label ?: "",
                    idProduitNtf = productIdNtf,

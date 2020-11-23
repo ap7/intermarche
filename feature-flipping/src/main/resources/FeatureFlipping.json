@@ -259,6 +259,11 @@
       "id": "additives_explanations",
       "name": "Expl. Additifs",
       "isEnabled": true
+    },
+    {
+      "id": "marketPlaceV2",
+      "name": "MarketPlace V2",
+      "isEnabled": false
     }
   ]
 }

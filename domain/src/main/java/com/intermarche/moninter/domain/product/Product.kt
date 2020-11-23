@@ -13,6 +13,8 @@ import kotlinx.android.parcel.Parcelize
 data class Product(
         val idProduit: String,
         val idProduitNtf: String?,
+        val itemId: String? = null,
+        val itemParentId: String? = null,
         val brand: String?,
         val label: String,
         val conditioning: String?,
@@ -45,10 +47,10 @@ data class Product(
         val lotItemQuantity: Int? = null,
         val lotId: Int? = null,
         val productsLotList: List<Product>? = emptyList(),
-        @Transient override val standardProductScoreInnit: ProductScoreInnit?=null,
-        @Transient override val customProductScoreInnit:ProductScoreInnit?=null,
+        @Transient override val standardProductScoreInnit: ProductScoreInnit? = null,
+        @Transient override val customProductScoreInnit: ProductScoreInnit? = null,
         val libelleGrammage: String? = null,
-        val weightUnit: Int? = null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit,standardProductScoreInnit = standardProductScoreInnit) {
+        val weightUnit: Int? = null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
 
     enum class LotType {
         PICNIC,
@@ -124,6 +126,7 @@ data class Delivery(
 
 @Parcelize
 data class Vendeur(
+        val id: String? = null,
         val name: String? = "",
         @SerializedName("rating") val ratings: Ratings?,
         @SerializedName("url") val detailSeller: String?
@@ -148,6 +151,8 @@ data class ProductMarketPlace(
 @Parcelize
 data class SimilarOffer(
         val bestOffer: Boolean,
+        val itemId: String? = null,
+        val itemParentId: String? = null,
         val delivery: Delivery?,
         @SerializedName("offerId", alternate = arrayOf("offer_id")) val offerId: String?,
         @SerializedName("unit_price", alternate = arrayOf("prix")) val price: Double,
@@ -174,3 +179,10 @@ data class States(
 ) : Parcelable
 
 fun Product.hasPicnicLotProducts(): Boolean = this.typeLot == PICNIC && !this.productsLotList.isNullOrEmpty()
+
+fun Product.getChosenOffer(offerId: String?) = marketPlace?.offers?.firstOrNull {
+    it.offerId == offerId
+}
+
+const val ITM_SELLER_ID = "itm-id-01"
+const val ITM_SELLER_NAME = "Intermarche"

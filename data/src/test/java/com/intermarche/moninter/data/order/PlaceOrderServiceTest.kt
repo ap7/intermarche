@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -33,6 +34,7 @@ class PlaceOrderServiceTest {
 
     @Before
     fun setUp() {
+        FeatureFlippingLocal.init(mock())
         given(shoppingCartRepository.getAll(ITM)).willReturn(emptyList())
         given(shoppingCartRepository.cartId).willReturn("cartId")
     }

@@ -1,0 +1,84 @@
+package com.intermarche.moninter.data.network.cart.newcart
+
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartJson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.ValorizationJson
+import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
+import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Cart
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
+import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.utils.toJavaArrayList
+
+fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
+        lastSynchronizedDateTime = lastSynchronizedDate,
+        items = emptyList(),
+        totalLoyaltyCardBenefit = valorization?.totalLoyaltyCardBenefit,
+        totalDiscount = valorization?.totalDiscount,
+        acceptsSubstitution = true,
+        amount = amount,
+        conflict = metaData?.invalid?.toCheckoutConflicts(),
+        animations = animations?.map { it.toShopAnimation() },
+        collectors = valorization?.collectors?.map {
+            it.toCollector()
+        } ?: emptyList(),
+        cartId = null,
+        detailPaniers = null,
+        lotProductsList = carts?.firstOrNull { it.cartType == PDV }?.lotProductsList?.map { it.toDomain() } ?: emptyList(),
+        carts = carts?.map { it.toDomain() }
+)
+
+private fun CartJson.toDomain(): Cart = Cart(
+        cartId = cartId,
+        lotProductsList = lotProductsList?.map { it.toDomain() } ?: emptyList(),
+        animations = animations?.map { it.toShopAnimation() },
+        valorization = valorization?.toDomain(),
+        items = products.map { it.toItem(seller.toDomain()) },
+        acceptsSubstitution = acceptsSubstitution,
+        cartType = cartType,
+        amount = amount,
+        numberItems = numberItems,
+        seller = seller.toDomain(),
+        conflict = metaData?.invalid?.toCheckoutConflicts()
+)
+
+private fun ShoppingCartJsonV2.ItemJson.toItem(seller: CartSeller): Item {
+    return product.toProduct().let { domainProduct ->
+        Item(
+                product = domainProduct,
+                quantityIncrementCount = quantity,
+                acceptsSubstitution = acceptsSubstitution,
+                isSynced = true,
+                price = this.price ?: domainProduct.computePrice(quantity),
+                comment = comment,
+                seller = seller
+        )
+    }
+}
+
+private fun CartSellerJson.toDomain() = CartSeller(id = id,
+                                                   name = name)
+
+private fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscount = totalDiscount,
+                                                                     totalLoyaltyCardBenefit = totalLoyaltyCardBenefit,
+                                                                     collectors = collectors.map { it.toCollector() })
+
+private fun ShoppingCartJsonV2.ItemLotJson.toDomain(): LotProductItem = LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
+
+
+fun ShoppingCartJsonV2.CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts.toJavaArrayList(),
+                                                                                                          unavailableProducts = unavailableProducts.toJavaArrayList(),
+                                                                                                          noStockProducts = noStockProducts.toJavaArrayList(),
+                                                                                                          stockChanged = stockChanged.toJavaArrayList())
+
+private fun ShoppingCartJsonV2.CollectorJson.toCollector(): Collector {
+    return Collector(collectorId = collectorId, collectorLibelle = libelleCollector, collectorNumber = vignetteNumber, collectorPictoUrl = vignettePicto)
+}

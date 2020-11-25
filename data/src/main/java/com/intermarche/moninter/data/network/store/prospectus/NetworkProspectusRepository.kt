@@ -12,6 +12,8 @@ import io.reactivex.Single
 
 class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                                   private val prospectusApiLegacy: ProspectusApiLegacy,
+                                  private val prospectusProductApi: ProspectusProductApi,
+                                  private val prospectusProductLegacyApi: ProspectusProductLegacyApi,
                                   private val cacheHomeProspectus: Cache<Array<HomeProspectus>>,
                                   private val cacheProspectus: Cache<Prospectus>,
                                   private val cacheProductList: Cache<ProspectusProductListResponseJson>) : ProspectusRepository {
@@ -62,7 +64,7 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
         val queryBrands = brands.joinToString(",").nullIfEmpty()
         val queryUniverses = universes.joinToString(",").nullIfEmpty()
         val finalCall = fromCache
-                ?: (if (FeatureFlippingConfig.isCacomEnabled()) prospectusApi.getCatalog(prospectusId, query, queryBrands, queryUniverses) else prospectusApiLegacy.getCatalogLegacy(prospectusId, query, queryBrands, queryUniverses))
+                ?: (if (FeatureFlippingConfig.isCacomEnabled()) prospectusProductApi.getCatalog(prospectusId, query, queryBrands, queryUniverses) else prospectusProductLegacyApi.getCatalogLegacy(prospectusId, query, queryBrands, queryUniverses))
                         .doOnSuccess { cacheProductList.put(key, it) }
 
         return finalCall.map { it.toProspectusProducts() }

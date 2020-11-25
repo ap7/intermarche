@@ -21,6 +21,7 @@ import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.kapture
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.times
@@ -40,6 +41,8 @@ import org.mockito.junit.MockitoJUnitRunner
 class NetworkProspectusRepositoryTest {
 
     @Mock private lateinit var api: ProspectusApi
+    @Mock private lateinit var apiProduct: ProspectusProductApi
+    @Mock private lateinit var apiProductLegacy: ProspectusProductLegacyApi
     @Mock private lateinit var apiLegacy: ProspectusApiLegacy
     @Mock private lateinit var homeProspectusCache: Cache<Array<HomeProspectus>>
     @Mock private lateinit var prospectusCache: Cache<Prospectus>
@@ -50,7 +53,7 @@ class NetworkProspectusRepositoryTest {
     private lateinit var repository: NetworkProspectusRepository
     @Before
     fun before() {
-        repository = NetworkProspectusRepository(api, apiLegacy, homeProspectusCache, prospectusCache, prospectusListCache)
+        repository = NetworkProspectusRepository(api, apiLegacy, apiProduct, apiProductLegacy, homeProspectusCache, prospectusCache, prospectusListCache)
         FeatureFlippingLocal.init(mockPrefs)
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { true }
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getBonPlanId(), false)).willAnswer { true }
@@ -220,7 +223,7 @@ class NetworkProspectusRepositoryTest {
         given(prospectusListCache.get(any())).willReturn(null)
         val p1 = Data.Json().prospectusProduct1
         val response = listOf(p1).toResponse()
-        given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
+        given(apiProduct.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
         val test = repository.getProspectusProductsAndFilters(17, forceLoad = false).test()
@@ -243,7 +246,7 @@ class NetworkProspectusRepositoryTest {
         given(prospectusListCache.get(any())).willReturn(null)
         val p1 = Data.Json().prospectusProduct1
         val response = listOf(p1).toResponse()
-        given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
+        given(apiProduct.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
         val test = repository.getProspectusProductsAndFilters(17, forceLoad = false).test()
@@ -288,7 +291,7 @@ class NetworkProspectusRepositoryTest {
         val p1 = Json().prospectusProduct1
 
         val response = listOf(p1).toResponse()
-        given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
+        given(apiProduct.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
         val test = repository.getProspectusProductsAndFilters(17, forceLoad = true).test()
@@ -305,7 +308,7 @@ class NetworkProspectusRepositoryTest {
 
         verify(prospectusListCache).put(startsWith("17"), argThat { it.products.size == 1 }, any())
         verify(prospectusListCache, never()).get(any())
-        verify(api).getCatalog(eq(17), any(), any(), any())
+        verify(apiProduct).getCatalog(eq(17), any(), any(), any())
     }
 
 
@@ -315,7 +318,7 @@ class NetworkProspectusRepositoryTest {
         val p1 = Json().prospectusProduct1
 
         val response = listOf(p1).toResponse()
-        given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
+        given(apiProduct.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
         val test = repository.getProspectusProductsAndFilters(17, forceLoad = true).test()
@@ -332,14 +335,14 @@ class NetworkProspectusRepositoryTest {
 
         verify(prospectusListCache).put(startsWith("17"), argThat { it.products.size == 1 }, any())
         verify(prospectusListCache, never()).get(any())
-        verify(api).getCatalog(eq(17), any(), any(), any())
+        verify(apiProduct).getCatalog(eq(17), any(), any(), any())
     }
 
 
     @Test
     fun should_use_different_keys_for_cache_when_queries_change() {
         // Given
-        given(api.getCatalog(any(), any(), any(), any())).willReturn(Single.error(IllegalStateException("Test error")))
+        given(apiProduct.getCatalog(any(), any(), any(), any())).willReturn(Single.error(IllegalStateException("Test error")))
 
         // When
         repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1", "2")).test() // Same key

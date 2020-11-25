@@ -156,20 +156,23 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     open fun onUserShakePhone() {
-        if (dialog?.isShowing == true||usabillaFragment!=null) return
-        val screenShot = getScreenshotBitmapFromView(rootView)
-        dialog = showAlertDialog {
-            setIcon(R.drawable.ic_shake)
-            setTitle(R.string.smart_conso_review_dialog_title)
-            setMessage(R.string.smart_conso_review_dialog_message)
-            setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _ ->
-                dialog.dismiss()
-                forceLoadUsabilla(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY,screenShot= screenShot)
-            }
-            setNegativeButton(R.string.cancel) { dialog, _ ->
-                dialog.dismiss()
+        if (dialog?.isShowing == true||usabillaFragment!=null||!::rootView.isInitialized) return
+        rootView.post {
+            val screenShot = getScreenshotBitmapFromView(rootView)
+            dialog = showAlertDialog {
+                setIcon(R.drawable.ic_shake)
+                setTitle(R.string.smart_conso_review_dialog_title)
+                setMessage(R.string.smart_conso_review_dialog_message)
+                setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _ ->
+                    dialog.dismiss()
+                    forceLoadUsabilla(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY,screenShot= screenShot)
+                }
+                setNegativeButton(R.string.cancel) { dialog, _ ->
+                    dialog.dismiss()
+                }
             }
         }
+
     }
 
     private val usabillaReceiverClosePassive: BroadcastReceiver = object : BroadcastReceiver() {
@@ -552,6 +555,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     protected fun getScreenshotBitmapFromView(view: View?): Bitmap? {
         view?.let {
+            if (view.width<0||view.height<0) return null
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             bitmap.eraseColor(Color.WHITE)
             val canvas = Canvas(bitmap)

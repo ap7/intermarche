@@ -24,6 +24,8 @@ class ProductAdditiveViewHolder(val additive: AdditiveDetail,
     val title = "${additive.name?.display} (${additive.name?.code})"
     val color = Color.parseColor(additiveLevel?.color)
 
+    val hasSources = additive.sources != null
+
     var isTileExpanded = ObservableBoolean(false)
     var arrowRotation = ObservableFloat(0f)
 

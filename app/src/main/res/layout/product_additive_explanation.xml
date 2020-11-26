@@ -130,7 +130,7 @@
 
 		<TextView
 			android:id="@+id/text_additive_sources"
-			visible="@{model.tileExpanded}"
+			visible="@{model.tileExpanded &amp;&amp; model.hasSources}"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:layout_marginLeft="@dimen/value_16dp"

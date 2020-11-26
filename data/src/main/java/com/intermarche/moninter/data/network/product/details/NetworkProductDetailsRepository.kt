@@ -30,8 +30,7 @@ class NetworkProductDetailsRepository(private val productSearchApi: ProductSearc
 
     override fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>> {
         return productSearchApi
-                //TODO change here once WS is available
-                .additiveDetails("https://run.mocky.io/v3/e80911e9-53f7-46f3-a21a-e386c7ad8cfb")
+                .additiveDetails(ids)
                 .map {
                    it.toAdditiveDetailResponse() ?: arrayListOf()
                 }

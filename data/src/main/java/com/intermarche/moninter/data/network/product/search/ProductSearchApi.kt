@@ -60,8 +60,8 @@ interface ProductSearchApi {
     @GET("produits/v2/pdvs/{pdvId}/galeries?scope=BOUTIQUES")
     fun shopGalleries(@Path("pdvId") storeId: String): Single<ShopGaleriesJson>
 
-    //TODO change that when WS is available
-    @GET
-    fun additiveDetails(@Url url: String): Single<AdditiveDetailResponseJson>
+
+    @GET("/produits/v1/products/additives?country=FR")
+    fun additiveDetails(@Query("keys") keys: String): Single<AdditiveDetailResponseJson>
 
  }

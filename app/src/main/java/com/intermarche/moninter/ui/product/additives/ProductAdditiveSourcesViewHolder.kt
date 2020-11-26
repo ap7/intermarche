@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.product.additives
 
-import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableFloat
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.AdditiveDetailSource

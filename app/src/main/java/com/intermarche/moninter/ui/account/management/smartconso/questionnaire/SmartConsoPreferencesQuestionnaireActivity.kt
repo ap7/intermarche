@@ -7,7 +7,6 @@ import android.os.Handler
 import android.util.DisplayMetrics
 import android.view.Menu
 import android.view.MenuItem
-import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.PagerSnapHelper
 import com.intermarche.moninter.R
@@ -15,7 +14,6 @@ import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireAc
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
-import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import com.intermarche.moninter.tools.databinding.bind
@@ -32,7 +30,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
-import kotlinx.android.synthetic.main.smartconso_milestone.*
 import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 import javax.inject.Inject
 
@@ -45,8 +42,6 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
             putExtra(SMART_CONSO_PREFERENCES_KEY, smartConsoPreferences)
         }
     }
-
-    private var reviewDialog: AlertDialog? = null
 
     @Inject
     lateinit var factoryViewModel: SmartConsoPreferencesQuestionnaireViewModelFactory
@@ -88,8 +83,32 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
 
 
     override fun onBackPressed() {
+        if (viewModel.shouldDisplayAlertExit()) {
+            displayExitAlert()
+        } else {
+            confirmOnBack()
+        }
+    }
+
+    private fun confirmOnBack() {
         UsabillaKeysUtils.prepareNextEventToBeSent(USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT)
         finish()
+    }
+
+    private fun displayExitAlert() {
+        showAlertDialog {
+            this.setIcon(R.drawable.img_warning)
+            this.setTitle(R.string.smart_questionnaire_quitting_title)
+            this.setMessage(R.string.smart_questionnaire_quitting_message)
+            this.setCancelable(false)
+            this.setPositiveButton(R.string.milestone_continue) { dialogInterface, _ ->
+                dialogInterface.dismiss()
+            }
+            this.setNegativeButton(R.string.leave) { dialogInterface, _ ->
+                dialogInterface.dismiss()
+                confirmOnBack()
+            }
+        }
     }
 
     private fun observeViewModels() {
@@ -140,11 +159,17 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == R.id.filter){
-            startActivityForResult(SmartConsoQuestionsFilterActivity.createIntent(this, viewModel.refreshFilters.value, viewModel.smartConsoPreferencesQuestionnaire), FILTERS_ACTIVITY_RESULT_KEY)
+        return when (item.itemId) {
+            R.id.filter -> {
+                startActivityForResult(SmartConsoQuestionsFilterActivity.createIntent(this, viewModel.refreshFilters.value, viewModel.smartConsoPreferencesQuestionnaire), FILTERS_ACTIVITY_RESULT_KEY)
+                true
+            }
+            android.R.id.home -> {
+                onBackPressed()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
         }
-        return super.onOptionsItemSelected(item)
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

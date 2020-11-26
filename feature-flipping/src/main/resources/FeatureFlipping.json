@@ -274,6 +274,11 @@
       "id": "alternatives_products",
       "name": "Produits alternatifs",
       "isEnabled": true
+    },
+    {
+     "id": "smartconso_questionnaire_warning_exit",
+      "name": "Sortie Questionnaire",
+      "isEnabled": true
     }
   ]
 }

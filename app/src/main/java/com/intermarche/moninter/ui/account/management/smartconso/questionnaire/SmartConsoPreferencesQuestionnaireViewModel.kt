@@ -258,6 +258,12 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     private fun getCurrentPositionFromQuestion(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion): Int? {
         return rawDisplayedQuestionsEntriesList.indexOf(rawDisplayedQuestionsEntriesList.firstOrNull { it.questionId == smartConsoPreferencesQuestion.questionId })
     }
+
+    fun shouldDisplayAlertExit(): Boolean {
+        val enoughAnswers = !FeatureFlippingConfig.isSmartconsoQuestionnaireWarningExitEnabled() || answersFilled.size >= 2 || smartConsoPreferences?.answers?.size ?: 0 >= 2
+        return !enoughAnswers
+    }
+
     //endregion
 
     //region Filters Related

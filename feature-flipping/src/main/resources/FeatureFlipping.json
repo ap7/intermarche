@@ -264,6 +264,11 @@
       "id": "marketPlaceV2",
       "name": "MarketPlace V2",
       "isEnabled": false
+    },
+    {
+      "id": "alternatives_products",
+      "name": "Produits alternatifs",
+      "isEnabled": true
     }
   ]
 }

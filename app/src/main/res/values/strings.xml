@@ -1623,9 +1623,9 @@
     <string name="add_product_to_shopping_list_button">Ajouter</string>
 
     <!--Flash sal -->
-    <string name="flash_chrono_withoutDay">VENTE FLASH %02dH %02dM %02dS</string>
-    <string name="flash_chrono_withDay">VENTE FLASH %02dJ %02dH %02dM %02dS</string>
-    <string name="flash_sale_stock">%d Exemplaires</string>
+    <string name="flash_chrono_withoutDay">%02dH %02dM %02dS</string>
+     <string name="flash_chrono_withDay">%02dJ %02dH %02dM %02dS</string>
+     <string name="flash_sale_stock">%d Exemplaires</string>
 
     <string name="alcohol_law_title">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans</string>
     <string name="alcohol_law_text">La preuve de majorité de l\'acheteur est exigée au moment de la vente en ligne. CODE DE LA SANTÉ PUBLIQUE, ART.L.3342–1 et L.3353–3</string>
@@ -1875,6 +1875,9 @@
     <string name="analytics_debug_title">Analytics</string>
     <string name="tag_detail_empty">TAG VIDE</string>
     <string name="product_qualification_details_header">Labels</string>
+    <string name="product_alternatives_details_header">Ces produits peuvent vous intéresser</string>
+    <string name="product_alternatives_suggestion_text">Parce que mieux manger\n c’est avant tout\n mieux choisir</string>
+    <string name="flash_sale">Vente flash</string>
 
 
 </resources>

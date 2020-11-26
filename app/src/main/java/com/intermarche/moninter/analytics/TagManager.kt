@@ -1191,6 +1191,10 @@ class TagManager(private val tagLooper: TagLooper,
         fireBaseTagManager.sendEventName(SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT)
     }
 
+    fun sendAlternativeProductsInteraction(){
+        fireBaseTagManager.sendEventName(INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT)
+    }
+
     fun tagUsabillaAcccount() {
         onlinePreferences.getAccount()?.email?.let {
             Usabilla.customVariables["user_email"] = it
@@ -1256,6 +1260,7 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_QUESTIONNAIRE_50 = "mon_score_innit_mi_parcours"
         const val SCREEN_QUESTIONNAIRE_100 = "mon_score_innit_fin_parcours"
         const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT = "questionnaire_completed"
+        const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT="interact_alternative_section"
 
     }
 

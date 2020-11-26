@@ -102,6 +102,8 @@
     <color name="red_innit">#ce0100</color>
     <color name="orange_dark_innit">#fd6324</color>
     <color name="green_dark_innit">#3d9d28</color>
+    <color name="green_opacity_innit">#bb16641d</color>
+    <color name="green_custom_innit">#16641d</color>
     <color name="red_init_explanation">#ef1033</color>
     <color name="grey_init">#dadada</color>
 
@@ -119,9 +121,10 @@
     <color name="smart_conso_progression_start_color">#ffd000</color>
     <color name="smart_conso_progression_end_color">#ffb400</color>
     <color name="smart_conso_accent_color">#16641D</color>
-    <color name="text_smart_conso_title">#343434</color>
+	<color name="text_smart_conso_title">#343434</color>
     <color name="end_color_smart_conso">#16641d</color>
     <color name="start_color_smart_conso">#549539</color>
     <color name="text_color_title_score">#1d1d1d</color>
+    <color name="flash_sale_text_color_alternative">#fff371</color>
 
 </resources>

@@ -35,6 +35,7 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
+import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -309,15 +310,15 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideSearchViewModelFactory(networkInfoStream: NetworkInfoStream,
-                               productSearchRepository: ProductSearchRepository,
-                               shoppingCart: ShoppingCart,
-                               storesManager: UserStoresManager,
-                               locale: Locale,
-                               resources: AndroidResources,
-                               exceptionReporter: ExceptionReporter,
-                               userSession: UserSession,
-                               tagContext: TagContext,
-                               homeGalleriesInteractor: GetHomeGalleriesInteractor): SearchViewModelFactory {
+                                      productSearchRepository: ProductSearchRepository,
+                                      shoppingCart: ShoppingCart,
+                                      storesManager: UserStoresManager,
+                                      locale: Locale,
+                                      resources: AndroidResources,
+                                      exceptionReporter: ExceptionReporter,
+                                      userSession: UserSession,
+                                      tagContext: TagContext,
+                                      homeGalleriesInteractor: GetHomeGalleriesInteractor): SearchViewModelFactory {
         return SearchViewModelFactory(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, getHomeGalleriesInteractor = homeGalleriesInteractor)
     }
 
@@ -685,8 +686,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession, scoreLevelsRepository: ScoreLevelsRepository): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession, scoreLevelsRepository = scoreLevelsRepository)
+    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession, scoreLevelsRepository: ScoreLevelsRepository, dynamicPositionsRepository: DynamicPositionsRepository): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository)
     }
 
     @Provides

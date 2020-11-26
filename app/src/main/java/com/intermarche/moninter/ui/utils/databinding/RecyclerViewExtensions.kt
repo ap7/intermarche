@@ -45,8 +45,7 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
 }
 
 
-
-@BindingAdapter("autobind", "layoutManager", "firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate","verticalSapceDp", "horizontalSpaceDp", requireAll = false)
+@BindingAdapter("autobind", "layoutManager","firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "verticalSapceDp", "horizontalSpaceDp","forceLayoutManager" ,requireAll = false)
 fun autobind(recycler: RecyclerView,
              autobindedViewModels: List<AutobindedViewModel>?,
              layoutManager: LayoutManager?,
@@ -57,14 +56,16 @@ fun autobind(recycler: RecyclerView,
              lastPositionReachedEvent: InverseBindingListener?,
              adaptPagingUpdate: Boolean?,
              verticalSapceDp: Int?,
-             horizontalSpaceDp: Int?) {
+             horizontalSpaceDp: Int?,
+             forceLayoutManager: Boolean?=false) {
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }
-    recycler.layoutManager = layoutManager
-            ?: LinearLayoutManager(recycler.context, VERTICAL, false)
-    (recycler.adapter!! as AutobindedViewModelAdapter).apply {
+    if (!sameLayoutManger(new = layoutManager,old = recycler.layoutManager)||forceLayoutManager==true){
+        recycler.layoutManager = layoutManager?:LinearLayoutManager(recycler.context, VERTICAL, false)
+    }
+     (recycler.adapter as? AutobindedViewModelAdapter)?.apply {
         this.replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate)
     }
 
@@ -115,9 +116,12 @@ fun flagShipAutoBind(recycler: RecyclerView,
     }
 }
 
-private fun sameLayoutManger(new: LayoutManager, old: LayoutManager?): Boolean {
-    return if (old == null) false else {
-        old::class == new::class
+private fun sameLayoutManger(new: LayoutManager?, old: LayoutManager?): Boolean {
+    return when (old) {
+        is GridLayoutManager -> if (new is GridLayoutManager) old.spanCount == new.spanCount else false
+        is LinearLayoutManager -> if (new is LinearLayoutManager) new.orientation == old.orientation else false
+        is StaggeredGridLayoutManager -> if (new is StaggeredGridLayoutManager) new.orientation == old.orientation && new.spanCount == old.spanCount else false
+        else -> false
     }
 }
 
@@ -155,8 +159,7 @@ private fun onScroll(recycler: RecyclerView, firstPosition: Int?, lastPosition: 
 
 @InverseBindingAdapter(attribute = "firstPosition", event = "firstPositionChangedEvent")
 fun captureFirstPosition(view: RecyclerView): Int {
-    val layoutManager = view.layoutManager
-    return when (layoutManager) {
+    return when (val layoutManager = view.layoutManager) {
         is GridLayoutManager -> layoutManager.findFirstVisibleItemPosition()
         is LinearLayoutManager -> layoutManager.findFirstVisibleItemPosition()
         else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager?.javaClass}") }
@@ -170,6 +173,15 @@ fun captureLastPosition(view: RecyclerView): Int {
         is GridLayoutManager -> layoutManager.findLastVisibleItemPosition()
         is LinearLayoutManager -> layoutManager.findLastVisibleItemPosition()
         else -> 0.also { Timber.e("Could not find item position for unknown manager type ${layoutManager?.javaClass}") }
+    }
+}
+
+
+@BindingAdapter("onScrollListener")
+fun addSOnScrollListener(view: RecyclerView,onScrollListener: OnScrollListener?){
+    onScrollListener?.let {
+        view.addOnScrollListener(it)
+
     }
 }
 
@@ -233,7 +245,7 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
         holder.data = viewModels[position]
     }
 
-    fun AutobindedViewModelAdapter.replaceData(contentModels: List<AutobindedViewModel>, adaptPagingUpdate: Boolean?) {
+    fun replaceData(contentModels: List<AutobindedViewModel>, adaptPagingUpdate: Boolean?) {
         viewModels.forEach {
             it.onCleared()
         }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<data>
+
+		<variable
+			name="modelRecommended"
+			type="com.intermarche.moninter.ui.product.details.AlternativeViewModel" />
+	</data>
+
+		<androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+			xmlns:tools="http://schemas.android.com/tools"
+			autobind="@{modelRecommended.items}"
+			itemDecoration="@{modelRecommended.getItemDecoration()}"
+			layoutManager="@{modelRecommended.getAvailableLayoutManager(context)}"
+			onScrollListener="@{modelRecommended.onScrollListener}"
+			visible="@{modelRecommended.visible}"
+			android:layout_width="wrap_content"
+			android:layout_height="match_parent"
+			android:layout_marginTop="@dimen/value_8dp"
+			android:paddingBottom="@dimen/value_8dp"
+			tools:listitem="@layout/alternative_product_item" />
+
+
+</layout>

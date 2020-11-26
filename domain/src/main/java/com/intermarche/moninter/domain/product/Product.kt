@@ -50,7 +50,9 @@ data class Product(
         @Transient override val standardProductScoreInnit: ProductScoreInnit? = null,
         @Transient override val customProductScoreInnit: ProductScoreInnit? = null,
         val libelleGrammage: String? = null,
-        val weightUnit: Int? = null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
+        val weightUnit: Int? = null,
+        @Transient val provider: String? = null,
+        @Transient val isRecommended: Boolean = false) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
 
     enum class LotType {
         PICNIC,

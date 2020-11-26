@@ -138,6 +138,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
             scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_SMALL_DELAY)
         }
     }
+
     //endregion
 
     //region Answers handling

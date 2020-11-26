@@ -1,9 +1,12 @@
 package com.intermarche.moninter.di
 
+import com.google.gson.Gson
+import com.intermarche.moninter.data.network.DynamicPositionsRepositoryImp
 import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
 import com.intermarche.moninter.data.network.faq.FAQRepositoryImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
+import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -282,5 +285,11 @@ class DomainModule {
     @Singleton
     fun provideFAQRepository(remoteConfigContract: RemoteConfigContract): FAQRepository {
         return FAQRepositoryImp(remoteConfigContract = remoteConfigContract)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDynamicPositionRepository(remoteConfigContract: RemoteConfigContract, gson: Gson):DynamicPositionsRepository{
+        return DynamicPositionsRepositoryImp(remoteConfigContract,gson)
     }
 }

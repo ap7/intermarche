@@ -116,20 +116,20 @@
 						app:layout_constraintTop_toBottomOf="@id/textDescQuestionnaire"
 						tools:text="Amicitiam valet illud lorem potius pra illud lorem potius praecipi dum potius praecipi dum fuit praecipi dum fuit " />
 
-					<androidx.recyclerview.widget.RecyclerView
-						android:id="@+id/container_answer"
-						autobind="@{model.answersAvailable}"
-						android:layout_width="match_parent"
-						android:layout_height="wrap_content"
-						android:layout_marginLeft="@dimen/value_32dp"
-						android:layout_marginTop="@dimen/value_32dp"
-						android:layout_marginRight="@dimen/value_32dp"
-						android:layout_marginBottom="@dimen/value_8dp"
-						android:fillViewport="true"
-						android:nestedScrollingEnabled="false"
-						app:layoutManager="@{model.getAnswersLayoutManager(containerAnswer)}"
-						app:layout_constraintTop_toBottomOf="@id/textSubDescQuestionnaire" />
-				</LinearLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/container_answer"
+                        autobind="@{model.answersAvailable}"
+                        layoutManager="@{model.getAnswersLayoutManager(containerAnswer)}"
+                        forceLayoutManager="@{true}"
+                         android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="@dimen/value_32dp"
+                        android:layout_marginTop="@dimen/value_32dp"
+                        android:layout_marginRight="@dimen/value_32dp"
+                        android:layout_marginBottom="@dimen/value_8dp"
+                        android:fillViewport="true"
+                        android:nestedScrollingEnabled="false"
+                        app:layout_constraintTop_toBottomOf="@id/textSubDescQuestionnaire" />
+                </LinearLayout>
 
 			</androidx.core.widget.NestedScrollView>
 

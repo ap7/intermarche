@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.details
 import android.util.Log
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.details.Additive
 import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
@@ -55,7 +56,7 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
                 nutritionFacts = categories?.nutritionFacts?.toDomain(),
                 productHeterogeneous = productsHeterogeneous?.toProducts(scoreLevels = scoreLevels)
                         ?: emptyList(),
-                alternativesProducts = alternativeProductsJson?.toProducts(scoreLevels = scoreLevels)
+                alternativesProducts = alternativeProductsJson?.map { it.toDomain(scoreLevels) }
                         ?: emptyList(),
                 standardProductScoreInnit = productScoreInnitDefaultJson.toDomain(scoreLevels,featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
                 customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels,featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled())
@@ -73,6 +74,12 @@ private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         energyKJ = energyKJ?.toInt(),
         carbohydrates = carbohydrates
 )
+
+private fun AlternativeProductJson.toDomain(scoreLevels: List<ScoreLevel>):Product{
+   return productJson.toProduct(scoreLevels,provider,isRecommended = true)
+
+
+}
 
 private fun ProductNutriscoreJson?.toDomain() = ProductNutriscore(id = this?.id,
                                                                   label = this?.label,

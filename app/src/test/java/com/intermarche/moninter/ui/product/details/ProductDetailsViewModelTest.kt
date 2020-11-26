@@ -69,7 +69,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = null, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock())
+    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = null, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(),productListener = mock(),dynamicPositionsRepository = mock())
 
 
     /* ****************************************
@@ -215,7 +215,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock(),productListener = mock(),dynamicPositionsRepository = mock())
         viewModel.initViewModel()
 
         //Then
@@ -227,7 +227,7 @@ class ProductDetailsViewModelTest {
         //given
         FeatureFlippingLocal.init(mockPrefs)
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock(),productListener = mock(),dynamicPositionsRepository = mock())
         viewModel.initViewModel()
 
         //Then

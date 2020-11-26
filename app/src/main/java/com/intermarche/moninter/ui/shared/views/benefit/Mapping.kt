@@ -29,16 +29,19 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
     is ImmediateReduction -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
                                        rightText = WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_TEXT).toSpannable(),
+                                       endIcon = R.drawable.ic_bri_end,
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction))
 
     is LoyaltyCardBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_loyalty_card),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
                                        rightText = WordingServiceImp.getStringByName(BENEFIT_LOYALTY_CARD_TEXT).format(amount.toInt()).toSpannable(),
+                                       endIcon = R.drawable.ic_loyalty_card_benefit_end,
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_loyalty_card))
 
     is BundleDiscount -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_bundle_discount),
                                    leftText = toLeftText(resources, locale, currency).toSpannable(),
                                    rightText = toRightText(resources),
+                                   endIcon = R.drawable.ic_bundle_end,
                                    leftTextWidth = resources.getDimension(if (type == BundleDiscount.Type.UNIT) R.dimen.benefit_text_left_width_bundle_discount_unit else R.dimen.benefit_text_left_width_bundle_discount))
 
     is ProspectusBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_prospectus),

@@ -27,6 +27,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
+
 class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragment), SignInDialog.Callbacks {
 
     //================================================
@@ -129,4 +130,5 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
         displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
     }
 }
+
 

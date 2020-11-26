@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
@@ -32,33 +33,26 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
+import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
+import com.intermarche.moninter.ui.product.details.OpenedFrom.*
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
-import com.intermarche.moninter.utils.HIGHLIGHT_PRODUCT_DETAILS
-import com.intermarche.moninter.utils.TapTargetUtils
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.into
+import com.intermarche.moninter.utils.*
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
 import kotlinx.android.synthetic.main.product_qualifaction_details_container_layout.*
@@ -67,7 +61,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback {
+class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback, FavouriteProductsViewModel.AlternativeProductListener {
 
 
     companion object {
@@ -77,13 +71,15 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         private const val MKP_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_mkp"
         private const val INNIT_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_innit"
 
+        private const val AUTH_REQUEST_CODE = 1
+
         private const val EXTRA_PRODUCT = "EXTRA_PRODUCT"
         private const val EXTRA_PRODUCTDETAILS = "EXTRA_PRODUCTDETAILS"
         private const val OPENED_FROM = "OPENED_FROM"
         private const val EXTRA_UNIVERSE_NAME = "universe_name"
         private const val EXTRA_SHELF_NAME = "shelf_name"
         private const val EXTRA_FAMILY_NAME = "family_name"
-        private const val DELAY_TIME_SCROLL:Long = 200
+        private const val DELAY_TIME_SCROLL: Long = 200
 
         fun createIntent(context: Context, product: Product, from: OpenedFrom?, universeName: String? = null, shelfName: String? = null, familyName: String? = null): Intent =
                 context.intentFor<ProductDetailsActivity>()
@@ -168,7 +164,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         tagContext.updatePageBrand(product.brand)
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext, this) }
         val transition = window.sharedElementEnterTransition
         if (openedFrom?.hasTransition != true) {
             viewModel.initViewModel()
@@ -209,7 +205,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                 if (isScrollToNutritionTableEnabled){
                     Handler().postDelayed({if (!isFinishing) scrollToView(nutritionTable,true)
 
-                                          },200)
+                                          },DELAY_TIME_SCROLL)
 
                 }else{
                     isScrollToNutritionTableEnabled=true
@@ -229,7 +225,16 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             }
         })
         viewModel.goToSmartConsoPreferencesObservable.observe(this, Observer {
-            goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
+            if (viewModel.isUserSignedIn()) {
+                goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
+            } else {
+                goTo(CheckoutAuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
+            }
+        })
+      viewModel.scrollToAlternativesObservable.observe(this, Observer {
+          Handler().postDelayed({if (!isFinishing) scrollToView(product_alternatives_container,true)
+
+          },DELAY_TIME_SCROLL)
         })
        viewModel.goToAdditivesExplanationObservable.observe(this, Observer {
             goTo(ProductAdditivesExplanationActivity.createIntent(this, it))
@@ -310,6 +315,13 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         super.onPause()
         viewModel.listener = null
         dialog?.dismiss()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == AUTH_REQUEST_CODE && resultCode==Activity.RESULT_OK) {
+            goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -433,6 +445,26 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                                   scrollToView(description_label_innit,true)
                               },DELAY_TIME_SCROLL)
 
+    }
+
+    override fun onAddToFavouriteListClick(product: Product) {
+        tagManager.sendAddToSHoppingListInteractionEvent(this, product.idProduit)
+        ChooseBetweenShoppingListsDialogFragment.newInstance(product = product, fragmentManager = supportFragmentManager)
+    }
+
+    override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
+        addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
+            viewModel.updateItemQuantity(model.product, quantity)
+            tagManager.sendProductAddBasketCriteo(model.product, stoFormat)
+        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))?.show()
+    }
+
+    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+        QuantityPickerDialog.show(this, model.product, viewModel.shoppingCart[model.product.idProduit]?.quantityIncrementCount, offerId = null)
+    }
+
+    override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
+        goTo(createIntent(this, product, null))
     }
 
 }

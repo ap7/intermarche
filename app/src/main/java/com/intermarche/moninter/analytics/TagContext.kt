@@ -21,6 +21,8 @@ import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_SLOT_TIME_K
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_TOTAL_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_CODE_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_IS_RECOMMENDED
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_RECOMMENDATION_PROVIDER
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_TYPE_DIMENSION
@@ -523,7 +525,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val PRODUCT_DIMENSION_66 = "dimension66"
         const val PRODUCT_SCORE_INNIT_TYPE_DIMENSION = "dimension108"
         const val PRODUCT_SOCRE_INNIT_VALUE_DIMENSION = "dimension109"
-        const val PRODUCT_SCORE_INNIT_VAPORIZATION_DIMENSION = "dimension110"
+        const val PRODUCT_IS_RECOMMENDED = "dimension118"
+        const val PRODUCT_RECOMMENDATION_PROVIDER = "dimension119"
         const val PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION = "dimension120"
         const val PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION = "dimension121"
 
@@ -560,6 +563,13 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
                 }
 
             }
+        }
+    }
+
+    if (FeatureFlippingConfig.isAlternativesProductsEnabled()) {
+        bundle.putInt(PRODUCT_IS_RECOMMENDED, if (this.isRecommended) 1 else 0)
+        this.provider?.let {
+            bundle.putString(PRODUCT_RECOMMENDATION_PROVIDER, it.toSlugify())
         }
     }
 

@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.toZonedDateTime
 import timber.log.Timber
 
 
-internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList()): Product {
+internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), provider: String? = null, isRecommended: Boolean = false): Product {
     // Clean Data : in json, product price is strikethroughPrice when discount is applied
     val benefits = try {
         benefits?.map { it.toBenefit() }
@@ -72,11 +72,14 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList()): 
                    typeLot = typeLot,
                    lotItemQuantity = lotItemQuantity,
                    lotId = idLot,
-                   productsLotList = lotListProductsJson?.toProducts(scoreLevels = emptyList())?: emptyList(),
-                   standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel,featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
-                   customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel,featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
+                   productsLotList = lotListProductsJson?.toProducts(scoreLevels = emptyList())
+                           ?: emptyList(),
+                   standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel, featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
+                   customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel, featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
                    weightUnit = weightUnit,
-                   libelleGrammage = libelleGrammage)
+                   libelleGrammage = libelleGrammage,
+                   isRecommended = isRecommended,
+                   provider = provider)
 }
 
 fun List<ProductJson>.toProducts(withFilter: Boolean = false, scoreLevels: List<ScoreLevel>): List<Product> {

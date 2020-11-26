@@ -6,17 +6,21 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.product.FlashSaleViewModel" />
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.product.FlashSaleViewModel" />
     </data>
 
 
-    <androidx.constraintlayout.widget.ConstraintLayout visible="@{model.isFlashSale}"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        visible="@{model.isFlashSale}"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_flash_sale"
         android:padding="@dimen/value_8dp">
 
-        <ImageView android:id="@+id/icon_flash_sale"
+        <ImageView
+            android:id="@+id/icon_flash_sale"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_flash_sale"
@@ -24,10 +28,26 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView android:id="@+id/flash_sale_chronometer"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/flash_sale_title"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
+            android:fontFamily="@font/intermarche"
+            android:text="@string/flash_sale"
+            android:textColor="@color/white"
+            android:textSize="@{model.isInCell?@dimen/flash_sale_text_size_cell:@dimen/flash_sale_text_size_product_details}"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/icon_flash_sale"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:textSize="9sp" />
+
+        <TextView
+            android:id="@+id/flash_sale_chronometer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_2dp"
             android:fontFamily="@font/intermarche"
             android:text="@{model.flashSaleChronoText}"
             android:textColor="@color/white"
@@ -35,12 +55,13 @@
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/flash_sale_number"
-            app:layout_constraintStart_toEndOf="@id/icon_flash_sale"
+            app:layout_constraintStart_toEndOf="@+id/flash_sale_title"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Vente flash 1j 7h 12m 14s"
+            tools:text="1j 7h 12m 14s"
             tools:textSize="9sp" />
 
-        <TextView android:id="@+id/flash_sale_number"
+        <TextView
+            android:id="@+id/flash_sale_number"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_4dp"

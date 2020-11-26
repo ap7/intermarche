@@ -119,9 +119,14 @@ class FavouriteProductsViewModel(
         fun onAddToFavouriteListClick(product: Product)
     }
 
+    interface AlternativeProductListener : ProductRegularListener {
+        fun onAddToFavouriteListClick(product: Product)
+    }
+
     interface ProductRegularListener : BaseProductsListListener {
         fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat? = null)
         fun onShoppingCartQuantityClick(model: CellProductModel)
+
     }
 
     interface FavoriteCheckListener {
@@ -711,7 +716,31 @@ class UsualProductHeaderViewModel(nbrProducts: Int,
 }
 
 
-class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
+class AlternativeProductItemViewHolder(cellModel: CellProductModel,
+                                       resources: AndroidResources,
+                                       listener: BaseProductsListListener?,
+                                       private val isUserConnected: Boolean = false,
+                                       layout: Int=R.layout.alternative_product_item): FavouriteProductsItemViewModel(cellModel, resources, listener, expandedViews = hashSetOf(), layout = layout) {
+
+    fun onAddToShoppingListCLick() {
+        if (listener is FavouriteProductsViewModel.AlternativeProductListener) {
+            listener.onAddToFavouriteListClick(cellModel.product)
+        }
+    }
+
+    fun isShoppingListButtonVisible(): Boolean {
+        return (!cellModel.product.isMarketPlace && isUserConnected)
+    }
+
+    fun isOriginValid(): Boolean {
+        cellModel.product.productOrigin?.let {
+            return it.isNotBlank() && !it.equals("-", false)
+        }
+        return false
+    }
+}
+
+open class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
                                      val resources: AndroidResources,
                                      val listener: BaseProductsListListener?,
                                      val expandedViews: MutableSet<String>,
@@ -733,12 +762,13 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
             ?: ""
     val regulationPictoVisibility = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id } != null
     val description: CharSequence = cellModel.description
+    val brand: String = cellModel.product.brand ?: ""
+    val label: String = cellModel.product.label ?: ""
     val price: CharSequence = cellModel.price
     val priceOrigin: CharSequence? = cellModel.priceOrigin
     val pricePerUnit: CharSequence? = cellModel.pricePerUnit
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
-    val benefitDescription: String? = cellModel.benefitDescription
     var isBenefitDescriptionVisible = ObservableBoolean(!cellModel.benefitDescription.isNullOrBlank() && expandedViews.contains(cellModel.product.idProduit))
     val imageUrl: String? = cellModel.product.imageUrl
     val volume: String? = cellModel.product.toVolumeLabel()
@@ -749,7 +779,6 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
     val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
     val textColorLight = R.color.text_light
     val textColorBlack = R.color.text_black
-    val soldByVisibility = cellModel.marketPlaceSeller != null
     val deliveryVisibility = cellModel.marketPlaceDelivery != null
     val origin = cellModel.productOrigin
     val flashSaleViewModel = FlashSaleViewModel(isInCell = true)
@@ -774,18 +803,7 @@ class FavouriteProductsItemViewModel(val cellModel: CellProductModel,
         return cellModel.productOrigin?.toOriginFormat(context)
     }
 
-    fun onAddToShoppingListCLick() {
-        if (listener is FavouriteProductsListener) {
-            listener.onAddToFavouriteListClick(cellModel.product)
-        }
-    }
-
     var isAddToListVisible = listener != null
-
-    val soldByText =
-            cellModel.marketPlaceSeller?.let {
-                resources.getString(R.string.solde_by, cellModel.marketPlaceSeller).toHtmlSpanned()
-            } ?: ""
 
 
     var isEnabled = ObservableBoolean(false)

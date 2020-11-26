@@ -128,6 +128,7 @@ class ProductListAdapter(private val context: Context,
                                                                       show = {
                                                                           flashSaleContainer.flash_sale_chronometer.textSize=9F
                                                                           flashSaleContainer.flash_sale_number.textSize=9F
+                                                                          flashSaleContainer.flash_sale_title.textSize=9F
                                                                           flashSaleContainer.show(true)
                                                                           flashSaleContainer.flash_sale_number.wording = resources?.getString(R.string.flash_sale_stock, model.product.stock)
                                                                                   ?: ""

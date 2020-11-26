@@ -46,12 +46,14 @@ data class ProductDetailsJson(
         @SerializedName("idUnivers") val universeId: Int?,
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean = true,
         @SerializedName("produitsHeterogenes") val productsHeterogeneous: List<ProductJson>? = emptyList(),
-        @SerializedName("alternativeProducts",alternate = ["produitsAnnexes"]) val alternativeProductsJson : List<ProductJson>?= emptyList(),
+        @SerializedName("alternativeProducts", alternate = ["produitsAnnexes"]) val alternativeProductsJson: List<AlternativeProductJson>? = emptyList(),
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
         @SerializedName("score") val productScoreInnitDefaultJson: ProductScoreInnitJson? = null,
         @SerializedName("customScore")val customProductScoreInnitJson:ProductScoreInnitJson?=null)
+
+data class AlternativeProductJson(@SerializedName("origin") val provider: String?, @SerializedName("product") val productJson: ProductJson)
 
 data class ProductNutritionFactsJson(@SerializedName("valEnergieKcal") val energyKCal: Double?,
                                      @SerializedName("valEnergieKj") val energyKJ: Double?,
@@ -133,19 +135,19 @@ data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
 @Parcelize
 data class ProductScoreInnitJson(@SerializedName("fit") val fit: Float?,
                                  @SerializedName("rating") val scoreInnitRatingJson: ScoreInnitRatingJson?,
-                                 @SerializedName("default",alternate = ["innit"]) val default: Float?,
+                                 @SerializedName("default", alternate = ["innit"]) val default: Float?,
                                  @SerializedName("additives") val additiveJson: List<AdditiveJson>? = emptyList(),
-                                 @SerializedName("labels") val labelsJson : ProductInnitLabelsJson? = null,
+                                 @SerializedName("labels") val labelsJson: ProductInnitLabelsJson? = null,
                                  @SerializedName("qualifications") val qualificationJson: List<ProductInnitQualificationJson>? = emptyList()) : Parcelable
 
 @Parcelize
 data class ProductInnitQualificationJson(val key: String?) : Parcelable
 
 @Parcelize
-data class ProductInnitKeyValueJson(@SerializedName("key") val key: String?, @SerializedName("display") val label: String?, @SerializedName("type") val type: String?,@SerializedName("displayDetails") val displayDetails:String?):Parcelable
+data class ProductInnitKeyValueJson(@SerializedName("key") val key: String?, @SerializedName("display") val label: String?, @SerializedName("type") val type: String?, @SerializedName("displayDetails") val displayDetails: String?) : Parcelable
 
 @Parcelize
-data class ProductInnitLabelsJson(@SerializedName("desirable") val desirables:List<ProductInnitKeyValueJson>?,@SerializedName("undesirable") val undesirable:List<ProductInnitKeyValueJson>?,@SerializedName("avoidable") val avoidables:List<ProductInnitKeyValueJson>?,@SerializedName("qualification")val  qualification:List<ProductInnitKeyValueJson>?) : Parcelable
+data class ProductInnitLabelsJson(@SerializedName("desirable") val desirables: List<ProductInnitKeyValueJson>?, @SerializedName("undesirable") val undesirable: List<ProductInnitKeyValueJson>?, @SerializedName("avoidable") val avoidables: List<ProductInnitKeyValueJson>?, @SerializedName("qualification") val qualification: List<ProductInnitKeyValueJson>?) : Parcelable
 
 @Parcelize
 data class AdditiveLevelJson(@SerializedName("key") val key: String?) : Parcelable

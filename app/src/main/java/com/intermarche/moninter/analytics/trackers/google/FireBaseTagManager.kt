@@ -145,6 +145,7 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
     }
 
     fun sendEventName(eventName: String) {
+        interactionDebug.addTag(eventName to Bundle())
         fireBaseAnalytics.logEvent(eventName, null)
     }
 

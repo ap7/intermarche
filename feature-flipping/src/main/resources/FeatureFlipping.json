@@ -221,6 +221,11 @@
       "isEnabled": false
     },
     {
+      "id": "smartconso_fourth_question",
+      "name": "Feedback 4ème question",
+      "isEnabled": true
+    },
+    {
       "id": "score_innit_perso",
       "name": "score innit personnalisee",
       "isEnabled": true

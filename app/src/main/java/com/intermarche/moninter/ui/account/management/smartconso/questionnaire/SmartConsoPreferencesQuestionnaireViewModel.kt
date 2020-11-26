@@ -58,7 +58,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     val finishedAllQuestionsLiveData = MutableLiveData<Boolean>()
     val milestoneLiveData = MutableLiveData<Pair<SmartConsoQuestionnaireMilestone, SmartConsoPreferencesQuestionnaire?>>()
 
-    private val half = SmartConsoQuestionnaireMilestone.HALF
+    private val fourth = SmartConsoQuestionnaireMilestone.FOURTH
     private val finished = SmartConsoQuestionnaireMilestone.FINISHED
     private val finishedMissing = SmartConsoQuestionnaireMilestone.FINISHED_MISSING
 
@@ -82,7 +82,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
             setQuestionsSelection()
             transformQuestionsForAdapter(it.smartConsoPreferencesQuestions)
             refreshColorTheme()
-            half.seen = false
+            fourth.seen = false
             finished.seen = false
             initMilestonesStates()
         }, {
@@ -227,14 +227,14 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     }
 
     private fun initMilestonesStates() {
-        half.seen = hasReachedHalfQuestions()
+        fourth.seen = hasReachedFourthQuestions()
         finished.seen = hasFinishedAllQuestions()
     }
 
     private fun milestoneDisplay() {
-        if (hasReachedHalfQuestions() && FeatureFlippingConfig.isSmartconso50percentEnabled()) {
-            half.seen = true
-            milestoneLiveData.value = Pair(half, smartConsoPreferencesQuestionnaire)
+        if (hasReachedFourthQuestions() && FeatureFlippingConfig.isSmartconso50percentEnabled()) {
+            fourth.seen = true
+            milestoneLiveData.value = Pair(fourth, smartConsoPreferencesQuestionnaire)
         }
 
         if (hasFinishedAllQuestions()) {
@@ -242,7 +242,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
         }
     }
 
-    private fun hasReachedHalfQuestions() = !half.seen && rawDisplayedQuestionsEntriesList.count { it.isAnswered() } > (rawDisplayedQuestionsEntriesList.size / 2)
+    private fun hasReachedFourthQuestions() = !fourth.seen && rawDisplayedQuestionsEntriesList.count { it.isAnswered() } >= 3
 
     private fun hasFinishedAllQuestions() = !hasQuestionsRemaining() && !finished.seen
 

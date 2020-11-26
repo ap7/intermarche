@@ -194,7 +194,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
 
 enum class SmartConsoQuestionnaireMilestone(val textTitle: Int, val textMessage: Int, val textFeedback: Int,
                                             var seen: Boolean = false) {
-    HALF(R.string.milestone_half_title, R.string.milestone_half_message, R.string.milestone_half_usabilla),
+    FOURTH(R.string.milestone_fourth_title, R.string.milestone_fourth_message, R.string.milestone_fourth_usabilla),
     FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message, R.string.milestone_finished_usabilla),
     FINISHED_MISSING(R.string.milestone_finished_title, R.string.milestone_finished_title, R.string.milestone_finished_usabilla)
 }

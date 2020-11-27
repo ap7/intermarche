@@ -8,6 +8,8 @@
 		xmlns:app="http://schemas.android.com/apk/res-auto"
 		android:layout_width="@dimen/alternative_product_width"
 		android:layout_height="@dimen/alternative_product_height"
+        android:onClick="@{()->model.onIncentiveButtonClick()}"
+        android:foreground="?selectableItemBackground"
 		app:cardCornerRadius="4dp"
 		app:cardElevation="@dimen/value_0dp"
 		app:cardPreventCornerOverlap="true"

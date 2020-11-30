@@ -85,8 +85,8 @@ class TagManager(private val tagLooper: TagLooper,
         onlinePreferences.observeAccount()
                 .subscribe({
                                Timber.e("send optin smart conso ${it.value?.optins?.smartConso}")
-                               val optin = it.value?.optins?.smartConso
-                               tagContext.userProperties[TagContext.USER_SES_OPTIN]=optin
+                               val optin = it.value?.optins?.smartConso ?: false
+                               tagContext.userProperties[TagContext.USER_SES_OPTIN] = optin.toFormattedIntGa()
                                batchTagManager.sendSmartConsoOptin(optin)
 
                            }, {
@@ -1011,7 +1011,7 @@ class TagManager(private val tagLooper: TagLooper,
                 SHOPPING_LIST -> "ecom_add_to_cart_from_shopping_list"
 
             }, singleElement = true)
-            if (oldQuantity == 0){
+            if (oldQuantity == 0) {
                 sendUsabillaScoreInnitEvent(product, context)
             }
         } else {
@@ -1191,7 +1191,7 @@ class TagManager(private val tagLooper: TagLooper,
         fireBaseTagManager.sendEventName(SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT)
     }
 
-    fun sendAlternativeProductsInteraction(){
+    fun sendAlternativeProductsInteraction() {
         fireBaseTagManager.sendEventName(INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT)
     }
 
@@ -1271,4 +1271,8 @@ class TagManager(private val tagLooper: TagLooper,
     enum class ADD_TO_CART_FROM {
         CLASSIC, HISTORIC, POP_DISCOUNT, SHOPPING_LIST
     }
+}
+
+fun Boolean.toFormattedIntGa(): Int {
+    return if (this) 1 else 0
 }

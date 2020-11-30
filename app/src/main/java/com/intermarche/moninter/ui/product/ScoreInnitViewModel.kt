@@ -146,6 +146,8 @@ class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInni
         }
     }
 
+    fun hasAdditives() = productScoreInnit.additives?.isNotEmpty() ?: false
+
     private fun setAvoidables(){
         if (scoreInnitType==CUSTOM) {
             productScoreInnit.avoidables?.map { it.key }?.toIntArray()?.let { keys ->

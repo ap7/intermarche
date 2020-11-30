@@ -5,6 +5,7 @@ import androidx.databinding.ObservableArrayList
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
+import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
@@ -32,5 +33,6 @@ class ProductAdditivesExplanationSourcesViewModel(private val additive: Additive
     }
 
     fun getLayoutManager(context: Context) = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+    fun getDecorations(context: Context) = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
 
 }

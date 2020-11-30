@@ -1790,6 +1790,10 @@
     <string name="score_additives_title">Liste des additifs</string>
     <string name="score_additives_know_more">En savoir plus</string>
     <string name="score_additives_sources">Sources</string>
+    <string name="score_additives_source_title">Titre : %1$s</string>
+    <string name="score_additives_source_publisher">Editeur : %1$s</string>
+    <string name="score_additives_source_author">Auteur : %1$s</string>
+    <string name="score_additives_source_year">Année : %1$s</string>
     <string name="innit_bio">Ce produit est <b>bio</b></string>
     <string name="none_additive_text">Pas d’additifs reconnus dans ce produit</string>
     <string name="to">à</string>

@@ -197,7 +197,7 @@ private fun AdditiveDetailJson.toAdditiveDetail() = AdditiveDetail(name?.toAddit
 private fun AdditiveDetailNameJson.toAdditiveDetailName() = AdditiveDetailName(key, display, code, description ?: "")
 private fun AdditiveDetailTypeJson.toAdditiveDetailType() = AdditiveDetailType(key, displayGroup, display, description, image ?: "")
 private fun AdditiveDetailLevelJson.toAdditiveDetailLevel() = AdditiveDetailLevel(key, display)
-private fun AdditiveDetailSourceJson.toAdditiveDetailSource() = AdditiveDetailSource(title, author, publisher, year)
+private fun AdditiveDetailSourceJson.toAdditiveDetailSource() = AdditiveDetailSource(title, author ?: "", publisher, year)
 
 internal fun String.toBenefitType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT

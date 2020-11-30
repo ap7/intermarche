@@ -38,6 +38,8 @@ class ProductAdditiveViewHolder(val additive: AdditiveDetail,
         listenerSeeSources?.invoke(additive)
     }
 
+    fun isDescriptionBlank() = additive.name?.description?.isBlank() ?: true
+
     fun refreshViewsStates() {
         isTileExpanded.set(!isTileExpanded.get())
         arrowRotation.set(if (isTileExpanded.get()) 180f else 0f)

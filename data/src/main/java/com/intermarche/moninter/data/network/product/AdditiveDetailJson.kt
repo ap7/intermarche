@@ -28,5 +28,5 @@ data class AdditiveDetailTypeJson(@SerializedName("key") val key: String, @Seria
 data class AdditiveDetailLevelJson(@SerializedName("key") val key: String, @SerializedName("display") val display: String) : Parcelable
 
 @Parcelize
-data class AdditiveDetailSourceJson(@SerializedName("title") val title: String, @SerializedName("authors") val author: String,
+data class AdditiveDetailSourceJson(@SerializedName("title") val title: String, @SerializedName("authors") val author: String?,
                                     @SerializedName("publisher") val publisher: String, @SerializedName("year") val year: String) : Parcelable

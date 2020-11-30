@@ -15,21 +15,21 @@ import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_EVENT_BACK_QUESTIONNAIRE_SCORE_INNIT
 import com.intermarche.moninter.system.UsabillaKeysUtils
-import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.smartconso.BaseSmartConsoActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_ACTIVITY_RESULT_KEY
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity.Companion.FILTERS_KEY
-import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoMilestoneActivity.Companion.BETA_KEY
+import com.intermarche.moninter.ui.account.management.smartconso.questions.QuestionnaireEndCardButtonAction
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.OnSnapPositionChangeListener
 import com.intermarche.moninter.ui.utils.SnapOnScrollListener
 import com.intermarche.moninter.ui.utils.databinding.attachSnapHelperWithListener
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 import javax.inject.Inject
 
@@ -49,9 +49,6 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
     lateinit var viewModel: SmartConsoPreferencesQuestionnaireViewModel
 
     private val bindings by bind<SmartconsoPreferencesQuestionnaireActivityBinding>(R.id.questionnaire_layout)
-
-    private var lastUsabillaTokenOpened: String? = ""
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -76,7 +73,6 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
         recyclerViewQuestions.attachSnapHelperWithListener(PagerSnapHelper(), SnapOnScrollListener.Behavior.NOTIFY_ON_SCROLL_STATE_IDLE, object : OnSnapPositionChangeListener {
             override fun onSnapPositionChange(position: Int) {
                 viewModel.onNewQuestionDisplayed(position)
-
             }
         })
     }
@@ -126,6 +122,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
         viewModel.forceRefreshPosition.observe(this, Observer {
             recyclerViewQuestions.adapter?.notifyItemChanged(it)
         })
+        viewModel.endCardButtonLiveData.observe(this, Observer { it.action(this) })
 
         /**
          * Milestones
@@ -140,20 +137,16 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
         })
         viewModel.finishedAllQuestionsLiveData.observe(this, Observer {
             tagManager.sendQuestionnaireFinished()
-            if (FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled()) {
-                openBeta(getQuestionnaireFeedbackKey()) { viewModel.openFinishedDialog() }
-            } else {
-                viewModel.openFinishedDialog()
-            }
+            viewModel.openFinishedDialog()
         })
 
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-      return  if (FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled()) {
+        return if (FeatureFlippingConfig.isSmartconsoQestionnaireFilterEnabled()) {
             menuInflater.inflate(R.menu.smartconso_preferences_questionnaire, menu)
-          true
-        }else{
+            true
+        } else {
             super.onCreateOptionsMenu(menu)
         }
     }
@@ -183,11 +176,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
                 }
             }
             SMART_CONSO_MILESTONE_REQUEST_CODE -> {
-                if (data != null && data.hasExtra(BETA_KEY)) {
-                    openBeta(data.getStringExtra(BETA_KEY)!!)
-                } else {
-                    goBackToRecap()
-                }
+                goBackToRecap()
             }
         }
     }
@@ -198,29 +187,13 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
         recyclerViewQuestions.recycledViewPool.clear()
     }
 
-    //region Usabilla
-    override fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
-        super.onUsabillaFormClosed(feedbackResult)
-        if (lastUsabillaTokenOpened == getQuestionnaireFeedbackKey()) {
-            viewModel.openFinishedDialog()
-        }
-    }
-
-    private fun openBeta(id: String, failListener: () -> Unit = {}) {
-        lastUsabillaTokenOpened = id
-        forceLoadUsabilla(id, failListener)
-    }
-    //endregion
-
     private fun goBackToRecap() {
         finish()
     }
 }
 
-enum class SmartConsoQuestionnaireMilestone(val textTitle: Int, val textMessage: Int, val textFeedback: Int,
-                                            var seen: Boolean = false) {
-    FOURTH(R.string.milestone_fourth_title, R.string.milestone_fourth_message, R.string.milestone_fourth_usabilla),
-    FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message, R.string.milestone_finished_usabilla),
-    FINISHED_MISSING(R.string.milestone_finished_title, R.string.milestone_finished_title, R.string.milestone_finished_usabilla)
+enum class SmartConsoQuestionnaireMilestone(val textTitle: Int, val textMessage: Int, var seen: Boolean = false) {
+    FOURTH(R.string.milestone_fourth_title, R.string.milestone_fourth_message),
+    FINISHED(R.string.milestone_finished_title, R.string.milestone_finished_message),
 }
 

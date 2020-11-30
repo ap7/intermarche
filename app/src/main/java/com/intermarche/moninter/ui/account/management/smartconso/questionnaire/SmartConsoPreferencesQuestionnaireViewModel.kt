@@ -2,25 +2,21 @@ package com.intermarche.moninter.ui.account.management.smartconso.questionnaire
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.drawable.Drawable
 import android.util.DisplayMetrics
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.score.*
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireFilters
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesFilterOrientation
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.domain.smartconso.*
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.getPictoTheme
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
+import com.intermarche.moninter.ui.account.management.smartconso.questions.QuestionnaireEndCardButtonAction
+import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesEndQuestionsViewHolder
 import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesQuestionEntryViewModel
 import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -58,14 +54,15 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     val finishedAllQuestionsLiveData = MutableLiveData<Boolean>()
     val milestoneLiveData = MutableLiveData<Pair<SmartConsoQuestionnaireMilestone, SmartConsoPreferencesQuestionnaire?>>()
 
+    // End card button triggered
+    val endCardButtonLiveData = MutableLiveData<QuestionnaireEndCardButtonAction>()
+
     private val fourth = SmartConsoQuestionnaireMilestone.FOURTH
     private val finished = SmartConsoQuestionnaireMilestone.FINISHED
-    private val finishedMissing = SmartConsoQuestionnaireMilestone.FINISHED_MISSING
 
     //region Databinding Utils
     var horizontalScroll = ObservableBoolean(refreshFilters.value?.orientation ?: SmartConsoPreferencesFilterOrientation.HORIZONTAL == SmartConsoPreferencesFilterOrientation.HORIZONTAL)
     val themePicto = ObservableInt(0)
-    val themeBackground = ObservableField<Drawable?>()
     //endregion
 
     //region RecyclerView Helpers
@@ -129,13 +126,19 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
 
     private fun transformQuestionsForAdapter(smartConsoPreferencesQuestions: List<SmartConsoPreferencesQuestion>) {
         smartConsoPreferencesQuestionnaire?.let {
+            val endQuestionCardOffset = if (!hasQuestionsRemaining()) 1 else 0
+
             rawDisplayedQuestionsEntriesList.clear()
             rawDisplayedQuestionsEntriesList.addAll(sortQuestionnairesQuestions(smartConsoPreferencesQuestions))
             displayedQuestionsEntriesList.clear()
             displayedQuestionsEntriesList.addAll(rawDisplayedQuestionsEntriesList.map { question ->
-                SmartConsoPreferencesQuestionEntryViewModel(question, it, rawDisplayedQuestionsEntriesList.indexOf(question), rawDisplayedQuestionsEntriesList.size, screenSize, horizontalScroll.get(), ::onQuestionIgnored, ::onQuestionValidated)
+                SmartConsoPreferencesQuestionEntryViewModel(question, it, rawDisplayedQuestionsEntriesList.indexOf(question), rawDisplayedQuestionsEntriesList.size + endQuestionCardOffset, screenSize, horizontalScroll.get(), ::onQuestionIgnored, ::onQuestionValidated)
             })
             scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_SMALL_DELAY)
+
+            if (!hasQuestionsRemaining()) {
+                displayedQuestionsEntriesList.add(SmartConsoPreferencesEndQuestionsViewHolder(screenSize, horizontalScroll.get(), { action -> endCardButtonLiveData.value = action }))
+            }
         }
     }
 
@@ -188,7 +191,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
      */
     fun onNewQuestionDisplayed(position: Int) {
         // Don't trigger code if not needed
-        if (position != lastPositionViewed) {
+        if (position != lastPositionViewed && position < rawDisplayedQuestionsEntriesList.size && lastPositionViewed < rawDisplayedQuestionsEntriesList.size) {
             if ((position > lastPositionViewed) && rawDisplayedQuestionsEntriesList[lastPositionViewed].mandatory && !rawDisplayedQuestionsEntriesList[lastPositionViewed].hasAnswer()) {
                 scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_NO_DELAY)
             } else {
@@ -217,7 +220,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     private fun goToNextQuestionIfPossible(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion) {
         getCurrentPositionFromQuestion(smartConsoPreferencesQuestion)?.let { position ->
             when {
-                position + 1 < rawDisplayedQuestionsEntriesList.size -> {
+                position + 1 < displayedQuestionsEntriesList.size -> {
                     scrollToPositionAfterUserAction.value = Pair(position + 1, SCROLL_NO_DELAY)
                 }
 
@@ -232,7 +235,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     }
 
     private fun milestoneDisplay() {
-        if (hasReachedFourthQuestions() && FeatureFlippingConfig.isSmartconso50percentEnabled()) {
+        if (hasReachedFourthQuestions() && FeatureFlippingConfig.isSmartconsoFourthQuestionEnabled()) {
             fourth.seen = true
             milestoneLiveData.value = Pair(fourth, smartConsoPreferencesQuestionnaire)
         }

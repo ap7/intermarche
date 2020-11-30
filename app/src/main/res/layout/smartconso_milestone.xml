@@ -175,56 +175,6 @@
 					app:layout_constraintTop_toBottomOf="@id/text_title"
 					tools:text="Vous avez dépassé la moitié des questions ! Votre score personnalisé est proche !" />
 
-				<RelativeLayout
-					android:id="@+id/container_action"
-					visible="@{model.betaVisible}"
-					android:layout_width="0dp"
-					android:layout_height="wrap_content"
-					android:layout_marginLeft="@dimen/value_16dp"
-					android:layout_marginTop="@dimen/value_16dp"
-					android:layout_marginRight="@dimen/value_16dp"
-					android:background="@color/light_background_grey"
-					android:orientation="vertical"
-					android:paddingBottom="@dimen/value_16dp"
-					app:layout_constraintLeft_toLeftOf="parent"
-					app:layout_constraintRight_toRightOf="parent"
-					app:layout_constraintTop_toBottomOf="@id/text_message">
-
-					<TextView
-						android:id="@+id/text_usabilla"
-						android:layout_width="match_parent"
-						android:layout_height="wrap_content"
-						android:layout_margin="@dimen/value_16dp"
-						android:fontFamily="@font/opensans_semibold"
-						android:text="@{model.type.textFeedback}"
-						android:textColor="@color/black"
-						android:textSize="13sp" />
-
-					<ImageView
-						android:layout_width="wrap_content"
-						android:layout_height="wrap_content"
-						android:layout_alignParentTop="true"
-						android:layout_alignParentRight="true"
-						android:src="@drawable/ic_beta" />
-
-					<TextView
-						android:layout_width="match_parent"
-						android:layout_height="wrap_content"
-						android:layout_below="@id/text_usabilla"
-						android:layout_marginLeft="@dimen/value_12dp"
-						android:layout_marginRight="@dimen/value_12dp"
-						android:background="@drawable/milestone_usabilla_background"
-						android:fontFamily="@font/opensans_bold"
-						android:gravity="center"
-						android:onClick="@{() -> model.betaClick()}"
-						android:paddingTop="@dimen/value_8dp"
-						android:paddingBottom="@dimen/value_8dp"
-						android:text="@string/milestone_usabilla_cta"
-						android:textColor="@color/smart_conso_usabilla"
-						android:textSize="15sp" />
-
-				</RelativeLayout>
-
 				<ImageView
 					android:id="@+id/image_illustration"
 					visible="@{model.isFinished}"
@@ -234,8 +184,7 @@
 					android:src="@drawable/ic_innit_score_all"
 					app:layout_constraintLeft_toLeftOf="parent"
 					app:layout_constraintRight_toRightOf="parent"
-					app:layout_constraintTop_toBottomOf="@id/container_action" />
-
+					app:layout_constraintTop_toBottomOf="@id/text_message" />
 
 				<TextView
 					android:id="@+id/text_submessage"

@@ -1815,12 +1815,9 @@
     <string name="milestone_back">Retour</string>
     <string name="milestone_fourth_title">Merci !</string>
     <string name="milestone_fourth_message">Votre score se personnalise déjà.\n\nNe vous arrêtez pas en si bon chemin ! Continuez à répondre aux questions pour profiter d’un score 100% personnalisé.</string>
-    <string name="milestone_fourth_usabilla">Faites une pause en nous partageant votre avis.</string>
-    <string name="milestone_usabilla_cta">Donner mon avis</string>
     <string name="milestone_finished_title_cta">Commencer vos courses</string>
     <string name="milestone_finished_title">Bravo !</string>
     <string name="milestone_finished_message">Merci d’avoir répondu à toutes les questions.\nVous profitez maintenant d’un score qui correspond pleinement à vos attentes.\n\nVous pouvez modifier vos réponses à tout moment.</string>
-    <string name="milestone_finished_usabilla">Alors, que pensez-vous de cet avant-goût du score Innit personnalisé ?</string>
 
     <string name="smart_conso_beta_title">Une avant-première, rien que pour vous.​</string>
     <string name="smart_conso_shake_title">Votre avis compte pour nous !​</string>
@@ -1852,6 +1849,8 @@
     <string name="smart_conso_review_dialog_title">Vous avez remarqué un problème ?</string>
     <string name="smart_conso_review_positive_button">Signaler un problème​</string>
     <string name="smart_conso_cgu_more_menu">@string/account_menu_terms_of_service</string>
+	<string name="smart_conso_end_questions_title">Fin du questionnaire</string>
+	<string name="smart_conso_end_questions_text">N\'oubliez pas, vous pouvez modifier vos réponses à tout moment</string>
 
     <!-- Optins-->
     <!-- Account creation -->

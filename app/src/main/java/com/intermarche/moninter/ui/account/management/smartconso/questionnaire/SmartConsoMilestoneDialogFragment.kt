@@ -31,7 +31,6 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
 
     companion object {
         const val QUESTIONNAIRE_KEY = "QUESTIONNAIRE_KEY"
-        const val BETA_KEY = "BETA_KEY"
         const val MILESTONE_TYPE_KEY = "MILESTONE_KEY"
 
         fun createIntent(source: Context, type: SmartConsoQuestionnaireMilestone, questionnaire: SmartConsoPreferencesQuestionnaire?) = source.intentFor<SmartConsoMilestoneActivity>().apply {
@@ -90,12 +89,6 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
         })
         viewModel.buttonBackClick.observe(this, Observer {
             finishScreen()
-        })
-        viewModel.buttonBetaClick.observe(this, Observer {
-            val intent = Intent()
-            intent.putExtra(BETA_KEY, it)
-            setResult(SmartConsoPreferencesQuestionnaireActivity.SMART_CONSO_MILESTONE_REQUEST_CODE, intent)
-            finish()
         })
     }
 }

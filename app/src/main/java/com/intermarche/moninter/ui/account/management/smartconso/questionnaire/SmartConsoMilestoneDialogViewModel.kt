@@ -9,8 +9,6 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIR
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.domain.score.isAnswered
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.USABILLA_FORM_50_PERCENT_ID_SES_SURVEY
-import com.intermarche.moninter.system.UsabillaKeysUtils.getQuestionnaireFeedbackKey
 import kotlin.math.roundToInt
 
 
@@ -20,7 +18,6 @@ class SmartConsoMilestoneDialogViewModelFactory {
 
 class SmartConsoMilestoneDialogViewModel(val type: SmartConsoQuestionnaireMilestone, val questionnaire: SmartConsoPreferencesQuestionnaire) : ViewModel(), LifecycleObserver {
 
-    val buttonBetaClick = MutableLiveData<String>()
     val buttonGoShoppingClick = MutableLiveData<Boolean>()
     val buttonContinueClick = MutableLiveData<Boolean>()
     val buttonBackClick = MutableLiveData<Boolean>()
@@ -49,12 +46,6 @@ class SmartConsoMilestoneDialogViewModel(val type: SmartConsoQuestionnaireMilest
 
     fun backClick() {
         buttonBackClick.value = true
-    }
-
-    fun betaClick() {
-        buttonBetaClick.value = if (type == SmartConsoQuestionnaireMilestone.FINISHED) {
-            getQuestionnaireFeedbackKey()
-        } else USABILLA_FORM_50_PERCENT_ID_SES_SURVEY
     }
 
     fun getScreenTrackingValue(): String {

@@ -176,7 +176,7 @@ fun Collection<Item>.toUiCart(locale: Locale,
 
 fun PreOrderStatus.toUiCartBenefits(locale: Locale,
                                     currency: Currency,
-                                    userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyBenefit == null && collectors.isNotEmpty()) null
+                                    userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyBenefit == null && collectors.isNullOrEmpty()) null
 else UiCartBenefits(totalLoyaltyCardBenefit = totalLoyaltyBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
                     totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
                     userHasLoyaltyCard = userHasLoyalTyCard,

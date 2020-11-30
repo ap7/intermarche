@@ -43,6 +43,8 @@ class MappingTest {
                 lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
                 valorization = ShoppingCartJsonV2.ValorizationJson(totalDiscount = 2.02,
                                                                    totalLoyaltyCardBenefit = 1.01,
+                                                                   loyaltyStatus = "SUCCESS",
+                                                                   discountStatus = "SUCCESS",
                                                                    collectors = emptyList()),
                 amount = 349.55,
                 animations = emptyList(),

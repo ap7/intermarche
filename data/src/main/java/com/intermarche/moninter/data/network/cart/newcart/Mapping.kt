@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.cart.newcart
 
+import com.intermarche.moninter.data.network.cart.VALORIZATION_STATUS_SUCCESS
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartJson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
@@ -21,8 +22,8 @@ import com.intermarche.moninter.utils.toJavaArrayList
 fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
         items = emptyList(),
-        totalLoyaltyCardBenefit = valorization?.totalLoyaltyCardBenefit,
-        totalDiscount = valorization?.totalDiscount,
+        totalLoyaltyCardBenefit = if (valorization?.loyaltyStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
+        totalDiscount = if (valorization?.discountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
         acceptsSubstitution = true,
         amount = amount,
         conflict = metaData?.invalid?.toCheckoutConflicts(),
@@ -32,7 +33,8 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
         } ?: emptyList(),
         cartId = null,
         detailPaniers = null,
-        lotProductsList = carts?.firstOrNull { it.cartType == PDV }?.lotProductsList?.map { it.toDomain() } ?: emptyList(),
+        lotProductsList = carts?.firstOrNull { it.cartType == PDV }?.lotProductsList?.map { it.toDomain() }
+                ?: emptyList(),
         carts = carts?.map { it.toDomain() }
 )
 
@@ -67,8 +69,8 @@ private fun ShoppingCartJsonV2.ItemJson.toItem(seller: CartSeller): Item {
 private fun CartSellerJson.toDomain() = CartSeller(id = id,
                                                    name = name)
 
-private fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscount = totalDiscount,
-                                                                     totalLoyaltyCardBenefit = totalLoyaltyCardBenefit,
+private fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscount = if (discountStatus == VALORIZATION_STATUS_SUCCESS) totalDiscount else null,
+                                                                     totalLoyaltyCardBenefit = if (loyaltyStatus == VALORIZATION_STATUS_SUCCESS) totalLoyaltyCardBenefit else null,
                                                                      collectors = collectors.map { it.toCollector() })
 
 private fun ShoppingCartJsonV2.ItemLotJson.toDomain(): LotProductItem = LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)

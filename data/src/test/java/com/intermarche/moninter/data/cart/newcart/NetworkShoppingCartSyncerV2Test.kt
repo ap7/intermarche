@@ -348,7 +348,7 @@ class NetworkShoppingCartSyncerV2Test {
                 Single.just(ElementsForSync(cartSnapshot, events))
         )
         given(cartApi.synchronizeCart(any(), any(), any(), any())).willReturn(Single.just(shoppingCartData.responseCart1.copy(
-                valorization = ShoppingCartJsonV2.ValorizationJson(totalDiscount, totalLoyaltyBenefit, emptyList()))))
+                valorization = ShoppingCartJsonV2.ValorizationJson(totalDiscount, totalLoyaltyBenefit, "SUCCESS", "SUCCESS", emptyList()))))
 
         //When
         val test = syncer.forceSyncNow(true).test()

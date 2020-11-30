@@ -75,8 +75,8 @@ sealed class SynchronizedItems {
 
     @Parcelize
     data class Valorization(
-            val totalDiscount: Double,
-            val totalLoyaltyCardBenefit: Double,
+            val totalDiscount: Double?,
+            val totalLoyaltyCardBenefit: Double?,
             val collectors: List<Collector>) : Parcelable
 
     @Parcelize

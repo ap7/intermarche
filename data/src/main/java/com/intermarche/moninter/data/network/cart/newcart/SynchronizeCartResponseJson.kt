@@ -53,6 +53,8 @@ class SynchronizeCartResponseJson {
         data class ValorizationJson(
                 @SerializedName("discoutAmount") val totalDiscount: Double,
                 @SerializedName("loyaltyAmount") val totalLoyaltyCardBenefit: Double,
+                @SerializedName("discountStatus") val discountStatus: String?,
+                @SerializedName("loyaltyStatus") val loyaltyStatus: String?,
                 @SerializedName("collectors") val collectors: List<CollectorJson>)
 
         data class CollectorJson(

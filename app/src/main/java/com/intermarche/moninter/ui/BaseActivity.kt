@@ -767,11 +767,12 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         return ::tagContext.isInitialized
     }
 
-     fun dismissUsabileFragmentsIfNeeded():Boolean{
-       return  usabillaFragment?.let {
-             Usabilla.dismiss(this)
-             true
-         }?:false
+    fun dismissUsabileFragmentsIfNeeded(): Boolean {
+        return usabillaFragment?.let {
+            if (!it.isAdded) false
+            Usabilla.dismiss(this)
+            true
+        } ?: false
 
     }
 }

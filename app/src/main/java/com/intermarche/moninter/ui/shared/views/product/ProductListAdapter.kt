@@ -23,6 +23,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
@@ -107,7 +108,7 @@ class ProductListAdapter(private val context: Context,
                 val model = getItem(position)
                 if (model is CellProductModel) {
                     holder.view.apply {
-                        bind(model, isProductReplace, isUserConnected = isUserConnected, onInnitDisplayedListener = { itemCallBacks?.onInnitScoreDisplayed(it) })
+                        bind(model, isProductReplace, isUserConnected = isUserConnected, onInnitDisplayedListener = { itemCallBacks?.onInnitScoreDisplayed(it, model.product.getScoreInnitType() == SCORE_INNIT_TYPE.CUSTOM) })
                         if (holder.countDownTimer != null) {
                             holder.countDownTimer?.cancel()
                         }
@@ -251,7 +252,7 @@ class ProductListAdapter(private val context: Context,
     interface ItemCallBacks {
         fun onShoppingCartClick(model: CellProductModel)
         fun onShoppingCartQuantityClick(model: CellProductModel)
-        fun onInnitScoreDisplayed(view: View)
+        fun onInnitScoreDisplayed(view: View, customScore: Boolean)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
         fun onShowDetails(product: Product, view: ProductCellLayout, position: Int)

@@ -33,10 +33,9 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
-import com.intermarche.moninter.utils.HIGHLIGHT_LIST
-import com.intermarche.moninter.utils.TapTargetUtils
+import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.TapTargetUtils.computeScoreHighlight
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -190,11 +189,10 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
 
     }
 
-    override fun onInnitDisplayed(view: View) {
+    override fun onInnitDisplayed(view: View, customScore: Boolean) {
         (activity as? AppCompatActivity)?.let {
-            TapTargetUtils.showHighlight(it, HIGHLIGHT_LIST, view, R.string.score_highlight_list_title, R.string.score_highlight_list_desc)
+            computeScoreHighlight(it, view, customScore)
         }
-
     }
 
     override fun onQuickViewOpened(product: Product) {

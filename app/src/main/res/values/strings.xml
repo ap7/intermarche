@@ -1768,7 +1768,9 @@
     <string name="score_explanation_desc_custom">Grâce aux codes couleur, vous pouvez, en un clin d’œil, identifier les produits qui correspondent le mieux à vos préférences.</string>
     <string name="score_highlight_product_1_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
     <string name="score_highlight_product_1_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger. Les détails en cliquant sur les articles.</string>
-    <string name="score_highlight_product_2_title">Votre produit en plus clair !​</string>
+	<string name="score_custom_highlight_product_1_title">Votre score est personnalisé !</string>
+	<string name="score_custom_highlight_product_1_desc">Le score calculé par Innit, spécialiste indépendant de la nutrition, tient maintenant compte de vos préférences alimentaires. Rendez-vous sur le produit pour en savoir plus.</string>
+	<string name="score_highlight_product_2_title">Votre produit en plus clair !​</string>
     <string name="score_highlight_product_2_desc">Avec Innit, spécialiste indépendant de la nutrition, on vous aide à en savoir plus sur votre produit. Ce score prend en compte la qualité nutritionnelle, la présence d’additifs et la certification bio.</string>
     <string name="score_indication_bold">%s points sur 100</string>
     <string name="score_explanation_3_title">OK, mais ça marche comment ?​</string>

@@ -13,6 +13,7 @@ import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 const val SHARED_PREFS_HIGHLIGHT = "sharedprefs_highlight"
 
 const val HIGHLIGHT_LIST = "highlight_1"
+const val HIGHLIGHT_CUSTOM_LIST = "highlight_1_custom"
 const val HIGHLIGHT_PRODUCT_DETAILS = "highlight_2"
 
 object TapTargetUtils {
@@ -50,5 +51,14 @@ object TapTargetUtils {
 
     fun resetHighlight() {
         sharedPreferences.edit().clear().apply()
+    }
+
+    fun computeScoreHighlight(activity: AppCompatActivity, view: View, customScore: Boolean) {
+        if (customScore) {
+            showHighlight(activity, HIGHLIGHT_CUSTOM_LIST, view, R.string.score_custom_highlight_product_1_title, R.string.score_custom_highlight_product_1_desc)
+        } else if (canShowHighlight(HIGHLIGHT_CUSTOM_LIST)) {
+            // If we didn't already show the custom highlight and we are in standard score, we can show this one
+            showHighlight(activity, HIGHLIGHT_LIST, view, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc)
+        }
     }
 }

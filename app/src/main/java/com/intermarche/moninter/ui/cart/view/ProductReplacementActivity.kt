@@ -160,8 +160,8 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         tagManager.sendUsedQuantityPicker()
     }
 
-    override fun onInnitDisplayed(view: View) {
-        TapTargetUtils.showHighlight(this, HIGHLIGHT_LIST, view, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc)
+    override fun onInnitDisplayed(view: View, customScore: Boolean) {
+        TapTargetUtils.computeScoreHighlight(this, view, customScore)
     }
 
     override fun onQuickViewOpened(product: Product) {}

@@ -43,7 +43,7 @@ class ProductAdditivesExplanationViewModel(private val additives: List<Additive>
                         ProductAdditiveViewHolder(detail, levelDetail.firstOrNull { it.key == detail.level?.key }, listenerAdditiveClick = ::onTileClicked, listenerSeeSources = { detailTest ->
                             seeSourcesLiveData.value = detailTest
                             true
-                        })
+                        }, opened = additiveDetail.indexOf(detail) == 0)
                     }
                 })
                 .observeOn(ItmSchedulers.mainThread())

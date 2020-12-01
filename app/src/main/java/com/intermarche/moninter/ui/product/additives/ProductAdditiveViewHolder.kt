@@ -18,6 +18,7 @@ class ProductAdditiveViewHolder(val additive: AdditiveDetail,
                                 val additiveLevel: ScoreAdditiveLevel?,
                                 val listenerAdditiveClick: ((detail: AdditiveDetail) -> Any?)?,
                                 val listenerSeeSources: ((detail: AdditiveDetail) -> Any?)?,
+                                var opened: Boolean = false,
                                 override val layout: Int = R.layout.product_additive_explanation,
                                 override val variable: Int = BR.model) : AutobindedViewModel {
 
@@ -26,8 +27,8 @@ class ProductAdditiveViewHolder(val additive: AdditiveDetail,
 
     val hasSources = additive.sources != null
 
-    var isTileExpanded = ObservableBoolean(false)
-    var arrowRotation = ObservableFloat(0f)
+    var isTileExpanded = ObservableBoolean(opened)
+    var arrowRotation = ObservableFloat(if (opened) 180f else 0f)
 
     fun onClick() {
         refreshViewsStates()

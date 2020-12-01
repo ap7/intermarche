@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.product.search
 
-import com.intermarche.moninter.data.network.product.AdditiveDetailJson
 import com.intermarche.moninter.data.network.product.AdditiveDetailResponseJson
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.details.ProductDetailsJson
@@ -63,5 +62,12 @@ interface ProductSearchApi {
 
     @GET("/produits/v1/products/additives?country=FR")
     fun additiveDetails(@Query("keys") keys: String): Single<AdditiveDetailResponseJson>
+
+
+
+
+    @GET("produits/v3/pdvs/{storeId}/products/suggestions")
+    fun autocompleteV3(@Path("storeId") storeId: String,
+                       @Query("keyword") keyword: String): Single<ProductsSearchSuggestionsResponse>
 
  }

@@ -20,6 +20,7 @@ import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -43,6 +44,8 @@ import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
+import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
@@ -465,6 +468,25 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         eventTechnicalName = getString(R.string.interaction_search_product_completion)
         tagContext.updateSearchKeyword(suggestion)
         searchViewManager.setQuery(suggestion)
+    }
+
+    override fun onPathChosen(path: List<ProductCategory>) {
+
+        when(path.size){
+            //this is a universe
+            1 -> {
+                goTo(ProductShelvesActivity.createIntent(this, path[0]))
+            }
+            //this is a shelf in the universe
+            2 -> {
+                goTo(ProductFamiliesActivity.createIntent(this, path[1], path[0]))
+            }
+            //this is a family from a shelf
+            3 -> {
+                goTo(ProductFamiliesActivity.createIntent(this, path[1], path[0], path[2].id))
+            }
+        }
+        finish()
     }
 
     /* *********************************************

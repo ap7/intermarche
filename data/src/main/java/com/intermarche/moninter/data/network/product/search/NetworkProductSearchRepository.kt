@@ -6,9 +6,11 @@ import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.search.Family
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.SearchSuggestions
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -23,8 +25,8 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
     override fun getProductsByIdsNtf(storeId: String, productsIds: IntArray): Single<List<Product>> {
         return scoreLevelsRepository.getScoreLevels()
                 .onErrorReturn { emptyList() }
-                .flatMap {scoreLevels->
-                return@flatMap    productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = productsIds)
+                .flatMap { scoreLevels ->
+                    return@flatMap productSearchApi.getProductDetailsByIdNtf(storeId = storeId, listIds = productsIds)
                             .flatMapObservable {
                                 Observable.fromIterable(it.products)
                             }.map {
@@ -32,7 +34,6 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
                             }.toList()
                 }
                 .subscribeOn(Schedulers.io())
-
 
 
     }
@@ -135,5 +136,17 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
 
     override fun autocomplete(storeId: String, keyword: String): Single<List<String>> {
         return productSearchApi.autocomplete(storeId, keyword).map { it.suggestions }
+    }
+
+    override fun autocompleteV3(storeId: String, keyword: String): Single<SearchSuggestions> {
+        return productSearchApi.autocompleteV3(storeId, keyword).map { response ->
+            SearchSuggestions(
+                    response.families?.map {
+                        Family(it.id, it.name)
+                    },
+                    null,
+                    response.propositions
+            )
+        }
     }
 }

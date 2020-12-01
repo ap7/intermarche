@@ -4,7 +4,7 @@ import com.intermarche.moninter.data.network.product.category.ProductCategoryJso
 import com.intermarche.moninter.data.network.product.category.getImageHomeUrl
 import com.intermarche.moninter.domain.product.category.ProductCategory
 
-internal fun ProductCategoryEntity.toCategory() = ProductCategory(
+fun ProductCategoryEntity.toCategory() = ProductCategory(
         categoryId,
         name,
         imageUrl,

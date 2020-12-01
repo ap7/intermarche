@@ -42,4 +42,8 @@ class LocalProductCategoryRepository(
     fun observeCategories(): Observable<List<ProductCategory>> {
         return categoryDao.getCategories().map { categories -> categories.map { it.toCategory() } }.toObservable()
     }
+
+    fun observeCategoryEntities(): Observable<List<ProductCategoryEntity>> {
+        return categoryDao.getCategories().toObservable()
+    }
 }

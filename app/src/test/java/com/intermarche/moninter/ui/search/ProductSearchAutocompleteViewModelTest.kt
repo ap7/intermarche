@@ -5,7 +5,15 @@ import android.content.SharedPreferences
 import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.data.local.product.category.ProductCategoryEntity
+import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.Family
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.product.search.SearchSuggestions
+import com.intermarche.moninter.domain.search.SuggestionConfig
+import com.intermarche.moninter.domain.search.SuggestionType.PRODUCT
+import com.intermarche.moninter.domain.search.SuggestionType.SHELF
+import com.intermarche.moninter.domain.search.SuggestionType.SUGGESTION
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -44,7 +52,7 @@ class ProductSearchAutocompleteViewModelTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, mock(), mock())
+        viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, mock(), mock(), mock(), mock())
     }
 
     @Test
@@ -75,15 +83,15 @@ class ProductSearchAutocompleteViewModelTest {
 
         // Then
         assertThat(viewModel.suggestions).hasSize(3)
-        assertThat(viewModel.suggestions[0]).isInstanceOf(SearchSuggestionViewModel::class.java)
-        assertThat((viewModel.suggestions[0] as SearchSuggestionViewModel).suggestion).isEqualTo("poisson")
-        assertThat((viewModel.suggestions[0] as SearchSuggestionViewModel).drawable).isEqualTo(0)
-        assertThat(viewModel.suggestions[1]).isInstanceOf(SearchSuggestionViewModel::class.java)
-        assertThat((viewModel.suggestions[1] as SearchSuggestionViewModel).suggestion).isEqualTo("pois")
-        assertThat((viewModel.suggestions[1] as SearchSuggestionViewModel).drawable).isEqualTo(0)
-        assertThat(viewModel.suggestions[2]).isInstanceOf(SearchSuggestionViewModel::class.java)
-        assertThat((viewModel.suggestions[2] as SearchSuggestionViewModel).suggestion).isEqualTo("point")
-        assertThat((viewModel.suggestions[2] as SearchSuggestionViewModel).drawable).isEqualTo(0)
+        assertThat(viewModel.suggestions[0]).isInstanceOf(SearchSuggestionPropositionsViewModel::class.java)
+        assertThat((viewModel.suggestions[0] as SearchSuggestionPropositionsViewModel).suggestion).isEqualTo("poisson")
+        assertThat((viewModel.suggestions[0] as SearchSuggestionPropositionsViewModel).drawable).isEqualTo(0)
+        assertThat(viewModel.suggestions[1]).isInstanceOf(SearchSuggestionPropositionsViewModel::class.java)
+        assertThat((viewModel.suggestions[1] as SearchSuggestionPropositionsViewModel).suggestion).isEqualTo("pois")
+        assertThat((viewModel.suggestions[1] as SearchSuggestionPropositionsViewModel).drawable).isEqualTo(0)
+        assertThat(viewModel.suggestions[2]).isInstanceOf(SearchSuggestionPropositionsViewModel::class.java)
+        assertThat((viewModel.suggestions[2] as SearchSuggestionPropositionsViewModel).suggestion).isEqualTo("point")
+        assertThat((viewModel.suggestions[2] as SearchSuggestionPropositionsViewModel).drawable).isEqualTo(0)
     }
 
 
@@ -166,5 +174,53 @@ class ProductSearchAutocompleteViewModelTest {
      */
     private fun waitForRxDebounce() {
         Thread.sleep(1000)
+    }
+
+
+
+
+    @Test
+    fun test_search_config(){
+        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null),
+                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null),
+                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null),
+                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null))
+
+        val models = viewModel.getViewModels(SearchSuggestions(listOf(Family(1, "Universe"), Family(5, "Universe"), Family(2, "shelf")), null, null),
+        "Search", entities, listOf(SuggestionConfig(SHELF, 2)))
+
+        assertThat(models.size).isEqualTo(3) //including the divider model
+        assertThat(models.map { it is  SearchSuggestionCategoriesViewModel}).containsExactly(true, true, false) // the last one is the divider
+
+    }
+
+    @Test
+    fun test_family_path(){
+        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null),
+                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null),
+                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null),
+                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null))
+        val path = viewModel.getPath(3, entities)
+        assertThat(path.map { it.id }).containsExactly(1, 2, 3)
+    }
+
+    @Test
+    fun test_shelves_path(){
+        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null),
+                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null),
+                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null),
+                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null))
+        val path = viewModel.getPath(2, entities)
+        assertThat(path.map { it.id }).containsExactly(1, 2)
+    }
+
+    @Test
+    fun test_universes_path(){
+        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null),
+                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null),
+                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null),
+                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null))
+        val path = viewModel.getPath(1, entities)
+        assertThat(path.map { it.id }).containsExactly(1)
     }
 }

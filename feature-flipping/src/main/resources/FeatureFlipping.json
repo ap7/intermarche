@@ -276,7 +276,12 @@
       "isEnabled": true
     },
     {
-     "id": "smartconso_questionnaire_warning_exit",
+      "id": "tech_search_suggestions",
+      "name": "Suggestions de recherche",
+      "isEnabled": false
+    },
+    {
+      "id": "smartconso_questionnaire_warning_exit",
       "name": "Sortie Questionnaire",
       "isEnabled": true
     }

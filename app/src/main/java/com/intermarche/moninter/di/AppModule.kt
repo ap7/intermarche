@@ -22,6 +22,7 @@ import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.management.AccountApi
@@ -83,6 +84,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
+import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
 import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
@@ -718,8 +720,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager, lastSearchQueriesRepository: UserLastSearchQueriesRepository, onlinePreferences: OnlinePreferences): ProductSearchAutocompleteViewModelFactory {
-        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository, onlinePreferences)
+    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager, lastSearchQueriesRepository: UserLastSearchQueriesRepository, onlinePreferences: OnlinePreferences, localProductCategoryRepository: LocalProductCategoryRepository, suggestionsConfigRepository: SuggestionsConfigRepository): ProductSearchAutocompleteViewModelFactory {
+        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository, onlinePreferences, localProductCategoryRepository, suggestionsConfigRepository)
     }
 
     @Provides

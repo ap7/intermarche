@@ -1903,5 +1903,18 @@
     <string name="product_alternatives_suggestion_text">Parce que mieux manger\n c’est avant tout\n mieux choisir</string>
     <string name="flash_sale">Vente flash</string>
 
+    <string name="op_cart_header_cart_number">Panier : </string>
+    <string name="op_cart_header_product_number">Produits : </string>
+
+    <string name="op_cart_footer_total_price">Total commande</string>
+    <string name="op_cart_footer_total_products">Produits</string>
+    <string name="op_cart_footer_total_economies">Économies</string>
+    <string name="op_cart_footer_next">Suivant</string>
+    <string name="op_cart_footer_validate">Valider</string>
+
+    <string name="op_cart_screen_title">Mes paniers</string>
+    <string name="op_cart_header_title_prefix">Mon panier</string>
+    <string name="op_cart_header_title_intermarche">Intermarché</string>
+    <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
 
 </resources>

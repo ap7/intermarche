@@ -109,6 +109,7 @@ import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
+import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
@@ -151,6 +152,7 @@ import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.sav.SavTheme
+import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
 import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
@@ -744,5 +746,11 @@ class DataModule {
     @Singleton
     fun provideUserCacheService(productSearchRepository: ProductSearchRepository, favouriteListsRepository: FavouriteListsRepository, onlinePreference: OnlinePreferences, storesManager: UserStoresManager): UserCacheService {
         return UserCacheService(productSearchRepository, favouriteListsRepository, onlinePreference, storesManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSuggestionsRemoteRepository(remoteConfigContract: RemoteConfigContract): SuggestionsConfigRepository {
+        return SuggestionsConfigRepositoryImpl(remoteConfigContract)
     }
 }

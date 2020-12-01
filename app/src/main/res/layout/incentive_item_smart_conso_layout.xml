@@ -37,7 +37,7 @@
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
 				android:layout_marginBottom="@dimen/value_16dp"
-				android:text="@string/customise_innit_score_empty"
+				android:text="@string/personalize_smartconso_preferences"
 				android:onClick="@{()->model.onIncentiveButtonClick()}"
 				android:theme="@style/AppTheme.SmartConso"
 				app:layout_constraintBottom_toBottomOf="parent"

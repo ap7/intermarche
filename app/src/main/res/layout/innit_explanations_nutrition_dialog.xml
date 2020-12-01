@@ -20,13 +20,23 @@
                 android:layout_height="wrap_content"
                 android:padding="@dimen/value_16dp">
 
+				<TextView android:id="@+id/innit_explanation_title"
+					style="@style/AppTheme.TextAppearance.Title.H3"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:gravity="center"
+					android:text="@string/score_innit_nutrition_title"
+					android:textAllCaps="true"
+					app:layout_constraintLeft_toLeftOf="parent"
+					app:layout_constraintRight_toRightOf="parent"
+					app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView android:id="@+id/innit_desc_1"
                     style="@style/AppTheme.TextAppearance"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:text="@string/score_highlight_explanation_nutrition_desc"
+                    android:text="@string/score_innit_nutrition_desc"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/innit_explanation_title" />
@@ -36,22 +46,13 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:text="@string/score_explanation_title"
+                    android:text="@string/score_innit_nutrition_title_2"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/innit_desc_1" />
 
 
-                <TextView android:id="@+id/innit_explanation_title"
-                    style="@style/AppTheme.TextAppearance.Title.H3"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/score_highlight_explanation_nutrition_title"
-                    android:textAllCaps="true"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+
 
 
                 <LinearLayout android:id="@+id/containerInnitScores"

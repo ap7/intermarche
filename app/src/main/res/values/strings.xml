@@ -60,7 +60,7 @@
     <string name="account_item_orders_title">Mes commandes</string>
     <string name="account_item_preferences_subtitle">Contact et notifications</string>
     <string name="account_item_preferences_title">Mes préférences</string>
-    <string name="account_item_score_subtitle">Personnaliser mon score</string>
+    <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
     <string name="account_item_score_title">@string/score_title</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
@@ -1673,7 +1673,7 @@
     <string name="rating_sav_dialog_negative_button">Non</string>
 
     <!--score-->
-    <string name="score_title">Mon score Innit</string>
+    <string name="score_title">Mon score personnalisé</string>
     <string name="score_custom_button">Personnalisez votre score</string>
     <string name="score_filter">Filtrer</string>
     <string name="score_filter_title">Filtres</string>
@@ -1765,29 +1765,37 @@
     <string name="shortcut_basket_label_short">Panier</string>
     <string name="shortcut_basket_label_long">Ouvrir mon panier</string>
     <!--init_score-->
-    <string name="score_highlight_explanation_title">En savoir plus sur le score Innit</string>
-    <string name="score_highlight_explanation_title_custom">Mieux manger avec le score personnalisé</string>
-    <string name="personalize_smartconso_preferences">Compléter mes préférences​</string>
-    <string name="score_highlight_explanation_nutrition_title">MIEUX COMPRENDRE LES VALEURS\nNUTRITIONNELLES ​AVEC INNIT</string>
-    <string name="score_highlight_list_title">Qu’est-ce que c’est, ce score ?</string>
-    <string name="score_highlight_list_desc">C’est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger.​</string>
-    <string name="score_highlight_list_desc_custom">Intermarché, avec Innit, spécialiste indépendant de la nutrition, vous propose un score personnalisé sur une majorité de produits alimentaires pour vous aider à choisir vos produits pour mieux manger. C’est un score basé sur les préférences que vous avez renseignées dans l’espace dédié de votre compte.​</string>
-    <string name="score_explanation_title">Et comment se repérer ?</string>
-    <string name="score_explanation_desc">Grâce aux codes couleur du score Innit, vous pouvez, en un clin d’œil, identifier les produits les mieux notés.</string>
-    <string name="score_explanation_desc_custom">Grâce aux codes couleur, vous pouvez, en un clin d’œil, identifier les produits qui correspondent le mieux à vos préférences.</string>
-    <string name="score_highlight_product_1_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
-    <string name="score_highlight_product_1_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger. Les détails en cliquant sur les articles.</string>
-	<string name="score_custom_highlight_product_1_title">Votre score est personnalisé !</string>
-	<string name="score_custom_highlight_product_1_desc">Le score calculé par Innit, spécialiste indépendant de la nutrition, tient maintenant compte de vos préférences alimentaires. Rendez-vous sur le produit pour en savoir plus.</string>
-	<string name="score_highlight_product_2_title">Votre produit en plus clair !​</string>
-    <string name="score_highlight_product_2_desc">Avec Innit, spécialiste indépendant de la nutrition, on vous aide à en savoir plus sur votre produit. Ce score prend en compte la qualité nutritionnelle, la présence d’additifs et la certification bio.</string>
-    <string name="score_indication_bold">%s points sur 100</string>
-    <string name="score_explanation_3_title">OK, mais ça marche comment ?​</string>
-    <string name="score_explanation_custom_3_desc">La note est calculée sur 100. Elle prend en compte vos préférences personnelles, votre âge et sexe, en plus des valeurs nutritionnelles du produit et la présence d’additifs. En clair, plus le score est élevé, plus le produit correspond à vos attentes.</string>
-    <string name="score_explanation_3_desc">La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé.</string>
+	<string name="personalize_smartconso_preferences">Compléter mes préférences​</string>
+	<string name="score_indication_bold">%s points sur 100</string>
+
+	<string name="score_innit_know_more_title">En savoir plus sur le score</string>
+	<string name="score_innit_know_more_title_1">Qu’est-ce que c’est, ce score ?</string>
+	<string name="score_innit_know_more_title_2">Et, comment se repérer ?</string>
+	<string name="score_innit_know_more_title_3">Ok, mais ça marche comment ?</string>
+
+	<string name="score_innit_standard_know_more_desc_1">C’est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger.​</string>
+	<string name="score_innit_standard_know_more_desc_2">Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits les mieux notés.​</string>
+	<string name="score_innit_standard_know_more_desc_3">La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé.​</string>
+
+	<string name="score_innit_custom_know_more_desc_1">Intermarché, avec Innit, spécialiste indépendant de la nutrition, vous propose un score personnalisé sur une majorité de produits alimentaires pour vous aider à choisir vos produits pour mieux manger. C’est un score basé sur les préférences que vous avez renseignées dans l’espace dédié de votre compte. ​</string>
+	<string name="score_innit_custom_know_more_desc_2">Grâce aux codes couleur, vous pouvez, en un clin d’œil, identifier les produits qui correspondent le mieux à vos préférences.</string>
+	<string name="score_innit_custom_know_more_desc_3">La note est calculée sur 100. Elle prend en compte vos préférences personnelles, votre âge et sexe, en plus des valeurs nutritionnelles du produit et la présence d’additifs. En clair, plus le score est élevé, plus le produit correspond à vos attentes.</string>
+
+	<string name="score_innit_nutrition_title">MIEUX COMPRENDRE LES VALEURS\nNUTRITIONNELLES AVEC INNIT</string>
+	<string name="score_innit_nutrition_title_2">Comment se repérer ?</string>
+	<string name="score_innit_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\nChaque nutriment dispose d’une pastille avec un code couleur. La couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.\nVous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.</string>
+
+	<string name="score_standard_highlight_list_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
+	<string name="score_standard_highlight_list_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger.\nRendez-vous sur un produit pour en savoir plus.</string>
+
+	<string name="score_highlight_product_title">Votre produit en plus clair !</string>
+	<string name="score_highlight_product_desc">Avec Innit, spécialiste indépendant de la nutrition, on vous aide à mieux choisir grâce à un score. Il prend en compte la qualité nutritionnelle, la présence d’additifs et la certification bio.</string>
+
+	<string name="score_custom_highlight_list_title">Votre score est personnalisé !</string>
+	<string name="score_custom_highlight_list_desc">Le score calculé par Innit, spécialiste indépendant de la nutrition, tient maintenant compte de vos préférences alimentaires. Rendez-vous sur le produit pour en savoir plus.</string>
 
 
-    <string name="socre_standard">Score Standard</string>
+	<string name="socre_standard">Score Standard</string>
     <string name="socre_custom">Votre Score</string>
     <string name="score_complete_prefs">Complétez ou modifiez vos préférences pour personnaliser au mieux votre score Innit.</string>
     <string name="score_custom_knowmore"><![CDATA[Vous avez d’autres questions sur Innit ?<br/><b>en savoir plus</b>]]></string>
@@ -1813,26 +1821,26 @@
     <string name="smart_conso_modify">Modifier</string>
     <string name="smart_conso_optin_uncheck_dialog_title">Êtes-vous certain de vouloir refuser l’utilisation de vos données ?​​</string>
     <string name="smart_conso_preferences_delet_dialog_title">Êtes-vous certain de vouloir effacer vos réponses ?​</string>
-    <string name="smart_conso_optin_uncheck_dialog_message">En refusant que vos données de préférences alimentaires soient utilisées, vous perdrez toutes vos réponses et donc la personnalisation de votre score Innit.</string>
+    <string name="smart_conso_optin_uncheck_dialog_message">En refusant que vos données de préférences alimentaires soient utilisées, vous perdrez toutes vos réponses et donc la personnalisation de votre score.</string>
     <string name="smart_conso_preferences_delet_dialog_message">En confirmant la réinitialisation des questions, vous perdrez toutes vos réponses et donc la personnalisation de votre score Innit.</string>
     <string name="smart_conso_optin_uncheck_dialog_button_text">Confirmer</string>
     <string name="smart_conso_preferences_delet_dialog_button_text">Confirmer</string>
     <string name="smart_conso_delete_ok">Vos réponses ont bien été effacées.</string>
     <string name="smart_progession_text">%1s/%2s questions </string>
-    <string name="smart_questionnaire_quitting_title">Êtes vous sur de vouloir quitter ?</string>
-    <string name="smart_questionnaire_quitting_message">Votre score n’est pas encore personnalisé. Ne vous arrêter pas en si bon chemin !</string>
-    <string name="smart_conso_recap_top_text">Parce que l’on ne fait pas tous les mêmes choix alimentaires.​\nParce que nos envies, nos valeurs et nos besoins ne sont pas ceux des autres. Et puis parce que savoir si ce que l’on consomme est bon pour nous ou pour la planète, c’est important.​\nAlors, on vous aide à choisir, un peu mieux, tous les jours, en fonction de vos préférences. Et cela, grâce à un score calculé en toute transparence, pour vous, par Innit, spécialiste indépendant de la nutrition.\n\n​Pour cela, Innit prend en compte votre profil, vos préférences alimentaires (allergies, régimes spéciaux, habitudes, etc), vos attentes… Il vous suffit donc de répondre à nos questions et de les modifier autant de fois que vous le souhaiterez.\n\n​A partir de vos réponses, le score alors personnalisé vous permet d’identifier, en un clin d’œil, les produits qui correspondent le mieux à vos attentes. ​</string>
+    <string name="smart_questionnaire_quitting_title">Êtes-vous sûr de vouloir quitter ?</string>
+    <string name="smart_questionnaire_quitting_message">Les 3 premières questions sont nécessaires pour profiter d’un score personnalisé sur les produits.</string>
+    <string name="smart_conso_recap_top_text">Parce que l’on ne fait pas tous les mêmes choix alimentaires.\n\nAvec Innit, spécialiste indépendant de la nutrition, on vous propose de répondre à quelques questions, pour adapter les scores des produits à vos préférences alimentaires (Bio, régimes spéciaux, habitudes…).\n\nVous pouvez compléter ou modifier vos réponses à tout moment.</string>
     <string name="conset_smart_conso_text">J\'accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
     <string name="conset_smart_conso_text_html"><![CDATA[Consultez <font color="#5B8D5E"> <a href="tos"> <b>  les Conditions générales d’utilisation</b></a></font> ainsi que <font color="#5B8D5E"><b><a href="https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies">la Politique données personnelles et cookies</a></b></font>]]></string>
     <string name="accept">J’accepte</string>
     <string name="decline">Je refuse</string>
     <string name="milestone_continue">Continuer</string>
     <string name="milestone_back">Retour</string>
-    <string name="milestone_fourth_title">Merci !</string>
-    <string name="milestone_fourth_message">Votre score se personnalise déjà.\n\nNe vous arrêtez pas en si bon chemin ! Continuez à répondre aux questions pour profiter d’un score 100% personnalisé.</string>
-    <string name="milestone_finished_title_cta">Commencer vos courses</string>
+    <string name="milestone_fourth_title">Ne vous arrêtez pas en si bon chemin !</string>
+    <string name="milestone_fourth_message">Votre score se personnalise déjà.\n\nContinuez à répondre aux questions pour un score qui corresponde pleinement à vos attentes.</string>
+    <string name="milestone_finished_title_cta">Retour à mes courses</string>
     <string name="milestone_finished_title">Bravo !</string>
-    <string name="milestone_finished_message">Merci d’avoir répondu à toutes les questions.\nVous profitez maintenant d’un score qui correspond pleinement à vos attentes.\n\nVous pouvez modifier vos réponses à tout moment.</string>
+    <string name="milestone_finished_message">Merci d’avoir répondu à toutes nos questions. Vous profitez maintenant d’un score qui correspond pleinement à vos attentes.\n\nVous pouvez modifier vos réponses à tout moment..</string>
 
     <string name="smart_conso_beta_title">Une avant-première, rien que pour vous.​</string>
     <string name="smart_conso_shake_title">Votre avis compte pour nous !​</string>
@@ -1848,10 +1856,10 @@
     <string name="smart_conso_theme">De quoi on parle ?</string>
     <string name="c_est_parti">C’est parti !</string>
     <string name="skip"><u>Passer</u></string>
-    <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez d’autres questions sur le score Innit ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
+    <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez d’autres questions sur le score personnalisé ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
     <string name="reset">Reinitialiser</string>
     <string name="faq">Consulter la FAQ</string>
-    <string name="smart_conso_title_recap">Pourquoi personnaliser mon score?</string>
+    <string name="smart_conso_title_recap">Pourquoi compléter mes préférences?</string>
     <string name="customise_innit_score_empty">Personnalisez votre score !</string>
     <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
     <string name="recap_smart_conso_cookies">Politique des données personnelles</string>

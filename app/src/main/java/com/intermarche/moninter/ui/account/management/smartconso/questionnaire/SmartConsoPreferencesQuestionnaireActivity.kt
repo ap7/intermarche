@@ -97,7 +97,7 @@ class SmartConsoPreferencesQuestionnaireActivity : BaseSmartConsoActivity(R.layo
             this.setTitle(R.string.smart_questionnaire_quitting_title)
             this.setMessage(R.string.smart_questionnaire_quitting_message)
             this.setCancelable(false)
-            this.setPositiveButton(R.string.milestone_continue) { dialogInterface, _ ->
+            this.setPositiveButton(R.string.cancel) { dialogInterface, _ ->
                 dialogInterface.dismiss()
             }
             this.setNegativeButton(R.string.leave) { dialogInterface, _ ->

@@ -225,7 +225,6 @@
 
 				<TextView
 					android:id="@+id/text_back"
-					visible="@{model.isFinished}"
 					android:layout_width="0dp"
 					android:layout_height="wrap_content"
 					android:layout_marginLeft="@dimen/value_32dp"
@@ -233,6 +232,7 @@
 					android:layout_marginRight="@dimen/value_32dp"
 					android:fontFamily="@font/opensans_bold"
 					android:gravity="center"
+					android:visibility="gone"
 					android:onClick="@{() -> model.backClick()}"
 					android:text="@string/milestone_back"
 					android:textColor="@color/text_normal_shade"

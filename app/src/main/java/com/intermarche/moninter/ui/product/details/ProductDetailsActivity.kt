@@ -278,7 +278,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             scrollToView(details_product_header,false)
             viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                 val viewHighlighted =  if (it)  image_avoid_score else divider_score_container
-                TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_2_title, R.string.score_highlight_product_2_desc)
+                TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc)
 
             }
 

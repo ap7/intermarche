@@ -63,13 +63,11 @@ class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLev
                                                    }))
     }
 
-    fun getTitleText() = if (customScore) R.string.score_highlight_explanation_title_custom else R.string.score_highlight_explanation_title
+    fun getWhatIsScoreText() = if (customScore) R.string.score_innit_custom_know_more_desc_1 else R.string.score_innit_standard_know_more_desc_1
 
-    fun getWhatIsScoreText() = if (customScore) R.string.score_highlight_list_desc_custom else R.string.score_highlight_list_desc
+    fun getColorText() = if (customScore) R.string.score_innit_custom_know_more_desc_2 else R.string.score_innit_standard_know_more_desc_2
 
-    fun getColorText() = if (customScore) R.string.score_explanation_desc_custom else R.string.score_explanation_desc
-
-    fun getExplanationText() = if (customScore) R.string.score_explanation_custom_3_desc else R.string.score_explanation_3_desc
+    fun getExplanationText() = if (customScore) R.string.score_innit_custom_know_more_desc_3 else R.string.score_innit_standard_know_more_desc_3
 
 }
 

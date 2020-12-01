@@ -40,14 +40,14 @@
 					app:layout_constraintLeft_toLeftOf="parent"
 					app:layout_constraintRight_toRightOf="parent"
 					app:layout_constraintTop_toBottomOf="@+id/innit_title_1"
-					tools:text="@string/score_highlight_list_desc" />
+					tools:text="@string/score_innit_standard_know_more_desc_1" />
 
                 <TextView android:id="@+id/innit_title_2"
                     style="@style/AppTheme.TextAppearance.Title.H3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:text="@string/score_explanation_title"
+                    android:text="@string/score_innit_know_more_title_2"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/innit_desc_1" />
@@ -62,7 +62,7 @@
 					app:layout_constraintLeft_toLeftOf="parent"
 					app:layout_constraintRight_toRightOf="parent"
 					app:layout_constraintTop_toBottomOf="@+id/innit_title_2"
-					tools:text="@string/score_highlight_product_1_desc" />
+					tools:text="@string/score_innit_standard_know_more_desc_2" />
 
 				<TextView
 					android:id="@+id/innit_explanation_title"
@@ -70,19 +70,19 @@
 					android:layout_width="0dp"
 					android:layout_height="wrap_content"
 					android:gravity="center"
-					android:text="@{model.getTitleText()}"
+					android:text="@string/score_innit_know_more_title"
 					android:textAllCaps="true"
 					app:layout_constraintLeft_toLeftOf="parent"
 					app:layout_constraintRight_toRightOf="parent"
 					app:layout_constraintTop_toTopOf="parent"
-					tools:text="@string/score_highlight_explanation_title" />
+					tools:text="@string/score_innit_know_more_title" />
 
                 <TextView android:id="@+id/innit_title_3"
                     style="@style/AppTheme.TextAppearance.Title.H3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_12dp"
-                    android:text="@string/score_explanation_3_title"
+                    android:text="@string/score_innit_know_more_title_3"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/containerInnitScores" />
@@ -97,14 +97,14 @@
 					app:layout_constraintLeft_toLeftOf="parent"
 					app:layout_constraintRight_toRightOf="parent"
 					app:layout_constraintTop_toBottomOf="@+id/innit_title_3"
-					tools:text="@string/score_highlight_product_2_desc" />
+					tools:text="@string/score_innit_standard_know_more_desc_3" />
 
 				<TextView android:id="@+id/innit_title_1"
                     style="@style/AppTheme.TextAppearance.Title.H3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:text="@string/score_highlight_list_title"
+                    android:text="@string/score_innit_know_more_title_1"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/innit_explanation_title" />

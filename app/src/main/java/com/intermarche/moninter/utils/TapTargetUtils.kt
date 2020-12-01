@@ -55,10 +55,10 @@ object TapTargetUtils {
 
     fun computeScoreHighlight(activity: AppCompatActivity, view: View, customScore: Boolean) {
         if (customScore) {
-            showHighlight(activity, HIGHLIGHT_CUSTOM_LIST, view, R.string.score_custom_highlight_product_1_title, R.string.score_custom_highlight_product_1_desc)
+            showHighlight(activity, HIGHLIGHT_CUSTOM_LIST, view, R.string.score_custom_highlight_list_title, R.string.score_custom_highlight_list_desc)
         } else if (canShowHighlight(HIGHLIGHT_CUSTOM_LIST)) {
             // If we didn't already show the custom highlight and we are in standard score, we can show this one
-            showHighlight(activity, HIGHLIGHT_LIST, view, R.string.score_highlight_product_1_title, R.string.score_highlight_product_1_desc)
+            showHighlight(activity, HIGHLIGHT_LIST, view, R.string.score_standard_highlight_list_title, R.string.score_standard_highlight_list_desc)
         }
     }
 }

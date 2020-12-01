@@ -441,7 +441,7 @@
             android:layout_marginTop="@dimen/value_16dp"
             android:fontFamily="@font/opensans"
             android:onClick="@{()->model.onScoreExplanationClicked()}"
-            android:text="@string/score_highlight_explanation_title"
+            android:text="@string/score_innit_know_more_title"
             android:textColor="@color/red_init_explanation"
             android:textSize="13sp"
             tools:visibility="gone"

@@ -55,6 +55,7 @@ import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING.BA
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
@@ -139,7 +140,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
 
     fun updateProductProperties(product: Product, position: Int) {
         screensVariables[PRODUCT_AVAIBILITY_KEY] = if (product.isAvailable) 1 else 0
-        screensVariables[PRODUCT_PRICE_KEY] = product.price
+        screensVariables[PRODUCT_PRICE_KEY] = product.price.round()
         screensVariables[PRODUCT_ID_KEY] = product.idProduit
         screensVariables[PRODUCT_NAME_KEY] = product.label.toSlugify()
         screensVariables[PRODUCT_BRAND_KEY] = product.brand?.toSlugify() ?: ""
@@ -546,7 +547,7 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     //bundle.putString(FirebaseAnalytics.Param.ITEM_VARIANT, if (isMarketPlace) "marketplace" else "classique")
     //bundle.putString(FirebaseAnalytics.Param.ITEM_BRAND, brand?.toSlugify()
     //        ?: TagManager.UNDEFINED)
-    bundle.putDouble(FirebaseAnalytics.Param.PRICE, price)
+    bundle.putDouble(FirebaseAnalytics.Param.PRICE, price.round())
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
     if (FeatureFlippingConfig.isScoreInnitEnabled()) {
         this.getScoreInnit()?.let { scoreInnit ->
@@ -614,9 +615,9 @@ fun OrderTag.toBundle(pageName: String): Bundle {
     bundle.putString(FirebaseAnalytics.Param.TRANSACTION_ID, orderId
             ?: TagManager.UNDEFINED)
     bundle.putString(FirebaseAnalytics.Param.CURRENCY, "EUR")
-    bundle.putDouble(FirebaseAnalytics.Param.VALUE, orderTotal
+    bundle.putDouble(FirebaseAnalytics.Param.VALUE, orderTotal?.round()
             ?: 0.0)
-    bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping)
+    bundle.putDouble(FirebaseAnalytics.Param.SHIPPING, orderShipping.round())
     if (orderCoupon != null) {
         bundle.putString(FirebaseAnalytics.Param.COUPON, orderCoupon)
     }
@@ -630,13 +631,13 @@ fun OrderTag.toBundle(pageName: String): Bundle {
 
 fun OrderPurchaseTag.toBundlePurchase(): Bundle = Bundle().apply {
     putString(ORDER_ID_KEY, orderId ?: TagManager.UNDEFINED)
-    putString(ORDER_TOTAL_VALUE_KEY, orderTotalValue.toString())
-    putString(ORDER_PREPARATION_VALUE_KEY, orderPreparationFee.toString())
-    putString(ORDER_DELIVERY_VALUE_KEY, orderDeliveryValue.toString())
-    putString(ORDER_DELIVERY_EXTRACOST_KEY, orderDeliveryExtraCost.toString())
-    putString(ORDER_VOUCHER_CODE_VALUE_KEY, orderVoucherCodeValue.toString())
-    putString(ORDER_COUPON_VALUE_KEY, orderCouponValue.toString())
-    putString(ORDER_REFUND_VALUE_KEY, orderRefundValue.toString())
+    putString(ORDER_TOTAL_VALUE_KEY, orderTotalValue?.round().toString())
+    putString(ORDER_PREPARATION_VALUE_KEY, orderPreparationFee?.round().toString())
+    putString(ORDER_DELIVERY_VALUE_KEY, orderDeliveryValue?.round().toString())
+    putString(ORDER_DELIVERY_EXTRACOST_KEY, orderDeliveryExtraCost.round().toString())
+    putString(ORDER_VOUCHER_CODE_VALUE_KEY, orderVoucherCodeValue.round().toString())
+    putString(ORDER_COUPON_VALUE_KEY, orderCouponValue?.round().toString())
+    putString(ORDER_REFUND_VALUE_KEY, orderRefundValue?.round().toString())
     putString(ORDER_PAYMENT_OPTION_KEY, orderPaymentOption)
     putString(ORDER_SLOT_TIME_KEY, orderSlotTime.toString())
     putString(ORDER_SERVICE_TYPE_KEY, orderServiceType.toString())

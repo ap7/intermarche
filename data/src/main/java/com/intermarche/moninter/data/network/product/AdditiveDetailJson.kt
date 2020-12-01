@@ -20,7 +20,7 @@ data class AdditiveDetailNameJson(@SerializedName("key") val key: String, @Seria
                                   @SerializedName("code") val code: String, @SerializedName("description") val description: String?) : Parcelable
 
 @Parcelize
-data class AdditiveDetailTypeJson(@SerializedName("key") val key: String, @SerializedName("displayGroup") val displayGroup: String,
+data class AdditiveDetailTypeJson(@SerializedName("key") val key: String, @SerializedName("displayGroup") val displayGroup: String?,
                                   @SerializedName("display") val display: String, @SerializedName("description") val description: String,
                                   @SerializedName("image") val image: String?) : Parcelable
 

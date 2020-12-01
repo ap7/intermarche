@@ -195,7 +195,7 @@ private fun ProductJson.BenefitJson.toGOODDEALBenefit() = GoodDealBenefit(maxAll
 fun AdditiveDetailResponseJson.toAdditiveDetailResponse() = additives?.map { it.toAdditiveDetail() }
 private fun AdditiveDetailJson.toAdditiveDetail() = AdditiveDetail(name?.toAdditiveDetailName(), type?.toAdditiveDetailType(), level?.toAdditiveDetailLevel(), sources?.map { it.toAdditiveDetailSource() })
 private fun AdditiveDetailNameJson.toAdditiveDetailName() = AdditiveDetailName(key, display, code, description ?: "")
-private fun AdditiveDetailTypeJson.toAdditiveDetailType() = AdditiveDetailType(key, displayGroup, display, description, image ?: "")
+private fun AdditiveDetailTypeJson.toAdditiveDetailType() = AdditiveDetailType(key, displayGroup ?: "", display, description, image ?: "")
 private fun AdditiveDetailLevelJson.toAdditiveDetailLevel() = AdditiveDetailLevel(key, display)
 private fun AdditiveDetailSourceJson.toAdditiveDetailSource() = AdditiveDetailSource(title, author ?: "", publisher, year)
 

@@ -32,7 +32,7 @@
 			android:layout_height="match_parent"
 			android:gravity="center"
 			android:orientation="vertical"
-			android:padding="@dimen/value_64dp">
+			android:padding="@dimen/value_32dp">
 
 			<TextView
 				android:id="@+id/title"
@@ -64,15 +64,18 @@
 				android:paddingBottom="@dimen/value_16dp"
 				android:text="@string/milestone_finished_title_cta" />
 
-			<Button
+			<TextView
 				android:id="@+id/go_back"
-				style="@style/AppTheme.Button"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:layout_marginTop="@dimen/value_16dp"
 				android:onClick="@{() -> model.onGoBack()}"
 				android:paddingStart="@dimen/value_32dp"
 				android:paddingTop="@dimen/value_16dp"
+				android:fontFamily="@font/opensans_bold"
+				android:textColor="@color/text_normal_shade"
+				android:textSize="15sp"
+				android:gravity="center"
 				android:paddingEnd="@dimen/value_32dp"
 				android:paddingBottom="@dimen/value_16dp"
 				android:text="@string/leave" />

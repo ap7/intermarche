@@ -135,10 +135,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
                 SmartConsoPreferencesQuestionEntryViewModel(question, it, rawDisplayedQuestionsEntriesList.indexOf(question), rawDisplayedQuestionsEntriesList.size + endQuestionCardOffset, screenSize, horizontalScroll.get(), ::onQuestionIgnored, ::onQuestionValidated)
             })
             scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_SMALL_DELAY)
-
-            if (!hasQuestionsRemaining()) {
-                displayedQuestionsEntriesList.add(SmartConsoPreferencesEndQuestionsViewHolder(screenSize, horizontalScroll.get(), { action -> endCardButtonLiveData.value = action }))
-            }
+            displayedQuestionsEntriesList.add(SmartConsoPreferencesEndQuestionsViewHolder(screenSize, horizontalScroll.get(), { action -> endCardButtonLiveData.value = action }))
         }
     }
 

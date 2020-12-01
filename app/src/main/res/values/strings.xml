@@ -1873,7 +1873,7 @@
     <string name="smart_conso_review_positive_button">Signaler un problème​</string>
     <string name="smart_conso_cgu_more_menu">@string/account_menu_terms_of_service</string>
 	<string name="smart_conso_end_questions_title">Fin du questionnaire</string>
-	<string name="smart_conso_end_questions_text">N\'oubliez pas, vous pouvez modifier vos réponses à tout moment</string>
+	<string name="smart_conso_end_questions_text">Plus de question à partir d’ici !\n\nN\'oubliez pas, vous pouvez modifier vos réponses à tout moment</string>
 
     <!-- Optins-->
     <!-- Account creation -->

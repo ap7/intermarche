@@ -1,221 +1,250 @@
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".ui.account.signup.SignUpCredentialsBaseActivity">
+<layout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	tools:context=".ui.account.signup.SignUpCredentialsBaseActivity">
 
-    <include layout="@layout/toolbar"/>
+	<data>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.signup.SignUpViewModel"/>
+	</data>
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+	<LinearLayout
+		android:id="@+id/signup_email_layout"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:orientation="vertical">
 
-        <LinearLayout
-            android:id="@+id/signup_form_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:orientation="vertical">
+		<include layout="@layout/toolbar"/>
 
-            <TextView
-                android:id="@+id/signup_selectedstore_title"
-                style="@style/AppTheme.TextAppearance.Title.H5"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/light_grey"
-                android:paddingBottom="@dimen/value_4dp"
-                android:paddingLeft="@dimen/form_horizontal_margin"
-                android:paddingRight="@dimen/form_horizontal_margin"
-                android:paddingTop="@dimen/value_4dp"
-                android:text="@string/signup_selectedstore_title"/>
+		<ScrollView
+			android:id="@+id/scrollview"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
 
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingBottom="@dimen/value_16dp"
-                android:paddingLeft="@dimen/form_horizontal_margin"
-                android:paddingRight="@dimen/form_horizontal_margin"
-                android:paddingTop="@dimen/value_16dp">
+			<LinearLayout
+				android:id="@+id/signup_form_container"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:clickable="true"
+				android:focusable="true"
+				android:focusableInTouchMode="true"
+				android:orientation="vertical">
 
+				<TextView
+					android:id="@+id/signup_selectedstore_title"
+					style="@style/AppTheme.TextAppearance.Title.H5"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:background="@color/light_grey"
+					android:paddingBottom="@dimen/value_4dp"
+					android:paddingLeft="@dimen/form_horizontal_margin"
+					android:paddingRight="@dimen/form_horizontal_margin"
+					android:paddingTop="@dimen/value_4dp"
+					android:text="@string/signup_selectedstore_title"/>
 
-                <!-- STORE DESCRIPTION -->
-                <include
-                    android:id="@+id/store_description"
-                    layout="@layout/store_description"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignEnd="@+id/signup_email_selectedstore_separator"
-                    android:layout_alignParentStart="true"/>
-
-                <View
-                    android:id="@+id/signup_email_selectedstore_separator"
-                    android:layout_width="1dp"
-                    android:layout_height="wrap_content"
-                    android:layout_alignBottom="@id/store_description"
-                    android:layout_alignTop="@id/store_description"
-                    android:layout_marginBottom="4dp"
-                    android:layout_marginEnd="@dimen/value_8dp"
-                    android:layout_marginStart="@dimen/value_8dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_toStartOf="@+id/signup_email_selectedstore_change"
-                    android:background="@color/grey_border"/>
-
-                <TextView
-                    android:id="@+id/signup_email_selectedstore_change"
-                    style="@style/AppTheme.TextAppearance.Title.H4"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="@dimen/value_8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:drawableTop="@drawable/ic_store_pin"
-                    android:text="@string/signup_selectedstore_change"
-                    android:textColor="?attr/colorAccent"/>
-            </RelativeLayout>
-
-            <View android:layout_width="match_parent"
-                  android:layout_height="1dp"
-                  android:background="@color/grey_border"/>
-
-            <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_16dp"
-                android:text="@string/signup_account_creation_header"/>
-
-            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                android:id="@+id/signup_email_textinput_email"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_16dp"
-                app:hasStarSuffix="false"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                app:isRequired="true">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/signup_email"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/signup_prompt_email"
-                    android:imeOptions="actionNext"
-                    android:inputType="textEmailAddress"/>
-
-            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
-
-            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                android:id="@+id/signup_email_textinput_password"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_16dp"
-                android:layout_marginBottom="@dimen/value_2dp"
-                app:hasStarSuffix="false"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                app:isRequired="true"
-                app:passwordToggleEnabled="true">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/signup_password"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/signup_prompt_password"
-                    android:imeActionLabel="@string/signup_action_next_ime"
-                    android:imeOptions="actionGo"
-                    android:inputType="textPassword"/>
-
-            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/value_40dp"
-                android:layout_marginStart="@dimen/value_40dp"
-                android:layout_marginTop="@dimen/value_32dp">
-
-                <TextView
-                    android:id="@+id/signup_terms_of_service"
-                    style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:maxLines="4"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"/>
-
-                <View
-                    android:id="@+id/signup_terms_of_service_foreground"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:background="@drawable/bg_alpha_gradient_textview"
-                    app:layout_constraintBottom_toBottomOf="@id/signup_terms_of_service"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"/>
+				<RelativeLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:paddingBottom="@dimen/value_16dp"
+					android:paddingLeft="@dimen/form_horizontal_margin"
+					android:paddingRight="@dimen/form_horizontal_margin"
+					android:paddingTop="@dimen/value_16dp">
 
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+					<!-- STORE DESCRIPTION -->
+					<include
+						android:id="@+id/store_description"
+						layout="@layout/store_description"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_alignEnd="@+id/signup_email_selectedstore_separator"
+						android:layout_alignParentStart="true"/>
+
+					<View
+						android:id="@+id/signup_email_selectedstore_separator"
+						android:layout_width="1dp"
+						android:layout_height="wrap_content"
+						android:layout_alignBottom="@id/store_description"
+						android:layout_alignTop="@id/store_description"
+						android:layout_marginBottom="4dp"
+						android:layout_marginEnd="@dimen/value_8dp"
+						android:layout_marginStart="@dimen/value_8dp"
+						android:layout_marginTop="4dp"
+						android:layout_toStartOf="@+id/signup_email_selectedstore_change"
+						android:background="@color/grey_border"/>
+
+					<TextView
+						android:id="@+id/signup_email_selectedstore_change"
+						style="@style/AppTheme.TextAppearance.Title.H4"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_alignParentEnd="true"
+						android:layout_centerVertical="true"
+						android:layout_marginStart="@dimen/value_8dp"
+						android:background="?attr/selectableItemBackgroundBorderless"
+						android:drawableTop="@drawable/ic_store_pin"
+						android:text="@string/signup_selectedstore_change"
+						android:textColor="?attr/colorAccent"/>
+				</RelativeLayout>
+
+				<View android:layout_width="match_parent"
+					android:layout_height="1dp"
+					android:background="@color/grey_border"/>
+
+				<TextView
+					style="@style/AppTheme.TextAppearance.Title.H4"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginEnd="@dimen/form_horizontal_margin"
+					android:layout_marginStart="@dimen/form_horizontal_margin"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:text="@string/signup_account_creation_header"/>
+
+				<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+					android:id="@+id/signup_email_textinput_email"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginEnd="@dimen/form_horizontal_margin"
+					android:layout_marginStart="@dimen/form_horizontal_margin"
+					android:layout_marginTop="@dimen/value_16dp"
+					app:hasStarSuffix="false"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+					app:isRequired="true"
+					android:hint="@string/signup_prompt_email"
+					style="@style/ItmInputLayoutStyle">
+
+					<com.google.android.material.textfield.TextInputEditText
+						android:id="@+id/signup_email"
+						style="@style/AppTheme.TextAppearance.EditText"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:imeOptions="actionDone"
+						android:inputType="textEmailAddress"/>
+
+				</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+				<com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout
+					android:id="@+id/signup_email_textinput_password_parent"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"
+					app:isRequiredPwd="true"
+					app:hasStarSuffixPwd="false"
+					android:layout_marginEnd="@dimen/form_horizontal_margin"
+					android:layout_marginStart="@dimen/form_horizontal_margin"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:layout_marginBottom="@dimen/value_2dp"
+					app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+
+					<com.google.android.material.textfield.TextInputLayout
+						android:id="@+id/password_input_layout"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+						style="@style/ItmInputLayoutStyle"
+						android:hint="@string/signup_prompt_password"
+						app:endIconMode="password_toggle"
+						app:endIconDrawable="@drawable/password_toggle"
+						app:endIconTint="@color/black"
+						app:errorIconDrawable="@null"
+						>
+
+						<com.google.android.material.textfield.TextInputEditText
+							android:id="@+id/signup_password"
+							style="@style/AppTheme.TextAppearance.EditText"
+							android:layout_width="match_parent"
+							android:layout_height="wrap_content"
+							android:imeOptions="actionDone"
+							android:inputType="textPassword"/>
+
+					</com.google.android.material.textfield.TextInputLayout>
+
+					<include layout="@layout/password_accessory_views" />
+
+				</com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout>
+
+				<androidx.constraintlayout.widget.ConstraintLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginEnd="@dimen/value_40dp"
+					android:layout_marginStart="@dimen/value_40dp"
+					android:layout_marginTop="@dimen/value_32dp">
+
+					<TextView
+						android:id="@+id/signup_terms_of_service"
+						style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:maxLines="4"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintTop_toTopOf="parent"/>
+
+					<View
+						android:id="@+id/signup_terms_of_service_foreground"
+						android:layout_width="0dp"
+						android:layout_height="0dp"
+						android:background="@drawable/bg_alpha_gradient_textview"
+						app:layout_constraintBottom_toBottomOf="@id/signup_terms_of_service"
+						app:layout_constraintEnd_toEndOf="parent"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintTop_toTopOf="parent"/>
 
 
-            <LinearLayout android:id="@+id/see_more"
-                          android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:layout_marginTop="@dimen/value_8dp"
-                          android:orientation="vertical">
+				</androidx.constraintlayout.widget.ConstraintLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginBottom="@dimen/value_8dp"
-                    android:layout_marginTop="@dimen/value_8dp"
-                    android:fontFamily="@font/opensans"
-                    android:text="@string/signup_rgpd_see_more"
-                    android:textColor="@color/color_accent_state_list"
-                    android:textSize="14sp"
-                    android:textStyle="bold"/>
 
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginEnd="@dimen/value_40dp"
-                    android:layout_marginStart="@dimen/value_40dp"
-                    android:background="@color/see_more_separator"/>
-            </LinearLayout>
+				<LinearLayout android:id="@+id/see_more"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_8dp"
+					android:orientation="vertical">
 
-            <com.intermarche.moninter.ui.widget.LoadingButton
-                android:id="@+id/signup_email_next_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_48dp"
-                android:text="@string/signup_action_next"/>
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_gravity="center"
+						android:layout_marginBottom="@dimen/value_8dp"
+						android:layout_marginTop="@dimen/value_8dp"
+						android:fontFamily="@font/opensans"
+						android:text="@string/signup_rgpd_see_more"
+						android:textColor="@color/color_accent_state_list"
+						android:textSize="14sp"
+						android:textStyle="bold"/>
 
-            <Button
-                android:id="@+id/signup_email_later_button"
-                style="@style/AppTheme.Button.Borderless"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_16dp"
-                android:text="@string/signup_action_later"/>
+					<FrameLayout
+						android:layout_width="match_parent"
+						android:layout_height="1dp"
+						android:layout_marginEnd="@dimen/value_40dp"
+						android:layout_marginStart="@dimen/value_40dp"
+						android:background="@color/see_more_separator"/>
+				</LinearLayout>
 
-        </LinearLayout>
-    </ScrollView>
-</LinearLayout>
+				<com.intermarche.moninter.ui.widget.LoadingButton
+					android:id="@+id/signup_email_next_button"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_gravity="center_horizontal"
+					android:layout_marginEnd="@dimen/form_horizontal_margin"
+					android:layout_marginStart="@dimen/form_horizontal_margin"
+					android:layout_marginTop="@dimen/value_48dp"
+					enabledWithStyle="@{model.isProgressButtonEnabledWithStyle}"
+					android:text="@string/signup_action_next"/>
+
+				<Button
+					android:id="@+id/signup_email_later_button"
+					style="@style/AppTheme.Button.Borderless"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginEnd="@dimen/form_horizontal_margin"
+					android:layout_marginStart="@dimen/form_horizontal_margin"
+					android:layout_marginTop="@dimen/value_16dp"
+					android:text="@string/signup_action_later"/>
+
+			</LinearLayout>
+		</ScrollView>
+	</LinearLayout>
+
+</layout>

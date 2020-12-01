@@ -24,6 +24,8 @@ class SignUpViewModel(private val accountService: AccountService,
                       override val form: FullFormModel,
                       var shouldResetSignUpFlow: Boolean) : FullFormViewModel {
 
+    val isProgressButtonEnabledWithStyle = ObservableBoolean(false)
+
     interface Listener {
         fun onAccountCreated()
         fun onError(error: Throwable)

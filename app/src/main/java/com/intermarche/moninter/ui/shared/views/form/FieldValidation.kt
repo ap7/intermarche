@@ -77,6 +77,31 @@ sealed class Field<T> {
         }
     }
 
+    enum class StrongPasswordConditions(private val pattern: Pattern) {
+        LENGTH(Pattern.compile(".{8,}$")),
+        UPPERCASE(Pattern.compile(".*[A-Z].*")),
+        LOWERCASE(Pattern.compile(".*[a-z].*")),
+        NUMERIC(Pattern.compile(".*[0-9].*")),
+        SPECIALCHAR(Pattern.compile(".*[\\W_]+.*"));
+
+        fun isValid(password: String): Boolean = pattern.matcher(password).matches()
+    }
+
+    object StrongPasswordField : Field<String>() {
+        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
+            return validateRequired(value, required) {
+                when {
+                    !StrongPasswordConditions.LENGTH.isValid(it) -> Either(false, R.string.signup_error_password_too_short)
+                    !StrongPasswordConditions.UPPERCASE.isValid(it) -> Either(false, R.string.signup_error_invalid_password)
+                    !StrongPasswordConditions.LOWERCASE.isValid(it) -> Either(false, R.string.signup_error_invalid_password)
+                    !StrongPasswordConditions.NUMERIC.isValid(it) -> Either(false, R.string.signup_error_invalid_password)
+                    !StrongPasswordConditions.SPECIALCHAR.isValid(it) -> Either(false, R.string.signup_error_invalid_password)
+                    else -> Either.OK
+                }
+            }
+        }
+    }
+
     enum class PhoneType(private val pattern: Pattern) {
         MOBILE(Pattern.compile("^0[67][0-9]{8}\$")),
         HOME(Pattern.compile("^0[123459][0-9]{8}\$")),

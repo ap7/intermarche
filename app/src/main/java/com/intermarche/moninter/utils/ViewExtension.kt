@@ -17,6 +17,7 @@ import android.view.ViewStub
 import android.view.animation.Animation
 import android.view.animation.Animation.AnimationListener
 import android.view.animation.Transformation
+import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.RadioButton
@@ -394,6 +395,11 @@ fun EditText.setMaxLength(maxLength: Int) {
     val filterArray = arrayOfNulls<InputFilter>(1)
     filterArray[0] = InputFilter.LengthFilter(maxLength)
     this.filters = filterArray
+}
+
+fun EditText.setImeOption(option: Int) {
+    this.imeOptions = option
+    this.context.inputMethodManager.restartInput(this) // refresh action
 }
 
 @BindingAdapter(value = ["takeAllPlace"])

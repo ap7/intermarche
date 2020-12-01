@@ -2,22 +2,31 @@ package com.intermarche.moninter.ui.account.signup
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.text.Editable
+import android.text.TextWatcher
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.SignupEmailActivityBinding
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.activation.EmailActivationManager
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
-import com.intermarche.moninter.ui.shared.views.form.Field.PasswordField
+import com.intermarche.moninter.ui.shared.views.form.Field.StrongPasswordField
+import com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
@@ -25,17 +34,8 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hideKeyboard
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.launchSignInFragment
-import com.intermarche.moninter.utils.rootView
-import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -58,12 +58,15 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     private val storeChange by bindView<TextView>(R.id.signup_email_selectedstore_change)
 
-    private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
-    private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
+    internal val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
+    internal val passwordInputParentLayout by bindView<FormPasswordLayout>(R.id.signup_email_textinput_password_parent)
+    internal val passwordInputLayout by bindView<TextInputLayout>(R.id.password_input_layout)
     private val tosTextView by bindView<TextView>(R.id.signup_terms_of_service)
     private val tosTextViewForeground by bindView<View>(R.id.signup_terms_of_service_foreground)
     private val seeMore by bindView<LinearLayout>(R.id.see_more)
-    private val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
+    internal val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
+    private val scrollView by bindView<ScrollView>(R.id.scrollview)
+    private val newPasswordConditionSpecialChar by bindView<TextView>(R.id.password_condition_special_char)
     private lateinit var disposable: CompositeDisposable
     private lateinit var storeViewManager: StoreInfoViewManager
 
@@ -73,6 +76,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     @Inject
     override lateinit var viewModel: SignUpViewModel
+    private val bindings by bind<SignupEmailActivityBinding>(R.id.signup_email_layout)
     protected var isFirstStartup = false
     protected var isFromLoyalty = false
 
@@ -84,6 +88,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         injector.signUpComponent().inject(this)
         viewModel.shouldResetSignUpFlow = false
         super.onCreate(savedInstanceState)
+
+        bindings.model = viewModel
 
         isFirstStartup = intent.getBooleanExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
         isFromLoyalty = intent.getBooleanExtra(ARG_FROM_LOYALTY, false)
@@ -98,18 +104,61 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
         formValidator.setFormRootView(formContainer)
 
+        val textWatcher = object : TextWatcher {
+            override fun afterTextChanged(s: Editable) { }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) { }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                viewModel.isProgressButtonEnabledWithStyle.set(false)
+                emailInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
+                passwordInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
+
+                val isEmailValid = emailInputLayout.validate()
+                val isPasswordValid = passwordInputParentLayout.validate()
+                if (isEmailValid) {
+                    emailInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_NEXT)
+                }
+
+                if (isEmailValid && isPasswordValid) {
+                    passwordInputLayout.editText?.setImeOption(EditorInfo.IME_ACTION_SEND)
+                    viewModel.isProgressButtonEnabledWithStyle.set(true)
+                }
+
+                // reset to default style if strings are empty, button will remain disabled
+                if (emailInputLayout.editText?.text.isNullOrEmpty()) emailInputLayout.error = null
+                if (passwordInputLayout.editText?.text.isNullOrEmpty()) passwordInputLayout.error = null
+            }
+        }
+
         emailInputLayout.apply {
             validator = EmailField::validate
             textChangeListener = { viewModel.form.email = it }
+            editText?.apply {
+                setOnFocusChangeListener { _, _ ->
+                    if (emailInputLayout.editText?.text.isNullOrEmpty()) emailInputLayout.error = null
+                }
+                addTextChangedListener(textWatcher)
+            }
         }
-        passwordInputLayout.apply {
-            validator = PasswordField::validate
+
+        passwordInputParentLayout.apply {
+            validator = StrongPasswordField::validate
             textChangeListener = { viewModel.form.password = it }
-            editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
+        }
+
+        passwordInputLayout.editText?.apply {
+            setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
                 hideKeyboard(view)
                 attemptSubmit()
                 return@OnEditorActionListener true
             })
+            setOnFocusChangeListener { _, hasFocus ->
+                if (hasFocus) {
+                    Handler().postDelayed({ scrollView.smoothScrollTo(0, newPasswordConditionSpecialChar.bottom) }, 200)
+                }
+            }
+            addTextChangedListener(textWatcher)
         }
 
         tosTextView.apply {
@@ -125,9 +174,11 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         progressButton.setOnClickListener {
             attemptSubmit()
         }
+
         findViewById<View>(R.id.signup_email_later_button).setOnClickListener {
             goHomeAndFinish()
         }
+
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setOnClickListener { goTo(StoreLocatorActivity.createIntent(this@SignUpCredentialsBaseActivity)) }
@@ -205,10 +256,10 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                     .doOnSubscribe { progressButton.startAnimation() }
                     .doFinally { progressButton.revertAnimation() }
                     .subscribe({
-                                   tagManager.apply { if (isFirstStartup) sendFirstValidSignUpCredentialsViewTag() else sendValidSignUpCredentialsViewTag() }
-                                   onValidationCallback()
-                               },
-                               { error -> handleError(error) })
+                        tagManager.apply { if (isFirstStartup) sendFirstValidSignUpCredentialsViewTag() else sendValidSignUpCredentialsViewTag() }
+                        onValidationCallback()
+                    },
+                            { error -> handleError(error) })
         }
     }
 

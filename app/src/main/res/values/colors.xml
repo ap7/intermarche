@@ -127,4 +127,9 @@
     <color name="text_color_title_score">#1d1d1d</color>
     <color name="flash_sale_text_color_alternative">#fff371</color>
 
+
+	<color name="green_valid">#0F8840</color>
+	<color name="red_error">#C12727</color>
+	<color name="gray_default">#7C7C7C</color>
+
 </resources>

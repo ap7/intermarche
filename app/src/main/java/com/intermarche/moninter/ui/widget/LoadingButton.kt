@@ -13,9 +13,11 @@ import com.intermarche.moninter.ui.widget.LoadingButton.State.PROGRESS
 import com.intermarche.moninter.ui.widget.LoadingButton.State.STOPPED
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.use
+import timber.log.Timber
 
 @BindingMethods(
-        BindingMethod(type = LoadingButton::class, attribute = "loading", method = "setLoading")
+        BindingMethod(type = LoadingButton::class, attribute = "loading", method = "setLoading"),
+        BindingMethod(type = LoadingButton::class, attribute = "enabledWithStyle", method = "setEnabledWithStyle")
 )
 class LoadingButton : GATagButtonView {
 
@@ -148,6 +150,11 @@ class LoadingButton : GATagButtonView {
             !newValue && state == State.PROGRESS -> revertAnimation()
             // other cases correspond to setLoading(true) when already in_progress, and setLoading(false) when IDLE/STOPPED
         }
+    }
+
+    fun setEnabledWithStyle(isEnabled: Boolean) {
+        this.alpha = if (isEnabled) 1.0F else 0.5F
+        this.isEnabled = isEnabled
     }
 
 }

@@ -2,15 +2,22 @@
 <resources>
 
     <attr name="progressButtonStyle" format="reference" />
+	<attr name="isRequired" format="boolean" />
+	<attr name="hasStarSuffix" format="boolean" />
 
     <declare-styleable name="GlobalCommonDeclaration">
-        <attr name="isRequired" format="boolean" />
+        <attr name="isRequired" />
     </declare-styleable>
 
     <declare-styleable name="FormTextInputLayout">
         <attr name="isRequired" />
-        <attr name="hasStarSuffix" format="boolean" />
+        <attr name="hasStarSuffix" />
     </declare-styleable>
+
+	<declare-styleable name="FormPasswordLayout">
+		<attr name="isRequiredPwd" format="boolean" />
+		<attr name="hasStarSuffixPwd" format="boolean" />
+	</declare-styleable>
 
     <declare-styleable name="LoadingButton">
         <attr name="itm_spinner_width" format="dimension" />

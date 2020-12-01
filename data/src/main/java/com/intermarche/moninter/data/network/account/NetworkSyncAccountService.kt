@@ -4,6 +4,7 @@ import androidx.annotation.VisibleForTesting
 import com.batch.android.Batch
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
+import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountService
@@ -19,7 +20,8 @@ class NetworkSyncAccountService(private val accountService: AccountService,
                                 private val cartSyncer: ShoppingCartSyncer,
                                 private val onlinePreferences: OnlinePreferences,
                                 private val gson: Gson,
-                                private val authStateManager: AuthStateManager) : SyncAccountService {
+                                private val authStateManager: AuthStateManager,
+                                private val userCacheService: UserCacheService) : SyncAccountService {
 
     @VisibleForTesting
     fun reloadUponTokenChanges(): Observable<Unit> =
@@ -53,6 +55,7 @@ class NetworkSyncAccountService(private val accountService: AccountService,
             Timber.w("No token on local device. Could not load user info.")
             return Completable.error(IllegalStateException("No token was found for account reload"))
         }
+        userCacheService.dropUserCache(accountId)
         return accountService.fetchAccount(accountId)
                 .doOnSuccess { account ->
                     // Save local data

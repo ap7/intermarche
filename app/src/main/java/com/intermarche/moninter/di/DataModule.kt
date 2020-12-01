@@ -199,13 +199,15 @@ class DataModule {
                                  gson: Gson,
                                  cartSyncer: ShoppingCartSyncer,
                                  accountService: AccountService,
-                                 authStateManager: AuthStateManager): SyncAccountService {
+                                 authStateManager: AuthStateManager,
+                                 userCacheService: UserCacheService): SyncAccountService {
 
         return NetworkSyncAccountService(accountService = accountService,
                                          onlinePreferences = onlinePreferences,
                                          gson = gson,
                                          authStateManager = authStateManager,
-                                         cartSyncer = cartSyncer)
+                                         cartSyncer = cartSyncer,
+                                         userCacheService =userCacheService)
     }
 
     @Provides
@@ -355,8 +357,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNetworkProspectusRepository(api: ProspectusApi, apiLegacy: ProspectusApiLegacy, cacheHomeProspectus: Cache<Array<HomeProspectus>>, cacheProspectus: Cache<Prospectus>, cacheProducts: Cache<ProspectusProductListResponseJson>,prospectusProductLegacyApi: ProspectusProductLegacyApi,prospectusProductApi: ProspectusProductApi): ProspectusRepository {
-        return NetworkProspectusRepository(api, apiLegacy,prospectusProductApi,prospectusProductLegacyApi, cacheHomeProspectus, cacheProspectus, cacheProducts)
+    fun provideNetworkProspectusRepository(api: ProspectusApi, apiLegacy: ProspectusApiLegacy, cacheHomeProspectus: Cache<Array<HomeProspectus>>, cacheProspectus: Cache<Prospectus>, cacheProducts: Cache<ProspectusProductListResponseJson>, prospectusProductLegacyApi: ProspectusProductLegacyApi, prospectusProductApi: ProspectusProductApi): ProspectusRepository {
+        return NetworkProspectusRepository(api, apiLegacy, prospectusProductApi, prospectusProductLegacyApi, cacheHomeProspectus, cacheProspectus, cacheProducts)
     }
 
 

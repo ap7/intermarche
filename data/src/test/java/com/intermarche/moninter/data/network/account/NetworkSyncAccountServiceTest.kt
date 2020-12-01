@@ -83,7 +83,8 @@ class NetworkSyncAccountServiceTest {
                                                       onlinePreferences = onlinePreferences,
                                                       gson = gson,
                                                       authStateManager = authStateManager,
-                                                      cartSyncer = cartSyncer)
+                                                      cartSyncer = cartSyncer,
+                                                      userCacheService = mock())
     }
 
     @Test

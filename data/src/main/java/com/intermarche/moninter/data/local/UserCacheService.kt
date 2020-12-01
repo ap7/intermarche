@@ -7,12 +7,17 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import timber.log.Timber
 
 class UserCacheService (val productSearchRepository: ProductSearchRepository, val favouriteListsRepository: FavouriteListsRepository,val onlinePreference : OnlinePreferences,val storesManager: UserStoresManager){
-    fun dropUserCache(){
+    /*DROP APP LIST PRODUCT CACHE WHEN :
+    -singout
+    -signin
+    -change in preference smart conso
+    */
+    fun dropUserCache(accountId:String?=null){
         productSearchRepository.inValidateSearchProductCache()
         favouriteListsRepository.dropFavouriteShoppingListsCache()
-        onlinePreference.getAuthProfile()?.accountId?.let { accountId->
+        accountId?:onlinePreference.getAuthProfile()?.accountId?.let { id->
             storesManager.getStoreSafe()
-                    .flatMapObservable {  productSearchRepository.invalidateCacheUsualProducts(accountId,it) }
+                    .flatMapObservable {  productSearchRepository.invalidateCacheUsualProducts(id,it) }
                     .subscribe({
                         Timber.i("invalidateCacheUsualProducts Done")
                                },{

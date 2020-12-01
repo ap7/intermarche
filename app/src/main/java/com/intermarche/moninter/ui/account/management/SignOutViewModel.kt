@@ -32,7 +32,6 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
         return Completable.fromCallable { userSession.signOut() }.doFinally {
             syncAccountInteractor.reinitCache()
             Batch.User.editor().setIdentifier(null).save()
-            favouriteListsRepository.dropFavouriteShoppingListsCache()
             adsFactory.clear(AdPartner.LUCKY_CART)
             localPreferences.removeLsUpdateRequest()
         }

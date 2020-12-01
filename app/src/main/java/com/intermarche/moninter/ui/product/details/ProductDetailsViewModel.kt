@@ -210,7 +210,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val additiveClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val innitTopClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val detailsLoadedObservable: MutableLiveData<ProductDetails?> = MutableLiveData()
-    val goToPreferencesNutritionInnitListingObservable :MutableLiveData<Boolean> = MutableLiveData()
+    val goToPreferencesNutritionInnitListingObservable: MutableLiveData<Boolean> = MutableLiveData()
 
     val scoreInnitViewModel: ObservableField<Optional<ScoreInnitViewModel>> = ObservableField(Optional(null))
 
@@ -395,6 +395,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val lotProductsViewModelList = ObservableArrayList<FavouriteProductsItemViewModel>()
     val hasLotProduct = ObservableBoolean(false)
     val productInnitQualificationViewModel = ObservableField<ProductInnitQualificationDetailsViewModel>()
+    var needRefresh: Boolean = false
 
 
     /* ****************************************
@@ -411,6 +412,10 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                     Timber.e(it)
                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShoppingCartForToolbar()")
                 })
+        if (needRefresh) {
+            loadDetails()
+            needRefresh = false
+        }
     }
 
 
@@ -532,26 +537,27 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             }
 
             scoreInnitReceivedObservable.value = true
-            scoreInnitViewModel.set(Optional(value = ScoreInnitViewModel(productScoreInnit = productScoreInnit,
-                    scoreInnitType = productDetails.getScoreInnitType(),
-                    goToSmartConsoPreferences = {
-                        goToSmartConsoPreferencesObservable.value = true
-                    },
-                    explanationClicked = {
-                        scoreInnitExplanationClickedObservable.value = productDetails.getScoreInnitType() == CUSTOM
-                    },
-                    scoreLevelsRepository = scoreLevelsRepository,
-                    onAdditiveClicked = {
-                        additiveClickedObservable.value = true
-
-                    },
-                    goToPreferencesNutritionInnit = {
-                        goToPreferencesNutritionInnitListingObservable.value = true
-                    },
-                    goToAdditivesExplanation = {
-                        goToAdditivesExplanationObservable.value = productScoreInnit
-                    },
-                    userSession = userSession)))
+            scoreInnitViewModel.set(Optional(value =
+                                             ScoreInnitViewModel(productScoreInnit = productScoreInnit,
+                                                                 scoreInnitType = productDetails.getScoreInnitType(),
+                                                                 goToSmartConsoPreferences = {
+                                                                     goToSmartConsoPreferencesObservable.value = true
+                                                                     needRefresh = true
+                                                                 },
+                                                                 explanationClicked = {
+                                                                     scoreInnitExplanationClickedObservable.value = productDetails.getScoreInnitType() == CUSTOM
+                                                                 },
+                                                                 scoreLevelsRepository = scoreLevelsRepository,
+                                                                 onAdditiveClicked = {
+                                                                     additiveClickedObservable.value = true
+                                                                 },
+                                                                 goToPreferencesNutritionInnit = {
+                                                                     goToPreferencesNutritionInnitListingObservable.value = true
+                                                                 },
+                                                                 goToAdditivesExplanation = {
+                                                                     goToAdditivesExplanationObservable.value = productScoreInnit
+                                                                 },
+                                                                 userSession = userSession)))
 
             hasScoreInnitNutrition.set(productDetails.nutrition?.sections?.flatMap { productNutritionSection ->
                 productNutritionSection.groups?.map { it } ?: emptyList()

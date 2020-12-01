@@ -216,12 +216,11 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
 
     private fun goToNextQuestionIfPossible(smartConsoPreferencesQuestion: SmartConsoPreferencesQuestion) {
         getCurrentPositionFromQuestion(smartConsoPreferencesQuestion)?.let { position ->
-            when {
-                position + 1 < displayedQuestionsEntriesList.size -> {
-                    scrollToPositionAfterUserAction.value = Pair(position + 1, SCROLL_NO_DELAY)
-                }
-
-            }
+            val cardsRemaining = position + 1 < displayedQuestionsEntriesList.size
+            val penultimatePos = position + 1 == displayedQuestionsEntriesList.size - 1
+            // We auto scroll to the next card only if we have remaining cards AND if we won't trigger the "confetti" screen (either if we skipped some question or if we are modifying an already filled questionnaire)
+            if (cardsRemaining && ((!penultimatePos || hasQuestionsRemaining()) || (penultimatePos && finished.seen)))
+                scrollToPositionAfterUserAction.value = Pair(position + 1, SCROLL_NO_DELAY)
         }
         milestoneDisplay()
     }
@@ -260,7 +259,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     }
 
     fun shouldDisplayAlertExit(): Boolean {
-        val enoughAnswers = !FeatureFlippingConfig.isSmartconsoQuestionnaireWarningExitEnabled() || answersFilled.size >= 2 || smartConsoPreferences?.answers?.size ?: 0 >= 2
+        val enoughAnswers = !FeatureFlippingConfig.isSmartconsoQuestionnaireWarningExitEnabled() || answersFilled.size >= 3 || smartConsoPreferences?.answers?.size ?: 0 >= 3
         return !enoughAnswers
     }
 

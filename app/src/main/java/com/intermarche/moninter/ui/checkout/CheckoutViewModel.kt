@@ -343,7 +343,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         if (timeSlot.serviceProviders.size == 1) {
             deliveryServiceProviderPicked = Pair(timeSlot.serviceProviders[0], method.serviceProvidersMetaData?.firstOrNull { it.idServiceProvider == timeSlot.serviceProviders[0].id })
             fees = method.getFees(timeSlot, timeSlot.serviceProviders[0])
-        }
+        } else fees = method.getFees(timeSlot)
         form.pickedSlot = TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) })
     }
 

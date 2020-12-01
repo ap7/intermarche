@@ -7,6 +7,8 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCost
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
@@ -148,7 +150,7 @@ class DeliveryMethodRulesTest {
         val deliveryMethod = createDeliveryMethod(SHIPPING)
         val expected = listOf(Fee(DELIVERY, Amount(0.0, isFree = true)))
         //Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot1, data.serviceProvider)).isEqualTo(expected)
+        Truth.assertThat(deliveryMethod.getFees(data.fullSlot1)).isEqualTo(expected)
     }
 
     @Test
@@ -157,7 +159,7 @@ class DeliveryMethodRulesTest {
         val deliveryMethod = createDeliveryMethod(DRIVE)
         val expected = listOf(Fee(PREPARATION, Amount(0.0, isFree = true)))
         //Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot1, data.serviceProvider)).isEqualTo(expected)
+        Truth.assertThat(deliveryMethod.getFees(data.fullSlot1)).isEqualTo(expected)
     }
 
     @Test
@@ -166,7 +168,7 @@ class DeliveryMethodRulesTest {
         val deliveryMethod = createDeliveryMethod(SHIPPING)
         val expected = listOf(Fee(DELIVERY, Amount(3.0, isFree = true)))
         //Then
-        Truth.assertThat(deliveryMethod.getFees(data.availableSlot1, data.serviceProvider)).isEqualTo(expected)
+        Truth.assertThat(deliveryMethod.getFees(data.availableSlot1)).isEqualTo(expected)
     }
 
     @Test
@@ -175,7 +177,7 @@ class DeliveryMethodRulesTest {
         val deliveryMethod = createDeliveryMethod(SHIPPING)
         val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)))
         //Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot6, data.serviceProvider)).isEqualTo(expected)
+        Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
     }
 
     @Test
@@ -185,7 +187,7 @@ class DeliveryMethodRulesTest {
         val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)),
                               Fee(VOLUME, Amount(2.0)))
         //Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot6, data.serviceProvider)).isEqualTo(expected)
+        Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
     }
 
     @Test
@@ -195,7 +197,7 @@ class DeliveryMethodRulesTest {
         val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)),
                               Fee(LOCATION, Amount(2.0)))
         //Then
-        Truth.assertThat(deliveryMethod.getFees(data.fullSlot6, data.serviceProvider)).isEqualTo(expected)
+        Truth.assertThat(deliveryMethod.getFees(data.fullSlot6)).isEqualTo(expected)
     }
 
     @Test

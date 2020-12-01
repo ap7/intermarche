@@ -270,7 +270,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_picking_slot_update_total_payable_with_fees() {
         //given
-        val deliveryCost = deliveryMethodsData.slot11.serviceProviders[0].deliveryCost.copy(locationFees = 2.1, volumeFees = 1.9)
+        val deliveryCost = deliveryMethodsData.slot11.serviceProviders[0].deliveryCost.copy(locationFees = 2.1, volumeFees = 1.9, cost = 2.0)
         val serviceProvider = deliveryMethodsData.slot11.serviceProviders[0].copy(deliveryCost = deliveryCost)
         val selectedSlot = deliveryMethodsData.slot11.copy(fees = 2.0, freeShipping = false, serviceProviders = listOf(serviceProvider))
         val method = deliveryMethodsData.drive24Option.copy(locationFees = 2.1, volumeFees = 1.9)
@@ -492,7 +492,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_update_slot_calculate_fees() {
         //given
-        val deliveryCost = deliveryMethodsData.slot11.serviceProviders[0].deliveryCost.copy(locationFees = 2.1, volumeFees = 1.9)
+        val deliveryCost = deliveryMethodsData.slot11.serviceProviders[0].deliveryCost.copy(locationFees = 2.1, volumeFees = 1.9, cost = 2.0)
         val serviceProvider = deliveryMethodsData.slot11.serviceProviders[0].copy(deliveryCost = deliveryCost)
         val selectedDeliveryMethod = deliveryMethodsData.drive24Option.copy(volumeFees = 1.9, locationFees = 2.1)
         val selectedTimeSlot = deliveryMethodsData.slot11.copy(fees = 2.0, freeShipping = false, serviceProviders = listOf(serviceProvider))

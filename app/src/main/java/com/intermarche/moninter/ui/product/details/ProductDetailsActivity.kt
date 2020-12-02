@@ -27,6 +27,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -70,6 +71,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         private const val ITM_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit"
         private const val MKP_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_mkp"
         private const val INNIT_PRODUCT_DETAILS_SCREEN_NAME = "fiche_produit_innit"
+        private const val INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME = "fiche_produit_innit_personnalise"
 
         private const val AUTH_REQUEST_CODE = 1
 
@@ -158,7 +160,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         }
         product = intent.getParcelableExtra(EXTRA_PRODUCT)
         contentSquareScreenName = product.getScoreInnit()?.let {
-            INNIT_PRODUCT_DETAILS_SCREEN_NAME
+            if (product.getScoreInnitType() == STANDARD) INNIT_PRODUCT_DETAILS_SCREEN_NAME else INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME
         }
                 ?: if (product.isMarketPlace) MKP_PRODUCT_DETAILS_SCREEN_NAME else ITM_PRODUCT_DETAILS_SCREEN_NAME
         tagContext.updatePageBrand(product.brand)
@@ -202,13 +204,14 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                     viewModel.showInnitNutritionInfo(it == 1)
                 }
 
-                if (isScrollToNutritionTableEnabled){
-                    Handler().postDelayed({if (!isFinishing) scrollToView(nutritionTable,true)
+                if (isScrollToNutritionTableEnabled) {
+                    Handler().postDelayed({
+                                              if (!isFinishing) scrollToView(nutritionTable, true)
 
-                                          },DELAY_TIME_SCROLL)
+                                          }, DELAY_TIME_SCROLL)
 
-                }else{
-                    isScrollToNutritionTableEnabled=true
+                } else {
+                    isScrollToNutritionTableEnabled = true
                 }
 
 
@@ -231,12 +234,13 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                 goTo(CheckoutAuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
             }
         })
-      viewModel.scrollToAlternativesObservable.observe(this, Observer {
-          Handler().postDelayed({if (!isFinishing) scrollToView(product_alternatives_container,true)
+        viewModel.scrollToAlternativesObservable.observe(this, Observer {
+            Handler().postDelayed({
+                                      if (!isFinishing) scrollToView(product_alternatives_container, true)
 
-          },DELAY_TIME_SCROLL)
+                                  }, DELAY_TIME_SCROLL)
         })
-       viewModel.goToAdditivesExplanationObservable.observe(this, Observer {
+        viewModel.goToAdditivesExplanationObservable.observe(this, Observer {
             goTo(ProductAdditivesExplanationActivity.createIntent(this, it))
         })
         viewModel.scoreInnitNutritionExplanationClickedObservable.observe(this, Observer {
@@ -260,7 +264,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         })
 
         viewModel.innitTopClickedObservable.observe(this, Observer {
-            scrollToView(score_container,true)
+            scrollToView(score_container, true)
         })
 
 
@@ -275,9 +279,9 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
     private fun highLightInnitSmiley() {
         scroll_view.post {
-            scrollToView(details_product_header,false)
+            scrollToView(details_product_header, false)
             viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
-                val viewHighlighted =  if (it)  image_avoid_score else divider_score_container
+                val viewHighlighted = if (it) image_avoid_score else divider_score_container
                 TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc)
 
             }
@@ -285,11 +289,12 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         }
     }
 
-    private fun scrollToView(view:View?, smoothScroll:Boolean){
+    private fun scrollToView(view: View?, smoothScroll: Boolean) {
         view?.post {
             val rect = Rect(0, 0, view.width, view.height)
-            if (!isFinishing){
-                view.requestRectangleOnScreen(rect, !smoothScroll)}
+            if (!isFinishing) {
+                view.requestRectangleOnScreen(rect, !smoothScroll)
+            }
         }
 
     }
@@ -319,7 +324,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == AUTH_REQUEST_CODE && resultCode==Activity.RESULT_OK) {
+        if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
         }
     }
@@ -422,28 +427,28 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         goTo(createIntent(this, product = product, from = null))
     }
 
-    override fun onExpendLabels(expanded:Boolean) {
-        if (expanded){
+    override fun onExpendLabels(expanded: Boolean) {
+        if (expanded) {
             Handler().postDelayed({
-                                      scrollToView(product_qualification_details,false)
+                                      scrollToView(product_qualification_details, false)
                                   }, DELAY_TIME_SCROLL)
         }
     }
 
-    override fun onLabelClicked(position: Int,oldPosition:Int) {
+    override fun onLabelClicked(position: Int, oldPosition: Int) {
         val layoutManager = pictos.layoutManager
-       val  smoothScroller  =  object : LinearSmoothScroller(this) {
+        val smoothScroller = object : LinearSmoothScroller(this) {
             override fun getHorizontalSnapPreference(): Int {
-                return if (position>oldPosition) SNAP_TO_START else SNAP_TO_END
+                return if (position > oldPosition) SNAP_TO_START else SNAP_TO_END
             }
         }
         (layoutManager as? LinearLayoutManager)?.let {
-            smoothScroller.targetPosition=position
+            smoothScroller.targetPosition = position
             it.startSmoothScroll(smoothScroller)
         }
         Handler().postDelayed({
-                                  scrollToView(description_label_innit,true)
-                              },DELAY_TIME_SCROLL)
+                                  scrollToView(description_label_innit, true)
+                              }, DELAY_TIME_SCROLL)
 
     }
 

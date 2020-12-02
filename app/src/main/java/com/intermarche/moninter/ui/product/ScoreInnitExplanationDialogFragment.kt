@@ -39,10 +39,12 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
             }
 
         }
-        const val screenNameGA="ScoreInnitExplanationDialogFragment"
-        const val screenNameNutritionGA="ScoreInnitNuttritionExplanationDialogFragment"
-        const val screenNameNutritionContentSquare="infos_valeurs_nutritionnelles_innit"
-        const val screenNameContentSquare="infos_score_innit"
+
+        const val screenNameGA = "ScoreInnitExplanationDialogFragment"
+        const val screenNameNutritionGA = "ScoreInnitNuttritionExplanationDialogFragment"
+        const val screenNameNutritionContentSquare = "infos_valeurs_nutritionnelles_innit"
+        const val screenNameCustomScoreContentSquare = "infos_score_innit_personnalise"
+        const val screenNameContentSquare = "infos_score_innit"
     }
 
     override fun onAttach(context: Context) {
@@ -86,7 +88,13 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
             setGravity(Gravity.CENTER)
         }
         activity?.let {
-            tagManager.tagScreenView(it.baseContext, if (nutritionMode) screenNameNutritionGA else screenNameGA,if (nutritionMode)screenNameNutritionContentSquare else  screenNameContentSquare)
+            tagManager.tagScreenView(context = it.baseContext,
+                                     appellant = if (nutritionMode) screenNameNutritionGA else screenNameGA,
+                                     contentSquareScreenName = if (nutritionMode) {
+                                         screenNameNutritionContentSquare
+                                     } else {
+                                         if (customScore) screenNameCustomScoreContentSquare else screenNameContentSquare
+                                     })
         }
 
     }

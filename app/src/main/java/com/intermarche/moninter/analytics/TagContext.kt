@@ -22,6 +22,7 @@ import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_TOTAL_VALUE
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_VOUCHER_CODE_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_IS_RECOMMENDED
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_QUALIFICATION_INNIT
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_RECOMMENDATION_PROVIDER
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION
@@ -53,6 +54,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING.HIGH
 import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING.BAD
 import com.intermarche.moninter.domain.product.details.ProductNutrition
+import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.round
@@ -526,10 +528,12 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val PRODUCT_DIMENSION_66 = "dimension66"
         const val PRODUCT_SCORE_INNIT_TYPE_DIMENSION = "dimension108"
         const val PRODUCT_SOCRE_INNIT_VALUE_DIMENSION = "dimension109"
+        const val PRODUCT_QUALIFICATION_INNIT = "dimension110"
         const val PRODUCT_IS_RECOMMENDED = "dimension118"
         const val PRODUCT_RECOMMENDATION_PROVIDER = "dimension119"
         const val PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION = "dimension120"
         const val PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION = "dimension121"
+
 
     }
 
@@ -553,6 +557,18 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
         this.getScoreInnit()?.let { scoreInnit ->
             bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, getScoreInnitType().typeTag)
             bundle.putInt(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score.roundToInt())
+            if (getScoreInnitType() == STANDARD) {
+                if (scoreInnit.isBio) {
+                    bundle.putString(PRODUCT_QUALIFICATION_INNIT, "1::0")
+                }
+            } else {
+                val qualificationsCount = (scoreInnit.productInnitQualifications ?: emptyList()).distinct().map { it.key }.count()
+                val avoidablesCount = (scoreInnit.avoidables ?: emptyList()).distinct().count()
+                if (qualificationsCount > 0) {
+                    bundle.putString(PRODUCT_QUALIFICATION_INNIT, "${qualificationsCount}::${avoidablesCount}}")
+                }
+
+            }
             val countAvoidAdditives = scoreInnit.additives.count { it.rating == HIGH }
             val badLevelNutritionSectionCount = productNutrition?.sections?.flatMap { productNutritionSection ->
                 productNutritionSection.groups?.map { it } ?: emptyList()

@@ -153,7 +153,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
         }
 
         currentPasswordLayout.apply {
-            validator = Field.PasswordField::validate
+            validator = Field.RequiredField::validate
             textChangeListener = { viewModel.currentPassword = it }
             editText?.apply {
                 addTextChangedListener(passwordTextWatcher)

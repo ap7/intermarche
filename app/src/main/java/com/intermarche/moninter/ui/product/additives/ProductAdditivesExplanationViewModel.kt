@@ -39,11 +39,11 @@ class ProductAdditivesExplanationViewModel(private val additives: List<Additive>
                 BiFunction<List<ScoreAdditiveLevel>, List<AdditiveDetail>, List<ProductAdditiveViewHolder>> { levelDetail, additiveDetail ->
                     additiveDetail.sortedBy {
                         it.level
-                    }.map { detail ->
+                    }.mapIndexed { index, detail ->
                         ProductAdditiveViewHolder(detail, levelDetail.firstOrNull { it.key == detail.level?.key }, listenerAdditiveClick = ::onTileClicked, listenerSeeSources = { detailTest ->
                             seeSourcesLiveData.value = detailTest
                             true
-                        }, opened = additiveDetail.indexOf(detail) == 0)
+                        }, opened = index == 0)
                     }
                 })
                 .observeOn(ItmSchedulers.mainThread())

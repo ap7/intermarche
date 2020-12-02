@@ -133,4 +133,7 @@
 	<color name="red_error">#C12727</color>
 	<color name="gray_default">#7C7C7C</color>
 
+    <color name="cart_footer_enabled">#FFFFFF</color>
+    <color name="cart_footer_disabled">#66FFFFFF</color>
+
 </resources>

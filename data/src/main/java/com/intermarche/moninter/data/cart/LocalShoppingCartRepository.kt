@@ -819,12 +819,20 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
      */
     override fun clearSellerCart(isUserConnected: Boolean, sellerId: String) {
         if (!isUserConnected) {
-            dao.removeSellerEvents(sellerId)
-            cartV2.remove(sellerId)
-            onChange.onNext(empty())
+            compositeDisposable += Completable.create { emitter ->
+                dao.removeSellerEvents(sellerId)
+                cartV2.remove(sellerId)
+                onChange.onNext(empty())
+                emitter.onComplete()
+            }
+                    .subscribeOn(ItmSchedulers.computation())
+                    .subscribe({}, {
+                        Timber.e(it)
+                    })
         } else {
             clearOnlineCart(sellerId)
         }
+
     }
 
     private fun clearOnlineCart(sellerId: String) {

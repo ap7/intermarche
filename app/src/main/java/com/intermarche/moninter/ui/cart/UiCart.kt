@@ -33,6 +33,12 @@ import java.util.Currency
 import java.util.Locale
 
 
+data class UiCartV2(val sellerName : String, val totalPrice: Double,
+                    val totalEconomies: Double,
+                    val totalCount: String,
+                    val items: Collection<UiCartItem>,
+                    val uiSubstitution: UiSubstitution?)
+
 data class UiCart(val price: String,
                   val itemCount: String,
                   val items: Collection<UiCartItem>,
@@ -62,6 +68,7 @@ data class UiCartItem(val cartItem: Item,
 data class UiCartBenefits(val totalLoyaltyCardBenefit: String?,
                           val totalDiscount: String?,
                           val userHasLoyaltyCard: Boolean,
+                          val totalDiscountSource: Double? = 0.0,
                           val collectors: List<Collector> = emptyList()) : MixedDelegate.Item, Parcelable {
     override val viewType = R.id.type_shopping_cart_benefits
 }
@@ -174,12 +181,38 @@ fun Collection<Item>.toUiCart(locale: Locale,
                   uiSubstitution = uiSubstitution)
 }
 
+fun Collection<Item>.toUiCartV2(sellerName: String, locale: Locale,
+                              currency: Currency,
+                              resources: AndroidResources,
+                                economies : Double,
+                              totalPrice: Double,
+                              isUserSignedIn: Boolean): UiCartV2 {
+    val hasASubstitutableItem = this.substitutables.count() > 0
+    val numberOfChosenItems = this.substitutables.count { it.acceptsSubstitution }
+    val containsAvailableItems = this.any { it.product.isAvailable }
+    val uiSubstitution = if (isUserSignedIn) UiSubstitution(hasASubstitutableItem,
+                                                            numberOfChosenItems,
+                                                            containsAvailableItems
+    ) else null
+    val sizeUnavailableItems = this.filter {
+        !it.product.isAvailable
+    }.size
+    val countItem = if ((size - sizeUnavailableItems) < 0) 0 else size - sizeUnavailableItems
+    return UiCartV2(sellerName,
+                    totalPrice,
+                    economies,
+                    totalCount = resources.getPluralString(R.plurals.shopping_cart_item_count, countItem, countItem),
+                    items = map { it.toUiCartItem(locale, currency, resources) },
+                    uiSubstitution = uiSubstitution)
+}
+
 fun PreOrderStatus.toUiCartBenefits(locale: Locale,
                                     currency: Currency,
                                     userHasLoyalTyCard: Boolean) = if (totalDiscount == null && totalLoyaltyBenefit == null && collectors.isNullOrEmpty()) null
 else UiCartBenefits(totalLoyaltyCardBenefit = totalLoyaltyBenefit?.let { PriceFormatter.format(locale, currency, it, round = true) },
                     totalDiscount = totalDiscount?.let { PriceFormatter.format(locale, currency, it, round = true) },
                     userHasLoyaltyCard = userHasLoyalTyCard,
+                    totalDiscountSource =  totalDiscount,
                     collectors = collectors)
 
 fun Item.toUiCartItem(locale: Locale,

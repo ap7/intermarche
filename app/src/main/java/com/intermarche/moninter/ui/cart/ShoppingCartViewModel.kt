@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
@@ -9,11 +10,13 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.product.Product
@@ -36,6 +39,7 @@ import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.FiveUple
+import com.intermarche.moninter.utils.FourUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -60,7 +64,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
 
     var listener: Listener? = null
-    var onClearListener: ClearCartListener? = null
+    var clearLiveData = MutableLiveData<List<Item>>()
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
 
@@ -98,8 +102,78 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             }
         }
 
-        val animations = animationsList.let { list ->
-            ShoppingCartAnimationsViewModel(list, object : ShoppingCartAnimationsListener {
+        val animations = ShoppingCartAnimationsViewModel(animationsList, object : ShoppingCartAnimationsListener {
+            override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
+                Timber.e("onJackpotChecked viewModel $checked")
+                onlinePreferences.saveConsentAnimation(animationId = animation.id, accepted = checked)
+                listener?.onJackpotChecked(checked, animation)
+            }
+
+            override fun onGotoShop(shopId: String) {
+                listener?.onGotoShop(shopId)
+            }
+
+            override fun onGotoUrl(url: String) {
+                listener?.onGotoUrl(url)
+            }
+        })
+
+        return FiveUple(items.toUiCart(locale,
+                                       currency,
+                                       androidResources,
+                                       totalPrice = if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
+                                       isUserSignedIn = isUserSignedIn),
+                        universes,
+                        eCommerceStatus,
+                        uiCartBenefits,
+                        animations)
+    }
+
+    fun observeShoppingCartV2(): Observable<Pair<Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>>> {
+        return Observables.combineLatest(
+                shoppingCart.observeItemsCarts().distinctUntilChanged(),
+                productCategoryRepository.observeUniverses(),
+                observeStoreEcommerceStatus(),
+                shoppingCart.lastValorisationForCartsV2) { sellerToItems, universes, eCommerceStatus, preOrderStatusMap ->
+            eCommerceStatus to mapToCartUiV2(sellerToItems, universes, preOrderStatusMap)
+        }
+    }
+
+    private fun mapToCartUiV2(sellerToItems: MutableMap<CartSeller, List<Item>>, universes: List<ProductCategory>, allPreOrderStatus: Optional<MutableMap<String, PreOrderStatus>>):
+            Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
+        val map = HashMap<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>()
+
+
+        sellerToItems.forEach { entry ->
+            var preOrderStatus: PreOrderStatus? = null
+            if (allPreOrderStatus.isPresent) {
+                preOrderStatus = allPreOrderStatus.get()[entry.key.id]
+            }
+            val uiBenefits = getBenefitsFromStatus(Optional(preOrderStatus))?.also { uiCartBenefits ->
+                uiSellerCartBenefits[entry.key.id] = uiCartBenefits
+            }
+            val animationsList: MutableList<ShopAnimation> = mutableListOf()
+            val preOrderStatusAnimations = preOrderStatus?.animations
+            val jackpotAnimations = preOrderStatus?.animations?.filter {
+                it.isJackpotGame
+            }
+            val regularAnimations = preOrderStatus?.animations?.filter { !it.isJackpotGame }
+            if (!jackpotAnimations.isNullOrEmpty()) {
+                jackpotAnimations?.forEach { shopAnimation ->
+                    val consentChecked = onlinePreferences.isAnimationConsentAccepted(animationId = shopAnimation.id)
+                    shopAnimation.consentChecked = consentChecked
+                    animationsList.add(shopAnimation)
+                }
+                regularAnimations?.map {
+                    animationsList.add(it)
+                }
+            } else {
+                preOrderStatusAnimations?.map {
+                    animationsList.add(it)
+                }
+            }
+
+            val animations = ShoppingCartAnimationsViewModel(animationsList, object : ShoppingCartAnimationsListener {
                 override fun onJackpotChecked(checked: Boolean, animation: ShopAnimation) {
                     Timber.e("onJackpotChecked viewModel $checked")
                     onlinePreferences.saveConsentAnimation(animationId = animation.id, accepted = checked)
@@ -114,17 +188,16 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                     listener?.onGotoUrl(url)
                 }
             })
+
+            map.put(entry.key.id, FourUple(entry.value.toUiCartV2(entry.key.name
+                                                                          ?: entry.key.id, locale, currency, androidResources, preOrderStatus?.totalDiscount
+                                                                          ?: 0.0, shoppingCart.getCartPrice(entry.key.id), isUserSignedIn), universes,
+                                           uiBenefits,
+                                           animations))
         }
 
-        return FiveUple(items.toUiCart(locale,
-                                       currency,
-                                       androidResources,
-                                       totalPrice = if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
-                                       isUserSignedIn = isUserSignedIn),
-                        universes,
-                        eCommerceStatus,
-                        uiCartBenefits,
-                        animations)
+        return map
+
     }
 
 
@@ -178,13 +251,18 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
     fun clearShoppingCart(carType: CartType) {
-        onClearListener?.onClearCart(shoppingCart.getItems(carType).toList())
+        clearLiveData.postValue(shoppingCart.getItems(carType).toList())
         if (carType == ITM) {
             shoppingCart.clearItm()
         } else {
             shoppingCart.reinitDetailsPaniers()
             deleteListItems(items = shoppingCart.getItems(MKP).toList())
         }
+    }
+
+    fun clearShoppingCart(sellerId: String) {
+        clearLiveData.postValue(shoppingCart.getItems(sellerId).toList())
+        shoppingCart.clearSellerCart(sellerId)
     }
 
     fun addOrUpdateComment(product: Product, comment: String) {
@@ -221,10 +299,6 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     interface Listener : ShoppingCartAnimationsListener
 
 
-}
-
-interface ClearCartListener {
-    fun onClearCart(items: List<Item>)
 }
 
 interface ShouldLogoutListener {
@@ -271,10 +345,18 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
     }
 
     var uiCartBenefits: UiCartBenefits? = null
+
+    var uiSellerCartBenefits: MutableMap<String, UiCartBenefits> = mutableMapOf()
+
     fun getCartSummary(carType: CartType): ShoppingCartSummary {
         return ShoppingCartSummary(if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
                                    shoppingCart.countUniqueItm,
                                    uiCartBenefits)
+    }
+
+    fun getCartSummary(sellerId: String): ShoppingCartSummary {
+        val uiCartBenefits = uiSellerCartBenefits[sellerId]
+        return ShoppingCartSummary(shoppingCart.getCartPrice(sellerId), shoppingCart.getItems(sellerId).size, uiCartBenefits)
     }
 
 

@@ -81,7 +81,7 @@ sealed class SynchronizedItems {
 
     @Parcelize
     data class CartSeller(
-            val id: String?,
+            val id: String,
             val name: String?
     ) : Parcelable
 

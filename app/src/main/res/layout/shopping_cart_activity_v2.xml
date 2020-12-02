@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.cart.view.ShoppingCartActivity">
+
+    <!-- TOOLBAR -->
+    <include layout="@layout/toolbar" />
+
+    <!-- EMPTY VIEW -->
+    <include layout="@layout/shopping_cart_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_v2_footer"
+        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+
+    <!-- NO E-COMMERCE VIEW -->
+    <include layout="@layout/shopping_cart_no_ecommerce"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_v2_footer"
+        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+
+    <com.intermarche.moninter.ui.CustomSwipeToRefresh android:id="@+id/swipe_refresh_cart"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:focusableInTouchMode="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_v2_footer"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <!-- LIST VIEW -->
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/filled_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:nestedScrollingEnabled="false"
+            android:visibility="invisible"
+            android:background="@color/gray_animation"/>
+
+    </com.intermarche.moninter.ui.CustomSwipeToRefresh>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/shopping_cart_v2_snackbar_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:elevation="@dimen/snackbar_elevation"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_v2_footer"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- FOOTER VIEW-->
+
+    <com.intermarche.moninter.ui.widget.CartFooterView android:id="@+id/shopping_cart_v2_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/swipe_refresh_cart" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

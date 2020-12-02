@@ -55,6 +55,7 @@ import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivityV2
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
@@ -243,5 +244,6 @@ interface AppComponent {
     fun inject(preferencesNutritionInnitListingActivity: PreferencesNutritionInnitListingActivity)
     fun inject(tosFragment: TosFragment)
     fun inject (tosActivity: TosActivity)
+    fun inject(shoppingCartActivityV2: ShoppingCartActivityV2)
 
 }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.cart
 import android.os.Parcelable
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -116,10 +117,32 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             return allItems.sumByDouble { it.price }
         }
 
-    val totalCartsPrice: Double
-        get() {
-            return totalPriceItm + totalPriceMkp
+    fun getCartPrice(sellerId: String) : Double {
+
+        val allItems = filterItems(includeNoStock = false, cartType = ALL).filter { it.seller?.id == sellerId }
+        val snapshot = shoppingCartRepository.snapshot
+
+        val snapshotItemsPerEans = snapshot?.syncedItems?.associate { it.productId to it }
+        if (!userSession.isSignedIn() || snapshot == null || (!allItems.isEmpty() && !allItems.containsSnapshot(snapshotItemsPerEans!!.mapValues { it.value.quantity }))) {
+            // Snapshot does not exist or some of its contents has been removed from basket => recompute locally
+            return allItems.sumByDouble { it.price }
         }
+
+        // Complex case : combine server global price with individual items in basket
+
+        val snapshotPrice = snapshot.price
+        val additionalPrice = allItems.sumByDouble { item ->
+            val snapshotItem = snapshotItemsPerEans?.get(item.product.idProduit)
+            when {
+                snapshotItem == null || snapshotItem.quantity == 0 -> item.price
+                snapshotItem.quantity == item.quantityIncrementCount -> 0.0
+                snapshotItem.quantity < item.quantityIncrementCount -> item.price - snapshotItem.price
+                else -> throw IllegalStateException("All snapshot items should be at least contained in the cart at that step, so quantityInSnapshot cannot be superior to quantity in cart !")
+            }
+        }
+
+        return snapshotPrice + additionalPrice
+    }
 
     val countUniqueItm: Int
         get() = filterItems(includeNoStock = false, cartType = ITM).size
@@ -169,6 +192,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             .keepRelevant(includeNoStock)
 
     fun getItems(cartType: CartType = ITM): Collection<Item> = filterItems(includeNoStock = true, cartType = cartType)
+
+    fun getItems(sellerId: String): Collection<Item> = filterItems(includeNoStock = true, cartType = ALL).filter { it.seller?.id == sellerId }
 
     //<map<sellerId, List<Item>>
     fun observeItemsCarts(): Observable<MutableMap<CartSeller, List<Item>>> =
@@ -365,9 +390,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             val sellerId = if (cart.cartType == PDV) {
                 ITM_SELLER_ID
             } else cart.seller?.id
-            sellerId?.let {
-                cartsValorizations[it] = PreOrderStatus(valorization?.totalLoyaltyCardBenefit, valorization?.totalDiscount, cart.animations, valorization?.collectors
-                        ?: emptyList())
+            sellerId?.let { id->
+                valorization?.let {
+                    cartsValorizations[id] = PreOrderStatus(valorization.totalLoyaltyCardBenefit, valorization.totalDiscount, cart.animations, valorization.collectors
+                            ?: emptyList())
+                }
             }
         }
         lastValorisationForCartsV2.onNext(some(cartsValorizations))

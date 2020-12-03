@@ -43,7 +43,6 @@ import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.MILLISECONDS
@@ -65,6 +64,8 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
 
     val suggestions = ObservableArrayList<AutobindedViewModel>()
     val lastUserSearchQueryViewModels = ObservableArrayList<AutobindedViewModel>()
+    val categories: MutableList<ProductCategoryEntity> = mutableListOf()
+    val suggestionConfig: MutableList<SuggestionConfig> = mutableListOf()
 
     var terms: String = ""
         set(value) {
@@ -106,7 +107,27 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeStoreStatus()")
                 })
 
+        loadCategories()
+
+        loadConfig()
+
         completeOnTermsChange()
+    }
+
+    private fun loadConfig() {
+        compositeDisposable += suggestionsConfigRepository.getSuggestionConfig().subscribeOn(ItmSchedulers.io()).subscribe({
+                                                                                                                               suggestionConfig.addAll(it)
+                                                                                                                           }, {
+                                                                                                                               Timber.e(it)
+                                                                                                                           })
+    }
+
+    private fun loadCategories() {
+        compositeDisposable += localProductCategoryRepository.observeCategoryEntities().subscribeOn(ItmSchedulers.io()).subscribe({
+                                                                                                                                      categories.addAll(it)
+                                                                                                                                  }, {
+                                                                                                                                      Timber.e(it)
+                                                                                                                                  })
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
@@ -205,6 +226,8 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
 
                         else -> if (FeatureFlippingConfig.isSearchSuggestionsEnabled()) {
                             getSearchObserver(store, searchTerms)
+                                    .doOnError(Timber::w)
+                                    .onErrorReturn { emptyList() }
                         } else {
                             productSearchRepository.autocomplete(store.id, searchTerms)
                                     .map { results ->
@@ -221,28 +244,23 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                                suggestions.addAll(it)
                            }, {
                                Timber.e(it)
+                               isLoading.set(false)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.currentTermsBehavior()")
                            })
     }
 
     private fun getSearchObserver(store: Store, searchTerms: String): Single<List<AutobindedViewModel>> {
+        if (categories.size == 0){
+            loadCategories()
+        }
+        
+        if (suggestionConfig.size == 0){
+            loadConfig()
+        }
 
-        return Single.fromObservable(
-                Observables.zip(
-                        productSearchRepository.autocompleteV3(store.id, searchTerms).toObservable(),
-                        localProductCategoryRepository.observeCategoryEntities(),
-                        suggestionsConfigRepository.getSuggestionConfig().onErrorReturn {
-                            listOf()
-                        })
-                        .map { result ->
-                            val suggestionsResult = result.first
-                            val cachedCategories = result.second
-                            val suggestionsConfig = result.third
-
-
-                            getViewModels(suggestionsResult, searchTerms, cachedCategories, suggestionsConfig)
-                        }
-        )
+        return productSearchRepository.autocompleteV3(store.id, searchTerms).map {
+            getViewModels(it, searchTerms, categories, suggestionConfig)
+        }
 
     }
 

@@ -1905,7 +1905,6 @@
     <string name="product_alternatives_suggestion_text">Parce que mieux manger\n c’est avant tout\n mieux choisir</string>
     <string name="flash_sale">Vente flash</string>
 
-
     <string name="op_cart_header_cart_number">Panier : </string>
     <string name="op_cart_header_product_number">Produits : </string>
 
@@ -1918,9 +1917,9 @@
     <string name="op_cart_screen_title">Mes paniers</string>
     <string name="op_cart_header_title_prefix">Mon panier</string>
     <string name="op_cart_header_title_intermarche">Intermarché</string>
-    <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
-
     <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
+
+    <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
 
 
 </resources>

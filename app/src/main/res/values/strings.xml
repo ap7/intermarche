@@ -1807,6 +1807,7 @@
     <string name="nutrition_tab_itm">Votre Produit</string>
     <string name="additifs">Additifs</string>
     <string name="score_additives_title">Liste des additifs</string>
+    <string name="score_additives_code">(%1$s)</string>
     <string name="score_additives_know_more">En savoir plus</string>
     <string name="score_additives_sources">Sources</string>
     <string name="score_additives_source_title">Titre : %1$s</string>

@@ -29,6 +29,7 @@
 			android:layout_height="match_parent"
 			app:layoutManager="@{model.getLayoutManager(context)}"
 			tools:listitem="@layout/product_additive_explanation"
+			itemDecoration="@{model.getDecorations(context)}"
 			app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
 

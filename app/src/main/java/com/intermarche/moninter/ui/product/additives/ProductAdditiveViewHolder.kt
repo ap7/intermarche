@@ -22,7 +22,6 @@ class ProductAdditiveViewHolder(val additive: AdditiveDetail,
                                 override val layout: Int = R.layout.product_additive_explanation,
                                 override val variable: Int = BR.model) : AutobindedViewModel {
 
-    val title = "${additive.name?.display} (${additive.name?.code})"
     val color = Color.parseColor(additiveLevel?.color)
 
     val hasSources = additive.sources != null

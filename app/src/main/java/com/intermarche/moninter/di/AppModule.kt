@@ -918,7 +918,7 @@ class AppModule(private val application: Application) {
     fun provideAccountSavContactFormThemesViewModelFactory(savRepository: SavRepository): AccountSavContactFormThemesViewModelFactory = AccountSavContactFormThemesViewModelFactory(savRepository)
 
     @Provides
-    fun provideAccountSavContactDetailsViewModelFactory(savRepository: SavRepository, localStoreRepository: UserLocalStoreRepository, googlePlaceSearch: GooglePlaceSearch, locationSource: LocationSource): AccountContactFormDetailsViewModelFactory = AccountContactFormDetailsViewModelFactory(savRepository, localStoreRepository, googlePlaceSearch, locationSource)
+    fun provideAccountSavContactDetailsViewModelFactory(savRepository: SavRepository, localStoreRepository: UserLocalStoreRepository, userProfile: UserProfile, googlePlaceSearch: GooglePlaceSearch, locationSource: LocationSource): AccountContactFormDetailsViewModelFactory = AccountContactFormDetailsViewModelFactory(savRepository, localStoreRepository, userProfile, googlePlaceSearch, locationSource)
 
     @Provides
     fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): InnitExplanationViewModelFactory = InnitExplanationViewModelFactory(scoreLevelsRepository)

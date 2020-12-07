@@ -60,6 +60,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         const val CONTACT_FORM_TYPES_EXTRA_KEY = "CONTACT_FORM_TYPES_EXTRA_KEY"
         const val CONTACT_FORM_TITLE_EXTRA_KEY = "CONTACT_FORM_TITLE_EXTRA_KEY"
         const val CONTACT_THEME_TYPE_EXTRA_KEY = "CONTACT_THEME_TYPE_EXTRA_KEY"
+        const val ORDER_NUMBER_EXTRA_KEY = "ORDER_NUMBER_EXTRA_KEY"
         const val PRODUCT_BARCODE_REQUEST_CODE = 1902
         const val LOYALTY_BARCODE_REQUEST_CODE = 1903
         const val FILE_PICKER_REQUEST_CODE = 1904
@@ -78,6 +79,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
 
     private var contactFormTypesListExtra: List<ContactFormType> = listOf()
     private var themeExtra: SavContactFormThemeType = SavContactFormThemeType.User
+    private var title: String? = null
 
     @Inject
     lateinit var factory: AccountContactFormDetailsViewModelFactory
@@ -119,7 +121,8 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         themeExtra = this.intent.getParcelableExtra(CONTACT_THEME_TYPE_EXTRA_KEY)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.title = this.intent.getStringExtra(CONTACT_FORM_TITLE_EXTRA_KEY)
+        title = this.intent.getStringExtra(CONTACT_FORM_TITLE_EXTRA_KEY)
+        supportActionBar?.title = title
         toolbar?.setNavigationOnClickListener { onBackPressed() }
 
         viewModel = getViewModel {
@@ -137,30 +140,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
                 PRODUCT_BARCODE_REQUEST_CODE -> productBarcodeTextInput.wording = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE)
                 LOYALTY_BARCODE_REQUEST_CODE -> fidNumberTextInput.wording = data?.extras?.getString(BaseBarCodeScannerActivity.EXTRA_BARCODE)
                 FILE_PICKER_REQUEST_CODE -> setPickedFile(data)
-            }
-        }
-    }
-
-    private fun setPickedFile(data: Intent?) {
-        val uri = data?.data
-
-        if (uri != null) {
-            try {
-                data.let {
-                    val filename = DocumentFile.fromSingleUri(this, uri)?.name
-                    filename?.let {
-                        viewModel.filename.set(filename)
-                    }
-                    viewModel.uploadFileSectionViewModel.get()?.isFileUploaded?.set(true)
-                    viewModel.uploadFileSectionViewModel.get()?.fileName?.set(filename)
-                    viewModel.uploadFileSectionViewModel.get()?.uploadStateImageRes?.set(R.drawable.ic_check_valid)
-                    val inputStream: InputStream? = contentResolver?.openInputStream(uri)
-                    inputStream?.let { stream ->
-                        viewModel.fileInputStream.set(stream)
-                    }
-                }
-            } catch (error: FileNotFoundException) {
-                Timber.e(error)
+                OrdersListSavActivity.REQUEST_SEND_SAV_ORDER -> orderNumberTextInput.wording = data?.extras?.getString(ORDER_NUMBER_EXTRA_KEY)
             }
         }
     }
@@ -220,10 +200,16 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         orderNumberTextInput.apply {
             wording = viewModel.orderNumber.get()
             textChangeListener = viewModel.orderNumber::set
+            if (viewModel.isLoggedIn.get()) {
+                editText?.let {
+                    it.setOnTouchListener(it.getDrawableRightOnTouchListener { showOrdersList() })
+                }
+            }
         }
 
         // fidNumber
         fidNumberTextInput.apply {
+            wording = viewModel.fidNumber.get()
             editText?.let {
                 it.setOnTouchListener(it.getDrawableRightOnTouchListener { startBarcodeScanner(LOYALTY_BARCODE_REQUEST_CODE) })
             }
@@ -367,4 +353,31 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         startActivityForResult(SimpleBarCodeScannerActivity.createIntent(this, getString(R.string.account_contact_form_detail_barcode_scan)), requestCode)
     }
 
+    private fun showOrdersList() {
+        goTo(OrdersListSavActivity.createIntent(this, title = title), OrdersListSavActivity.REQUEST_SEND_SAV_ORDER)
+    }
+
+    private fun setPickedFile(data: Intent?) {
+        val uri = data?.data
+
+        if (uri != null) {
+            try {
+                data.let {
+                    val filename = DocumentFile.fromSingleUri(this, uri)?.name
+                    filename?.let {
+                        viewModel.filename.set(filename)
+                    }
+                    viewModel.uploadFileSectionViewModel.get()?.isFileUploaded?.set(true)
+                    viewModel.uploadFileSectionViewModel.get()?.fileName?.set(filename)
+                    viewModel.uploadFileSectionViewModel.get()?.uploadStateImageRes?.set(R.drawable.ic_check_valid)
+                    val inputStream: InputStream? = contentResolver?.openInputStream(uri)
+                    inputStream?.let { stream ->
+                        viewModel.fileInputStream.set(stream)
+                    }
+                }
+            } catch (error: FileNotFoundException) {
+                Timber.e(error)
+            }
+        }
+    }
 }

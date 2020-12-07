@@ -166,6 +166,7 @@
                             style="@style/AppTheme.TextAppearance.EditText"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+							android:drawableEnd="@{model.isLoggedIn ? @drawable/ic_search : null}"
                             android:hint="@string/account_contact_form_detail_order_number"
                             android:inputType="text" />
 
@@ -186,9 +187,7 @@
                             android:layout_height="wrap_content"
                             android:drawableEnd="@drawable/ic_barcode"
                             android:hint="@string/loyalty_linking_card_number"
-                            android:inputType="number"
-                            android:lineSpacingMultiplier="1.31"
-                            android:maxLines="1" />
+                            android:inputType="number" />
 
                     </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 

@@ -5,6 +5,7 @@ import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.LifecycleObserver
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.sav.ContactFormType
 import com.intermarche.moninter.domain.sav.Demand
 import com.intermarche.moninter.domain.sav.SavContactFormClient
@@ -23,12 +24,17 @@ import io.reactivex.Completable
 import org.threeten.bp.LocalDate
 import java.io.InputStream
 
-class AccountContactFormDetailsViewModelFactory(private val savRepository: SavRepository, private val localStoreRepository: UserLocalStoreRepository, private val googlePlaceSearch: GooglePlaceSearch, private val locationSource: LocationSource) {
-    fun supply(contactFormTypesList: List<ContactFormType>, theme: SavContactFormThemeType) = AccountContactFormDetailsViewModel(savRepository, localStoreRepository, googlePlaceSearch, locationSource, contactFormTypesList, theme)
+class AccountContactFormDetailsViewModelFactory(private val savRepository: SavRepository,
+                                                private val localStoreRepository: UserLocalStoreRepository,
+                                                private val userProfile: UserProfile,
+                                                private val googlePlaceSearch: GooglePlaceSearch,
+                                                private val locationSource: LocationSource) {
+    fun supply(contactFormTypesList: List<ContactFormType>, theme: SavContactFormThemeType) = AccountContactFormDetailsViewModel(savRepository, localStoreRepository, userProfile, googlePlaceSearch, locationSource, contactFormTypesList, theme)
 }
 
 class AccountContactFormDetailsViewModel(private val savRepository: SavRepository,
                                          localStoreRepository: UserLocalStoreRepository,
+                                         private val userProfile: UserProfile,
                                          placeSearch: PlaceSearch,
                                          locationSource: LocationSource,
                                          private val contactFormTypesList: List<ContactFormType>,
@@ -41,13 +47,13 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
     val formType = ObservableField<ContactFormType>()
     val demandType = ObservableField<Demand>()
     var demandValues = ObservableField<List<Pair<Demand, String?>>?>()
-    var firstname = ObservableString("")
-    var lastname = ObservableString("")
-    var email = ObservableString("")
-    var phone = ObservableString("")
+    var firstname = ObservableString(userProfile.getAccount()?.firstName ?: "")
+    var lastname = ObservableString(userProfile.getAccount()?.lastName ?: "")
+    var email = ObservableString(userProfile.getAccount()?.email ?: "")
+    var phone = ObservableString(userProfile.getAccount()?.cellPhone ?: userProfile.getAccount()?.phone ?: "")
     var city = ObservableString(localStoreRepository.getLocalStore()?.address?.townLabel ?: "")
     var orderNumber = ObservableString("")
-    var fidNumber = ObservableString("")
+    var fidNumber = ObservableString(userProfile.getAccount()?.loyaltyCard?.cardNumber ?: "")
     var operationName = ObservableString("")
     var productName = ObservableString("")
     var productBarcode = ObservableString("")
@@ -59,6 +65,7 @@ class AccountContactFormDetailsViewModel(private val savRepository: SavRepositor
 
     var isFormTypeFilled = ObservableBoolean(false)
     var isDemandFilled = ObservableBoolean(false)
+    var isLoggedIn = ObservableBoolean(userProfile.getAccount() != null)
 
     var uploadFileSectionViewModel = ObservableField<UploadFileSectionViewModel>()
 

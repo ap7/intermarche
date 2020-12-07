@@ -66,11 +66,7 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
                 openMessenger()
             }
             form.setOnClickListener {
-                if (notLogOnUserUi) {
-                    goTo(AccountContactFormThemesActivity.createIntent(this))
-                } else {
-                    launchContactSavActivity()
-                }
+                goTo(AccountContactFormThemesActivity.createIntent(this))
             }
             post.setOnClickListener {
                 showAlertDialog {
@@ -93,7 +89,7 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
                 call_help_button.show()
                 send_message_help_button.show()
                 call_help_button.setOnClickListener { makeCall() }
-                send_message_help_button.setOnClickListener { launchContactSavActivity() }
+                send_message_help_button.setOnClickListener { goTo(AccountContactFormThemesActivity.createIntent(this)) }
             }
         }
 
@@ -114,10 +110,6 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
 
     private fun makeCall() {
         startActivity(createDialerIntent(getString(R.string.account_help_call_phone_number)))
-    }
-
-    private fun launchContactSavActivity() {
-        goTo(AccountSavThemesActivity.createIntent(this), AccountSavThemesActivity.REQUEST_SHOW_SAV)
     }
 
     override fun onPause() {

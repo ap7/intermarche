@@ -170,9 +170,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             } ?: volumeTextView.go()
             productOriginTextView.apply {
                 productOrigin?.let {
-                        wording = it.toOriginFormat(this.context)
-                        show()
-                    } ?: go()
+                    wording = it.toOriginFormat(this.context)
+                    show()
+                } ?: go()
             }
             pictogramView.apply {
                 model.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.let {
@@ -183,10 +183,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             hasImportantPicto = setImportantPicto(model)
 
             originPriceTextView.apply {
-                priceOrigin?.let {
-                    wording = it
-                    show()
-                } ?: go()
+                if (isProductAvailable){
+                    priceOrigin?.let {
+                        wording = it
+                        show()
+                    } ?: go()}
+                else{
+                    go()
+                }
             }
 
             priceTextView.setTextColor(context.getColorCompat(if (benefit == null) R.color.text_black else R.color.intermarche_basket_red))
@@ -305,8 +309,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     }
                 }
             }
-            volumePriceTextView.show()
-            originPriceTextView.show()
         } else {
             volumePriceTextView.go()
             originPriceTextView.go()

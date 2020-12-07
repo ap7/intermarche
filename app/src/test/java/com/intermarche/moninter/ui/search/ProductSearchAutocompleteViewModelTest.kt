@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.local.product.category.ProductCategoryEntity
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Family
@@ -14,6 +15,7 @@ import com.intermarche.moninter.domain.search.SuggestionConfig
 import com.intermarche.moninter.domain.search.SuggestionType.PRODUCT
 import com.intermarche.moninter.domain.search.SuggestionType.SHELF
 import com.intermarche.moninter.domain.search.SuggestionType.SUGGESTION
+import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -46,13 +48,18 @@ class ProductSearchAutocompleteViewModelTest {
     @Mock private lateinit var storesManager: UserStoresManager
     private lateinit var viewModel: ProductSearchAutocompleteViewModel
     @Mock lateinit var mockPrefs: SharedPreferences
+    @Mock lateinit var suggestionsConfigRepository : SuggestionsConfigRepository
+    @Mock lateinit var localProductCategoryRepository : LocalProductCategoryRepository
+
 
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
-        viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, mock(), mock(), mock(), mock())
+        viewModel = ProductSearchAutocompleteViewModel(productSearchRepository, storesManager, mock(), mock(), localProductCategoryRepository, suggestionsConfigRepository)
+        given(suggestionsConfigRepository.getSuggestionConfig()).willReturn(Observable.just(listOf()))
+        given(localProductCategoryRepository.observeCategoryEntities()).willReturn(Observable.just(listOf()))
     }
 
     @Test

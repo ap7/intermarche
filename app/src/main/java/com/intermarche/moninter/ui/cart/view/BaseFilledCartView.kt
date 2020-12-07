@@ -179,10 +179,6 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
 /*       Header      */
 /* ***************** */
 
-    internal fun Context.computeAvailableHeaderLabel(universe: String, count: Int) = getString(R.string.shopping_cart_list_header_available, universe, count)
-
-    internal fun Context.computeUnavailableHeaderLabel(count: Int) = getString(R.string.shopping_cart_list_header_unavailable, count)
-
     data class Header(val id: String,
                       val productCategory: ProductCategory?,
                       val text: CharSequence,
@@ -222,6 +218,10 @@ abstract class BaseFilledCartView(private val view: RecyclerView,
     }
 }
 
+
+fun Context.computeAvailableHeaderLabel(universe: String, count: Int) = getString(R.string.shopping_cart_list_header_available, universe, count)
+
+fun Context.computeUnavailableHeaderLabel(count: Int) = getString(R.string.shopping_cart_list_header_unavailable, count)
 
 fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context, onlyWallet: Boolean = false): List<BenefitItemView> {
     val benefitsList: MutableList<BenefitItemView> = mutableListOf()

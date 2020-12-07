@@ -16,6 +16,8 @@ import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.cart.view.BaseFilledCartView
 import com.intermarche.moninter.ui.cart.view.CartItemView
+import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
+import com.intermarche.moninter.ui.cart.view.computeUnavailableHeaderLabel
 import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.cart.view.v2.FilledCartViewV2.CartHeader.OnClearCartListener
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2.SellerCartViewData

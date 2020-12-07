@@ -7,7 +7,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.ui.cart.view.Header
+import com.intermarche.moninter.ui.cart.view.BaseFilledCartView.Header
 import com.intermarche.moninter.ui.cart.view.processList
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate

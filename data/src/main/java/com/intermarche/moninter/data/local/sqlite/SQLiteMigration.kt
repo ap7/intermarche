@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.local.sqlite
 
-import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 abstract class SQLiteMigration(val startVersion: Int, val endVersion: Int) {
     abstract fun migrate(): List<String>
@@ -31,5 +31,6 @@ fun provideSQLiteMigrations(): Array<SQLiteMigration> {
                    ITmMigration_13_14(),
                    ItmMigration_14_15(),
                    ItmMigration_15_16(),
-                   ItmMigration_16_17())
+                   ItmMigration_16_17(),
+                   ItmMigration_17_18())
 }

@@ -362,7 +362,8 @@ private fun CartEvent.toJsonV2(minimumEventDate: ZonedDateTime?): EventJsonV2 {
                 itemId = itemId,
                 itemParentId = itemParentId,
                 modificationDate = eventDate,
-                quantityDiff = this.quantityDiff
+                quantityDiff = quantityDiff,
+                lastQuantity = lastQuantity
         )
 
         SUBSTITUTION -> ProductSubstitutionEventJsonV2(

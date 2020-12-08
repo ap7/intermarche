@@ -280,6 +280,7 @@ data class DaoCartEvent(
         @ColumnInfo(name = "item_parent_id") val itemParentId: String? = null,
         @ColumnInfo(name = "catalog") val catalog: CatalogType? = null,
         @ColumnInfo(name = "seller_id") val sellerId: String? = null,
+        @ColumnInfo(name = "last_quantity") val lastQuantity: Int? = null,
         /**
          * Auto-generated increment-only identifier.
          */
@@ -288,7 +289,7 @@ data class DaoCartEvent(
 /**
  * Create a quantity event.
  */
-fun quantityEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, date: Long, comment: String = "", itemId: String? = null, itemParentId: String? = null, catalog: CatalogType? = null, sellerId: String? = null) = DaoCartEvent(
+fun quantityEvent(productId: String, privateData: String, productJson: String, quantityDiff: Int, date: Long, comment: String = "", itemId: String? = null, itemParentId: String? = null, catalog: CatalogType? = null, sellerId: String? = null, lastQuantity: Int? = null) = DaoCartEvent(
         productId = productId,
         privateData = privateData,
         productJson = productJson,
@@ -301,7 +302,8 @@ fun quantityEvent(productId: String, privateData: String, productJson: String, q
         itemId = itemId,
         itemParentId = itemParentId,
         catalog = catalog,
-        sellerId = sellerId
+        sellerId = sellerId,
+        lastQuantity = lastQuantity
 )
 
 /**

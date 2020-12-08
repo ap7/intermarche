@@ -17,7 +17,8 @@ data class CartEvent(
         val itemId: String? = null,
         val itemParentId: String? = null,
         val catalog: CatalogType? = null,
-        val sellerId: String? = null
+        val sellerId: String? = null,
+        val lastQuantity: Int? = null
 )
 
 enum class CartEventType {

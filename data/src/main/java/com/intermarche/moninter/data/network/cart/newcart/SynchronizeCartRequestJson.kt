@@ -15,7 +15,8 @@ sealed class EventJsonV2(@SerializedName("type") val type: String) {
             @SerializedName("itemId") val itemId: String?,
             @SerializedName("itemParentId") val itemParentId: String?,
             @SerializedName("dateTime") val modificationDate: ZonedDateTime,
-            @SerializedName("quantity") val quantityDiff: Int
+            @SerializedName("quantity") val quantityDiff: Int,
+            @SerializedName("lastQuantity") val lastQuantity: Int?
     ) : EventJsonV2("QUANTITY")
 
     data class ProductSubstitutionEventJsonV2(

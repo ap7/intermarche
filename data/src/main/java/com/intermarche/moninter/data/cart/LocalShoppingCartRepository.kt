@@ -429,7 +429,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                    itemId = if (FeatureFlippingConfig.isMarketplacev2Enabled()) product.itemId else null,
                                                    itemParentId = product.itemParentId,
                                                    catalog = product.toCatalogType(),
-                                                   sellerId = ITM_SELLER_ID))
+                                                   sellerId = ITM_SELLER_ID,
+                                                   lastQuantity = currentCartItemQuantity))
         }
 
         compositeDisposable += Completable.concat(toComplete)
@@ -468,11 +469,12 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                               itemId = chosenOffer?.itemId,
                               itemParentId = chosenOffer?.itemParentId,
                               catalog = product.toCatalogType(),
-                              sellerId = chosenOffer?.seller?.id) else quantityMkpEvent(productId = product.idProduit,
-                                                                                        quantityDiff = quantityDiff,
-                                                                                        quantityGlobal = quantityDiff + currentCartItemQuantity,
-                                                                                        offerId = offerId,
-                                                                                        date = System.currentTimeMillis())
+                              sellerId = chosenOffer?.seller?.id,
+                              lastQuantity = currentCartItemQuantity) else quantityMkpEvent(productId = product.idProduit,
+                                                                                            quantityDiff = quantityDiff,
+                                                                                            quantityGlobal = quantityDiff + currentCartItemQuantity,
+                                                                                            offerId = offerId,
+                                                                                            date = System.currentTimeMillis())
             toComplete += dao.insert(cartEvent)
         }
 
@@ -540,7 +542,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                      itemId = if (FeatureFlippingConfig.isMarketplacev2Enabled()) it.itemId else null,
                                      itemParentId = it.itemParentId,
                                      catalog = it.toCatalogType(),
-                                     sellerId = ITM_SELLER_ID))
+                                     sellerId = ITM_SELLER_ID,
+                                     lastQuantity = currentCartItemQuantity))
         }
                 .subscribeOn(ItmSchedulers.computation())
 
@@ -903,7 +906,8 @@ private fun DaoCartEvent.toCartEvent() = CartEvent(
         itemId = itemId,
         itemParentId = itemParentId,
         catalog = catalog,
-        sellerId = sellerId)
+        sellerId = sellerId,
+        lastQuantity = lastQuantity)
 
 private fun DaoCartEventType.toDao(): CartEventType = when (this) {
     SNAPSHOT, QUANTITY -> CartEventType.QUANTITY

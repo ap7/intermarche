@@ -67,6 +67,7 @@
 
         <!-- Label -->
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+			android:id="@+id/account_address_edit_label"
             fieldValidator="@{model.labelValidator}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -196,6 +197,7 @@
 
         <!-- Post Box -->
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+			android:id="@+id/account_address_edit_address"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -227,6 +229,7 @@
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
+					android:id="@+id/account_address_edit_zipcode"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -238,6 +241,7 @@
             </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <ProgressBar
+				android:id="@+id/account_address_edit_zipcode_progress"
                 visible="@{model.cityViewModel.isLoading}"
                 android:layout_width="@dimen/value_24dp"
                 android:layout_height="@dimen/value_24dp"

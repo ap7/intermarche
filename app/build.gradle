@@ -300,6 +300,8 @@ android {
     }
 
     testOptions {
+        animationsDisabled = true
+
         unitTests {
             includeAndroidResources = true
             unitTests.returnDefaultValues = true
@@ -320,6 +322,8 @@ dependencies {
     implementation(project(':domain'))
     implementation(project(':data'))
     implementation(project(':commons'))
+    implementation project(':feature-flipping')
+    implementation project(':i-annotation')
 
     implementation(name: 'critizr', ext: 'aar')
 
@@ -366,14 +370,6 @@ dependencies {
         exclude group: 'androidx.appcompat', module: 'appcompat'
     }
 
-    testImplementation "com.google.truth:truth:$truth_version"
-    testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
-    testImplementation "junit:junit:$junit_version"
-    testImplementation "org.skyscreamer:jsonassert:$json_assert_version"
-    testImplementation "org.mockito:mockito-core:$mockito_version"
-    testImplementation "org.robolectric:robolectric:$robolectric_version"
-    testImplementation("org.threeten:threetenbp:$threetenbp_version")
-    testImplementation(project(':commons-test'))
     implementation "com.google.zxing:core:$zxing_version"
     implementation "com.airbnb.android:lottie:$lottie_version"
 
@@ -392,9 +388,6 @@ dependencies {
     implementation "androidx.fragment:fragment-ktx:1.2.5"
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.2.0"
 
-    testImplementation 'androidx.arch.core:core-testing:2.1.0'
-
-
     implementation "com.adjust.sdk:adjust-android:$adjust_version"
     debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     autoImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
@@ -407,10 +400,26 @@ dependencies {
         exclude group: 'androidx.appcompat', module: 'appcompat'
     }
 
+    testImplementation(project(':commons-test'))
+    testImplementation "com.google.truth:truth:$truth_version"
+    testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
+    testImplementation "junit:junit:$junit_version"
+    testImplementation "org.skyscreamer:jsonassert:$json_assert_version"
+    testImplementation "org.mockito:mockito-core:$mockito_version"
+    testImplementation "org.robolectric:robolectric:$robolectric_version"
+    testImplementation("org.threeten:threetenbp:$threetenbp_version")
+    testImplementation "androidx.arch.core:core-testing:$androidx_arch_test_version"
 
+    androidTestImplementation "androidx.test:core:$androidx_test_version"
+    androidTestImplementation "androidx.test.ext:junit:$androidx_junit_version"
+    androidTestImplementation "androidx.test:runner:$androidx_test_version"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$espresso_version"
+    androidTestImplementation "androidx.test.espresso:espresso-contrib:$espresso_version"
+    androidTestImplementation "androidx.test.uiautomator:uiautomator:$uiautomator_version"
+    androidTestImplementation("com.schibsted.spain:barista:$barista_version") {
+        exclude group: 'org.jetbrains.kotlin' // Only if you already use Kotlin in your project
+    }
 
-    implementation project(':feature-flipping')
-    implementation project(':i-annotation')
 }
 
 private String generateVersion() {

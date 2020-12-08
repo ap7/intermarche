@@ -200,7 +200,8 @@
                 app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
 
-                <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+                <androidx.core.widget.NestedScrollView
+					android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:clipChildren="false"
                     android:scrollbars="none"
@@ -285,7 +286,8 @@
                                 android:gravity="start"
                                 android:text="@string/home_univers_title" />
 
-                            <HorizontalScrollView android:layout_width="match_parent"
+                            <HorizontalScrollView
+								android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="@dimen/value_4dp"
                                 android:layout_marginEnd="@dimen/value_4dp"

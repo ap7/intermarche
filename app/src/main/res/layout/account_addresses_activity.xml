@@ -49,6 +49,7 @@
                 android:layout_height="match_parent">
 
                 <androidx.recyclerview.widget.RecyclerView
+					android:id="@+id/account_addresses_addresses_list"
                     autobind="@{model.addressItems}"
                     itemDecoration="@{decorations}"
                     visible="@{!model.hasNoAddress}"

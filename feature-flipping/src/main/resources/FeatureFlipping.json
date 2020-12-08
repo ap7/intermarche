@@ -82,7 +82,7 @@
     },
     {
       "id": "app_rating_popup",
-      "name": "notation de app",
+      "name": "notation de l'app",
       "isEnabled": true
     },
     {
@@ -233,6 +233,11 @@
     {
       "id": "PEL_means_of_payment",
       "name": "PEL moyen de payment",
+      "isEnabled": false
+    },
+    {
+      "id": "usabilla_id",
+      "name": "Usabilla - Feedback",
       "isEnabled": true
     },
     {
@@ -241,23 +246,18 @@
       "isEnabled": true
     },
     {
-      "id": "usabilla_id",
-      "name": "Usabilla - Feedback",
-      "isEnabled": true
-    },
-    {
       "id": "payline",
       "name": "PAYLINE",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
-      "id": "cacom",
+      "id": "tech_cacom",
       "name": "Cacom (Prospectus)",
       "isEnabled": false
     },
     {
-      "id": "product_qualification",
-      "name": "Mentions valorisantes",
+      "id": "tech_marketPlaceV2",
+      "name": "MarketPlace V2",
       "isEnabled": false
     },
     {
@@ -266,9 +266,9 @@
       "isEnabled": true
     },
     {
-      "id": "tech_marketPlaceV2",
-      "name": "MarketPlace V2",
-      "isEnabled": false
+      "id": "product_qualification",
+      "name": "Mentions valorisantes",
+      "isEnabled": true
     },
     {
       "id": "alternatives_products",

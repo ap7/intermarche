@@ -69,7 +69,7 @@ pipeline {
                     steps {
                         sh './gradlew assembleAuto -P build_number=$BUILD_NUMBER --info --stacktrace'
                         script {
-                            UPLOAD_COMMAND = "appDistributionUploadAuto"
+                            UPLOAD_COMMAND += "appDistributionUploadAuto "
                         }
                     }
                 }
@@ -84,7 +84,7 @@ pipeline {
                     steps {
                         sh './gradlew assembleAuto -P build_number=$BUILD_NUMBER --info --stacktrace'
                         script {
-                            UPLOAD_COMMAND = "appDistributionUploadAuto"
+                            UPLOAD_COMMAND += "appDistributionUploadAuto "
                         }
                     }
                 }
@@ -100,7 +100,26 @@ pipeline {
                         sh './gradlew assembleRc -P rc_number=$BUILD_NUMBER --info --stacktrace'
                         script {
                             APK_PATH = "app/build/outputs/apk/rc/app-rc.apk"
-                            UPLOAD_COMMAND = "appDistributionUploadRc"
+                            UPLOAD_COMMAND += "appDistributionUploadRc "
+                        }
+                    }
+                }
+                stage('Build CT') {
+                    when {
+                        anyOf {
+                            branch 'release/*'
+                        }
+                        not {
+                            anyOf {
+                                triggeredBy 'TimerTrigger'
+                                expression { params.type == 'Test Lab RC' }
+                            }
+                        }
+                    }
+                    steps {
+                        sh './gradlew assembleCt -P ct_number=$BUILD_NUMBER --info --stacktrace'
+                        script {
+                            UPLOAD_COMMAND += "appDistributionUploadCt "
                         }
                     }
                 }
@@ -114,7 +133,7 @@ pipeline {
                     steps {
                         sh "./gradlew assembleSprint -P sprint_number=${params.subversion} --info --stacktrace"
                         script {
-                            UPLOAD_COMMAND = "appDistributionUploadSprint"
+                            UPLOAD_COMMAND += "appDistributionUploadSprint "
                         }
                     }
                 }
@@ -181,30 +200,6 @@ pipeline {
                         }
                     }
                 }
-                stage('Upload APK') {
-                    when {
-                        anyOf {
-                            allOf {
-                                branch 'release/*'
-                            }
-                        }
-                        not {
-                            anyOf {
-                                triggeredBy 'TimerTrigger'
-                                expression { params.type == 'Test Lab RC' }
-                            }
-                        }
-                    }
-                    steps {
-                        script {
-                            sh """./gradlew -q apkName  """
-                            apkName = readFile("${WORKSPACE}/version.txt")
-                            sh """
-                            gsutil cp ${APK_PATH} gs://intermarche-development.appspot.com/apk/intermarche_${apkName}_rc${BUILD_NUMBER}.apk
-                            """
-                        }
-                    }
-                }
                 stage('Test Lab') {
                     when {
                         anyOf {
@@ -236,42 +231,6 @@ pipeline {
                             --device model=flame,version=29,locale=fr,orientation=portrait \
                             --timeout 2700s;
                         """
-                    }
-                }
-                stage('Build CT') {
-                    when {
-                        anyOf {
-                            branch 'release/*'
-                        }
-                        not {
-                            anyOf {
-                                triggeredBy 'TimerTrigger'
-                                expression { params.type == 'Test Lab RC' }
-                            }
-                        }
-                    }
-                    steps {
-                        sh './gradlew clean assembleCt -P ct_number=$BUILD_NUMBER --info --stacktrace'
-                        script {
-                            UPLOAD_COMMAND = "appDistributionUploadCt"
-                        }
-                    }
-                }
-
-                stage('App Distribution Upload CT') {
-                    when {
-                        anyOf {
-                            branch 'release/*'
-                        }
-                        not {
-                            anyOf {
-                                triggeredBy 'TimerTrigger'
-                                expression { params.type == 'Test Lab RC' }
-                            }
-                        }
-                    }
-                    steps {
-                        sh """./gradlew ${UPLOAD_COMMAND} --stacktrace"""
                     }
                 }
             }

@@ -51,7 +51,7 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
 
     private fun continueDispatching() {
         viewModel.deepLink = intent.data
-        viewModel.shortcut = intent.action
+        viewModel.shortcut = intent?.action?.let { if (it.contains("shortcut")) it else null }
         splash_app_version_text.wording = if (BuildConfig.DEBUG) {
             resources.getString(R.string.app_version_debug, BuildConfig.BUILD_TYPE, BuildConfig.HEADER_VERSION)
         } else resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)

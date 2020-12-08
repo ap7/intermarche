@@ -8,5 +8,9 @@
 	app:fontStyle="normal"
 	app:fontWeight="700"
 	app:font="@font/intermarche_bold" />
+	<font
+		app:fontStyle="italic"
+		app:fontWeight="700"
+		app:font="@font/intermarche_demi" />
 </font-family>
 

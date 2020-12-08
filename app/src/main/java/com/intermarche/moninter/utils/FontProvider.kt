@@ -15,6 +15,7 @@ object FontProvider {
     private var openSansBold: Typeface? = null
     private var interNormal: Typeface? = null
     private var interBold: Typeface? = null
+    private var interDemi: Typeface? = null
 
     fun getFont(context: Context, type: FontType, style: Int): Typeface? {
         return when (type) {
@@ -26,6 +27,7 @@ object FontProvider {
             INTER -> when (style) {
                 Typeface.NORMAL -> interNormal ?: Typeface.createFromAsset(context.assets, "fonts/intermarche/intermarche_regular.otf").also { interNormal = it }
                 Typeface.BOLD -> interBold ?: Typeface.createFromAsset(context.assets, "fonts/intermarche/intermarche_bold.otf").also { interBold = it }
+                Typeface.ITALIC -> interDemi ?: Typeface.createFromAsset(context.assets, "fonts/intermarche/intermarche_demi.otf").also { interDemi = it }
                 else -> null
             }
         }

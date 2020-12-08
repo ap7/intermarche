@@ -16,72 +16,97 @@
 	<androidx.cardview.widget.CardView
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
-		android:layout_marginTop="@dimen/value_16dp"
-		android:layout_marginBottom="@dimen/value_16dp"
 		android:layout_marginLeft="@dimen/value_8dp"
+		android:layout_marginTop="@dimen/value_16dp"
 		android:layout_marginRight="@dimen/value_32dp"
-		app:cardCornerRadius="8dp"
-		app:cardElevation="4dp"
+		android:layout_marginBottom="@dimen/value_16dp"
+		app:cardCornerRadius="@dimen/value_8dp"
+		app:cardElevation="@dimen/value_4dp"
 		app:horizontalScrolling="@{model.horizontalScroll}"
 		app:layoutCardHeight="@{model.screenHeight}"
 		app:layoutCardWidth="@{model.screenWidth}"
 		app:verticalScrolling="@{!model.horizontalScroll}">
 
-		<LinearLayout
+		<androidx.constraintlayout.widget.ConstraintLayout
 			android:layout_width="match_parent"
-			android:layout_height="match_parent"
-			android:gravity="center"
-			android:orientation="vertical"
-			android:padding="@dimen/value_32dp">
+			android:layout_height="match_parent">
+
+			<ImageView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_gravity="end|top"
+				android:src="@drawable/ic_objet_question"
+				android:tint="@color/green_dark_innit"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
 
 			<TextView
 				android:id="@+id/title"
-				android:layout_width="match_parent"
+				android:layout_width="0dp"
 				android:layout_height="wrap_content"
-				android:fontFamily="@font/opensans_bold"
+				android:layout_marginHorizontal="@dimen/value_16dp"
+				android:layout_marginBottom="@dimen/value_40dp"
+				android:fontFamily="@font/intermarche_demi"
 				android:text="@string/smart_conso_end_questions_title"
-				android:textSize="14sp" />
+				android:textSize="@dimen/value_16sp"
+				app:layout_constraintBottom_toTopOf="@id/text"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent" />
 
 
 			<TextView
 				android:id="@+id/text"
-				android:layout_width="wrap_content"
+				android:layout_width="0dp"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="@dimen/value_16dp"
+				android:layout_marginHorizontal="@dimen/value_16dp"
 				android:text="@string/smart_conso_end_questions_text"
-				android:textSize="14sp" />
+				android:textSize="@dimen/value_13sp"
+				android:fontFamily="@font/intermarche_demi"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
 
 			<Button
 				android:id="@+id/begin_shopping"
 				style="@style/AppTheme.Button"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
+				android:layout_marginHorizontal="@dimen/value_16dp"
 				android:layout_marginTop="@dimen/value_32dp"
 				android:onClick="@{() -> model.onGoShopping()}"
 				android:paddingStart="@dimen/value_32dp"
 				android:paddingTop="@dimen/value_16dp"
+				android:fontFamily="@font/opensans_bold"
 				android:paddingEnd="@dimen/value_32dp"
 				android:paddingBottom="@dimen/value_16dp"
-				android:text="@string/milestone_finished_title_cta" />
+				android:text="@string/milestone_finished_title_cta"
+				app:layout_constraintBottom_toTopOf="@id/go_back"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent" />
 
 			<TextView
 				android:id="@+id/go_back"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
+				android:layout_marginHorizontal="@dimen/value_16dp"
 				android:layout_marginTop="@dimen/value_16dp"
+				android:fontFamily="@font/opensans_bold"
+				android:gravity="center"
 				android:onClick="@{() -> model.onGoBack()}"
 				android:paddingStart="@dimen/value_32dp"
 				android:paddingTop="@dimen/value_16dp"
-				android:fontFamily="@font/opensans_bold"
-				android:textColor="@color/text_normal_shade"
-				android:textSize="15sp"
-				android:gravity="center"
 				android:paddingEnd="@dimen/value_32dp"
 				android:paddingBottom="@dimen/value_16dp"
-				android:text="@string/leave" />
+				android:text="@string/leave"
+				android:textColor="@color/text_normal_shade"
+				android:textSize="@dimen/value_12sp"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent" />
 
 
-		</LinearLayout>
+		</androidx.constraintlayout.widget.ConstraintLayout>
 
 	</androidx.cardview.widget.CardView>
 </layout>

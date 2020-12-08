@@ -63,6 +63,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
     //region Databinding Utils
     var horizontalScroll = ObservableBoolean(refreshFilters.value?.orientation ?: SmartConsoPreferencesFilterOrientation.HORIZONTAL == SmartConsoPreferencesFilterOrientation.HORIZONTAL)
     val themePicto = ObservableInt(0)
+    val pictoVisibility = ObservableBoolean(true)
     //endregion
 
     //region RecyclerView Helpers
@@ -190,6 +191,7 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
         // Don't trigger code if not needed
         if (position != lastPositionViewed && position < rawDisplayedQuestionsEntriesList.size && lastPositionViewed < rawDisplayedQuestionsEntriesList.size) {
             if ((position > lastPositionViewed) && rawDisplayedQuestionsEntriesList[lastPositionViewed].mandatory && !rawDisplayedQuestionsEntriesList[lastPositionViewed].hasAnswer()) {
+                // Force scroll to mandatory question
                 scrollToPositionAfterUserAction.value = Pair(lastPositionViewed, SCROLL_NO_DELAY)
             } else {
                 if (rawDisplayedQuestionsEntriesList[lastPositionViewed].hasTemporaryAnswer()) {
@@ -198,8 +200,13 @@ class SmartConsoPreferencesQuestionnaireViewModel(private val smartConsoPreferen
                     forceRefreshPosition.value = lastPositionViewed
                 }
                 lastPositionViewed = position
-                refreshColorTheme()
             }
+        }
+        if (position < displayedQuestionsEntriesList.size && displayedQuestionsEntriesList[position] is SmartConsoPreferencesEndQuestionsViewHolder) {
+            pictoVisibility.set(false)
+        } else {
+            pictoVisibility.set(true)
+            refreshColorTheme()
         }
     }
 

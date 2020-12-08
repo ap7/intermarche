@@ -112,6 +112,7 @@
 			<ImageView
 				android:id="@+id/picto_theme"
 				drawableRes="@{model.themePicto}"
+				visible="@{model.pictoVisibility}"
 				android:layout_width="60dp"
 				android:layout_height="60dp"
 				android:layout_marginBottom="@dimen/value_16dp"

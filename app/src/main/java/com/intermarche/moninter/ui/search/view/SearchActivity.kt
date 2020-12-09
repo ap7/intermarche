@@ -6,11 +6,9 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DefaultItemAnimator
-import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoSearchPage
 import com.google.android.material.snackbar.Snackbar
@@ -51,7 +49,6 @@ import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
-import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -567,7 +564,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onInnitDisplayed(view: View, customScore: Boolean) {
-        TapTargetUtils.computeScoreHighlight(this, view, customScore)
+        highlightUtils.computeScoreHighlight(this, view, customScore)
     }
 
     override fun onQuickViewOpened(product: Product) {

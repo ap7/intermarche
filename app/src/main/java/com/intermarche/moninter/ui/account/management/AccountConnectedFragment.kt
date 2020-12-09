@@ -12,13 +12,13 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.browser.customtabs.CustomTabsCallback
 import androidx.browser.customtabs.CustomTabsClient
 import androidx.browser.customtabs.CustomTabsIntent.Builder
 import androidx.browser.customtabs.CustomTabsServiceConnection
+import androidx.constraintlayout.widget.Group
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.PaylineNotConfiguredException
@@ -29,20 +29,16 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
-import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.ui.widget.HighlightFeatureView
+import com.intermarche.moninter.ui.widget.HighlightFeatureListener
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
@@ -77,11 +73,12 @@ class AccountConnectedFragment : BaseFragment() {
     private val preferencesView by bindView<View>(R.id.account_item_preferences)
     private val helpView by bindView<View>(R.id.account_item_help)
     private val meansOfPayment by bindView<View>(R.id.account_item_meansOfPayment)
+    private val meansOfPaymentGroup by bindView<Group>(R.id.account_item_meansOfPayment_group)
     private val discountView by bindView<View>(R.id.account_item_discount_codes)
     private val scoreView by bindView<View>(R.id.account_item_score_ses)
     private val signOutView by bindView<View>(R.id.account_signout_textview)
     private val progressBar by bindView<View>(R.id.progressBar)
-    private val betaSmartConsoEntry by bindView<ImageView>(R.id.beta_smart_conso_entry)
+    private val highLightInnit by bindView<HighlightFeatureView>(R.id.highLightInnit)
 
     private val disposable = CompositeDisposable()
 
@@ -161,6 +158,7 @@ class AccountConnectedFragment : BaseFragment() {
                            })
 
         viewModel.onResume()
+        manageHighlights()
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -198,7 +196,7 @@ class AccountConnectedFragment : BaseFragment() {
                     }
             startActivity(intent)
         }
-        meansOfPayment.apply {
+        meansOfPaymentGroup.apply {
             if (FeatureFlippingConfig.isPelMeansOfPaymentEnabled()) {
                 show()
                 meansOfPayment.setOnClickListener {
@@ -224,16 +222,27 @@ class AccountConnectedFragment : BaseFragment() {
         discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
         if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()) {
-            scoreView.setOnClickListener { startActivity(SmartConsoPrefencesRecapActivity.createIntent(it.context)) }
-            if (FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled()){
-                betaSmartConsoEntry.show()
-            } else {
-                betaSmartConsoEntry.go()
+            scoreView.setOnClickListener {
+                highLightInnit.go()
+                startActivity(SmartConsoPrefencesRecapActivity.createIntent(it.context))
             }
         } else {
             scoreView.go()
         }
         signOutView.setOnClickListener { showSignOutDialog() }
+    }
+
+    private fun manageHighlights() {
+        //We hide the previous one
+        (activity as NavigableActivity).highlightBottomBar.go()
+        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_BOTTOM_BAR)
+
+        highLightInnit.updateListener(object : HighlightFeatureListener {
+            override fun onHighlightClicked() {
+                highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_ACCOUNT)
+            }
+        })
+        highlightUtils.displayFeatureHighlightIfAvailable(highLightInnit, HIGHLIGHT_FEATURE_ACCOUNT)
     }
 
     private fun initCustomTabsForLogout() {

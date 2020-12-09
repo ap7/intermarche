@@ -185,7 +185,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
-        if (TapTargetUtils.canShowHighlight(HIGHLIGHT_PRODUCT_DETAILS)) {
+        if (highlightUtils.canShowHighlight(HIGHLIGHT_PRODUCT_DETAILS)) {
             viewModel.scoreInnitReceivedObservable.observe(this, Observer {
                 highLightInnitSmiley()
             })
@@ -282,8 +282,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             scrollToView(details_product_header, false)
             viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                 val viewHighlighted = if (it) image_avoid_score else divider_score_container
-                TapTargetUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc)
-
+                highlightUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc)
             }
 
         }

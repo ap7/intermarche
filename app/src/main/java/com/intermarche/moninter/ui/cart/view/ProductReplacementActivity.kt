@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.cart.view
 
 import android.app.Activity
-import android.app.AppComponentFactory
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -22,7 +21,6 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
-import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -161,7 +159,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     }
 
     override fun onInnitDisplayed(view: View, customScore: Boolean) {
-        TapTargetUtils.computeScoreHighlight(this, view, customScore)
+        highlightUtils.computeScoreHighlight(this, view, customScore)
     }
 
     override fun onQuickViewOpened(product: Product) {}

@@ -1919,6 +1919,10 @@
     <string name="op_cart_header_title_intermarche">Intermarché</string>
     <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
 
+	<!-- Highlight features -->
+	<string name="highlight_new_feature">Nouvelle fonctionnalité!</string>
+	<string name="highlight_feature_innit">Personnalisez votre score Innit</string>
+	
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
 
 

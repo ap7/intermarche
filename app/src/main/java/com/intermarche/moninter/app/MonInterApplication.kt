@@ -54,7 +54,6 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.utils.SHARED_PREFS_HIGHLIGHT
-import com.intermarche.moninter.utils.TapTargetUtils
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import com.usabilla.sdk.ubform.Usabilla
@@ -104,8 +103,6 @@ class MonInterApplication : BuildTypeApplication() {
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
         FeatureFlippingLocal.init(getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE))
-        TapTargetUtils.init(getSharedPreferences(SHARED_PREFS_HIGHLIGHT, Context.MODE_PRIVATE))
-
 
         try {
             initGlide()

@@ -189,6 +189,7 @@ import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewMod
 import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugDetailViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugViewModelFactory
+import com.intermarche.moninter.utils.HighlightUtils
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
@@ -254,6 +255,10 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideLocationProvider(fusedLocationProviderClient: FusedLocationProviderClient): LocationProvider = AndroidLocationProvider(fusedLocationProviderClient)
+
+    @Provides
+    @Singleton
+    fun provideHighlightUtils(context: Context, userSession: UserSession): HighlightUtils = HighlightUtils(context, userSession)
 
     @Provides
     @Singleton

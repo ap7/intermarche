@@ -1,5 +1,6 @@
 package com.intermarche.moninter.utils
 
+import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.view.View
@@ -7,6 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.getkeepsafe.taptargetview.TapTarget
 import com.getkeepsafe.taptargetview.TapTargetView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 
@@ -16,19 +19,18 @@ const val HIGHLIGHT_LIST = "highlight_1"
 const val HIGHLIGHT_CUSTOM_LIST = "highlight_1_custom"
 const val HIGHLIGHT_PRODUCT_DETAILS = "highlight_2"
 
-object TapTargetUtils {
+const val HIGHLIGHT_FEATURE_BOTTOM_BAR = "highlight_feature_bottombar"
+const val HIGHLIGHT_FEATURE_ACCOUNT = "highlight_feature_account"
 
-    private lateinit var sharedPreferences: SharedPreferences
+class HighlightUtils(val context: Context, val userSession: UserSession) {
 
-    fun init(sharedPreferences: SharedPreferences) {
-        TapTargetUtils.sharedPreferences = sharedPreferences
-    }
+    private val sharedPreferences: SharedPreferences = context.getSharedPreferences(SHARED_PREFS_HIGHLIGHT, Context.MODE_PRIVATE)
 
     fun canShowHighlight(key: String): Boolean {
         return !sharedPreferences.contains(key) && FeatureFlippingConfig.isFeatureDiscoverySmartConsoEnabled()
     }
 
-    private fun asSeenHighlight(key: String) {
+    fun asSeenHighlight(key: String) {
         sharedPreferences.edit().putBoolean(key, true).apply()
     }
 
@@ -59,6 +61,14 @@ object TapTargetUtils {
         } else if (canShowHighlight(HIGHLIGHT_CUSTOM_LIST)) {
             // If we didn't already show the custom highlight and we are in standard score, we can show this one
             showHighlight(activity, HIGHLIGHT_LIST, view, R.string.score_standard_highlight_list_title, R.string.score_standard_highlight_list_desc)
+        }
+    }
+
+    fun displayFeatureHighlightIfAvailable(highlightView: View, key: String) {
+        if (canShowHighlight(key) && userSession.isSignedIn() && FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()) {
+            highlightView.show(true)
+        } else {
+            highlightView.go()
         }
     }
 }

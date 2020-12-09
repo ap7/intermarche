@@ -25,16 +25,19 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
-import com.intermarche.moninter.utils.TapTargetUtils
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.inflate
-import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.*
+import javax.inject.Inject
 
 
 abstract class BuildTypeActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var highlightUtils: HighlightUtils
+
     var appFeatures: List<Feature> = emptyList()
 
     override fun setContentView(view: View?) {
+        injector.appComponent().inject(this)
         super.setContentView(initializeDebugDrawer(view))
     }
 
@@ -73,7 +76,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         val resetHighlightButton = debugNavigationView.menu.findItem(R.id.reset_highlight)
         resetHighlightButton.apply {
             setOnMenuItemClickListener {
-                TapTargetUtils.resetHighlight()
+                highlightUtils.resetHighlight()
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")

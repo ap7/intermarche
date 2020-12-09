@@ -76,7 +76,20 @@
             </com.google.android.material.tabs.TabLayout>
         </FrameLayout>
 
-    </RelativeLayout>
+		<com.intermarche.moninter.ui.widget.HighlightFeatureView
+			android:id="@+id/highLightNewFeature"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_alignParentRight="true"
+			android:layout_alignParentBottom="true"
+			android:layout_marginRight="@dimen/value_24dp"
+			android:layout_marginBottom="@dimen/value_40dp"
+			android:visibility="gone"
+			app:orientationArrowFeature="bottom_right"
+			app:nameFeature="@string/highlight_new_feature" />
+
+
+	</RelativeLayout>
 
     <FrameLayout android:id="@+id/navigation_drawer_content"
                  android:layout_width="@dimen/navigation_drawer_width"

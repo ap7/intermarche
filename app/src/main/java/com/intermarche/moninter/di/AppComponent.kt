@@ -4,6 +4,7 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
 import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.wording.WordingService
+import com.intermarche.moninter.ui.BuildTypeActivity
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
@@ -122,6 +123,7 @@ interface AppComponent {
     fun signInComponentBuilder(): SignInComponent.Builder
     fun checkoutComponentBuilder(): CheckoutComponent.Builder
 
+    fun inject(activity: BuildTypeActivity)
     fun inject(activity: SplashFidHelperActivity)
     fun inject(activity: StoreDetailActivity)
     fun inject(activity: StoreLocatorActivity)

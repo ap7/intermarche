@@ -284,6 +284,11 @@
       "id": "smartconso_questionnaire_warning_exit",
       "name": "Sortie Questionnaire",
       "isEnabled": true
+    },
+    {
+      "id": "highlight_feature_score_perso",
+      "name": "Highlight Feature Score Perso",
+      "isEnabled": true
     }
   ]
 }

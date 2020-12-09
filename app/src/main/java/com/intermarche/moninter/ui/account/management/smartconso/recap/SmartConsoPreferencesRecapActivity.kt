@@ -93,7 +93,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
         })
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
+        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_ACCOUNT)
     }
 
     fun onStartAnimationEnded() {

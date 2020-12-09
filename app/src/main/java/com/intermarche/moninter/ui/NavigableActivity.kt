@@ -15,6 +15,8 @@ import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.widget.HighlightFeatureView
+import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -26,6 +28,7 @@ abstract class NavigableActivity(private val layoutId: Int,
                                  private val isRootActivity: Boolean = false,
                                  private val useNavigableCoordinatorLayout: Boolean = true) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
+    val highlightBottomBar by bindView<HighlightFeatureView>(R.id.highLightNewFeature)
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
@@ -48,7 +51,11 @@ abstract class NavigableActivity(private val layoutId: Int,
                 .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
         initBottomBar()
-
+        highlightBottomBar.updateListener(object : HighlightFeatureListener {
+            override fun onHighlightClicked() {
+                highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_BOTTOM_BAR)
+            }
+        })
     }
 
     private fun notificationStatus() {
@@ -88,6 +95,7 @@ abstract class NavigableActivity(private val layoutId: Int,
         checkAvailableNotificaitons()
         notificationStatus()
         bottomNavigationTab.selectTabView(type)
+        highlightUtils.displayFeatureHighlightIfAvailable(highlightBottomBar, HIGHLIGHT_FEATURE_BOTTOM_BAR)
     }
 
     override fun onTabSelected(tab: Tab) {

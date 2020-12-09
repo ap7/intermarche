@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="wrap_content"
+	android:layout_height="wrap_content">
+
+	<TextView
+		android:id="@+id/textHighlight"
+		android:layout_width="150dp"
+		android:layout_height="wrap_content"
+		android:background="@drawable/bg_highlight"
+		android:fontFamily="@font/opensans_bold"
+		android:padding="@dimen/value_8dp"
+		android:textColor="@color/white"
+		app:layout_constraintLeft_toRightOf="@id/arrow_left"
+		app:layout_constraintTop_toBottomOf="@id/barrier_top"
+		tools:text="Texte feature Texte feature Texte feature " />
+
+	<ImageView
+		android:id="@+id/arrow_top_left"
+		android:layout_width="30dp"
+		android:layout_height="30dp"
+		android:src="@drawable/shape_arrow"
+		android:visibility="gone"
+		app:layout_constraintLeft_toLeftOf="@id/textHighlight"
+		app:layout_constraintTop_toTopOf="parent" />
+
+	<ImageView
+		android:id="@+id/arrow_top_right"
+		android:layout_width="30dp"
+		android:layout_height="30dp"
+		android:src="@drawable/shape_arrow"
+		android:visibility="gone"
+		app:layout_constraintRight_toRightOf="@id/textHighlight"
+		app:layout_constraintTop_toTopOf="parent" />
+
+	<androidx.constraintlayout.widget.Barrier
+		android:id="@+id/barrier_top"
+		android:layout_width="wrap_content"
+		android:layout_height="match_parent"
+		app:barrierDirection="bottom"
+		app:constraint_referenced_ids="arrow_top_left,arrow_top_right" />
+
+	<ImageView
+		android:id="@+id/arrow_left"
+		android:layout_width="30dp"
+		android:layout_height="30dp"
+		android:rotation="270"
+		android:src="@drawable/shape_arrow"
+		android:visibility="gone"
+		app:layout_constraintBottom_toBottomOf="@id/textHighlight"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintTop_toTopOf="@id/textHighlight" />
+
+	<ImageView
+		android:id="@+id/arrow_right"
+		android:layout_width="30dp"
+		android:layout_height="30dp"
+		android:rotation="90"
+		android:src="@drawable/shape_arrow"
+		android:visibility="gone"
+		app:layout_constraintBottom_toBottomOf="@id/textHighlight"
+		app:layout_constraintLeft_toRightOf="@id/textHighlight"
+		app:layout_constraintTop_toTopOf="@id/textHighlight" />
+
+	<ImageView
+		android:id="@+id/arrow_bottom_left"
+		android:layout_width="30dp"
+		android:layout_height="30dp"
+		android:rotation="180"
+		android:src="@drawable/shape_arrow"
+		android:visibility="gone"
+		app:layout_constraintLeft_toLeftOf="@id/textHighlight"
+		app:layout_constraintTop_toBottomOf="@id/textHighlight" />
+
+	<ImageView
+		android:id="@+id/arrow_bottom_right"
+		android:layout_width="30dp"
+		android:layout_height="30dp"
+		android:rotation="180"
+		android:visibility="gone"
+		android:src="@drawable/shape_arrow"
+		app:layout_constraintRight_toRightOf="@id/textHighlight"
+		app:layout_constraintTop_toBottomOf="@id/textHighlight" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

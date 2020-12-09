@@ -15,16 +15,10 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.asError
-import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
-import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -34,7 +28,6 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.*
-import com.intermarche.moninter.utils.TapTargetUtils.computeScoreHighlight
 import com.intermarche.moninter.utils.getViewModel
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -191,7 +184,7 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
 
     override fun onInnitDisplayed(view: View, customScore: Boolean) {
         (activity as? AppCompatActivity)?.let {
-            computeScoreHighlight(it, view, customScore)
+            highlightUtils.computeScoreHighlight(it, view, customScore)
         }
     }
 

@@ -56,8 +56,14 @@ class Converters {
 
 class DaoCatalogTypeConverters {
     @TypeConverter
-    fun enumToString(enum: CatalogType): String = enum.name
+    fun enumToString(enum: CatalogType?): String? = enum?.name
 
     @TypeConverter
-    fun stringToEnum(string: String): CatalogType = CatalogType.valueOf(string)
+    fun stringToEnum(string: String?): CatalogType? {
+        if (string != null) {
+            return CatalogType.valueOf(string)
+        } else {
+            return null
+        }
+    }
 }

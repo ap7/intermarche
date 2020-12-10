@@ -447,7 +447,7 @@
 			android:theme="@style/AppTheme.SmartConso" />
 		<activity
 			android:name=".ui.account.management.smartconso.optin.SmartConsoOptinActivity"
-			android:label="@string/score_custom_button"
+			android:label="@string/score_title"
             android:theme="@style/AppTheme.SmartConso"
             android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity" />
 		<activity

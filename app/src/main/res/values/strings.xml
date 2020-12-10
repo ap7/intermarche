@@ -1875,7 +1875,11 @@
     <string name="smart_conso_cgu_more_menu">@string/account_menu_terms_of_service</string>
 	<string name="smart_conso_end_questions_title">Fin du questionnaire</string>
 	<string name="smart_conso_end_questions_text">Plus de question à partir d’ici !\n\nN\'oubliez pas, vous pouvez modifier vos réponses à tout moment</string>
-
+    <string name="questionnaire_completed_title">Votre score est personnalisé !​</string>
+    <string name="questionnaire_start_title">Ici, personnalisez votre score !​</string>
+    <string name="questionnaire_continue_before_mandatory_title">Continuez pour personnaliser votre score ! </string>
+    <string name="questionnaire_continue_after_mandatory_title">Continuez à personnaliser votre score ! </string>
+    <string name="questionnaire_continue_title">Continuez à personnaliser votre score !</string>
     <!-- Optins-->
     <!-- Account creation -->
     <string name="optin_account_creation_form_title">Profitez des offres et actualités</string>
@@ -1924,6 +1928,7 @@
 	<string name="highlight_feature_innit">Personnalisez votre score Innit</string>
 	
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
+
 
 
 </resources>

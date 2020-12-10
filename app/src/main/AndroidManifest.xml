@@ -203,7 +203,7 @@
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.Modal"/>
         <activity
-            android:name=".ui.checkout.auth.CheckoutAuthenticationActivity"
+            android:name=".ui.checkout.auth.AuthenticationActivity"
             android:label="@string/checkout_authentication_title"/>
         <activity
             android:name=".ui.checkout.CheckoutRecapActivity"

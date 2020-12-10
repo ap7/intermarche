@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.remoteconfig
 
+import android.widget.GridLayout
 import com.google.gson.annotations.SerializedName
 
 data class HomeRemoteRowModel(
@@ -21,8 +22,20 @@ data class HomeRemoteRowModel(
         val template: String?,
         @SerializedName("textColor")
         val textColor: String?,
-        @SerializedName("title")
-        val title: String?
+        @SerializedName("section_title")
+        val title: String?,
+        @SerializedName("block_position")
+        val buttonPosition :String?,
+        @SerializedName("align_text_button")
+        val alignText :Boolean = false,
+        @SerializedName("button_color")
+        val buttonColor :String?,
+        @SerializedName("stroke_color")
+        val strokeColor:String?,
+        @SerializedName("text_alignment")
+        val textAlignment: String?,
+        @SerializedName("button_text_color")
+        val buttonTextColor :String?
 )
 
 data class Position(
@@ -30,9 +43,10 @@ data class Position(
         val from: String,
         @SerializedName("index")
         val index: Int
-) {
-    companion object{
-        const val FROM_BOTTOM = "bottom"
-        const val FROM_TOP = "top"
-    }
+
+)
+
+enum class FROM_GRAVITY_REMOTE (val key:String){
+    FROM_BOTTOM(key = "bottom"),FROM_TOP(key = "top")
+
 }

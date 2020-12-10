@@ -26,6 +26,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
@@ -76,7 +77,7 @@ class UriToIntentMapperFactory(private val userStoresManager: UserStoresManager,
                                private val userProfile: UserProfile,
                                private val notificationsManager: MobileNotificationsManager,
                                private val tagManager: TagManager) {
-    fun supply(activity: Activity, ignoreError: Boolean = false): UriToIntentMapper {
+    fun supply(activity: BaseActivity, ignoreError: Boolean = false): UriToIntentMapper {
         return UriToIntentMapper(activity,
                                  userStoresManager,
                                  shopRepository,
@@ -93,7 +94,7 @@ class UriToIntentMapperFactory(private val userStoresManager: UserStoresManager,
     }
 }
 
-class UriToIntentMapper(private val activity: Activity,
+class UriToIntentMapper(private val activity: BaseActivity,
                         private val userStoresManager: UserStoresManager,
                         private val shopRepository: ShopRepository,
                         private val prospectusRepository: ProspectusRepository,
@@ -139,8 +140,12 @@ class UriToIntentMapper(private val activity: Activity,
 
     private fun handleError(throwable: Throwable) {
         Timber.e(throwable)
-        if (!isInternalLink) {
-            reachActivity(splashScreenIntent)
+        if (throwable is UserNoAuthenticated) {
+            activity.requestAuthentication(throwable.intent)
+        } else {
+            if (!isInternalLink) {
+                reachActivity(splashScreenIntent)
+            }
         }
     }
 
@@ -185,22 +190,22 @@ class UriToIntentMapper(private val activity: Activity,
                     it.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(emitter)
                     it.matches(PAYMENT_VALIDATION.toRegex()) -> paymentValidation(uri, emitter)
                     it.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri, emitter)
-                    it.startsWith(SMART_CONSO_RECAP_PATH)->manageSmartConso(emitter)
+                    it.startsWith(SMART_CONSO_RECAP_PATH) -> manageSmartConso(emitter)
                     else -> emitter.onSuccess(splashScreenIntent)
                 }
             } ?: emitter.onSuccess(splashScreenIntent)
         }
     }
 
-    private fun manageSmartConso(emitter: SingleEmitter<Intent>){
-        if (userSession.isSignedIn() ){
-            if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()){
+    private fun manageSmartConso(emitter: SingleEmitter<Intent>) {
+        if (userSession.isSignedIn()) {
+            if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()) {
                 emitter.onSuccess(SmartConsoPrefencesRecapActivity.createIntent(activity))
-            }else{
+            } else {
                 emitter.onError(Throwable("Smart conso disabled"))
             }
-        }else{
-            emitter.onError(Throwable("User not connected"))
+        } else {
+            emitter.onError(UserNoAuthenticated(SmartConsoPrefencesRecapActivity.createIntent(activity)))
         }
     }
     private fun manageHelpCenter(uri: Uri, emitter: SingleEmitter<Intent>) {
@@ -234,7 +239,7 @@ class UriToIntentMapper(private val activity: Activity,
                 }
             } ?: emitter.onSuccess(NotificationsActivity.createIntent(source = activity))
         } else {
-            emitter.onError(Throwable("User not connected"))
+            emitter.onError(UserNoAuthenticated(NotificationsActivity.createIntent(source = activity)))
         }
     }
 
@@ -272,19 +277,19 @@ class UriToIntentMapper(private val activity: Activity,
                                        })
                 }
             } ?: emitter.onSuccess(FavouriteActivity.createIntent(activity))
-        } else emitter.onSuccess(FavouriteActivity.createIntent(activity))
+        } else emitter.onError(UserNoAuthenticated(FavouriteActivity.createIntent(activity)))
     }
 
     private fun manageFavouriteShoppingListPath(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
             emitter.onSuccess(FavouriteShoppingListsActivity.createIntent(activity))
-        } else emitter.onSuccess(FavouriteActivity.createIntent(activity))
+        } else emitter.onError(UserNoAuthenticated(FavouriteShoppingListsActivity.createIntent(activity)))
     }
 
     private fun manageUsualProductsPath(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
             emitter.onSuccess(FavouriteProductsActivity.createIntent(activity))
-        } else emitter.onSuccess(FavouriteActivity.createIntent(activity))
+        } else emitter.onError(UserNoAuthenticated(FavouriteProductsActivity.createIntent(activity)))
     }
 
     private fun manageFavouritePath(emitter: SingleEmitter<Intent>) {
@@ -563,3 +568,4 @@ class UriToIntentMapper(private val activity: Activity,
 }
 
 class UniverseNotFound : Throwable("Universe not found")
+class UserNoAuthenticated(val intent: Intent) : Throwable("User not connected")

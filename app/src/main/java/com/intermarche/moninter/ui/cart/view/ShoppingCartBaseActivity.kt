@@ -38,9 +38,8 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmount
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.StorePaimentOnlineOnlyMaxReachedException
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
-import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
+import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
-import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity.Companion
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -54,12 +53,9 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.toast
 import io.reactivex.CompletableObserver
 import io.reactivex.Single
@@ -171,8 +167,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 if (resultCode == Activity.RESULT_OK) {
                     tagManager.sendSignInSuccess()
                     data?.let {
-                        val hasCartChanged = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION, false)
-                        val hasToChangeStore = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_CHANGED, false)
+                        val hasCartChanged = it.getBooleanExtra(AuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION, false)
+                        val hasToChangeStore = it.getBooleanExtra(AuthenticationActivity.NEED_STORE_CHANGED, false)
 
                         when {
                             !hasToChangeStore && hasCartChanged -> showCartChangedDialog() // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED, THIS IS NEVER CALLED
@@ -535,7 +531,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     }
 
     internal fun attemptLogin() {
-        goTo(CheckoutAuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
+        goTo(AuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
     }
 
 

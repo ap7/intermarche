@@ -27,20 +27,25 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-
-class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragment), SignInDialog.Callbacks {
+class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragment), SignInDialog.Callbacks {
 
     //================================================
     // Companion object
     //================================================
 
+
     companion object {
 
         const val NEED_CART_CHANGED_NOTIFICATION = "NEED_CART_CONTENT_CHANGED_NOTIFICATION"
         const val NEED_STORE_CHANGED = "NEED_STORE_CHANGED"
-        const val REQUEST_SIGNUP = 1
-        fun createIntent(source: Activity) = source.intentFor<CheckoutAuthenticationActivity>()
+        const val INTENT_AFTER_AUTHENTICATION = "INTENT_AFTER_AUTHENTICATION"
+        fun createIntent(source: Activity, intentAfterAuthentication: Intent? = null) = source.intentFor<AuthenticationActivity>().apply {
+            intentAfterAuthentication?.let {
+                putExtra(INTENT_AFTER_AUTHENTICATION, intentAfterAuthentication)
+            }
+        }
     }
+
 
     //================================================
     // Fields
@@ -52,7 +57,8 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
     private val toolbarVisibility by bindView<AppBarLayout>(R.id.account_not_connected_toolbar)
     private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
 
-    @Inject lateinit var viewModel: CheckoutAuthenticationViewModel
+    @Inject
+    lateinit var viewModel: CheckoutAuthenticationViewModel
 
     var disposables = CompositeDisposable()
 
@@ -102,19 +108,25 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.account_not_connect
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ (hasCartChanged, isStorePresent) ->
-                               finishAfterSuccessfulSignIn(hasCartChanged, isStorePresent)
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShopOrCartUpdates()")
-                           })
+                    finishAfterSuccessfulSignIn(hasCartChanged, isStorePresent)
+                }, {
+                    Timber.e(it)
+                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeShopOrCartUpdates()")
+                })
     }
 
     private fun finishAfterSuccessfulSignIn(hasCartChanged: Boolean, isStorePresent: Boolean) {
-        setResult(RESULT_OK, Intent().apply {
-            putExtra(NEED_CART_CHANGED_NOTIFICATION, hasCartChanged)
-            putExtra(NEED_STORE_CHANGED, !isStorePresent)
-        })
-        finish()
+        intent?.getParcelableExtra<Intent>(INTENT_AFTER_AUTHENTICATION)?.let {
+            goTo(it)
+            finish()
+        } ?: let {
+            setResult(RESULT_OK, Intent().apply {
+                putExtra(NEED_CART_CHANGED_NOTIFICATION, hasCartChanged)
+                putExtra(NEED_STORE_CHANGED, !isStorePresent)
+            })
+            finish()
+        }
+
     }
 
     //================================================

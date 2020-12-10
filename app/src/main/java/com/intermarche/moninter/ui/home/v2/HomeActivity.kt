@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -22,6 +23,7 @@ import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.databinding.HomeRemoteConfigCardLayoutBinding
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
@@ -34,8 +36,8 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.remoteconfig.FROM_GRAVITY_REMOTE
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
-import com.intermarche.moninter.domain.remoteconfig.Position
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.Gallery
@@ -92,19 +94,8 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hide
-import com.intermarche.moninter.utils.inflate
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInFragment
-import com.intermarche.moninter.utils.openRedirectCriteo
-import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
@@ -166,8 +157,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(id.home_prospectuses),
-                                ::showProspectus,
-                                { viewModel.retryProspectusesLoad() })
+                ::showProspectus,
+                { viewModel.retryProspectusesLoad() })
     }
 
     private val pendingOrderViewManager by lazy {
@@ -525,42 +516,51 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
     }
 
-    private fun updateRemoteItemsPosition(homeRowList: List<HomeRemoteRowModel>) {
-        if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
-            homeRowList.filter {
-                it.position.from == Position.FROM_TOP
-            }.sortedBy { it.position.index }.let { list ->
-                root_scroll?.let { root ->
+    fun addRemoteViews(homeRowList: List<HomeRemoteRowModel>, from: FROM_GRAVITY_REMOTE) {
+        homeRowList.filter {
+            it.position.from == from.key
+        }.sortedBy { it.position.index }.let { list ->
+            root_scroll?.let { root ->
+                root.post {
                     for (remoteRow in list) {
-                        val index = if (remoteRow.position.index < root.childCount) remoteRow.position.index else root.childCount - 1
-                        root.addView(HomeRemoteContainer(this, remoteRow), index)
-                    }
-                }
-            }
-
-            homeRowList.filter {
-                it.position.from == Position.FROM_BOTTOM
-            }.sortedBy { it.position.index }.reversed().let { list ->
-                root_scroll?.let { root ->
-                    for (remoteRow in list) {
-                        var index = root.childCount - remoteRow.position.index
-                        if (index < 0) index = 0
-                        root.addView(HomeRemoteContainer(this, remoteRow), index)
+                        val index = if (from == FROM_GRAVITY_REMOTE.FROM_TOP) {
+                            if (remoteRow.position.index < root.childCount) remoteRow.position.index else root.childCount - 1
+                        } else {
+                            val computeIndex = root.childCount - remoteRow.position.index
+                            if (computeIndex > 0) computeIndex else 0
+                        }
+                        root.addView(buildRemoteView(root, remoteRow), index)
+                        Timber.e("${remoteRow.message} add at ${index}")
                     }
                 }
             }
         }
     }
 
+    private fun updateRemoteItemsPosition(homeRowList: List<HomeRemoteRowModel>) {
+        if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
+            FROM_GRAVITY_REMOTE.values().forEach {
+                addRemoteViews(homeRowList, it)
+
+            }
+        }
+    }
+
+    private fun buildRemoteView(root: ViewGroup, remoteRowModel: HomeRemoteRowModel): View? {
+        val remoteCardBinding = HomeRemoteConfigCardLayoutBinding.inflate(layoutInflater,null,false)
+
+        remoteCardBinding.model = HomeRemoteCardViewModel(remoteRowModel, viewModel.remoteAssetsRepo, onCtaClicked = {
+            redirect(it)
+        })
+        remoteCardBinding.rootRemoteView.tag="remote"
+        return remoteCardBinding.rootRemoteView
+
+    }
+
     private fun removeRemoteViews() {
         root_scroll?.let { root ->
-            var index = 0
-            while (index < root.childCount) {
-                if (root.getChildAt(index) is HomeRemoteContainer) {
-                    root.removeViewAt(index)
-                } else {
-                    index++
-                }
+            root.children.filter { it.tag=="remote" }.forEach {
+                root.removeView(it)
             }
         }
     }

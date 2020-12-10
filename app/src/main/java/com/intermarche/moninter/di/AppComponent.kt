@@ -57,7 +57,7 @@ import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivityV2
-import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
+import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
@@ -152,7 +152,7 @@ interface AppComponent {
     fun inject(fragment: ChooseBetweenShoppingListsDialogFragment)
     fun inject(fragment: GeneralEditTextDialogFragment)
     fun inject(fragment: SmartConsoMilestoneActivity)
-    fun inject(activity: CheckoutAuthenticationActivity)
+    fun inject(activity: AuthenticationActivity)
     fun inject(activity: CheckoutSignUpSuccessActivity)
     fun inject(fragment: ProductFamilyFragment)
     fun inject(activity: TimeSlotsActivity)

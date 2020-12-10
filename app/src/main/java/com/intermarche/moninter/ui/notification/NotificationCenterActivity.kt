@@ -35,8 +35,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_center) {
-    @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
-    @Inject lateinit var viewModelFactory: NotificationCenterViewModelFactory
+     @Inject lateinit var viewModelFactory: NotificationCenterViewModelFactory
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<NotificationCenterActivity>()
@@ -147,18 +146,7 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
 
     }
 
-    private fun redirect(uri: Uri) {
-        if (uri.checkIsUrl()) {
-            openCustomTab(uri)
-        } else {
-            val uriMapper = uriToIntentMapperFactory.supply(this, true)
-            try {
-                uriMapper.dispatchData(uri)
-            } catch (e: IllegalArgumentException) {
-                Timber.e(e, "Invalid deep links")
-            }
-        }
-    }
+
 
     override fun onSupportNavigateUp() = handleBack(AccountActivity.createIntent(this)).let { true }
 

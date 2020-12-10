@@ -15,7 +15,6 @@ import javax.inject.Inject
 
 class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_layout), MandatoryUpdateDialog.Delegate {
 
-    @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
     private var finishRequest: Boolean = false
 
     override val onFidClosed: () -> Unit
@@ -36,7 +35,6 @@ class LinkDispatcherActivity : SplashFidHelperActivity(R.layout.splash_screen_la
             intent.data?.let { uri ->
                 //Only in case of online payment
                 if (uri.getQueryParameter(PaymentActivity.PAYLINE_TOKEN_PARAMETER_NAME) != null && (application as MonInterApplication).isAppRunning(this)) {
-                    val uriToIntentMapper = uriToIntentMapperFactory.supply(this, true)
                     uriToIntentMapper.dispatchData(uri)
                     finishRequest = true
                 } else {

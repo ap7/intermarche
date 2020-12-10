@@ -43,11 +43,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
-import com.intermarche.moninter.system.AppVersionManager
-import com.intermarche.moninter.system.AppVersionStatusManager
-import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
-import com.intermarche.moninter.system.UsabillaKeysUtils
-import com.intermarche.moninter.system.createIntent
+import com.intermarche.moninter.system.*
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -55,9 +51,9 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companion.REQUEST_SHOW_SAV
+import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
-import com.intermarche.moninter.ui.tos.TosActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
 import com.intermarche.moninter.ui.widget.VerticalLayout
@@ -89,6 +85,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     @Inject lateinit var remoteConfigContract: RemoteConfigContract
     @Inject lateinit var featureFlippingRepository: FeatureFlippingRepository
     @Inject lateinit var appVersionStatusManager: AppVersionStatusManager
+    @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
+
 
     lateinit var signOutViewModel: SignOutViewModel
 
@@ -97,11 +95,14 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     var dialogLoyaltyCanceled: AlertDialog? = null
 
     val baseCompositeDisposable = CompositeDisposable()
+    val uriToIntentMapper by lazy<UriToIntentMapper> {
+        uriToIntentMapperFactory.supply(this, true)
+    }
+
     companion object {
         private const val SPLASH_DELAY: Long = 2
         private const val REQUEST_SIGN_OUT = 3
-        private const val REQUEST_SEND_REVIEW_MESSAGE = 4
-        const val USABILLA_FRAME_TAG="usabilla_frame_tag"
+        const val USABILLA_FRAME_TAG = "usabilla_frame_tag"
         var shouldShowDidomi: Boolean = false
         private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
         private var wasBlockedStatusDialogDisplayed: Boolean = false
@@ -492,6 +493,19 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
+    fun redirect(uri: Uri) {
+        if (uri.checkIsUrl()) {
+            openCustomTab(uri)
+        } else {
+
+            try {
+                uriToIntentMapper.dispatchData(uri)
+            } catch (e: IllegalArgumentException) {
+                Timber.e(e, "Invalid deep links")
+            }
+        }
+    }
+
 
     fun loadUsabilla(formId: String, buttonTitle: String) {
 
@@ -775,6 +789,11 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         } ?: false
 
     }
+
+    fun requestAuthentication(intent: Intent? = null) {
+        goTo(AuthenticationActivity.createIntent(this, intent))
+    }
+
 }
 
 

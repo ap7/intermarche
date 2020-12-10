@@ -34,7 +34,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
+import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -231,7 +231,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             if (viewModel.isUserSignedIn()) {
                 goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
             } else {
-                goTo(CheckoutAuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
+                 requestAuthentication(SmartConsoPrefencesRecapActivity.createIntent(this))
             }
         })
         viewModel.scrollToAlternativesObservable.observe(this, Observer {

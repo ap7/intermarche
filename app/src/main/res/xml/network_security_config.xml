@@ -9,7 +9,6 @@
         <domain includeSubdomains="true">tk.storetail.io</domain>
         <domain includeSubdomains="true">*.luckycart.com</domain>
         <domain includeSubdomains="true">*.googleapis.com</domain>
-        <domain includeSubdomains="true">*.e-catalogues.pro</domain>
     </domain-config>
     <debug-overrides>
         <trust-anchors>

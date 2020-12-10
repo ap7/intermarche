@@ -43,8 +43,6 @@ import com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepos
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApiLegacy
-import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductApi
-import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductLegacyApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
@@ -103,8 +101,8 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideItmInterceptor(tokenProvider: TokenProvider, reporter: ExceptionReporter, onlinePreferences: OnlinePreferences) =
-            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION), reporter, onlinePreferences)
+    fun provideItmInterceptor(tokenProvider: TokenProvider,reporter: ExceptionReporter,onlinePreferences: OnlinePreferences) =
+            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION),reporter,onlinePreferences)
 
     @Provides
     @Singleton
@@ -280,24 +278,6 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = urlEnvConfig.appProspectusApiBaseUrlLegacy,
                              gsonConverterFactory = gsonConverterFactory).create(ProspectusApiLegacy::class.java)
-
-    }
-
-    @Provides
-    @Singleton
-    fun provideProspectusApiProductLegacy(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProspectusProductLegacyApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.appProspectusApiBaseUrlProductsLegacy,
-                             gsonConverterFactory = gsonConverterFactory).create(ProspectusProductLegacyApi::class.java)
-
-    }
-
-    @Provides
-    @Singleton
-    fun provideProspectusApiProduct(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): ProspectusProductApi {
-        return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = urlEnvConfig.appProspectusApiBaseUrlProducts,
-                             gsonConverterFactory = gsonConverterFactory).create(ProspectusProductApi::class.java)
 
     }
 

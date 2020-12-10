@@ -14,9 +14,6 @@ interface ProspectusApiLegacy {
     @GET("services/1ecfe476d4d17baf30175f1d0647b3e3ec824690/catalog/{prospectusId}")
     fun getProspectusLegacy(@Path("prospectusId") prospectusId: Int): Single<ProspectusResponseJson>
 
-
-}
-interface ProspectusProductLegacyApi{
     @GET("services/1ecfe476d4d17baf30175f1d0647b3e3ec824690/catalog/{prospectusId}/list/search")
     fun getCatalogLegacy(@Path("prospectusId") prospectusId: Int,
                          @Query("query") searchTerm: String?,

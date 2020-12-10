@@ -98,8 +98,6 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApiLegacy
-import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductApi
-import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductLegacyApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusProductListResponseJson
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
@@ -357,10 +355,9 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNetworkProspectusRepository(api: ProspectusApi, apiLegacy: ProspectusApiLegacy, cacheHomeProspectus: Cache<Array<HomeProspectus>>, cacheProspectus: Cache<Prospectus>, cacheProducts: Cache<ProspectusProductListResponseJson>, prospectusProductLegacyApi: ProspectusProductLegacyApi, prospectusProductApi: ProspectusProductApi): ProspectusRepository {
-        return NetworkProspectusRepository(api, apiLegacy, prospectusProductApi, prospectusProductLegacyApi, cacheHomeProspectus, cacheProspectus, cacheProducts)
+    fun provideNetworkProspectusRepository(api: ProspectusApi, apiLegacy: ProspectusApiLegacy, cacheHomeProspectus: Cache<Array<HomeProspectus>>, cacheProspectus: Cache<Prospectus>, cacheProducts: Cache<ProspectusProductListResponseJson>): ProspectusRepository {
+        return NetworkProspectusRepository(api, apiLegacy, cacheHomeProspectus, cacheProspectus, cacheProducts)
     }
-
 
     @Provides
     @Singleton

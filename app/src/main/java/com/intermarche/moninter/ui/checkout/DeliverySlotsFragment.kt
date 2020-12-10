@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.ui.utils.requiredArguments
@@ -83,20 +84,20 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
             isInEmptyState = deliveryMethodAvailabilityStatus.isEmptyView()
 
             viewManager = DeliverySlotsViewManager(view = view,
-                                                   timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
-                                                                                accessMode = deliveryMethod.accessMode,
-                                                                                days = deliveryMethod.daysList,
-                                                                                benefitExpirationDate = benefitExpirationDate,
-                                                                                onDeliverySlotSelected = { timeSlot ->
-                                                                                    callbacks?.onTimeSlotPicked(timeSlot, accessMode = deliveryMethod.accessMode)
-                                                                                },
-                                                                                isInSingleMode = isInSingleMode,
-                                                                                volumeFees = deliveryMethod.volumeFees,
-                                                                                locationFees = deliveryMethod.locationFees,
-                                                                                price = cartSummary.price),
-                                                   emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                                 deliveryMethod.toImage(),
-                                                                                 deliveryMethodAvailabilityStatus))
+                                                   timeSlotView = TimeSlotsView(
+                           view = view.findViewById(R.id.time_slot_picker_list),
+                            accessMode = deliveryMethod.accessMode,
+                            days = deliveryMethod.daysList,
+                            benefitExpirationDate = benefitExpirationDate,
+                            onDeliverySlotSelected = { timeSlot ->
+                                callbacks?.onTimeSlotPicked(timeSlot, accessMode = deliveryMethod.accessMode)
+                            },
+                            isInSingleMode = isInSingleMode,
+                            shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
+                            price = cartSummary.price),
+                            emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
+                                 deliveryMethod.toImage(),
+                                 deliveryMethodAvailabilityStatus))
 
             if (isInEmptyState) {
                 viewManager.showEmptyView()

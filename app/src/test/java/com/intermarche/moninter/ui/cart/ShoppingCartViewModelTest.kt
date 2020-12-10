@@ -147,6 +147,7 @@ class ShoppingCartViewModelTest {
                                                                    floorType = 0,
                                                                    hasVolumeExtraCost = false,
                                                                    volumeExtraCostAmount = 0.0,
+                                                                   volumeExtraCost = 0,
                                                                    daysList = listOf(),
                                                                    paymentsList = listOf(),
                                                                    hasMobileParking = false)

@@ -17,8 +17,8 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
-import com.intermarche.moninter.ui.checkout.MoreInfo
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
+import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -38,8 +38,7 @@ class TimeSlotsView(private val view: RecyclerView,
                     days: List<DeliveryMethod.Day>,
                     private val benefitExpirationDate: ZonedDateTime? = null,
                     onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
-                    private val volumeFees: Double,
-                    private val locationFees: Double,
+                    private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
                     private val price: Double? = null) {
 
     private val adapter by unsafeLazy {
@@ -105,7 +104,7 @@ class TimeSlotsView(private val view: RecyclerView,
                 }
             }
         }
-        listItems.add(0, UiDeliverySlotDesc(accessMode, isInSingleMode, AndroidResources(view.context), price?.let { MoreInfo(price, volumeFees, locationFees) }))
+        listItems.add(0, UiDeliverySlotDesc(accessMode, isInSingleMode, AndroidResources(view.context), price, shippingExtraCostViewModel))
         adapter.setItems(listItems, notifyChanges = false)
     }
 

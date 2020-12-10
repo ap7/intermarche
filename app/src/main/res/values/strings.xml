@@ -1735,20 +1735,12 @@
     <!--Delivery services-->
     <string name="delivery_services_provider_header">Choisissez votre prestataire de livraison</string>
     <string name="delivery_services_provider_fees_title">Comment sont calculés les frais de livraison ?</string>
-    <string name="delivery_services_provider_fees_description_all_fees">Les frais de livraison varieront en fonction des critères suivants :\n
-•  le nombre d’étages (%1s)\n
-•  la quantité de liquides lourds (%2s)\n
-•  le prix établi par le livreur</string>
+	<string name="delivery_services_provider_fees_description_base">Les frais de livraison varieront en fonction du/des critère(s) suivant(s) :\n</string>
+	<string name="delivery_services_provider_fees_location">•  le nombre d’étages (plus de %2$s étages = +%1$s)\n</string>
+	<string name="delivery_services_provider_fees_volume">•  la quantité de liquides lourds (+%1$s tous les %2$s litres)\n</string>
+	<string name="delivery_services_provider_fees_partner">•  le prix établi par le livreur</string>
 
-    <string name="delivery_services_provider_fees_description_volume_fees_only">Les frais de livraison varieront en fonction des critères suivants :\n
- •  la quantité de liquides lourds (%s)\n
-•  le prix établi par le livreur</string>
-
-    <string name="delivery_services_provider_fees_description_location_fees_only">Les frais de livraison varieront en fonction des critères suivants :\n
-•  le nombre d’étages (%s)\n
- •  le prix établi par le livreur</string>
-
-    <string name="delivery_services_provider_fees_remak_all_fees">*dont %1s de frais d’étage et %1s de frais de liquides lourds</string>
+	<string name="delivery_services_provider_fees_remak_all_fees">*dont %1s de frais d’étage et %1s de frais de liquides lourds</string>
     <string name="delivery_services_provider_fees_remak_volume_fees_only">*dont %s de frais de liquides lourds</string>
     <string name="delivery_services_provider_fees_remak_location_fees_only">*dont %s de frais d’étage</string>
     <string name="delivery_service_provider_title">Prestataire de livraison</string>

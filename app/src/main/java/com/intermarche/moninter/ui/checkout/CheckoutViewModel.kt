@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
+import android.content.res.Resources
 import android.os.Bundle
 import androidx.databinding.ObservableBoolean
 import com.google.gson.Gson
@@ -80,6 +81,7 @@ import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
+import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter.formatSlotTag
 import com.intermarche.moninter.utils.Either
@@ -585,6 +587,11 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 form.pickedSlot?.fees = fees.map { it.toUiFee(androidResources) }
             }
         }
+    }
+
+    fun getShippingExtraCostViewModel(): ShippingExtraCostViewModel? {
+        val deliveryMethod = checkoutMethods.deliveryMethods[SHIPPING] ?: return null
+        return ShippingExtraCostViewModel(deliveryMethod)
     }
 
     fun getVolumeFeeAmount(): Amount? {

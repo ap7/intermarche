@@ -101,7 +101,8 @@ open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener 
         viewModel.deliveryServiceProviderPicked?.second?.let {
             tagManager.tagEvent(requireContext(), appellant = getString(R.string.interaction_show_lad_partner_info_popup), eventLabel = "lad::${it.label}")
             fragmentManager?.let { manager ->
-                DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = it, deliveryRule = context?.getFeeInfoDeliveryServices(locationFee = viewModel.getLocationFeeAmount()?.value, volumeFee = viewModel.getVolumeFeeAmount()?.value)).show(manager, TAG_DELIVERY_PARTNER_DESC_DIALOG)
+                DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = it, deliveryRule = viewModel.getShippingExtraCostViewModel()?.getLabel(requireContext().resources))
+                .show(manager, TAG_DELIVERY_PARTNER_DESC_DIALOG)
             }
         }
     }

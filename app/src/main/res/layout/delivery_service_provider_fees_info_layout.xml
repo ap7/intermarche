@@ -36,7 +36,7 @@
         <TextView android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:fontFamily="@font/opensans_regular"
-            tools:text="@string/delivery_services_provider_fees_description_all_fees"
+            tools:text="@string/delivery_services_provider_fees_description_base"
             android:textSize="13sp"
             android:text="@{model.getText(context)}"
             app:layout_constraintEnd_toEndOf="parent"

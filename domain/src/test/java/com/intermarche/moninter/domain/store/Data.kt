@@ -194,6 +194,7 @@ object Data {
                                        floorType = 1,
                                        hasVolumeExtraCost = true,
                                        volumeExtraCostAmount = 2.0,
+                                       volumeExtraCost = 4,
                                        daysList = listOf(fullSlotsDay1, availableSlotsDay, mixedAvailabilitySlotsDay),
                                        paymentsList = listOf(),
                                        hasMobileParking = false)
@@ -220,6 +221,7 @@ object Data {
                                         floorType = 0,
                                         hasVolumeExtraCost = true,
                                         volumeExtraCostAmount = 3.0,
+                                        volumeExtraCost = 3,
                                         daysList = listOf(fullSlotsDay2, mixedAvailabilitySlotsDay, availableSlotsDay),
                                         paymentsList = listOf(),
                                         hasMobileParking = false)

@@ -77,7 +77,6 @@
 			android:layout_height="wrap_content"
 			android:paddingStart="@dimen/value_62"
 			android:paddingEnd="@dimen/value_24dp"
-			android:text="@string/delivery_services_provider_fees_description_all_fees"
 			android:visibility="gone" />
 
 	</LinearLayout>

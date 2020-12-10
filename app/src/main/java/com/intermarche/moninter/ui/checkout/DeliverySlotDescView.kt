@@ -20,21 +20,14 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
         view.delivery_slot_desc_title.wording = item.title
 
         if (item.accessMode == Store.AccessMode.SHIPPING && FeatureFlippingConfig.isLadEnabled()) {
-            item.moreInfo?.let {
-
+            item.price?.let {
                 view.delivery_slot_desc_content.wording = view.context.getString(item.descRes, PriceFormatter.format(
                         locale = Locale.getDefault(),
                         currency = currency,
-                        price = it.price))
+                        price = item.price ?: 0.0))
 
-                if (it.locationFees != 0.0 || it.volumeFees != 0.0) {
-
-                    view.delivery_slot_fee_more_info.wording = view.context.getFeeInfoDeliveryServices(it.volumeFees, it.locationFees)
-                    view.delivery_slot_expand_btn.setupExpandableView(view.delivery_slot_fee_more_info)
-                } else {
-                    view.delivery_slot_more_container.go()
-                }
-
+                view.delivery_slot_fee_more_info.wording = item.getShippingExtraCostLabel(view.context.resources)
+                view.delivery_slot_expand_btn.setupExpandableView(view.delivery_slot_fee_more_info)
             } ?: run {
                 showOldView(item)
             }
@@ -44,9 +37,6 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
     }
 
     private fun Button.setupExpandableView(targetView: View) {
-
-
-
         setOnClickListener {
             when (targetView.visibility) {
                 View.VISIBLE -> {

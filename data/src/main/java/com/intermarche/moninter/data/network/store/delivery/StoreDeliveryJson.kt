@@ -51,6 +51,7 @@ data class DeliveryMethodJson(
         @SerializedName("typeEtage") val floorType: Int?,
         @SerializedName("montantSurcoutVolumeActif") val hasVolumeExtraCost: Boolean?,
         @SerializedName("montantSurcoutVolume") val volumeExtraCostAmount: Double?,
+        @SerializedName("volumeSurcout") val volumeExtraCost: Int?,
         @SerializedName("jours") val daysList: List<DayJson>?,
         @SerializedName("paiementsDisponibles") val paymentsList: List<PaymentOptionJson>?,
         @SerializedName("parkingMobileActif") val hasMobileParking: Boolean?,

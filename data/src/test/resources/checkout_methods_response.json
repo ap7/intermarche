@@ -24,6 +24,7 @@
     "typeEtage": 1,
     "montantSurcoutVolumeActif": true,
     "montantSurcoutVolume": 2.0,
+    "volumeSurcout": 20,
     "jours": [
       {
         "date": "2017-11-22",
@@ -138,6 +139,7 @@
     "typeEtage": 0,
     "montantSurcoutVolumeActif": true,
     "montantSurcoutVolume": 3.0,
+    "volumeSurcout": 20,
     "jours": [
       {
         "date": "2017-11-22",

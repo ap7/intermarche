@@ -10,6 +10,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
+import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
@@ -19,7 +20,8 @@ class DeliveryServicesProvidersViewModel : ViewModel() {
 
     val onDeliveryServiceProviderPicked: MutableLiveData<String> = MutableLiveData()
 
-    fun setItems(deliveryServiceProviderMetaDataList: List<ServiceProviderMetaData>, serviceProviderList: List<ServiceProvider>, volumeFee: Amount?, locationFee: Amount?) {
+    fun setItems(deliveryServiceProviderMetaDataList: List<ServiceProviderMetaData>, serviceProviderList: List<ServiceProvider>, volumeFee: Amount?, locationFee: Amount?,
+                 shippingExtraCostViewModel: ShippingExtraCostViewModel?) {
         items.add(DeliveryServiceProviderHeaderViewModel())
         items.addAll(deliveryServiceProviderMetaDataList.filter { serviceProviderMetaData -> serviceProviderMetaData.idServiceProvider in serviceProviderList.map { it.id } }
                              .map { serviceProviderMetaData ->
@@ -33,17 +35,7 @@ class DeliveryServicesProvidersViewModel : ViewModel() {
                                                                        , locationFee = locationFee
                                  )
                              })
-
-        volumeFee?.let {
-            if (!volumeFee.isFree) {
-                items.add(DeliverServiceProviderFooterViewModel(volumeFee = volumeFee.value, locationFee = locationFee?.value))
-            }
-        } ?: locationFee?.let {
-            if (!locationFee.isFree) {
-                items.add(DeliverServiceProviderFooterViewModel(volumeFee = null, locationFee = locationFee.value))
-            }
-        }
-
+        items.add(DeliverServiceProviderFooterViewModel(shippingExtraCostViewModel = shippingExtraCostViewModel))
     }
 }
 
@@ -66,17 +58,11 @@ class DeliveryServicesProviderItemViewModel(val providerMetaData: ServiceProvide
 
 class DeliveryServiceProviderHeaderViewModel(override val layout: Int = R.layout.delivery_service_provider_header_view, override val variable: Int = BR.model) : AutobindedViewModel
 
-class DeliverServiceProviderFooterViewModel(override val layout: Int = R.layout.delivery_service_provider_fees_info_layout, override val variable: Int = BR.model, val volumeFee: Double?, val locationFee: Double?) : AutobindedViewModel {
+class DeliverServiceProviderFooterViewModel(override val layout: Int = R.layout.delivery_service_provider_fees_info_layout, override val variable: Int = BR.model,
+                                            private val shippingExtraCostViewModel: ShippingExtraCostViewModel?
+                                            ) : AutobindedViewModel {
     fun getText(context: Context): String {
-        return context.getFeeInfoDeliveryServices(volumeFee,locationFee)
+        return shippingExtraCostViewModel?.getLabel(context.resources) ?: ""
     }
 
-}
-
-fun Context.getFeeInfoDeliveryServices(volumeFee: Double?, locationFee: Double?): String {
-    return if (volumeFee != null && volumeFee != 0.0) {
-        if (locationFee != null && locationFee != 0.0) getString(R.string.delivery_services_provider_fees_description_all_fees, PriceFormatter.format(Locale.FRANCE, currency, locationFee), PriceFormatter.format(Locale.FRANCE, currency, volumeFee)) else getString(R.string.delivery_services_provider_fees_description_volume_fees_only, PriceFormatter.format(Locale.FRANCE, currency, volumeFee))
-    } else {
-        if (locationFee != null && locationFee != 0.0) getString(R.string.delivery_services_provider_fees_description_location_fees_only, PriceFormatter.format(Locale.FRANCE, currency, locationFee)) else ""
-    }
 }

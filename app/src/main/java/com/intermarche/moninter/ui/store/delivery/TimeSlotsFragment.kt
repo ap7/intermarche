@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -44,12 +45,12 @@ class TimeSlotsFragment : BaseFragment() {
         val arguments = this.arguments ?: return
         val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)!!
         val isInSingleMode = arguments.getBoolean(IS_IN_SINGLE_MODE_ARG)
+
         TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
-                      accessMode = deliveryMethod.accessMode,
-                      isInSingleMode = isInSingleMode,
-                      days = deliveryMethod.daysList,
-                      volumeFees = deliveryMethod.volumeFees,
-                      locationFees = deliveryMethod.locationFees
+            accessMode = deliveryMethod.accessMode,
+            isInSingleMode = isInSingleMode,
+            days = deliveryMethod.daysList,
+            shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod)
         )
     }
 

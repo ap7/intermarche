@@ -33,7 +33,7 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
         super.onCreate(savedInstanceState)
         deliveryServicesProvidersViewModel = ViewModelProviders.of(this).get(DeliveryServicesProvidersViewModel::class.java)
         biniding.model = deliveryServicesProvidersViewModel
-        deliveryServicesProvidersViewModel.setItems(deliveryServiceProviderMetaDataList = viewModel.getDeliveryServicesProvidersMetaDatas(), serviceProviderList = viewModel.getDeliveryServiceProvidersOfSlotPicked(), locationFee = viewModel.getLocationFeeAmount(), volumeFee = viewModel.getVolumeFeeAmount())
+        deliveryServicesProvidersViewModel.setItems(deliveryServiceProviderMetaDataList = viewModel.getDeliveryServicesProvidersMetaDatas(), serviceProviderList = viewModel.getDeliveryServiceProvidersOfSlotPicked(), locationFee = viewModel.getLocationFeeAmount(), volumeFee = viewModel.getVolumeFeeAmount(), shippingExtraCostViewModel = viewModel.getShippingExtraCostViewModel())
         deliveryServicesProvidersViewModel.onDeliveryServiceProviderPicked.observe(this, Observer<String> { chosenPartnerId ->
             viewModel.setDeliveryServiceProviderPicked(chosenPartnerId)
             tagManager.tagEvent(this, appellant = getString(R.string.interaction_choose_partner_click), eventLabel = viewModel.getDeliveryServicesProvidersMetaDatas().firstOrNull { it.idServiceProvider == chosenPartnerId }?.label)

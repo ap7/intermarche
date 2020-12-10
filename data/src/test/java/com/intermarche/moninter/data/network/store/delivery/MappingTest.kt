@@ -101,9 +101,10 @@ class MappingTest {
                                       bigCartPromoPricing = null,
                                       hasLocationExtraCost = null,
                                       locationExtraCostAmount = null,
-                                      floorType = 1,
+                                      floorType = null,
                                       hasVolumeExtraCost = null,
                                       volumeExtraCostAmount = null,
+                                      volumeExtraCost = null,
                                       daysList = null,
                                       paymentsList = null,
                                       hasMobileParking = null)
@@ -127,9 +128,10 @@ class MappingTest {
                                       bigCartPromoPricing = 0.0,
                                       hasLocationExtraCost = false,
                                       locationExtraCostAmount = 0.0,
-                                      floorType = 1,
+                                      floorType = 0,
                                       hasVolumeExtraCost = false,
                                       volumeExtraCostAmount = 0.0,
+                                      volumeExtraCost = 1,
                                       daysList = listOf(),
                                       paymentsList = listOf(),
                                       hasMobileParking = false)

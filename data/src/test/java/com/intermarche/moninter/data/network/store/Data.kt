@@ -188,6 +188,7 @@ class Data {
                                floorType = 1,
                                hasVolumeExtraCost = true,
                                volumeExtraCostAmount = 2.0,
+                               volumeExtraCost = 20,
                                daysList = listOf(day1, day2),
                                paymentsList = listOf(payment1),
                                hasMobileParking = false)
@@ -216,6 +217,7 @@ class Data {
                                floorType = 0,
                                hasVolumeExtraCost = true,
                                volumeExtraCostAmount = 3.0,
+                               volumeExtraCost = 20,
                                daysList = listOf(day3, day4),
                                paymentsList = listOf(payment1),
                                hasMobileParking = null)

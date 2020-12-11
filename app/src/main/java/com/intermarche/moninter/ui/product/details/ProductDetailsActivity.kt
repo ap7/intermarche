@@ -228,7 +228,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                 this.show(supportFragmentManager, "InnitExplanationDialogFragment")
             }
         })
-        viewModel.goToSmartConsoPreferencesObservable.observe(this, Observer {
+        viewModel.goToSmartConsoPreferencesObservable.observe(this, Observer { eventLabel ->
+            tagManager.tagEvent(this, appellant = getString(R.string.interaction_score_innit_perso_score), eventLabel = getString(eventLabel))
             if (viewModel.isUserSignedIn()) {
                 goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
             } else {

@@ -62,6 +62,9 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
         observeViewModels()
     }
 
+    override fun sendScreenTag() {
+    }
+
     override fun onBackPressed() {
         finishScreen()
     }

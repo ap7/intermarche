@@ -205,7 +205,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val flashSaleViewModel = FlashSaleViewModel()
     val scoreInnitReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
-    val goToSmartConsoPreferencesObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val goToSmartConsoPreferencesObservable: MutableLiveData<Int> = MutableLiveData()
     val scrollToAlternativesObservable: MutableLiveData<Boolean> = MutableLiveData()
     val goToAdditivesExplanationObservable: MutableLiveData<ProductScoreInnit> = MutableLiveData()
     val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
@@ -455,7 +455,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                             dynamicPositionsRepository = dynamicPositionsRepository,
                                                             onIncentiveBlockSmartConsoClicked = {
                                                                 sendAlternativeProductInteraction()
-                                                                goToSmartConsoPreferencesObservable.value = true
+                                                                goToSmartConsoPreferencesObservable.value = R.string.interaction_score_innit_perso_score_product_detail_suggestion
                                                             },
                                                             productListener = object : AlternativeProductListener {
                                                                 override fun onAddToFavouriteListClick(product: Product) {
@@ -543,7 +543,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                              ScoreInnitViewModel(productScoreInnit = productScoreInnit,
                                                                  scoreInnitType = productDetails.getScoreInnitType(),
                                                                  goToSmartConsoPreferences = {
-                                                                     goToSmartConsoPreferencesObservable.value = true
+                                                                     goToSmartConsoPreferencesObservable.value = R.string.interaction_score_innit_perso_score_product_detail
                                                                      needRefresh = true
                                                                  },
                                                                  explanationClicked = {

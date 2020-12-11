@@ -6,6 +6,10 @@
     <string name="interaction_search_product_completion">interaction_search_product_completion</string>
     <string name="interaction_search_product_classic">interaction_search_product_search</string>
     <string name="interaction_search_product_search">interaction_search_product_search</string>
+    <string name="interaction_score_innit_perso_score">interaction_score_innit_perso_score</string>
+    <string name="interaction_score_innit_perso_score_product_detail">product_detail</string>
+    <string name="interaction_score_innit_perso_score_product_detail_suggestion">product_detail_suggestion</string>
+    <string name="interaction_score_innit_perso_score_home">home</string>
     <string name="interaction_home_prospectus">interaction_home_prospectus</string>
     <string name="interaction_cart_delete_all_unavailable_products">interaction_cart_delete_all_unavailable_products</string>
     <string name="interaction_cart_unavailable_replace">interaction_cart_unavailable_replace</string>

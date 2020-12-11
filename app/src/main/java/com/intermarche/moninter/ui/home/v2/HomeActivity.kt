@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home.v2
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -49,6 +50,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -551,11 +553,18 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         val remoteCardBinding = HomeRemoteConfigCardLayoutBinding.inflate(layoutInflater,null,false)
 
         remoteCardBinding.model = HomeRemoteCardViewModel(remoteRowModel, viewModel.remoteAssetsRepo, onCtaClicked = {
+            trackRemoteRowClick(it)
             redirect(it)
         })
         remoteCardBinding.rootRemoteView.tag="remote"
         return remoteCardBinding.rootRemoteView
 
+    }
+
+    private fun trackRemoteRowClick(uri: Uri) {
+       if (uri.toString().endsWith(SMART_CONSO_RECAP_PATH)) {
+           tagManager.tagEvent(this, appellant = getString(R.string.interaction_score_innit_perso_score), eventLabel = getString(R.string.interaction_score_innit_perso_score_home))
+       }
     }
 
     private fun removeRemoteViews() {

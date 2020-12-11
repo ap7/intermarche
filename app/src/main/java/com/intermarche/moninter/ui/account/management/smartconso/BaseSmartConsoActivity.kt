@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management.smartconso
 
+import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
@@ -10,7 +11,12 @@ import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.utils.goTo
 
 abstract class BaseSmartConsoActivity(@LayoutRes val layoutRes: Int) : BaseActivity(layoutId = layoutRes){
-     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setTitle(R.string.score_title)
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         val inflater: MenuInflater = menuInflater
         inflater.inflate(R.menu.smart_conso_menu, menu)
         return true

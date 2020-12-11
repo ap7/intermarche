@@ -48,18 +48,6 @@
 				app:layout_constraintLeft_toLeftOf="parent"
 				app:layout_constraintTop_toTopOf="parent" />
 
-			<ImageView
-				android:id="@+id/image_crown"
-				visible="@{model.isFinished}"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_marginTop="@dimen/value_8dp"
-				android:src="@drawable/ic_questionnaire_complet"
-				app:layout_constraintLeft_toLeftOf="parent"
-				app:layout_constraintRight_toRightOf="parent"
-				app:layout_constraintTop_toTopOf="@id/anchor_top" />
-
-
 			<androidx.constraintlayout.widget.ConstraintLayout
 				android:id="@+id/progress"
 				android:layout_width="@dimen/value_0dp"
@@ -69,7 +57,7 @@
 				android:layout_marginRight="@dimen/value_16dp"
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toBottomOf="@id/image_crown">
+				app:layout_constraintTop_toTopOf="parent">
 
 				<FrameLayout
 					android:layout_width="0dp"
@@ -242,20 +230,7 @@
 					app:layout_constraintTop_toBottomOf="@id/button_go" />
 
 			</androidx.constraintlayout.widget.ConstraintLayout>
-
-			<com.airbnb.lottie.LottieAnimationView
-				android:id="@+id/confetti_animation"
-				startAnimation="@{model.isFinished}"
-				android:layout_width="0dp"
-				android:layout_height="@dimen/value_240dp"
-				android:layout_gravity="center"
-				android:visibility="gone"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintTop_toTopOf="parent"
-				app:lottie_loop="true"
-				app:lottie_rawRes="@raw/ic_confetti_v2" />
-
+            
 		</androidx.constraintlayout.widget.ConstraintLayout>
 
 	</androidx.coordinatorlayout.widget.CoordinatorLayout>

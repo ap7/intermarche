@@ -4,7 +4,6 @@ import android.animation.Animator
 import android.animation.Animator.AnimatorListener
 import android.animation.ValueAnimator
 import android.content.Context
-import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -26,7 +25,6 @@ import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartCons
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.QUESTIONNAIRE
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.CGU
-import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.RECAP
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -35,7 +33,6 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
 import kotlinx.android.synthetic.main.smartconso_preferences_score_recap_activity.*
-import timber.log.Timber
 import javax.inject.Inject
 
 class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_preferences_score_recap_activity, Type.ACCOUNT, false) {
@@ -88,8 +85,11 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
 
             }
         }
-        viewModel.questionnaireStateObservable.observe(this, Observer {
-            tagManager.tagScreenView(this, it.screenName)
+        viewModel.screenNameObservable.observe(this, Observer { screenName->
+            screenName?.let {
+                tagManager.tagScreenView(this, it)
+
+            }
         })
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)

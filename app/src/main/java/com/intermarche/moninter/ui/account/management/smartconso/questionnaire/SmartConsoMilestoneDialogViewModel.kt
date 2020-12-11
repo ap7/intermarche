@@ -29,7 +29,6 @@ class SmartConsoMilestoneDialogViewModel(val type: SmartConsoQuestionnaireMilest
     val nbQuestionsText = "${questionsAnswered}/$nbQuestions questions"
     val textCta = if (isFinished) R.string.milestone_finished_title_cta else R.string.milestone_continue
     val getHorizontalBiasThumb = (questionsAnswered.toFloat() / nbQuestions.toFloat())
-    val isBetaVisible = FeatureFlippingConfig.isSmartconsoQestionnaireBetaEnabled() && type != SmartConsoQuestionnaireMilestone.FINISHED
 
     fun percentQuestionsText(): String {
         val percent = (questionsAnswered.toFloat() / nbQuestions.toFloat() * 100f).roundToInt()

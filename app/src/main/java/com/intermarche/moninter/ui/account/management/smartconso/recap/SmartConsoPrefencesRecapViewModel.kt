@@ -66,20 +66,8 @@ class SmartConsoRecapViewModel(accountService: AccountService,
     val optinStatus: MutableLiveData<Boolean> = MutableLiveData()
     val isQuestionnaireCompleted: ObservableBoolean = ObservableBoolean(false)
     val questionnaireStateObservable: MutableLiveData<QUESTIONNAIRE_STATE> = MutableLiveData()
-
     val questionnaireState = ObservableField<QUESTIONNAIRE_STATE>()
 
-
-    init {
-        questionnaireState.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
-            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                questionnaireState.get()?.let {
-                    questionnaireStateObservable.value = it
-
-                }
-            }
-        })
-    }
 
     private var answeredQuestion by Delegates.observable<Int>(0) { _, _, newValue ->
         progressionText.set(androidResources.getString(R.string.smart_progession_text, newValue.toString(), max.get().toString()))
@@ -176,6 +164,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                             max.get() -> QUESTIONNAIRE_STATE.END_QUESTIONNAIRE
                             else -> QUESTIONNAIRE_STATE.CONTINUE_QUESTIONNAIRE
                         })
+                        questionnaireStateObservable.value = questionnaireState.get()
                         isQuestionnaireCompleted.set(it == max.get())
                         loadingAnswers.set(false)
                         answeredQuestion = it
@@ -210,6 +199,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                         answeredQuestion = 0
                         isQuestionnaireCompleted.set(false)
                         questionnaireState.set(QUESTIONNAIRE_STATE.START_QUESTIONNAIRE)
+                        questionnaireStateObservable.value = QUESTIONNAIRE_STATE.START_QUESTIONNAIRE
                         if (updateOptin) updateOptinSmartConso(false)
                         preferencesDeletedComplete.postValue(true)
                     }, {

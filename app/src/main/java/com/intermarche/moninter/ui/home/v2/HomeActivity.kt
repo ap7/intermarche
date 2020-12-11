@@ -37,6 +37,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.remoteconfig.FROM_GRAVITY_REMOTE
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -215,7 +216,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     }
 
                     override fun onShoppingCartQuantityClick(model: CellProductModel) {
-                        QuantityPickerDialog.show(this@HomeActivity, model.product, viewModel.shoppingCart[model.product.idProduit]?.quantityIncrementCount, offerId = null)
+                        QuantityPickerDialog.show(this@HomeActivity, model.product, viewModel.shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount, offerId = null)
 
                     }
 

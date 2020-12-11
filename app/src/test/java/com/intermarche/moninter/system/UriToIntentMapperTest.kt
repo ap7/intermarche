@@ -1,6 +1,5 @@
 package com.intermarche.moninter.system
 
-import android.app.Activity
 import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
@@ -26,6 +25,7 @@ import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.i_annotation.Feature
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -68,7 +68,7 @@ internal class UriToIntentMapperTest {
     @Mock private lateinit var shopRepository: ShopRepository
     @Mock private lateinit var prospectusRepository: ProspectusRepository
     @Mock private lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
-    @Mock private lateinit var activity: Activity
+    @Mock private lateinit var activity: BaseActivity
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var syncer: ShoppingCartSyncer
     @Mock private lateinit var productCateRepository: ProductCategoryRepository
@@ -111,12 +111,13 @@ internal class UriToIntentMapperTest {
         DidomiFeatureFlipping.adjustEnabled = false
         intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock())
     }
+
     @Test
-    fun should_dispatch_to_smart_conso_recap(){
+    fun should_dispatch_to_smart_conso_recap() {
         //given
         FeatureFlippingLocal.isTesting = true
         FeatureFlippingLocal.init(mockPreferences)
-        given(mockPreferences.getBoolean("smartconso_qestionnaire",false)).willAnswer { true }
+        given(mockPreferences.getBoolean("smartconso_qestionnaire", false)).willAnswer { true }
         given(userSession.isSignedIn()).willAnswer { true }
         //when
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(smartConsoRecapPathLink))
@@ -126,6 +127,7 @@ internal class UriToIntentMapperTest {
 
 
     }
+
     @Test
     fun shoudld_dispatch_to_HELP_CENTER() {
         //given

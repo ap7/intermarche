@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.AlternativeProductItemViewHolder
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -108,7 +109,7 @@ class AlternativeViewModel(
         val newItems: MutableList<AutobindedViewModel> = mutableListOf()
         newItems.addAll(alternativeProductsList.map {
             AlternativeProductItemViewHolder(
-                    it.toCellModel(shoppingCart[it.idProduit], Locale.getDefault(), resources),
+                    it.toCellModel(shoppingCart[it.getIdProduct()], Locale.getDefault(), resources),
                     resources = resources, listener = productListener, isUserConnected = isUserConnected)
         })
         if (showIncentiveBlock) {

@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -277,7 +278,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     }
 
     override fun showQuantityPicker(product: Product,offerId: String?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.idProduit, offerId = offerId), offerId = offerId)
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId)
     }
 
 
@@ -300,8 +301,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
      * ****************************************/
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         tagManager.sendOpenProductCriteo(product,null)
-        tagManager.sendProductClickECom(product = product, context = this, quantity = viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount
-                ?: 0)
+        tagManager.sendProductClickECom(product = product, context = this, quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount ?: 0)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
         val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP

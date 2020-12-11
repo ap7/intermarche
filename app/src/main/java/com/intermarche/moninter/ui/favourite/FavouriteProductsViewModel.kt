@@ -30,6 +30,7 @@ import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -332,7 +333,7 @@ class FavouriteProductsViewModel(
                     if (!product.isAvailable) {
                         true
                     } else {
-                        shoppingCart[product.idProduit]?.let { item ->
+                        shoppingCart[product.getIdProduct()]?.let { item ->
                             item.quantityIncrementCount + 1 <= minOf(product.maxQuantityIncrementCount, product.stock)
                         } ?: true
                     }

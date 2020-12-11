@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
@@ -19,6 +20,7 @@ import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as productData
@@ -68,7 +70,7 @@ class ProductFamiliesViewModelTest {
     fun should_get_shopping_cart_item() {
         // Given
         val product = productData.domain.product
-        given(shoppingCart[eq(product.idProduit)]).willReturn(Item(product, 2, true, true))
+        given(shoppingCart[eq(product.getIdProduct()), isNull()]).willReturn(Item(product, 2, true, true))
 
         // When
         val cartItem = viewModel.getShoppingCartItem("3571492480009", null)
@@ -82,10 +84,10 @@ class ProductFamiliesViewModelTest {
     fun should_get_shopping_cart_item_mkp() {
         // Given
         val product = productData.domain.product
-        given(shoppingCart[eq(product.idProduit), eq("091313"), eq("13")]).willReturn(Item(product, 2, true, true, offerId = "091313"))
+        given(shoppingCart[eq(product.getIdProduct()), eq("091313")]).willReturn(Item(product, 2, true, true, offerId = "091313"))
 
         // When
-        val cartItem = viewModel.getShoppingCartItem("3571492480009", "091313", "13")
+        val cartItem = viewModel.getShoppingCartItem("3571492480009", "091313")
 
         // Then
         assertThat(cartItem).isNotNull()

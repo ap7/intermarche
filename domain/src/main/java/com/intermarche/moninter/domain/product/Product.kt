@@ -5,6 +5,7 @@ import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.product.Product.LotType.PICNIC
 import com.intermarche.moninter.domain.product.details.BaseScoreInnitObject
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 
@@ -186,5 +187,12 @@ fun Product.getChosenOffer(offerId: String?) = marketPlace?.offers?.firstOrNull 
     it.offerId == offerId
 }
 
-const val ITM_SELLER_ID = "itm-id-01"
+fun Product.getIdProduct(offerId: String? = null): String =
+        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            offerId?.let {
+                getChosenOffer(it)?.itemId ?: ""
+            } ?: itemId ?: ""
+        } else idProduit
+
+const val ITM_SELLER_ID = "ITM"
 const val ITM_SELLER_NAME = "Intermarche"

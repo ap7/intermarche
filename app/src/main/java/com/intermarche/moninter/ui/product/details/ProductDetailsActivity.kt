@@ -28,6 +28,7 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_L
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -464,7 +465,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     }
 
     override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        QuantityPickerDialog.show(this, model.product, viewModel.shoppingCart[model.product.idProduit]?.quantityIncrementCount, offerId = null)
+        QuantityPickerDialog.show(this, model.product, viewModel.shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount, offerId = null)
     }
 
     override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {

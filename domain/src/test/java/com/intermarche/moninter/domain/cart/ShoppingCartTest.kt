@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -31,6 +32,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -73,7 +75,7 @@ class ShoppingCartTest {
         localShoppingCart.delete(product, true, null, null)
 
         //Then
-        verify(cartRepository).delete(eq(product.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
+        verify(cartRepository).delete(eq(product.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.isNull())
         verify(syncer).notifyChange()
     }
 
@@ -94,15 +96,15 @@ class ShoppingCartTest {
         verify(cartRepository).delete(productId = eq(product1.idProduit), offerId = ArgumentMatchers.isNull(), onSuccess = ArgumentMatchers.argThat {
             it?.invoke()
             true
-        }, sellerId = ArgumentMatchers.isNull())
+        })
         verify(cartRepository).delete(eq(product2.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.argThat {
             it?.invoke()
             true
-        }, sellerId = ArgumentMatchers.isNull())
+        })
         verify(cartRepository).delete(eq(product2.idProduit), eq("09193"), ArgumentMatchers.argThat {
             it?.invoke()
             true
-        }, sellerId = ArgumentMatchers.isNull())
+        })
         verify(syncer, once()).notifyChange()
     }
 
@@ -111,13 +113,13 @@ class ShoppingCartTest {
         //Given
         val product1 = defaultProduct
         val product2 = defaultProduct.copy(idProduit = "product2")
-        given(cartRepository[eq(product1.idProduit)]).willReturn(Item(
+        given(cartRepository[eq(product1.getIdProduct()), isNull()]).willReturn(Item(
                 product = product1,
                 quantityIncrementCount = 3,
                 acceptsSubstitution = true,
                 isSynced = false
         ))
-        given(cartRepository[eq(product2.idProduit)]).willReturn(Item(
+        given(cartRepository[eq(product2.getIdProduct()), isNull()]).willReturn(Item(
                 product = product2,
                 quantityIncrementCount = 3,
                 acceptsSubstitution = true,
@@ -187,7 +189,7 @@ class ShoppingCartTest {
         //Given
         val ean13 = "idProduit"
         val expectedItem = defaultProduct.toItem()
-        given(cartRepository[eq(ean13)]).willReturn(expectedItem)
+        given(cartRepository[eq(ean13), isNull()]).willReturn(expectedItem)
 
         //When
         val item = localShoppingCart[ean13]

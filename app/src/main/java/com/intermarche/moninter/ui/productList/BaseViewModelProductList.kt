@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.removeFilter
@@ -163,7 +164,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
         queryParams.accept(currentQueryParams)
     }
     fun replaceProduct(newProduct: Product, oldProduct: Product, newQuantity: Int, observer: (() -> Unit)?) {
-        val oldProductQuantity = shoppingCart[oldProduct.idProduit]?.quantityIncrementCount ?: 0
+        val oldProductQuantity = shoppingCart[oldProduct.getIdProduct()]?.quantityIncrementCount ?: 0
         shoppingCart.addProductIntoCart(newProduct, newQuantity, false, offerId = newProduct.marketPlace?.offerId, action = {
             shoppingCart.addProductIntoCart(oldProduct, -oldProductQuantity, false, observer, offerId = newProduct.marketPlace?.offerId)
         })

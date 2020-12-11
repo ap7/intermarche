@@ -48,6 +48,8 @@ import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.getBenefitList
+import com.intermarche.moninter.domain.product.getChosenOffer
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -347,9 +349,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     fun openQuantityPicker() = listener?.onOpenQuantityPicker(
             product = product,
             quantityIncrementCount = product.marketPlace?.let {
-                shoppingCart[product.idProduit, currentOfferId ?: ""]?.quantityIncrementCount ?: 0
+                shoppingCart[product.getIdProduct(currentOfferId), currentOfferId ?: ""]?.quantityIncrementCount ?: 0
             } ?: kotlin.run {
-                shoppingCart[product.idProduit]?.quantityIncrementCount ?: 0
+                shoppingCart[product.getIdProduct()]?.quantityIncrementCount ?: 0
             }, offerId = currentOfferId
     )
 
@@ -513,7 +515,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     private fun onFinishedFlashSaleCountDown() {
         countDownTimerFlashSale = null
-        removeFlashSaleFromShoppingCart(productId = product.idProduit)
+        removeFlashSaleFromShoppingCart(productId = product.getIdProduct())
         loadDetails()
     }
 
@@ -739,7 +741,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         similarOffers.add(similarOfferToAdd)
         currentOfferId = similarOffer.offerId
         currentOfferId?.let {
-            updateQuantity(shoppingCart[product.idProduit, it])
+            updateQuantity(shoppingCart[product.getIdProduct(currentOfferId), it])
         }
         updateSimilarOfferViewModels()
         listener?.onSimilarOfferUpdated(currentOfferId)

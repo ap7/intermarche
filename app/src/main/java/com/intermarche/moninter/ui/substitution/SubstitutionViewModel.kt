@@ -26,6 +26,7 @@ import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -90,7 +91,7 @@ class SubstitutionViewModel(
         clearContent()
         isSubstituteAll.set(pair.first.isSubstituteAll)
         substitutableItems = pair.first.substitutables
-        substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.idProduit] = it.acceptsSubstitution }
+        substitutableItems.substitutables.forEach { updatedSubstitutions[it.product.getIdProduct()] = it.acceptsSubstitution }
 
         productsViewModel.addAll(computeItemList(shoppingCart.getItems().filter { it.product.isAvailable }, pair.second))
     }
@@ -145,11 +146,10 @@ class SubstitutionViewModel(
             gaEventListener?.sendGaEvent()
         }
         substitutableItems.forEach {
-            if (updatedSubstitutions[it.product.idProduit] == null) {
-                updatedSubstitutions[it.product.idProduit] = acceptsSubstitution
-
+            if (updatedSubstitutions[it.product.getIdProduct()] == null) {
+                updatedSubstitutions[it.product.getIdProduct()] = acceptsSubstitution
             } else {
-                updatedSubstitutions[it.product.idProduit] = acceptsSubstitution
+                updatedSubstitutions[it.product.getIdProduct()] = acceptsSubstitution
             }
         }
         isSubstituteAllLiveSubject.onNext(acceptsSubstitution)
@@ -158,7 +158,7 @@ class SubstitutionViewModel(
     }
 
     private fun onCartItemClick(item: Item, acceptsSubstitution: Boolean) {
-        updatedSubstitutions[item.product.idProduit] = acceptsSubstitution
+        updatedSubstitutions[item.product.getIdProduct()] = acceptsSubstitution
         isSubstituteAll.set(updatedSubstitutions.all { it.value })
         productsViewModel.filterIsInstance<SubstitutionHeaderViewModel>().firstOrNull()?.updateTitle(updatedSubstitutions.values.count { it })
     }

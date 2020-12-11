@@ -8,6 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
@@ -203,7 +204,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     }
 
     override fun showQuantityPicker(product: Product, offerId: String?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.idProduit, offerId = offerId), offerId = offerId)
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId)
     }
 
     /* ***************** */
@@ -226,7 +227,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
-        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.idProduit, product.marketPlace?.offerId, product.marketPlace?.seller?.id)?.quantityIncrementCount
+        tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.getIdProduct(product.marketPlace?.offerId), product.marketPlace?.offerId)?.quantityIncrementCount
                 ?: 0)
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY, universeName = universe.name, shelfName = shelf.name, familyName = viewManager.getCurrentFamilyName()), activityOptions.toBundle())
     }

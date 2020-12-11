@@ -19,6 +19,7 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as productData
@@ -65,7 +66,7 @@ class ShopViewModelTest {
         // Given
         val product = productData.domain.product
         val shoppingCartItem = Item(product, 1, false, true)
-        given(shoppingCart[eq("3571492480009")]).willReturn(shoppingCartItem)
+        given(shoppingCart[eq("3571492480009"), isNull()]).willReturn(shoppingCartItem)
 
         // When
         val cartItem = viewModel.getShoppingCartItem("3571492480009")

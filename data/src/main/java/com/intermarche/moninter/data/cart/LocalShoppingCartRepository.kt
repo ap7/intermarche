@@ -32,6 +32,7 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.getChosenOffer
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -68,7 +69,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     private val cartMkp: MutableMap<String, Item> = ConcurrentHashMap()
 
     //New cart V2
-    //<SellerId, Map<identifiantProduit, produit>>
+    //<SellerId, Map<itemId, produit>>
     private val cartV2: MutableMap<String, MutableMap<String, Item>> = ConcurrentHashMap()
 
     private val onChange = PublishSubject.create<Optional<SynchronizedItems>>()
@@ -255,37 +256,41 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                         if (product.marketPlace != null) {
                                             product.marketPlace?.offers?.firstOrNull()?.let {
                                                 product.marketPlace?.seller?.id?.let { sellerId ->
-                                                    cartV2.putElement(sellerId, "${product.idProduit}.${it.offerId}", Item(product = productConverter.fromJson(event.productJson),
-                                                                                                                           quantityIncrementCount = it.quantity,
-                                                                                                                           offerId = it.offerId,
-                                                                                                                           acceptsSubstitution = false,
-                                                                                                                           isSynced = true,
-                                                                                                                           price = it.amount ?: it.price * it.quantity,
-                                                                                                                           comment = "",
-                                                                                                                           seller = CartSeller(sellerId, product.marketPlace?.seller?.name)))
+                                                    it.itemId?.let { itemId ->
+                                                        cartV2.putElement(sellerId, itemId, Item(product = productConverter.fromJson(event.productJson),
+                                                                                                 quantityIncrementCount = it.quantity,
+                                                                                                 offerId = it.offerId,
+                                                                                                 acceptsSubstitution = false,
+                                                                                                 isSynced = true,
+                                                                                                 price = it.amount
+                                                                                                         ?: it.price * it.quantity,
+                                                                                                 comment = "",
+                                                                                                 seller = CartSeller(sellerId, product.marketPlace?.seller?.name)))
+                                                    }
                                                 }
                                             }
                                         } else {
-                                            cartV2.putElement(ITM_SELLER_ID, event.productId, event.amount?.let { serverPrice ->
-                                                Item(product = product,
-                                                     quantityIncrementCount = event.quantityDiff,
-                                                     acceptsSubstitution = event.acceptsSubstitution,
-                                                     price = serverPrice,
-                                                     isSynced = true,
-                                                     comment = event.comment ?: "")
+                                            event.itemId?.let { itemId ->
+                                                cartV2.putElement(ITM_SELLER_ID, itemId, event.amount?.let { serverPrice ->
+                                                    Item(product = product,
+                                                         quantityIncrementCount = event.quantityDiff,
+                                                         acceptsSubstitution = event.acceptsSubstitution,
+                                                         price = serverPrice,
+                                                         isSynced = true,
+                                                         comment = event.comment ?: "")
+                                                }
+                                                        ?: Item(product = product,
+                                                                quantityIncrementCount = event.quantityDiff,
+                                                                acceptsSubstitution = event.acceptsSubstitution,
+                                                                isSynced = true,
+                                                                comment = event.comment ?: ""))
                                             }
-                                                    ?: Item(product = product,
-                                                            quantityIncrementCount = event.quantityDiff,
-                                                            acceptsSubstitution = event.acceptsSubstitution,
-                                                            isSynced = true,
-                                                            comment = event.comment ?: ""))
-
                                         }
                                         snapshotItems.add(event.toItem(product.marketPlace?.offers))
                                     }
                                     QUANTITY -> {
                                         if (event.catalog == PDV) {
-                                            val existing = cartV2[ITM_SELLER_ID]?.get(event.productId)
+                                            val existing = cartV2[ITM_SELLER_ID]?.get(event.itemId)
                                             val currentQuantity = existing?.quantityIncrementCount
                                                     ?: 0
 
@@ -299,38 +304,46 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                isSynced = false,
                                                                comment = event.comment ?: "")
 
-                                            cartV2.putElement(ITM_SELLER_ID, event.productId, newItem)
+                                            event.itemId?.let { itemId ->
+                                                cartV2.putElement(ITM_SELLER_ID, itemId, newItem)
+                                            }
                                         } else {
-                                            val existing = cartV2[event.sellerId]?.get("${event.productId}.${event.offerId}")
+                                            val existing = cartV2[event.sellerId]?.get(event.itemId)
                                             val product = existing?.product
                                                     ?: productConverter.fromJson(event.productJson)
                                             val currentQuantity = existing?.quantityIncrementCount
                                                     ?: 0
                                             event.sellerId?.let {
                                                 val chosenOffer = product.getChosenOffer(event.offerId)
-                                                cartV2.putElement(it, "${event.productId}.${event.offerId}", Item(
-                                                        product = product,
-                                                        offerId = event.offerId,
-                                                        quantityIncrementCount = event.quantityDiff + currentQuantity,
-                                                        acceptsSubstitution = false,
-                                                        comment = "",
-                                                        price = chosenOffer?.price ?: 0.0,
-                                                        isSynced = false,
-                                                        seller = CartSeller(it, chosenOffer?.seller?.name)
-                                                ))
+                                                chosenOffer?.itemId?.let { itemId ->
+                                                    cartV2.putElement(it, itemId, Item(
+                                                            product = product,
+                                                            offerId = event.offerId,
+                                                            quantityIncrementCount = event.quantityDiff + currentQuantity,
+                                                            acceptsSubstitution = false,
+                                                            comment = "",
+                                                            price = chosenOffer.price,
+                                                            isSynced = false,
+                                                            seller = CartSeller(it, chosenOffer.seller?.name)
+                                                    ))
+                                                }
                                             }
                                         }
                                     }
                                     SUBSTITUTION -> {
-                                        cartV2[ITM_SELLER_ID]?.get(event.productId)?.let { existing ->
-                                            cartV2.putElement(ITM_SELLER_ID, event.productId, existing.copy(acceptsSubstitution = event.acceptsSubstitution, isSynced = false, comment = event.comment
-                                                    ?: ""))
+                                        cartV2[ITM_SELLER_ID]?.get(event.itemId)?.let { existing ->
+                                            event.itemId?.let { itemId ->
+                                                cartV2.putElement(ITM_SELLER_ID, itemId, existing.copy(acceptsSubstitution = event.acceptsSubstitution, isSynced = false, comment = event.comment
+                                                        ?: ""))
+                                            }
                                         }
                                     }
                                     COMMENT -> {
-                                        cartV2[ITM_SELLER_ID]?.get(event.productId)?.let {
-                                            cartV2.putElement(ITM_SELLER_ID, event.productId, it.copy(comment = event.comment
-                                                    ?: "", isSynced = false, acceptsSubstitution = event.acceptsSubstitution))
+                                        cartV2[ITM_SELLER_ID]?.get(event.itemId)?.let {
+                                            event.itemId?.let { itemId ->
+                                                cartV2.putElement(ITM_SELLER_ID, itemId, it.copy(comment = event.comment
+                                                        ?: "", isSynced = false, acceptsSubstitution = event.acceptsSubstitution))
+                                            }
                                         }
                                     }
                                     CLEAR -> {
@@ -358,13 +371,18 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                 it.carts?.map { syncedCart ->
                                     if (syncedCart.cartType == SynchronizedItems.CartType.PDV) {
                                         syncedCart.items.map {
-                                            cartV2.putElement(ITM_SELLER_ID, it.product.idProduit, it)
+                                            it.product.itemId?.let { itemId ->
+                                                cartV2.putElement(ITM_SELLER_ID, itemId, it)
+                                            }
                                         }
                                     } else {
                                         syncedCart.items.map { item ->
                                             item.product.marketPlace?.seller?.id?.let { sellerId ->
                                                 item.product.marketPlace?.offerId?.let { offerId ->
-                                                    cartV2.putElement(sellerId, "${item.product.idProduit}.${offerId}", item.copy(offerId = offerId))
+                                                    val chosenOffer = item.product.getChosenOffer(offerId)
+                                                    chosenOffer?.itemId?.let { itemId ->
+                                                        cartV2.putElement(sellerId, itemId, item.copy(offerId = offerId))
+                                                    }
                                                 }
                                             }
                                         }
@@ -377,7 +395,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     }
 
     override fun updateSubstitution(product: Product, substitutable: Boolean, onSuccess: (() -> Unit)?): Item {
-        val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[ITM_SELLER_ID]?.get(product.idProduit) else cart[product.idProduit]
+        val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[ITM_SELLER_ID]?.get(product.itemId) else cart[product.idProduit]
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
         val currentSubstitution = currentItem?.acceptsSubstitution ?: true
         val currentComment = currentItem?.comment ?: ""
@@ -404,7 +422,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                            })
         Item(product, currentCartItemQuantity, substitutable, false, comment = currentComment).let {
             if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-                cartV2.putElement(ITM_SELLER_ID, it.product.idProduit, it)
+                it.product.itemId?.let { itemId ->
+                    cartV2.putElement(ITM_SELLER_ID, itemId, it)
+                }
             } else {
                 cart[product.idProduit] = it
             }
@@ -413,7 +433,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     }
 
     override fun addProductToCart(product: Product, units: Int, onSuccess: (() -> Unit)?): Item {
-        val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[ITM_SELLER_ID]?.get(product.idProduit) else cart[product.idProduit]
+        val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[ITM_SELLER_ID]?.get(product.itemId) else cart[product.idProduit]
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
         val currentSubstitution = currentItem?.acceptsSubstitution ?: true
         val currentComment = currentItem?.comment ?: ""
@@ -444,7 +464,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
         Item(product, units + currentCartItemQuantity, currentSubstitution, false, comment = currentComment).let {
             if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-                cartV2.putElement(ITM_SELLER_ID, it.product.idProduit, it)
+                it.product.itemId?.let { itemId ->
+                    cartV2.putElement(ITM_SELLER_ID, itemId, it)
+                }
             } else {
                 cart[product.idProduit] = it
             }
@@ -454,7 +476,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     override fun addMkpProductToCart(product: Product, offerId: String, quantityDiff: Int, onSuccess: (() -> Unit)?, isUserConnected: Boolean): Item {
         val chosenOffer = product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }
-        val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[chosenOffer?.seller?.id]?.get("${product.idProduit}.$offerId") else cartMkp["${product.idProduit}.$offerId"]
+        val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[chosenOffer?.seller?.id]?.get(chosenOffer?.itemId) else cartMkp["${product.idProduit}.$offerId"]
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
 
         val toComplete = mutableListOf<Completable>()
@@ -516,7 +538,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         Item(product, quantityDiff + currentCartItemQuantity, false, false, comment = "", offerId = offerId, price = price).let {
             if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                 chosenOffer?.seller?.id?.let { sellerId ->
-                    cartV2.putElement(sellerId, "${product.idProduit}.$offerId", it.copy(seller = CartSeller(sellerId, chosenOffer.seller?.name)))
+                    chosenOffer.itemId?.let { itemId ->
+                        cartV2.putElement(sellerId, itemId, it.copy(seller = CartSeller(sellerId, chosenOffer.seller?.name)))
+                    }
                 }
             } else {
                 cart[product.idProduit] = it
@@ -530,8 +554,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         return Flowable.fromIterable(
                 products
         ).flatMapCompletable {
-
-            val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[ITM_SELLER_ID]?.get(it.idProduit) else cart[it.idProduit]
+            val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[ITM_SELLER_ID]?.get(it.itemId) else cart[it.idProduit]
             val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
             dao.insert(quantityEvent(productId = it.idProduit,
                                      privateData = it.privateData ?: "",
@@ -551,7 +574,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     override fun addOrUpdateComment(product: Product, comment: String): Item {
         val toComplete = mutableListOf<Completable>()
-        val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[ITM_SELLER_ID]?.get(product.idProduit) else cart[product.idProduit]
+        val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[ITM_SELLER_ID]?.get(product.itemId) else cart[product.idProduit]
         val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
         val currentSubstitution = currentItem?.acceptsSubstitution ?: true
 
@@ -573,7 +596,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 })
         Item(product, currentCartItemQuantity, currentSubstitution, false, comment = comment).let {
             if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-                cartV2.putElement(ITM_SELLER_ID, it.product.idProduit, it)
+                it.product.itemId?.let { itemId ->
+                    cartV2.putElement(ITM_SELLER_ID, itemId, it)
+                }
             } else {
                 cart[product.idProduit] = it
             }
@@ -581,23 +606,15 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }
     }
 
-
-    override operator fun get(ean13: String): Item? {
+    override fun get(idProduct: String, offerId: String?): Item? {
         val item = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            cartV2[ITM_SELLER_ID]?.get(ean13)
+            getItemWithCartTypeV2(ALL).firstOrNull { it.product.getIdProduct(offerId) == idProduct }
         } else {
-            cart[ean13]
-        }
-        return item?.let {
-            if (it.quantityIncrementCount != 0) it else null
-        }
-    }
-
-    override fun get(idProduct: String, offerId: String, sellerId: String?): Item? {
-        val item = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            cartV2[sellerId]?.get("$idProduct.$offerId")
-        } else {
-            cartMkp["$idProduct.$offerId"]
+            if (offerId == null) {
+                cart[idProduct]
+            } else {
+                cartMkp["$idProduct.$offerId"]
+            }
         }
         return item?.let {
             if (it.quantityIncrementCount != 0) it else null
@@ -641,16 +658,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         return itemsMap
     }
 
-    override fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)?, sellerId: String?) {
+    override fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)?) {
         if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            offerId?.let {
-                sellerId?.let { seller ->
-                    cartV2[seller]?.get("$productId.$offerId")?.let {
-                        addMkpProductToCart(it.product, quantityDiff = -it.quantityIncrementCount, offerId = offerId, onSuccess = onSuccess, isUserConnected = isUserConnectedInit)
-                    }
-                }
-            } ?: cartV2[ITM_SELLER_ID]?.get(productId)?.let {
-                addProductToCart(it.product, -it.quantityIncrementCount, onSuccess)
+            val currentItem = getItemWithCartTypeV2(ALL).firstOrNull { it.product.getIdProduct(offerId) == productId }
+            currentItem?.let { item ->
+                offerId?.let {
+                    addMkpProductToCart(item.product, quantityDiff = -item.quantityIncrementCount, offerId = offerId, onSuccess = onSuccess, isUserConnected = isUserConnectedInit)
+                } ?: addProductToCart(item.product, -item.quantityIncrementCount, onSuccess)
             }
         } else {
             if (offerId != null) {

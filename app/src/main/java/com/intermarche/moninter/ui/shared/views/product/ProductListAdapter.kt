@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
@@ -122,7 +123,7 @@ class ProductListAdapter(private val context: Context,
                                                                       onFinished = {
                                                                           models.removeAt(getItemPosition(position))
                                                                           notifyDataSetChanged()
-                                                                          itemCallBacks?.onFlashSaleFinished(model.product.idProduit)
+                                                                          itemCallBacks?.onFlashSaleFinished(model.product.getIdProduct())
 
                                                                       },
                                                                       flashSale = it,

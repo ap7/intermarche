@@ -38,6 +38,7 @@ class Data {
 
         val product = ProductJson(ean13 = "3571492480009",
                                   productId = "3571492480009",
+                                  itemId = "1516",
                                   weightVolume = 130,
                                   brand = "labeyrie",
                                   label = "Saumon fumé BIO",
@@ -86,6 +87,7 @@ class Data {
 
 
         val puProduct = Product(idProduit = "3571492480009",
+                                itemId = "1516",
                                 brand = "labeyrie",
                                 label = "Saumon fumé BIO",
                                 conditioning = "La barquette de 4 tranches ",

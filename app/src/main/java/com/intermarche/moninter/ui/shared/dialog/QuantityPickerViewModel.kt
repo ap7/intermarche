@@ -45,7 +45,8 @@ open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, val user
         val numberOfProductsToBeAdded = products.filter { !it.isMarketPlace && !cartProductsIds.contains(it.idProduit) }.size
         return (numberOfProductsToBeAdded + shoppingCartProductsCount) > MAXIMUM_ITM_PRODUCTS_COUNT
     }
-    fun getShoppingCartItem(ean13: String, offerId: String?=null, sellerId: String? = null): Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId, sellerId]
+
+    fun getShoppingCartItem(ean13: String, offerId: String? = null): Item? = if (offerId == null) shoppingCart[ean13] else shoppingCart[ean13, offerId]
 
     private fun addLotProductIntoCart(product: Product, newQuantity: Int, oldQuantity: Int, withSync: Boolean, observer: CompletableObserver?, offerId: String?) {
         val productInCartIndex = shoppingCart.lotListProducts?.indexOfFirst {
@@ -54,11 +55,15 @@ open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, val user
         productInCartIndex?.let {
             val isProductInCart = it != -1
             if (isProductInCart) {
-                return@let shoppingCart.lotListProducts?.set(it, LotProductItem(newQuantity, product.idProduit, product.typeLot ?: PICNIC))
+                return@let shoppingCart.lotListProducts?.set(it, LotProductItem(newQuantity, product.idProduit, product.typeLot
+                        ?: PICNIC))
             } else {
-                return@let shoppingCart.lotListProducts?.add(LotProductItem(newQuantity, product.idProduit, product.typeLot ?: PICNIC))
+                return@let shoppingCart.lotListProducts?.add(LotProductItem(newQuantity, product.idProduit, product.typeLot
+                        ?: PICNIC))
             }
-        } ?: shoppingCart.lotListProducts?.add(LotProductItem(newQuantity, product.idProduit, product.typeLot ?: PICNIC))
+        }
+                ?: shoppingCart.lotListProducts?.add(LotProductItem(newQuantity, product.idProduit, product.typeLot
+                        ?: PICNIC))
         product.productsLotList?.map { lotProduct ->
             lotProduct.lotItemQuantity?.let {
                 addProductIntoCart(lotProduct, newQuantity * it, oldQuantity * it, withSync, observer, offerId)

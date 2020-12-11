@@ -14,7 +14,7 @@ class SynchronizeCartResponseJson {
             @SerializedName("amount") val amount: Double,
             @SerializedName("animations") val animations: List<ShopAnimationJson>?,
             @SerializedName("valuation") val valorization: ValorizationJson?,
-            @SerializedName("numberItems") val numberItems: Int,
+            @SerializedName("itemsNumber") val numberItems: Int,
             @SerializedName("metaData") val metaData: MetaDataJson? = null,
             @SerializedName("carts") val carts: List<CartJson>?) {
 
@@ -27,7 +27,7 @@ class SynchronizeCartResponseJson {
                 @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean,
                 @SerializedName("catalog") val cartType: CartType,
                 @SerializedName("amount") val amount: Double,
-                @SerializedName("numberItems") val numberItems: Int,
+                @SerializedName("itemsNumber") val numberItems: Int,
                 @SerializedName("seller") val seller: CartSellerJson,
                 @SerializedName("metaData") val metaData: MetaDataJson? = null
         )

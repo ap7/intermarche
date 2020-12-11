@@ -19,6 +19,7 @@ import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
@@ -522,7 +523,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         product.marketPlace?.let {
             val offerId = it.offerId
             if (offerId != null) {
-                QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.idProduit, offerId = offerId)?.quantityIncrementCount, offerId = it.offerId)
+                QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.getIdProduct(), offerId = offerId)?.quantityIncrementCount, offerId = it.offerId)
             }
         } ?: kotlin.run {
             QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.idProduit), offerId = null)
@@ -594,7 +595,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
-        val quantity = viewModel.getShoppingCartItem(product.idProduit)?.quantityIncrementCount ?: 0
+        val quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount ?: 0
         tagManager.sendProductClickECom(this, product, quantity)
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_SEARCH), activityOptions.toBundle())
     }

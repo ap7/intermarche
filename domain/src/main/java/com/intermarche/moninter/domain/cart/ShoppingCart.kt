@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -117,7 +118,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             return allItems.sumByDouble { it.price }
         }
 
-    fun getCartPrice(sellerId: String) : Double {
+    fun getCartPrice(sellerId: String): Double {
 
         val allItems = filterItems(includeNoStock = false, cartType = ALL).filter { it.seller?.id == sellerId }
         val snapshot = shoppingCartRepository.snapshot
@@ -305,7 +306,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     fun delete(product: Product, withSync: Boolean = true, offerId: String?, onSuccess: (() -> Unit)? = null) {
-        shoppingCartRepository.delete(product.idProduit, offerId, onSuccess, product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.seller?.id)
+        shoppingCartRepository.delete(product.getIdProduct(offerId), offerId, onSuccess)
         if (withSync)
             syncCart()
 
@@ -390,7 +391,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             val sellerId = if (cart.cartType == PDV) {
                 ITM_SELLER_ID
             } else cart.seller?.id
-            sellerId?.let { id->
+            sellerId?.let { id ->
                 valorization?.let {
                     cartsValorizations[id] = PreOrderStatus(valorization.totalLoyaltyCardBenefit, valorization.totalDiscount, cart.animations, valorization.collectors
                             ?: emptyList())
@@ -427,13 +428,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                         Single.error<DeliveryMethods>(EmptyShoppingCartException())
                     } else {
                         syncer.retryStep1withBlockingCall()
-
                     }
                 }
     }
 
-    operator fun get(ean13: String): Item? = shoppingCartRepository[ean13]
-    operator fun get(idProduct: String, offerId: String, sellerId: String? = null): Item? = shoppingCartRepository[idProduct, offerId, sellerId]
+    operator fun get(idProduct: String, offerId: String? = null): Item? = shoppingCartRepository[idProduct, offerId]
 
     override fun iterator(): Iterator<Item> = getItems(ITM).iterator()
 

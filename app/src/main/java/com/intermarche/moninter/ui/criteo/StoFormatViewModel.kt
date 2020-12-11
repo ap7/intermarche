@@ -14,6 +14,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.Store
@@ -87,7 +88,7 @@ abstract class StoFormatViewModel(
                                 .map {
                                     CriteoProductFetched.addList(it)
                                     val productButton = it.firstOrNull { product -> product.isAvailable }
-                                    StoButtonContentModel(itemShoppingCart = if (productButton != null) shoppingCart[productButton.idProduit] else null, product = productButton, stoButtonContent = button.first)
+                                    StoButtonContentModel(itemShoppingCart = if (productButton != null) shoppingCart[productButton.getIdProduct()] else null, product = productButton, stoButtonContent = button.first)
 
                                 }.subscribeOn(Schedulers.io())
                     } ?: Single.error(Throwable("No store"))

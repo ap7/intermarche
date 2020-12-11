@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -94,13 +95,11 @@ class LocalShoppingCartRepositoryV2Test {
 
     @Test
     fun should_add_product_in_memory_and_add_event_when_add_product_and_empty_cart() {
-        // Given
-
         // When
         repository.addProductToCart(defaultProduct, 1) {}
 
         // Then
-        assertThat(repository[defaultProduct.idProduit]!!.product).isEqualTo(defaultProduct)
+        assertThat(repository[defaultProduct.getIdProduct()]!!.product).isEqualTo(defaultProduct)
         verify(dao).insert(argThat {
             it.productId == defaultProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY
                     && it.itemId == defaultProduct.itemId && it.itemParentId == defaultProduct.itemParentId
@@ -129,14 +128,14 @@ class LocalShoppingCartRepositoryV2Test {
         repository.addProductToCart(defaultProduct, 2, {})
 
         // Then
-        assertThat(repository[defaultProduct.idProduit]!!.product).isEqualTo(defaultProduct)
-        assertThat(repository[defaultProduct.idProduit]!!.quantityIncrementCount).isEqualTo(3)
+        assertThat(repository[defaultProduct.getIdProduct()]!!.product).isEqualTo(defaultProduct)
+        assertThat(repository[defaultProduct.getIdProduct()]!!.quantityIncrementCount).isEqualTo(3)
         inOrder(dao) {
             verify(dao).insert(argThat {
-                it.productId == defaultProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID
+                it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID
             })
             verify(dao).insert(argThat {
-                it.productId == defaultProduct.idProduit && it.quantityDiff == 2 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID
+                it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 2 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID
             })
         }
     }
@@ -144,12 +143,12 @@ class LocalShoppingCartRepositoryV2Test {
     @Test
     fun should_fetch_DAO_into_memory_when_first_get() {
         // Given
-        val event = quantityEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 2, System.currentTimeMillis(), catalog = PDV, sellerId = ITM_SELLER_ID)
+        val event = quantityEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 2, System.currentTimeMillis(), catalog = PDV, sellerId = ITM_SELLER_ID, itemId = defaultProduct.itemId)
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event)))
         given(converter.fromJson(eq(event.productJson))).willReturn(defaultProduct)
 
         // When
-        val item = repository[defaultProduct.idProduit]
+        val item = repository[defaultProduct.getIdProduct()]
 
         // Then
         Truth.assertThat(item).isNotNull()
@@ -160,12 +159,12 @@ class LocalShoppingCartRepositoryV2Test {
     @Test
     fun should_have_empty_item_when_dao_event_remove_it() {
         // Given
-        val event1 = quantityEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 2, System.currentTimeMillis())
-        val event2 = quantityEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", -2, System.currentTimeMillis())
+        val event1 = quantityEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 2, System.currentTimeMillis(), itemId = defaultProduct.itemId)
+        val event2 = quantityEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", -2, System.currentTimeMillis(), itemId = defaultProduct.itemId)
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2)))
 
         // When
-        val item = repository[defaultProduct.idProduit]
+        val item = repository[defaultProduct.getIdProduct()]
 
         // Then
         Truth.assertThat(item).isNull()
@@ -175,39 +174,39 @@ class LocalShoppingCartRepositoryV2Test {
     fun should_have_list_of_all_items_when_get_all() {
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product1"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product2"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 2, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), -2, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product1"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product2"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 2, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), -2, {})
 
         // When
         val items = repository.getAll(ITM)
 
         // Then
         Truth.assertThat(items).hasSize(2)
-        Truth.assertThat(items).withPredicates().contains { it is Item && it.product.idProduit == "product1" }
-        Truth.assertThat(items).withPredicates().contains { it is Item && it.product.idProduit == "product2" }
-        Truth.assertThat(items).withPredicates().doesNotContain { it is Item && it.product.idProduit == "product3" }
+        Truth.assertThat(items).withPredicates().contains { it is Item && it.product.itemId == "product1" }
+        Truth.assertThat(items).withPredicates().contains { it is Item && it.product.itemId == "product2" }
+        Truth.assertThat(items).withPredicates().doesNotContain { it is Item && it.product.itemId == "product3" }
     }
 
     @Test
     fun should_create_dao_event_and_remove_quantity_when_delete_product() {
         //Given
         val currentQuantity = 3
-        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", currentQuantity, true, 12.7, System.currentTimeMillis())
-        val event2 = quantityEvent("product2", "--private--data--", "________productGSON2______", 1, System.currentTimeMillis())
+        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", currentQuantity, true, 12.7, System.currentTimeMillis(), itemId = defaultProduct.itemId)
+        val event2 = quantityEvent("product2", "--private--data--", "________productGSON2______", 1, System.currentTimeMillis(), itemId = "product2")
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2)))
         given(converter.fromJson(eq(event1.productJson))).willReturn(defaultProduct)
         //When
-        repository.delete(defaultProduct.idProduit, null)
+        repository.delete(defaultProduct.getIdProduct(), null)
 
         //Then
         verify(dao).insert(argThat {
             it.type == QUANTITY
-                    && it.productId == defaultProduct.idProduit
+                    && it.itemId == defaultProduct.itemId
                     && it.quantityDiff == -currentQuantity
         })
-        Truth.assertThat(repository[defaultProduct.idProduit]).isNull()
+        Truth.assertThat(repository[defaultProduct.getIdProduct()]).isNull()
     }
 
 
@@ -215,8 +214,8 @@ class LocalShoppingCartRepositoryV2Test {
     fun should_get_snapshots_and_events_when_get_elements_for_sync() {
         // Given
         val lastSyncDate = now()
-        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
-        val event2 = quantityEvent("product2", "--private--data--", "________productGSON2______", 1, System.currentTimeMillis())
+        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis(), itemId = defaultProduct.itemId)
+        val event2 = quantityEvent("product2", "--private--data--", "________productGSON2______", 1, System.currentTimeMillis(), itemId = "product2")
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2)))
         given(dao.lastSnapshotDate).willReturn(lastSyncDate)
         given(dao.snapshotPrice).willReturn(1.0)
@@ -229,11 +228,11 @@ class LocalShoppingCartRepositoryV2Test {
         test.assertValueCount(1)
                 .check(0) { (snapshot, events) ->
                     Truth.assertThat(snapshot!!.syncedItems).hasSize(1)
-                    Truth.assertThat(snapshot.syncedItems).withPredicates().contains { (it as SnapshotItem).productId == defaultProduct.idProduit }
+                    Truth.assertThat(snapshot.syncedItems).withPredicates().contains { (it as SnapshotItem).itemId == defaultProduct.itemId }
                     Truth.assertThat(snapshot.lastSyncDate).isEqualTo(lastSyncDate)
 
                     Truth.assertThat(events).hasSize(1)
-                    Truth.assertThat(events).withPredicates().contains { (it as CartEvent).productId == "product2" }
+                    Truth.assertThat(events).withPredicates().contains { (it as CartEvent).itemId == "product2" }
                 }
     }
 
@@ -241,7 +240,7 @@ class LocalShoppingCartRepositoryV2Test {
     fun should_squash_dao_contents_when_set_snapshot_after_sync() {
         // Given
         val lastSynchronizedDateTime = ZonedDateTime.now()
-        val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY, "")
+        val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY, "", itemId = "productId")
         val isUserConnected = true
 
         val validatedItems = listOf(
@@ -260,7 +259,7 @@ class LocalShoppingCartRepositoryV2Test {
         // Then
         verify(dao).replaceSnapshot(
                 eq(listOf(12345L)),
-                argThat { it.size == 1 && it[0].productId == defaultProduct.idProduit && it[0].type == SNAPSHOT },
+                argThat { it.size == 1 && it[0].itemId == defaultProduct.itemId && it[0].type == SNAPSHOT },
                 eq(lastSynchronizedDateTime),
                 eq(true),
                 eq(127.5),
@@ -298,13 +297,13 @@ class LocalShoppingCartRepositoryV2Test {
     @Test
     fun should_publish_an_event_when_data_existed_and_was_deleted() {
         // Given
-        val event = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
+        val event = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis(), itemId = defaultProduct.itemId)
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event)))
         given(converter.fromJson(eq(event.productJson))).willReturn(defaultProduct)
 
         // When
         val test = repository.changes.test()
-        repository.delete(defaultProduct.idProduit, null)
+        repository.delete(defaultProduct.getIdProduct(), null)
 
         // Then
         test.assertValueCount(1)
@@ -317,7 +316,7 @@ class LocalShoppingCartRepositoryV2Test {
 
         // When
         val test = repository.changes.test()
-        repository.delete(defaultProduct.idProduit, null)
+        repository.delete(defaultProduct.getIdProduct(), null)
 
         // Then
         test.assertValueCount(0)
@@ -326,7 +325,7 @@ class LocalShoppingCartRepositoryV2Test {
     @Test
     fun should_reload_snapshot_when_data_was_written_from_server() {
         // Given
-        val event = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
+        val event = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis(), itemId = defaultProduct.itemId)
         val isUserConnected = true
         given(dao.getAllEvents()).willReturn(
                 Single.just(listOf(event)), // Before
@@ -347,7 +346,7 @@ class LocalShoppingCartRepositoryV2Test {
     @Test
     fun should_not_save_snapshot_when_not_connected() {
         // Given
-        val event = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
+        val event = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis(), itemId = defaultProduct.itemId)
         val isUserConnected = false
         given(dao.getAllEvents()).willReturn(
                 Single.just(listOf(event)), // Before
@@ -370,10 +369,10 @@ class LocalShoppingCartRepositoryV2Test {
     fun should_have_an_empty_basket_when_data_is_dropped() {
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product1"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product2"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 2, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 0, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product1"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product2"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 2, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 0, {})
         given(dao.clear()).willReturn(Completable.complete())
 
         // When
@@ -393,10 +392,10 @@ class LocalShoppingCartRepositoryV2Test {
         val isUserConnected = true
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product1"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product2"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 2, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 0, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product1"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product2"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 2, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 0, {})
         given(cartApi.clearSellerCart(any(), any())).willAnswer { Completable.error(Throwable()) }
 
         // When
@@ -415,10 +414,10 @@ class LocalShoppingCartRepositoryV2Test {
         val isUserConnected = true
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product1"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product2"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 2, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 0, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product1"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product2"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 2, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 0, {})
         given(cartApi.clearSellerCart(any(), any())).willAnswer { Completable.complete() }
 
         // When
@@ -438,10 +437,10 @@ class LocalShoppingCartRepositoryV2Test {
         val isUserConnected = false
         // Given
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product1"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product2"), 1, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 2, {})
-        repository.addProductToCart(defaultProduct.copy(idProduit = "product3"), 0, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product1"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product2"), 1, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 2, {})
+        repository.addProductToCart(defaultProduct.copy(itemId = "product3"), 0, {})
 
         // When
         val test = repository.changes.test()
@@ -458,7 +457,7 @@ class LocalShoppingCartRepositoryV2Test {
     fun should_substitution_event_when_substitution_changed_and_quantity_did_not_change() {
         // Given
         val product = defaultProduct
-        val event = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis())
+        val event = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis(), itemId = defaultProduct.itemId)
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event)))
         given(converter.fromJson(eq(event.productJson))).willReturn(product)
 
@@ -466,14 +465,14 @@ class LocalShoppingCartRepositoryV2Test {
         repository.updateSubstitution(product, false, {})
 
         // Then
-        assertThat(repository[product.idProduit]).isNotNull()
-        assertThat(repository[product.idProduit]!!.quantityIncrementCount).isEqualTo(1)
-        assertThat(repository[product.idProduit]!!.acceptsSubstitution).isFalse()
+        assertThat(repository[product.getIdProduct()]).isNotNull()
+        assertThat(repository[product.getIdProduct()]!!.quantityIncrementCount).isEqualTo(1)
+        assertThat(repository[product.getIdProduct()]!!.acceptsSubstitution).isFalse()
 
 
         verify(dao).insert(argThat {
             (it.type == SUBSTITUTION
-                    && it.productId == defaultProduct.idProduit)
+                    && it.itemId == defaultProduct.itemId)
                     && !it.acceptsSubstitution
         })
     }
@@ -481,13 +480,13 @@ class LocalShoppingCartRepositoryV2Test {
     @Test
     fun should_read_substitution_events_when_initialization_contains_SUBSTITUTION() {
         // Given
-        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis(), catalog = PDV)
-        val event2 = quantityEvent("product2", "--private--data--", "________productGSON2______", 1, System.currentTimeMillis(), catalog = PDV)
-        val event3 = substitutionEvent("product2", "--private--data--", "________productGSON2______", false, System.currentTimeMillis(), catalog = PDV)
+        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 12.7, System.currentTimeMillis(), catalog = PDV, itemId = defaultProduct.itemId)
+        val event2 = quantityEvent("product2", "--private--data--", "________productGSON2______", 1, System.currentTimeMillis(), catalog = PDV, itemId = "product2")
+        val event3 = substitutionEvent("product2", "--private--data--", "________productGSON2______", false, System.currentTimeMillis(), catalog = PDV, itemId = "product2")
 
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2, event3)))
         given(converter.fromJson(eq(event1.productJson))).willReturn(defaultProduct)
-        val product2 = defaultProduct.copy(idProduit = "product2")
+        val product2 = defaultProduct.copy(itemId = "product2")
         given(converter.fromJson(eq(event2.productJson))).willReturn(product2)
 
         // When
@@ -505,12 +504,12 @@ class LocalShoppingCartRepositoryV2Test {
     @Test
     fun should_get_valorisation_from_SNAPSHOT_when_item_is_snapshot() {
         // Given
-        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 327.5, System.currentTimeMillis())
+        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 1, true, 327.5, System.currentTimeMillis(), itemId = defaultProduct.itemId)
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1)))
         given(converter.fromJson(eq(event1.productJson))).willReturn(defaultProduct)
 
         // When
-        val element = repository[defaultProduct.idProduit]
+        val element = repository[defaultProduct.getIdProduct()]
 
         // Then
         assertThat(element).isNotNull()
@@ -521,8 +520,8 @@ class LocalShoppingCartRepositoryV2Test {
     @Test
     fun should_recompute_price_from_local_source_when_a_product_exists_on_both_SNAPSHOT_and_QUANTITY() {
         // Given
-        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 2, true, 327.5, System.currentTimeMillis(), catalog = PDV)
-        val event2 = quantityEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", -1, System.currentTimeMillis(), catalog = PDV)
+        val event1 = snapshotEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", 2, true, 327.5, System.currentTimeMillis(), catalog = PDV, itemId = defaultProduct.itemId)
+        val event2 = quantityEvent(defaultProduct.idProduit, "--private--data--", "________productGSON______", -1, System.currentTimeMillis(), catalog = PDV, itemId = defaultProduct.itemId)
         given(dao.getAllEvents()).willReturn(Single.just(listOf(event1, event2)))
         given(converter.fromJson(eq(event1.productJson))).willReturn(defaultProduct)
 
@@ -538,9 +537,9 @@ class LocalShoppingCartRepositoryV2Test {
     fun should_get_snapshot_when_exists_in_dao() {
         // Given
         val product1 = defaultProduct
-        val product2 = defaultProduct.copy(idProduit = "product2")
-        val event1 = snapshotEvent(product1.idProduit, "--private--data--", "________productGSON1______", 2, true, 327.5, System.currentTimeMillis())
-        val event2 = snapshotEvent(product2.idProduit, "--private--data--", "________productGSON2______", 1, true, 12.5, System.currentTimeMillis())
+        val product2 = defaultProduct.copy(itemId = "product2")
+        val event1 = snapshotEvent(product1.idProduit, "--private--data--", "________productGSON1______", 2, true, 327.5, System.currentTimeMillis(), itemId = product1.itemId)
+        val event2 = snapshotEvent(product2.idProduit, "--private--data--", "________productGSON2______", 1, true, 12.5, System.currentTimeMillis(), itemId = product2.itemId)
 
         given(converter.fromJson(eq(event1.productJson))).willReturn(product1)
         given(converter.fromJson(eq(event2.productJson))).willReturn(product2)
@@ -559,8 +558,8 @@ class LocalShoppingCartRepositoryV2Test {
         assertThat(snapshot.lastSyncDate).isEqualTo(date)
         assertThat(snapshot.price).isEqualTo(127.3)
         assertThat(snapshot.syncedItems).hasSize(2)
-        assertThat(snapshot.syncedItems[0].productId).isEqualTo(product1.idProduit)
-        assertThat(snapshot.syncedItems[1].productId).isEqualTo(product2.idProduit)
+        assertThat(snapshot.syncedItems[0].itemId).isEqualTo(product1.itemId)
+        assertThat(snapshot.syncedItems[1].itemId).isEqualTo(product2.itemId)
     }
 
     @Test
@@ -593,9 +592,9 @@ class LocalShoppingCartRepositoryV2Test {
         repository.addProductToCart(defaultProduct, 1, {})
 
         // Then
-        assertThat(repository[defaultProduct.idProduit]!!.product).isEqualTo(defaultProduct)
+        assertThat(repository[defaultProduct.getIdProduct()]!!.product).isEqualTo(defaultProduct)
         verify(dao).insert(argThat {
-            it.productId == defaultProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY
+            it.itemId == defaultProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY
         })
     }
 
@@ -606,14 +605,14 @@ class LocalShoppingCartRepositoryV2Test {
         repository.addProductToCart(defaultProduct, 3, {})
 
         // Then
-        assertThat(repository[defaultProduct.idProduit]!!.product).isEqualTo(defaultProduct)
-        assertThat(repository[defaultProduct.idProduit]!!.quantityIncrementCount).isEqualTo(4)
+        assertThat(repository[defaultProduct.getIdProduct()]!!.product).isEqualTo(defaultProduct)
+        assertThat(repository[defaultProduct.getIdProduct()]!!.quantityIncrementCount).isEqualTo(4)
         inOrder(dao) {
             verify(dao).insert(argThat {
-                it.productId == defaultProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY
+                it.itemId == defaultProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY
             })
             verify(dao).insert(argThat {
-                it.productId == defaultProduct.idProduit && it.quantityDiff == 3 && it.type == QUANTITY
+                it.itemId == defaultProduct.itemId && it.quantityDiff == 3 && it.type == QUANTITY
             })
         }
     }

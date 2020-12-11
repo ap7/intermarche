@@ -37,10 +37,11 @@ interface UserShoppingCartRepository {
 
     /**
      * Obtain the item in cart with the given identifier (or null if it is absent from shoppingCart)
+     *
+     * idProduct(itemId) is the identifier of every product in new cart
+     * idProduct and offerId are the identifiers of products in the old cart
      */
-    operator fun get(ean13: String): Item?
-
-    operator fun get(idProduct: String, offerId: String, sellerId: String? = null): Item?
+    operator fun get(idProduct: String, offerId: String? = null): Item?
 
     /**
      * Get all items in the basket.
@@ -56,7 +57,7 @@ interface UserShoppingCartRepository {
     /**
      * Delete an element in the basket if it is present. Otherwise does nothing.
      */
-    fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)? = null, sellerId: String? = null)
+    fun delete(productId: String, offerId: String? = null, onSuccess: (() -> Unit)? = null)
 
     /**
      * Add products into cart.

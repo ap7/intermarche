@@ -1,31 +1,22 @@
 package com.intermarche.moninter.ui.account.management.smartconso.questionnaire
 
 import android.content.Context
-import android.content.DialogInterface
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.view.*
-import androidx.databinding.DataBindingUtil
-import androidx.fragment.app.DialogFragment
-import androidx.fragment.app.FragmentManager
+import android.view.MenuItem
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.SmartconsoMilestoneBinding
-import com.intermarche.moninter.databinding.SmartconsoPreferencesQuestionnaireActivityBinding
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
+import com.intermarche.moninter.system.USABILLA_EVENT_END_QUESTIONNAIRE
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
-import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
+import com.usabilla.sdk.ubform.Usabilla
 
 class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) {
 
@@ -60,6 +51,10 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
         bindings.model = viewModel
         tagManager.tagScreenView(this, viewModel.getScreenTrackingValue())
         observeViewModels()
+
+        if (viewModel.isFinished) {
+            Usabilla.sendEvent(this, USABILLA_EVENT_END_QUESTIONNAIRE)
+        }
     }
 
     override fun sendScreenTag() {

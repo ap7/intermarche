@@ -565,7 +565,7 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
                 val qualificationsCount = (scoreInnit.productInnitQualifications ?: emptyList()).distinct().map { it.key }.count()
                 val avoidablesCount = (scoreInnit.avoidables ?: emptyList()).distinct().count()
                 if (qualificationsCount > 0) {
-                    bundle.putString(PRODUCT_QUALIFICATION_INNIT, "${qualificationsCount}::${avoidablesCount}}")
+                    bundle.putString(PRODUCT_QUALIFICATION_INNIT, "${qualificationsCount}::${avoidablesCount}")
                 }
 
             }

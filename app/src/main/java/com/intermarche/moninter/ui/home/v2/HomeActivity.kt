@@ -222,6 +222,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
                     }
 
+                    override fun onAddToFavouriteListClick(product: Product) {/*Unused*/}
+
                     override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
                         tagManager.sendOpenProductCriteo(product, stoFormat)
                         goTo(ProductDetailsActivity.createIntent(this@HomeActivity, product, FROM_FLAGSHIP))

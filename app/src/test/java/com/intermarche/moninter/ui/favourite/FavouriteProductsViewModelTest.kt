@@ -122,8 +122,8 @@ class FavouriteProductsViewModelTest {
 
         //then
         assertThat(viewModel.productsViewModel).hasSize(2)
-        assertThat(viewModel.productsViewModel[1]).isInstanceOf(FavouriteProductsItemViewModel::class.java)
-        assertThat((viewModel.productsViewModel[1] as FavouriteProductsItemViewModel).cellModel).isEqualTo(productCellModel)
+        assertThat(viewModel.productsViewModel[1]).isInstanceOf(ProductItemViewHolder::class.java)
+        assertThat((viewModel.productsViewModel[1] as ProductItemViewHolder).cellModel).isEqualTo(productCellModel)
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
     }
 
@@ -283,7 +283,7 @@ class FavouriteProductsViewModelTest {
         viewModel.clearUsualProductsObserver()
         viewModel.updateItemQuantity(product, 6)
         //then
-        assertThat((viewModel.productsViewModel[1] as FavouriteProductsItemViewModel).quantityLabel).isNotEqualTo("6")
+        assertThat((viewModel.productsViewModel[1] as ProductItemViewHolder).quantityLabel).isNotEqualTo("6")
     }
 
     @Test

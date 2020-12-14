@@ -3,7 +3,7 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.search.LastQueryHeaderViewModel"/>
+        <variable name="model" type="com.intermarche.moninter.ui.search.LastQueryHeaderViewHolder"/>
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

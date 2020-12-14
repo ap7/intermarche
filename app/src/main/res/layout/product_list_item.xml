@@ -10,7 +10,7 @@
 
 
         <variable name="model"
-            type="com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel" />
+            type="com.intermarche.moninter.ui.favourite.ProductItemViewHolder" />
     </data>
 
     <com.intermarche.moninter.ui.shared.views.product.ProductCellLayout hasImportantPicto="@{model.hasImportantPicto}"
@@ -20,6 +20,7 @@
         android:clipToPadding="false"
         android:onClick="@{model::onProductClicked}"
         android:paddingEnd="@dimen/value_8dp"
+        android:background="@color/white"
         tools:ignore="RtlSymmetry">
 
         <FrameLayout android:id="@+id/cart_buttons_container"
@@ -155,6 +156,8 @@
             android:paddingStart="@dimen/value_16dp"
             android:paddingEnd="@dimen/zero"
             android:paddingBottom="@dimen/value_16dp"
+            android:onClick="@{() -> model.onAddToShoppingListCLick()}"
+            visible="@{model.isShoppingListButtonVisible}"
             android:src="@drawable/ic_add_to_list"
             bind:layout_constraintEnd_toEndOf="parent"
             bind:layout_constraintTop_toTopOf="@+id/search_result_cell_description" />

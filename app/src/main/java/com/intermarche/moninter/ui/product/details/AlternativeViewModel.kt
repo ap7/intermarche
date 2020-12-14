@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.AlternativeProductItemViewHolder
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -34,7 +35,7 @@ class AlternativeViewModel(
         private val onIncentiveBlockSmartConsoClicked: () -> Unit,
         private val onSwipeItems: () -> Unit,
         val showIncentiveBlock: Boolean,
-        private val productListener: FavouriteProductsViewModel.AlternativeProductListener,
+        private val productListener: ProductRegularListener,
         private val isUserConnected: Boolean) {
 
     val compositeDisposable = CompositeDisposable()

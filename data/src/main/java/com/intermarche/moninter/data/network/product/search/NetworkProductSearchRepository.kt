@@ -144,7 +144,9 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
                     response.families?.map {
                         Family(it.id, it.name)
                     },
-                    null,
+                    response.products?.map {
+                        it.toProduct()
+                    },
                     response.propositions
             )
         }

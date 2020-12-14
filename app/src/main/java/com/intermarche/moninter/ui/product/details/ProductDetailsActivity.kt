@@ -40,6 +40,7 @@ import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -64,7 +65,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback, FavouriteProductsViewModel.AlternativeProductListener {
+class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback, ProductRegularListener {
 
 
     companion object {

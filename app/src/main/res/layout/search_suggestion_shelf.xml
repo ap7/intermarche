@@ -5,10 +5,10 @@
     <data>
 
         <variable name="model"
-            type="com.intermarche.moninter.ui.search.SearchSuggestionCategoriesViewModel" />
+            type="com.intermarche.moninter.ui.search.SearchSuggestionCategoriesViewHolder" />
     </data>
 
-    <LinearLayout android:layout_width="match_parent"
+    <FrameLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
         android:foreground="?selectableItemBackground"
@@ -21,15 +21,7 @@
             android:layout_height="wrap_content"
             android:background="@color/white"
             android:text="@{model.getPath(context)}"
-            tools:text="Fruits et légumes BIO > " />
+            tools:text="Fruits et légumes BIO" />
 
-
-        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@color/white"
-            android:text="@{model.lastCategory}"
-            android:textStyle="bold"
-            tools:text="Pommes" />
-    </LinearLayout>
+    </FrameLayout>
 </layout>

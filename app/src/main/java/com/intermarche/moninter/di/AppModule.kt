@@ -725,8 +725,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager, lastSearchQueriesRepository: UserLastSearchQueriesRepository, onlinePreferences: OnlinePreferences, localProductCategoryRepository: LocalProductCategoryRepository, suggestionsConfigRepository: SuggestionsConfigRepository): ProductSearchAutocompleteViewModelFactory {
-        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository, onlinePreferences, localProductCategoryRepository, suggestionsConfigRepository)
+    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager, lastSearchQueriesRepository: UserLastSearchQueriesRepository, onlinePreferences: OnlinePreferences, localProductCategoryRepository: LocalProductCategoryRepository, suggestionsConfigRepository: SuggestionsConfigRepository, androidResources: AndroidResources, shoppingCart: ShoppingCart, userSession: UserSession): ProductSearchAutocompleteViewModelFactory {
+        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager, lastSearchQueriesRepository, onlinePreferences, localProductCategoryRepository, suggestionsConfigRepository, androidResources, shoppingCart, userSession)
     }
 
     @Provides

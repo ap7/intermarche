@@ -60,9 +60,9 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
+import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.AlternativeProductListener
+import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -96,7 +96,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val productDetailsInteractor: GetProductDetailsInteractor,
                                      private val scoreLevelsRepository: ScoreLevelsRepository,
                                      private val dynamicPositionsRepository: DynamicPositionsRepository) {
-    fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext, productListener: FavouriteProductsViewModel.AlternativeProductListener): ProductDetailsViewModel {
+    fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext, productListener: ProductRegularListener): ProductDetailsViewModel {
 
         if (!FeatureFlippingConfig.isMarketplaceEnabled()) {
             product.marketPlace = null
@@ -117,7 +117,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               private val productDetails: ProductDetails?,
                               tagContext: TagContext,
                               private val scoreLevelsRepository: ScoreLevelsRepository,
-                              private val productListener: FavouriteProductsViewModel.AlternativeProductListener,
+                              private val productListener: ProductRegularListener,
                               private val dynamicPositionsRepository: DynamicPositionsRepository) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
     override fun onTransitionEnd(transition: android.transition.Transition?) {
         initViewModel()
@@ -142,12 +142,12 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             return
         }
         lotProductsList?.map {
-            FavouriteProductsItemViewModel(cellModel = lotProductToCellModel(it, locale = Locale.getDefault(), resources = resources),
-                                           resources = resources,
-                                           isEditable = false,
-                                           readOnly = true,
-                                           expandedViews = mutableSetOf(),
-                                           listener = object : FavouriteProductsViewModel.BaseProductsListListener {
+            ProductItemViewHolder(cellModel = lotProductToCellModel(it, locale = Locale.getDefault(), resources = resources),
+                                  resources = resources,
+                                  isEditable = false,
+                                  readOnly = true,
+                                  expandedViews = mutableSetOf(),
+                                  listener = object : FavouriteProductsViewModel.BaseProductsListListener {
                                                override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
                                                    tagManager.sendOpenProductCriteo(product, null)
                                                    listener?.onLotProductCompositionClick(product)
@@ -395,7 +395,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     //Picto Section
     val layoutWeightSum = ObservableField<Float>()
-    val lotProductsViewModelList = ObservableArrayList<FavouriteProductsItemViewModel>()
+    val lotProductsViewModelList = ObservableArrayList<ProductItemViewHolder>()
     val hasLotProduct = ObservableBoolean(false)
     val productInnitQualificationViewModel = ObservableField<ProductInnitQualificationDetailsViewModel>()
     var needRefresh: Boolean = false
@@ -458,7 +458,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                                 sendAlternativeProductInteraction()
                                                                 goToSmartConsoPreferencesObservable.value = R.string.interaction_score_innit_perso_score_product_detail_suggestion
                                                             },
-                                                            productListener = object : AlternativeProductListener {
+                                                            productListener = object : ProductRegularListener {
                                                                 override fun onAddToFavouriteListClick(product: Product) {
                                                                     sendAlternativeProductInteraction()
                                                                     productListener.onAddToFavouriteListClick(product)

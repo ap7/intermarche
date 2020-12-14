@@ -160,7 +160,7 @@
         <import type="androidx.core.content.ContextCompat" />
 
         <variable name="model"
-            type="com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel" />
+            type="com.intermarche.moninter.ui.favourite.ProductItemViewHolder" />
 
     </data>
 

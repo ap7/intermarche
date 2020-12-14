@@ -7,7 +7,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.search.LastQueryViewModel"/>
+            type="com.intermarche.moninter.ui.search.LastQueryViewHolder"/>
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

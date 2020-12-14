@@ -18,7 +18,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel.ScreenStatus
+import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ListDetailsListener
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FAVOURITE

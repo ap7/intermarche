@@ -11,9 +11,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ShoppingCartStockChangedDialogBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.favourite.FavouriteProductsItemViewModel
+import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
-import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.toJavaArrayList
 import java.util.Locale
 
@@ -27,12 +26,12 @@ class ShoppingCartStockChangedDialogFragment : DialogFragment() {
         val items = arguments?.getParcelableArrayList<ShoppingCart.Item>(ITEMS_KEY)
         activity?.applicationContext?.let { context ->
             viewModel = ShoppingCartStockChangedDialogViewModel(items?.map {
-                FavouriteProductsItemViewModel(cellModel = it.product.toCellModel(it, locale = Locale.FRANCE, resources = AndroidResources(context)),
-                                               expandedViews = mutableSetOf(),
-                                               resources = AndroidResources(context),
-                                               readOnly = true,
-                                               listener = null,
-                                               isEditable = false)
+                ProductItemViewHolder(cellModel = it.product.toCellModel(it, locale = Locale.FRANCE, resources = AndroidResources(context)),
+                                      expandedViews = mutableSetOf(),
+                                      resources = AndroidResources(context),
+                                      readOnly = true,
+                                      listener = null,
+                                      isEditable = false)
             } ?: emptyList())
 
         } ?: kotlin.run {
@@ -80,4 +79,4 @@ class ShoppingCartStockChangedDialogFragment : DialogFragment() {
 }
 
 
-data class ShoppingCartStockChangedDialogViewModel(val items: List<FavouriteProductsItemViewModel>)
+data class ShoppingCartStockChangedDialogViewModel(val items: List<ProductItemViewHolder>)

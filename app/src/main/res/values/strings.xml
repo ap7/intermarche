@@ -1276,6 +1276,8 @@
     <string name="onboarding_step2_title">Vos prospectus en ligne</string>
     <string name="onboarding_step2_text">Consultez les prospectus de votre magasin pour profiter des offres et promotions du moment lors de vos courses en ligne ou en magasin.</string>
 
+	<string name="onboarding_step4_title">Vos courses simplifiées</string>
+	<string name="onboarding_step4_text">Choisissez les produits qui correspondent le plus à vos attentes, en fonction de vos besoins, valeurs et habitudes alimentaires.</string>
 
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
     <string name="account_address_only_france">Seules les adresses de livraison en France sont disponibles pour le moment.</string>
@@ -1925,7 +1927,7 @@
 	<!-- Highlight features -->
 	<string name="highlight_new_feature">Nouvelle fonctionnalité!</string>
 	<string name="highlight_feature_innit">Personnalisez votre score Innit</string>
-	
+
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
 
 

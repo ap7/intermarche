@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_FOUR
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_ONE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_THREE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_TWO
@@ -25,7 +26,7 @@ import javax.inject.Inject
 
 class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
     override var id: Int? = R.id.onboarding_pager
-    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_STEP_ONE, SCREEN_EVENT_STEP_TWO, SCREEN_EVENT_STEP_THREE)
+    override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_STEP_ONE, SCREEN_EVENT_STEP_TWO, SCREEN_EVENT_STEP_THREE, SCREEN_EVENT_STEP_FOUR)
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<OnboardingActivity>()
@@ -98,7 +99,8 @@ class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: Frag
     val step1 = OnBoardingFragmentViewModel(R.drawable.img_onboarding_step1, R.string.onboarding_step1_title, R.string.onboarding_step1_text)
     val step2 = OnBoardingFragmentViewModel(R.drawable.img_onboarding_step2, R.string.onboarding_step2_title, R.string.onboarding_step2_text)
     val step3 = OnBoardingFragmentViewModel(R.drawable.img_onboarding_step3, R.string.onboarding_step3_title, R.string.onboarding_step3_text)
-    val steps = listOf(step1, step2, step3)
+    val step4 = OnBoardingFragmentViewModel(R.drawable.img_onboarding_step4, R.string.onboarding_step4_title, R.string.onboarding_step4_text)
+    val steps = listOf(step1, step2, step3, step4)
     override fun getItem(position: Int): Fragment = OnboardingFragment.newInstance(steps[position])
 
     override fun getCount() = steps.size

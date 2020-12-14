@@ -4,6 +4,7 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
 import android.graphics.Point
+import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.text.Editable
 import android.text.InputFilter
@@ -277,6 +278,13 @@ fun ViewGroup.addView(layoutId: Int, layoutParams: LayoutParams? = null): View =
     } else {
         this.addView(it, layoutParams)
     }
+}
+
+fun ViewGroup.getTopCoordinateOfChild(child: View?): Int {
+    val offsetViewBounds = Rect()
+    child?.getDrawingRect(offsetViewBounds)
+    offsetDescendantRectToMyCoords(child, offsetViewBounds)
+    return offsetViewBounds.top
 }
 
 val ViewGroup.children: Sequence<View>

@@ -10,10 +10,11 @@ import android.os.Handler
 import android.transition.TransitionManager
 import android.view.MenuItem
 import android.view.View
-import android.view.View.VISIBLE
+import android.view.View.*
 import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
+import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
@@ -135,6 +136,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
     private val nutritionFactTab by bindView<TabLayout>(R.id.nutrition_tabs)
     private val nutritionTable by bindView<LinearLayout>(R.id.nutrition_table)
+    private val tabLayout by bindView<TabLayout>(R.id.nav_bar_sections_product)
+    private val scrollView by bindView<NestedScrollView>(R.id.scroll_view)
     private var universeName: String? = null
     private var shelfName: String? = null
     private var familyName: String? = null
@@ -179,10 +182,10 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
             FROM_PRODUCT_FAMILY -> {
                 viewModel.storeId.subscribe({
-                                                tagManager.sendProductDetailsFromProductsListOfStore(it)
-                                            }, {
-                                                Timber.e(it.toString())
-                                            })
+                    tagManager.sendProductDetailsFromProductsListOfStore(it)
+                }, {
+                    Timber.e(it.toString())
+                })
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
@@ -207,9 +210,9 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
                 if (isScrollToNutritionTableEnabled) {
                     Handler().postDelayed({
-                                              if (!isFinishing) scrollToView(nutritionTable, true)
+                        if (!isFinishing) scrollToView(nutritionTable, true)
 
-                                          }, DELAY_TIME_SCROLL)
+                    }, DELAY_TIME_SCROLL)
 
                 } else {
                     isScrollToNutritionTableEnabled = true
@@ -238,9 +241,9 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         })
         viewModel.scrollToAlternativesObservable.observe(this, Observer {
             Handler().postDelayed({
-                                      if (!isFinishing) scrollToView(product_alternatives_container, true)
+                if (!isFinishing) scrollToView(product_alternatives_container, true)
 
-                                  }, DELAY_TIME_SCROLL)
+            }, DELAY_TIME_SCROLL)
         })
         viewModel.goToAdditivesExplanationObservable.observe(this, Observer {
             goTo(ProductAdditivesExplanationActivity.createIntent(this, it))
@@ -274,13 +277,94 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             goTo(Intent(this, PreferencesNutritionInnitListingActivity::class.java))
         })
 
-        pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled())
+        viewModel.liveDataNavigationTabs.observe(this, Observer {
+            createTabsFromSections(it)
+        })
 
+
+        pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled())
+    }
+
+    private fun createTabsFromSections(list: List<NavigationTabs>) {
+        // We construct the title and the anchor view for each enum needed
+        list.forEach {
+            it.fetchValues(this)
+        }
+
+        if (list.isNotEmpty()) {
+            list.forEachIndexed { index, sectionInfos ->
+                tabLayout.addTab(tabLayout.newTab())
+                tabLayout.getTabAt(index)?.text = sectionInfos.titleTab
+            }
+
+            tabLayout.addOnTabSelectedListener(listenerTabsNavigation)
+            scrollView.setOnScrollChangeListener { _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
+                updateScrollTabValue(scrollY)
+            }
+        }
+    }
+
+    private val listenerTabsNavigation = object : OnTabSelectedListener {
+        override fun onTabSelected(tab: Tab?) {
+            scrollToTab(tab)
+        }
+
+        override fun onTabUnselected(tab: Tab?) {
+        }
+
+        override fun onTabReselected(tab: Tab?) {
+            scrollToTab(tab)
+        }
 
     }
 
+    private fun scrollToTab(unsafeTab: Tab?) {
+        unsafeTab?.let { tab ->
+            val selectedTab = viewModel.getTabFromIndex(tab.position)
+            selectedTab?.let {
+                scrollView.smoothScrollBy(0, scrollView.getTopCoordinateOfChild(it.viewAnchor) - scrollView.scrollY - tabLayout.height)
+            }
+        }
+    }
+
+    private fun updateScrollTabValue(scrollY: Int) {
+        if (scrollY  > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true) tabLayout.show(true) else tabLayout.go(true)
+        var indexTab = -1
+        viewModel.liveDataNavigationTabs.value?.forEachIndexed { index, navigationTabs ->
+            if (scrollY > (scrollView.getTopCoordinateOfChild(navigationTabs.viewAnchor) - (scrollView.height / 4))) {
+                indexTab = index
+            }
+        }
+        if (indexTab != -1 && tabLayout.selectedTabPosition != indexTab) {
+            tabLayout.removeOnTabSelectedListener(listenerTabsNavigation)
+            tabLayout.getTabAt(indexTab)?.select()
+            tabLayout.addOnTabSelectedListener(listenerTabsNavigation)
+        }
+    }
+
+    /** Enum used to construct the TabItems
+     * Since not ALL the sections must be added to the TabLayout, and some of their names are smaller,
+     * we manually add a short name and the reference ID of the view it is linked to
+     * @see ProductDetailsViewModel.getDisplayConditionForTab() for the display boolean condition
+     * Add an Enum entry here if you want another tab
+     */
+    enum class NavigationTabs(private val titleId: Int, private val viewId: Int,
+                              var titleTab: String = "", var viewAnchor: View? = null,
+                                var shouldBeDisplayed: Boolean = false) {
+        PRODUCT(R.string.product_details_section_product, R.id.product_image_pager, shouldBeDisplayed = true),
+        INFOS(R.string.product_details_section_infos, R.id.section_infos),
+        NUTRITION(R.string.product_details_section_nutrition, R.id.section_nutritions),
+        ALTERNATE(R.string.product_details_section_alternate, R.id.section_alternatives),
+        LABELS(R.string.product_details_section_labels, R.id.section_qualifs);
+
+        fun fetchValues(activity: Activity) {
+            titleTab = activity.getString(titleId)
+            viewAnchor = activity.findViewById(viewId)
+        }
+    }
+
     private fun highLightInnitSmiley() {
-        scroll_view.post {
+        scrollView.post {
             scrollToView(details_product_header, false)
             viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                 val viewHighlighted = if (it) image_avoid_score else divider_score_container
@@ -387,7 +471,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     }
 
     override fun onSimilarOfferUpdated(currentOfferId: String?) {
-        scroll_view?.smoothScrollTo(0, 0)
+        scrollView?.smoothScrollTo(0, 0)
         currentOfferId?.let {
             tagManager.tagEvent(context = this, appellant = getString(R.string.interaction_seller_other_offre_product), eventLabel = it)
         }
@@ -431,8 +515,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     override fun onExpendLabels(expanded: Boolean) {
         if (expanded) {
             Handler().postDelayed({
-                                      scrollToView(product_qualification_details, false)
-                                  }, DELAY_TIME_SCROLL)
+                scrollToView(product_qualification_details, false)
+            }, DELAY_TIME_SCROLL)
         }
     }
 
@@ -448,8 +532,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             it.startSmoothScroll(smoothScroller)
         }
         Handler().postDelayed({
-                                  scrollToView(description_label_innit, true)
-                              }, DELAY_TIME_SCROLL)
+            scrollToView(description_label_innit, true)
+        }, DELAY_TIME_SCROLL)
 
     }
 

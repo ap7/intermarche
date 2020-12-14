@@ -11,6 +11,7 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -623,7 +624,36 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
 
         showPictograms(productDetails.product.pictograms)
+
+        prepareTabsForNavigation()
     }
+
+   val liveDataNavigationTabs: MutableLiveData<List<ProductDetailsActivity.NavigationTabs>> = MutableLiveData()
+
+    // Once every component is loaded, we construct our Navigation Tabs based on the visibility of each ObservableBoolean
+    private fun prepareTabsForNavigation() {
+        ProductDetailsActivity.NavigationTabs.values()
+                .map { getDisplayConditionForTab(it) }
+                .filter { it.shouldBeDisplayed }
+                .apply { liveDataNavigationTabs.value = this }
+    }
+
+    /**
+     * Should we display the current tab ?
+     * We check here with the viewmodel attributes to make sure the Tab will have content to show
+     * @see ProductDetailsActivity.NavigationTabs for creating new entries
+     */
+    private fun getDisplayConditionForTab(tab: ProductDetailsActivity.NavigationTabs): ProductDetailsActivity.NavigationTabs {
+        when (tab) {
+            ProductDetailsActivity.NavigationTabs.INFOS -> tab.shouldBeDisplayed = productInfoSectionVisibility.get()
+            ProductDetailsActivity.NavigationTabs.NUTRITION -> tab.shouldBeDisplayed = productNutritionSectionVisibility.get()
+            ProductDetailsActivity.NavigationTabs.ALTERNATE -> tab.shouldBeDisplayed = productAlternativesSectionVisibility.get()
+            ProductDetailsActivity.NavigationTabs.LABELS -> tab.shouldBeDisplayed = productInnitQualificationViewModel.get() != null
+        }
+        return tab
+    }
+
+    fun getTabFromIndex(index: Int) = liveDataNavigationTabs.value?.get(index)
 
     private fun showPictograms(productPictos: List<Pictogram>) {
         val pictoList = productPictos.take(NUMBER_OF_PICTOGRAM_TO_SHOW)

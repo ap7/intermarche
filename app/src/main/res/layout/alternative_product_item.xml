@@ -124,20 +124,6 @@
 
 			</androidx.constraintlayout.widget.ConstraintLayout>
 
-			<ImageView android:id="@+id/add_product_to_list_button"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:clickable="true"
-				android:contentDescription="@string/product_details_add_to_list_image_content_description"
-				android:focusable="true"
-				android:foreground="?android:attr/selectableItemBackground"
-				android:src="@drawable/ic_add_to_list"
-				android:onClick="@{() -> model.onAddToShoppingListCLick()}"
-				android:layout_margin="@dimen/value_8dp"
-				visible="@{model.isShoppingListButtonVisible}"
-				app:layout_constraintEnd_toEndOf="parent"
-				app:layout_constraintTop_toTopOf="parent" />
-
 			<ImageView
 				android:id="@+id/cart_item_product_quality_picto"
 				style="@style/productCellQualityPictoStyle"

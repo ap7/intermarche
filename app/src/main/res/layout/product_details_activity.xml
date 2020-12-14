@@ -13,13 +13,12 @@
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/product_details_activity"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:transitionGroup="false">
+        android:layout_height="match_parent" >
 
-        <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:transitionGroup="false"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <com.google.android.material.appbar.AppBarLayout
+			android:id="@+id/app_bar_layout"
+			android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
             <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar"
                 android:layout_width="match_parent"
@@ -32,9 +31,12 @@
                     android:gravity="center_vertical|end"
                     android:orientation="horizontal">
 
-                    <!-- View (fake one to fill space and push search and shopping cart to right) -->
-                    <androidx.legacy.widget.Space android:layout_width="0dp"
-                        android:layout_height="0dp"
+                    <TextView android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+						android:gravity="center_vertical"
+						tools:text="Test Produit"
+						android:text="@{model.brand}"
+						style="@style/AppTheme.TextAppearance.Title.H3"
                         android:layout_weight="1.0" />
                     <!-- Search View -->
                     <ImageButton android:layout_width="@dimen/value_40dp"
@@ -52,22 +54,29 @@
 
                 </LinearLayout>
             </androidx.appcompat.widget.Toolbar>
-        </com.google.android.material.appbar.AppBarLayout>
+		</com.google.android.material.appbar.AppBarLayout>
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <androidx.core.widget.NestedScrollView android:id="@+id/scroll_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipChildren="false"
             android:transitionGroup="false"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintTop_toTopOf="parent">
 
-            <LinearLayout android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clipChildren="false"
-                android:orientation="vertical"
-                android:transitionGroup="false">
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:clipChildren="false"
+				android:orientation="vertical"
+				android:transitionGroup="false">
 
-                <include layout="@layout/product_details_header" bind:model="@{model}" bind:modelNutriscore="@{model.productNutriscore}" bind:modelInnit="@{model.scoreInnitViewModel.value}" />
+				<include layout="@layout/product_details_header" bind:model="@{model}" bind:modelNutriscore="@{model.productNutriscore}" bind:modelInnit="@{model.scoreInnitViewModel.value}" />
 
                 <View style="@style/separatorHorizontal" />
 
@@ -81,18 +90,6 @@
                     android:indeterminate="true"
                     android:transitionGroup="false"
                     android:visibility="gone" />
-
-                <LinearLayout visible="@{model.isAddToListVisible}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/grey_header"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <include layout="@layout/product_details_add_to_list_layout"
-                        bind:model="@{model}" />
-
-                </LinearLayout>
 
                 <TextView style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
                     visible="@{model.hasBenefit}"
@@ -207,6 +204,7 @@
                     android:layout_height="wrap_content"
                     android:divider="@drawable/divider_grey"
                     android:orientation="vertical"
+
                     android:showDividers="middle">
 
                     <View android:layout_width="match_parent"
@@ -221,6 +219,7 @@
                         android:drawableStart="@drawable/ic_help"
                         android:paddingStart="@dimen/value_16dp"
                         android:paddingTop="@dimen/value_8dp"
+						android:id="@+id/section_infos"
                         android:paddingEnd="@dimen/value_16dp"
                         android:paddingBottom="@dimen/value_8dp"
                         android:text="@{model.productInfo.sectionLabel}" />
@@ -244,6 +243,7 @@
                         android:drawableStart="@drawable/ic_nutrition"
                         android:paddingStart="@dimen/value_16dp"
                         android:paddingTop="@dimen/value_8dp"
+						android:id="@+id/section_nutritions"
                         android:paddingEnd="@dimen/value_16dp"
                         android:paddingBottom="@dimen/value_8dp"
                         android:text="@{model.nutritionGroupLabel}"
@@ -301,6 +301,7 @@
                         android:paddingTop="@dimen/value_8dp"
                         android:paddingEnd="@dimen/value_16dp"
                         android:paddingBottom="@dimen/value_8dp"
+						android:id="@+id/section_alternatives"
                         android:text="@string/product_alternatives_details_header" />
 
                     <FrameLayout
@@ -355,12 +356,29 @@
                         android:orientation="vertical"
                         android:showDividers="beginning|middle" />
 
-
+					<View
+						android:layout_width="wrap_content"
+						android:layout_height="500dp" />
 
 
 				</LinearLayout>
 			</LinearLayout>
-
-        </androidx.core.widget.NestedScrollView>
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+		</androidx.core.widget.NestedScrollView>
+			<com.google.android.material.tabs.TabLayout
+				android:id="@+id/nav_bar_sections_product"
+				style="@style/AppTheme.TabLayout"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:background="@color/white"
+				android:visibility="gone"
+				app:cardElevation="0dp"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toTopOf="parent"
+				app:tabGravity="fill"
+				app:tabIndicatorHeight="1dp"
+				app:tabMode="scrollable"
+				app:tabPaddingEnd="@dimen/value_16dp"
+				app:tabPaddingStart="@dimen/value_16dp" />
+		</androidx.constraintlayout.widget.ConstraintLayout>
+	</androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

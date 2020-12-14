@@ -9,6 +9,8 @@
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/families_app_bar"
         android:layout_width="match_parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintLeft_toLeftOf="parent"
         android:layout_height="wrap_content">
 
         <!-- Toolbar -->

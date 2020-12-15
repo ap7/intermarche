@@ -11,7 +11,6 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -19,40 +18,21 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.core.decoratePrice
-import com.intermarche.moninter.core.decoratePriceBeforeDiscount
-import com.intermarche.moninter.core.decoratePriceMkp
-import com.intermarche.moninter.core.formatQuantity
-import com.intermarche.moninter.core.getQuantityLabel
-import com.intermarche.moninter.core.toPricePerUnitLabel
-import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.core.*
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.product.Benefit
-import com.intermarche.moninter.domain.product.Delivery
-import com.intermarche.moninter.domain.product.Mode
-import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.domain.product.Product.Pictogram
-import com.intermarche.moninter.domain.product.ScoreLevelsRepository
-import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.Vendeur
-import com.intermarche.moninter.domain.product.benefitList
 import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
-import com.intermarche.moninter.domain.product.getBenefitList
-import com.intermarche.moninter.domain.product.getChosenOffer
-import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.product.hasUnitDiscount
-import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -83,11 +63,28 @@ import com.intermarche.moninter.utils.android.withStrikethrough
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
-import java.util.Locale
-import java.util.concurrent.TimeUnit.DAYS
-import java.util.concurrent.TimeUnit.HOURS
-import java.util.concurrent.TimeUnit.MINUTES
-import java.util.concurrent.TimeUnit.SECONDS
+import java.util.*
+import java.util.concurrent.TimeUnit.*
+import kotlin.collections.ArrayList
+import kotlin.collections.List
+import kotlin.collections.any
+import kotlin.collections.distinct
+import kotlin.collections.emptyList
+import kotlin.collections.filter
+import kotlin.collections.filterNot
+import kotlin.collections.firstOrNull
+import kotlin.collections.flatMap
+import kotlin.collections.flatten
+import kotlin.collections.forEach
+import kotlin.collections.indexOfFirst
+import kotlin.collections.isNotEmpty
+import kotlin.collections.joinToString
+import kotlin.collections.listOf
+import kotlin.collections.map
+import kotlin.collections.mutableListOf
+import kotlin.collections.mutableSetOf
+import kotlin.collections.take
+import kotlin.collections.toIntArray
 
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
@@ -419,8 +416,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             loadDetails()
             needRefresh = false
         }
+        // We need to refresh the tabs when the activity resumes, otherwise we will have invalid views refs stored in the enum class
+        prepareTabsForNavigation()
     }
-
 
     private fun bindBenefits(listBenefits: List<Benefit>) {
         if (benefits == listBenefits) return

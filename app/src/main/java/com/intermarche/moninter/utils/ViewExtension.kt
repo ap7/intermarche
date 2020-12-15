@@ -39,6 +39,8 @@ import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
 import io.reactivex.Observable
 import io.reactivex.android.MainThreadDisposable
+import timber.log.Timber
+import java.lang.IllegalArgumentException
 
 
 inline fun <reified T> View.findById(resId: Int): T = findViewById<View>(resId) as T
@@ -283,7 +285,11 @@ fun ViewGroup.addView(layoutId: Int, layoutParams: LayoutParams? = null): View =
 fun ViewGroup.getTopCoordinateOfChild(child: View?): Int {
     val offsetViewBounds = Rect()
     child?.getDrawingRect(offsetViewBounds)
-    offsetDescendantRectToMyCoords(child, offsetViewBounds)
+    try {
+        offsetDescendantRectToMyCoords(child, offsetViewBounds)
+    } catch (exception: IllegalArgumentException) {
+        Timber.e("Error while fetching child coordinate", exception)
+    }
     return offsetViewBounds.top
 }
 

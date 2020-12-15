@@ -1315,7 +1315,7 @@
 
     <string name="product_details_section_product">Produit</string>
     <string name="product_details_section_infos">Infos</string>
-    <string name="product_details_section_nutrition">Nutritions</string>
+    <string name="product_details_section_nutrition">Nutrition</string>
     <string name="product_details_section_alternate">Produits alternatifs</string>
     <string name="product_details_section_labels">Labels</string>
 

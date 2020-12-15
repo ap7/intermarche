@@ -28,8 +28,9 @@ class LoyaltyBalanceExceededException(throwable: Throwable) : Exception(VALUE, t
     }
 }
 
-class MaxVolumeExceededException(throwable: Throwable) : Exception(VALUE, throwable) {
+class MaxVolumeExceededException(throwable: Throwable, val maxVolume: String) : Exception(VALUE, throwable) {
     companion object {
+        const val MAX_VOLUME_TEXT_KEY = "maxVolume"
         const val VALUE = "MAX_VOLUME_EXCEEDED"
         fun isMaxVolumeExceededException(code: String?): Boolean = code == VALUE
     }

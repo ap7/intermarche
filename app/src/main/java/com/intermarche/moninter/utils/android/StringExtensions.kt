@@ -2,7 +2,6 @@ package com.intermarche.moninter.utils.android
 
 import android.content.Context
 import android.os.Build
-import androidx.annotation.StyleRes
 import android.text.Html
 import android.text.Spannable
 import android.text.SpannableString
@@ -10,6 +9,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.TextAppearanceSpan
+import androidx.annotation.StyleRes
 import com.intermarche.moninter.R
 import java.util.regex.Pattern
 
@@ -38,4 +38,25 @@ fun String.toOriginFormat(context: Context): String = if (this.split(' ').size =
 
 fun String.containsHtml(): Boolean {
     return Pattern.compile("(<([^>]+)>)").matcher(this).find()
+}
+
+/**
+ * returns map of error values. Map<error key, error value>
+ */
+fun String.getErrorTextValues(): Map<String, String> {
+    return try {
+        val regex = "\\{{2}(.*?)\\}{2}"
+        val pattern = Pattern.compile(regex)
+        val matcher = pattern.matcher(this)
+        val foundItems = mutableMapOf<String, String>()
+        while (matcher.find()) {
+            matcher.group(1)?.let {
+                val value = it.split("=")
+                foundItems[value[0]] = value[1]
+            }
+        }
+        foundItems
+    } catch (e: Exception) {
+        emptyMap()
+    }
 }

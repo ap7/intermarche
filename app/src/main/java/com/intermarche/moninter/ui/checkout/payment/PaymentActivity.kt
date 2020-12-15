@@ -250,7 +250,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             }
 
             is MaxVolumeExceededException -> {
-                handleMaxVolumeExceededException()
+                handleMaxVolumeExceededException(throwable.maxVolume)
             }
 
             else -> {
@@ -318,10 +318,10 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
     }
 
-    private fun handleMaxVolumeExceededException() {
+    private fun handleMaxVolumeExceededException(maxVolumeValue : String) {
         dialog = showAlertDialog {
             setTitle(R.string.information)
-            setMessage(getString(R.string.payment_max_volume_dialog_error_msg))
+            setMessage(getString(R.string.payment_max_volume_dialog_error_msg, maxVolumeValue))
             setPositiveButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()
                 leaveFlow(LEAVE_FLOW_RESULT_CODE)

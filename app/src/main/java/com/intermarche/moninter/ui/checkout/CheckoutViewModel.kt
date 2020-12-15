@@ -44,6 +44,7 @@ import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
 import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
+import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException.Companion.MAX_VOLUME_TEXT_KEY
 import com.intermarche.moninter.domain.loyalty.OrderException
 import com.intermarche.moninter.domain.loyalty.UnavailableProductException
 import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
@@ -86,6 +87,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter.formatSlotTag
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.getErrorTextValues
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Completable
 import io.reactivex.Maybe
@@ -259,7 +261,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                     } else if (LoyaltyBalanceExceededException.isLoyaltyBalanceExceededException(errorObject.code)) {
                         LoyaltyBalanceExceededException(throwable)
                     } else if (FeatureFlippingConfig.is60lErrorManagementEnabled() && MaxVolumeExceededException.isMaxVolumeExceededException(errorObject.code)) {
-                        MaxVolumeExceededException(throwable)
+                        val errorTextValues = errorObject.message?.getErrorTextValues()
+                        errorTextValues?.get(MAX_VOLUME_TEXT_KEY)?.let {
+                            MaxVolumeExceededException(throwable = throwable, maxVolume = it)
+                        } ?: OrderException(throwable)
                     } else {
                         OrderException(throwable)
                     }

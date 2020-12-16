@@ -1784,7 +1784,7 @@
 
 	<string name="score_innit_nutrition_title">MIEUX COMPRENDRE LES VALEURS\nNUTRITIONNELLES AVEC INNIT</string>
 	<string name="score_innit_nutrition_title_2">Comment se repérer ?</string>
-	<string name="score_innit_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\nChaque nutriment dispose d’une pastille avec un code couleur. La couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.\nVous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.</string>
+	<string name="score_innit_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur. La couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.\n\nVous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.</string>
 
 	<string name="score_standard_highlight_list_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
 	<string name="score_standard_highlight_list_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger.\nRendez-vous sur un produit pour en savoir plus.</string>
@@ -1839,7 +1839,7 @@
     <string name="milestone_continue">Continuer</string>
     <string name="milestone_back">Retour</string>
     <string name="milestone_fourth_title">Ne vous arrêtez pas en si bon chemin !</string>
-    <string name="milestone_fourth_message">Votre score se personnalise déjà.\n\nContinuez à répondre aux questions pour un score qui corresponde pleinement à vos attentes.</string>
+    <string name="milestone_fourth_message">Votre score se personnalise déjà. Continuez à répondre aux questions pour un score qui corresponde pleinement à vos attentes.</string>
     <string name="milestone_finished_title_cta">Retour à mes courses</string>
     <string name="milestone_finished_title">Bravo !</string>
     <string name="milestone_finished_message">Merci d’avoir répondu à toutes nos questions. Vous profitez maintenant d’un score qui correspond pleinement à vos attentes.\n\nVous pouvez modifier vos réponses à tout moment..</string>

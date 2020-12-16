@@ -11,6 +11,7 @@ import android.view.MenuItem
 import android.view.animation.DecelerateInterpolator
 import androidx.appcompat.widget.SwitchCompat
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.app.NavUtils
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -18,6 +19,7 @@ import com.intermarche.moninter.databinding.SmartconsoPreferencesScoreRecapActiv
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.FAQ
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.ONBORDING
@@ -248,6 +250,10 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
             }
             R.id.cgu->{
                 goToCGU()
+                true
+            }
+            android.R.id.home -> {
+                handleBack(intent=AccountActivity.createIntent(this))
                 true
             }
             else -> super.onOptionsItemSelected(item)

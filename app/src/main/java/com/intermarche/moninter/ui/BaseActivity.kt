@@ -783,9 +783,12 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     fun dismissUsabileFragmentsIfNeeded(): Boolean {
         return usabillaFragment?.let {
-            if (!it.isAdded) false
-            Usabilla.dismiss(this)
-            true
+            if (!it.isAdded){
+                false
+            }else{
+                Usabilla.dismiss(this)
+                true
+            }
         } ?: false
 
     }

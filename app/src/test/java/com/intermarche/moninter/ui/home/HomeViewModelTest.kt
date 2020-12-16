@@ -135,7 +135,8 @@ class HomeViewModelTest {
                                   adsFactory = adsFactory,
                                   tagContext = tagContext,
                                   remoteHomeRowRepo = remoteHomeRowRepo,
-                                  remoteAssetsRepo = remoteAssetsRepo)
+                                  remoteAssetsRepo = remoteAssetsRepo,
+                                  onlinePreferences = mock())
     }
 
     @Test

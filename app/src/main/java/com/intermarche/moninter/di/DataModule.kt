@@ -697,7 +697,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideHomeRowRemote(remoteConfigApi: RemoteConfigContract): RemoteHomeRowRepo = RemoteHomeRowRepoImpl(remoteConfigApi)
+    fun provideHomeRowRemote(remoteConfigApi: RemoteConfigContract, onlinePreferences: OnlinePreferences): RemoteHomeRowRepo = RemoteHomeRowRepoImpl(remoteConfigApi,onlinePreferences)
 
     @Provides
     @Singleton

@@ -821,7 +821,8 @@ class AppModule(private val application: Application) {
                              adsFactory: AdsFactory,
                              tagContext: TagContext,
                              remoteHomeRowRepo: RemoteHomeRowRepo,
-                             remoteAssetsRepo: RemoteAssetsRepo): HomeViewModel {
+                             remoteAssetsRepo: RemoteAssetsRepo,
+                             onlinePreferences: OnlinePreferences): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
@@ -840,7 +841,8 @@ class AppModule(private val application: Application) {
                              adsFactory = adsFactory,
                              tagContext = tagContext,
                              remoteHomeRowRepo = remoteHomeRowRepo,
-                             remoteAssetsRepo = remoteAssetsRepo)
+                             remoteAssetsRepo = remoteAssetsRepo,
+                             onlinePreferences = onlinePreferences)
     }
 
     @Provides

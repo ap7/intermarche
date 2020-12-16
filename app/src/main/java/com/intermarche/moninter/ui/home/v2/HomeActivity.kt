@@ -554,19 +554,22 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private fun buildRemoteView(root: ViewGroup, remoteRowModel: HomeRemoteRowModel): View? {
         val remoteCardBinding = HomeRemoteConfigCardLayoutBinding.inflate(layoutInflater,null,false)
 
-        remoteCardBinding.model = HomeRemoteCardViewModel(remoteRowModel, viewModel.remoteAssetsRepo, onCtaClicked = {
-            trackRemoteRowClick(it)
-            redirect(it)
+        remoteCardBinding.model = HomeRemoteCardViewModel(remoteRowModel, viewModel.remoteAssetsRepo, onCtaClicked = { uri ->
+            remoteRowModel.eventName?.let {
+                trackRemoteRowClick(it)
+            }
+            if (remoteRowModel.removeOnClick){
+                viewModel.hideHomeRemoteItem(remoteRowModel.id)
+            }
+            redirect(uri)
         })
         remoteCardBinding.rootRemoteView.tag="remote"
         return remoteCardBinding.rootRemoteView
 
     }
 
-    private fun trackRemoteRowClick(uri: Uri) {
-       if (uri.toString().endsWith(SMART_CONSO_RECAP_PATH)) {
-           tagManager.tagEvent(this, appellant = getString(R.string.interaction_score_innit_perso_score), eventLabel = getString(R.string.interaction_score_innit_perso_score_home))
-       }
+    private fun trackRemoteRowClick(eventName :String) {
+        tagManager.tagEvent(this, appellant = eventName, eventLabel = getString(R.string.interaction_score_innit_perso_score_home))
     }
 
     private fun removeRemoteViews() {

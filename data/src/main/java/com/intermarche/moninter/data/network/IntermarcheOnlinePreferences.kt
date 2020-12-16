@@ -30,6 +30,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         private const val STOCK_CHANGED_DELIMITER = "."
         private const val SMART_CONSO_ON_BOARDING_KEY = "smart_conso_on_boarding_key"
         private const val SMART_CONSO_CONSET_SHOWED_KEY = "smart_conso_conset_showed_key"
+        private const val HOME_REMOTE_ROW_KEY = "home_remote_row_key"
 
     }
 
@@ -240,6 +241,24 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
 
     override fun onSmartConsoConsetShowed() {
         preferencesStorage.save(SMART_CONSO_CONSET_SHOWED_KEY, true)
+    }
+
+    override fun isHomeRemoteRowHide(id: Int):Boolean {
+        val storedValues  = preferencesStorage.get(HOME_REMOTE_ROW_KEY)?:""
+        return if (storedValues.isBlank())  false else id in storedValues.split("::").map { Integer.parseInt(it) }
+    }
+
+    override fun hideHomeRemoteRow(id: Int) {
+        val storedValues  = preferencesStorage.get(HOME_REMOTE_ROW_KEY)?:""
+        val idsHidden  :MutableList<Int> = mutableListOf()
+        if (storedValues.isNotBlank()){
+            idsHidden.addAll(storedValues.split("::").map { Integer.parseInt(it) })
+        }
+        if (id !in  idsHidden){
+            idsHidden.add(id)
+        }
+
+        preferencesStorage.save(HOME_REMOTE_ROW_KEY,idsHidden.joinToString("::"))
     }
 
     override fun clearSmartConsoPrefences() {

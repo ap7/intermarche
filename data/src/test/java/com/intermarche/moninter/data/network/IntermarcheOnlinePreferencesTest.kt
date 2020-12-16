@@ -351,4 +351,19 @@ class IntermarcheOnlinePreferencesTest {
         Truth.assertThat(preferencesStorage.get("stock_changed")).isEqualTo("123123.124124.125125")
         Truth.assertThat(onlinePreferences.getStockChanged()).isEqualTo(listOf("123123", "124124", "125125"))
     }
+
+    @Test
+    fun should_hide_home_remote_item(){
+        val preferencesStorage = MemoryPreferenceStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(preferencesStorage, Gson())
+        //when
+        onlinePreferences.hideHomeRemoteRow(1)
+        onlinePreferences.hideHomeRemoteRow(2)
+        //then
+
+        Truth.assertThat(preferencesStorage.get("home_remote_row_key")).isEqualTo("1::2")
+        Truth.assertThat(onlinePreferences.isHomeRemoteRowHide(1)).isEqualTo(true)
+        Truth.assertThat(onlinePreferences.isHomeRemoteRowHide(2)).isEqualTo(true)
+        Truth.assertThat(onlinePreferences.isHomeRemoteRowHide(3)).isEqualTo(false)
+    }
 }

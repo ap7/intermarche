@@ -8,6 +8,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -75,6 +76,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                     private val tgtgRepository: TGTGRepository,
                     val adsFactory: AdsFactory,
                     tagContext: TagContext,
+                    val onlinePreferences: OnlinePreferences,
                     val remoteHomeRowRepo: RemoteHomeRowRepo,
                     val remoteAssetsRepo: RemoteAssetsRepo) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
@@ -251,7 +253,12 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     }
 
     fun loadHomeRemoteItems(): Observable<List<HomeRemoteRowModel>> {
-        return remoteHomeRowRepo.fetchRemoteHomeRowModel()
+        return remoteHomeRowRepo.fetchRemoteHomeRowModel(tagContext.userProperties)
+
+    }
+    fun hideHomeRemoteItem(id:Int){
+        onlinePreferences.hideHomeRemoteRow(id)
+
     }
 
     fun loadHomeHeaderImage(): Observable<Uri> {

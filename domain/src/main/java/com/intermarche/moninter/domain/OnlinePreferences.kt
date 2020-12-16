@@ -41,6 +41,9 @@ interface OnlinePreferences {
     fun isSmartConsoConsetShowed(): Boolean
     fun onSmartConsoConsetShowed()
 
+    fun isHomeRemoteRowHide(id:Int):Boolean
+    fun hideHomeRemoteRow(id:Int)
+
     fun clearSmartConsoPrefences ()
 
 }

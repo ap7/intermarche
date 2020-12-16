@@ -17,5 +17,4 @@ class RemoteAssetsRepoImpl : RemoteAssetsRepo {
         }
         return publisher
     }
-
 }

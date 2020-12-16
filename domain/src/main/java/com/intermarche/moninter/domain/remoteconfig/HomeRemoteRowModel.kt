@@ -4,6 +4,8 @@ import android.widget.GridLayout
 import com.google.gson.annotations.SerializedName
 
 data class HomeRemoteRowModel(
+        @SerializedName("id")
+        val id: Int,
         @SerializedName("backgroundColor")
         val backgroundColor: String?,
         @SerializedName("backgroundImage")
@@ -25,18 +27,36 @@ data class HomeRemoteRowModel(
         @SerializedName("section_title")
         val title: String?,
         @SerializedName("block_position")
-        val buttonPosition :String?,
+        val buttonPosition: String?,
         @SerializedName("align_text_button")
-        val alignText :Boolean = false,
+        val alignText: Boolean = false,
         @SerializedName("button_color")
-        val buttonColor :String?,
+        val buttonColor: String?,
         @SerializedName("stroke_color")
-        val strokeColor:String?,
+        val strokeColor: String?,
         @SerializedName("text_alignment")
         val textAlignment: String?,
         @SerializedName("button_text_color")
-        val buttonTextColor :String?
+        val buttonTextColor: String?,
+        @SerializedName("remove_on_click")
+        val removeOnClick: Boolean = false,
+        @SerializedName("condition_show")
+        val conditionToShow: String?,
+        @SerializedName("enabled")
+        val isEnabled :Boolean = true,
+        @SerializedName("tracking_event")
+        val eventName : String?
 )
+
+fun HomeRemoteRowModel.resolveHomeRemoteCondition(userProperties: MutableMap<String, Any?> ): Boolean {
+        return this.conditionToShow?.let {
+                if (it.startsWith("!")) {
+                        ( (userProperties[it.replace("!","")] as? Int)?:0)==0
+                } else {
+                        ((userProperties[it] as? Int)?: 0)== 1
+                }
+        } ?: true
+}
 
 data class Position(
         @SerializedName("from")
@@ -46,7 +66,7 @@ data class Position(
 
 )
 
-enum class FROM_GRAVITY_REMOTE (val key:String){
-    FROM_BOTTOM(key = "bottom"),FROM_TOP(key = "top")
+enum class FROM_GRAVITY_REMOTE(val key: String) {
+    FROM_BOTTOM(key = "bottom"), FROM_TOP(key = "top")
 
 }

@@ -3,5 +3,5 @@ package com.intermarche.moninter.domain.remoteconfig
 import io.reactivex.Observable
 
 interface RemoteHomeRowRepo {
-    fun fetchRemoteHomeRowModel(): Observable<List<HomeRemoteRowModel>>
+    fun fetchRemoteHomeRowModel(userProperties: MutableMap<String, Any?>): Observable<List<HomeRemoteRowModel>>
 }

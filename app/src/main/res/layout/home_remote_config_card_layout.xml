@@ -39,6 +39,7 @@
 			android:layout_marginBottom="@dimen/value_4dp"
 			android:foreground="?selectableItemBackground"
 			android:onClick="@{()->model.onClick()}"
+			android:clickable="@{model.ctaVisible?true:false}"
 			app:cardBackgroundColor="@{model.cardBackgroundColor}"
 			app:cardCornerRadius="@dimen/value_4dp"
 			app:layout_constraintEnd_toEndOf="parent"
@@ -50,7 +51,9 @@
 				android:layout_width="match_parent"
 				android:layout_height="match_parent"
 				android:clipChildren="true"
-				android:clipToPadding="true">
+				android:clipToPadding="true"
+
+				android:minHeight="156dp">
 
 				<ImageView
 					android:id="@+id/imageView6"
@@ -68,19 +71,19 @@
 					android:id="@+id/cta"
 					style="style/AppTheme.Button"
 					setHorizontalBias="@{model.buttonHorizontalBias}"
+					visible="@{model.ctaVisible}"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
 					android:layout_marginHorizontal="@dimen/value_16dp"
-					android:layout_marginTop="@dimen/value_16dp"
-					android:layout_marginBottom="@dimen/value_32dp"
 					android:backgroundTint="@{model.buttonColorTint!=null ? model.buttonColorTint:@color/accent}"
 					android:onClick="@{()->model.onClick()}"
 					android:text="@{model.remoteRowModel.cta}"
 					android:textColor="@{model.buttonTextColor}"
 					app:layout_constraintBottom_toBottomOf="parent"
-					app:layout_constraintEnd_toEndOf="parent"
+ 					app:layout_constraintEnd_toEndOf="parent"
 					app:layout_constraintHorizontal_bias="0.5"
 					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintVertical_bias="1"
 					app:layout_constraintTop_toBottomOf="@+id/message"
 					tools:backgroundTint="@color/red"
 					tools:text="Mes prefences Alimentaires " />
@@ -94,19 +97,22 @@
 					visible="@{model.messageVisible}"
 					android:layout_width="0dp"
 					android:layout_height="wrap_content"
-					android:layout_marginTop="@dimen/value_32dp"
 					android:layout_marginEnd="@dimen/value_8dp"
+					app:layout_constraintVertical_bias="0.5"
 					android:drawablePadding="@dimen/value_8dp"
+					android:maxLines="3"
+					android:ellipsize="end"
 					android:fontFamily="@font/intermarche"
 					android:text="@{model.remoteRowModel.message}"
 					android:textAlignment="center"
 					android:textColor="@{model.textColor}"
 					android:textSize="15sp"
+					app:layout_constraintBottom_toTopOf="@+id/cta"
 					app:layout_constraintEnd_toEndOf="parent"
-					app:layout_constraintHorizontal_bias="0.0"
+					app:layout_constraintHorizontal_bias="0.5"
 					app:layout_constraintStart_toStartOf="@id/cta"
 					app:layout_constraintTop_toTopOf="parent"
-					tools:text="Toutes nos équipes sont mobilisées pour résoudre ce problème au plus vite. Veuillez nous excuser pour la gêne occasionnée."
+ 					tools:text="Toutes nos équipes sont mobilisées pour résoudre ce problème au plus vite. Veuillez nous excuser pour la gêne occasionnée."
 					tools:textAlignment="textStart" />
 
 			</androidx.constraintlayout.widget.ConstraintLayout>

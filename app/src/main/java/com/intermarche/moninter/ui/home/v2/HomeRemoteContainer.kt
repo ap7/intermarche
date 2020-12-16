@@ -16,6 +16,7 @@ import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.card.MaterialCardView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -53,7 +54,7 @@ class HomeRemoteCardViewModel(val remoteRowModel: HomeRemoteRowModel, val remote
         }
 
     }
-
+    val ctaVisible = ObservableBoolean(!remoteRowModel.cta.isNullOrBlank())
     init {
         strokeColor.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {

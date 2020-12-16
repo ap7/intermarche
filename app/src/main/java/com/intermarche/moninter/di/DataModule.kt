@@ -63,6 +63,8 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.newcart.CartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
+import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
+import com.intermarche.moninter.data.network.checkout.newcheckout.DeliveriesRepositoryImpl
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
@@ -125,6 +127,7 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -300,6 +303,12 @@ class DataModule {
 
     @Provides
     @Singleton
+    fun provideDeliveriesTimeSlotsRepository(checkoutTunnelApi: CheckoutTunnelApi, shoppingCartRepository: ShoppingCartRepository, onlinePreferences: OnlinePreferences, gson: Gson ): DeliveriesRepository {
+        return DeliveriesRepositoryImpl(checkoutTunnelApi, shoppingCartRepository, onlinePreferences, gson)
+    }
+
+    @Provides
+    @Singleton
     fun provideLocalShoppingCartDao(shoppingcartItemsDao: ShoppingCartItemsDao, context: Context): LocalShoppingCartDao {
         return LocalShoppingCartDao(shoppingcartItemsDao, context)
     }
@@ -313,8 +322,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideShoppingCartSyncer(cartRepository: ShoppingCartRepository, checkoutApi: CheckoutApi, storesManager: UserStoresManager, shoppingCartApi: ShoppingCartApi, cartApi: CartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
-        return NetworkShoppingCartSyncer(cartRepository, storesManager, shoppingCartApi, cartApi, networkInfoStream, onlinePreferences, checkoutApi)
+    fun provideShoppingCartSyncer(cartRepository: ShoppingCartRepository, checkoutApi: CheckoutApi, checkoutTunnelApi: CheckoutTunnelApi, storesManager: UserStoresManager, shoppingCartApi: ShoppingCartApi, cartApi: CartApi, networkInfoStream: NetworkInfoStream, onlinePreferences: OnlinePreferences): ShoppingCartSyncer {
+        return NetworkShoppingCartSyncer(cartRepository, storesManager, shoppingCartApi, cartApi, networkInfoStream, onlinePreferences, checkoutApi, checkoutTunnelApi)
     }
 
     @Provides

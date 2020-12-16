@@ -159,7 +159,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         tagManager.sendTimeSlotChosen()
         val servicesProviders = slot.serviceProviders
         tagContext.updateStoreSelectedSlotDeliveryPartners(viewModel.getDeliveryServicesProvidersMetaDatas(), servicesProviders)
-        if (servicesProviders.size> 1 && FeatureFlippingConfig.isLadEnabled()) {
+        if (servicesProviders.size > 1 && FeatureFlippingConfig.isLadEnabled()) {
             goTo(DeliveryServicesProvidersActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
         } else {
             goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
@@ -177,7 +177,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
 
-        when(resultCode){
+        when (resultCode) {
             SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE -> stepOne()
             LEAVE_FLOW_RESULT_CODE -> finish()
         }
@@ -236,12 +236,15 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
             compositeDisposable += viewModel.retryStepOne(items, accessMode)
                     .doOnSubscribe { progress_deleting.show(true) }
                     .doFinally { progress_deleting.go(true) }
-                    .map { deliveryMethods ->
-                        checkoutResponse = deliveryMethods
-                        deliveryMethods.deliveryMethods.values.flatMap { it.daysList }.flatMap { it.timeSlots }
+                    .map { deliveries ->
+                        val deliveryMethods = deliveries.itmDeliveryMethods?.let {
+                            checkoutResponse = it
+                            it.deliveryMethods.values.flatMap { it.daysList }.flatMap { it.timeSlots }
+                        }
+                        deliveryMethods ?: throw Throwable()
                     }
-                    .flatMapObservable {
-                        return@flatMapObservable Observable.fromIterable(it)
+                    .flatMap {
+                        Observable.fromIterable(it)
                     }
                     .filter {
                         it.id == timeSlot.id
@@ -258,7 +261,6 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                                        handelErrorRetryStepOne(it)
                                    }
                                })
-
         } else {
             updateTimeSlotAndGoNextStep(timeSlot)
         }

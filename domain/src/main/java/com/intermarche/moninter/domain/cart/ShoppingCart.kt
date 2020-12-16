@@ -12,13 +12,13 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
@@ -27,7 +27,6 @@ import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
 import io.reactivex.Observable
-import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
@@ -419,15 +418,23 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 }.toCompletable()
     }
 
-    fun retryStepOne(itemsToDelet: List<Item> = emptyList()): Single<DeliveryMethods> {
+    fun retryStepOne(itemsToDelet: List<Item> = emptyList()): Observable<Deliveries> {
         val products = itemsToDelet.map { it.product }.distinctBy { it.idProduit }
         return shoppingCartRepository.deleteListOfProductsToCart(products)
                 .toSingleDefault(true)
-                .flatMap {
-                    if (products.size == getItems(ITM).size) {
-                        Single.error<DeliveryMethods>(EmptyShoppingCartException())
+                .flatMapObservable {
+                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                        if (products.size == getItems(ALL).size) {
+                            Observable.error(EmptyShoppingCartException())
+                        } else {
+                            syncer.retryStepOneWithBlockingCallV2()
+                        }
                     } else {
-                        syncer.retryStep1withBlockingCall()
+                        if (products.size == getItems(ITM).size) {
+                            Observable.error(EmptyShoppingCartException())
+                        } else {
+                            syncer.retryStep1withBlockingCall()
+                        }
                     }
                 }
     }

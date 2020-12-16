@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.CartType
-import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.PreOrderStatus
@@ -18,10 +17,12 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
-import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -30,6 +31,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
@@ -46,7 +48,6 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Completable
 import io.reactivex.Observable
-import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
 import java.util.Locale
@@ -56,11 +57,11 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                             userSession: UserSession,
                             userStoresManager: UserStoresManager,
                             locale: Locale,
-                            deliveryMethodsRepository: DeliveryMethodsRepository,
+                            getDeliveriesUseCase: GetDeliveriesUseCase,
                             private val productCategoryRepository: ProductCategoryRepository,
                             private val onlinePreferences: OnlinePreferences,
                             private val androidResources: AndroidResources,
-                            tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveryMethodsRepository = deliveryMethodsRepository, locale = locale, userSession = userSession, tagContext = tagContext) {
+                            tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveriesUseCase = getDeliveriesUseCase, locale = locale, userSession = userSession, tagContext = tagContext) {
 
 
     var listener: Listener? = null
@@ -222,16 +223,16 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         syncCart()
     }
 
-    fun shouldShowCheckoutConflictScreen(): Boolean {
+    private fun shouldShowCheckoutConflictScreen(): Boolean {
         return shoppingCart.getItems(ITM).any { !it.product.isAvailable }
     }
 
-    fun buildCheckoutConflicts(): ValidationShoppingCartConflictFoundException {
+    private fun buildCheckoutConflicts(): ValidationShoppingCartConflictFoundException {
         return ValidationShoppingCartConflictFoundException(DeliveryMethods(
                 conflict = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems(ITM).filter {
                     !it.product.isAvailable
                 }.map {
-                    it.product.idProduit
+                    it.product.getIdProduct()
                 }.toJavaArrayList()
                 )
 
@@ -296,6 +297,24 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         }
     }
 
+    private fun conflictCheck(deliveries: Deliveries): Observable<Deliveries> {
+        return if (shouldShowCheckoutConflictScreen()) {
+            Observable.error(buildCheckoutConflicts())
+        } else {
+            Observable.just(deliveries)
+        }
+    }
+
+    fun getDeliveriesObservable(isRetry: Boolean): Observable<Deliveries> {
+        return (if (isRetry) {
+            shoppingCart.retryStepOne()
+        } else observeDeliveries()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread()))
+                .flatMap { conflictCheck(it) }
+    }
+
+
     interface Listener : ShoppingCartAnimationsListener
 
 
@@ -305,11 +324,34 @@ interface ShouldLogoutListener {
     fun onShouldLogout()
 }
 
-abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveryMethodsRepository: DeliveryMethodsRepository, userSession: UserSession, tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
-    fun observeDeliverySlots(): Single<DeliveryMethods> {
+abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveriesUseCase: GetDeliveriesUseCase, userSession: UserSession, tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+
+    fun observeDeliveries(): Observable<Deliveries> {
         return userStoresManager.getStoreOrError()
-                .flatMap { deliveryMethodsRepository.getDeliveryMethods(it.id) }
+                .flatMapObservable { deliveriesUseCase.getDeliveries(it.id) }
                 .map { validateCart(it) }
+    }
+
+    fun validateCart(deliveries: Deliveries, accessMode: AccessMode? = null): Deliveries {
+        val deliveryMethods = deliveries.itmDeliveryMethods
+        deliveryMethods?.let {
+            checkPaymentOptions(it)
+            val minAmount = it.deliveryMethods.values.minBy { it.minAmount }?.minAmount
+                    ?: throw NoDeliveryOptionsException()
+            if (minAmount > shoppingCart.totalPriceItm) {
+                throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
+            }
+            if (accessMode != null) {
+                if (it.deliveryMethods.containsKey(accessMode)) {
+                    it.deliveryMethods[accessMode]?.minAmount?.let {
+                        if (it > shoppingCart.totalPriceItm) {
+                            throw MinModeOrderAmountException(PriceFormatter.format(locale, currency, it))
+                        }
+                    }
+                }
+            }
+        }
+        return deliveries
     }
 
     private fun checkPaymentOptions(deliveryMethods: DeliveryMethods) {
@@ -323,25 +365,6 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
 
         }
 
-    }
-
-    fun validateCart(deliveryMethods: DeliveryMethods, accessMode: AccessMode? = null): DeliveryMethods {
-        checkPaymentOptions(deliveryMethods)
-        val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
-                ?: throw NoDeliveryOptionsException()
-        if (minAmount > shoppingCart.totalPriceItm) {
-            throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
-        }
-        if (accessMode != null) {
-            if (deliveryMethods.deliveryMethods.containsKey(accessMode)) {
-                deliveryMethods.deliveryMethods[accessMode]?.minAmount?.let {
-                    if (it > shoppingCart.totalPriceItm) {
-                        throw MinModeOrderAmountException(PriceFormatter.format(locale, currency, it))
-                    }
-                }
-            }
-        }
-        return deliveryMethods
     }
 
     var uiCartBenefits: UiCartBenefits? = null

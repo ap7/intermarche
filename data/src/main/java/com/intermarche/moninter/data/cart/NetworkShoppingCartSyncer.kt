@@ -26,6 +26,8 @@ import com.intermarche.moninter.data.network.cart.newcart.toSynchronizedItems
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
+import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json
+import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -43,7 +45,9 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SyncingCartRepository
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.cart.getMkpPackages
+import com.intermarche.moninter.domain.cart.getTimeSlots
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -64,6 +68,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 private val networkInfoStream: NetworkInfoStream,
                                 private val onlinePreferences: OnlinePreferences,
                                 private val checkoutApi: CheckoutApi,
+                                private val checkoutTunnelApi: CheckoutTunnelApi,
                                 private val debounceTimeMillis: Long = 1000) : ShoppingCartSyncer() {
 
 
@@ -104,7 +109,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
     }
 
 
-    override fun retryStep1withBlockingCall(): Single<DeliveryMethods> {
+    override fun retryStep1withBlockingCall(): Observable<Deliveries> {
         return forceSyncBlocking()
                 .flatMap {
                     storeManager.getStoreOrError()
@@ -113,11 +118,40 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                             }
                 }.map {
                     it.toCheckoutMethods()
-                }.doOnError { t ->
+                }
+                .flatMapObservable { Observable.just(Deliveries(itmDeliveryMethods = it)) }
+                .doOnError { t ->
                     if (t is ValidationShoppingCartConflictFoundException) {
                         t.deliveryMethods?.shoppingCart?.let {
                             cartRepository.setSnapshotAfterSync(emptyList(), it, true)
 
+                        }
+                    }
+                }
+    }
+
+    override fun retryStepOneWithBlockingCallV2(): Observable<Deliveries> {
+        val customerId = onlinePreferences.getAuthProfile()?.accountId
+        return if (customerId.isNullOrBlank()) {
+            Observable.error(Throwable("no account found"))
+        } else forceSyncBlockingV2()
+                .flatMap {
+                    storeManager.getStoreOrError()
+                            .flatMap { store ->
+                                checkoutTunnelApi.getDeliveries(customerId = customerId, request = CheckoutRequestV2Json.buildCheckoutRequestV2Json(it, storeId = store.id))
+                            }
+                }.map {
+                    it.toSynchronizedItems()
+                }
+                .flatMapObservable {
+                    Observable.just(Deliveries(itmDeliveryMethods = it.getTimeSlots(),
+                                               mkpDeliveryMethods = it.getMkpPackages()))
+                }
+                .doOnError { t ->
+                    //TODO manage 409
+                    if (t is ValidationShoppingCartConflictFoundException) {
+                        t.deliveryMethods?.shoppingCart?.let {
+                            cartRepository.setSnapshotAfterSync(emptyList(), it, true)
                         }
                     }
                 }
@@ -206,7 +240,6 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 }
     }
 
-    //TODO use synchronizeAndWriteRepositoryV2 for firstStep service call
     private fun forceSyncBlocking(): Single<ShoppingCartJson> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
         return cartRepository.getElementsForSync(isUserConnected)
@@ -222,6 +255,26 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                         synchronizedItems = it.toSynchronizedItems(),
                                         isUserConnected = isUserConnected,
                                         cartId = it.cartId)
+                                it
+                            }
+                }
+    }
+
+    private fun forceSyncBlockingV2(): Single<ShoppingCartJsonV2> {
+        val isUserConnected = onlinePreferences.getAuthProfile() != null
+        return cartRepository.getElementsForSync(isUserConnected)
+                .flatMap {
+                    clearBasketIfNeeded(it)
+                            .toSingleDefault(it)
+                }
+                .flatMap { (cartSnapshot, events) ->
+                    synchronizeAndWriteRepositoryV2(cartSnapshot, events, false)
+                            .map {
+                                cartRepository.setSnapshotAfterSync(
+                                        validatedItems = events,
+                                        synchronizedItems = it.toSynchronizedItems(),
+                                        isUserConnected = isUserConnected,
+                                        cartId = it.globalCartId)
                                 it
                             }
                 }

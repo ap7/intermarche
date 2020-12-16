@@ -30,7 +30,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.getChosenOffer
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
@@ -161,7 +161,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                 comment = event.comment ?: "")
 
                                             }
-                                            snapshotItems.add(event.toItem(product.marketPlace?.offers))
+                                            snapshotItems.add(event.toItem(product.marketPlace))
                                         }
                                         QUANTITY -> {
                                             val existing = cart[event.productId]
@@ -286,7 +286,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                 comment = event.comment ?: ""))
                                             }
                                         }
-                                        snapshotItems.add(event.toItem(product.marketPlace?.offers))
+                                        snapshotItems.add(event.toItem(product.marketPlace))
                                     }
                                     QUANTITY -> {
                                         if (event.catalog == PDV) {
@@ -891,18 +891,20 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
 }
 
-private fun DaoCartEvent.toItem(offers: List<SimilarOffer>?) = SnapshotItem(
+private fun DaoCartEvent.toItem(marketPlace: ProductMarketPlace?) = SnapshotItem(
         productId = productId,
         privateData = privateData,
         acceptSubstitution = acceptsSubstitution,
         quantity = quantityDiff,
         price = amount ?: 0.0,
         comment = comment ?: "",
-        offers = offers ?: emptyList(),
+        offers = marketPlace?.offers ?: emptyList(),
         itemId = itemId,
         itemParentId = itemParentId,
         catalog = catalog,
-        sellerId = sellerId
+        sellerId = sellerId,
+        sellerName = marketPlace?.seller?.name ?: ITM_SELLER_NAME,
+        productJson = productJson
 )
 
 private fun DaoCartEvent.toCartEvent() = CartEvent(

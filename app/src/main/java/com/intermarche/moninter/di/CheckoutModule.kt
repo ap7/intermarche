@@ -1,7 +1,6 @@
 package com.intermarche.moninter.di
 
 import android.content.Context
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.order.PlaceOrderService
@@ -12,7 +11,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
@@ -44,7 +43,7 @@ class CheckoutModule {
                                  storesManager: UserStoresManager,
                                  androidResources: AndroidResources,
                                  usualProductsRepository: ProductSearchRepository,
-                                 deliveryMethodsRepository: DeliveryMethodsRepository,
+                                 getDeliveriesUseCase: GetDeliveriesUseCase,
                                  userSession: UserSession,
                                  onlinePreferences: OnlinePreferences,
                                  adsFactory: AdsFactory,
@@ -63,7 +62,7 @@ class CheckoutModule {
                                  androidResources = androidResources,
                                  country = france,
                                  usualProductsRepository = usualProductsRepository,
-                                 deliveryMethodsRepository = deliveryMethodsRepository,
+                                 getDeliveriesUseCase = getDeliveriesUseCase,
                                  userSession = userSession,
                                  onlinePreferences = onlinePreferences,
                                  tagContext = tagManager.tagContext,

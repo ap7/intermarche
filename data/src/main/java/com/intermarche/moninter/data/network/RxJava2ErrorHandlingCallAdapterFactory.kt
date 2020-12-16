@@ -69,7 +69,6 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                                 ValidationShoppingCartConflictFoundException(error.toCheckoutMethods(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                             } catch (e: Exception) {
                                 CommonConflictFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
-
                             }
                         }
                     }

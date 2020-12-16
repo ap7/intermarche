@@ -28,7 +28,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import kotlinx.android.synthetic.main.shopping_cart_activity_v2.*
-import kotlinx.android.synthetic.main.shopping_cart_activity_v2.shopping_cart_v2_snackbar_container
 import timber.log.Timber
 
 class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_activity) {
@@ -232,9 +231,8 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
             tagManager.tagEvent(this, appellant = getString(R.string.interaction_cart_validate_mkp), eventLabel = null)
             openCustomTab(uri = Uri.parse(urlEnvConfig.mkpStep1Cart))
         } else {
-            validate(isRetry, shoppingCartView)
+            validate(isRetry)
         }
     }
-
 
 }

@@ -87,7 +87,7 @@ class NetworkShoppingCartSyncerV2Test {
     private val store = StoreData.Domain().store
 
     private val syncer by lazy {
-        NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, cartApi, networkInfoStream, onlinePreferences, debounceTimeMillis = 100, checkoutApi = mock())
+        NetworkShoppingCartSyncer(shoppingCartRepository, storesManager, shoppingCartAPI, cartApi, networkInfoStream, onlinePreferences, debounceTimeMillis = 100, checkoutApi = mock(), checkoutTunnelApi = mock())
     }
 
     private val networkState = PublishSubject.create<Boolean>()

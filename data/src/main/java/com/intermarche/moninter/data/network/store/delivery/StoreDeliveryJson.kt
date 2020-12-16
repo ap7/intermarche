@@ -1,19 +1,17 @@
 package com.intermarche.moninter.data.network.store.delivery
 
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson.MetaDataJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.TimeSlotJson
 import com.intermarche.moninter.domain.store.delivery.PartnerType
 
 data class StoreDeliveryJson(
-        @SerializedName("fidActive") val isLoyaltyActive: Boolean?,
-        @SerializedName("codeReductionActif") val isDiscountActive: Boolean?,
-        @SerializedName("livraisonADomicile") val shipping: DeliveryMethodJson?,
+        @SerializedName("fidActive", alternate = ["loyaltyActivated"]) val isLoyaltyActive: Boolean?,
+        @SerializedName("codeReductionActif", alternate = ["discountCodeActivated"]) val isDiscountActive: Boolean?,
+        @SerializedName("livraisonADomicile", alternate = ["homeDelivery"]) val shipping: DeliveryMethodJson?,
         @SerializedName("drive") val drive: DeliveryMethodJson?,
         @SerializedName("drive24") val drive24: DeliveryMethodJson?,
-        @SerializedName("retraitMagasin") val pickup: DeliveryMethodJson?,
+        @SerializedName("retraitMagasin", alternate = ["storePickUp"]) val pickup: DeliveryMethodJson?,
         @SerializedName("metaData") val metaData: MetaDataStoreDeliveryJson? = null)
 
 data class MetaDataStoreDeliveryJson(
@@ -29,61 +27,61 @@ data class StoreDeliveryStatusDataJson(
 )
 
 data class DeliveryMethodJson(
-        @SerializedName("typeLivraison") val deliveryType: String,
-        @SerializedName("etatService") val serviceStatus: String?,
-        @SerializedName("fraisVolume") val volumeFees: Double?,
-        @SerializedName("fraisHabitation") val locationFees: Double?,
-        @SerializedName("montantMinimumCommande") val minAmount: Double = 0.0,
-        @SerializedName("messagePremiereLivraison") val firstDeliveryMsg: String?,
-        @SerializedName("seuilPanierPetit") val smallCartThreshold: Int?,
-        @SerializedName("seuilPanierGros") val bigCartThreshold: Int?,
-        @SerializedName("tarificationNormalePanierPetit") val smallCartNormalPricing: Double?,
-        @SerializedName("tarificationNormalePanierNormal") val normalCartNormalPricing: Double?,
-        @SerializedName("tarificationNormalePanierGros") val bigCartNormalPricing: Double?,
-        @SerializedName("tarificationMajoreePanierPetit") val smallCartIncreasedPricing: Double?,
-        @SerializedName("tarificationMajoreePanierNormal") val normalCartIncreasedPricing: Double?,
-        @SerializedName("tarificationMajoreePanierGros") val bigCartIncreasedPricing: Double?,
-        @SerializedName("tarificationPromoPanierPetit") val smallCartPromoPricing: Double?,
-        @SerializedName("tarificationPromoPanierNormal") val normalCartPromoPricing: Double?,
-        @SerializedName("tarificationPromoPanierGros") val bigCartPromoPricing: Double?,
-        @SerializedName("montantSurcoutHabitationActif") val hasLocationExtraCost: Boolean?,
-        @SerializedName("montantSurcoutHabitation") val locationExtraCostAmount: Double?,
-        @SerializedName("typeEtage") val floorType: Int?,
-        @SerializedName("montantSurcoutVolumeActif") val hasVolumeExtraCost: Boolean?,
-        @SerializedName("montantSurcoutVolume") val volumeExtraCostAmount: Double?,
+        @SerializedName("typeLivraison", alternate = ["deliveryType"]) val deliveryType: String,
+        @SerializedName("etatService", alternate = ["serviceStatus"]) val serviceStatus: String?,
+        @SerializedName("fraisVolume", alternate = ["volumeCosts"]) val volumeFees: Double?,
+        @SerializedName("fraisHabitation", alternate = ["housingCosts"]) val locationFees: Double?,
+        @SerializedName("montantMinimumCommande", alternate = ["minimumOrderAmount"]) val minAmount: Double = 0.0,
+        @SerializedName("messagePremiereLivraison", alternate = ["firstDeliveryMessage"]) val firstDeliveryMsg: String?,
+        @SerializedName("seuilPanierPetit", alternate = ["smallCartThreshold"]) val smallCartThreshold: Int?,
+        @SerializedName("seuilPanierGros", alternate = ["bigCartThreshold"]) val bigCartThreshold: Int?,
+        @SerializedName("tarificationNormalePanierPetit", alternate = ["smallCartNormalPricing"]) val smallCartNormalPricing: Double?,
+        @SerializedName("tarificationNormalePanierNormal", alternate = ["normalCartNormalPricing"]) val normalCartNormalPricing: Double?,
+        @SerializedName("tarificationNormalePanierGros", alternate = ["bigCartNormalPricing"]) val bigCartNormalPricing: Double?,
+        @SerializedName("tarificationMajoreePanierPetit", alternate = ["smallCartEnhancedPricing"]) val smallCartIncreasedPricing: Double?,
+        @SerializedName("tarificationMajoreePanierNormal", alternate = ["normalCartEnhancedPricing"]) val normalCartIncreasedPricing: Double?,
+        @SerializedName("tarificationMajoreePanierGros", alternate = ["bigCartEnhancedPricing"]) val bigCartIncreasedPricing: Double?,
+        @SerializedName("tarificationPromoPanierPetit", alternate = ["smallCartPromoPricing"]) val smallCartPromoPricing: Double?,
+        @SerializedName("tarificationPromoPanierNormal", alternate = ["normalCartPromoPricing"]) val normalCartPromoPricing: Double?,
+        @SerializedName("tarificationPromoPanierGros", alternate = ["bigCartPromoPricing"]) val bigCartPromoPricing: Double?,
+        @SerializedName("montantSurcoutHabitationActif", alternate = ["housingOverloadAmountEnabled"]) val hasLocationExtraCost: Boolean?,
+        @SerializedName("montantSurcoutHabitation", alternate = ["housingOverloadAmount"]) val locationExtraCostAmount: Double?,
+        @SerializedName("typeEtage", alternate = ["floorType"]) val floorType: Int?,
+        @SerializedName("montantSurcoutVolumeActif", alternate = ["overloadVolumeAmoutEnabled"]) val hasVolumeExtraCost: Boolean?,
+        @SerializedName("montantSurcoutVolume", alternate = ["overloadVolumeAmount"]) val volumeExtraCostAmount: Double?,
         @SerializedName("volumeSurcout") val volumeExtraCost: Int?,
-        @SerializedName("jours") val daysList: List<DayJson>?,
-        @SerializedName("paiementsDisponibles") val paymentsList: List<PaymentOptionJson>?,
+        @SerializedName("jours", alternate = ["days"]) val daysList: List<DayJson>?,
+        @SerializedName("paiementsDisponibles", alternate = ["availablePaymentTypes"]) val paymentsList: List<PaymentOptionJson>?,
         @SerializedName("parkingMobileActif") val hasMobileParking: Boolean?,
         @SerializedName("carrierMetaData") val serviceProviderMetaDataJson: List<ServiceProvideMetaDataJson>? = null) {
 
 
-    data class PaymentOptionJson(@SerializedName("moyenDePaiement") val paymentMethod: String,
-                                 @SerializedName("typeDePaiement") val type: String,
-                                 @SerializedName("blocageMontantCommandeActif") val isBlockingOrderAmount: Boolean?,
-                                 @SerializedName("montantMaxCommande") val maxOrderAmount: Double?,
-                                 @SerializedName("blocageMontantPremiereCommandeActif") val isBlockingFirstOrderAmount: Boolean?,
-                                 @SerializedName("montantMaxPremiereCommande") val maxFirstOrderAmount: Double?,
-                                 @SerializedName("blocageMontantAlcoolActif") val isBlockingAlcoholOrderAmount: Boolean?,
-                                 @SerializedName("montantMaxAlcool") val maxAlcoholOrderAmount: Double?,
-                                 @SerializedName("cartesDisponibles") val paymentCardsList: List<String>?)
+    data class PaymentOptionJson(@SerializedName("moyenDePaiement", alternate = ["paymentMethod"]) val paymentMethod: String,
+                                 @SerializedName("typeDePaiement", alternate = ["paymentType"]) val type: String,
+                                 @SerializedName("blocageMontantCommandeActif", alternate = ["blockingOnOrderAmountEnabled"]) val isBlockingOrderAmount: Boolean?,
+                                 @SerializedName("montantMaxCommande", alternate = ["orderMaxAmount"]) val maxOrderAmount: Double?,
+                                 @SerializedName("blocageMontantPremiereCommandeActif", alternate = ["blockingOnFirstOrderAmountEnabled"]) val isBlockingFirstOrderAmount: Boolean?,
+                                 @SerializedName("montantMaxPremiereCommande", alternate = ["firstOrderMaxAmount"]) val maxFirstOrderAmount: Double?,
+                                 @SerializedName("blocageMontantAlcoolActif", alternate = ["blockingOnAlcoholAmountEnabled"]) val isBlockingAlcoholOrderAmount: Boolean?,
+                                 @SerializedName("montantMaxAlcool", alternate = ["alcoholMaxAmount"]) val maxAlcoholOrderAmount: Double?,
+                                 @SerializedName("cartesDisponibles", alternate = ["availableCards"]) val paymentCardsList: List<String>?)
 
     data class DayJson(@SerializedName("date") val date: String,
-                       @SerializedName("creneaux") val timeSlots: List<TimeSlotJson>?)
+                       @SerializedName("creneaux", alternate = ["timeSlots"]) val timeSlots: List<TimeSlotJson>?)
 
-    data class TimeSlotJson(@SerializedName("heureDebut") val start: String?,
-                            @SerializedName("heureFin") val end: String?,
-                            @SerializedName("idCreneau") val id: Int,
-                            @SerializedName("frais") val fees: Double?,
-                            @SerializedName("fraisMin") val feesMin: Double? = null,
-                            @SerializedName("prestataires") val serviceProviderJson: List<ServiceProviderJson>? = null,
-                            @SerializedName("typePeriode") val type: String?,
-                            @SerializedName("statut") val status: String?,
-                            @SerializedName("rayons") val rayonJson: List<RayonJson> = emptyList(),
-                            @SerializedName("fraisOfferts") val freeShipping: Boolean?)
+    data class TimeSlotJson(@SerializedName("heureDebut", alternate = ["deliveryTimeSlotStartDateTime"]) val start: String?,
+                            @SerializedName("heureFin", alternate = ["deliveryTimeSlotEndDateTime"]) val end: String?,
+                            @SerializedName("idCreneau", alternate = ["timeSlotId"]) val id: Int,
+                            @SerializedName("frais", alternate = ["costs"]) val fees: Double?,
+                            @SerializedName("fraisMin", alternate = ["minimumCosts"]) val feesMin: Double? = null,
+                            @SerializedName("prestataires", alternate = ["deliveryProvider"]) val serviceProviderJson: List<ServiceProviderJson>? = null,
+                            @SerializedName("typePeriode", alternate = ["periodType"]) val type: String?,
+                            @SerializedName("statut", alternate = ["status"]) val status: String?,
+                            @SerializedName("rayons", alternate = ["saleDepartments"]) val rayonJson: List<RayonJson> = emptyList(),
+                            @SerializedName("fraisOfferts", alternate = ["costsOffered"]) val freeShipping: Boolean?)
 
     data class ServiceProviderJson(
-            @SerializedName("id") val id: String,
+            @SerializedName("id", alternate = ["deliveryProviderId"]) val id: String,
             @SerializedName("fraisMin") val feesMin: Double?,
             @SerializedName("privateData") val privateData: String?,
             @SerializedName("deliveryCost") val deliveryCost: DeliveryCostJson?)
@@ -97,8 +95,8 @@ data class DeliveryMethodJson(
     )
 
     data class RayonJson(@SerializedName("id") val id: Int,
-                         @SerializedName("libelle") val labelRayon: String?,
-                         @SerializedName("produits") val productsIds: List<String>?,
+                         @SerializedName("libelle", alternate = ["label"]) val labelRayon: String?,
+                         @SerializedName("produits", alternate = ["items"]) val productsIds: List<String>?,
                          @SerializedName("status") val status: String?)
 
     enum class StatusRayonJson {

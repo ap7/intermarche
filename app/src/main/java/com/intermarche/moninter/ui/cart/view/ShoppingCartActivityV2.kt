@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.cart.view
 
-import android.content.Context
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -19,19 +18,11 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import kotlinx.android.synthetic.main.shopping_cart_activity_v2.*
 import timber.log.Timber
 
 class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_activity_v2) {
-
-    companion object {
-        fun createIntent(source: Context, paymentError: Boolean = false) = source.intentFor<ShoppingCartActivityV2>().apply {
-            putExtra(EXTRA_PAYMENT_ERROR, paymentError)
-        }
-
-    }
 
     /* ***************** */
     /*     Life cycle    */
@@ -145,7 +136,6 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
     }
 
     override fun validateCart(isRetry: Boolean) {
-        validate(isRetry, shoppingCartView)
+        validate(isRetry)
     }
-
 }

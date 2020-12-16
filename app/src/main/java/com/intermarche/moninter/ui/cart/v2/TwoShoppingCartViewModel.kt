@@ -16,7 +16,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -47,9 +47,9 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                userSession: UserSession,
                                userStoresManager: UserStoresManager,
                                locale: Locale,
-                               deliveryMethodsRepository: DeliveryMethodsRepository,
+                               getDeliveriesUseCase: GetDeliveriesUseCase,
                                private val androidResources: AndroidResources,
-                               tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart, locale, userStoresManager, deliveryMethodsRepository, userSession, tagContext = tagContext) {
+                               tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart, locale, userStoresManager, getDeliveriesUseCase, userSession, tagContext = tagContext) {
 
     val isLoading = ObservableBoolean()
     val numberProductIntermarche = ObservableString("")
@@ -278,6 +278,7 @@ interface TwoShoppingCartListener {
     fun onEmptyCartStateClick(isUserConnected: Boolean)
     fun onStoreSelectorClick()
     fun updateScreenName(screenName: String)
+
     //In case of a payment error, and the user has to stay on this screen, display the payment error message.
     fun showPaymentErrorMessage()
 }

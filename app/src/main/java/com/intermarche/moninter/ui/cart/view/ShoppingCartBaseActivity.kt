@@ -58,7 +58,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.toast
 import io.reactivex.CompletableObserver
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import kotlinx.android.synthetic.main.shopping_cart_activity.*
@@ -68,7 +67,7 @@ import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
-abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resourceId), OnDialogInteractionListener, Listener, ShouldLogoutListener{
+abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resourceId), OnDialogInteractionListener, Listener, ShouldLogoutListener {
 
     companion object {
         internal const val CLEAR_CART_DIALOG_SCREEN_TAG = "alert_cart_delete"
@@ -92,7 +91,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     internal var isEcommerceAvailable: Boolean = false
     internal val disposables = CompositeDisposable()
     internal var retryStepOne = false
-    internal lateinit var swipeRefresh : SwipeRefreshLayout
+    internal lateinit var swipeRefresh: SwipeRefreshLayout
     internal var dialog: DialogInterface? = null
     internal lateinit var shoppingCartView: BaseShoppingCartView
 
@@ -115,7 +114,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         checkPaymentError(intent)
     }
 
-    abstract fun onCreateShoppingCartView() : BaseShoppingCartView
+    abstract fun onCreateShoppingCartView(): BaseShoppingCartView
 
     override fun onShouldLogout() {
         tokenRefreshFailedLogOutUser()
@@ -139,7 +138,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             displaySnackbar(R.string.payment_validation_error_drop)
         }
     }
-
 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -363,7 +361,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         }
     }
 
-    abstract fun getSnackBarContainer() : View
+    abstract fun getSnackBarContainer(): View
 
 
 /* *********************************************
@@ -402,20 +400,19 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     abstract fun validateCart(isRetry: Boolean = false)
 
-    internal fun validate(isRetry: Boolean, view: BaseShoppingCartView) {
+    fun validate(isRetry: Boolean) {
         if (checkProductLimit()) return
-        val observable = getDeliveryObservable(isRetry)
-        disposables += observable
-                .flatMap {
-                    conflictCheck(it)
-                }
-                .doOnSubscribe { view.startLoading() }
-                .doFinally { view.stopLoading() }
+        disposables += viewModel.getDeliveriesObservable(isRetry)
+                .doOnSubscribe { shoppingCartView.startLoading() }
+                .doFinally { shoppingCartView.stopLoading() }
                 .subscribe(
                         {
-                            goTo(DeliveryMethodsActivity.createIntent(source = this,
-                                                                      deliveryMethods = it,
-                                                                      cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                            val deliveryMethods = it.itmDeliveryMethods
+                            deliveryMethods?.let {
+                                goTo(DeliveryMethodsActivity.createIntent(source = this,
+                                                                          deliveryMethods = deliveryMethods,
+                                                                          cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                            }
                         },
                         { throwable ->
                             Timber.e(throwable.toString())
@@ -425,25 +422,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 )
     }
 
-    private fun conflictCheck(it: DeliveryMethods): Single<DeliveryMethods> {
-        return if (viewModel.shouldShowCheckoutConflictScreen()) {
-            Single.error<DeliveryMethods>(viewModel.buildCheckoutConflicts())
-        } else {
-            Single.just(it)
-        }
-    }
-
-    private fun getDeliveryObservable(isRetry: Boolean): Single<DeliveryMethods> {
-        return if (isRetry) {
-            viewModel.shoppingCart.retryStepOne()
-        } else {
-            viewModel.observeDeliverySlots()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-        }
-    }
-
-    private fun checkProductLimit(): Boolean {
+    protected fun checkProductLimit(): Boolean {
         if (viewModel.isProductAdditionLimitExceededForProducts()) {
             val numberOfProductsToDelete = viewModel.shoppingCart.getItems(ITM).size - QuantityUpdateViewModel.MAXIMUM_ITM_PRODUCTS_COUNT
             showAddProductLimitationDialog(context = this, numberOfProductsToDelete = numberOfProductsToDelete)
@@ -470,7 +449,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         }
     }
 
-    internal fun startAccountCompletionFlow() {
+    private fun startAccountCompletionFlow() {
         goTo(AccountCompletionActivity.createIntent(this, isFromCart = true), COMPLETE_FORM_REQUEST_CODE)
     }
 
@@ -513,8 +492,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 }
             }
 
-            is ShoppingCartConflictFoundException ->{
-                goTo(CheckoutConflictActivity.createIntent(this,throwable.synchronizedItems.conflict))
+            is ShoppingCartConflictFoundException -> {
+                goTo(CheckoutConflictActivity.createIntent(this, throwable.synchronizedItems.conflict))
             }
             else -> {
                 val message = throwable.toCommonErrorString(resources)

@@ -3,9 +3,15 @@ package com.intermarche.moninter.domain.cart
 import android.os.Parcelable
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.MKP
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
+import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.ZonedDateTime
 
@@ -70,7 +76,8 @@ sealed class SynchronizedItems {
             val amount: Double,
             val numberItems: Int,
             val seller: CartSeller?,
-            val conflict: CheckoutConflicts? = null
+            val conflict: CheckoutConflicts? = null,
+            val delivery: Delivery? = null
     ) : Parcelable
 
     @Parcelize
@@ -89,4 +96,45 @@ sealed class SynchronizedItems {
         PDV, MKP
     }
 
+    @Parcelize
+    data class Delivery(val catalog: CartType?,
+                        val timeSlots: DeliveryMethods?,
+                        val packages: List<Package>?) : Parcelable {
+        @Parcelize
+        data class Package(
+                val leadTimeToShip: String? = null,
+                val allowedShippingTypes: List<ShippingType>?,
+                val items: List<PackageItem>
+        ) : Parcelable {
+            @Parcelize
+            data class ShippingType(val id: String?,
+                                    val name: String?,
+                                    val price: Double?
+            ) : Parcelable
+
+            @Parcelize
+            data class PackageItem(val id: String?,
+                                   val catalog: CartType?,
+                                   val unitPrice: String?,
+                                   val amount: Double?,
+                                   val quantity: String?
+            ) : Parcelable
+        }
+    }
+
+}
+
+fun FilledSynchronizedItems.getTimeSlots() = carts?.firstOrNull { it.cartType == PDV }?.delivery?.timeSlots
+fun FilledSynchronizedItems.getMkpPackages(): Map<CartSeller, List<Package>> {
+    val map = mutableMapOf<CartSeller, List<Package>>()
+    carts?.filter {
+        it.cartType == MKP
+    }?.map { cart ->
+        cart.delivery?.packages?.let { packages ->
+            cart.seller?.let { seller ->
+                map[seller] = packages
+            }
+        }
+    }
+    return map
 }

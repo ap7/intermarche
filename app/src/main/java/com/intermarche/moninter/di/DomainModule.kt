@@ -25,6 +25,9 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -202,8 +205,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideGetProductDetailsInteractor(productDetailsRepository: ProductDetailsRepository, storesManager: UserStoresManager,scoreLevelsRepository: ScoreLevelsRepository): GetProductDetailsInteractor {
-        return GetProductDetailsInteractor(productDetailsRepository, storesManager,scoreLevelsRepository)
+    fun provideGetProductDetailsInteractor(productDetailsRepository: ProductDetailsRepository, storesManager: UserStoresManager, scoreLevelsRepository: ScoreLevelsRepository): GetProductDetailsInteractor {
+        return GetProductDetailsInteractor(productDetailsRepository, storesManager, scoreLevelsRepository)
     }
 
     @Provides
@@ -289,7 +292,12 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideDynamicPositionRepository(remoteConfigContract: RemoteConfigContract, gson: Gson):DynamicPositionsRepository{
-        return DynamicPositionsRepositoryImp(remoteConfigContract,gson)
+    fun provideDynamicPositionRepository(remoteConfigContract: RemoteConfigContract, gson: Gson): DynamicPositionsRepository {
+        return DynamicPositionsRepositoryImp(remoteConfigContract, gson)
     }
+
+    @Provides
+    @Singleton
+    fun provideGetDeliveriesUseCase(deliveryMethodsRepository: DeliveryMethodsRepository,
+                                    deliveriesRepository: DeliveriesRepository): GetDeliveriesUseCase = GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository)
 }

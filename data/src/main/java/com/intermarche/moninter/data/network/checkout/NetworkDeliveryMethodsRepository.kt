@@ -47,8 +47,6 @@ class NetworkDeliveryMethodsRepository(private val checkoutApi: CheckoutApi,
                             }
                         }
                     }
-
-
 }
 
 // FIXME factorize rules for sync : make sure it has retroaction on local repo, and take care of CLEAR events

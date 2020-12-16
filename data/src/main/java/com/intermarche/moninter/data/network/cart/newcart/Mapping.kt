@@ -4,15 +4,24 @@ import com.intermarche.moninter.data.network.cart.VALORIZATION_STATUS_SUCCESS
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartJson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.DeliveryJson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.DeliveryJson.PackageJson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.DeliveryJson.PackageJson.PackageItemJson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.DeliveryJson.PackageJson.ShippingTypeJson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.ValorizationJson
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
+import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Cart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package.PackageItem
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package.ShippingType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
@@ -31,7 +40,7 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
         collectors = valorization?.collectors?.map {
             it.toCollector()
         } ?: emptyList(),
-        cartId = null,
+        cartId = globalCartId,
         detailPaniers = null,
         lotProductsList = carts?.firstOrNull { it.cartType == PDV }?.lotProductsList?.map { it.toDomain() }
                 ?: emptyList(),
@@ -49,8 +58,28 @@ private fun CartJson.toDomain(): Cart = Cart(
         amount = amount,
         numberItems = numberItems,
         seller = seller.toDomain(),
-        conflict = metaData?.invalid?.toCheckoutConflicts()
+        conflict = metaData?.invalid?.toCheckoutConflicts(),
+        delivery = delivery?.toDomain()
 )
+
+private fun DeliveryJson.toDomain() = Delivery(
+        catalog = catalog,
+        timeSlots = timeSlots?.toCheckoutMethods(),
+        packages = packages?.map { it.toDomain() })
+
+private fun PackageJson.toDomain() = Package(leadTimeToShip = leadTimeToShip,
+                                             allowedShippingTypes = allowedShippingTypes?.map { it.toDomain() },
+                                             items = items.map { it.toDomain() })
+
+private fun PackageItemJson.toDomain() = PackageItem(id = id,
+                                                     catalog = catalog,
+                                                     unitPrice = price,
+                                                     amount = amount,
+                                                     quantity = quantity)
+
+private fun ShippingTypeJson.toDomain() = ShippingType(id = id,
+                                                       name = name,
+                                                       price = price)
 
 private fun ShoppingCartJsonV2.ItemJson.toItem(seller: CartSeller): Item {
     return product.toProduct().let { domainProduct ->

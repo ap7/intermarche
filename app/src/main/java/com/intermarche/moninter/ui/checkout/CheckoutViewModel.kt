@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
-import android.content.res.Resources
 import android.os.Bundle
 import androidx.databinding.ObservableBoolean
 import com.google.gson.Gson
@@ -34,7 +33,8 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -113,11 +113,11 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         userSession: UserSession,
                         country: Account.Country,
                         private val usualProductsRepository: ProductSearchRepository,
-                        deliveryMethodsRepository: DeliveryMethodsRepository,
+                        getDeliveriesUseCase: GetDeliveriesUseCase,
                         val onlinePreferences: OnlinePreferences,
                         tagContext: TagContext,
                         val tagManager: TagManager,
-                        val adsFactory: AdsFactory) : BaseShoppingCartViewModel(shoppingCart, deliveryMethodsRepository = deliveryMethodsRepository, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext) {
+                        val adsFactory: AdsFactory) : BaseShoppingCartViewModel(shoppingCart, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext, deliveriesUseCase = getDeliveriesUseCase) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)
@@ -196,7 +196,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 .map { (it as LoyaltyCardBenefit).expirationDate as ZonedDateTime }.min()
     }.min()//TODO Test unitaire CF PR 694
 
-    fun closedRayonsItemList(listEan: List<String>): List<ShoppingCart.Item> {
+    fun closedRayonsItemList(listEan: List<String>): List<Item> {
         return if (listEan.isEmpty()) {
             emptyList()
         } else {
@@ -520,12 +520,14 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                 onlinePreferences.removeConsentAnimation()
             }
 
-
-    fun retryStepOne(items: List<ShoppingCart.Item> = emptyList(), accessMode: AccessMode? = null): Single<DeliveryMethods> {
+    fun retryStepOne(items: List<Item> = emptyList(), accessMode: AccessMode? = null): Observable<Deliveries> {
 
         return shoppingCart.retryStepOne(items)
                 .map {
-                    checkoutMethods = it
+                    val deliveryMethods = it.itmDeliveryMethods
+                    deliveryMethods?.let {
+                        checkoutMethods = it
+                    }
                     val deliveryPartners = getDeliveryServicesProvidersMetaDatas()
                     tagContext.updateStoreDeliveryPartners(deliveryPartners)
                     shoppingCartSummary = getCartSummary(ITM)
@@ -540,7 +542,6 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         sortedDeliveryMethodList = checkoutMethods.toSortedList()
         productCount = shoppingCartSummary.itemCount
         cartAmount = shoppingCartSummary.price
-
     }
 
     fun saveStartTime() {
@@ -674,7 +675,7 @@ internal fun DeliveryMethod.isAvailable(amountCart: Double): DeliveryMethodAvail
 }
 
 internal fun DeliveryMethod.isAboveMinimumOrder(amountCart: Double): Boolean = minAmount <= amountCart
-fun Collection<ShoppingCart.Item>.extractCumbersome(): List<ShoppingCart.Item> {
+fun Collection<Item>.extractCumbersome(): List<Item> {
     return filter { it.product.isCumbersome }
 }
 

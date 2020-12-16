@@ -58,7 +58,7 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -123,7 +123,6 @@ import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
-import com.intermarche.moninter.ui.tos.TosViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
@@ -189,6 +188,7 @@ import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewMod
 import com.intermarche.moninter.ui.substitution.SubstitutionViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugDetailViewModelFactory
 import com.intermarche.moninter.ui.tagdebug.TagDebugViewModelFactory
+import com.intermarche.moninter.ui.tos.TosViewModelFactory
 import com.intermarche.moninter.utils.HighlightUtils
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
@@ -334,7 +334,7 @@ class AppModule(private val application: Application) {
     fun provideShoppingCartViewModel(shoppingCart: ShoppingCart,
                                      userProfile: UserProfile,
                                      userSession: UserSession,
-                                     deliveryMethodsRepository: DeliveryMethodsRepository,
+                                     getDeliveriesUseCase: GetDeliveriesUseCase,
                                      locale: Locale,
                                      storesManager: UserStoresManager,
                                      productCategoryRepository: ProductCategoryRepository,
@@ -346,7 +346,7 @@ class AppModule(private val application: Application) {
                                      userSession = userSession,
                                      userStoresManager = storesManager,
                                      locale = locale,
-                                     deliveryMethodsRepository = deliveryMethodsRepository,
+                                     getDeliveriesUseCase = getDeliveriesUseCase,
                                      productCategoryRepository = productCategoryRepository,
                                      androidResources = androidResources,
                                      onlinePreferences = onlinePreferences,
@@ -443,7 +443,7 @@ class AppModule(private val application: Application) {
                                                  userSession: UserSession,
                                                  tagContext: TagContext,
                                                  adsFactory: AdsFactory): ProductListViewModelFamilyFactory {
-        return ProductListViewModelFamilyFactory(productSearchRepository=productSearchRepository, shoppingCart=shoppingCart, locale=locale,storesManager= storesManager, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
+        return ProductListViewModelFamilyFactory(productSearchRepository = productSearchRepository, shoppingCart = shoppingCart, locale = locale, storesManager = storesManager, resources = resources, exceptionReporter = exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory)
     }
 
     @Singleton
@@ -666,7 +666,7 @@ class AppModule(private val application: Application) {
                                                tagContext: TagContext,
                                                storesManager: UserStoresManager,
                                                adsFactory: AdsFactory): ProductListViewModelShopFactory {
-        return ProductListViewModelShopFactory(shopRepository, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory,storesManager =storesManager )
+        return ProductListViewModelShopFactory(shopRepository, shoppingCart, locale, resources, exceptionReporter, userSession = userSession, tagContext = tagContext, adsFactory = adsFactory, storesManager = storesManager)
     }
 
     @Provides
@@ -871,14 +871,14 @@ class AppModule(private val application: Application) {
                                         userSession: UserSession,
                                         userStoresManager: UserStoresManager,
                                         locale: Locale,
-                                        deliveryMethodsRepository: DeliveryMethodsRepository,
+                                        getDeliveriesUseCase: GetDeliveriesUseCase,
                                         androidResources: AndroidResources,
                                         tagContext: TagContext): TwoShoppingCartViewModel {
         return TwoShoppingCartViewModel(shoppingCart,
                                         userSession,
                                         userStoresManager,
                                         locale,
-                                        deliveryMethodsRepository,
+                                        getDeliveriesUseCase,
                                         androidResources,
                                         tagContext)
     }
@@ -954,6 +954,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideSmartConsoRecapViewModelFactory(accountService: AccountService, userProfile: UserProfile, onlinePreferences: OnlinePreferences, smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, androidResources: AndroidResources): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(accountService, userProfile, onlinePreferences, smartConsoPreferencesRepository, questionnairePreferencesRepository, androidResources)
+
     @Provides
     fun providePreferencesNutritionInnitListingViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): PreferencesNutritionInnitListingViewModelFactory {
         return PreferencesNutritionInnitListingViewModelFactory(scoreLevelsRepository)
@@ -961,7 +962,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideTosViewModelFactory( termsOfServiceApi: TermsOfServiceApi,  urlEnvConfig: UrlEnvConfig): TosViewModelFactory {
+    fun provideTosViewModelFactory(termsOfServiceApi: TermsOfServiceApi, urlEnvConfig: UrlEnvConfig): TosViewModelFactory {
         return TosViewModelFactory(termsOfServiceApi, urlEnvConfig)
     }
 }

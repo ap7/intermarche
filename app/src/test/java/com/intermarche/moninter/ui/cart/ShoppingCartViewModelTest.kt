@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import android.content.SharedPreferences
 import android.os.Build
 import android.text.SpannableString
 import com.google.common.truth.Truth
@@ -18,7 +19,8 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -32,6 +34,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
@@ -76,14 +79,15 @@ class ShoppingCartViewModelTest {
     @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
     @Mock private lateinit var universeRepository: ProductCategoryRepository
     @Mock private lateinit var storesManager: UserStoresManager
-    @Mock private lateinit var deliveryMethodsRepository: DeliveryMethodsRepository
+    @Mock private lateinit var getDeliveriesUseCase: GetDeliveriesUseCase
+    @Mock private lateinit var sharedPreferences: SharedPreferences
     private lateinit var resources: AndroidResources
 
     val productData = Data().domain
 
-    private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
-                                                                                                   isLoyaltyActive = false,
-                                                                                                   deliveryMethods = deliveryMethod)
+    private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = Deliveries(itmDeliveryMethods = DeliveryMethods(isDiscountActive = false,
+                                                                                                                                   isLoyaltyActive = false,
+                                                                                                                                   deliveryMethods = deliveryMethod))
 
     private fun product(price: Double) = Data().domain.product.copy(initialPrice = price)
 
@@ -155,6 +159,8 @@ class ShoppingCartViewModelTest {
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
+        FeatureFlippingLocal.init(sharedPreferences)
+        given(sharedPreferences.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willReturn(true)
         shoppingCart = mock()
         userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(sharedPreferencesStorage),
                                              IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson()))
@@ -166,7 +172,7 @@ class ShoppingCartViewModelTest {
                                           userSession = userSession,
                                           userStoresManager = storesManager,
                                           locale = locale,
-                                          deliveryMethodsRepository = deliveryMethodsRepository,
+                                          getDeliveriesUseCase = getDeliveriesUseCase,
                                           productCategoryRepository = universeRepository,
                                           androidResources = resources,
                                           onlinePreferences = mock(),
@@ -206,7 +212,7 @@ class ShoppingCartViewModelTest {
                               userSession = userSession,
                               userStoresManager = storesManager,
                               locale = mock(),
-                              deliveryMethodsRepository = deliveryMethodsRepository,
+                              getDeliveriesUseCase = getDeliveriesUseCase,
                               productCategoryRepository = universeRepository,
                               androidResources = resources,
                               onlinePreferences = mock(),
@@ -216,68 +222,68 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_succeed_in_cart_validation() {
+    fun should_succeed_in_cart_validation_with_new_Deliveries_API() {
         //given
         val minDeliveryAmount = 40.0
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(deliveryMethodsRepository.getDeliveryMethods(eq(store.id))).willReturn(Single.just(checkoutMethods))
+        given(getDeliveriesUseCase.getDeliveries(eq(store.id))).willReturn(Observable.just(checkoutMethods))
         given(shoppingCart.totalPriceItm).willReturn(minDeliveryAmount + 1)
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
 
         //when
-        val observer = viewModel.observeDeliverySlots().test()
+        val observer = viewModel.observeDeliveries().test()
 
         //then
         observer.assertValueAt(0) {
-            it.deliveryMethods[AccessMode.DRIVE]!!.minAmount == checkoutMethods.deliveryMethods[AccessMode.DRIVE]!!.minAmount
+            val deliveryMethods = it.itmDeliveryMethods
+            deliveryMethods!!.deliveryMethods.getValue(AccessMode.DRIVE).minAmount == checkoutMethods.itmDeliveryMethods!!.deliveryMethods.getValue(AccessMode.DRIVE).minAmount
+
         }
         observer.assertValueCount(1)
         observer.assertNoErrors()
         observer.assertComplete()
     }
 
-
     @Test
-    fun should_succeed_in_cart_validation_when_min_delivery_is_0() {
+    fun should_succeed_in_cart_validation_when_min_delivery_is_0_with_new_Deliveries_API() {
         //given
         val minDeliveryAmount = 0.0
         val productPrice = 25.0
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
 
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
-            Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+        given(getDeliveriesUseCase.getDeliveries(any())).will {
+            Observable.create<Deliveries> { emitter -> emitter.onNext(checkoutMethods) }
         }
         shoppingCart.addProductIntoCart(product(productPrice), 1, true, offerId = null)
-        val observer = TestObserver<DeliveryMethods>()
+        val observer = TestObserver<Deliveries>()
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
 
         //when
-        viewModel.observeDeliverySlots().subscribe(observer)
+        viewModel.observeDeliveries().subscribe(observer)
 
         //then
         observer.assertValueCount(1)
         observer.assertNoErrors()
-        observer.assertComplete()
     }
 
     @Test
-    fun should_throw_minimum_amount_exception() {
+    fun should_throw_minimum_amount_exception_with_new_Deliveries_API() {
         //given
         val minDeliveryAmount = 40.0
         val productPrice = 39.9
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
-            Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+        given(getDeliveriesUseCase.getDeliveries(any())).will {
+            Observable.create<Deliveries> { emitter -> emitter.onNext(checkoutMethods) }
         }
         shoppingCart.addProductIntoCart(product(productPrice), 1, true, offerId = null)
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
-        val observer = TestObserver<DeliveryMethods>()
+        val observer = TestObserver<Deliveries>()
 
         //when
-        viewModel.observeDeliverySlots().subscribe(observer)
+        viewModel.observeDeliveries().subscribe(observer)
 
         //then
         observer.assertError(MinimumOrderAmountNotReachedException::class.java)
@@ -288,18 +294,18 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_throw_no_delivery_options_exception() {
+    fun should_throw_no_delivery_options_exception_with_new_Deliveries_API() {
         //given
         val checkoutMethods = checkoutMethods(mutableMapOf())
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(deliveryMethodsRepository.getDeliveryMethods(any())).will {
-            Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+        given(getDeliveriesUseCase.getDeliveries(any())).will {
+            Observable.create<Deliveries> { emitter -> emitter.onNext(checkoutMethods) }
         }
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
-        val observer = TestObserver<DeliveryMethods>()
+        val observer = TestObserver<Deliveries>()
 
         //when
-        viewModel.observeDeliverySlots().subscribe(observer)
+        viewModel.observeDeliveries().subscribe(observer)
 
         //then
         observer.assertError(NoDeliveryOptionsException::class.java)
@@ -345,7 +351,7 @@ class ShoppingCartViewModelTest {
                                               userSession = userSession,
                                               userStoresManager = storesManager,
                                               locale = locale,
-                                              deliveryMethodsRepository = deliveryMethodsRepository,
+                                              getDeliveriesUseCase = getDeliveriesUseCase,
                                               productCategoryRepository = universeRepository,
                                               androidResources = resources,
                                               onlinePreferences = mock(),

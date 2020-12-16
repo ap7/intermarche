@@ -100,24 +100,34 @@ class CheckoutViewModelTest {
     private val itemsWithoutCumbersome = productData.domain.itemsWithoutCumbersome
 
     private val deliveryMethodsData = DeliveryMethodsData().domain
+
     @Mock
     private lateinit var shoppingCartSummary: ShoppingCartSummary
+
     @Mock
     private lateinit var shoppingCart: ShoppingCart
+
     @Mock
     private lateinit var placeOrderService: PlaceOrderService
+
     @Mock
     private lateinit var userProfile: UserProfile
+
     @Mock
     private lateinit var userAccount: Account
+
     @Mock
     private lateinit var couponRepository: CouponRepository
+
     @Mock
     private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+
     @Mock
     private lateinit var orderAnimationInteractor: GetOrderRecapAnimationsInteractor
+
     @Mock
     private lateinit var storeRepository: StoreRepository
+
     @Mock
     private lateinit var storesManager: UserStoresManager
 
@@ -650,7 +660,7 @@ class CheckoutViewModelTest {
                                            orderTypeId = "COMMANDE",
                                            paymentType = PaymentOption.Type.TERMINAL)
 
-        given(placeOrderService.placeOrder(orderExpected,viewModel.onOrderPlaced)).will {
+        given(placeOrderService.placeOrder(orderExpected, viewModel.onOrderPlaced)).will {
             Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
         //when
@@ -690,7 +700,7 @@ class CheckoutViewModelTest {
                                            orderTypeId = "COMMANDE",
                                            paymentType = PaymentOption.Type.TERMINAL)
 
-        given(placeOrderService.placeOrder(orderExpected,viewModel.onOrderPlaced)).will {
+        given(placeOrderService.placeOrder(orderExpected, viewModel.onOrderPlaced)).will {
             Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
         //when
@@ -884,7 +894,7 @@ class CheckoutViewModelTest {
     fun should_refresh_slots_when_delivery_address_changed() {
         // Given
         val deliveryMethod = deliveryMethodsData.shippingOption
-        viewModel.blockRefreshTimeSlot=false
+        viewModel.blockRefreshTimeSlot = false
 
         given(storeRepository.storeTimeSlots(eq(store.id)))
                 .willReturn(Single.just(DeliveryMethods(isLoyaltyActive = true,
@@ -902,7 +912,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_not_refresh_slots_when_delivery_address_did_not_change() {
         val deliveryMethod = deliveryMethodsData.shippingOption
-        viewModel.blockRefreshTimeSlot=false
+        viewModel.blockRefreshTimeSlot = false
         given(storeRepository.storeTimeSlots(eq(store.id))).willReturn(
                 Single.just(DeliveryMethods(isLoyaltyActive = true,
                                             isDiscountActive = true,
@@ -1002,7 +1012,7 @@ class CheckoutViewModelTest {
                                  storesManager = storesManager,
                                  androidResources = stringResource,
                                  country = franceCountry,
-                                 deliveryMethodsRepository = mock(),
+                                 getDeliveriesUseCase = mock(),
                                  usualProductsRepository = mock(),
                                  userSession = mock(),
                                  onlinePreferences = mock(),

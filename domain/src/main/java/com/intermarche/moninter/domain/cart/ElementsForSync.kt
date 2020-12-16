@@ -24,4 +24,6 @@ data class SnapshotItem(val productId: String,
                         val itemId: String? = null,
                         val itemParentId: String? = null,
                         val catalog: CatalogType? = null,
-                        val sellerId: String? = null)
+                        val sellerId: String? = null,
+                        val sellerName: String? = null,
+                        val productJson: String? = null)

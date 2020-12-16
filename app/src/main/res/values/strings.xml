@@ -1136,6 +1136,7 @@
     <string name="account_contact_form_detail_attach_file">Attacher un fichier</string>
     <string name="account_contact_form_detail_send_cta">Envoyer</string>
     <string name="account_contact_form_detail_barcode_scan">Scan de code-barres</string>
+    <string name="account_contact_form_detail_barcode_scan_fid">Scanner ma carte</string>
     <string name="account_contact_form_detail_pick_file">Choisissez un fichier</string>
     <string name="account_contact_form_detail_upload_file">Joindre un fichier</string>
     <string name="account_contact_form_detail_upload_file_restrictions">liste des fichiers acceptés :\n.pdf, .png, .jpg et .txt\nTaille max de la pièce jointe : 2 Mo</string>

@@ -211,7 +211,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         fidNumberTextInput.apply {
             wording = viewModel.fidNumber.get()
             editText?.let {
-                it.setOnTouchListener(it.getDrawableRightOnTouchListener { startBarcodeScanner(LOYALTY_BARCODE_REQUEST_CODE) })
+                it.setOnTouchListener(it.getDrawableRightOnTouchListener { startBarcodeScanner(LOYALTY_BARCODE_REQUEST_CODE, getString(R.string.account_contact_form_detail_barcode_scan_fid)) })
             }
             validator = Field.LoyaltyCardField::validate
             textChangeListener = viewModel.fidNumber::set
@@ -232,7 +232,7 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         // productBarcode
         productBarcodeTextInput.apply {
             editText?.let {
-                it.setOnTouchListener(it.getDrawableRightOnTouchListener { startBarcodeScanner(PRODUCT_BARCODE_REQUEST_CODE) })
+                it.setOnTouchListener(it.getDrawableRightOnTouchListener { startBarcodeScanner(PRODUCT_BARCODE_REQUEST_CODE, getString(R.string.account_contact_form_detail_barcode_scan)) })
             }
             textChangeListener = viewModel.productBarcode::set
         }
@@ -349,8 +349,8 @@ class AccountContactFormDetailsActivity : NavigableActivity(R.layout.account_sav
         datePickerDialog = showDatePicker(listener, expirationDate, R.string.account_contact_form_detail_product_expiration_date, LocalDate.now().plusYears(10).toEpochMilli())
     }
 
-    private fun startBarcodeScanner(requestCode: Int) {
-        startActivityForResult(SimpleBarCodeScannerActivity.createIntent(this, getString(R.string.account_contact_form_detail_barcode_scan)), requestCode)
+    private fun startBarcodeScanner(requestCode: Int, title: String) {
+        startActivityForResult(SimpleBarCodeScannerActivity.createIntent(this, title), requestCode)
     }
 
     private fun showOrdersList() {

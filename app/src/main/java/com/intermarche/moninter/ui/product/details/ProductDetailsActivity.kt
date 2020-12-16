@@ -55,6 +55,8 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.ui.widget.HighlightFeatureListener
+import com.intermarche.moninter.ui.widget.HighlightFeatureView
 import com.intermarche.moninter.utils.*
 import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
@@ -134,6 +136,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private var productDetails: ProductDetails? = null
     private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
+    private val highLightFeatureProduct by bindView<HighlightFeatureView>(R.id.highLightFeatureProduct)
     private val nutritionFactTab by bindView<TabLayout>(R.id.nutrition_tabs)
     private val nutritionTable by bindView<LinearLayout>(R.id.nutrition_table)
     private val tabLayout by bindView<TabLayout>(R.id.nav_bar_sections_product)
@@ -143,6 +146,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private var familyName: String? = null
     private var sendTag = false
     private var isScrollToNutritionTableEnabled = false
+    //Since the highlight display is tied to the scroll in the activity, we use a boolean as an intermediate value, to avoid hundreds of call to the sharedPrefs (hide detection & co)
+    private var highLightFeatureProductCanBeDisplayed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
@@ -193,6 +198,16 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             viewModel.scoreInnitReceivedObservable.observe(this, Observer {
                 highLightInnitSmiley()
             })
+        }
+        if (FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()) {
+            highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(HIGHLIGHT_FEATURE_DETAIL)
+            if (highLightFeatureProductCanBeDisplayed) {
+                highLightFeatureProduct.updateListener(object : HighlightFeatureListener {
+                    override fun onHighlightClicked() {
+                        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_DETAIL)
+                    }
+                })
+            }
         }
 
         nutritionFactTab.addOnTabSelectedListener(object : OnTabSelectedListener {
@@ -328,11 +343,29 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     }
 
     private fun updateScrollTabValue(scrollY: Int) {
-        if (scrollY  > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true) tabLayout.show(true) else tabLayout.go(true)
+        if (scrollY  > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true) {
+            tabLayout.show(true)
+            if (highLightFeatureProductCanBeDisplayed) {
+                if (viewModel.liveDataNavigationTabs.value?.contains(NavigationTabs.ALTERNATE) == true) {
+                    highlightUtils.displayFeatureHighlightIfAvailable(highLightFeatureProduct, HIGHLIGHT_FEATURE_DETAIL)
+                }
+            }
+        } else {
+            tabLayout.go(true)
+            if (highLightFeatureProductCanBeDisplayed) {
+                highLightFeatureProduct.go()
+            }
+        }
         var indexTab = -1
         viewModel.liveDataNavigationTabs.value?.forEachIndexed { index, navigationTabs ->
             if (scrollY > (scrollView.getTopCoordinateOfChild(navigationTabs.viewAnchor) - (scrollView.height / 4))) {
                 indexTab = index
+                if (highLightFeatureProductCanBeDisplayed) {
+                    if (navigationTabs == NavigationTabs.ALTERNATE) {
+                        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_DETAIL)
+                        highLightFeatureProduct.go()
+                    }
+                }
             }
         }
         if (indexTab != -1 && tabLayout.selectedTabPosition != indexTab) {

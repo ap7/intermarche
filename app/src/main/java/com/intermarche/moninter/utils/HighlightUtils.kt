@@ -21,6 +21,7 @@ const val HIGHLIGHT_PRODUCT_DETAILS = "highlight_2"
 
 const val HIGHLIGHT_FEATURE_BOTTOM_BAR = "highlight_feature_bottombar"
 const val HIGHLIGHT_FEATURE_ACCOUNT = "highlight_feature_account"
+const val HIGHLIGHT_FEATURE_DETAIL = "highlight_detail_product"
 
 class HighlightUtils(val context: Context, val userSession: UserSession) {
 

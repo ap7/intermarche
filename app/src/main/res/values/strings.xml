@@ -1313,10 +1313,10 @@
     <string name="delivery_shipping_address_zipcode_not_served">Cette ville n\'est pas desservie par le magasin</string>
     <string name="product_cell_origine">Origine :%1$s%2$s</string>
 
-    <string name="product_details_section_product">Produit</string>
-    <string name="product_details_section_infos">Infos</string>
+    <string name="product_details_section_product">Description</string>
+    <string name="product_details_section_infos">Informations</string>
     <string name="product_details_section_nutrition">Nutrition</string>
-    <string name="product_details_section_alternate">Produits alternatifs</string>
+    <string name="product_details_section_alternate">Recommandés</string>
     <string name="product_details_section_labels">Labels</string>
 
 	<string name="product_details_nutrition_facts">Nutrition</string>
@@ -1925,8 +1925,9 @@
     <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
 
 	<!-- Highlight features -->
-	<string name="highlight_new_feature">Nouvelle fonctionnalité!</string>
-	<string name="highlight_feature_innit">Personnalisez votre score Innit</string>
+	<string name="highlight_new_feature">Nouvelle\nfonctionnalité!</string>
+	<string name="highlight_feature_innit">Personnalisez\nvotre score Innit</string>
+	<string name="highlight_new">Nouveau !</string>
 
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
 

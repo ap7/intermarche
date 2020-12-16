@@ -379,6 +379,22 @@
 				app:tabMode="scrollable"
 				app:tabPaddingEnd="@dimen/value_16dp"
 				app:tabPaddingStart="@dimen/value_16dp" />
+
+			<com.intermarche.moninter.ui.widget.HighlightFeatureView
+				android:id="@+id/highLightFeatureProduct"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_24dp"
+				android:visibility="gone"
+				android:layout_marginEnd="@dimen/value_16dp"
+				app:layout_constraintRight_toRightOf="@id/nav_bar_sections_product"
+				app:layout_constraintTop_toTopOf="@id/nav_bar_sections_product"
+				app:nameFeature="@string/highlight_new"
+				app:orientationArrowFeature="top_right"
+				tools:visibility="visible" />
+
 		</androidx.constraintlayout.widget.ConstraintLayout>
+
+
 	</androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

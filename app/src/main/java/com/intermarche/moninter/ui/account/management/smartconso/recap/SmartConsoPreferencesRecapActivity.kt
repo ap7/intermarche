@@ -124,8 +124,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
             if (optinSwitchCompat.isChecked) {
                 updateOptin(true)
             } else {
-                if (viewModel.hasPreferences()) {
-                    showAlertDialog {
+                showAlertDialog {
                         this.setIcon(R.drawable.img_warning)
                         this.setTitle(R.string.smart_conso_optin_uncheck_dialog_title)
                         this.setMessage(R.string.smart_conso_optin_uncheck_dialog_message)
@@ -141,10 +140,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                             findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true
                         }
                     }
-                } else {
-                    tagManager.tagEvent(this@SmartConsoPrefencesRecapActivity, getString(R.string.interaction_my_score_optout), eventLabel = getString(R.string.event_label_disable))
-                    updateOptin(false)
-                }
+
             }
         }
 

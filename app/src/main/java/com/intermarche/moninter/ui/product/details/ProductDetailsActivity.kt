@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
 import com.criteo.storetailsdk.view.models.StoFormat
+import com.getkeepsafe.taptargetview.TapTargetView
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
@@ -38,7 +39,6 @@ import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartCons
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -58,8 +58,8 @@ import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.ui.widget.HighlightFeatureView
 import com.intermarche.moninter.utils.*
-import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.android.synthetic.main.product_details_activity.*
+import kotlinx.android.synthetic.main.product_details_header.*
 import kotlinx.android.synthetic.main.product_qualifaction_details_container_layout.*
 import kotlinx.android.synthetic.main.product_score_innit_section.*
 import timber.log.Timber
@@ -85,7 +85,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         private const val EXTRA_UNIVERSE_NAME = "universe_name"
         private const val EXTRA_SHELF_NAME = "shelf_name"
         private const val EXTRA_FAMILY_NAME = "family_name"
-        private const val DELAY_TIME_SCROLL: Long = 200
+        private const val DELAY_TIME_SCROLL: Long = 300
 
         fun createIntent(context: Context, product: Product, from: OpenedFrom?, universeName: String? = null, shelfName: String? = null, familyName: String? = null): Intent =
                 context.intentFor<ProductDetailsActivity>()
@@ -134,7 +134,6 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private var dialog: AlertDialog? = null
     lateinit var product: Product
     private var productDetails: ProductDetails? = null
-    private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
     private val highLightFeatureProduct by bindView<HighlightFeatureView>(R.id.highLightFeatureProduct)
     private val nutritionFactTab by bindView<TabLayout>(R.id.nutrition_tabs)
@@ -146,8 +145,11 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     private var familyName: String? = null
     private var sendTag = false
     private var isScrollToNutritionTableEnabled = false
+
     //Since the highlight display is tied to the scroll in the activity, we use a boolean as an intermediate value, to avoid hundreds of call to the sharedPrefs (hide detection & co)
     private var highLightFeatureProductCanBeDisplayed = false
+    //Used while showing highlights to block the tabbar display
+    private var blockTabBarDisplay = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
@@ -194,21 +196,8 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
-        if (highlightUtils.canShowHighlight(HIGHLIGHT_PRODUCT_DETAILS)) {
-            viewModel.scoreInnitReceivedObservable.observe(this, Observer {
-                highLightInnitSmiley()
-            })
-        }
-        if (FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()) {
-            highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(HIGHLIGHT_FEATURE_DETAIL)
-            if (highLightFeatureProductCanBeDisplayed) {
-                highLightFeatureProduct.updateListener(object : HighlightFeatureListener {
-                    override fun onHighlightClicked() {
-                        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_DETAIL)
-                    }
-                })
-            }
-        }
+
+        initHighlights()
 
         nutritionFactTab.addOnTabSelectedListener(object : OnTabSelectedListener {
             override fun onTabReselected(p0: Tab?) {
@@ -300,113 +289,6 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled())
     }
 
-    private fun createTabsFromSections(list: List<NavigationTabs>) {
-        // We construct the title and the anchor view for each enum needed
-        list.forEach {
-            it.fetchValues(this)
-        }
-
-        if (list.isNotEmpty()) {
-            list.forEachIndexed { index, sectionInfos ->
-                tabLayout.addTab(tabLayout.newTab())
-                tabLayout.getTabAt(index)?.text = sectionInfos.titleTab
-            }
-
-            tabLayout.addOnTabSelectedListener(listenerTabsNavigation)
-            scrollView.setOnScrollChangeListener { _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
-                updateScrollTabValue(scrollY)
-            }
-        }
-    }
-
-    private val listenerTabsNavigation = object : OnTabSelectedListener {
-        override fun onTabSelected(tab: Tab?) {
-            scrollToTab(tab)
-        }
-
-        override fun onTabUnselected(tab: Tab?) {
-        }
-
-        override fun onTabReselected(tab: Tab?) {
-            scrollToTab(tab)
-        }
-
-    }
-
-    private fun scrollToTab(unsafeTab: Tab?) {
-        unsafeTab?.let { tab ->
-            val selectedTab = viewModel.getTabFromIndex(tab.position)
-            selectedTab?.let {
-                scrollView.smoothScrollBy(0, scrollView.getTopCoordinateOfChild(it.viewAnchor) - scrollView.scrollY - tabLayout.height)
-            }
-        }
-    }
-
-    private fun updateScrollTabValue(scrollY: Int) {
-        if (scrollY  > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true) {
-            tabLayout.show(true)
-            if (highLightFeatureProductCanBeDisplayed) {
-                if (viewModel.liveDataNavigationTabs.value?.contains(NavigationTabs.ALTERNATE) == true) {
-                    highlightUtils.displayFeatureHighlightIfAvailable(highLightFeatureProduct, HIGHLIGHT_FEATURE_DETAIL)
-                }
-            }
-        } else {
-            tabLayout.go(true)
-            if (highLightFeatureProductCanBeDisplayed) {
-                highLightFeatureProduct.go()
-            }
-        }
-        var indexTab = -1
-        viewModel.liveDataNavigationTabs.value?.forEachIndexed { index, navigationTabs ->
-            if (scrollY > (scrollView.getTopCoordinateOfChild(navigationTabs.viewAnchor) - (scrollView.height / 4))) {
-                indexTab = index
-                if (highLightFeatureProductCanBeDisplayed) {
-                    if (navigationTabs == NavigationTabs.ALTERNATE) {
-                        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_DETAIL)
-                        highLightFeatureProduct.go()
-                    }
-                }
-            }
-        }
-        if (indexTab != -1 && tabLayout.selectedTabPosition != indexTab) {
-            tabLayout.removeOnTabSelectedListener(listenerTabsNavigation)
-            tabLayout.getTabAt(indexTab)?.select()
-            tabLayout.addOnTabSelectedListener(listenerTabsNavigation)
-        }
-    }
-
-    /** Enum used to construct the TabItems
-     * Since not ALL the sections must be added to the TabLayout, and some of their names are smaller,
-     * we manually add a short name and the reference ID of the view it is linked to
-     * @see ProductDetailsViewModel.getDisplayConditionForTab() for the display boolean condition
-     * Add an Enum entry here if you want another tab
-     */
-    enum class NavigationTabs(private val titleId: Int, private val viewId: Int,
-                              var titleTab: String = "", var viewAnchor: View? = null,
-                                var shouldBeDisplayed: Boolean = false) {
-        PRODUCT(R.string.product_details_section_product, R.id.product_image_pager, shouldBeDisplayed = true),
-        INFOS(R.string.product_details_section_infos, R.id.section_infos),
-        NUTRITION(R.string.product_details_section_nutrition, R.id.section_nutritions),
-        ALTERNATE(R.string.product_details_section_alternate, R.id.section_alternatives),
-        LABELS(R.string.product_details_section_labels, R.id.section_qualifs);
-
-        fun fetchValues(activity: Activity) {
-            titleTab = activity.getString(titleId)
-            viewAnchor = activity.findViewById(viewId)
-        }
-    }
-
-    private fun highLightInnitSmiley() {
-        scrollView.post {
-            scrollToView(details_product_header, false)
-            viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
-                val viewHighlighted = if (it) image_avoid_score else divider_score_container
-                highlightUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc)
-            }
-
-        }
-    }
-
     private fun scrollToView(view: View?, smoothScroll: Boolean) {
         view?.post {
             val rect = Rect(0, 0, view.width, view.height)
@@ -414,9 +296,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
                 view.requestRectangleOnScreen(rect, !smoothScroll)
             }
         }
-
     }
-
 
     override fun handleBack(intent: Intent) {
         supportFinishAfterTransition()
@@ -590,8 +470,171 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         goTo(createIntent(this, product, null))
     }
 
-}
+    //region Highlights methods and utils
+    private fun initHighlights() {
+        if (highlightUtils.canShowHighlight(HIGHLIGHT_PRODUCT_DETAILS)) {
+            viewModel.scoreInnitReceivedObservable.observe(this, Observer {
+                highLightInnitScore()
+            })
+        }
+        if (FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()) {
+            highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(HIGHLIGHT_FEATURE_DETAIL)
+            if (highLightFeatureProductCanBeDisplayed) {
+                highLightFeatureProduct.updateListener(object : HighlightFeatureListener {
+                    override fun onHighlightClicked() {
+                        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_DETAIL)
+                    }
+                })
+            }
+        }
+    }
 
+    private fun highLightInnitScore() {
+        // Temporary block tabbar highlight to avoid displaying it while scrolling
+        highLightFeatureProductCanBeDisplayed = false
+        blockTabBarDisplay = true
+
+        scrollToViewDelayedAndTrigger(details_product_header) {
+            viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
+                val viewHighlighted = if (it) image_avoid_score else divider_score_container
+                highlightUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc, listener = object : TapTargetView.Listener() {
+                    override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
+                        super.onTargetDismissed(view, userInitiated)
+                        highLightAdditives()
+                    }
+                })
+            }
+        }
+    }
+
+    private fun highLightAdditives() {
+        if (text_additives_know_more.visibility == VISIBLE) {
+            scrollToViewDelayedAndTrigger(text_additives_know_more) {
+                highlightUtils.showHighlight(this, HIGHLIGHT_PRODUCT_ADDITIVES, text_additives_know_more, R.string.score_highlight_product_additives_title, R.string.score_highlight_product_additives_desc,  listener = object : TapTargetView.Listener() {
+                    override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
+                        super.onTargetDismissed(view, userInitiated)
+                        resetScreenStateAfterHighlightsDisplay()
+                    }
+                })
+            }
+        } else {
+            resetScreenStateAfterHighlightsDisplay()
+        }
+    }
+
+    private fun resetScreenStateAfterHighlightsDisplay() {
+        scrollView.smoothScrollTo(0, 0)
+        highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(HIGHLIGHT_FEATURE_DETAIL)
+        blockTabBarDisplay = false
+    }
+
+    private fun scrollToViewDelayedAndTrigger(view: View, funct: () -> Unit = {  }) {
+        Handler().postDelayed({
+            scrollView.smoothScrollBy(0, scrollView.getTopCoordinateOfChild(view) - scrollView.scrollY - tabLayout.height - (scrollView.height / 4))
+            Handler().postDelayed({ funct.invoke() }, DELAY_TIME_SCROLL)
+        }, DELAY_TIME_SCROLL)
+    }
+    //endregion
+
+    //region Tabs
+    private fun createTabsFromSections(list: List<NavigationTabs>) {
+        // We construct the title and the anchor view for each enum needed
+        list.forEach {
+            it.fetchValues(this)
+        }
+
+        if (list.isNotEmpty()) {
+            list.forEachIndexed { index, sectionInfos ->
+                tabLayout.addTab(tabLayout.newTab())
+                tabLayout.getTabAt(index)?.text = sectionInfos.titleTab
+            }
+
+            tabLayout.addOnTabSelectedListener(listenerTabsNavigation)
+            scrollView.setOnScrollChangeListener { _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
+                updateScrollTabValue(scrollY)
+            }
+        }
+    }
+
+    private val listenerTabsNavigation = object : OnTabSelectedListener {
+        override fun onTabSelected(tab: Tab?) {
+            scrollToTab(tab)
+        }
+
+        override fun onTabUnselected(tab: Tab?) {
+        }
+
+        override fun onTabReselected(tab: Tab?) {
+            scrollToTab(tab)
+        }
+
+    }
+
+    private fun scrollToTab(unsafeTab: Tab?) {
+        unsafeTab?.let { tab ->
+            val selectedTab = viewModel.getTabFromIndex(tab.position)
+            selectedTab?.let {
+                scrollView.smoothScrollBy(0, scrollView.getTopCoordinateOfChild(it.viewAnchor) - scrollView.scrollY - tabLayout.height)
+            }
+        }
+    }
+
+    private fun updateScrollTabValue(scrollY: Int) {
+        if (scrollY  > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true && !blockTabBarDisplay) {
+            tabLayout.show(true)
+            if (highLightFeatureProductCanBeDisplayed) {
+                if (viewModel.liveDataNavigationTabs.value?.contains(NavigationTabs.ALTERNATE) == true) {
+                    highlightUtils.displayFeatureHighlightIfAvailable(highLightFeatureProduct, HIGHLIGHT_FEATURE_DETAIL)
+                }
+            }
+        } else {
+            tabLayout.go(true)
+            if (highLightFeatureProductCanBeDisplayed) {
+                highLightFeatureProduct.go()
+            }
+        }
+        var indexTab = -1
+        viewModel.liveDataNavigationTabs.value?.forEachIndexed { index, navigationTabs ->
+            if (scrollY > (scrollView.getTopCoordinateOfChild(navigationTabs.viewAnchor) - (scrollView.height / 4))) {
+                indexTab = index
+                if (highLightFeatureProductCanBeDisplayed) {
+                    if (navigationTabs == NavigationTabs.ALTERNATE) {
+                        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_DETAIL)
+                        highLightFeatureProduct.go()
+                    }
+                }
+            }
+        }
+        if (indexTab != -1 && tabLayout.selectedTabPosition != indexTab) {
+            tabLayout.removeOnTabSelectedListener(listenerTabsNavigation)
+            tabLayout.getTabAt(indexTab)?.select()
+            tabLayout.addOnTabSelectedListener(listenerTabsNavigation)
+        }
+    }
+
+    /** Enum used to construct the TabItems
+     * Since not ALL the sections must be added to the TabLayout, and some of their names are smaller,
+     * we manually add a short name and the reference ID of the view it is linked to
+     * @see ProductDetailsViewModel.getDisplayConditionForTab() for the display boolean condition
+     * Add an Enum entry here if you want another tab
+     */
+    enum class NavigationTabs(private val titleId: Int, private val viewId: Int,
+                              var titleTab: String = "", var viewAnchor: View? = null,
+                              var shouldBeDisplayed: Boolean = false) {
+        PRODUCT(R.string.product_details_section_product, R.id.product_image_pager, shouldBeDisplayed = true),
+        INFOS(R.string.product_details_section_infos, R.id.section_infos),
+        NUTRITION(R.string.product_details_section_nutrition, R.id.section_nutritions),
+        ALTERNATE(R.string.product_details_section_alternate, R.id.section_alternatives),
+        LABELS(R.string.product_details_section_labels, R.id.section_qualifs);
+
+        fun fetchValues(activity: Activity) {
+            titleTab = activity.getString(titleId)
+            viewAnchor = activity.findViewById(viewId)
+        }
+    }
+    //endregion
+
+}
 
 enum class OpenedFrom(val hasTransition: Boolean) {
     FROM_SEARCH(true),

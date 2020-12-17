@@ -18,6 +18,7 @@ const val SHARED_PREFS_HIGHLIGHT = "sharedprefs_highlight"
 const val HIGHLIGHT_LIST = "highlight_1"
 const val HIGHLIGHT_CUSTOM_LIST = "highlight_1_custom"
 const val HIGHLIGHT_PRODUCT_DETAILS = "highlight_2"
+const val HIGHLIGHT_PRODUCT_ADDITIVES = "highlight_additives"
 
 const val HIGHLIGHT_FEATURE_BOTTOM_BAR = "highlight_feature_bottombar"
 const val HIGHLIGHT_FEATURE_ACCOUNT = "highlight_feature_account"

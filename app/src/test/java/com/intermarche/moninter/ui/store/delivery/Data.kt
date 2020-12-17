@@ -232,7 +232,8 @@ class Data {
                                            volumeExtraCost = 1,
                                            daysList = listOf(day1, day2),
                                            paymentsList = listOf(payment),
-                                           hasMobileParking = false)
+                                           hasMobileParking = false,
+                                           isMovingForThePlanet = false)
         val shippingOption = DeliveryMethod(accessMode = SHIPPING,
                                             deliveryType = "DOMICILE",
                                             serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
@@ -259,7 +260,8 @@ class Data {
                                             volumeExtraCost = 1,
                                             daysList = listOf(day3, day4),
                                             paymentsList = listOf(payment),
-                                            hasMobileParking = false)
+                                            hasMobileParking = false,
+                                            isMovingForThePlanet = false)
 
         val smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212")
 

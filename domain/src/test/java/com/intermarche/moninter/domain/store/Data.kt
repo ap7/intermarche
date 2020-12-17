@@ -197,7 +197,8 @@ object Data {
                                        volumeExtraCost = 4,
                                        daysList = listOf(fullSlotsDay1, availableSlotsDay, mixedAvailabilitySlotsDay),
                                        paymentsList = listOf(),
-                                       hasMobileParking = false)
+                                       hasMobileParking = false,
+                                       isMovingForThePlanet = false)
     val shippingOption = DeliveryMethod(accessMode = Store.AccessMode.SHIPPING,
                                         deliveryType = Store.AccessMode.SHIPPING.value,
                                         serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
@@ -224,7 +225,8 @@ object Data {
                                         volumeExtraCost = 3,
                                         daysList = listOf(fullSlotsDay2, mixedAvailabilitySlotsDay, availableSlotsDay),
                                         paymentsList = listOf(),
-                                        hasMobileParking = false)
+                                        hasMobileParking = false,
+                                        isMovingForThePlanet = false)
 
     val deliveryMethods = DeliveryMethods(isDiscountActive = true,
                                           isLoyaltyActive = true,

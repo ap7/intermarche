@@ -21,6 +21,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
     interface Callbacks {
         fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean = false, accessMode: AccessMode?)
+        fun onNeedBagUpdate(newValue: Boolean)
     }
 
     protected lateinit var viewManager: DeliverySlotsViewManager
@@ -84,20 +85,23 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
             isInEmptyState = deliveryMethodAvailabilityStatus.isEmptyView()
 
             viewManager = DeliverySlotsViewManager(view = view,
-                                                   timeSlotView = TimeSlotsView(
-                           view = view.findViewById(R.id.time_slot_picker_list),
-                            accessMode = deliveryMethod.accessMode,
-                            days = deliveryMethod.daysList,
-                            benefitExpirationDate = benefitExpirationDate,
-                            onDeliverySlotSelected = { timeSlot ->
-                                callbacks?.onTimeSlotPicked(timeSlot, accessMode = deliveryMethod.accessMode)
-                            },
-                            isInSingleMode = isInSingleMode,
-                            shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
-                            price = cartSummary.price),
-                            emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                 deliveryMethod.toImage(),
-                                 deliveryMethodAvailabilityStatus))
+                                                   timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
+                                                                                accessMode = deliveryMethod.accessMode,
+                                                                                days = deliveryMethod.daysList,
+                                                                                benefitExpirationDate = benefitExpirationDate,
+                                                                                onDeliverySlotSelected = { timeSlot ->
+                                                                                    callbacks?.onTimeSlotPicked(timeSlot, accessMode = deliveryMethod.accessMode)
+                                                                                },
+                                                                                isInSingleMode = isInSingleMode,
+                                                                                shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
+                                                                                price = cartSummary.price,
+                                                                                onNeedBagUpdate = { newValue ->
+                                                                                    callbacks?.onNeedBagUpdate(newValue)
+                                                                                },
+                                                                                isMovingForThePlanet = deliveryMethod.isMovingForThePlanet),
+                                                   emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
+                                                                                 deliveryMethod.toImage(),
+                                                                                 deliveryMethodAvailabilityStatus))
 
             if (isInEmptyState) {
                 viewManager.showEmptyView()

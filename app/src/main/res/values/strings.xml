@@ -1759,6 +1759,9 @@
     <string name="delivery_services_provider_fees_remak_location_fees_only">*dont %s de frais d’étage</string>
     <string name="delivery_service_provider_title">Prestataire de livraison</string>
 
+	<!--Delivery - Moving for the planet-->
+	<string name="delivery_slot_moving_for_the_planet">Faites un geste pour la planète en récupérant votre commande avec vos propres sacs.</string>
+
     <!--App Shortcuts-->
     <string name="shortcut_fid_label_short">Fidélité</string>
     <string name="shortcut_fid_label_long">Acceder à ma fidelité</string>

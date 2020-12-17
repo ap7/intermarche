@@ -57,7 +57,8 @@ class ShippingExtraCostViewModelTest {
                 daysList = listOf(),
                 paymentsList = listOf(),
                 hasMobileParking = false,
-                serviceProvidersMetaData = null)
+                serviceProvidersMetaData = null,
+                isMovingForThePlanet = false)
 
         return ShippingExtraCostViewModel(deliveryMethod)
     }

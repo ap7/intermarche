@@ -156,7 +156,8 @@ class ShoppingCartViewModelTest {
                                                                    volumeExtraCost = 0,
                                                                    daysList = listOf(),
                                                                    paymentsList = listOf(),
-                                                                   hasMobileParking = false)
+                                                                   hasMobileParking = false,
+                                                                   isMovingForThePlanet = false)
 
     @Before
     fun before() {

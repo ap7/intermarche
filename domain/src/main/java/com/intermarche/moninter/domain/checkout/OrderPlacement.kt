@@ -19,7 +19,9 @@ data class OrderPlacement(val storeId: String,
                           val idJackpotAccepted: List<Int>? = null,
                           val paymentType: DeliveryMethod.PaymentOption.Type,
                           var paymentCard: PaymentCard? = null,
-                          var serviceProvider: ServiceProvider? = null) {
+                          var serviceProvider: ServiceProvider? = null,
+                          var needBag: Boolean? = null) {
+
     data class SmsInfos(val optin: Boolean, val phoneNumber: String?)
 }
 

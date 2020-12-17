@@ -247,7 +247,8 @@ class Data {
                                            volumeExtraCost = 20,
                                            daysList = listOf(day1, day2),
                                            paymentsList = listOf(payment),
-                                           hasMobileParking = false)
+                                           hasMobileParking = false,
+                                           isMovingForThePlanet = false)
         val shippingOption = DeliveryMethod(accessMode = SHIPPING,
                                             deliveryType = SHIPPING.value,
                                             serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
@@ -274,7 +275,8 @@ class Data {
                                             volumeExtraCost = 20,
                                             daysList = listOf(day3, day4),
                                             paymentsList = listOf(payment),
-                                            hasMobileParking = false)
+                                            hasMobileParking = false,
+                                            isMovingForThePlanet = false)
 
         val smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212")
 
@@ -340,7 +342,8 @@ class Data {
                                daysList = listOf(day1, day2),
                                paymentsList = listOf(payment1),
                                hasMobileParking = false,
-                               serviceProviderMetaDataJson = null)
+                               serviceProviderMetaDataJson = null,
+                               isMovingForThePlanet = false)
         }
 
         val responseShipping by lazy {
@@ -370,7 +373,8 @@ class Data {
                                daysList = listOf(day3, day4),
                                paymentsList = listOf(payment1),
                                hasMobileParking = null,
-                               serviceProviderMetaDataJson = null)
+                               serviceProviderMetaDataJson = null,
+                               isMovingForThePlanet = false)
         }
 
         val day1 by lazy {

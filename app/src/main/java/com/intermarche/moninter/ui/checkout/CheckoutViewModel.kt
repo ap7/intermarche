@@ -417,6 +417,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
 
+    fun updateNeedBag(newValue: Boolean?) {
+        form.needBag = newValue
+    }
+
     //================================================
     // Validation
     //================================================
@@ -467,6 +471,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         var pickedSlot: TimeSlotInfo? = null
         var pickedDeliveryMethod: DeliveryMethod? = null
         var useCoupons: Boolean = false
+        var needBag: Boolean? = null
     }
 
     private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: List<Int>?, serviceProvider: ServiceProvider?) = OrderPlacement(
@@ -481,7 +486,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             paymentCard = paymentCard,
             idJackpotAccepted = idJackPotAccepted,
             useCoupons = useCoupons,
-            serviceProvider = serviceProvider)
+            serviceProvider = serviceProvider,
+            needBag = needBag)
 
     //TODO: Test
     private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount() ?: .0)

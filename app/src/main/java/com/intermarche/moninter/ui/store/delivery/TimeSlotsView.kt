@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store.delivery
 import android.content.Context
 import android.view.View
 import android.widget.TextView
+import androidx.appcompat.widget.SwitchCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
 import androidx.recyclerview.widget.RecyclerView
@@ -35,18 +36,24 @@ import org.threeten.bp.ZonedDateTime
 class TimeSlotsView(private val view: RecyclerView,
                     private val accessMode: AccessMode,
                     private val isInSingleMode: Boolean = false,
-                    days: List<DeliveryMethod.Day>,
+                    days: List<Day>,
                     private val benefitExpirationDate: ZonedDateTime? = null,
                     onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
                     private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
-                    private val price: Double? = null) {
+                    private val price: Double? = null,
+                    private val onNeedBagUpdate: ((Boolean) -> Unit)? = null,
+                    private val isMovingForThePlanet: Boolean = false) {
 
     private val adapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
                 Binder<Item, UiDeliverySlotDesc>(R.id.type_delivery_slot_desc,
                                                  R.layout.delivery_slot_desc,
-                                                 { view -> DeliverySlotDescView(view) }),
-
+                                                 { view -> DeliverySlotDescView(view) }
+                ),
+                Binder<Item, BagManagementItem>(R.id.type_delivery_slot_bag_management,
+                                                R.layout.delivery_slot_bag_management,
+                                                { view -> BagManagementView(view, onNeedBagUpdate) }
+                ),
                 Binder<Item, UiTimeSlotItem>(R.id.type_delivery_slot_item,
                                              R.layout.delivery_slot_list_item,
                                              { view -> TimeSlotItemView(view, onDeliverySlotSelected) }
@@ -105,6 +112,14 @@ class TimeSlotsView(private val view: RecyclerView,
             }
         }
         listItems.add(0, UiDeliverySlotDesc(accessMode, isInSingleMode, AndroidResources(view.context), price, shippingExtraCostViewModel))
+
+        if (accessMode == AccessMode.DRIVE && FeatureFlippingConfig.isBagManagementEnabled()) {
+            onNeedBagUpdate?.let { it(true) } // init needBag to true if FF is true
+            if (isMovingForThePlanet) {
+                listItems.add(1, BagManagementItem())
+            }
+        }
+
         adapter.setItems(listItems, notifyChanges = false)
     }
 
@@ -161,13 +176,23 @@ class TimeSlotsView(private val view: RecyclerView,
     }
 
     class ClosedRayonErrorMessageView(override val view: View) : ViewHolderDelegate<ClosedRayonErrorMessage> {
-        override fun bindItem(item: ClosedRayonErrorMessage) {
-        }
+        override fun bindItem(item: ClosedRayonErrorMessage) { }
     }
 
     class BonusExpirationErrorMessageView(override val view: View) : ViewHolderDelegate<BonusExpirationErrorMessage> {
-        override fun bindItem(item: BonusExpirationErrorMessage) {
+        override fun bindItem(item: BonusExpirationErrorMessage) { }
+    }
 
+    class BagManagementItem : Item {
+        override val viewType = R.id.type_delivery_slot_bag_management
+    }
+
+    class BagManagementView(override val view: View, private val onNeedBagUpdate: ((Boolean) -> Unit)?) : ViewHolderDelegate<BagManagementItem> {
+        override fun bindItem(item: BagManagementItem) {
+            val switchView = view.findViewById<SwitchCompat>(R.id.delivery_slot_moving_for_the_planet_switch)
+            onNeedBagUpdate?.let {
+                switchView.setOnCheckedChangeListener { _, newValue -> it(!newValue) }
+            }
         }
     }
 }

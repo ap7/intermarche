@@ -144,8 +144,10 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
             return
         }
         updateTimeSlotAndGoNextStep(item.slot, showMessageDelete)
+    }
 
-
+    override fun onNeedBagUpdate(newValue: Boolean) {
+        viewModel.updateNeedBag(newValue)
     }
 
 

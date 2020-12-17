@@ -191,7 +191,8 @@ class Data {
                                volumeExtraCost = 20,
                                daysList = listOf(day1, day2),
                                paymentsList = listOf(payment1),
-                               hasMobileParking = false)
+                               hasMobileParking = false,
+                               isMovingForThePlanet = false)
         }
 
         val responseShipping by lazy {
@@ -220,7 +221,8 @@ class Data {
                                volumeExtraCost = 20,
                                daysList = listOf(day3, day4),
                                paymentsList = listOf(payment1),
-                               hasMobileParking = null)
+                               hasMobileParking = null,
+                               isMovingForThePlanet = false)
         }
 
         private val day1 by lazy {

@@ -314,5 +314,6 @@ private fun createDeliveryMethod(accessMode: Store.AccessMode,
                           volumeExtraCost = 0,
                           daysList = listOf(),
                           paymentsList = listOf(),
-                          hasMobileParking = false)
+                          hasMobileParking = false,
+                          isMovingForThePlanet = false)
 }

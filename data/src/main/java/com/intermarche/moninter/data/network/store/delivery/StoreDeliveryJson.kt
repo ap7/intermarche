@@ -53,6 +53,7 @@ data class DeliveryMethodJson(
         @SerializedName("jours", alternate = ["days"]) val daysList: List<DayJson>?,
         @SerializedName("paiementsDisponibles", alternate = ["availablePaymentTypes"]) val paymentsList: List<PaymentOptionJson>?,
         @SerializedName("parkingMobileActif") val hasMobileParking: Boolean?,
+        @SerializedName("isMovingForThePlanet") val isMovingForThePlanet: Boolean?,
         @SerializedName("carrierMetaData") val serviceProviderMetaDataJson: List<ServiceProvideMetaDataJson>? = null) {
 
 

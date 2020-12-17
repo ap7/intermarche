@@ -45,6 +45,7 @@ data class DeliveryMethod(
         val daysList: List<Day>,
         val paymentsList: List<PaymentOption>,
         val hasMobileParking: Boolean,
+        val isMovingForThePlanet: Boolean,
         val serviceProvidersMetaData: List<ServiceProviderMetaData>? = null) : Parcelable {
 
     enum class ServiceStatus { ACTIVE, TEMPORARILY_UNAVAILABLE, IS_NOT_SERVED }

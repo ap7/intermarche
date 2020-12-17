@@ -86,7 +86,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
         val progressionFloat = newValue.toFloat()
         val maxFloat = max.get().toFloat()
         val ratio = progressionFloat / maxFloat
-        ValueAnimator.ofFloat(currentRatio, ratio)?.apply {
+        ValueAnimator.ofFloat(currentRatio, ratio).apply {
             addUpdateListener { valueAnimator ->
                 (valueAnimator.animatedValue as? Float)?.let {
                     progressionPercent.set("${(it * 100).roundToInt()} %")
@@ -126,7 +126,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
     private var startAnimationEnd = false
 
     fun onStartAnimationEnd() {
-        ValueAnimator.ofFloat(0.0F, 1.0F)?.apply {
+        ValueAnimator.ofFloat(0.0F, 1.0F).apply {
             addUpdateListener {
                 val alpha = it.animatedValue
                 if (alpha is Float) {
@@ -162,7 +162,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
                     }
                     .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
+                    .observeOn(AndroidSchedulers.mainThread())
                     .map {
                         smartConsoPreferences = it
                         return@map it.answers?.size ?: 0

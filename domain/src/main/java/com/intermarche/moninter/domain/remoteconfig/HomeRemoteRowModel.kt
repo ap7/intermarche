@@ -45,10 +45,7 @@ data class HomeRemoteRowModel(
         @SerializedName("enabled")
         val isEnabled :Boolean = true,
         @SerializedName("tracking_event")
-        val eventName : String?,
-        @SerializedName("text_is_bold")
-        val isMessageBold : Boolean?=false
-
+        val eventName : String?
 )
 
 fun HomeRemoteRowModel.resolveHomeRemoteCondition(userProperties: MutableMap<String, Any?> ): Boolean {

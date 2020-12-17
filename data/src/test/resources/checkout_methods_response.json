@@ -25,6 +25,7 @@
     "montantSurcoutVolumeActif": true,
     "montantSurcoutVolume": 2.0,
     "volumeSurcout": 20,
+    "isMovingForThePlanet": false,
     "jours": [
       {
         "date": "2017-11-22",
@@ -140,6 +141,7 @@
     "montantSurcoutVolumeActif": true,
     "montantSurcoutVolume": 3.0,
     "volumeSurcout": 20,
+    "isMovingForThePlanet": false,
     "jours": [
       {
         "date": "2017-11-22",

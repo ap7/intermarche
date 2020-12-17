@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 
 import com.intermarche.moninter.data.utils.MockServer
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
@@ -24,6 +25,7 @@ class CheckoutApiTest {
 
     @Before
     fun before() {
+        FeatureFlippingLocal.init(mock())
         data = Data()
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         api = httpApiFactory.createHttpAPi()

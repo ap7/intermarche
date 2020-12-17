@@ -59,6 +59,7 @@
     "idSousFamille": 0,
     "compatibleConsigne": true,
     "titreCategorie": "Dans mon congélo",
-    "catalog": "PDV"
+    "catalog": "PDV",
+    "isPresentAlcoholProduct": false
   }
 ]

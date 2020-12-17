@@ -53,6 +53,8 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.BehaviorSubject
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -540,6 +542,27 @@ class ShoppingCartViewModelTest {
         viewModel.addOrUpdateComment(product, "test")
         //Then
         verify(shoppingCart).addOrUpdateComment(eq(product), comment = eq("test"))
+    }
+
+    @Test
+    fun should_have_alcohol_present() {
+        // Given
+        given(shoppingCart.isPresentAlcoholProduct).willReturn(true)
+
+        //When
+        val isPresentAlcoholProduct = viewModel.isPresentAlcoholProduct()
+        //Then(
+        assertTrue(isPresentAlcoholProduct)
+    }
+
+    @Test
+    fun should_not_have_alcohol_present() {
+        // Given
+        given(shoppingCart.isPresentAlcoholProduct).willReturn(false)
+        //When
+        val isPresentAlcoholProduct = viewModel.isPresentAlcoholProduct()
+        //Then(
+        assertFalse(isPresentAlcoholProduct)
     }
 
 }

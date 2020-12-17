@@ -1,14 +1,17 @@
 package com.intermarche.moninter.ui.cart
 
+import android.content.SharedPreferences
 import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -27,6 +30,11 @@ class UiCartTest {
 
     private val productData = Data().domain
 
+    private val mockPreferences= mock<SharedPreferences>()
+    @Before
+    fun setup(){
+        FeatureFlippingLocal.init(mockPreferences)
+    }
 
     @Test
     fun should_have_substitution_header_when_accepts_substitution_and_user_signed() {

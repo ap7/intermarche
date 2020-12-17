@@ -151,7 +151,8 @@ class Data {
                               isAvailableInStore = true,
                               collector = null,
                               imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"),
-                              idProduitNtf = "")
+                              idProduitNtf = "",
+                              isPresentAlcoholProduct = false)
 
 
         val benefits = HomeShop(shopId = "PROMOTIONS",

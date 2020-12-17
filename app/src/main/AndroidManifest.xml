@@ -202,6 +202,9 @@
             android:label="@string/two_shopping_cart_title"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.Modal"/>
+		<activity
+			android:name=".ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity"
+			android:label="@string/checkout_warning_title" />
         <activity
             android:name=".ui.checkout.auth.AuthenticationActivity"
             android:label="@string/checkout_authentication_title"/>

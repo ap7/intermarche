@@ -74,5 +74,6 @@ class QuantityPickerViewModelTest {
                                   isAvailableInStore = true,
                                   collector = null,
                                   imageUrls = emptyList(),
-                                  idProduitNtf = "")
+                                  idProduitNtf = "",
+                                  isPresentAlcoholProduct = false)
 }

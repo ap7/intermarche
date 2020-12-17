@@ -39,6 +39,7 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.StorePaimentOnline
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
+import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -405,15 +406,22 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         disposables += viewModel.getDeliveriesObservable(isRetry)
                 .doOnSubscribe { shoppingCartView.startLoading() }
                 .doFinally { shoppingCartView.stopLoading() }
-                .subscribe(
-                        {
-                            val deliveryMethods = it.itmDeliveryMethods
-                            deliveryMethods?.let {
-                                goTo(DeliveryMethodsActivity.createIntent(source = this,
-                                                                          deliveryMethods = deliveryMethods,
-                                                                          cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                .subscribe({
+                        it.itmDeliveryMethods?.let {
+                            val cartSummary = viewModel.getCartSummary(ITM)
+                            var nextStepIntent = DeliveryMethodsActivity.createIntent(source = this,
+                                    deliveryMethods = it,
+                                    cartSummary = cartSummary)
+
+                            if (viewModel.isPresentAlcoholProduct()) {
+                                nextStepIntent = CheckoutAlcoholWarningActivity.createIntent(
+                                        source = this,
+                                        nextStep = nextStepIntent,
+                                        requestCode = CHECKOUT_REQUEST_CODE,
+                                        cartSummary = cartSummary)
                             }
-                        },
+                            goTo(nextStepIntent, CHECKOUT_REQUEST_CODE)
+                        }},
                         { throwable ->
                             Timber.e(throwable.toString())
                             retryStepOne = false

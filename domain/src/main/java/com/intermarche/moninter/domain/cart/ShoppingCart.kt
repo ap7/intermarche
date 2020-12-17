@@ -162,6 +162,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     var detailsPaniers: DetailsPaniers? = null
     var lotListProducts: MutableList<LotProductItem>? = mutableListOf()
 
+    val isPresentAlcoholProduct: Boolean
+        get() = getItems(ITM).any { it.product.isPresentAlcoholProduct }
+
     fun getShoppingCartItemQuantity(productId: String, offerId: String? = null): Int? {
         return lotListProducts?.firstOrNull { productId == it.productId }?.quantity
                 ?: offerId?.let { this[productId, it]?.quantityIncrementCount }

@@ -143,7 +143,8 @@ class ProductSearchApiTest {
                             collectorPoint = 0,
                             marketPlace = null,
                             catalog = PDV,
-                            lotListProductsJson = null
+                            lotListProductsJson = null,
+                            isPresentAlcoholProduct = false
                     )
 
                 }

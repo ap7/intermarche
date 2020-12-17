@@ -57,6 +57,7 @@ data class ProductJson(
         @SerializedName("score") val standardProductScoreInnitJson: ProductScoreInnitJson? = null,
         @SerializedName("customScore") val customProductScoreInnitJson: ProductScoreInnitJson? = null,
         @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
+        @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null,
         @SerializedName("poidsUnite") val weightUnit: Int? = null) : Parcelable {
 
     @Parcelize

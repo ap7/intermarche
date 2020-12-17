@@ -19,7 +19,6 @@ import dagger.Subcomponent
 @CheckoutScope
 @Subcomponent(modules = [(CheckoutModule::class)])
 interface CheckoutComponent {
-
     fun inject(activity: DeliveryMethodsActivity)
     fun inject(activity: CheckoutRecapActivity)
     fun inject(activity: PaymentActivity)

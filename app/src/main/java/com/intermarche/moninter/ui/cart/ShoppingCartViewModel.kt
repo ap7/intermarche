@@ -67,6 +67,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     var listener: Listener? = null
     var clearLiveData = MutableLiveData<List<Item>>()
 
+    fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct
+
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
 
     fun observeShoppingCart(carType: CartType = ITM): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {

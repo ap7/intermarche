@@ -51,6 +51,7 @@ data class Product(
         @Transient override val standardProductScoreInnit: ProductScoreInnit? = null,
         @Transient override val customProductScoreInnit: ProductScoreInnit? = null,
         val libelleGrammage: String? = null,
+        val isPresentAlcoholProduct: Boolean,
         val weightUnit: Int? = null,
         @Transient val provider: String? = null,
         @Transient val isRecommended: Boolean = false) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {

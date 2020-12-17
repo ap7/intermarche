@@ -92,7 +92,8 @@ class ProductTest {
                 firstQuantityIncrement = 600,
                 benefits = listOf(LoyaltyCardBenefit(PERCENTAGE, 5.0, 0.0985, 99, now().plusYears(1))),
                 imageUrls = emptyList()
-                , idProduitNtf = "")
+                , idProduitNtf = "",
+                isPresentAlcoholProduct = false)
 
         // When
         val price = product.computePrice(34)

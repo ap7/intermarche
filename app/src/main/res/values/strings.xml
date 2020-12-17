@@ -183,6 +183,10 @@
     <string name="checkout_authentication_title">Connexion</string>
     <string name="checkout_authentication_sign_in_description">Connectez-vous à votre compte pour retrouver vos adresses favorites, utiliser votre solde fidélité et vos bons d\'achat.</string>
     <string name="checkout_authentication_sign_up_description">Enregistrez-vous pour poursuivre votre commande. Et avec notre fonction «produits habituels», gagnez du temps sur vos prochains paniers.</string>
+
+	<string name="checkout_warning_title">Information</string>
+	<string name="checkout_warning_footer_next_action">J\'ai compris</string>
+
     <string name="checkout_delivery_address_empty">Sélectionnez votre adresse de livraison</string>
     <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
     <string name="checkout_delivery_slot_picker_title">Mon créneau</string>

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.home.v2
 
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.view.View
@@ -22,6 +23,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.toColor
+import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.convertPixelToDp
 import com.intermarche.moninter.utils.dpToPx
 import io.reactivex.disposables.CompositeDisposable
@@ -84,6 +86,12 @@ class HomeRemoteCardViewModel(val remoteRowModel: HomeRemoteRowModel, val remote
 
 }
 
+@BindingAdapter("isMessageBold")
+fun updateMessageStyle(textView: TextView,isBold:Boolean){
+    textView.context?.let {
+        textView.typeface= FontProvider.getFont(textView.context,FontProvider.FontType.INTER, if (isBold) Typeface.BOLD else Typeface.NORMAL)
+    }
+}
 
 
 

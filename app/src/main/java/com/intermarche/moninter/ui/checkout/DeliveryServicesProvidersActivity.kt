@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
@@ -8,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PARTNER_CHOICE
 import com.intermarche.moninter.databinding.ActivityDeliverySevicesProvidersActivtiyBinding
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -48,6 +50,15 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
     override fun onResume() {
         tagContext.updateCheckoutStep(PARTNER_CHOICE)
         super.onResume()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (resultCode == CheckoutRecapShippingFragment.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE) {
+            setResult(CheckoutRecapShippingFragment.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE)
+            finish()
+        } else {
+            super.onActivityResult(requestCode, resultCode, data)
+        }
     }
 
 }

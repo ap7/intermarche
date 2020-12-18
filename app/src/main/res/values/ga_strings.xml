@@ -87,5 +87,6 @@
     <string name="interaction_consentement_courrier_itm">interaction_consentement_courrier_itm</string>
     <string name="interaction_consentement_email_partenaires">interaction_consentement_email_partenaires</string>
     <string name="interaction_consentement_sms_partenaires">interaction_consentement_sms_partenaires</string>
+    <string name="screen_optout_ses">mon_score_innit_optout</string>
 
 </resources>

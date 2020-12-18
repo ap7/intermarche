@@ -125,6 +125,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                 updateOptin(true)
             } else {
                 showAlertDialog {
+                        tagManager.tagScreenView(this@SmartConsoPrefencesRecapActivity,appellant = getString(R.string.screen_optout_ses))
                         this.setIcon(R.drawable.img_warning)
                         this.setTitle(R.string.smart_conso_optin_uncheck_dialog_title)
                         this.setMessage(R.string.smart_conso_optin_uncheck_dialog_message)
@@ -139,6 +140,7 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
                             dialogInterface.dismiss()
                             findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true
                         }
+
                     }
 
             }

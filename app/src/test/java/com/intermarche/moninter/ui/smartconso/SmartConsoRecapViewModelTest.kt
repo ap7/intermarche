@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.smartconso
 
 import android.content.SharedPreferences
+import android.net.Uri
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
@@ -24,6 +25,7 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data
+import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection
 import com.intermarche.moninter.ui.account.management.smartconso.recap.QUESTIONNAIRE_STATE
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoRecapViewModel
 import com.intermarche.moninter.utils.any
@@ -38,6 +40,7 @@ import org.mockito.junit.MockitoJUnitRunner
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
+import kotlin.random.Random
 
 
 @RunWith(MockitoJUnitRunner::class)
@@ -212,5 +215,47 @@ class SmartConsoRecapViewModelTest {
         viewModel.updateStatus()
         Truth.assertThat(viewModel.optinSwitchVisible.get()).isTrue()
     }
+
+    @Test
+    fun should_redirect_to_optin_when_optin_is_optout(){
+        given(userProfile.getAccount()).willAnswer { account.copy(optins = Account.Optins(smartConso = Random.nextInt(0,2).run { if (this==0)return@run false else null }, email = null, shareDetails = null, emailItm = null, emailPartner = null, groupement = null, mail = null, phone = null, sms = null, smsItm = null, smsPartner = null)) }
+        viewModel.onUpdatePreferencesClicked()
+        viewModel.redirectionLiveData.observeForever {
+            Truth.assertThat(it).isEqualTo(SmartConsoRedirection.OPTIN)
+
+        }
+    }
+
+    @Test
+    fun should_redirect_to_onborading_when_optin_is_optin_add_on_bording_never_showed(){
+        given(userProfile.getAccount()).willAnswer { account.copy(optins = Account.Optins(smartConso = true, email = null, shareDetails = null, emailItm = null, emailPartner = null, groupement = null, mail = null, phone = null, sms = null, smsItm = null, smsPartner = null)) }
+        given(onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()).willAnswer { false }
+        viewModel.onUpdatePreferencesClicked()
+        viewModel.redirectionLiveData.observeForever {
+            Truth.assertThat(it).isEqualTo(SmartConsoRedirection.ONBORDING)
+
+        }
+    }
+
+    @Test
+    fun should_redirect_to_questionnaire_when_optin_is_optin_add_on_bording_showed(){
+        given(userProfile.getAccount()).willAnswer { account.copy(optins = Account.Optins(smartConso = true, email = null, shareDetails = null, emailItm = null, emailPartner = null, groupement = null, mail = null, phone = null, sms = null, smsItm = null, smsPartner = null)) }
+        given(onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()).willAnswer { true }
+        viewModel.onUpdatePreferencesClicked()
+        viewModel.redirectionLiveData.observeForever {
+            Truth.assertThat(it).isEqualTo(SmartConsoRedirection.QUESTIONNAIRE)
+
+        }
+    }
+
+    @Test
+    fun should_redirect_to_cgu_when_url_is_equal_cgu(){
+        viewModel.linkClickInterceptor.get()?.onLinkClick("tos")
+        viewModel.redirectionLiveData.observeForever {
+            Truth.assertThat(it).isEqualTo(SmartConsoRedirection.CGU)
+        }
+    }
+
+
 }
 

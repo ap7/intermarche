@@ -107,6 +107,10 @@
     <color name="red_init_explanation">#ef1033</color>
     <color name="grey_init">#dadada</color>
 
+
+
+    <color name="red_itm">#E2001A</color>
+
     <color name="score_max_text">#7c7c7c</color>
 
     <color name="shortcut_fill_color">#252525</color>

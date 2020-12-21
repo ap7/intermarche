@@ -472,11 +472,12 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
     //region Highlights methods and utils
     private fun initHighlights() {
-        if (highlightUtils.canShowHighlight(HIGHLIGHT_PRODUCT_DETAILS)) {
-            viewModel.scoreInnitReceivedObservable.observe(this, Observer {
-                highLightInnitScore()
-            })
-        }
+        viewModel.liveDataCanDisplayHighlights.observe(this, Observer {
+            // Temporary block tabbar highlight to avoid displaying it while scrolling
+            highLightFeatureProductCanBeDisplayed = false
+            blockTabBarDisplay = true
+            Handler().postDelayed({ highlightSequence() }, DELAY_TIME_SCROLL)
+        })
         if (FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()) {
             highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(HIGHLIGHT_FEATURE_DETAIL)
             if (highLightFeatureProductCanBeDisplayed) {
@@ -489,18 +490,26 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
         }
     }
 
-    private fun highLightInnitScore() {
-        // Temporary block tabbar highlight to avoid displaying it while scrolling
-        highLightFeatureProductCanBeDisplayed = false
-        blockTabBarDisplay = true
+    /**
+     * Trigger each highlight in the correct order
+     * Each highlight dismiss can call this function to trigger the next one
+     */
+    private fun highlightSequence() {
+        if (score_container_top.visibility == VISIBLE && highlightUtils.canShowHighlight(HIGHLIGHT_PRODUCT_DETAILS)) {
+            highLightInnitScore()
+        } else if (text_additives_know_more.visibility == VISIBLE && highlightUtils.canShowHighlight(HIGHLIGHT_PRODUCT_ADDITIVES)) {
+            highLightAdditives()
+        } else resetScreenStateAfterHighlightsDisplay()
+    }
 
+    private fun highLightInnitScore() {
         scrollToViewDelayedAndTrigger(details_product_header) {
             viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                 val viewHighlighted = if (it) image_avoid_score else divider_score_container
                 highlightUtils.showHighlight(this, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc, listener = object : TapTargetView.Listener() {
                     override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
                         super.onTargetDismissed(view, userInitiated)
-                        highLightAdditives()
+                        highlightSequence()
                     }
                 })
             }
@@ -508,17 +517,13 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     }
 
     private fun highLightAdditives() {
-        if (text_additives_know_more.visibility == VISIBLE) {
-            scrollToViewDelayedAndTrigger(text_additives_know_more) {
-                highlightUtils.showHighlight(this, HIGHLIGHT_PRODUCT_ADDITIVES, text_additives_know_more, R.string.score_highlight_product_additives_title, R.string.score_highlight_product_additives_desc,  listener = object : TapTargetView.Listener() {
-                    override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
-                        super.onTargetDismissed(view, userInitiated)
-                        resetScreenStateAfterHighlightsDisplay()
-                    }
-                })
-            }
-        } else {
-            resetScreenStateAfterHighlightsDisplay()
+        scrollToViewDelayedAndTrigger(text_additives_know_more) {
+            highlightUtils.showHighlight(this, HIGHLIGHT_PRODUCT_ADDITIVES, text_additives_know_more, R.string.score_highlight_product_additives_title, R.string.score_highlight_product_additives_desc, listener = object : TapTargetView.Listener() {
+                override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
+                    super.onTargetDismissed(view, userInitiated)
+                    resetScreenStateAfterHighlightsDisplay()
+                }
+            })
         }
     }
 
@@ -530,7 +535,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
 
     private fun scrollToViewDelayedAndTrigger(view: View, funct: () -> Unit = {  }) {
         Handler().postDelayed({
-            scrollView.smoothScrollBy(0, scrollView.getTopCoordinateOfChild(view) - scrollView.scrollY - tabLayout.height - (scrollView.height / 4))
+            scrollView.smoothScrollBy(0, scrollView.getTopCoordinateOfChild(view) - scrollView.scrollY - tabLayout.height - (scrollView.height / 2))
             Handler().postDelayed({ funct.invoke() }, DELAY_TIME_SCROLL)
         }, DELAY_TIME_SCROLL)
     }
@@ -621,7 +626,6 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     enum class NavigationTabs(private val titleId: Int, private val viewId: Int,
                               var titleTab: String = "", var viewAnchor: View? = null,
                               var shouldBeDisplayed: Boolean = false) {
-        PRODUCT(R.string.product_details_section_product, R.id.product_image_pager, shouldBeDisplayed = true),
         INFOS(R.string.product_details_section_infos, R.id.section_infos),
         NUTRITION(R.string.product_details_section_nutrition, R.id.section_nutritions),
         ALTERNATE(R.string.product_details_section_alternate, R.id.section_alternatives),

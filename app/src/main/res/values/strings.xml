@@ -1318,10 +1318,9 @@
     <string name="delivery_shipping_address_zipcode_not_served">Cette ville n\'est pas desservie par le magasin</string>
     <string name="product_cell_origine">Origine :%1$s%2$s</string>
 
-    <string name="product_details_section_product">Description</string>
     <string name="product_details_section_infos">Informations</string>
     <string name="product_details_section_nutrition">Nutrition</string>
-    <string name="product_details_section_alternate">Recommandés</string>
+    <string name="product_details_section_alternate">Produits alternatifs</string>
     <string name="product_details_section_labels">Labels</string>
 
 	<string name="product_details_nutrition_facts">Nutrition</string>
@@ -1800,8 +1799,8 @@
 	<string name="score_highlight_product_title">Votre produit en plus clair !</string>
 	<string name="score_highlight_product_desc">Avec Innit, spécialiste indépendant de la nutrition, on vous aide à mieux choisir grâce à un score. Il prend en compte la qualité nutritionnelle, la présence d’additifs et la certification bio.</string>
 
-	<string name="score_highlight_product_additives_title">Qu’est-ce qu’un additif ?</string>
-	<string name="score_highlight_product_additives_desc">Avec Innit, spécialiste indépendant de la nutrition, on vous aide à mieux choisir grâce à un score. Il prend en compte la qualité nutritionnelle, la présence d’additifs et la certification bio.</string>
+	<string name="score_highlight_product_additives_title">Les additifs du produit en plus clair</string>
+	<string name="score_highlight_product_additives_desc">Ici, on vous donne des explications sur les additifs contenus dans le produit pour vous aider à mieux comprendre</string>
 
 	<string name="score_custom_highlight_list_title">Votre score est personnalisé !</string>
 	<string name="score_custom_highlight_list_desc">Le score calculé par Innit, spécialiste indépendant de la nutrition, tient maintenant compte de vos préférences alimentaires. Rendez-vous sur le produit pour en savoir plus.</string>
@@ -1936,7 +1935,7 @@
     <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
 
 	<!-- Highlight features -->
-	<string name="highlight_new_feature">Nouvelle\nfonctionnalité!</string>
+	<string name="highlight_new_feature">Nouvelle\nfonctionnalité !</string>
 	<string name="highlight_feature_innit">Personnalisez\nvotre score Innit</string>
 	<string name="highlight_new">Nouveau !</string>
 

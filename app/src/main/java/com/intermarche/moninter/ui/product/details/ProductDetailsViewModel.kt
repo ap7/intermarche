@@ -201,7 +201,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val visibilityPictos = ObservableField<Boolean>(false)
     val price = ObservableField<Spannable>()
     val flashSaleViewModel = FlashSaleViewModel()
-    val scoreInnitReceivedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val goToSmartConsoPreferencesObservable: MutableLiveData<Int> = MutableLiveData()
     val scrollToAlternativesObservable: MutableLiveData<Boolean> = MutableLiveData()
@@ -211,6 +210,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val innitTopClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val detailsLoadedObservable: MutableLiveData<ProductDetails?> = MutableLiveData()
     val goToPreferencesNutritionInnitListingObservable: MutableLiveData<Boolean> = MutableLiveData()
+    val liveDataCanDisplayHighlights: MutableLiveData<Boolean> = MutableLiveData()
+    val liveDataNavigationTabs: MutableLiveData<List<ProductDetailsActivity.NavigationTabs>> = MutableLiveData()
+
 
     val scoreInnitViewModel: ObservableField<Optional<ScoreInnitViewModel>> = ObservableField(Optional(null))
 
@@ -537,7 +539,6 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                 }))
             }
 
-            scoreInnitReceivedObservable.value = true
             scoreInnitViewModel.set(Optional(value =
                                              ScoreInnitViewModel(productScoreInnit = productScoreInnit,
                                                                  scoreInnitType = productDetails.getScoreInnitType(),
@@ -624,9 +625,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         showPictograms(productDetails.product.pictograms)
 
         prepareTabsForNavigation()
+        liveDataCanDisplayHighlights.value = true
     }
-
-   val liveDataNavigationTabs: MutableLiveData<List<ProductDetailsActivity.NavigationTabs>> = MutableLiveData()
 
     // Once every component is loaded, we construct our Navigation Tabs based on the visibility of each ObservableBoolean
     private fun prepareTabsForNavigation() {

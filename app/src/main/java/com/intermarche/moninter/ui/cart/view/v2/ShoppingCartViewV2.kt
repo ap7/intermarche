@@ -85,11 +85,11 @@ class ShoppingCartViewV2(private val filledView: FilledCartViewV2,
     }
 
     override fun startLoading() {
-        footerView.setValid(false)
+        footerView.setLoading(true)
     }
 
     override fun stopLoading() {
-        footerView.setValid(true)
+        footerView.setLoading(false)
     }
 
     override fun scrollToProduct(ean13: String) {

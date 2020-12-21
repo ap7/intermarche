@@ -122,6 +122,8 @@ fun SimilarOfferJson.toDomaine(): SimilarOffer {
             price = price,
             amount = amount,
             offerId = offerId,
+            itemId = itemId,
+            itemParentId = itemParentId,
             delivery = delivery,
             prixBarre = prixBarre,
             quantity = quantity,

@@ -277,13 +277,14 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                          acceptsSubstitution = event.acceptsSubstitution,
                                                          price = serverPrice,
                                                          isSynced = true,
-                                                         comment = event.comment ?: "")
-                                                }
-                                                        ?: Item(product = product,
-                                                                quantityIncrementCount = event.quantityDiff,
-                                                                acceptsSubstitution = event.acceptsSubstitution,
-                                                                isSynced = true,
-                                                                comment = event.comment ?: ""))
+                                                         comment = event.comment ?: "",
+                                                         seller = itmSeller)
+                                                } ?: Item(product = product,
+                                                          quantityIncrementCount = event.quantityDiff,
+                                                          acceptsSubstitution = event.acceptsSubstitution,
+                                                          isSynced = true,
+                                                          comment = event.comment ?: "",
+                                                          seller = itmSeller))
                                             }
                                         }
                                         snapshotItems.add(event.toItem(product.marketPlace))
@@ -302,7 +303,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                acceptsSubstitution = existing?.acceptsSubstitution
                                                                        ?: true,
                                                                isSynced = false,
-                                                               comment = event.comment ?: "")
+                                                               comment = event.comment ?: "",
+                                                               seller = itmSeller)
 
                                             event.itemId?.let { itemId ->
                                                 cartV2.putElement(ITM_SELLER_ID, itemId, newItem)
@@ -423,7 +425,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         Item(product, currentCartItemQuantity, substitutable, false, comment = currentComment).let {
             if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                 it.product.itemId?.let { itemId ->
-                    cartV2.putElement(ITM_SELLER_ID, itemId, it)
+                    cartV2.putElement(ITM_SELLER_ID, itemId, it.copy(seller = itmSeller))
                 }
             } else {
                 cart[product.idProduit] = it
@@ -465,7 +467,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         Item(product, units + currentCartItemQuantity, currentSubstitution, false, comment = currentComment).let {
             if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                 it.product.itemId?.let { itemId ->
-                    cartV2.putElement(ITM_SELLER_ID, itemId, it)
+                    cartV2.putElement(ITM_SELLER_ID, itemId, it.copy(seller = itmSeller))
                 }
             } else {
                 cart[product.idProduit] = it
@@ -597,7 +599,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         Item(product, currentCartItemQuantity, currentSubstitution, false, comment = comment).let {
             if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                 it.product.itemId?.let { itemId ->
-                    cartV2.putElement(ITM_SELLER_ID, itemId, it)
+                    cartV2.putElement(ITM_SELLER_ID, itemId, it.copy(seller = itmSeller))
                 }
             } else {
                 cart[product.idProduit] = it
@@ -649,7 +651,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     override fun getAllCartItemsV2(): MutableMap<CartSeller, List<Item>> {
         val itemsMap = mutableMapOf<CartSeller, List<Item>>()
         cartV2.keys.map { sellerId ->
-            val seller = if (sellerId == ITM_SELLER_ID) CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME) else cartV2[sellerId]?.values?.firstOrNull()?.seller
+            val seller = if (sellerId == ITM_SELLER_ID) itmSeller else cartV2[sellerId]?.values?.firstOrNull()?.seller
             seller?.let {
                 itemsMap.put(it, cartV2[sellerId]?.values?.filter { it.quantityIncrementCount != 0 }?.toList()
                         ?: emptyList())
@@ -940,3 +942,5 @@ fun <A, B, C> MutableMap<A, MutableMap<B, C>>.putElement(key1: A, key2: B, eleme
         this[key1] = mutableMapOf(key2 to element)
     } else this[key1]?.set(key2, element)
 }
+
+private val itmSeller = CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME)

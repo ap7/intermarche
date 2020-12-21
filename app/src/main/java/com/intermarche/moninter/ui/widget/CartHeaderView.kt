@@ -1,17 +1,15 @@
 package com.intermarche.moninter.ui.widget
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
 import android.widget.LinearLayout
-import androidx.databinding.BindingAdapter
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.show
-import kotlinx.android.synthetic.main.cart_header.view.*
 import java.util.Locale
 
 class CartHeaderView : LinearLayout {
@@ -28,35 +26,43 @@ class CartHeaderView : LinearLayout {
         init()
     }
 
+    lateinit var titleLabel: TextView
+    lateinit var priceLabel: TextView
+    lateinit var productCountLabel: TextView
+    lateinit var cartPositionLabel: TextView
 
     fun init() {
         orientation = VERTICAL
         inflate(R.layout.cart_header, true)
+        titleLabel = findViewById(R.id.cart_header_title)
+        priceLabel = findViewById(R.id.cart_header_price)
+        productCountLabel = findViewById(R.id.cart_header_size)
+        cartPositionLabel = findViewById(R.id.cart_header_cart_number)
     }
 
     fun setTitle(title: String) {
-        cart_header_title.text = title
+        titleLabel.text = title
     }
 
     fun setPrice(price: Double) {
-        cart_header_price.text = PriceFormatter.format(Locale.getDefault(), currency, price)
+        priceLabel.text = PriceFormatter.format(Locale.getDefault(), currency, price)
     }
 
     fun setPrice(price: String) {
-        cart_header_price.text = price
+        priceLabel.text = price
     }
 
     fun setCartNumber(position: Int, totalCarts: Int) {
         if (totalCarts == 0) {
-            cart_header_cart_number.go()
+            cartPositionLabel.go()
         } else {
-            cart_header_cart_number.show()
-            cart_header_cart_number.text = resources.getString(R.string.op_cart_header_cart_number) + "$position/$totalCarts"
+            cartPositionLabel.show()
+            cartPositionLabel.text = resources.getString(R.string.op_cart_header_cart_number) + "$position/$totalCarts"
         }
     }
 
     fun setTotalProducts(products: Int) {
-        cart_header_size.text = resources.getString(R.string.op_cart_header_product_number) + products
+        productCountLabel.text = resources.getString(R.string.op_cart_header_product_number) + products
     }
 
 }

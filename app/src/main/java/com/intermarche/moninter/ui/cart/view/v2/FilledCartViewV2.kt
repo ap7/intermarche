@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.cart.view.v2
 import android.content.Context
 import android.view.View
 import android.widget.PopupMenu
+import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
@@ -198,46 +199,31 @@ class FilledCartViewV2(private val view: RecyclerView,
             setCartNumber(item.cartNumber, item.totalCartsNumber)
             setTotalProducts(item.productCount)
 
-            val headerOptionMenuView = view.cart_header_option_menu
-
-            val headerMenu = PopupMenu(headerOptionMenuView.context, headerOptionMenuView).apply {
-                setOnMenuItemClickListener { menuItem ->
-                    when (menuItem?.itemId) {
-
-                        R.id.empty_shop_cart -> {
-                            onClearCartListener.onClearCart(item.sellerId)
-                            true
-                        }
-                        else -> false
-                    }
-                }
-                inflate(R.menu.cart_header_more_menu)
-            }
-
-            headerOptionMenuView.setOnClickListener {
-                headerMenu.show()
+            view.cart_header_option_menu.setOnClickListener {
+                onClearCartListener.onClearCart(item.sellerId)
             }
         }
 
         fun setTitle(title: String) {
-            view.cart_header_title.text = title
+            view.findViewById<TextView>(R.id.cart_header_title).text = title
         }
 
         private fun setPrice(price: Double) {
-            view.cart_header_price.text = PriceFormatter.format(Locale.getDefault(), currency, price)
+            view.findViewById<TextView>(R.id.cart_header_price).text = PriceFormatter.format(Locale.getDefault(), currency, price)
         }
 
         private fun setCartNumber(position: Int, totalCarts: Int) {
+            val cartNumberText = view.findViewById<TextView>(R.id.cart_header_cart_number)
             if (totalCarts == 1) {
-                view.cart_header_cart_number.go()
+                cartNumberText.go()
             } else {
-                view.cart_header_cart_number.show()
-                view.cart_header_cart_number.text = view.context.resources.getString(R.string.op_cart_header_cart_number) + "$position/$totalCarts"
+                cartNumberText.show()
+                cartNumberText.text = view.context.resources.getString(R.string.op_cart_header_cart_number) + "$position/$totalCarts"
             }
         }
 
         private fun setTotalProducts(products: Int) {
-            view.cart_header_size.text = view.context.resources.getString(R.string.op_cart_header_product_number) + products
+            view.findViewById<TextView>(R.id.cart_header_size).text = view.context.resources.getString(R.string.op_cart_header_product_number) + products
         }
 
 

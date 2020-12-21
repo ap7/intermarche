@@ -18,7 +18,6 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import kotlinx.android.synthetic.main.shopping_cart_activity_v2.*
 import timber.log.Timber
 

@@ -302,14 +302,14 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
 
     internal fun showAccountCompletionFailedSnackBar() {
-        displaySnackbar(view = shopping_cart_snackbar_container,
+        displaySnackbar(view = getSnackBarContainer(),
                         messageResId = R.string.shopping_cart_account_completion_failed,
                         actionResId = R.string.retry,
                         duration = Snackbar.LENGTH_LONG) { startAccountCompletionFlow() }
     }
 
     internal fun showCumbersomeSnackbar() {
-        displaySnackbar(view = shopping_cart_snackbar_container,
+        displaySnackbar(view = getSnackBarContainer(),
                         messageResId = R.string.shopping_cart_cumbersome_products_deleted,
                         duration = Snackbar.LENGTH_LONG)
 
@@ -449,7 +449,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     internal fun onDeleteUnavailableItems() {
         val undoRemove = viewModel.deleteUnavailableItems()
-        displaySnackbar(view = shopping_cart_snackbar_container,
+        displaySnackbar(view = getSnackBarContainer(),
                         messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
                         actionResId = R.string.shopping_cart_cancel_deletion_action,
                         duration = Snackbar.LENGTH_LONG) {
@@ -494,7 +494,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                     }
                 } ?: kotlin.run {
                     val message = throwable.toCommonErrorString(resources)
-                    displaySnackbar(view = shopping_cart_snackbar_container,
+                    displaySnackbar(view = getSnackBarContainer(),
                                     message = message,
                                     duration = Snackbar.LENGTH_SHORT)
                 }
@@ -505,7 +505,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             }
             else -> {
                 val message = throwable.toCommonErrorString(resources)
-                displaySnackbar(view = shopping_cart_snackbar_container,
+                displaySnackbar(view = getSnackBarContainer(),
                                 message = message,
                                 duration = Snackbar.LENGTH_SHORT)
             }

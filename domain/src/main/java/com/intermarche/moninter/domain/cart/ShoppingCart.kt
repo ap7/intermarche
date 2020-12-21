@@ -119,29 +119,31 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     fun getCartPrice(sellerId: String): Double {
 
-        val allItems = filterItems(includeNoStock = false, cartType = ALL).filter { it.seller?.id == sellerId }
-        val snapshot = shoppingCartRepository.snapshot
+        val currentItems = filterItems(includeNoStock = false, cartType = ALL, sellerId = sellerId)
 
-        val snapshotItemsPerEans = snapshot?.syncedItems?.associate { it.productId to it }
-        if (!userSession.isSignedIn() || snapshot == null || (!allItems.isEmpty() && !allItems.containsSnapshot(snapshotItemsPerEans!!.mapValues { it.value.quantity }))) {
-            // Snapshot does not exist or some of its contents has been removed from basket => recompute locally
-            return allItems.sumByDouble { it.price }
+        val syncedItems = shoppingCartRepository.snapshot?.syncedItems?.filter {it.sellerId == sellerId }
+
+        return if (!userSession.isSignedIn() || syncedItems == null || !currentItems.containsSnapshotV2(syncedItems.filter { it.itemId != null }.associate { it.itemId!! to it.quantity })) {
+            currentItems.sumByDouble { it.price }
+        } else {
+            //combine server global price with individual items in basket
+            verifiedPriceWithSnapshot(syncedItems, currentItems)
+
         }
+    }
 
-        // Complex case : combine server global price with individual items in basket
-
-        val snapshotPrice = snapshot.price
-        val additionalPrice = allItems.sumByDouble { item ->
-            val snapshotItem = snapshotItemsPerEans?.get(item.product.idProduit)
+    fun verifiedPriceWithSnapshot(syncedItems: List<SnapshotItem>, currentItems: List<Item>): Double {
+        val syncedPrice = syncedItems.sumByDouble { it.price }
+        val filteredPrice = currentItems.sumByDouble { item ->
+            val syncedItem = syncedItems.firstOrNull { it.itemId == item.product.itemId }
             when {
-                snapshotItem == null || snapshotItem.quantity == 0 -> item.price
-                snapshotItem.quantity == item.quantityIncrementCount -> 0.0
-                snapshotItem.quantity < item.quantityIncrementCount -> item.price - snapshotItem.price
+                syncedItem == null || syncedItem.quantity == 0 -> item.price
+                syncedItem.quantity == item.quantityIncrementCount -> 0.0
+                syncedItem.quantity < item.quantityIncrementCount -> item.price - syncedItem.price
                 else -> throw IllegalStateException("All snapshot items should be at least contained in the cart at that step, so quantityInSnapshot cannot be superior to quantity in cart !")
             }
         }
-
-        return snapshotPrice + additionalPrice
+        return syncedPrice + filteredPrice
     }
 
     val countUniqueItm: Int
@@ -190,9 +192,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         shoppingCartRepository.clearSellerCart(isUserConnected = userSession.isSignedIn(), sellerId = cartSellerId)
     }
 
-    private fun filterItems(includeNoStock: Boolean, cartType: CartType) = shoppingCartRepository
+    private fun filterItems(includeNoStock: Boolean, cartType: CartType, sellerId: String? = null) = shoppingCartRepository
             .getAll(cartType)
-            .keepRelevant(includeNoStock)
+            .keepRelevant(includeNoStock, sellerId)
 
     fun getItems(cartType: CartType = ITM): Collection<Item> = filterItems(includeNoStock = true, cartType = cartType)
 
@@ -465,13 +467,23 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
 }
 
-private fun Collection<Item>.keepRelevant(includeNoStock: Boolean): List<Item> = filter { (includeNoStock || it.product.stock > 0) && it.quantityIncrementCount > 0 }
+private fun Collection<Item>.keepRelevant(includeNoStock: Boolean, sellerId: String?): List<Item> = filter { (includeNoStock || it.product.stock > 0) && it.quantityIncrementCount > 0
+        && if (sellerId != null) sellerId == it.seller?.id else true}
 
 /**
  * Tells if the collection of items contains all items in the snapshot (provided as argument)
  */
 private fun Collection<Item>.containsSnapshot(snapshotQuantitiesPerEans: Map<String, Int>): Boolean {
     val itemsInBasket = this.associate { it.product.idProduit to it.quantityIncrementCount }
+    return snapshotQuantitiesPerEans.all { (key, value) ->
+        itemsInBasket[key]?.let { it >= value } ?: false
+    }
+}
+/**
+ * Tells if the collection of items contains all items in the snapshot (provided as argument)
+ */
+private fun Collection<Item>.containsSnapshotV2(snapshotQuantitiesPerEans: Map<String, Int>): Boolean {
+    val itemsInBasket = this.filter { it.product.itemId != null }.associate { it.product.itemId to it.quantityIncrementCount }
     return snapshotQuantitiesPerEans.all { (key, value) ->
         itemsInBasket[key]?.let { it >= value } ?: false
     }

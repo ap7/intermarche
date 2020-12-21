@@ -541,6 +541,52 @@ class ShoppingCartTest {
 
     }
 
+    @Test
+    fun should_have_same_price() {
+        defaultProduct.copy(idProduit = "ean1", initialPrice = 3.0, benefits = emptyList()).toItem(quantity = 1, price = 1.0)
+        val verifiedPrice = localShoppingCart.verifiedPriceWithSnapshot(listOf(
+                SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = ""),
+                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
+        ), listOf(
+                Item(product = defaultProduct.copy(idProduit = "ean1", initialPrice = 5.0), offerId = null, comment = "", isSynced = true, acceptsSubstitution = true, price = 3.0, quantityIncrementCount = 3),
+                Item(product = defaultProduct.copy(idProduit = "ean2", initialPrice = 2.0), offerId = null, comment = "", isSynced = true, acceptsSubstitution = true, price = 2.0, quantityIncrementCount = 2)
+        ))
+
+        assertThat(verifiedPrice).isEqualTo(5.0)
+    }
+
+    @Test
+    fun should_add_snapshot_price() {
+        defaultProduct.copy(idProduit = "ean1", initialPrice = 3.0, benefits = emptyList()).toItem(quantity = 1, price = 1.0)
+        val verifiedPrice = localShoppingCart.verifiedPriceWithSnapshot(listOf(
+                SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = ""),
+                SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
+        ), listOf(
+                Item(product = defaultProduct.copy(idProduit = "ean1", initialPrice = 5.0), offerId = null, comment = "", isSynced = true, acceptsSubstitution = true, price = 5.0, quantityIncrementCount = 5),
+                Item(product = defaultProduct.copy(idProduit = "ean2", initialPrice = 2.0), offerId = null, comment = "", isSynced = true, acceptsSubstitution = true, price = 2.0, quantityIncrementCount = 2)
+        ))
+
+        assertThat(verifiedPrice).isEqualTo(7.0)
+    }
+
+    @Test
+    fun should_throw_snapshot_less_count_error() {
+        defaultProduct.copy(idProduit = "ean1", initialPrice = 3.0, benefits = emptyList()).toItem(quantity = 1, price = 1.0)
+        val verifiedPrice = try {
+            localShoppingCart.verifiedPriceWithSnapshot(listOf(
+                    SnapshotItem("ean1", "privateData", true, 2, 3.0, comment = ""),
+                    SnapshotItem("ean2", "privateData", true, 1, 2.0, comment = "")
+            ), listOf(
+                    Item(product = defaultProduct.copy(idProduit = "ean1", initialPrice = 5.0), offerId = null, comment = "", isSynced = true, acceptsSubstitution = true, price = 5.0, quantityIncrementCount = 1),
+                    Item(product = defaultProduct.copy(idProduit = "ean2", initialPrice = 2.0), offerId = null, comment = "", isSynced = true, acceptsSubstitution = true, price = 2.0, quantityIncrementCount = 2)
+            ))
+        } catch (e: Exception) {
+            -1.0
+        }
+        assertThat(verifiedPrice).isEqualTo(-1.0)
+    }
+
+
 }
 
 internal fun Product.toItem(quantity: Int = 1, acceptsSubstitution: Boolean = true, isSynced: Boolean = false, price: Double = this.computePrice(quantity)) = Item(this, quantity, acceptsSubstitution, isSynced, price)

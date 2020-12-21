@@ -85,7 +85,7 @@ class LocalShoppingCartRepositoryV2Test {
     @Before
     fun init() {
         FeatureFlippingLocal.init(sharedPreferences)
-        given(sharedPreferences.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willReturn(true)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(true)
         given(converter.toJson(any())).willReturn("____product____")
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
         given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())

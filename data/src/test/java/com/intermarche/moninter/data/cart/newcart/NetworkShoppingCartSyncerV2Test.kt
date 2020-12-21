@@ -96,7 +96,7 @@ class NetworkShoppingCartSyncerV2Test {
     fun setUp() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
-        given(sharedPreferences.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willReturn(true)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(true)
         given(networkInfoStream.observeNetworkInfo()).willReturn(networkState.map { NetworkInfo(it) })
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         syncer.initialize()

@@ -253,12 +253,12 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                 when (event.type) {
                                     SNAPSHOT -> {
                                         val product = productConverter.fromJson(event.productJson)
-                                        if (product.marketPlace != null) {
+                                        if (product.isMarketPlace) {
                                             product.marketPlace?.offers?.firstOrNull()?.let {
                                                 product.marketPlace?.seller?.id?.let { sellerId ->
-                                                    it.itemId?.let { itemId ->
+                                                    product.itemId?.let { itemId ->
                                                         cartV2.putElement(sellerId, itemId, Item(product = productConverter.fromJson(event.productJson),
-                                                                                                 quantityIncrementCount = it.quantity,
+                                                                                                 quantityIncrementCount = event.quantityDiff,
                                                                                                  offerId = it.offerId,
                                                                                                  acceptsSubstitution = false,
                                                                                                  isSynced = true,
@@ -380,12 +380,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                     } else {
                                         syncedCart.items.map { item ->
                                             item.product.marketPlace?.seller?.id?.let { sellerId ->
-                                                item.product.marketPlace?.offerId?.let { offerId ->
-                                                    val chosenOffer = item.product.getChosenOffer(offerId)
-                                                    chosenOffer?.itemId?.let { itemId ->
-                                                        cartV2.putElement(sellerId, itemId, item.copy(offerId = offerId))
+                                                    item.product.itemId?.let { itemId ->
+                                                        cartV2.putElement(sellerId, itemId, item.copy(offerId = item.product.marketPlace?.offerId))
                                                     }
-                                                }
                                             }
                                         }
                                     }
@@ -691,7 +688,12 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                     if (lastStateOfUser == isUserConnected) {
                         snapshot = dao.lastSnapshotDate?.let { date ->
                             dao.snapshotPrice?.let { price ->
-                                CartSnapshot(date, snapshotDaoEvents.filter {
+                                CartSnapshot(date, if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                                    snapshotDaoEvents.map {
+                                        val product = productConverter.fromJson(it.productJson)
+                                        it.toItem(product.marketPlace)
+                                    }
+                                } else snapshotDaoEvents.filter {
                                     !it.productId.contains("-")
                                 }.map { it.toItem(null) }, price, dao.detailsPanier)
                             }

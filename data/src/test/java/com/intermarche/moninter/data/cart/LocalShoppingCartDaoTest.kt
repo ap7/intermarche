@@ -11,6 +11,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -101,7 +102,7 @@ class LocalShoppingCartDaoTest {
     @Test
     fun should_getEvents_fetch_SNAPSHOT_first_then_other_events_in_order_when_both_exist_in_DB_when_MKP_is_ON() {
         // Given
-        given(sharedPreferences.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willReturn(true)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(true)
         given(wrappedDao.getAllEventsV2()).willReturn(listOf(
                 cartEvent(5L, QUANTITY, "1"),
                 cartEvent(6L, QUANTITY, "1"),

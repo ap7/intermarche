@@ -1321,7 +1321,7 @@
     <string name="product_details_section_infos">Informations</string>
     <string name="product_details_section_nutrition">Nutrition</string>
     <string name="product_details_section_alternate">Produits alternatifs</string>
-    <string name="product_details_section_labels">Labels</string>
+    <string name="product_details_section_labels">Valeurs</string>
 
 	<string name="product_details_nutrition_facts">Nutrition</string>
     <string name="product_details_origin">Origine</string>
@@ -1914,7 +1914,7 @@
     <string name="usabilla_button_title">Votre avis ?</string>
     <string name="analytics_debug_title">Analytics</string>
     <string name="tag_detail_empty">TAG VIDE</string>
-    <string name="product_qualification_details_header">Labels</string>
+    <string name="product_qualification_details_header">Valeurs</string>
 
     <string name="product_alternatives_details_header">Ces produits peuvent vous intéresser</string>
     <string name="product_alternatives_suggestion_text">Parce que mieux manger\n c’est avant tout\n mieux choisir</string>

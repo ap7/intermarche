@@ -3,7 +3,7 @@
     {
       "id": "queueit",
       "name": "Queue It",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "lucky_cart_game",
@@ -48,7 +48,7 @@
     {
       "id": "expired_advantages_timeSlot",
       "name": "Avantages expirés",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "new_itm_connect",
@@ -68,7 +68,7 @@
     {
       "id": "home_edito_remote",
       "name": "Home edito remote",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "home_header_remote",
@@ -253,12 +253,12 @@
     {
       "id": "tech_cacom",
       "name": "Cacom (Prospectus)",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "tech_marketPlaceV2",
       "name": "MarketPlace V2",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "additives_explanations",
@@ -276,9 +276,9 @@
       "isEnabled": true
     },
     {
-      "id": "tech_search_suggestions",
+      "id": "search_suggestions",
       "name": "Suggestions de recherche",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "smartconso_questionnaire_warning_exit",
@@ -293,7 +293,7 @@
     {
       "id": "tech_bag_management",
       "name": "Consigne Sac",
-      "isEnabled": false
+      "isEnabled": true
     }
   ]
 }

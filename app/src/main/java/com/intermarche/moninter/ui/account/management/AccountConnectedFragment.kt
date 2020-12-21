@@ -242,7 +242,7 @@ class AccountConnectedFragment : BaseFragment() {
                 highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_ACCOUNT)
             }
         })
-        highlightUtils.displayFeatureHighlightIfAvailable(highLightInnit, HIGHLIGHT_FEATURE_ACCOUNT)
+        highlightUtils.displayFeatureHighlightIfAvailable(highLightInnit, HIGHLIGHT_FEATURE_ACCOUNT, true)
     }
 
     private fun initCustomTabsForLogout() {

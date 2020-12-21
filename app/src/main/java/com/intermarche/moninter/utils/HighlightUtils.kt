@@ -66,8 +66,8 @@ class HighlightUtils(val context: Context, val userSession: UserSession) {
         }
     }
 
-    fun displayFeatureHighlightIfAvailable(highlightView: View, key: String) {
-        if (canShowHighlight(key) && userSession.isSignedIn() && FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()) {
+    fun displayFeatureHighlightIfAvailable(highlightView: View, key: String, needUserConnected: Boolean = false) {
+        if (canShowHighlight(key) && (userSession.isSignedIn() || !needUserConnected) && FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()) {
             highlightView.show(true)
         } else {
             highlightView.go()

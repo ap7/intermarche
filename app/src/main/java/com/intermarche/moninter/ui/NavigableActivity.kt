@@ -95,7 +95,7 @@ abstract class NavigableActivity(private val layoutId: Int,
         checkAvailableNotificaitons()
         notificationStatus()
         bottomNavigationTab.selectTabView(type)
-        highlightUtils.displayFeatureHighlightIfAvailable(highlightBottomBar, HIGHLIGHT_FEATURE_BOTTOM_BAR)
+        highlightUtils.displayFeatureHighlightIfAvailable(highlightBottomBar, HIGHLIGHT_FEATURE_BOTTOM_BAR, true)
     }
 
     override fun onTabSelected(tab: Tab) {

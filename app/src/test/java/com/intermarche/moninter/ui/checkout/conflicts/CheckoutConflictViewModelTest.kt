@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.product.Data
@@ -36,8 +37,8 @@ class CheckoutConflictViewModelTest {
 
 
     private fun buildViewModel(checkoutConflicts: CheckoutConflicts): CheckoutConflictViewModel {
-        val deliveryMethods = DeliveryMethods(conflict = checkoutConflicts)
-        return CheckoutConflictViewModel(shoppingCart, resources, locale, deliveryMethods,
+        val deliveries = Deliveries(itmDeliveryMethods = DeliveryMethods(conflict = checkoutConflicts))
+        return CheckoutConflictViewModel(shoppingCart, resources, locale, deliveries,
                                          footerCartView, mock(),
                                          tagContext = mock(),
                                          conflict = checkoutConflicts)

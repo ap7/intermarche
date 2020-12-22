@@ -1,15 +1,17 @@
 package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2
+import com.intermarche.moninter.data.network.cart.newcart.toSynchronizedItems
 import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.data.util.buildGson
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Flowable
 import io.reactivex.Maybe
 import io.reactivex.Single
-import okhttp3.ResponseBody
 import org.json.JSONException
 import org.json.JSONObject
 import retrofit2.Call
@@ -60,15 +62,25 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                     401, 403 -> UnauthorizedException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                     404 -> ServiceNotFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                     409 -> {
-                        try {
-                            val error = buildGson().fromJson(errorBody, ShoppingCartJson::class.java)
-                            ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
-                        } catch (e: Exception) {
+                        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                             try {
-                                val error = buildGson().fromJson(errorBody, StoreDeliveryJson::class.java)
-                                ValidationShoppingCartConflictFoundException(error.toCheckoutMethods(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                                //New Cart 409 management
+                                val error = buildGson().fromJson(errorBody, ShoppingCartJsonV2::class.java)
+                                ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                             } catch (e: Exception) {
                                 CommonConflictFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                            }
+                        } else {
+                            try {
+                                val error = buildGson().fromJson(errorBody, ShoppingCartJson::class.java)
+                                ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                            } catch (e: Exception) {
+                                try {
+                                    val error = buildGson().fromJson(errorBody, StoreDeliveryJson::class.java)
+                                    ValidationShoppingCartConflictFoundException(error.toCheckoutMethods(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                                } catch (e: Exception) {
+                                    CommonConflictFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                                }
                             }
                         }
                     }
@@ -82,7 +94,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
 
         private fun getErrorCode(errorBody: String?): String? {
             return errorBody?.let {
-                var mainObj : JSONObject? = null
+                var mainObj: JSONObject? = null
                 try {
                     mainObj = JSONObject(it)
                     //Try with old json format

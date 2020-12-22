@@ -105,9 +105,9 @@ private fun CollectorJson.toCollector(): Collector {
 }
 
 
-internal fun CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts.toJavaArrayList(),
-                                                                                                unavailableProducts = unavailableProducts.toJavaArrayList(),
-                                                                                                noStockProducts = noStockProducts.toJavaArrayList(),
-                                                                                                stockChanged = stockChanged.toJavaArrayList())
+internal fun CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts,
+                                                                                                unavailableProducts = unavailableProducts,
+                                                                                                noStockProducts = noStockProducts,
+                                                                                                stockChanged = stockChanged)
 
 const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

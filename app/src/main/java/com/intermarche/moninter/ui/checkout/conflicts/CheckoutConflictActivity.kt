@@ -13,8 +13,9 @@ import com.intermarche.moninter.R.id
 import com.intermarche.moninter.databinding.CheckoutConflictActivityBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
@@ -40,19 +41,15 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     private var conflictAdapter: CheckoutConflictAdapter? = null
 
     companion object {
-        const val DELIVERY_METHODS = "delivery_methods"
-        const val CHECKOUT_CONFLICTS = "checkout_conflicts"
+        const val DELIVERIES_PARAM = "deliveries"
+        const val CHECKOUT_CONFLICTS_PARAM = "checkout_conflicts"
         private const val REPLACE_REQUEST_CODE = 170
         const val CODE_GO_TO_DELIVERY_METHODS = 171
-        fun createIntent(source: Activity, deliveryMethods: DeliveryMethods?): Intent {
-            val intent = source.intentFor<CheckoutConflictActivity>()
-            intent.putExtra(DELIVERY_METHODS, deliveryMethods)
-            return intent
-        }
 
-        fun createIntent(source: Activity, conflicts: CheckoutConflicts?): Intent {
+        fun createIntent(source: Activity, conflicts: CheckoutConflicts? = null, deliveries: Deliveries? = null): Intent {
             val intent = source.intentFor<CheckoutConflictActivity>()
-            intent.putExtra(CHECKOUT_CONFLICTS, conflicts)
+            intent.putExtra(CHECKOUT_CONFLICTS_PARAM, conflicts)
+            intent.putExtra(DELIVERIES_PARAM, deliveries)
             return intent
         }
     }
@@ -83,10 +80,14 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val deliveryMethods = intent?.getParcelableExtra<DeliveryMethods>(DELIVERY_METHODS)
+        val deliveries = intent?.getParcelableExtra<Deliveries>(DELIVERIES_PARAM)
 
-        val checkoutConflicts: CheckoutConflicts? = intent?.getParcelableExtra<CheckoutConflicts>(CHECKOUT_CONFLICTS)
-                ?: deliveryMethods?.conflict
+        val checkoutConflicts: CheckoutConflicts? = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
+        } else {
+            intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
+                    ?: deliveries?.itmDeliveryMethods?.conflict
+        }
 
 
         if (checkoutConflicts != null) {
@@ -94,7 +95,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
             title = getString(R.string.checkout_conflict_activity)
             injector.appComponent().inject(this)
             viewModel = getViewModel {
-                vmFactory.supply(deliveryMethods = deliveryMethods,
+                vmFactory.supply(deliveries = deliveries,
                                  footerCartView = FooterCartView(findViewById(id.shopping_cart_footer),
                                                                  actionNameResource = R.string.checkout_conflict_validation,
                                                                  actionCart = ::onNextButtonClick),
@@ -169,11 +170,10 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
         }
         when (val redirection = viewModel.getRedirectionOnActionButton()) {
             is ToDeliveryMethods -> {
-                finishActivity(code = CODE_GO_TO_DELIVERY_METHODS, intent = Intent().putExtra(DELIVERY_METHODS, redirection.deliveryMethods))
+                finishActivity(code = CODE_GO_TO_DELIVERY_METHODS, intent = Intent().putExtra(DELIVERIES_PARAM, redirection.deliveries))
             }
             is ToShoppingCart -> {
                 onDeleteUnavailableItems()
-
             }
             is Undefined -> {
                 finishActivity()

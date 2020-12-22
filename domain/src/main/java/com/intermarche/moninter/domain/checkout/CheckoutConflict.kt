@@ -6,7 +6,7 @@ import kotlinx.android.parcel.Parcelize
 
 @Parcelize
 data class CheckoutConflicts(
-        val invalidAdvantagesProducts: ArrayList<String> = ArrayList(),
-        val unavailableProducts: ArrayList<String> = ArrayList(),
-        val noStockProducts: ArrayList<String> = ArrayList(),
-        val stockChanged:ArrayList<String> = ArrayList()) : Parcelable
+        val invalidAdvantagesProducts: List<String> = emptyList(),
+        val unavailableProducts: List<String> = emptyList(),
+        val noStockProducts: List<String> = emptyList(),
+        val stockChanged:List<String> = emptyList()) : Parcelable

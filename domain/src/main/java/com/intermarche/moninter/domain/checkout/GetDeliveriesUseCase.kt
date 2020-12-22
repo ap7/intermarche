@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.getMkpPackages
 import com.intermarche.moninter.domain.cart.getTimeSlots
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -30,4 +31,8 @@ class GetDeliveriesUseCase(private val deliveryMethodsRepository: DeliveryMethod
     class Deliveries(val itmDeliveryMethods: DeliveryMethods? = null,
                      val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null
     ) : Parcelable
+}
+
+fun Deliveries.isNull() : Boolean {
+    return itmDeliveryMethods == null && mkpDeliveryMethods == null
 }

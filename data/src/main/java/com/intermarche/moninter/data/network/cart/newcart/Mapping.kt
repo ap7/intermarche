@@ -28,7 +28,6 @@ import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.computePrice
-import com.intermarche.moninter.utils.toJavaArrayList
 
 fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
@@ -106,10 +105,10 @@ private fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscou
 private fun ShoppingCartJsonV2.ItemLotJson.toDomain(): LotProductItem = LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
 
 
-fun ShoppingCartJsonV2.CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts.toJavaArrayList(),
-                                                                                                          unavailableProducts = unavailableProducts.toJavaArrayList(),
-                                                                                                          noStockProducts = noStockProducts.toJavaArrayList(),
-                                                                                                          stockChanged = stockChanged.toJavaArrayList())
+fun ShoppingCartJsonV2.CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts.mapNotNull { it.itemId },
+                                                                                                          unavailableProducts = unavailableProducts.mapNotNull { it.itemId },
+                                                                                                          noStockProducts = noStockProducts.mapNotNull { it.itemId },
+                                                                                                          stockChanged = stockChanged.mapNotNull { it.itemId })
 
 private fun ShoppingCartJsonV2.CollectorJson.toCollector(): Collector {
     return Collector(collectorId = collectorId, collectorLibelle = libelleCollector, collectorNumber = vignetteNumber, collectorPictoUrl = vignettePicto)

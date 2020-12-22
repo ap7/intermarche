@@ -21,12 +21,15 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.cart.getMkpPackages
+import com.intermarche.moninter.domain.cart.getTimeSlots
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -39,8 +42,8 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmount
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.StorePaimentOnlineOnlyMaxReachedException
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
-import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
+import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.openCustomTab
@@ -139,7 +142,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         }
     }
 
-    private fun initializeCheckoutComponent(deliveries : GetDeliveriesUseCase.Deliveries){
+    private fun initializeCheckoutComponent(deliveries : Deliveries){
         injector.initializeCheckoutComponent(deliveries.itmDeliveryMethods,deliveries.mkpDeliveryMethods, viewModel.getCartSummary(ITM))
     }
 
@@ -155,13 +158,13 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                     }
                 } else if (resultCode == CheckoutConflictActivity.CODE_GO_TO_DELIVERY_METHODS) {
                     retryStepOne = false
-                    data?.getParcelableExtra<DeliveryMethods>(CheckoutConflictActivity.DELIVERY_METHODS)?.let {
-                        if (it.deliveryMethods.isNotEmpty()) {
-                            initializeCheckoutComponent(deliveries = GetDeliveriesUseCase.Deliveries(itmDeliveryMethods = it))
+
+                    data?.getParcelableExtra<Deliveries>(CheckoutConflictActivity.DELIVERIES_PARAM)?.let {deliveries ->
+                        deliveries.itmDeliveryMethods?.let {
+                            initializeCheckoutComponent(deliveries = deliveries)
                             goTo(DeliveryMethodsActivity.createIntent(this), CHECKOUT_REQUEST_CODE)
                         }
                     }
-
                 }
 
 
@@ -262,7 +265,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         if (products.isEmpty()) return
         dialog?.dismiss()
         val shoppingCartStockChangedDialogFragment = ShoppingCartStockChangedDialogFragment.newInstance(products)
-        shoppingCartStockChangedDialogFragment.show(supportFragmentManager, ShoppingCartActivityV2::class.java.simpleName)
+        shoppingCartStockChangedDialogFragment.show(supportFragmentManager, this::class.java.simpleName)
     }
 
     internal fun showClearCartConfirmDialog(cartType: CartType) {
@@ -434,7 +437,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 )
     }
 
-    protected fun checkProductLimit(): Boolean {
+    private fun checkProductLimit(): Boolean {
         if (viewModel.isProductAdditionLimitExceededForProducts()) {
             val numberOfProductsToDelete = viewModel.shoppingCart.getItems(ITM).size - QuantityUpdateViewModel.MAXIMUM_ITM_PRODUCTS_COUNT
             showAddProductLimitationDialog(context = this, numberOfProductsToDelete = numberOfProductsToDelete)
@@ -465,7 +468,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         goTo(AccountCompletionActivity.createIntent(this, isFromCart = true), COMPLETE_FORM_REQUEST_CODE)
     }
 
-    internal fun handleError(throwable: Throwable) {
+    private fun handleError(throwable: Throwable) {
         when (throwable) {
             is BusinessException -> {
                 val message: String = when (throwable) {
@@ -492,29 +495,46 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 val deliveryMethods = throwable.deliveryMethods
                 deliveryMethods?.conflict?.let {
                     if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty()) {
-                        initializeCheckoutComponent(deliveries = GetDeliveriesUseCase.Deliveries(itmDeliveryMethods = deliveryMethods))
+                        initializeCheckoutComponent(deliveries = Deliveries(itmDeliveryMethods = deliveryMethods))
                         goTo(DeliveryMethodsActivity.createIntent(this), CHECKOUT_REQUEST_CODE)
                     } else {
-                        goTo(CheckoutConflictActivity.createIntent(this, deliveryMethods), COMPLETE_CONFLICT_DELETION_CODE)
+                        goTo(CheckoutConflictActivity.createIntent(this, deliveries = Deliveries(itmDeliveryMethods = deliveryMethods)), COMPLETE_CONFLICT_DELETION_CODE)
                     }
                 } ?: kotlin.run {
-                    val message = throwable.toCommonErrorString(resources)
-                    displaySnackbar(view = getSnackBarContainer(),
-                                    message = message,
-                                    duration = Snackbar.LENGTH_SHORT)
+                    displayCommonError(throwable)
                 }
             }
 
             is ShoppingCartConflictFoundException -> {
-                goTo(CheckoutConflictActivity.createIntent(this, throwable.synchronizedItems.conflict))
+                if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                    val conflicts = throwable.synchronizedItems.conflict
+                    conflicts?.let {
+                        if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty()) {
+                            throwable.synchronizedItems.getTimeSlots()?.let { deliveryMethods ->
+                                initializeCheckoutComponent(deliveries = Deliveries(itmDeliveryMethods = deliveryMethods))
+                                goTo(DeliveryMethodsActivity.createIntent(this), CHECKOUT_REQUEST_CODE)
+                            } ?: displayCommonError(throwable)
+                        } else {
+                            val deliveries = Deliveries(itmDeliveryMethods = throwable.synchronizedItems.getTimeSlots(), mkpDeliveryMethods = throwable.synchronizedItems.getMkpPackages())
+                            goTo(CheckoutConflictActivity.createIntent(this, deliveries = deliveries, conflicts = throwable.synchronizedItems.conflict), COMPLETE_CONFLICT_DELETION_CODE)
+                        }
+                    } ?: kotlin.run {
+                        displayCommonError(throwable)
+                    }
+                } else goTo(CheckoutConflictActivity.createIntent(this, throwable.synchronizedItems.conflict))
             }
+
             else -> {
-                val message = throwable.toCommonErrorString(resources)
-                displaySnackbar(view = getSnackBarContainer(),
-                                message = message,
-                                duration = Snackbar.LENGTH_SHORT)
+                displayCommonError(throwable)
             }
         }
+    }
+
+    private fun displayCommonError(throwable: Throwable) {
+        val message = throwable.toCommonErrorString(resources)
+        displaySnackbar(view = getSnackBarContainer(),
+                        message = message,
+                        duration = Snackbar.LENGTH_SHORT)
     }
 
     internal fun tokenRefreshFailedLogOutUser() {

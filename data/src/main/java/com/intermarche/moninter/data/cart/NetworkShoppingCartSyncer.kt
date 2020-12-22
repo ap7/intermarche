@@ -147,10 +147,9 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                     Observable.just(Deliveries(itmDeliveryMethods = it.getTimeSlots(),
                                                mkpDeliveryMethods = it.getMkpPackages()))
                 }
-                .doOnError { t ->
-                    //TODO manage 409
-                    if (t is ValidationShoppingCartConflictFoundException) {
-                        t.deliveryMethods?.shoppingCart?.let {
+                .doOnError { error ->
+                    if (error is ShoppingCartConflictFoundException) {
+                        error.synchronizedItems.let {
                             cartRepository.setSnapshotAfterSync(emptyList(), it, true)
                         }
                     }
@@ -222,13 +221,6 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                         synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
                                 .map { it.toSynchronizedItems() }
                     }
-                            .onErrorResumeNext {
-                                if (it is ShoppingCartConflictFoundException) {
-                                    return@onErrorResumeNext Single.just(it.synchronizedItems)
-                                } else {
-                                    Single.error(it)
-                                }
-                            }
                             .map {
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,

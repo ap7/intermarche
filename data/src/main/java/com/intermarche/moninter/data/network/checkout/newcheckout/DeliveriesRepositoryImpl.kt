@@ -13,8 +13,8 @@ import com.intermarche.moninter.data.cart.BenefitTypeEntity.AMOUNT
 import com.intermarche.moninter.data.cart.BenefitTypeEntity.PERCENTAGE
 import com.intermarche.moninter.data.cart.BenefitTypeEntity.UNIT
 import com.intermarche.moninter.data.cart.ProductEntity
+import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.ShoppingCartNotSynced
-import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
 import com.intermarche.moninter.data.network.cart.newcart.toSynchronizedItems
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson
@@ -58,10 +58,9 @@ class DeliveriesRepositoryImpl(private val checkoutTunnelApi: CheckoutTunnelApi,
                         }
                     }
                     .map { it.toSynchronizedItems() }
-                    .doOnError { t ->
-                        //TODO manage 409
-                        if (t is ValidationShoppingCartConflictFoundException) {
-                            t.deliveryMethods?.shoppingCart?.let {
+                    .doOnError { error ->
+                        if (error is ShoppingCartConflictFoundException) {
+                            error.synchronizedItems.let {
                                 shoppingCartRepository.setSnapshotAfterSync(emptyList(), it, true)
                             }
                         }

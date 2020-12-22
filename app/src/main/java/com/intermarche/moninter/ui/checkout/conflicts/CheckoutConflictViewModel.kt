@@ -5,14 +5,17 @@ import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
+import com.intermarche.moninter.domain.checkout.isNull
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ConflictItemType
 import com.intermarche.moninter.ui.cart.ConflictItemType.INVALID_ADVANTAGE
@@ -36,7 +39,7 @@ import java.util.Locale
 class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
                                 private val androidResources: AndroidResources,
                                 private val locale: Locale = Locale.getDefault(),
-                                private val deliveryMethods: DeliveryMethods?,
+                                private val deliveries: Deliveries?,
                                 private val footerCartView: FooterCartView,
                                 userSession: UserSession,
                                 tagContext: TagContext,
@@ -56,7 +59,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
 
     fun updateData() {
         compositeDisposable.clear()
-        compositeDisposable += shoppingCart.observeItems(ITM)
+        compositeDisposable += shoppingCart.observeItems(if (FeatureFlippingConfig.isMarketplacev2Enabled()) ALL else ITM)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ onSuccess() }, ::handleError)
@@ -116,9 +119,9 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
     }
 
     fun getRedirectionOnActionButton(): RedirectionOnAction {
-        return deliveryMethods?.let {
-            if (conflict.invalidAdvantagesProducts.isNotEmpty() && conflict.noStockProducts.isEmpty() && conflict.unavailableProducts.isEmpty()) {
-                return ToDeliveryMethods(deliveryMethods)
+        return deliveries?.let {
+            if (conflict.invalidAdvantagesProducts.isNotEmpty() && conflict.noStockProducts.isEmpty() && conflict.unavailableProducts.isEmpty() && !it.isNull()) {
+                return ToDeliveryMethods(it)
             } else {
                 ToShoppingCart()
             }
@@ -160,12 +163,12 @@ class CheckoutConflictViewModelFactory(private val shoppingCart: ShoppingCart,
                                        private val userSession: UserSession,
                                        private val locale: Locale = Locale.getDefault()) {
 
-    fun supply(deliveryMethods: DeliveryMethods?, footerCartView: FooterCartView, tagContext: TagContext, conflicts: CheckoutConflicts) = CheckoutConflictViewModel(
+    fun supply(deliveries: Deliveries?, footerCartView: FooterCartView, tagContext: TagContext, conflicts: CheckoutConflicts) = CheckoutConflictViewModel(
             shoppingCart = shoppingCart,
             androidResources = resources,
             locale = locale,
             footerCartView = footerCartView,
-            deliveryMethods = deliveryMethods,
+            deliveries = deliveries,
             conflict = conflicts,
             userSession = userSession,
             tagContext = tagContext
@@ -173,7 +176,7 @@ class CheckoutConflictViewModelFactory(private val shoppingCart: ShoppingCart,
 }
 
 sealed class RedirectionOnAction()
-class ToDeliveryMethods(val deliveryMethods: DeliveryMethods) : RedirectionOnAction()
+class ToDeliveryMethods(val deliveries: Deliveries) : RedirectionOnAction()
 class ToShoppingCart() : RedirectionOnAction()
 class Undefined() : RedirectionOnAction()
 

@@ -4,18 +4,22 @@ import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.CommonConflictFoundException
+import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.CartType
+import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
+import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
@@ -45,10 +49,10 @@ import com.intermarche.moninter.utils.FourUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.isNullOrEmpty
-import com.intermarche.moninter.utils.toJavaArrayList
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
+import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
 
@@ -229,16 +233,16 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return shoppingCart.getItems(ITM).any { !it.product.isAvailable }
     }
 
-    private fun buildCheckoutConflicts(): ValidationShoppingCartConflictFoundException {
-        return ValidationShoppingCartConflictFoundException(DeliveryMethods(
-                conflict = CheckoutConflicts(invalidAdvantagesProducts = ArrayList(), noStockProducts = ArrayList(), unavailableProducts = shoppingCart.getItems(ITM).filter {
-                    !it.product.isAvailable
-                }.map {
-                    it.product.getIdProduct()
-                }.toJavaArrayList()
-                )
+    private fun buildCheckoutConflicts(): CommonConflictFoundException {
+        val conflict = CheckoutConflicts(invalidAdvantagesProducts = emptyList(), noStockProducts = emptyList(), unavailableProducts = shoppingCart.getItems(if (FeatureFlippingConfig.isMarketplacev2Enabled()) ALL else ITM).filter {
+            !it.product.isAvailable
+        }.map {
+            it.product.getIdProduct()
+        })
 
-        ), throwable = Throwable("build chechkout conflicts"), errorBody = null, message = "build chechkout conflicts")
+        return if (FeatureFlippingConfig.isMarketplacev2Enabled())
+            ShoppingCartConflictFoundException(synchronizedItems = FilledSynchronizedItems(ZonedDateTime.now(), emptyList(), null, null, false, 0.0, null, conflict = conflict), throwable = Throwable("build chechkout conflicts"), errorBody = null, message = "build chechkout conflicts")
+        else ValidationShoppingCartConflictFoundException(DeliveryMethods(conflict = conflict), throwable = Throwable("build chechkout conflicts"), errorBody = null, message = "build chechkout conflicts")
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {

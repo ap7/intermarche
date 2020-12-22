@@ -22,7 +22,13 @@ object FeatureFlippingLocal : FeatureFlipping {
     }
 
     fun initAppFeaturesList(features: List<Feature>) {
-        appFeatures = features
+        val mutableListFeature = mutableListOf<Feature>()
+        mutableListFeature.addAll(features)
+        if (BuildConfig.DEBUG){
+            val remoteIds = features.map { it.id }
+            mutableListFeature.addAll(FeatureFlippingConfig.defaultValues.filter { it.id !in remoteIds })
+        }
+        appFeatures = mutableListFeature.toList()
         syncSharedPreferences()
     }
 

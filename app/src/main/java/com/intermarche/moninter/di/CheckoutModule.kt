@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -31,7 +32,8 @@ class CheckoutModule {
 
     @CheckoutScope
     @Provides
-    fun provideCheckoutViewModel(deliveryMethods: DeliveryMethods,
+    fun provideCheckoutViewModel(deliveryMethods: DeliveryMethods?,
+                                 packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?,
                                  userProfile: UserProfile,
                                  couponRepository: CouponRepository,
                                  storeRepository: StoreRepository,
@@ -50,6 +52,7 @@ class CheckoutModule {
                                  tagManager: TagManager): CheckoutViewModel {
 
         return CheckoutViewModel(checkoutMethods = deliveryMethods,
+                                 packages = packages,
                                  couponRepository = couponRepository,
                                  upsertShippingAddressInteractor = upsertShippingAddressInteractor,
                                  storeRepository = storeRepository,

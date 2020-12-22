@@ -47,17 +47,10 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         const val CUMBERSOME_DELETION_RESULT_CODE = 600
         const val DELETE_CLOSED_RAYON_RESULT_CODE = 1606
         const val DELETE_CLOSED_RAYON_RESULT_PARAM = "Delete_closed_rayon_param"
-        private const val DELIVERY_METHODS_PARAM = "DELIVERY_METHODS_PARAM"
-        private const val CART_SUMMARY_PARAM = "CART_SUMMARY_PARAM"
 
         const val ACTION_REFRESH_STEP_ONE = "action_refresh_step_one"
 
-        fun createIntent(source: Context,
-                         deliveryMethods: DeliveryMethods,
-                         cartSummary: ShoppingCartSummary) = source.intentFor<DeliveryMethodsActivity>().apply {
-            putExtra(DELIVERY_METHODS_PARAM, deliveryMethods)
-            putExtra(CART_SUMMARY_PARAM, cartSummary)
-        }
+        fun createIntent(source: Context) = source.intentFor<DeliveryMethodsActivity>()
     }
 
     @Inject override lateinit var viewModel: CheckoutViewModel
@@ -73,27 +66,26 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     /*      Lifecycle      */
     /* ******************* */
 
-    private lateinit var checkoutResponse: DeliveryMethods
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
-        checkoutResponse = intent.getParcelableExtra<DeliveryMethods>(DELIVERY_METHODS_PARAM)
-        val cartSummary = intent.getParcelableExtra<ShoppingCartSummary>(CART_SUMMARY_PARAM)
-        injector.initializeCheckoutComponent(checkoutResponse, cartSummary).inject(this)
+        injector.checkoutComponent().inject(this)
         viewModel.saveStartTime()
         setData()
-
-        tagManager.sendEnterCheckout(cartSummary.price, cartSummary.itemCount, shoppingCart.cartId, shoppingCart.getItems().toList())
+        tagManager.sendEnterCheckout(viewModel.shoppingCartSummary.price, viewModel.shoppingCartSummary.itemCount, shoppingCart.cartId, shoppingCart.getItems().toList())
     }
 
     private fun setData() {
-        viewManager = DeliveryMethodsViewManager(view = rootView,
-                                                 supportFragmentManager = supportFragmentManager,
-                                                 sortedDeliveryMethods = viewModel.sortedDeliveryMethodList,
-                                                 isInSingleMode = viewModel.isSingleMode,
-                                                 cartSummary = viewModel.shoppingCartSummary,
-                                                 benefitExpirationDate = viewModel.loyaltyBenefitExpirationDate,
-                                                 cumbersome = viewModel.cumbersomeProducts,
-                                                 tagManager = tagManager)
+        viewModel.sortedDeliveryMethodList?.let {
+            viewManager = DeliveryMethodsViewManager(view = rootView,
+                    supportFragmentManager = supportFragmentManager,
+                    sortedDeliveryMethods = it,
+                    isInSingleMode = viewModel.isSingleMode,
+                    cartSummary = viewModel.shoppingCartSummary,
+                    benefitExpirationDate = viewModel.loyaltyBenefitExpirationDate,
+                    cumbersome = viewModel.cumbersomeProducts,
+                    tagManager = tagManager)
+        }
+
     }
 
     override fun onPause() {
@@ -156,16 +148,19 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun updateTimeSlotAndGoNextStep(slot: TimeSlot, showMessageDelete: Boolean = false) {
-        val deliveryMethod = viewModel.sortedDeliveryMethodList[viewManager.activeTabIndex]
-        viewModel.updateSlot(deliveryMethod, slot)
-        tagManager.sendTimeSlotChosen()
-        val servicesProviders = slot.serviceProviders
-        tagContext.updateStoreSelectedSlotDeliveryPartners(viewModel.getDeliveryServicesProvidersMetaDatas(), servicesProviders)
-        if (servicesProviders.size > 1 && FeatureFlippingConfig.isLadEnabled()) {
-            goTo(DeliveryServicesProvidersActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
-        } else {
-            goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
+        viewModel.sortedDeliveryMethodList?.let {
+            val deliveryMethod = it[viewManager.activeTabIndex]
+            viewModel.updateSlot(deliveryMethod, slot)
+            tagManager.sendTimeSlotChosen()
+            val servicesProviders = slot.serviceProviders
+            tagContext.updateStoreSelectedSlotDeliveryPartners(viewModel.getDeliveryServicesProvidersMetaDatas(), servicesProviders)
+            if (servicesProviders.size > 1 && FeatureFlippingConfig.isLadEnabled()) {
+                goTo(DeliveryServicesProvidersActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
+            } else {
+                goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
+            }
         }
+
     }
 
     private fun validateBenefitExpiration(item: UiTimeSlotItem): Boolean {
@@ -239,7 +234,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                     .doFinally { progress_deleting.go(true) }
                     .map { deliveries ->
                         val deliveryMethods = deliveries.itmDeliveryMethods?.let {
-                            checkoutResponse = it
+                            viewModel.checkoutMethods = it
                             it.deliveryMethods.values.flatMap { it.daysList }.flatMap { it.timeSlots }
                         }
                         deliveryMethods ?: throw Throwable()
@@ -268,10 +263,13 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun stayInSamePosition(position: Int?) {
-        position?.let {
-            if (it < viewModel.sortedDeliveryMethodList.size) {
-                delivery_methods_viewpager.currentItem = it
+        viewModel.sortedDeliveryMethodList?.let {deliveryMethodes ->
+            position?.let {
+                if (it < deliveryMethodes.size) {
+                    delivery_methods_viewpager.currentItem = it
+                }
             }
+
         }
 
     }

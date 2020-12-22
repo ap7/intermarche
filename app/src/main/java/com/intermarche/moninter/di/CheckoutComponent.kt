@@ -1,5 +1,6 @@
 package com.intermarche.moninter.di
 
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialog
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
@@ -35,7 +36,10 @@ interface CheckoutComponent {
     @dagger.Subcomponent.Builder
     interface Builder {
         @BindsInstance
-        fun setCheckoutMethods(deliveryMethods: DeliveryMethods): Builder
+        fun setCheckoutMethods(deliveryMethods: DeliveryMethods?): Builder
+
+        @BindsInstance
+        fun setPackages(packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?):Builder
 
         @BindsInstance
         fun setCartSummary(cartSummary: ShoppingCartSummary): Builder

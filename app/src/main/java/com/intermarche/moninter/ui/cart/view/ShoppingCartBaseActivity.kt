@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -54,10 +55,8 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.toast
 import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
@@ -140,6 +139,9 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         }
     }
 
+    private fun initializeCheckoutComponent(deliveries : GetDeliveriesUseCase.Deliveries){
+        injector.initializeCheckoutComponent(deliveries.itmDeliveryMethods,deliveries.mkpDeliveryMethods, viewModel.getCartSummary(ITM))
+    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -155,7 +157,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                     retryStepOne = false
                     data?.getParcelableExtra<DeliveryMethods>(CheckoutConflictActivity.DELIVERY_METHODS)?.let {
                         if (it.deliveryMethods.isNotEmpty()) {
-                            goTo(DeliveryMethodsActivity.createIntent(this, deliveryMethods = it, cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                            initializeCheckoutComponent(deliveries = GetDeliveriesUseCase.Deliveries(itmDeliveryMethods = it))
+                            goTo(DeliveryMethodsActivity.createIntent(this), CHECKOUT_REQUEST_CODE)
                         }
                     }
 
@@ -407,18 +410,19 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 .doOnSubscribe { shoppingCartView.startLoading() }
                 .doFinally { shoppingCartView.stopLoading() }
                 .subscribe({
-                        it.itmDeliveryMethods?.let {
-                            val cartSummary = viewModel.getCartSummary(ITM)
-                            var nextStepIntent = DeliveryMethodsActivity.createIntent(source = this,
-                                    deliveryMethods = it,
-                                    cartSummary = cartSummary)
+                    val cartSummary = viewModel.getCartSummary(ITM)
+
+                    injector.initializeCheckoutComponent(it.itmDeliveryMethods,it.mkpDeliveryMethods, cartSummary)
+
+                    it.itmDeliveryMethods?.let {
+                            var nextStepIntent = DeliveryMethodsActivity.createIntent(source = this)
 
                             if (viewModel.isPresentAlcoholProduct()) {
                                 nextStepIntent = CheckoutAlcoholWarningActivity.createIntent(
                                         source = this,
                                         nextStep = nextStepIntent,
-                                        requestCode = CHECKOUT_REQUEST_CODE,
-                                        cartSummary = cartSummary)
+                                        cartSummary = cartSummary,
+                                        requestCode = CHECKOUT_REQUEST_CODE)
                             }
                             goTo(nextStepIntent, CHECKOUT_REQUEST_CODE)
                         }},
@@ -488,7 +492,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 val deliveryMethods = throwable.deliveryMethods
                 deliveryMethods?.conflict?.let {
                     if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty()) {
-                        goTo(DeliveryMethodsActivity.createIntent(this, deliveryMethods = deliveryMethods, cartSummary = viewModel.getCartSummary(ITM)), CHECKOUT_REQUEST_CODE)
+                        initializeCheckoutComponent(deliveries = GetDeliveriesUseCase.Deliveries(itmDeliveryMethods = deliveryMethods))
+                        goTo(DeliveryMethodsActivity.createIntent(this), CHECKOUT_REQUEST_CODE)
                     } else {
                         goTo(CheckoutConflictActivity.createIntent(this, deliveryMethods), COMPLETE_CONFLICT_DELETION_CODE)
                     }

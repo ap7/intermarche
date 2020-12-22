@@ -316,7 +316,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_drive_if_present_at_0() {
         //given
-        val deliveryMethod = viewModel.sortedDeliveryMethodList[0]
+        val deliveryMethod = (viewModel.sortedDeliveryMethodList)?.get(0)
         //then
         Truth.assertThat(deliveryMethod).isEqualTo(driveMock)
     }
@@ -324,7 +324,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_pickup_if_present_at_1() {
         //given
-        val deliveryMethod = viewModel.sortedDeliveryMethodList[1]
+        val deliveryMethod = (viewModel.sortedDeliveryMethodList)?.get(1)
         //then
         Truth.assertThat(deliveryMethod).isEqualTo(pickupMock)
     }
@@ -332,7 +332,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_drive24_if_present_at_2() {
         //given
-        val deliveryMethod = viewModel.sortedDeliveryMethodList[2]
+        val deliveryMethod = (viewModel.sortedDeliveryMethodList)?.get(2)
         //then
         Truth.assertThat(deliveryMethod).isEqualTo(drive24Mock)
     }
@@ -340,7 +340,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_shipping_if_present_at_3() {
         //given
-        val deliveryMethod = viewModel.sortedDeliveryMethodList[3]
+        val deliveryMethod = (viewModel.sortedDeliveryMethodList)?.get(3)
         //then
         Truth.assertThat(deliveryMethod).isEqualTo(shippingMock)
     }
@@ -906,7 +906,7 @@ class CheckoutViewModelTest {
         // Then
         val sortedDeliveryMethodList = viewModel.sortedDeliveryMethodList
         assertThat(sortedDeliveryMethodList).hasSize(1)
-        assertThat(sortedDeliveryMethodList[0]).isSameAs(deliveryMethod)
+        assertThat(sortedDeliveryMethodList?.get(0)).isSameAs(deliveryMethod)
     }
 
     @Test
@@ -1018,7 +1018,8 @@ class CheckoutViewModelTest {
                                  onlinePreferences = mock(),
                                  tagContext = mock(),
                                  adsFactory = mock(),
-                                 tagManager = mock())
+                                 tagManager = mock(),
+                                 packages = mock())
     }
 
     private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())

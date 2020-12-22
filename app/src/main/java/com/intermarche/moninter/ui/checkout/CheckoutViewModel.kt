@@ -33,6 +33,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
@@ -98,8 +99,10 @@ import io.reactivex.functions.BiFunction
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package as MkpDeliveryPackage
 
-class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
+class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
+                        val packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?,
                         private val couponRepository: CouponRepository,
                         private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                         private val storeRepository: StoreRepository,
@@ -126,7 +129,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
      * Need to be a calculated val because [checkoutMethods]
      * can change after delivery address change
      */
-    var sortedDeliveryMethodList: List<DeliveryMethod> = checkoutMethods.toSortedList()
+    var sortedDeliveryMethodList: List<DeliveryMethod>? = checkoutMethods?.toSortedList()
 
 
     var productCount: Int = shoppingCartSummary.itemCount
@@ -144,7 +147,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun totalPayableLabel(locale: Locale = Locale.getDefault()) = PriceFormatter.format(locale = locale, currency = currency, price = totalPayable)
 
-    val isSingleMode = sortedDeliveryMethodList.size == 1
+    val isSingleMode = sortedDeliveryMethodList?.size == 1
 
     var fees: List<Fee> = listOf()
 
@@ -545,7 +548,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     }
 
     fun reinitValues() {
-        sortedDeliveryMethodList = checkoutMethods.toSortedList()
+        sortedDeliveryMethodList = checkoutMethods?.toSortedList()
         productCount = shoppingCartSummary.itemCount
         cartAmount = shoppingCartSummary.price
     }
@@ -580,8 +583,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     }
 
     fun getDeliveryServicesProvidersMetaDatas(): List<ServiceProviderMetaData> {
-        return checkoutMethods.deliveryMethods[SHIPPING]?.serviceProvidersMetaData ?: emptyList()
-    }
+       return checkoutMethods?.deliveryMethods?.let {
+            it[SHIPPING]?.serviceProvidersMetaData ?: emptyList()
+        }?: emptyList()
+     }
 
     fun getDeliveryServiceProvidersOfSlotPicked(): List<ServiceProvider> {
         return form.pickedSlot?.timeSlot?.serviceProviders ?: emptyList()
@@ -589,20 +594,23 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     fun setDeliveryServiceProviderPicked(id: String?) {
         id?.let {
-            val serviceProvider = form.pickedSlot?.timeSlot?.serviceProviders?.firstOrNull { t -> t.id == id }
-            val serviceProviderMetaData = checkoutMethods.deliveryMethods[SHIPPING]?.serviceProvidersMetaData?.firstOrNull { t -> t.idServiceProvider == id }
-            if (serviceProvider != null && serviceProviderMetaData != null) {
-                deliveryServiceProviderPicked = Pair(serviceProvider, serviceProviderMetaData)
-                form.pickedSlot?.timeSlot?.let { slot ->
-                    fees = form.pickedDeliveryMethod?.getFees(slot, serviceProvider) ?: listOf()
+            checkoutMethods?.deliveryMethods?.let {deliveryMethods ->
+                val serviceProvider = form.pickedSlot?.timeSlot?.serviceProviders?.firstOrNull { t -> t.id == id }
+                val serviceProviderMetaData = deliveryMethods[SHIPPING]?.serviceProvidersMetaData?.firstOrNull { t -> t.idServiceProvider == id }
+                if (serviceProvider != null && serviceProviderMetaData != null) {
+                    deliveryServiceProviderPicked = Pair(serviceProvider, serviceProviderMetaData)
+                    form.pickedSlot?.timeSlot?.let { slot ->
+                        fees = form.pickedDeliveryMethod?.getFees(slot, serviceProvider) ?: listOf()
+                    }
+                    form.pickedSlot?.fees = fees.map { it.toUiFee(androidResources) }
                 }
-                form.pickedSlot?.fees = fees.map { it.toUiFee(androidResources) }
             }
+
         }
     }
 
     fun getShippingExtraCostViewModel(): ShippingExtraCostViewModel? {
-        val deliveryMethod = checkoutMethods.deliveryMethods[SHIPPING] ?: return null
+        val deliveryMethod =(checkoutMethods?.deliveryMethods)?.get(SHIPPING) ?: return null
         return ShippingExtraCostViewModel(deliveryMethod)
     }
 

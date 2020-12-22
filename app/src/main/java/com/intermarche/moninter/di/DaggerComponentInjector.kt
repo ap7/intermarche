@@ -1,6 +1,7 @@
 package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 
@@ -33,11 +34,13 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
                 ?: throw UninitializedComponent("Checkout component need to be initialized, use initializeCheckoutComponent()")
     }
 
-    fun initializeCheckoutComponent(deliveryMethods: DeliveryMethods,
+    fun initializeCheckoutComponent(deliveryMethods: DeliveryMethods?,
+                                    packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?,
                                     cartSummary: ShoppingCartSummary): CheckoutComponent {
         return application.component.checkoutComponentBuilder()
                 .checkoutModule(CheckoutModule())
                 .setCheckoutMethods(deliveryMethods)
+                .setPackages(packages)
                 .setCartSummary(cartSummary)
                 .build().apply { checkoutComponent = this }
     }

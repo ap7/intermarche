@@ -1,13 +1,16 @@
 package com.intermarche.moninter.ui.shared.widget
 
 import android.util.SparseArray
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.recyclerview.widget.RecyclerView
+import com.intermarche.moninter.databinding.CartHeaderBinding
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.inflate
 
 abstract class RecyclerViewAdapter<T : Any>(private val delegate: AdapterDelegate<T>) : RecyclerView.Adapter<ViewHolder<T>>() {
@@ -56,7 +59,6 @@ class DatabindingViewHolderDelegate<T : DatabindingMixedDelegateItem>(override v
             executePendingBindings()
         }
     }
-
 }
 
 interface AdapterDelegate<in T : Any> {

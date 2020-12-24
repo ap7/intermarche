@@ -54,6 +54,7 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
                                EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmtyCartButtonClick() },
                                NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },
                                shopping_cart_v2_footer.apply {
+                                   setLifecycleOwner(this@ShoppingCartActivityV2)
                                    setNextText(R.string.op_cart_footer_validate) {
                                        validateUserStatus()
                                    }

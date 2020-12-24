@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.cart.view.ShoppingCartActivity">
+    tools:context=".ui.cart.view.ShoppingCartActivity"
+	>
 
     <!-- TOOLBAR -->
     <include layout="@layout/toolbar" />
@@ -51,14 +52,14 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- FOOTER VIEW-->
-
-    <com.intermarche.moninter.ui.widget.CartFooterView android:id="@+id/shopping_cart_v2_footer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/swipe_refresh_cart" />
-
+	<com.intermarche.moninter.ui.widget.CartFooterView
+		android:id="@+id/shopping_cart_v2_footer"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toBottomOf="@id/swipe_refresh_cart"
+		/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

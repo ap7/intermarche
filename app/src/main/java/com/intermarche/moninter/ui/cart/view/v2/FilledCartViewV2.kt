@@ -1,40 +1,22 @@
 package com.intermarche.moninter.ui.cart.view.v2
 
 import android.content.Context
-import android.view.View
-import android.widget.PopupMenu
-import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.UiCartItem
-import com.intermarche.moninter.ui.cart.view.BaseFilledCartView
-import com.intermarche.moninter.ui.cart.view.CartItemView
-import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
-import com.intermarche.moninter.ui.cart.view.computeUnavailableHeaderLabel
-import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
-import com.intermarche.moninter.ui.cart.view.v2.FilledCartViewV2.CartHeader.OnClearCartListener
+import com.intermarche.moninter.ui.cart.view.*
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2.SellerCartViewData
-import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
-import com.intermarche.moninter.ui.shared.widget.Binder
-import com.intermarche.moninter.ui.shared.widget.DatabindingMixedDelegateItem
-import com.intermarche.moninter.ui.shared.widget.DatabindingViewHolderDelegate
-import com.intermarche.moninter.ui.shared.widget.MixedDelegate
+import com.intermarche.moninter.ui.shared.widget.*
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
-import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
-import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.unsafeLazy
-import kotlinx.android.synthetic.main.cart_header.view.*
-import java.util.Locale
 
 class FilledCartViewV2(private val view: RecyclerView,
                        modifyItemQuantity: (ShoppingCart.Item) -> Unit,
@@ -58,17 +40,18 @@ class FilledCartViewV2(private val view: RecyclerView,
     private val cartAdapter by unsafeLazy {
         ArrayAdapter(MixedDelegate(
                 Binder(R.id.type_shopping_cart_item,
-                       R.layout.shopping_cart_list_item
+                        R.layout.shopping_cart_list_item
                 ) { view -> CartItemView(view, getItemCallbacks(), ITM) },
                 Binder(R.id.type_shopping_cart_header,
-                       R.layout.shopping_cart_list_header) {
+                        R.layout.shopping_cart_list_header) {
                     HeaderView(it, getHeaderCallbacks())
                 },
-                Binder(R.id.type_shopping_cart_header_v2,
-                       R.layout.cart_header
-                ) { view -> CartHeader(view, getDeleteCallbacks()) },
+                Binder<Item, DatabindingMixedDelegateItem>(
+                        R.layout.cart_header,
+                        R.layout.cart_header
+                ) { view -> DatabindingViewHolderDelegate(view) },
                 Binder(R.id.type_shopping_cart_substitution,
-                       R.layout.shopping_cart_list_substitution
+                        R.layout.shopping_cart_list_substitution
                 ) { view -> SubstitutionView(view, onSubstitutionClicked) },
                 Binder<Item, DatabindingMixedDelegateItem>(
                         R.layout.shopping_cart_benefits_recycler_layout,
@@ -92,17 +75,6 @@ class FilledCartViewV2(private val view: RecyclerView,
     override fun removeCartItem(position: Int) {
         cartAdapter.removeItemAt(position)
     }
-
-
-    fun getDeleteCallbacks(): OnClearCartListener {
-        return object : OnClearCartListener {
-            override fun onClearCart(sellerId: String) {
-                onClearCart.invoke(sellerId)
-            }
-
-        }
-    }
-
 
     fun setData(cartViewData: List<SellerCartViewData>) {
         processList(view.context, cartViewData).let { list ->
@@ -136,9 +108,17 @@ class FilledCartViewV2(private val view: RecyclerView,
                     result.add(DatabindingMixedDelegateItem(data.animations))
                 }
 
-                val title = context.resources.getString(R.string.op_cart_header_title_prefix) + " " + data.sellerName
 
-                result.add(CartHeaderData(data.sellerId, title, shoppingCartDatas.size, index + 1, data.uiShoppingCart.items.size, data.uiShoppingCart.totalPrice))
+                result.add(DatabindingMixedDelegateItem(
+                        CartHeaderViewModel(
+                                sellerId = data.sellerId,
+                                sellerName = data.sellerName,
+                                cartNumber = index + 1,
+                                cartsCount = shoppingCartDatas.size,
+                                productCount = data.uiShoppingCart.items.size,
+                                price = data.uiShoppingCart.totalPrice,
+                                clearCart = onClearCart
+                        )))
 
                 val universeById = data.universes.associateBy { it.id }
                 val availableItems: Map<ProductCategory?, List<UiCartItem>> = available.groupBy {
@@ -185,54 +165,4 @@ class FilledCartViewV2(private val view: RecyclerView,
         }
         return result
     }
-
-    class CartHeaderData(val sellerId: String, val title: String, val totalCartsNumber: Int, val cartNumber: Int, val productCount: Int, val price: Double) : MixedDelegate.Item {
-        override val viewType: Int
-            get() = R.id.type_shopping_cart_header_v2
-    }
-
-    class CartHeader(override val view: View, val onClearCartListener: OnClearCartListener) : ViewHolderDelegate<CartHeaderData> {
-
-        override fun bindItem(item: CartHeaderData) {
-            setTitle(item.title)
-            setPrice(item.price)
-            setCartNumber(item.cartNumber, item.totalCartsNumber)
-            setTotalProducts(item.productCount)
-
-            view.cart_header_option_menu.setOnClickListener {
-                onClearCartListener.onClearCart(item.sellerId)
-            }
-        }
-
-        fun setTitle(title: String) {
-            view.findViewById<TextView>(R.id.cart_header_title).text = title
-        }
-
-        private fun setPrice(price: Double) {
-            view.findViewById<TextView>(R.id.cart_header_price).text = PriceFormatter.format(Locale.getDefault(), currency, price)
-        }
-
-        private fun setCartNumber(position: Int, totalCarts: Int) {
-            val cartNumberText = view.findViewById<TextView>(R.id.cart_header_cart_number)
-            if (totalCarts == 1) {
-                cartNumberText.go()
-            } else {
-                cartNumberText.show()
-                cartNumberText.text = view.context.resources.getString(R.string.op_cart_header_cart_number) + "$position/$totalCarts"
-            }
-        }
-
-        private fun setTotalProducts(products: Int) {
-            view.findViewById<TextView>(R.id.cart_header_size).text = view.context.resources.getString(R.string.op_cart_header_product_number) + products
-        }
-
-
-        interface OnClearCartListener {
-            fun onClearCart(sellerId: String)
-        }
-
-    }
 }
-
-
-

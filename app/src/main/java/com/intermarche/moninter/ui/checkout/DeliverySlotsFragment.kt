@@ -98,7 +98,8 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                                 onNeedBagUpdate = { newValue ->
                                                                                     callbacks?.onNeedBagUpdate(newValue)
                                                                                 },
-                                                                                isMovingForThePlanet = deliveryMethod.isMovingForThePlanet),
+                                                                                isMovingForThePlanet = deliveryMethod.isMovingForThePlanet,
+                                                                                tagManager = tagManager),
                                                    emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
                                                                                  deliveryMethod.toImage(),
                                                                                  deliveryMethodAvailabilityStatus))

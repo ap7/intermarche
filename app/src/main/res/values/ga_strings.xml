@@ -88,5 +88,7 @@
     <string name="interaction_consentement_email_partenaires">interaction_consentement_email_partenaires</string>
     <string name="interaction_consentement_sms_partenaires">interaction_consentement_sms_partenaires</string>
     <string name="screen_optout_ses">mon_score_innit_optout</string>
+    <string name="interaction_drive_move_for_planet_yes">interaction_drive_move_for_planet_yes</string>
+    <string name="interaction_drive_move_for_planet_no">interaction_drive_move_for_planet_no</string>
 
 </resources>

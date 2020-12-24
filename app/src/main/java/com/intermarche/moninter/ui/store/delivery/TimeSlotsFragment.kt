@@ -50,7 +50,8 @@ class TimeSlotsFragment : BaseFragment() {
             accessMode = deliveryMethod.accessMode,
             isInSingleMode = isInSingleMode,
             days = deliveryMethod.daysList,
-            shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod)
+            shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
+            tagManager = tagManager
         )
     }
 

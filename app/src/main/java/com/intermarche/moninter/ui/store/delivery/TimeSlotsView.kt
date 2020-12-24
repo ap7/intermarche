@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -42,7 +43,8 @@ class TimeSlotsView(private val view: RecyclerView,
                     private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
                     private val price: Double? = null,
                     private val onNeedBagUpdate: ((Boolean) -> Unit)? = null,
-                    private val isMovingForThePlanet: Boolean = false) {
+                    private val isMovingForThePlanet: Boolean = false,
+                    val tagManager: TagManager) {
 
     private val adapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
@@ -52,7 +54,7 @@ class TimeSlotsView(private val view: RecyclerView,
                 ),
                 Binder<Item, BagManagementItem>(R.id.type_delivery_slot_bag_management,
                                                 R.layout.delivery_slot_bag_management,
-                                                { view -> BagManagementView(view, onNeedBagUpdate) }
+                                                { view -> BagManagementView(view, onNeedBagUpdate, tagManager) }
                 ),
                 Binder<Item, UiTimeSlotItem>(R.id.type_delivery_slot_item,
                                              R.layout.delivery_slot_list_item,
@@ -187,11 +189,19 @@ class TimeSlotsView(private val view: RecyclerView,
         override val viewType = R.id.type_delivery_slot_bag_management
     }
 
-    class BagManagementView(override val view: View, private val onNeedBagUpdate: ((Boolean) -> Unit)?) : ViewHolderDelegate<BagManagementItem> {
+    class BagManagementView(override val view: View, private val onNeedBagUpdate: ((Boolean) -> Unit)?, private val tagManager: TagManager) : ViewHolderDelegate<BagManagementItem> {
         override fun bindItem(item: BagManagementItem) {
             val switchView = view.findViewById<SwitchCompat>(R.id.delivery_slot_moving_for_the_planet_switch)
             onNeedBagUpdate?.let {
-                switchView.setOnCheckedChangeListener { _, newValue -> it(!newValue) }
+                switchView.setOnCheckedChangeListener { _, newValue ->
+                    it(!newValue)
+                    val context = view.context
+                    if (newValue) {
+                        tagManager.tagEvent(context, appellant = context.getString(R.string.interaction_drive_move_for_planet_yes), eventLabel = null)
+                    } else {
+                        tagManager.tagEvent(context, appellant = context.getString(R.string.interaction_drive_move_for_planet_no), eventLabel = null)
+                    }
+                }
             }
         }
     }

@@ -86,9 +86,11 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
             shouldFinishActivityListener?.onShouldFinishActivity()
         } else {
             unavailableProductsList.value = productsList
-            val shoppingCartSummary = ShoppingCartSummary(shoppingCart.totalPriceItm, shoppingCart.countUniqueItm)
+            val totalPrice = if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.getTotalCartsPrice() else shoppingCart.totalPriceItm
+            val totalItemsCount = if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.getTotalItemsCount() else shoppingCart.countUniqueItm
+            val shoppingCartSummary = ShoppingCartSummary(totalPrice, totalItemsCount)
             val uiCartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
-            val totalPriceFormatted = PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm, round = true)
+            val totalPriceFormatted = PriceFormatter.format(locale, currency, totalPrice, round = true)
             footerCartView.update(totalPriceFormatted, uiCartFooter.itemCountLabel)
         }
 

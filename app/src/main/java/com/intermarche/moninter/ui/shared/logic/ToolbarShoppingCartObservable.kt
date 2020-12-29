@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
@@ -24,7 +25,7 @@ fun observeShoppingCartForToolbar(storesManager: UserStoresManager,
                         shoppingCart.observeToolbar()
                                 .map { total ->
                                     if (total == 0) EmptyCart
-                                    else FilledCart(PriceFormatter.format(locale, currency, shoppingCart.totalPriceItm + shoppingCart.totalPriceMkp), total)
+                                    else FilledCart(PriceFormatter.format(locale, currency, if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.getTotalCartsPrice() else shoppingCart.totalPriceItm + shoppingCart.totalPriceMkp), total)
                                 }
                     } else {
                         Observable.just(UnavailableCart)

@@ -254,7 +254,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                     SNAPSHOT -> {
                                         val product = productConverter.fromJson(event.productJson)
                                         if (product.isMarketPlace) {
-                                            product.marketPlace?.offers?.firstOrNull()?.let {
+                                            product.getChosenOffer(product.marketPlace?.offerId)?.let {
                                                 product.marketPlace?.seller?.id?.let { sellerId ->
                                                     product.itemId?.let { itemId ->
                                                         cartV2.putElement(sellerId, itemId, Item(product = productConverter.fromJson(event.productJson),
@@ -607,7 +607,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     override fun get(idProduct: String, offerId: String?): Item? {
         val item = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            getItemWithCartTypeV2(ALL).firstOrNull { it.product.getIdProduct(offerId) == idProduct }
+            getItemInCartV2(idProduct)
         } else {
             if (offerId == null) {
                 cart[idProduct]
@@ -620,8 +620,13 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }
     }
 
+    private fun getItemInCartV2(itemId: String) = cartV2.values.firstOrNull {
+        it[itemId] != null
+    }?.get(itemId)
+
+
     override fun getAll(cartType: CartType): Collection<Item> {
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) return getItemWithCartTypeV2(cartType)
+        if (FeatureFlippingConfig.isMarketplacev2Enabled()) return getItemsWithCartTypeV2(cartType)
         return when (cartType) {
             MKP -> cartMkp.values.filter { it.quantityIncrementCount != 0 }
             ITM -> cart.values.filter { it.quantityIncrementCount != 0 }
@@ -634,7 +639,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }
     }
 
-    private fun getItemWithCartTypeV2(cartType: CartType): Collection<Item> {
+    private fun getItemsWithCartTypeV2(cartType: CartType): Collection<Item> {
         val collection: MutableCollection<Item> = mutableListOf()
         when (cartType) {
             MKP -> cartV2.keys.filter { it != ITM_SELLER_ID }.map { cartV2[it]?.values?.let { items -> collection.addAll(items.filter { it.quantityIncrementCount != 0 }) } }
@@ -659,7 +664,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     override fun delete(productId: String, offerId: String?, onSuccess: (() -> Unit)?) {
         if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            val currentItem = getItemWithCartTypeV2(ALL).firstOrNull { it.product.getIdProduct(offerId) == productId }
+            val currentItem = getItemsWithCartTypeV2(ALL).firstOrNull { it.product.getIdProduct(offerId) == productId }
             currentItem?.let { item ->
                 offerId?.let {
                     addMkpProductToCart(item.product, quantityDiff = -item.quantityIncrementCount, offerId = offerId, onSuccess = onSuccess, isUserConnected = isUserConnectedInit)

@@ -380,9 +380,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                     } else {
                                         syncedCart.items.map { item ->
                                             item.product.marketPlace?.seller?.id?.let { sellerId ->
-                                                    item.product.itemId?.let { itemId ->
-                                                        cartV2.putElement(sellerId, itemId, item.copy(offerId = item.product.marketPlace?.offerId))
-                                                    }
+                                                item.product.itemId?.let { itemId ->
+                                                    cartV2.putElement(sellerId, itemId, item.copy(offerId = item.product.marketPlace?.offerId))
+                                                }
                                             }
                                         }
                                     }
@@ -542,7 +542,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                     }
                 }
             } else {
-                cart[product.idProduit] = it
+                cartMkp["${product.idProduit}.$offerId"] = it
             }
             return it
         }

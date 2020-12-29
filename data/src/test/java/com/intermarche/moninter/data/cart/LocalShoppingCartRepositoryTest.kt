@@ -5,6 +5,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
 import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
+import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.product.Data
@@ -38,7 +39,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
-import org.mockito.Mockito
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.ZonedDateTime
@@ -61,6 +61,7 @@ class LocalShoppingCartRepositoryTest {
 
     val domain = Data.Domain()
     private val defaultProduct = domain.puProduct
+    private val defaultMkpProduct = domain.mkpProduct
 
     @Before
     fun init() {
@@ -81,8 +82,23 @@ class LocalShoppingCartRepositoryTest {
 
         // Then
         Truth.assertThat(repository[defaultProduct.idProduit]!!.product).isEqualTo(defaultProduct)
-        Mockito.verify(dao).insert(argThat {
+        verify(dao).insert(argThat {
             it.productId == defaultProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY
+                    && it.itemId == null
+        })
+    }
+
+    @Test
+    fun should_add_mkp_product_in_memory_and_add_event_when_add_product_and_empty_cart() {
+        // Given
+
+        // When
+        repository.addMkpProductToCart(defaultMkpProduct, "91156", quantityDiff = 1, isUserConnected = false, onSuccess = {})
+
+        // Then
+        assertThat(repository[defaultMkpProduct.idProduit, "91156"]!!.product).isEqualTo(defaultMkpProduct)
+        verify(dao).insert(argThat {
+            it.productId == defaultMkpProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY_MKP
                     && it.itemId == null
         })
     }
@@ -92,7 +108,7 @@ class LocalShoppingCartRepositoryTest {
         //When
         repository.addOrUpdateComment(defaultProduct, "test")
         //Then
-        Mockito.verify(dao).insert(argThat {
+        verify(dao).insert(argThat {
             it.productId == defaultProduct.idProduit && it.type == COMMENT && it.comment == "test"
                     && it.itemId == null
         })
@@ -105,9 +121,7 @@ class LocalShoppingCartRepositoryTest {
 
         // When
         repository.addProductToCart(defaultProduct, 1, {})
-        repository.addProductToCart(defaultProduct, 2, {
-
-        })
+        repository.addProductToCart(defaultProduct, 2, {})
 
         // Then
         Truth.assertThat(repository[defaultProduct.idProduit]!!.product).isEqualTo(defaultProduct)
@@ -118,6 +132,27 @@ class LocalShoppingCartRepositoryTest {
             })
             verify(dao).insert(argThat {
                 it.productId == defaultProduct.idProduit && it.quantityDiff == 2 && it.type == QUANTITY
+            })
+        }
+    }
+
+    @Test
+    fun should_update_mkp_product_in_memory_and_add_event_when_add_existing_product() {
+        // Given
+
+        // When
+        repository.addMkpProductToCart(defaultMkpProduct, "91156", quantityDiff = 1, isUserConnected = false, onSuccess = {})
+        repository.addMkpProductToCart(defaultMkpProduct, "91156", quantityDiff = 2, isUserConnected = false, onSuccess = {})
+
+        // Then
+        Truth.assertThat(repository[defaultMkpProduct.idProduit, "91156"]!!.product).isEqualTo(defaultMkpProduct)
+        Truth.assertThat(repository[defaultMkpProduct.idProduit, "91156"]!!.quantityIncrementCount).isEqualTo(3)
+        inOrder(dao) {
+            verify(dao).insert(argThat {
+                it.productId == defaultMkpProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY_MKP
+            })
+            verify(dao).insert(argThat {
+                it.productId == defaultMkpProduct.idProduit && it.quantityDiff == 2 && it.type == QUANTITY_MKP
             })
         }
     }
@@ -575,7 +610,7 @@ class LocalShoppingCartRepositoryTest {
 
         // Then
         Truth.assertThat(repository[defaultProduct.idProduit]!!.product).isEqualTo(defaultProduct)
-        Mockito.verify(dao).insert(argThat {
+        verify(dao).insert(argThat {
             it.productId == defaultProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY
         })
     }

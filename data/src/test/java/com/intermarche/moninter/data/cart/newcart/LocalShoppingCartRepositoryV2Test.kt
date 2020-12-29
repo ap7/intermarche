@@ -81,6 +81,7 @@ class LocalShoppingCartRepositoryV2Test {
 
     val domain = Data.Domain()
     private val defaultProduct = domain.puProduct
+    private val defaultMkpProduct = domain.mkpProduct
 
     @Before
     fun init() {
@@ -104,6 +105,22 @@ class LocalShoppingCartRepositoryV2Test {
             it.productId == defaultProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY
                     && it.itemId == defaultProduct.itemId && it.itemParentId == defaultProduct.itemParentId
                     && it.sellerId == ITM_SELLER_ID
+        })
+    }
+
+    @Test
+    fun should_add_mkp_product_in_memory_and_add_event_when_add_product_and_empty_cart() {
+        // Given
+
+        // When
+        repository.addMkpProductToCart(defaultMkpProduct, "91156", quantityDiff = 1, isUserConnected = false, onSuccess = {})
+
+        // Then
+        assertThat(repository[defaultMkpProduct.itemId!!, "91156"]!!.product).isEqualTo(defaultMkpProduct)
+        verify(dao).insert(argThat {
+            it.productId == defaultMkpProduct.idProduit && it.quantityDiff == 1 && it.type == QUANTITY
+                    && it.itemId == defaultMkpProduct.itemId && it.itemParentId == defaultMkpProduct.itemParentId
+                    && it.sellerId == "2000"
         })
     }
 
@@ -136,6 +153,27 @@ class LocalShoppingCartRepositoryV2Test {
             })
             verify(dao).insert(argThat {
                 it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 2 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID
+            })
+        }
+    }
+
+    @Test
+    fun should_update_mkp_product_in_memory_and_add_event_when_add_existing_product() {
+        // Given
+
+        // When
+        repository.addMkpProductToCart(defaultMkpProduct, "91156", quantityDiff = 1, isUserConnected = false, onSuccess = {})
+        repository.addMkpProductToCart(defaultMkpProduct, "91156", quantityDiff = 2, isUserConnected = false, onSuccess = {})
+
+        // Then
+        Truth.assertThat(repository[defaultMkpProduct.itemId!!, "91156"]!!.product).isEqualTo(defaultMkpProduct)
+        Truth.assertThat(repository[defaultMkpProduct.getIdProduct("91156"), "91156"]!!.quantityIncrementCount).isEqualTo(3)
+        inOrder(dao) {
+            verify(dao).insert(argThat {
+                it.productId == defaultMkpProduct.idProduit && it.itemId == defaultMkpProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY && it.sellerId == "2000"
+            })
+            verify(dao).insert(argThat {
+                it.productId == defaultMkpProduct.idProduit && it.itemId == defaultMkpProduct.itemId && it.quantityDiff == 2 && it.type == QUANTITY && it.sellerId == "2000"
             })
         }
     }

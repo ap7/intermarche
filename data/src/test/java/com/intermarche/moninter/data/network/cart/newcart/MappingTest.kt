@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.Cart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.Product
@@ -38,19 +39,21 @@ class MappingTest {
 
     private val expectedDateTimeStr = "2017-03-17T08:42:23+01:00"
 
-    val responseCart by lazy {
-        ShoppingCartJsonV2(
-                lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
-                valorization = ShoppingCartJsonV2.ValorizationJson(totalDiscount = 2.02,
+    private val valorization = ShoppingCartJsonV2.ValorizationJson(totalDiscount = 2.02,
                                                                    totalLoyaltyCardBenefit = 1.01,
                                                                    loyaltyStatus = "SUCCESS",
                                                                    discountStatus = "SUCCESS",
-                                                                   collectors = emptyList()),
+                                                                   collectors = emptyList())
+
+    val responseCart by lazy {
+        ShoppingCartJsonV2(
+                lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
+                valorization = valorization,
                 amount = 349.55,
                 animations = emptyList(),
                 metaData = null,
                 numberItems = 2,
-                carts = listOf(CartJson("cartId", emptyList(), emptyList(), null, listOf(responseCartItem), true, amount = 349.55, cartType = CartType.PDV, numberItems = 1, seller = CartSellerJson(ITM_SELLER_ID, ITM_SELLER_NAME))))
+                carts = listOf(CartJson("cartId", emptyList(), emptyList(), valorization, listOf(responseCartItem), true, amount = 349.55, cartType = CartType.PDV, numberItems = 1, seller = CartSellerJson(ITM_SELLER_ID, ITM_SELLER_NAME))))
     }
 
     val responseCartItem by lazy {
@@ -126,7 +129,9 @@ class MappingTest {
                         Cart(cartId = "cartId",
                              lotProductsList = emptyList(),
                              animations = emptyList(),
-                             valorization = null,
+                             valorization = Valorization(totalDiscount = 2.02,
+                                                         totalLoyaltyCardBenefit = 1.01,
+                                                         collectors = emptyList()),
                              items = listOf(
                                      Item(product = Product(idProduit = "3410280026190", idProduitNtf = null, itemId = "itemId", itemParentId = "itemParentId", brand = "Top Budget", label = "Pommes rissolées", conditioning = "le sachet de 1 kg", volume = 1000, initialPrice = 0.79, pricePerUnit = 0.79, priceUnitLabel = "€/Kg", firstQuantityIncrement = 1, quantityIncrement = 1, maxQuantityIncrementCount = 99, stock = 4000, isSubstitutable = true, type = PUP, imageUrl = "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg", imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"), privateData = "{\"nfProductId\": 2302}", benefits = emptyList(), isCumbersome = false, shelveId = 15, familyId = 18, pictograms = listOf(Pictogram(id = 9443, idCategory = 6, labelCategory = "", imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg", idZone = 1, tooltip = "produit Bio")), productOrigin = null, universeId = 12, isAvailableInStore = true, collector = null, marketPlace = null, isMarketPlace = false, offers = emptyList(), typeLot = null, lotItemQuantity = null, lotId = null, productsLotList = emptyList(), standardProductScoreInnit = null, customProductScoreInnit = null, libelleGrammage = null, weightUnit = null, isPresentAlcoholProduct = false),
                                           quantityIncrementCount = 4,
@@ -135,12 +140,12 @@ class MappingTest {
                                           price = 3.16,
                                           comment = "",
                                           offerId = null,
-                                          seller = CartSeller(id = "ITM", name = "Intermarche",amount = 349.55))),
+                                          seller = CartSeller(id = ITM_SELLER_ID, name = ITM_SELLER_NAME, amount = 349.55))),
                              acceptsSubstitution = true,
                              cartType = CartType.PDV,
                              amount = 349.55,
                              numberItems = 1,
-                             seller = CartSeller(id = "ITM", name = "Intermarche",amount = 349.55),
+                             seller = CartSeller(id = ITM_SELLER_ID, name = ITM_SELLER_NAME, amount = 349.55),
                              conflict = null)))
         // When
         val synchronizedItems = responseCart.toSynchronizedItems()

@@ -25,7 +25,7 @@ sealed class EventJsonV2(@SerializedName("type") val type: String) {
             @SerializedName("itemParentId") val itemParentId: String?,
             @SerializedName("dateTime") val modificationDate: ZonedDateTime,
             @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?
-    ) : EventJsonV2("ITEM_SUBSTITUTION")
+    ) : EventJsonV2("PRODUCT_SUBSTITUTION")
 
     data class ProductCommentEventJsonV2(
             @SerializedName("catalog") val catalog: CatalogType?,

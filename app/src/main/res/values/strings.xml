@@ -1933,7 +1933,6 @@
 
     <string name="op_cart_screen_title">Mes paniers</string>
 	<string name="op_cart_header_title">Mon panier %s</string>
-    <string name="op_cart_header_title_intermarche">Intermarché</string>
     <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
 
 	<!-- Highlight features -->

@@ -7,6 +7,7 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.cart.view.v2.FilledCartViewV2
@@ -111,7 +112,7 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
                                    val benefits = entry.value.c
                                    val animations = entry.value.d
                                    if (entry.key == ITM_SELLER_ID) {
-                                       sellerCartViewData.add(0, SellerCartViewData(entry.key, getString(R.string.op_cart_header_title_intermarche), shoppingCart, universes, benefits, animations))
+                                       sellerCartViewData.add(0, SellerCartViewData(entry.key, ITM_SELLER_NAME, shoppingCart, universes, benefits, animations))
                                    } else {
                                        sellerCartViewData.add(SellerCartViewData(entry.key, shoppingCart.sellerName, shoppingCart, universes, benefits, animations))
                                    }

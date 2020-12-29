@@ -73,16 +73,15 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
-        super.onCreate(savedInstanceState)
-
-
-        intent?.getBooleanExtra(CAME_FROM_DOUBLE_CART, false)?.let {
-            cameFromDoubleCart = it
-        }
         intent?.getSerializableExtra(CART_TYPE_EXTRA_KEY)?.let {
             if (it is CartType) {
                 cartType = it
             }
+        }
+        super.onCreate(savedInstanceState)
+
+        intent?.getBooleanExtra(CAME_FROM_DOUBLE_CART, false)?.let {
+            cameFromDoubleCart = it
         }
         if (!cameFromDoubleCart) {
             toolbar?.setNavigationIcon(R.drawable.ic_close)

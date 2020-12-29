@@ -196,4 +196,4 @@ fun Product.getIdProduct(offerId: String? = null): String =
         } else idProduit
 
 const val ITM_SELLER_ID = "ITM"
-const val ITM_SELLER_NAME = "Intermarche"
+const val ITM_SELLER_NAME = "Intermarché"

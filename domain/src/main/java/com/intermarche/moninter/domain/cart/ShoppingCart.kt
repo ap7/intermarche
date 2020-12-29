@@ -117,6 +117,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             return allItems.sumByDouble { it.price }
         }
 
+    fun getSnapShotCartTotalPrice():Double{
+        return shoppingCartRepository.snapshot?.price?:getItems(ALL).sumByDouble { it.price }
+    }
     fun getCartPrice(sellerId: String): Double {
 
         val currentItems = filterItems(includeNoStock = false, cartType = ALL, sellerId = sellerId)
@@ -154,11 +157,11 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     val cartId: String?
         get() = shoppingCartRepository.cartId
 
-    val lastValorisationITM: BehaviorSubject<Optional<PreOrderStatus>> = BehaviorSubject.createDefault(empty())
-    val lastValorisationMKP: BehaviorSubject<Optional<PreOrderStatus>> = BehaviorSubject.createDefault(empty())
+    var lastValorisationITM: Optional<PreOrderStatus> = empty()
+    var lastValorisationMKP: Optional<PreOrderStatus> = empty()
 
 
-    val lastValorisationForCartsV2: BehaviorSubject<Optional<MutableMap<String, PreOrderStatus>>> = BehaviorSubject.createDefault(empty())
+    var lastValorisationForCartsV2: Optional<MutableMap<String, PreOrderStatus>> = empty()
 
 
     var detailsPaniers: DetailsPaniers? = null
@@ -166,6 +169,14 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val isPresentAlcoholProduct: Boolean
         get() = getItems(ITM).any { it.product.isPresentAlcoholProduct }
+
+    fun getSellerCount():Int{
+        return shoppingCartRepository.getAllCartItemsV2().filter { it.value.isNotEmpty() }.keys.count()
+    }
+
+    fun isItmSellerPresent():Boolean{
+      return  shoppingCartRepository.getAllCartItemsV2().filter { it.value.isNotEmpty() }.keys.any { it.id == ITM_SELLER_ID }
+    }
 
     fun getShoppingCartItemQuantity(productId: String, offerId: String? = null): Int? {
         return lotListProducts?.firstOrNull { productId == it.productId }?.quantity
@@ -252,7 +263,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             }
             .startWith(getTotalItemsCount())
 
-    fun getTotalItemsCount(): Int {
+    private fun getTotalItemsCount(): Int {
         return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
             shoppingCartRepository.getTotalItemsV2()
         } else shoppingCartRepository.getTotalItems()
@@ -372,19 +383,19 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         detailsPaniers?.let {
             val valorisationItm = it.pdvCar?.valorisation
             valorisationItm?.let {
-                lastValorisationITM.onNext(some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = syncedItems.animations, collectors = syncedItems.collectors)))
+                lastValorisationITM=some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = syncedItems.animations, collectors = syncedItems.collectors))
             } ?: kotlin.run {
-                lastValorisationITM.onNext(some(PreOrderStatus(null, null, syncedItems.animations, syncedItems.collectors)))
+                lastValorisationITM=some(PreOrderStatus(null, null, syncedItems.animations, syncedItems.collectors))
             }
             val valorisationMkp = it.markertPlaceCart?.valorisation
             valorisationMkp?.let {
-                lastValorisationMKP.onNext(some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = null, collectors = emptyList())))
+                lastValorisationMKP=some(PreOrderStatus(totalLoyaltyBenefit = it.montantTotalFID, totalDiscount = it.montantTotalBRI, animations = null, collectors = emptyList()))
             } ?: kotlin.run {
-                lastValorisationMKP.onNext(empty())
+                lastValorisationMKP=empty()
             }
         } ?: kotlin.run {
-            lastValorisationITM.onNext(some(PreOrderStatus(syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors)))
-            lastValorisationMKP.onNext(empty())
+            lastValorisationITM=some(PreOrderStatus(syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors))
+            lastValorisationMKP=empty()
         }
     }
 
@@ -402,7 +413,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                 }
             }
         }
-        lastValorisationForCartsV2.onNext(some(cartsValorizations))
+        lastValorisationForCartsV2 =some(cartsValorizations)
     }
 
     fun syncBlocking(): Completable {

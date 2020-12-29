@@ -34,11 +34,14 @@ import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.domain.checkout.PackageRequest
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -102,7 +105,7 @@ import java.util.Locale
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package as MkpDeliveryPackage
 
 class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
-                        val packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?,
+                        val packages:Map<SynchronizedItems.CartSeller, List<MkpDeliveryPackage>>?,
                         private val couponRepository: CouponRepository,
                         private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                         private val storeRepository: StoreRepository,
@@ -136,8 +139,14 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
 
     var cumbersomeProducts = shoppingCart.getItems(ITM).extractCumbersome()
 
-    var cartAmount = shoppingCartSummary.price
+    var cartAmount :Double = getTotalCartWithDelivery()
+        get() {
+            return getTotalCartWithDelivery()
+        }
 
+    private fun getTotalCartWithDelivery():Double{
+        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.getSnapShotCartTotalPrice()+form.pickedPackages.values.flatten().sumByDouble { it.pickedShippingType?.price?:0.0 } else shoppingCartSummary.price
+    }
     var cashbackAmount: Double = 0.0
 
     var currentBenefitCode: PaymentBenefit? = null
@@ -155,6 +164,23 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
+    fun setCartSellerPickedPackage(cartSeller: CartSeller,pickedPackageRequest: List<Delivery.Package>){
+        form.pickedPackages.put(cartSeller,pickedPackageRequest)
+    }
+
+    fun clearCartSellerPickedPackage(cartSeller: CartSeller){
+        form.pickedPackages.remove(cartSeller)
+    }
+    fun getCartSellerPickedPackages(cartSeller: CartSeller):List<Delivery.Package>{
+       return form.pickedPackages.get(cartSeller) ?: emptyList()
+
+    }
+
+    fun isItmCartPresent():Boolean{
+        return if (FeatureFlippingConfig.isMarketplacev2Enabled())shoppingCart.isItmSellerPresent() else true
+    }
+
+
     fun getUiBenefit(context: Context): ShoppingCartBenefitsViewModel {
         return shoppingCartSummary.uiCartBenefits?.let {
             benefitUiVisibility.set(true)
@@ -165,6 +191,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
             return ShoppingCartBenefitsViewModel(emptyList())
         }
     }
+    val totalDiscountCartBenefit :Double = if(FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble { it.totalDiscount?:0.0 }?:0.0 else uiCartBenefits?.totalDiscountSource?:0.0
 
     var benefitUiVisibility = ObservableBoolean(false)
 
@@ -475,6 +502,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
         var pickedDeliveryMethod: DeliveryMethod? = null
         var useCoupons: Boolean = false
         var needBag: Boolean? = null
+        val pickedPackages :MutableMap<CartSeller,List<Delivery.Package>> = mutableMapOf()
     }
 
     private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: List<Int>?, serviceProvider: ServiceProvider?) = OrderPlacement(
@@ -583,10 +611,10 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
     }
 
     fun getDeliveryServicesProvidersMetaDatas(): List<ServiceProviderMetaData> {
-       return checkoutMethods?.deliveryMethods?.let {
+        return checkoutMethods?.deliveryMethods?.let {
             it[SHIPPING]?.serviceProvidersMetaData ?: emptyList()
         }?: emptyList()
-     }
+    }
 
     fun getDeliveryServiceProvidersOfSlotPicked(): List<ServiceProvider> {
         return form.pickedSlot?.timeSlot?.serviceProviders ?: emptyList()

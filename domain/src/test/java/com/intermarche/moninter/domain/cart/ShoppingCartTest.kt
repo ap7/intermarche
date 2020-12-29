@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
 import android.content.SharedPreferences
+import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
@@ -252,15 +253,16 @@ class ShoppingCartTest {
 
         //When
         val test = localShoppingCart.syncForCheckout().test()
-        val lastValorisationTest = localShoppingCart.lastValorisationITM.test()
+        val lastValorisationTest = localShoppingCart.lastValorisationITM
 
         //Then
         verify(syncer).forceSyncNow(eq(true))
         test.assertNoErrors()
                 .assertComplete()
-        lastValorisationTest.assertValue { preOrderStatus -> preOrderStatus.isPresent }
-                .assertValue { preOrderStatus -> preOrderStatus.get().totalDiscount == totalDiscount }
-                .assertValue { preOrderStatus -> preOrderStatus.get().totalLoyaltyBenefit == totalLoyaltyBenefit }
+        Truth.assertThat(localShoppingCart.lastValorisationITM.isPresent).isTrue()
+        Truth.assertThat(localShoppingCart.lastValorisationITM.get().totalDiscount).isEqualTo(totalDiscount)
+        Truth.assertThat(localShoppingCart.lastValorisationITM.get().totalLoyaltyBenefit).isEqualTo(totalLoyaltyBenefit)
+
 
     }
 
@@ -297,7 +299,6 @@ class ShoppingCartTest {
 
         //When
         val test = localShoppingCart.syncForCheckout().test()
-        val lastValorisationTest = localShoppingCart.lastValorisationITM.test()
 
         //Then
         verify(syncer).forceSyncNow(eq(true))

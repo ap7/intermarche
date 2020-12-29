@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.store.delivery
 
+import android.annotation.SuppressLint
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
@@ -15,10 +16,14 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 
 private var fullDateFormatter = DateTimeFormatter.ofPattern("EEEE dd MMMM yyyy")
 private var simpleDateFormatter = DateTimeFormatter.ofPattern("dd MMMM yyyy")
+@SuppressLint("ConstantLocale")val fullDatePackgesFormatter = SimpleDateFormat("EEEE dd MMMM", Locale.getDefault())
+@SuppressLint("ConstantLocale")val datePackgesFormatter = SimpleDateFormat("dd MMMM", Locale.getDefault())
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 val DeliveryMethod.firstAvailableSlot: TimeSlot?
@@ -39,6 +44,7 @@ fun DeliveryMethods.toSortedList() = mutableListOf<DeliveryMethod>().apply {
         get(AccessMode.SHIPPING)?.let { add(it) }
     }
 }.toList()
+
 
 /**
  * Returns the position associated with the [accessMode]
@@ -94,3 +100,13 @@ private fun DeliveryMethod.getFees(timeSlot: TimeSlot) = mutableListOf<Fee>().ap
 }
 
 fun Store.AccessMode.toFeeType() = if (this == Store.AccessMode.SHIPPING) DELIVERY else PREPARATION
+
+
+fun formatDeliveryDatePackages(leadTimeToShip:Int?, fullDate:Boolean):String?{
+    return leadTimeToShip?.let {
+        val now = Calendar.getInstance()
+        now.add(Calendar.DATE, it)
+        (if (fullDate) fullDatePackgesFormatter else datePackgesFormatter ).format(now.time) ?:"$leadTimeToShip jour(s)"
+    }
+
+}

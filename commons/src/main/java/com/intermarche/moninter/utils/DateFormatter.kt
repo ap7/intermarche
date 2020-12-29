@@ -5,6 +5,9 @@ import org.threeten.bp.Month
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 
 object DateFormatter {
@@ -22,6 +25,10 @@ object DateFormatter {
 
     fun format(date: LocalDate, showDayName: Boolean = false): String {
         return if (showDayName) date.format(formatterDayName) else date.format(formatter)
+    }
+    fun format(calendar: Calendar,format:String): String? {
+        val dateFormatter = SimpleDateFormat(format,Locale.getDefault())
+        return dateFormatter.format(calendar.time)
     }
 
     fun format(dateTime: ZonedDateTime): String {

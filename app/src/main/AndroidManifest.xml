@@ -471,6 +471,9 @@
         <activity android:name=".ui.tos.TosActivity"
             android:screenOrientation="portrait"
             android:label="@string/loyalty_tos_title" />
+        <activity android:name=".ui.checkout.packages.PackagesSellerActivity"
+            android:label="Retrait et créneaux"
+            android:screenOrientation="portrait"/>
 
     </application>
 

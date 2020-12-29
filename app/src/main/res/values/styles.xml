@@ -328,8 +328,16 @@
         <item name="android:textSize">13sp</item>
     </style>
 
+
     <style name="AppTheme.Button.Borderless.Toggler.bold">
         <item name="android:fontFamily">@font/opensans_bold</item>
+
+    </style>
+
+    <style name="AppTheme.Button.Borderless.Toggler.recap" parent="AppTheme.Button.Borderless.Toggler">
+        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:textColor">@color/text_normal_shade</item>
+
 
     </style>
 

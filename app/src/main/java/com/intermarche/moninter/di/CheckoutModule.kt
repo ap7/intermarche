@@ -70,7 +70,9 @@ class CheckoutModule {
                                  onlinePreferences = onlinePreferences,
                                  tagContext = tagManager.tagContext,
                                  adsFactory = adsFactory,
-                                 tagManager = tagManager)
+                                 tagManager = tagManager).apply {
+            saveStartTime()
+        }
     }
 
     @Provides

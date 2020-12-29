@@ -10,6 +10,7 @@
 	<LinearLayout
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
+        android:background="@color/off_white"
 		android:orientation="vertical">
 
 		<ImageView android:id="@+id/cart_header_option_menu"
@@ -24,7 +25,8 @@
 			android:alpha="0.8"
 			android:src="@drawable/ic_trash_query"
 			visible="@{viewModel.deleteCartVisible}"
-			android:onClick="@{viewModel::onClickDeleteCart}"
+            whenNotVisible='@{"invisible"}'
+            android:onClick="@{viewModel::onClickDeleteCart}"
 			/>
 
 		<RelativeLayout android:layout_width="match_parent"
@@ -71,7 +73,7 @@
 				android:layout_height="wrap_content"
 				android:layout_centerVertical="true"
 				android:layout_marginStart="27dp"
-				android:text="@{viewModel.price}"
+				android:text="@{viewModel.priceFormatted}"
 				tools:text="56,45 €" />
 
 			<TextView android:id="@+id/cart_header_size"
@@ -82,7 +84,7 @@
 				android:layout_centerVertical="true"
 				android:gravity="end"
 				isPlural="@{true}"
-				textArgs="@{viewModel.productCount}"
+				textArgs="@{viewModel.productCountAgrs}"
 				textRes="@{viewModel.productCountTextRes	}"
 				tools:text="8 produits" />
 

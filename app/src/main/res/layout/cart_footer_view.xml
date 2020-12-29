@@ -91,6 +91,7 @@
 					android:text="@{viewModel.nextTextId}"
 					android:onClick="@{viewModel::onClickNext}"
 					visible="@{!viewModel.isLoading}"
+                    android:drawablePadding="@dimen/value_8dp"
 					whenNotVisible='@{"invisible"}'
 					tools:text="Suivant" />
 
@@ -113,6 +114,7 @@
 				android:layout_height="wrap_content"
 				android:layout_margin="@dimen/value_8dp"
 				android:src="@drawable/ic_next"
+                android:enabled="@{viewModel.isValid}"
 				tintColor="@{viewModel.isValid ? @color/cart_footer_enabled : @color/cart_footer_disabled}"
 				visible="@{!viewModel.isLoading}"
 				whenNotVisible='@{"invisible"}'

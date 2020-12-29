@@ -259,7 +259,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun getOriginPriceSpannable(): Spannable? {
         return if (isMarketPlace) {
             currentPrixBarreMarketPlace?.let {
-                PriceFormatter.format(Locale.getDefault(), currency, it, 2).toSpannable().withStrikethrough()
+                PriceFormatter.format(price=it, round = true).toSpannable().withStrikethrough()
             }
         } else {
             with(product) {

@@ -1,0 +1,87 @@
+package com.intermarche.moninter.ui.checkout.packages
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.viewModels
+import androidx.fragment.app.commit
+import androidx.lifecycle.Observer
+import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.ActivityPackagesBinding
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
+import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
+import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import javax.inject.Inject
+
+class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) {
+    companion object {
+        fun createIntent(source: Context): Intent = Intent(source, PackagesSellerActivity::class.java)
+    }
+
+    @Inject
+    override lateinit var viewModel: CheckoutViewModel
+    private val mainViewModel by viewModels<PackagesSellerMainViewModel>() {
+        PackagesSellerMainViewModelFactory(cartSellers = viewModel.packages?.keys
+                ?: emptySet(), viewModel = viewModel)
+    }
+
+    override fun injectAndInit(savedInstanceState: Bundle?) {
+        injector.checkoutComponent().inject(this)
+    }
+
+    val binding by bind<ActivityPackagesBinding>(R.id.packages_activity)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.model = mainViewModel
+        binding.lifecycleOwner = this
+
+        mainViewModel.nextRedirection.observe(this, Observer {
+            when (it) {
+                is NextSellerRedirection -> {
+                    navigateToNextSeller(cartSeller = it.seller, isFirst = it.isFirst)
+                }
+                ContinueCheckout -> goTo(CheckoutRecapActivity.createIntent(this))
+                Finish -> finish()
+            }
+        })
+
+    }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        mainViewModel.onBack()
+
+    }
+    override fun onSupportNavigateUp(): Boolean {
+        onBackPressed()
+        return true
+    }
+
+    private fun navigateToNextSeller(cartSeller: CartSeller, isFirst: Boolean) {
+        supportFragmentManager.commit {
+            if (isFirst) add(R.id.root_packages, PackagesSellerFragment.newInstance(cartSeller = cartSeller)) else replace(R.id.root_packages, PackagesSellerFragment.newInstance(cartSeller = cartSeller))
+            setReorderingAllowed(true)
+            addToBackStack(cartSeller.id)
+        }
+    }
+
+
+    override var id: Int? = null
+
+    override var screenNamesList: List<String>? = null
+
+}
+
+sealed class NextPackagesSellerRedirection
+object ContinueCheckout : NextPackagesSellerRedirection()
+data class NextSellerRedirection(val seller: CartSeller, val isFirst: Boolean) : NextPackagesSellerRedirection()
+object Finish : NextPackagesSellerRedirection()
+
+
+

@@ -90,8 +90,8 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 syncSingle.flatMapObservable {
                     Observables.combineLatest(
                             observeStoreEcommerceStatus(),
-                            shoppingCart.lastValorisationITM,
-                            shoppingCart.lastValorisationMKP,
+                            Observable.just(shoppingCart.lastValorisationITM),
+                            Observable.just(shoppingCart.lastValorisationMKP),
                             userStoresManager.getStoreOrError()
                                     .flatMapObservable {
                                         Observable.just(it.eCommerceServices)

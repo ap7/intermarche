@@ -23,25 +23,25 @@ class PriceFormatterTest {
 
     @Test
     fun should_round_down_price() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.984)
+        val formattedPrice = PriceFormatter.itmPriceFormat(Locale.FRANCE, Currency.getInstance("EUR"), 7.984)
         Truth.assertThat(formattedPrice).isEqualTo("7,98 €")
     }
 
     @Test
     fun should_force_to_2_decimal_digit() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.9)
+        val formattedPrice = PriceFormatter.itmPriceFormat(Locale.FRANCE, Currency.getInstance("EUR"), 7.9)
         Truth.assertThat(formattedPrice).isEqualTo("7,90 €")
     }
 
     @Test
     fun should_force_to_3_decimal_digits() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.1, 3)
+        val formattedPrice = PriceFormatter.itmPriceFormat(Locale.FRANCE, Currency.getInstance("EUR"), 7.1, 3)
         Truth.assertThat(formattedPrice).isEqualTo("7,100 €")
     }
 
     @Test
     fun should_force_to_no_decimal_digits() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.1, 0)
+        val formattedPrice = PriceFormatter.itmPriceFormat(Locale.FRANCE, Currency.getInstance("EUR"), 7.1, 0)
         Truth.assertThat(formattedPrice).isEqualTo("7 €")
     }
 
@@ -53,25 +53,25 @@ class PriceFormatterTest {
 
     @Test
     fun should_round_up_price_without_currency() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.986)
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE,currency = null, price = 7.986)
         Truth.assertThat(formattedPrice).isEqualTo("7,99")
     }
 
     @Test
     fun should_round_up_price_when_third_decimal_digit_is_5_without_currency() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.985)
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE,currency = null, price = 7.985)
         Truth.assertThat(formattedPrice).isEqualTo("7,99")
     }
 
     @Test
     fun should_round_down_price_without_currency() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.984)
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE,currency = null, price = 7.984)
         Truth.assertThat(formattedPrice).isEqualTo("7,98")
     }
 
     @Test
     fun should_force_to_2_decimal_digit_without_currency() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.9)
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE,currency = null, price = 7.9)
         Truth.assertThat(formattedPrice).isEqualTo("7,90")
     }
 
@@ -93,7 +93,7 @@ class PriceFormatterTest {
         }
         callables += Callable<List<Pair<String, String>>> {
             (1..999).map {
-                val formatted = PriceFormatter.format(Locale.FRANCE, it.toDouble())
+                val formatted = PriceFormatter.format(Locale.FRANCE,null,price=  it.toDouble())
                 formatted to "$it,00"
             }
         }
@@ -111,7 +111,7 @@ class PriceFormatterTest {
         }
         callables += Callable<List<Pair<String, String>>> {
             (1..999).map {
-                val formatted = PriceFormatter.format(Locale.US, it.toDouble())
+                val formatted = PriceFormatter.format(Locale.US,currency = null,price= it.toDouble())
                 formatted to "$it.00"
             }
         }

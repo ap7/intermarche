@@ -16,8 +16,8 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.some
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.toMaybe
@@ -168,7 +168,7 @@ class DiscountViewModel(private val userProfile: UserProfile,
     }
 
     private fun BenefitCode.DiscountBenefit.format() = when (type) {
-        Type.AMOUNT -> discountAmount.formatPrice(round = true)
+        Type.AMOUNT ->PriceFormatter.format(price = discountAmount,round = true)
         Type.PERCENTAGE -> "${discountAmount.toInt()}%"
     }
 

@@ -28,3 +28,4 @@ data class OrderPlacement(val storeId: String,
 data class OrderRecap(val orderId: String, val cartItemsSnap: List<Item>, val cartId: String?)
 
 data class OrderPaymentRedirection(val url: String, val cartItemsSnap: List<Item>, val cartId: String?)
+

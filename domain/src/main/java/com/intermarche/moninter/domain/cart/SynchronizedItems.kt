@@ -89,7 +89,8 @@ sealed class SynchronizedItems {
     @Parcelize
     data class CartSeller(
             val id: String,
-            val name: String?
+            val name: String?,
+            val amount:Double?=null
     ) : Parcelable
 
     enum class CartType {
@@ -102,18 +103,19 @@ sealed class SynchronizedItems {
                         val packages: List<Package>?) : Parcelable {
         @Parcelize
         data class Package(
-                val leadTimeToShip: String? = null,
+                val leadTimeToShip: Int? = null,
                 val allowedShippingTypes: List<ShippingType>?,
+                val pickedShippingType : ShippingType?=null,
                 val items: List<PackageItem>
         ) : Parcelable {
             @Parcelize
-            data class ShippingType(val id: String?,
+            data class ShippingType(val id: String,
                                     val name: String?,
                                     val price: Double?
             ) : Parcelable
 
             @Parcelize
-            data class PackageItem(val id: String?,
+            data class PackageItem(val id: String,
                                    val catalog: CartType?,
                                    val unitPrice: String?,
                                    val amount: Double?,
@@ -123,6 +125,7 @@ sealed class SynchronizedItems {
     }
 
 }
+
 
 fun FilledSynchronizedItems.getTimeSlots() = carts?.firstOrNull { it.cartType == PDV }?.delivery?.timeSlots
 fun FilledSynchronizedItems.getMkpPackages(): Map<CartSeller, List<Package>> {

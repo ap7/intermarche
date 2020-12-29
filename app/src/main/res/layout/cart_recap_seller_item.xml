@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.packages.SellerRecapDeliveryItemViewHolder" />
+    </data>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:text="Livraison Intermarché"
+    android:text="@{@string/checkout_recap_seller(model.sellerName)}"
+    android:fontFamily="@font/intermarche_bold"
+    android:paddingHorizontal="@dimen/value_16dp"
+    android:paddingVertical="@dimen/value_4dp"
+    android:layout_height="wrap_content" />
+
+</layout>

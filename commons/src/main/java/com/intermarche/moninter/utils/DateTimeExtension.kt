@@ -70,3 +70,4 @@ fun Long.milliSecondsToTime(daysNeeded: Boolean = false): Map<TimeUnit, Long> {
 }
 
 fun DayOfWeek?.getLabel() = this?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.toLowerCase() ?: ""
+

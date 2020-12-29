@@ -17,6 +17,7 @@ class GetDeliveriesUseCase(private val deliveryMethodsRepository: DeliveryMethod
     fun getDeliveries(storeId: String): Observable<Deliveries> {
         return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
             deliveriesRepository.getDeliveries(storeId)
+
                     .flatMapObservable { filledSynchronizedItems ->
                         Observable.just(Deliveries(itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
                                                    mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages()))

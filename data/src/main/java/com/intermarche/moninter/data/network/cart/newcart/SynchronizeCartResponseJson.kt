@@ -85,16 +85,17 @@ class SynchronizeCartResponseJson {
                                 @SerializedName("timeSlots") val timeSlots: StoreDeliveryJson?,
                                 @SerializedName("packages") val packages: List<PackageJson>?) {
             data class PackageJson(
-                    @SerializedName("leadTimeToShip") val leadTimeToShip: String? = null,
+                    @SerializedName("id") val id: String?,
+                    @SerializedName("leadTimeToShip") val leadTimeToShip: Int? = null,
                     @SerializedName("allowedShippingTypes") val allowedShippingTypes: List<ShippingTypeJson>?,
                     @SerializedName("items") val items: List<PackageItemJson>
             ) {
-                data class ShippingTypeJson(@SerializedName("id") val id: String?,
+                data class ShippingTypeJson(@SerializedName("id") val id: String,
                                             @SerializedName("name") val name: String?,
                                             @SerializedName("price") val price: Double?
                 )
 
-                data class PackageItemJson(@SerializedName("id") val id: String?,
+                data class PackageItemJson(@SerializedName("id") val id: String,
                                            @SerializedName("catalog") val catalog: CartType?,
                                            @SerializedName("price") val price: String?,
                                            @SerializedName("amount") val amount: Double?,

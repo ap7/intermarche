@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.checkout.packages.ShippingPackageChoosePackageItemViewModel" />
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/off_white"
+        android:onClick="@{()->model.onClick()}"
+        android:padding="@dimen/value_16dp">
+
+        <RadioButton android:id="@+id/radio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="@{model.checked}"
+            android:fontFamily="@font/opensans_bold"
+            android:onClick="@{()->model.onClick()}"
+            android:text="@{model.name}"
+            android:textSize="@dimen/value_13sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Livraison devant mon domicile" />
+
+        <TextView android:id="@+id/time"
+            textHtml="@{@string/lead_time_to_delivery_packages(model.minDateDelivery)}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_32dp"
+            visible="@{model.minDateDeliveryVisibility}"
+            app:layout_constraintStart_toStartOf="@+id/radio"
+            app:layout_constraintTop_toBottomOf="@id/radio"
+            tools:text="À partir du" />
+
+        <TextView android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/opensans_bold"
+            android:gravity="end"
+            android:text="@{model.isFree ? @string/package_seller_free :model.priceFormatted}"
+            android:textColor="@{model.isFree ?@color/package_price_free:@color/intermarche_red}"
+            app:layout_constraintBottom_toBottomOf="@+id/radio"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1"
+            app:layout_constraintStart_toEndOf="@+id/radio"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="OFFERT" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

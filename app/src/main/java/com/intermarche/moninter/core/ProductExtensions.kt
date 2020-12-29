@@ -93,7 +93,7 @@ fun decorateTotalCartPrice(price: Double?, locale: Locale, currency: Currency = 
 fun Product.toPricePerUnitLabel(locale: Locale): String? {
     return pricePerUnit?.let { price ->
         priceUnitLabel?.let { label ->
-            "${PriceFormatter.format(locale, price)} $label"
+            "${PriceFormatter.format(locale=locale,price=price,currency = null)} $label"
         }
     }
 }

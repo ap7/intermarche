@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
+import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.go
@@ -69,7 +70,6 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-        viewModel.saveStartTime()
         setData()
         tagManager.sendEnterCheckout(viewModel.shoppingCartSummary.price, viewModel.shoppingCartSummary.itemCount, shoppingCart.cartId, shoppingCart.getItems().toList())
     }
@@ -157,7 +157,16 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
             if (servicesProviders.size > 1 && FeatureFlippingConfig.isLadEnabled()) {
                 goTo(DeliveryServicesProvidersActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
             } else {
-                goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
+                if (FeatureFlippingConfig.isMarketplacev2Enabled()){
+                    goTo(if (!viewModel.packages.isNullOrEmpty()) {
+                        PackagesSellerActivity.createIntent(this)
+                    }else{
+                        CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete)
+                    })
+                }else{
+                    goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity, showMessageDelete), INSTRUCTIONS_REQUEST_CODE)
+
+                }
             }
         }
 

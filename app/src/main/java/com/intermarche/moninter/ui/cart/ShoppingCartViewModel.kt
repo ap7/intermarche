@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -79,9 +80,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return Observables.combineLatest(
                 shoppingCart.observeItems(cartType = carType).distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
-                observeStoreEcommerceStatus(),
-                if (carType == ITM) shoppingCart.lastValorisationITM else shoppingCart.lastValorisationMKP) { items, universes, eCommerceStatus, preOrderStatus ->
-            mapToCartUi(items, universes, eCommerceStatus, preOrderStatus, carType)
+                observeStoreEcommerceStatus()) { items, universes, eCommerceStatus ->
+            mapToCartUi(items, universes, eCommerceStatus, if (carType == ITM) shoppingCart.lastValorisationITM else shoppingCart.lastValorisationMKP, carType)
         }
     }
 
@@ -140,9 +140,9 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return Observables.combineLatest(
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
-                observeStoreEcommerceStatus(),
-                shoppingCart.lastValorisationForCartsV2) { sellerToItems, universes, eCommerceStatus, preOrderStatusMap ->
-            eCommerceStatus to mapToCartUiV2(sellerToItems, universes, preOrderStatusMap)
+                observeStoreEcommerceStatus()
+                ) { sellerToItems, universes, eCommerceStatus ->
+            eCommerceStatus to mapToCartUiV2(sellerToItems, universes,shoppingCart.lastValorisationForCartsV2 )
         }
     }
 
@@ -378,10 +378,19 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
     var uiSellerCartBenefits: MutableMap<String, UiCartBenefits> = mutableMapOf()
 
     fun getCartSummary(carType: CartType): ShoppingCartSummary {
-        return ShoppingCartSummary(if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
-                                   shoppingCart.countUniqueItm,
+        return ShoppingCartSummary(when(carType){
+                                       MKP -> shoppingCart.totalPriceMkp
+                                       ITM -> shoppingCart.totalPriceItm
+                                       ALL -> shoppingCart.getSnapShotCartTotalPrice()
+                                   },
+                                   when(carType){
+                                       MKP -> shoppingCart.countUniqueMkp
+                                       ITM -> shoppingCart.countUniqueItm
+                                       ALL -> shoppingCart.getItems(ALL).count()
+                                   },
                                    uiCartBenefits)
     }
+
 
     fun getCartSummary(sellerId: String): ShoppingCartSummary {
         val uiCartBenefits = uiSellerCartBenefits[sellerId]

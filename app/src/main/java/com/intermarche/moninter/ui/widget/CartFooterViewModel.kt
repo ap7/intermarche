@@ -27,7 +27,7 @@ class CartFooterViewModel(
     }
 
     fun onClickNext(view: View?) {
-        if (isLoading.value == false) {
+        if (isLoading.value == false && isValid.value==true) {
             clickAction?.invoke()
         }
     }

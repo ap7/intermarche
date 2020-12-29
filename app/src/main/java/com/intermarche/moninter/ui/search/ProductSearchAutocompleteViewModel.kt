@@ -52,6 +52,7 @@ import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.DividerViewHolder
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import io.reactivex.Single
@@ -313,7 +314,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
         return mutableListOf<AutobindedViewModel>().apply {
             models.forEach {
                 if ((previousModel != null && previousModel?.javaClass != it.javaClass) || it is ProductItemViewHolder) {
-                    add(SearchSuggestionDividerViewHolder())
+                    add(DividerViewHolder())
                 }
                 previousModel = it
                 add(it)
@@ -522,12 +523,6 @@ private fun getPath(entity: ProductCategoryEntity, entities: List<ProductCategor
             parent = entities.firstOrNull { it.categoryId == parentElement.parentCategoryId }
         }
     }
-}
-
-data class SearchSuggestionDividerViewHolder(
-        override val layout: Int = R.layout.search_suggestions_divider,
-        override val variable: Int = BR.model) : AutobindedViewModel {
-
 }
 
 class LastQueryViewHolder(val lastSearchQuery: LastSearchQuery, val accountId: String, private val queryClicked: (String) -> Unit, private val queryRemoveClicked: (Long) -> Unit) : AutobindedViewModel {

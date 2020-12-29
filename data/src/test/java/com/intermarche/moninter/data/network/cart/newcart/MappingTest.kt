@@ -135,12 +135,12 @@ class MappingTest {
                                           price = 3.16,
                                           comment = "",
                                           offerId = null,
-                                          seller = CartSeller(id = "ITM", name = "Intermarche"))),
+                                          seller = CartSeller(id = "ITM", name = "Intermarche",amount = 349.55))),
                              acceptsSubstitution = true,
                              cartType = CartType.PDV,
                              amount = 349.55,
                              numberItems = 1,
-                             seller = CartSeller(id = "ITM", name = "Intermarche"),
+                             seller = CartSeller(id = "ITM", name = "Intermarche",amount = 349.55),
                              conflict = null)))
         // When
         val synchronizedItems = responseCart.toSynchronizedItems()

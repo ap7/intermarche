@@ -28,6 +28,8 @@ import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.computePrice
+import java.time.temporal.TemporalAmount
+import java.util.*
 
 fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
@@ -53,12 +55,12 @@ private fun CartJson.toDomain(): Cart = Cart(
         lotProductsList = lotProductsList?.map { it.toDomain() } ?: emptyList(),
         animations = animations?.map { it.toShopAnimation() },
         valorization = valorization?.toDomain(),
-        items = products.map { it.toItem(seller.toDomain(cartType == PDV)) },
+        items = products.map { it.toItem(seller.toDomain(cartType == PDV,amount)) },
         acceptsSubstitution = acceptsSubstitution,
         cartType = cartType,
         amount = amount,
         numberItems = numberItems,
-        seller = seller.toDomain(cartType == PDV),
+        seller = seller.toDomain(cartType == PDV,cartAmount = amount),
         conflict = metaData?.invalid?.toCheckoutConflicts(),
         delivery = delivery?.toDomain()
 )
@@ -96,7 +98,7 @@ private fun ShoppingCartJsonV2.ItemJson.toItem(seller: CartSeller): Item {
     }
 }
 
-private fun CartSellerJson.toDomain(isItm: Boolean) = if (isItm) CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME) else CartSeller(id = id, name = name)
+private fun CartSellerJson.toDomain(isItm: Boolean,cartAmount:Double?=null) = if (isItm) CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME,amount = cartAmount) else CartSeller(id = id, name = name,amount = cartAmount)
 
 private fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscount = if (discountStatus == VALORIZATION_STATUS_SUCCESS) totalDiscount else null,
                                                                      totalLoyaltyCardBenefit = if (loyaltyStatus == VALORIZATION_STATUS_SUCCESS) totalLoyaltyCardBenefit else null,

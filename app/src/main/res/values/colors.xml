@@ -139,5 +139,7 @@
 
     <color name="cart_footer_enabled">#FFFFFF</color>
     <color name="cart_footer_disabled">#66FFFFFF</color>
+    <color name="package_header_background">#979797</color>
+    <color name="package_price_free">#509E2F</color>
 
 </resources>

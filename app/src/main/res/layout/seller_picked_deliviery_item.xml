@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <data>
+
+        <variable name="model"
+            type="com.intermarche.moninter.ui.checkout.packages.ShippingPackageItemViewModel" />
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:paddingHorizontal="@dimen/value_16dp"
+        android:paddingVertical="@dimen/value_4dp"
+        xmlns:tools="http://schemas.android.com/tools">
+        <ImageView
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:id="@+id/delivery_mode_icon"
+            tools:src="@drawable/ic_drive"
+            android:layout_width="22dp"
+            android:layout_height="14dp"/>
+
+        <TextView android:id="@+id/delivery_title"
+            android:layout_width="wrap_content"
+            android:fontFamily="@font/opensans_bold"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:textSize="13sp"
+            android:layout_height="wrap_content"
+            android:text="@{@string/seller_package_header(model.packId)}"
+            app:layout_constraintStart_toEndOf="@+id/delivery_mode_icon"
+            app:layout_constraintTop_toTopOf="@+id/delivery_mode_icon"
+            tools:text="Colis 1" />
+
+        <TextView android:id="@+id/min_time_to_delivery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/opensans_regular"
+            android:textColor="@color/black"
+            android:text="@{model.minDateDelivery}"
+            app:layout_constraintStart_toStartOf="@id/delivery_title"
+            app:layout_constraintTop_toBottomOf="@+id/delivery_title"
+            tools:text="Mercredi 06 Novembre" />
+
+        <TextView android:id="@+id/textView12"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:fontFamily="@font/opensans_regular"
+            android:text="@{model.shippingType.name}"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="@id/delivery_title"
+            app:layout_constraintTop_toBottomOf="@+id/min_time_to_delivery" tools:text="Retrait en magasin" />
+
+        <TextView android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/opensans_bold"
+            android:gravity="end"
+            android:text="@{model.isFree ? @string/package_seller_free :model.priceFormatted}"
+            android:textColor="@{model.isFree ?@color/package_price_free:@color/intermarche_red}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1"
+            app:layout_constraintStart_toEndOf="@+id/textView12"
+            app:layout_constraintTop_toTopOf="@+id/textView12" tools:text="OFFERT" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

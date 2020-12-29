@@ -4,12 +4,12 @@
     <data>
 
         <variable name="model"
-            type="com.intermarche.moninter.ui.search.SearchSuggestionDividerViewHolder" />
+            type="com.intermarche.moninter.utils.DividerViewHolder" />
     </data>
 
     <FrameLayout android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/suggestions_divider">
+        backgroundColorRes="@{model.colorBackground}">
 
     </FrameLayout>
 </layout>

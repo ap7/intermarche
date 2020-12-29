@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.packages.SellerPackageHeader" />
+    </data>
+
+    <TextView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/package_header_background"
+        android:fontFamily="@font/intermarche_bold"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_4dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingBottom="4dp"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        tools:text="Colis 1"
+        android:text="@{@string/seller_package_header(model.index)}">
+
+    </TextView>
+</layout>

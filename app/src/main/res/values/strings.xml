@@ -206,7 +206,7 @@
     <string name="checkout_recap_title">Récapitulatif</string>
     <string name="checkout_recap_phone_notification_header">Confirmation de préparation</string>
     <string name="checkout_recap_phone_notification">M\’envoyer un message quand ma commande est prête</string>
-
+    <string name="checkout_recap_seller">Livraison %s</string>
     <string name="checkout_sign_up_success_action">Me connecter</string>
     <string name="checkout_sign_up_success_message">Une fois que vous aurez activé votre compte, cliquez sur le bouton ci-dessous.</string>
 
@@ -1943,6 +1943,12 @@
 
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
 
+    <!-- MKP packges-->
+    <string name="seller_package_header">Colis %s</string>
+    <string name="seller_package_quantity"><![CDATA[<b>Quantité :</b> %s]]></string>
+    <string name="lead_time_to_delivery_packages"><![CDATA[A partir de <b>%s</b>]]></string>
+    <string name="package_seller_free">OFFERT</string>
+    <string name="delivery_title_activity">Retrait et créneaux</string>
 
 
 </resources>

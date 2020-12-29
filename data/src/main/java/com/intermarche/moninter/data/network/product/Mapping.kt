@@ -1,7 +1,18 @@
 package com.intermarche.moninter.data.network.product
 
 import com.intermarche.moninter.data.network.product.details.toDomain
-import com.intermarche.moninter.domain.product.*
+import com.intermarche.moninter.domain.product.AdditiveDetail
+import com.intermarche.moninter.domain.product.AdditiveDetailLevel
+import com.intermarche.moninter.domain.product.AdditiveDetailName
+import com.intermarche.moninter.domain.product.AdditiveDetailSource
+import com.intermarche.moninter.domain.product.AdditiveDetailType
+import com.intermarche.moninter.domain.product.BenefitType
+import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.GoodDealBenefit
+import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -12,6 +23,8 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.hasBenefit
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -165,42 +178,58 @@ internal fun ProductJson.BenefitJson.toBenefit() = when (category) {
 }
 
 private fun ProductJson.BenefitJson.toImmediateReduction() = ImmediateReduction(type = type.toBenefitType(),
-                                                                                value = value
-                                                                                        ?: discount,
+                                                                                value = value,
                                                                                 amount = discount,
                                                                                 maxAllowedCount = maxAllowedCount,
                                                                                 expirationDate = endDate?.toZonedDateTime(),
-                                                                                flashSale = flashSaleJson?.toDomain())
+                                                                                flashSale = flashSaleJson?.toDomain(),
+                                                                                startDate = startDate?.toZonedDateTime(),
+                                                                                notOutOfDate = notOutOfDate)
 
 private fun ProductJson.BenefitJson.toLoyaltyCardBenefit() = LoyaltyCardBenefit(type = type.toBenefitType(),
-                                                                                value = value
-                                                                                        ?: discount,
+                                                                                value = value,
                                                                                 amount = discount,
                                                                                 maxAllowedCount = maxAllowedCount,
                                                                                 expirationDate = endDate?.toZonedDateTime(),
-                                                                                flashSale = flashSaleJson?.toDomain())
+                                                                                flashSale = flashSaleJson?.toDomain(),
+                                                                                startDate = startDate?.toZonedDateTime(),
+                                                                                notOutOfDate = notOutOfDate)
 
 private fun ProductJson.BenefitJson.toBundleDiscount() = BundleDiscount(type = type.toBundleDiscountType(),
-                                                                        value = value ?: discount,
+                                                                        value = value,
                                                                         amount = discount,
                                                                         bundleSize = bundleSize!!,
                                                                         maxAllowedCount = maxAllowedCount?.div(bundleSize),
                                                                         expirationDate = endDate?.toZonedDateTime(),
-                                                                        flashSale = flashSaleJson?.toDomain())
+                                                                        flashSale = flashSaleJson?.toDomain(),
+                                                                        startDate = startDate?.toZonedDateTime(),
+                                                                        notOutOfDate = notOutOfDate)
 
 private fun ProductJson.BenefitJson.toProspectusBenefit() = ProspectusBenefit(maxAllowedCount = maxAllowedCount,
-                                                                              expirationDate = endDate?.toZonedDateTime())
+                                                                              expirationDate = endDate?.toZonedDateTime(),
+                                                                              startDate = startDate?.toZonedDateTime(),
+                                                                              notOutOfDate = notOutOfDate)
 
-private fun ProductJson.BenefitJson.toCurrentlyBenefit() = CurrentlyBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime())
-private fun ProductJson.BenefitJson.toGOODDEALBenefit() = GoodDealBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime())
+private fun ProductJson.BenefitJson.toCurrentlyBenefit() = CurrentlyBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime(),
+                                                                            startDate = startDate?.toZonedDateTime(),
+                                                                            notOutOfDate = notOutOfDate)
+
+private fun ProductJson.BenefitJson.toGOODDEALBenefit() = GoodDealBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime(),
+                                                                          startDate = startDate?.toZonedDateTime(),
+                                                                          notOutOfDate = notOutOfDate)
 
 
 fun AdditiveDetailResponseJson.toAdditiveDetailResponse() = additives?.map { it.toAdditiveDetail() }
 private fun AdditiveDetailJson.toAdditiveDetail() = AdditiveDetail(name?.toAdditiveDetailName(), type?.toAdditiveDetailType(), level?.toAdditiveDetailLevel(), sources?.map { it.toAdditiveDetailSource() })
-private fun AdditiveDetailNameJson.toAdditiveDetailName() = AdditiveDetailName(key, display, code, description ?: "")
-private fun AdditiveDetailTypeJson.toAdditiveDetailType() = AdditiveDetailType(key, displayGroup ?: "", display, description, image ?: "")
+private fun AdditiveDetailNameJson.toAdditiveDetailName() = AdditiveDetailName(key, display, code, description
+        ?: "")
+
+private fun AdditiveDetailTypeJson.toAdditiveDetailType() = AdditiveDetailType(key, displayGroup
+        ?: "", display, description, image ?: "")
+
 private fun AdditiveDetailLevelJson.toAdditiveDetailLevel() = AdditiveDetailLevel(key, display)
-private fun AdditiveDetailSourceJson.toAdditiveDetailSource() = AdditiveDetailSource(title, author ?: "", publisher, year)
+private fun AdditiveDetailSourceJson.toAdditiveDetailSource() = AdditiveDetailSource(title, author
+        ?: "", publisher, year)
 
 internal fun String.toBenefitType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT

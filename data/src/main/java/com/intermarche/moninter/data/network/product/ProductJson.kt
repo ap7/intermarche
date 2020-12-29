@@ -74,7 +74,9 @@ data class ProductJson(
                            @SerializedName("dateFin") val endDate: String?,
                            @SerializedName("quantiteLot") val bundleSize: Int?,
                            @SerializedName("maxDeclenchement") val maxAllowedCount: Int?,
-                           @SerializedName("venteFlash") val flashSaleJson: FlashSaleJson? = null) : Parcelable
+                           @SerializedName("venteFlash") val flashSaleJson: FlashSaleJson? = null,
+                           @SerializedName("dateDebut") val startDate: String? = null,
+                           @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null) : Parcelable
 
     @Parcelize
     data class PictogramJson(

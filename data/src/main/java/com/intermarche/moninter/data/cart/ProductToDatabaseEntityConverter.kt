@@ -185,20 +185,29 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
     is ProspectusBenefit, is CurrentlyBenefit -> BenefitEntity(
             category = PROSPECTUS_BENEFIT,
             maxAllowedProductCount = this.maxAllowedProductCount,
-            expirationDate = expirationDate
+            expirationDate = expirationDate,
+            notOutOfDate = notOutOfDate,
+            startDate = startDate
     )
+
     is GoodDealBenefit -> BenefitEntity(
             category = GOOD_DEAL,
             maxAllowedProductCount = this.maxAllowedProductCount,
-            expirationDate = expirationDate
+            expirationDate = expirationDate,
+            notOutOfDate = notOutOfDate,
+            startDate = startDate
     )
+
     is LoyaltyCardBenefit -> BenefitEntity(
             category = LOYALTY_CARD_BENEFIT,
             type = type.toEntity(),
             value = value,
             maxAllowedProductCount = maxAllowedProductCount,
             expirationDate = expirationDate,
-            amount = amount)
+            amount = amount,
+            notOutOfDate = notOutOfDate,
+            startDate = startDate
+    )
 
     is ImmediateReduction -> BenefitEntity(
             category = IMMEDIATE_REDUCTION,
@@ -206,7 +215,9 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
             value = value,
             amount = amount,
             maxAllowedProductCount = maxAllowedProductCount,
-            expirationDate = expirationDate
+            expirationDate = expirationDate,
+            notOutOfDate = notOutOfDate,
+            startDate = startDate
     )
 
     is BundleDiscount -> BenefitEntity(
@@ -216,7 +227,9 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
             bundleSize = bundleSize,
             maxAllowedProductCount = maxAllowedCount,
             amount = amount,
-            value = value
+            value = value,
+            notOutOfDate = notOutOfDate,
+            startDate = startDate
     )
 
 
@@ -224,11 +237,11 @@ private fun Benefit.toBenefitEntity(): BenefitEntity = when (this) {
 }
 
 private fun BenefitEntity.fromBenefitEntity(isCurrentBenefitEnabled: Boolean = false): Benefit = when (this.category) {
-    PROSPECTUS_BENEFIT -> if (isCurrentBenefitEnabled) CurrentlyBenefit(maxAllowedProductCount, expirationDate) else ProspectusBenefit(maxAllowedProductCount, expirationDate)
-    LOYALTY_CARD_BENEFIT -> LoyaltyCardBenefit(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate)
-    IMMEDIATE_REDUCTION -> ImmediateReduction(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate)
-    BUNDLE_DISCOUNT -> BundleDiscount(type.toBundleDomain(), value, amount, bundleSize, maxAllowedProductCount, expirationDate)
-    GOOD_DEAL -> GoodDealBenefit(maxAllowedProductCount, expirationDate)
+    PROSPECTUS_BENEFIT -> if (isCurrentBenefitEnabled) CurrentlyBenefit(maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate) else ProspectusBenefit(maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)
+    LOYALTY_CARD_BENEFIT -> LoyaltyCardBenefit(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)
+    IMMEDIATE_REDUCTION -> ImmediateReduction(type.toDomain(), value, amount, maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)
+    BUNDLE_DISCOUNT -> BundleDiscount(type.toBundleDomain(), value, amount, bundleSize, maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)
+    GOOD_DEAL -> GoodDealBenefit(maxAllowedProductCount, expirationDate, notOutOfDate = notOutOfDate, startDate = startDate)
 
 }
 
@@ -312,11 +325,13 @@ data class PictogramEntity(
 data class BenefitEntity(
         @SerializedName("category") val category: BenefitCategoryEntity,
         @SerializedName("type") val type: BenefitTypeEntity = AMOUNT,
-        @SerializedName("value") val value: Double = 0.0,
+        @SerializedName("value") val value: Double? = null,
         @SerializedName("discount") val amount: Double = 0.0,
         @SerializedName("endDate") val expirationDate: ZonedDateTime?,
         @SerializedName("bundleSize") val bundleSize: Int = 0,
-        @SerializedName("maxAllowedCount") val maxAllowedProductCount: Int? = null
+        @SerializedName("maxAllowedCount") val maxAllowedProductCount: Int? = null,
+        @SerializedName("dateDebut") val startDate: ZonedDateTime? = null,
+        @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null
 )
 
 enum class BenefitCategoryEntity {

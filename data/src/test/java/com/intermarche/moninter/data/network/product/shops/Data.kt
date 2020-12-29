@@ -50,7 +50,8 @@ class Data {
                                                           1.1000,
                                                           "1577919599",
                                                           null,
-                                                          3)),
+                                                          3,
+                                                          startDate = "1451602800")),
                 isDrive24Compatible = true,
                 universeId = 159,
                 shelveId = 15,
@@ -125,6 +126,7 @@ class Data {
         val pictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
 
         private val expirationDate = ZonedDateTime.of(LocalDateTime.of(2020, 1, 1, 23, 59, 59, 0), ZONE_ID_PARIS)
+        private val startDate = ZonedDateTime.of(LocalDateTime.of(2016, 1, 1, 0, 0, 0, 0), ZONE_ID_PARIS)
         val product = Product(idProduit = "1111000000008",
                               brand = "Paquito",
                               label = "Lv hétérogène peu de coupon - 1111000000008 - Paquito",
@@ -140,7 +142,7 @@ class Data {
                               priceUnitLabel = "€/Pièce",
                               imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
                               privateData = "{\"nfProductId\":102778}",
-                              benefits = listOf(ImmediateReduction(BenefitType.AMOUNT, 1.1, 1.1, 3, expirationDate)),
+                              benefits = listOf(ImmediateReduction(BenefitType.AMOUNT, null, 1.1, 3, expirationDate, startDate = startDate)),
                               isCumbersome = false,
                               shelveId = 15,
                               familyId = 18,

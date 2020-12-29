@@ -267,4 +267,4 @@ class BenefitTest {
 }
 
 @Parcelize
-class TestBenefit(override val flashSale: FlashSale?=null, override val expirationDate: ZonedDateTime?=null) : Benefit
+class TestBenefit(override val flashSale: FlashSale? = null, override val expirationDate: ZonedDateTime? = null, override val notOutOfDate: Boolean? = null, override val startDate: ZonedDateTime? = null) : Benefit

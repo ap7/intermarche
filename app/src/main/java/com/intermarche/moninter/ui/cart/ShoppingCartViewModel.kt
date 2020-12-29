@@ -241,8 +241,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         })
 
         return if (FeatureFlippingConfig.isMarketplacev2Enabled())
-            ShoppingCartConflictFoundException(synchronizedItems = FilledSynchronizedItems(ZonedDateTime.now(), emptyList(), null, null, false, 0.0, null, conflict = conflict), throwable = Throwable("build chechkout conflicts"), errorBody = null, message = "build chechkout conflicts")
-        else ValidationShoppingCartConflictFoundException(DeliveryMethods(conflict = conflict), throwable = Throwable("build chechkout conflicts"), errorBody = null, message = "build chechkout conflicts")
+            ShoppingCartConflictFoundException(synchronizedItems = FilledSynchronizedItems(ZonedDateTime.now(), emptyList(), null, null, false, 0.0, null, conflict = conflict), throwable = Throwable("build checkout conflicts"), errorBody = null, message = "build checkout conflicts")
+        else ValidationShoppingCartConflictFoundException(DeliveryMethods(conflict = conflict), throwable = Throwable("build checkout conflicts"), errorBody = null, message = "build checkout conflicts")
     }
 
     private fun getBenefitsFromStatus(optPreOrder: Optional<PreOrderStatus>): UiCartBenefits? {

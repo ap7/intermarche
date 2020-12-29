@@ -141,4 +141,4 @@ class QuantityContentTest {
 }
 
 @Parcelize
-private class TestBenefit(override val maxAllowedProductCount: Int? = null, override val flashSale: FlashSale?=null, override val expirationDate: ZonedDateTime?) : Benefit
+private class TestBenefit(override val maxAllowedProductCount: Int? = null, override val flashSale: FlashSale?=null, override val expirationDate: ZonedDateTime?, override val notOutOfDate: Boolean? = null, override val startDate: ZonedDateTime? = null) : Benefit

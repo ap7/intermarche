@@ -57,16 +57,16 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
 
 fun BundleDiscount.toText(resources: AndroidResources, locale: Locale, currency: Currency) = "${toLeftText(resources, locale, currency)} ${toRightText(resources)}".replace("\n", " ")
 
-private fun ImmediateReduction.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, value, resources, locale, currency)
-private fun LoyaltyCardBenefit.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, value, resources, locale, currency)
+private fun ImmediateReduction.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, (value ?: amount), resources, locale, currency)
+private fun LoyaltyCardBenefit.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, (value ?: amount), resources, locale, currency)
 private fun toLeftText(type: BenefitType, value: Double, resources: AndroidResources, locale: Locale, currency: Currency): String = when (type) {
     BenefitType.PERCENTAGE -> resources.getString(R.string.benefit_percentage_format, "${value.toInt()}")
     BenefitType.AMOUNT -> PriceFormatter.format(locale, currency, value, round = true)
 }
 
 private fun BundleDiscount.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = when (type) {
-    BundleDiscount.Type.PERCENTAGE -> "-" + resources.getString(R.string.benefit_percentage_format, value.toInt())
-    BundleDiscount.Type.AMOUNT -> "-${PriceFormatter.format(locale, currency, value, round = true)}"
+    BundleDiscount.Type.PERCENTAGE -> "-" + resources.getString(R.string.benefit_percentage_format, (value ?: amount).toInt())
+    BundleDiscount.Type.AMOUNT -> "-${PriceFormatter.format(locale, currency, (value ?: amount), round = true)}"
     BundleDiscount.Type.UNIT -> resources.getString(R.string.benefit_unit_format, paidUnits, freeUnits).toHtmlSpanned()
 }
 

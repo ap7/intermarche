@@ -78,9 +78,9 @@ class Data {
 
     class Domain {
         val expirationDate = ZonedDateTime.of(2018, 12, 3, 10, 15, 30, 0, ZoneId.of("+01:00"))
-        val amountImmediateReduction = ImmediateReduction(BenefitType.AMOUNT, 1.0, 1.0, 3, expirationDate)
+        val amountImmediateReduction = ImmediateReduction(BenefitType.AMOUNT, null, 1.0, 3, expirationDate)
         val percentageImmediateReduction = ImmediateReduction(BenefitType.PERCENTAGE, 60.0, 1.0, 3, expirationDate)
-        val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, 1.0, 1.0, 3, expirationDate)
+        val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, null, 1.0, 3, expirationDate)
         val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 60.0, 1.0, 3, expirationDate)
         val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 1.0, 3, 4, expirationDate)
         val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 1.0, 1.0, 3, 4, expirationDate)

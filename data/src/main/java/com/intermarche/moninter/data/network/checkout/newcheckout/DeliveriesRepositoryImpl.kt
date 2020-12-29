@@ -105,7 +105,9 @@ class DeliveriesRepositoryImpl(private val checkoutTunnelApi: CheckoutTunnelApi,
                                                             discount = amount,
                                                             endDate = expirationDate?.toOffsetDateTime().toString(),
                                                             bundleSize = bundleSize,
-                                                            maxAllowedCount = maxAllowedProductCount
+                                                            maxAllowedCount = maxAllowedProductCount,
+                                                            startDate = startDate?.toOffsetDateTime().toString(),
+                                                            notOutOfDate = notOutOfDate
     )
 
     private fun BenefitTypeEntity.toTypeJson() = when (this) {

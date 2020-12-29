@@ -9,9 +9,11 @@ import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.Single
@@ -37,6 +39,7 @@ class NetworkShopRepositoryTest {
 
     @Before
     fun before() {
+        FeatureFlippingLocal.init(mock())
         repository = NetworkShopRepository(api, homeShopsCache, shopCache, galleryCache, scoreLevelsRepository)
     }
 

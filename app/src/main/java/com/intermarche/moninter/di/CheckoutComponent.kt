@@ -2,13 +2,13 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialog
+import com.intermarche.moninter.ui.checkout.delivery.BaseDeliveryAlertDialog
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
-import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
-import com.intermarche.moninter.ui.checkout.DeliveryServicesProvidersActivity
-import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
-import com.intermarche.moninter.ui.checkout.DeliverySlotsShippingFragment
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersActivity
+import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsFragment
+import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsShippingFragment
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity

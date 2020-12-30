@@ -7,7 +7,7 @@ import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
+import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsFragment
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
 import com.intermarche.moninter.ui.showAlertDialog
@@ -26,15 +26,13 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
     private var alertDialog: AlertDialog? = null
 
     companion object {
-        private const val CART_SUMMARY_ARG = "CART_SUMMARY_ARG"
         private const val CUMBERSOME_LIST_ARG = "CUMBERSOME_LIST_ARG"
 
         fun newInstance(deliveryMethod: DeliveryMethod,
                         isInSingleMode: Boolean,
-                        cartSummary: ShoppingCartSummary,
                         cumbersome: List<ShoppingCart.Item>,
                         benefitExpirationDate: ZonedDateTime?): DeliverySlotsDrive24Fragment {
-            val bundle = createBundle(deliveryMethod, isInSingleMode, cartSummary, benefitExpirationDate).apply {
+            val bundle = createBundle(deliveryMethod, isInSingleMode, benefitExpirationDate).apply {
                 putParcelableArray(CUMBERSOME_LIST_ARG, cumbersome.toTypedArray())
             }
             return DeliverySlotsDrive24Fragment().apply { arguments = bundle }
@@ -50,10 +48,9 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
         super.onViewCreated(view, savedInstanceState)
 
         requiredArguments {
-            val cartSummary: ShoppingCartSummary = getParcelable(CART_SUMMARY_ARG)!!
             val cumbersome: List<ShoppingCart.Item> = getParcelableArray(CUMBERSOME_LIST_ARG)!!.map { it as ShoppingCart.Item }
 
-            if (!isInEmptyState) initCumbersomeView(cumbersome, cartSummary.itemCount, view)
+            if (!isInEmptyState) initCumbersomeView(cumbersome, activityViewModel?.cartCount?: 0, view)
         }
     }
 

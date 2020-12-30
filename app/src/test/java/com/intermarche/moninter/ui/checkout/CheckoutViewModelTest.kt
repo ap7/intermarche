@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
@@ -47,19 +48,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
-import com.intermarche.moninter.utils.Either
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.check
-import com.intermarche.moninter.utils.deepMock
-import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.fullMock
-import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.never
-import com.intermarche.moninter.utils.now
-import com.intermarche.moninter.utils.once
-import com.intermarche.moninter.utils.then
+import com.intermarche.moninter.utils.*
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -76,6 +65,7 @@ import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import java.util.Locale
+import kotlin.collections.toList
 import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.ui.store.delivery.Data as DeliveryMethodsData
 
@@ -285,6 +275,7 @@ class CheckoutViewModelTest {
         val selectedSlot = deliveryMethodsData.slot11.copy(fees = 2.0, freeShipping = false, serviceProviders = listOf(serviceProvider))
         val method = deliveryMethodsData.drive24Option.copy(locationFees = 2.1, volumeFees = 1.9)
         val cartSummary = ShoppingCartSummary(45.0, 12)
+        given(shoppingCart.getSnapShotCartTotalPrice()).willReturn(45.0)
         val viewModel = checkoutViewModel(shoppingCartSummary = cartSummary)
         //when
         viewModel.updateSlot(method, selectedSlot)
@@ -491,6 +482,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_init_total_payable_with_total_cart_amount() {
         //given
+        given(FeatureFlippingConfig.isMarketplacev2Enabled()).willReturn(false)
         val shoppingCartSummary = ShoppingCartSummary(45.0, 2)
         val viewModel = checkoutViewModel(shoppingCartSummary = shoppingCartSummary)
 
@@ -498,6 +490,18 @@ class CheckoutViewModelTest {
         Truth.assertThat(viewModel.totalPayable).isEqualTo(45.0)
     }
 
+    @Test
+    fun should_init_total_payable_with_total_cart_amount_mkpV2() {
+        //given
+        given(FeatureFlippingConfig.isMarketplacev2Enabled()).willReturn(true)
+
+        given(shoppingCart.getSnapShotCartTotalPrice()).willReturn(45.0)
+        given(shoppingCart.lastValorisationForCartsV2).willReturn(empty())
+        val viewModel = checkoutViewModel()
+
+        //then
+        Truth.assertThat(viewModel.totalPayable).isEqualTo(45.0)
+    }
 
     @Test
     fun should_update_slot_calculate_fees() {

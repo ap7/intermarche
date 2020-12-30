@@ -49,7 +49,7 @@ class PackagesSellerMainViewModel(private val cartSellers: Set<CartSeller>, priv
         isRecapExpanded.set(!isRecapExpanded.get())
     }
     private fun updateCartPrice() {
-        priceLiveData.value = checkoutViewModel.cartAmount + pickedPackages.sumByDouble {
+        priceLiveData.value = checkoutViewModel.totalPayable + pickedPackages.sumByDouble {
             it.pickedShippingType?.price ?: 0.0
         }
     }

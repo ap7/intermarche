@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.delivery
 
 import android.app.Activity
 import android.content.Intent
@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
@@ -29,9 +30,8 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
     companion object {
         fun newInstance(deliveryMethod: DeliveryMethod,
                         isInSingleMode: Boolean,
-                        cartSummary: ShoppingCartSummary,
                         benefitExpirationDate: ZonedDateTime?): DeliverySlotsShippingFragment {
-            val bundle = createBundle(deliveryMethod, isInSingleMode, cartSummary, benefitExpirationDate)
+            val bundle = createBundle(deliveryMethod, isInSingleMode, benefitExpirationDate)
             return DeliverySlotsShippingFragment().apply { arguments = bundle }
         }
 

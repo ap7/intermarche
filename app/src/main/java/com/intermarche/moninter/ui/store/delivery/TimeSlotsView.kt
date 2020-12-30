@@ -18,7 +18,7 @@ import com.intermarche.moninter.domain.store.delivery.unavailableSlots
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
+import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
@@ -123,6 +123,18 @@ class TimeSlotsView(private val view: RecyclerView,
         }
 
         adapter.setItems(listItems, notifyChanges = false)
+    }
+
+    fun updateSelected(slot: DeliveryMethod.TimeSlot?) {
+        adapter.getItems().forEachIndexed { index, item ->
+            if (item is UiTimeSlotItem) {
+                val selected = item.slot == slot
+                if (item.selected != selected) {
+                    item.selected = selected
+                    adapter.notifyItemChanged(index)
+                }
+            }
+        }
     }
 
     /* ***************** */

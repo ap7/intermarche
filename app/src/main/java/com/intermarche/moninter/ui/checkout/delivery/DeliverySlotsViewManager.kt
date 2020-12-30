@@ -1,8 +1,9 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.delivery
 
 import androidx.recyclerview.widget.RecyclerView
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.utils.go
@@ -29,5 +30,9 @@ open class DeliverySlotsViewManager(private val view: View,
 
     fun hideCumbersomeView() {
         cumbersomeViewManager?.hide()
+    }
+
+    fun updateSelected(slot: DeliveryMethod.TimeSlot?) {
+        timeSlotView.updateSelected(slot)
     }
 }

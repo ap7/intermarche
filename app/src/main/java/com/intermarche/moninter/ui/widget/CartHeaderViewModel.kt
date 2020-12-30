@@ -25,7 +25,7 @@ data class CartHeaderViewModel(
     val cartNumberVisible = cartsCount > 1
 
     val productCountTextRes: Int = R.plurals.op_cart_header_product_number
-    val productCountAgrs = arrayOf(productCount)
+    val productCountArgs = arrayOf(productCount)
 
     val deleteCartVisible get() = clearCart != null
     fun onClickDeleteCart(view: View?) {

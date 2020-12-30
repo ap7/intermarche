@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store.delivery
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.DeliverySlotListItemBinding
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -16,12 +17,19 @@ class TimeSlotItemView(override val view: View,
 
     private val timeSlotView = view.findViewById<TextView>(R.id.delivery_slot_picker_time)
     private val timeSlotFeesView = view.findViewById<TextView>(R.id.delivery_slot_picker_fees)
+    private val bindings = DeliverySlotListItemBinding.bind(view)
+    init {
+        bindings.selected = false
+    }
 
     override fun bindItem(item: UiTimeSlotItem) {
         if (view is GATagLinearLayout){
             view.eventLabel=DateFormatter.formatSlotTag(item.slot.start)
         }
+
+        bindings.selected = item.selected
         timeSlotView.wording = item.label
+
         if (FeatureFlippingConfig.isLadEnabled()) {
             if (item.slot.minFees > 0 && !item.slot.freeShipping) {
                 item.multipleFees?.let {
@@ -45,8 +53,9 @@ class TimeSlotItemView(override val view: View,
             }
         }
         onTimeSlotSelected?.let {
-
             view.setOnClickListener { it(item) }
         }
+
+        bindings.executePendingBindings()
     }
 }

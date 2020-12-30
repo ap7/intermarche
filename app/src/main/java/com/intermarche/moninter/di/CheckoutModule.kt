@@ -1,6 +1,7 @@
 package com.intermarche.moninter.di
 
 import android.content.Context
+import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.order.PlaceOrderService
@@ -20,9 +21,10 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.DeliveryAlertDialogViewModelFactory
-import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.ui.checkout.*
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryAlertDialogViewModelFactory
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsViewModelFactory
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
 import dagger.Module
 import dagger.Provides
@@ -85,4 +87,21 @@ class CheckoutModule {
     @CheckoutScope
     fun provideDeliveryAlertDialogViewModelFactory(resources: AndroidResources, context: Context) =
             DeliveryAlertDialogViewModelFactory(resources, context)
+
+    @Provides
+    @CheckoutScope
+    fun provideDeliveryMethodsViewModelFactory(
+            checkoutViewModel: CheckoutViewModel,
+            tagManager: TagManager,
+            tagContext: TagContext) = DeliveryMethodsViewModelFactory(
+                checkoutViewModel = checkoutViewModel,
+                tagManager = tagManager,
+                tagContext = tagContext)
+
+    @Provides
+    @CheckoutScope
+    fun provideDeliveryServicesProvidersViewModelFactory(
+            checkoutViewModel: CheckoutViewModel)
+        = DeliveryServicesProvidersViewModelFactory(
+            checkoutViewModel = checkoutViewModel)
 }

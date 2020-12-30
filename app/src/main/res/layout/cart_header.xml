@@ -84,10 +84,9 @@
 				android:layout_centerVertical="true"
 				android:gravity="end"
 				isPlural="@{true}"
-				textArgs="@{viewModel.productCountAgrs}"
-				textRes="@{viewModel.productCountTextRes	}"
+				textArgs="@{viewModel.productCountArgs}"
+				textRes="@{viewModel.productCountTextRes}"
 				tools:text="8 produits" />
-
 		</RelativeLayout>
 	</LinearLayout>
 </layout>

@@ -39,7 +39,7 @@ import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab

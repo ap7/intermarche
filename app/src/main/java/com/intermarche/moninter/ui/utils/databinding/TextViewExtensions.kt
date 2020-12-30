@@ -37,8 +37,15 @@ import java.util.Locale
 
 @BindingAdapter("bold")
 fun setBold(view: TextView, bold: Boolean) {
-    val typeface = view.typeface
-    view.setTypeface(typeface, if (bold) Typeface.BOLD else Typeface.NORMAL)
+    val currentTypeface = view.typeface
+    val modifier = when {
+        bold && currentTypeface.isItalic -> Typeface.BOLD_ITALIC
+        bold && !currentTypeface.isItalic -> Typeface.BOLD
+        !bold && currentTypeface.isItalic -> Typeface.ITALIC
+        else -> Typeface.NORMAL
+    }
+
+    view.setTypeface(Typeface.DEFAULT, modifier)
 }
 
 @BindingAdapter(value = ["textRes", "textArgs", "isPlural", "textString"], requireAll = false)

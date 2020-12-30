@@ -1,20 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
+<layout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+	<data>
+		<import type="android.view.View"/>
+		<variable
+			name="viewModel"
+			type="com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsViewModel"
+			/>
+	</data>
 <FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
-        android:id="@+id/root"
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+	<!-- TOOLBAR -->
+	<androidx.appcompat.widget.Toolbar
+		android:id="@id/toolbar"
+		android:layout_width="match_parent"
+		android:layout_height="?attr/actionBarSize"
+		android:elevation="0dp"/>
+
+	<!-- marginTop and marginBottom gives space to the Toolbar and the (optional) Footer -->
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".ui.checkout.DeliveryMethodsActivity">
-
+		android:layout_marginTop="?attr/actionBarSize"
+		layoutMarginBottom="@{viewModel.cartFooterVisible ? @dimen/value_56dp : 0 }"
+        tools:context=".ui.checkout.delivery.DeliveryMethodsActivity">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/delivery_methods_appbar"
@@ -23,35 +37,45 @@
             app:layout_constraintBottom_toTopOf="@+id/delivery_methods_viewpager"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- TOOLBAR -->
-            <androidx.appcompat.widget.Toolbar
-                android:id="@id/toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:elevation="0dp"/>
-
+			<include
+				android:id="@+id/cart_header"
+				layout="@layout/cart_header"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				app:layout_scrollFlags="scroll"
+				app:viewModel="@{viewModel.cartHeaderViewModel}"
+				android:visibility="@{viewModel.cartHeaderVisible ? View.VISIBLE : View.GONE}"
+				/>
 
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/delivery_methods_tablayout"
                 style="@style/AppTheme.TabLayout"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/value_48dp"
-                app:tabMode="fixed">
-
-            </com.google.android.material.tabs.TabLayout>
+				visible="@{viewModel.manyTabs}"
+                app:tabMode="fixed"/>
         </com.google.android.material.appbar.AppBarLayout>
 
 
         <!-- ViewPager -->
-        <androidx.viewpager.widget.ViewPager
+        <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/delivery_methods_viewpager"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:nestedScrollingEnabled="true"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
 
-
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+	<include
+		layout="@layout/cart_footer_view"
+		app:viewModel="@{viewModel.cartFooterViewModel}"
+		android:id="@+id/cart_footer"
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/value_56dp"
+		android:layout_gravity="bottom"
+		android:visibility="@{viewModel.isCartFooterVisible ? View.VISIBLE : View.GONE}"
+		/>
 
     <FrameLayout
         android:id="@+id/progress_deleting"
@@ -60,7 +84,9 @@
         android:background="@color/semi_transparent_shadow"
         android:clickable="false"
         android:focusable="true"
-        android:visibility="gone" tools:visibility="visible">
+        android:visibility="gone" tools:visibility="visible"
+		animatedVisible="@{viewModel.progressDeletingVisible}"
+		>
 
         <ProgressBar
             android:layout_width="wrap_content"
@@ -70,9 +96,7 @@
             android:layout_marginEnd="8dp"
             android:layout_marginStart="8dp"
             android:layout_marginTop="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+			/>
     </FrameLayout>
 </FrameLayout>
+</layout>

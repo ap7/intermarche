@@ -231,7 +231,7 @@
             android:label="@string/signup_type_title"/>
 
         <activity
-            android:name=".ui.checkout.DeliveryMethodsActivity"
+            android:name=".ui.checkout.delivery.DeliveryMethodsActivity"
             android:label="@string/checkout_delivery_methods_title"/>
         <activity
             android:name=".ui.checkout.payment.PaymentActivity"
@@ -415,7 +415,7 @@
         <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationLegacyActivity" />
         <activity android:name="com.queue_it.androidsdk.QueueActivity" />
         <activity android:name=".ui.splash.QueueActivity" />
-        <activity android:name=".ui.checkout.DeliveryServicesProvidersActivity"
+        <activity android:name=".ui.checkout.delivery.DeliveryServicesProvidersActivity"
             android:label="@string/delivery_service_provider_title" />
 
         <activity android:name=".system.ShortcutInterceptorActivity"/>

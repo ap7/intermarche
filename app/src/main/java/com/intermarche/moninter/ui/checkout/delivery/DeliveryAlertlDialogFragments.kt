@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.delivery
 
 import android.content.Context
 import android.os.Bundle
@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialogViewModel.OnDialogClickListener
+import com.intermarche.moninter.ui.checkout.delivery.BaseDeliveryAlertDialogViewModel.OnDialogClickListener
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

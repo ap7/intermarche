@@ -104,7 +104,7 @@
 					android:indeterminateTint="@color/white"
 					android:indeterminateTintMode="src_atop"
 					visible="@{viewModel.isLoading}"
-					whenNotVisible="invisible"
+					whenNotVisible='@{"invisible"}'
 					tools:visibility="visible" />
 			</FrameLayout>
 

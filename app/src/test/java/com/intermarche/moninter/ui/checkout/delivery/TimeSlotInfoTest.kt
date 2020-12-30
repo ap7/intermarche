@@ -1,8 +1,12 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.delivery
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.checkout.TimeSlotInfo
+import com.intermarche.moninter.ui.checkout.endTime
+import com.intermarche.moninter.ui.checkout.startTime
+import com.intermarche.moninter.ui.checkout.toLabel
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

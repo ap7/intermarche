@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.delivery
 
 import android.os.Bundle
 import android.view.Gravity

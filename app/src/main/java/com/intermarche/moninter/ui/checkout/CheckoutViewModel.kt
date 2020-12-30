@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.os.Bundle
 import androidx.databinding.ObservableBoolean
+import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.MutableLiveData
 import com.google.gson.Gson
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
@@ -139,41 +141,63 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
 
     var cumbersomeProducts = shoppingCart.getItems(ITM).extractCumbersome()
 
-    var cartAmount :Double = getTotalCartWithDelivery()
-        get() {
-            return getTotalCartWithDelivery()
-        }
-
-    private fun getTotalCartWithDelivery():Double{
-        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.getSnapShotCartTotalPrice()+form.pickedPackages.values.flatten().sumByDouble { it.pickedShippingType?.price?:0.0 } else shoppingCartSummary.price
+    val cartAmount: Double get() = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        shoppingCart.getSnapShotCartTotalPrice()
+    } else {
+        shoppingCartSummary.price
     }
+
     var cashbackAmount: Double = 0.0
 
     var currentBenefitCode: PaymentBenefit? = null
-
-    val totalPayable: Double
-        get() = shoppingCartSummary.price + fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value } - computeReductions()
 
     fun totalPayableLabel(locale: Locale = Locale.getDefault()) = PriceFormatter.format(locale = locale, currency = currency, price = totalPayable)
 
     val isSingleMode = sortedDeliveryMethodList?.size == 1
 
     var fees: List<Fee> = listOf()
+        set(value) {
+            field = value
+            computeTotalPayable()
+        }
+
+    val totalPayableObservable = MutableLiveData<Double>()
+    init {
+        computeTotalPayable()
+    }
+
+    val totalPayable: Double get() = totalPayableObservable.value ?: 0.0
+    private fun computeTotalPayable() {
+        var total = cartAmount
+        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            total += form.pickedPackages.values.flatten().sumByDouble {
+                it.pickedShippingType?.price ?: 0.0
+            }
+        }
+        total += fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
+        total -= computeReductions()
+        totalPayableObservable.value = total
+    }
+
 
     var orderRecap: OrderRecap? = null // The cart and total price is a snap we get locally and not from the WS.
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
+    val hasMkpDeliveries get() = !packages.isNullOrEmpty() && shoppingCart.countUniqueMkp > 0
+
     fun setCartSellerPickedPackage(cartSeller: CartSeller,pickedPackageRequest: List<Delivery.Package>){
-        form.pickedPackages.put(cartSeller,pickedPackageRequest)
+        form.pickedPackages.put(cartSeller, pickedPackageRequest)
+        computeTotalPayable()
     }
 
     fun clearCartSellerPickedPackage(cartSeller: CartSeller){
         form.pickedPackages.remove(cartSeller)
+        computeTotalPayable()
     }
+
     fun getCartSellerPickedPackages(cartSeller: CartSeller):List<Delivery.Package>{
        return form.pickedPackages.get(cartSeller) ?: emptyList()
-
     }
 
     fun isItmCartPresent():Boolean{
@@ -380,7 +404,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
         if (timeSlot.serviceProviders.size == 1) {
             deliveryServiceProviderPicked = Pair(timeSlot.serviceProviders[0], method.serviceProvidersMetaData?.firstOrNull { it.idServiceProvider == timeSlot.serviceProviders[0].id })
             fees = method.getFees(timeSlot, timeSlot.serviceProviders[0])
-        } else fees = method.getFees(timeSlot)
+        } else fees= method.getFees(timeSlot)
         form.pickedSlot = TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) })
     }
 
@@ -578,7 +602,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
     fun reinitValues() {
         sortedDeliveryMethodList = checkoutMethods?.toSortedList()
         productCount = shoppingCartSummary.itemCount
-        cartAmount = shoppingCartSummary.price
+        computeTotalPayable()
     }
 
     fun saveStartTime() {

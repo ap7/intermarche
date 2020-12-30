@@ -4,7 +4,7 @@
     <data>
 
         <variable name="model"
-            type="com.intermarche.moninter.ui.checkout.DeliverServiceProviderFooterViewModel" />
+            type="com.intermarche.moninter.ui.checkout.delivery.DeliverServiceProviderFooterViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"

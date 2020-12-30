@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.delivery
 
 import android.content.Context
 import android.os.Build
@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.checkout.delivery.ClosedRayonAlertDialogViewModel
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test

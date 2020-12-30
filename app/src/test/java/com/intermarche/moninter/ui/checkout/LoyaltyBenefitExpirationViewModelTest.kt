@@ -11,7 +11,9 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialogViewModel.OnDialogClickListener
+import com.intermarche.moninter.ui.checkout.delivery.BaseDeliveryAlertDialogViewModel.OnDialogClickListener
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryAlertDialogViewModelFactory
+import com.intermarche.moninter.ui.checkout.delivery.LoyaltyBenefitExpirationViewModel
 import com.intermarche.moninter.ui.product.Data
 import org.junit.Before
 import org.junit.Test

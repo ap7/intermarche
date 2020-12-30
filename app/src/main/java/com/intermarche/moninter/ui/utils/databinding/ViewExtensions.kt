@@ -23,6 +23,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.deepEnable
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.show
 import timber.log.Timber
 
 
@@ -37,11 +39,21 @@ import timber.log.Timber
  */
 @BindingAdapter("visible", "whenNotVisible", requireAll = false)
 fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?) {
-
-    view.visibility = if (visible==true) View.VISIBLE else when (whenNotVisible?.toLowerCase()) {
+    view.visibility = if (visible == true) View.VISIBLE else when (whenNotVisible?.toLowerCase()) {
         "gone", null -> View.GONE
         "invisible" -> View.INVISIBLE
         else -> throw IllegalStateException("Unknown visibility $whenNotVisible")
+    }
+}
+
+@BindingAdapter("animatedVisible")
+fun setAnimatedVisible(view: View, visible: Boolean?) {
+    if (visible != null && visible != (view.visibility == View.VISIBLE)) {
+        if (visible) {
+            view.show(true)
+        } else {
+            view.go(true)
+        }
     }
 }
 

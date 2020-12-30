@@ -427,4 +427,3 @@ fun isTakeAllPlace(productCellLayout: ProductCellLayout, takeAllPlace: Boolean?)
         }
     }
 }
-

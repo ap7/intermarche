@@ -1,15 +1,20 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.delivery
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PARTNER_CHOICE
 import com.intermarche.moninter.databinding.ActivityDeliverySevicesProvidersActivtiyBinding
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
+import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
+import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -24,27 +29,23 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
     }
 
     @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var viewModelFactory: DeliveryServicesProvidersViewModelFactory
 
     private lateinit var deliveryServicesProvidersViewModel: DeliveryServicesProvidersViewModel
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
     }
 
-    private val biniding by bind<ActivityDeliverySevicesProvidersActivtiyBinding>(R.id.service_provider_root_view)
+    private val binding by bind<ActivityDeliverySevicesProvidersActivtiyBinding>(R.id.service_provider_root_view)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        deliveryServicesProvidersViewModel = ViewModelProviders.of(this).get(DeliveryServicesProvidersViewModel::class.java)
-        biniding.model = deliveryServicesProvidersViewModel
-        deliveryServicesProvidersViewModel.setItems(deliveryServiceProviderMetaDataList = viewModel.getDeliveryServicesProvidersMetaDatas(), serviceProviderList = viewModel.getDeliveryServiceProvidersOfSlotPicked(), locationFee = viewModel.getLocationFeeAmount(), volumeFee = viewModel.getVolumeFeeAmount(), shippingExtraCostViewModel = viewModel.getShippingExtraCostViewModel())
-        deliveryServicesProvidersViewModel.onDeliveryServiceProviderPicked.observe(this, Observer<String> { chosenPartnerId ->
-            viewModel.setDeliveryServiceProviderPicked(chosenPartnerId)
-            tagManager.tagEvent(this, appellant = getString(R.string.interaction_choose_partner_click), eventLabel = viewModel.getDeliveryServicesProvidersMetaDatas().firstOrNull { it.idServiceProvider == chosenPartnerId }?.label)
-            goTo(CheckoutRecapActivity.createIntent(this, false), DeliveryMethodsActivity.INSTRUCTIONS_REQUEST_CODE)
-        })
-    }
 
-    override fun onSupportNavigateUp(): Boolean {
-        return finish().let { true }
+        deliveryServicesProvidersViewModel = getViewModel { viewModelFactory.supply() }
+        binding.model = deliveryServicesProvidersViewModel
+        binding.lifecycleOwner = this
+
+        deliveryServicesProvidersViewModel.nextActivityToDisplay.observe(this,
+                Observer { goToNextActivity(it) })
     }
 
     override fun onResume() {
@@ -61,4 +62,22 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
         }
     }
 
+    override fun onSupportNavigateUp(): Boolean {
+        setResult(LEAVE_FLOW_RESULT_CODE)
+        return finish().let { true }
+    }
+
+    private fun goToNextActivity(type: DeliveryServicesProvidersViewModel.NextActivityType) {
+        tagManager.tagEvent(this,
+                appellant = getString(R.string.interaction_choose_partner_click),
+                eventLabel = deliveryServicesProvidersViewModel.chosenPartnerLabel)
+
+        val intent = when(type) {
+            DeliveryServicesProvidersViewModel.NextActivityType.MKP_PACKAGES_SELLER ->
+                PackagesSellerActivity.createIntent(this)
+            DeliveryServicesProvidersViewModel.NextActivityType.CHECKOUT_RECAP_ACTIVITY ->
+                CheckoutRecapActivity.createIntent(this)
+        }
+        goTo(intent, DeliveryMethodsActivity.INSTRUCTIONS_REQUEST_CODE)
+    }
 }

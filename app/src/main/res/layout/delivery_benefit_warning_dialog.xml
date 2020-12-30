@@ -8,7 +8,7 @@
 
         <variable
             name="viewModel"
-            type="com.intermarche.moninter.ui.checkout.BaseDeliveryAlertDialogViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.delivery.BaseDeliveryAlertDialogViewModel"/>
     </data>
 
     <LinearLayout

@@ -8,7 +8,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity.OnValidationListener
-import com.intermarche.moninter.ui.checkout.DeliveryPartnerDescriptionDialogFragment.Companion.TAG_DELIVERY_PARTNER_DESC_DIALOG
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment.Companion.TAG_DELIVERY_PARTNER_DESC_DIALOG
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.go

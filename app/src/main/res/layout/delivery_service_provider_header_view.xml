@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout>
     <data>
-        <variable name="model" type="com.intermarche.moninter.ui.checkout.DeliveryServiceProviderHeaderViewModel"/>
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.delivery.DeliveryServiceProviderHeaderViewModel"/>
     </data>
     <TextView xmlns:android="http://schemas.android.com/apk/res/android"
         android:fontFamily="@font/intermarche"

@@ -1,28 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<layout>
+<layout
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
+		<import type="android.view.View"/>
         <variable name="model"
-            type="com.intermarche.moninter.ui.checkout.DeliveryServicesProvidersViewModel" />
+            type="com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModel" />
     </data>
 
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
+    <LinearLayout
         android:id="@+id/service_provider_root_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        tools:context="com.intermarche.moninter.ui.checkout.DeliveryServicesProvidersActivity">
+        tools:context="com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersActivity">
 
         <include android:id="@+id/toolbar" layout="@layout/toolbar" />
 
+		<include
+			android:id="@+id/cart_header"
+			layout="@layout/cart_header"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:layout_scrollFlags="scroll"
+			app:viewModel="@{model.cartHeaderViewModel}"
+			android:visibility="@{model.cartHeaderVisible ? View.VISIBLE : View.GONE}"
+			/>
+
         <androidx.recyclerview.widget.RecyclerView autobind="@{model.items}"
-            horizontalSpaceDp="@{16}"
-            verticalSapceDp="@{16}"
+			horizontalSpaceDp="@{16}"
+			verticalSapceDp="@{16}"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="0dp"
+			android:layout_weight="1"/>
+
+		<include
+			layout="@layout/cart_footer_view"
+			app:viewModel="@{model.cartFooterViewModel}"
+			android:id="@+id/cart_footer"
+			android:layout_width="match_parent"
+			android:layout_height="@dimen/value_56dp"
+			android:layout_gravity="bottom"
+			android:visibility="@{model.isCartFooterVisible ? View.VISIBLE : View.GONE}"
+			/>
     </LinearLayout>
 </layout>
 

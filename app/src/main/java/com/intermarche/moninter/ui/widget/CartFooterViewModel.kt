@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.widget
 import android.view.View
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Transformations
+
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.utils.PriceFormatter
@@ -27,7 +28,7 @@ class CartFooterViewModel(
     }
 
     fun onClickNext(view: View?) {
-        if (isLoading.value == false && isValid.value==true) {
+        if (isLoading.value == false && isValid.value == true) {
             clickAction?.invoke()
         }
     }

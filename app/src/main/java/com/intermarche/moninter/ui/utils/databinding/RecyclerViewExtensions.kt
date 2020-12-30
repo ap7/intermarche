@@ -45,7 +45,7 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
 }
 
 
-@BindingAdapter("autobind", "layoutManager","firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "verticalSapceDp", "horizontalSpaceDp","forceLayoutManager" ,requireAll = false)
+@BindingAdapter("autobind", "layoutManager","firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "forceLayoutManager" ,requireAll = false)
 fun autobind(recycler: RecyclerView,
              autobindedViewModels: List<AutobindedViewModel>?,
              layoutManager: LayoutManager?,
@@ -55,8 +55,6 @@ fun autobind(recycler: RecyclerView,
              lastPositionChangedEvent: InverseBindingListener?,
              lastPositionReachedEvent: InverseBindingListener?,
              adaptPagingUpdate: Boolean?,
-             verticalSapceDp: Int?,
-             horizontalSpaceDp: Int?,
              forceLayoutManager: Boolean?=false) {
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
@@ -77,11 +75,14 @@ fun autobind(recycler: RecyclerView,
             lastPositionChangedEvent = lastPositionChangedEvent,
             lastPositionReached = lastPositionReachedEvent
     )
-    if (verticalSapceDp!=null || horizontalSpaceDp!=null){
+}
+
+@BindingAdapter("verticalSapceDp", "horizontalSpaceDp", requireAll = false)
+fun setBasicItemDecoration(recycler: RecyclerView, verticalSapceDp: Int?, horizontalSpaceDp: Int?) {
+    if (verticalSapceDp != null || horizontalSpaceDp != null) {
         val marginVertical = recycler.context.convertDpToPixel(verticalSapceDp?:0)
         val marginHorizontal = recycler.context.convertDpToPixel(horizontalSpaceDp?:0)
         recycler.addItemDecoration(object : ItemDecoration() {
-
             override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: State) {
                 super.getItemOffsets(outRect, view, parent, state)
                 with(outRect) {
@@ -91,7 +92,6 @@ fun autobind(recycler: RecyclerView,
                     top = if (position==0) marginVertical else marginVertical/2
                     bottom = marginVertical
                 }
-
             }
         })
     }

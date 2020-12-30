@@ -154,9 +154,9 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
 
                 totalPriceView.apply {
                     wording = totalPrice
-                    totalPriceView.setTextColor(ContextCompat.getColor(context, android.R.color.black))
+                    setTextColor(ContextCompat.getColor(context, android.R.color.black))
                     if (benefit != null) {
-                        totalPriceView.setTextColor(ContextCompat.getColor(context, R.color.intermarche_red))
+                        setTextColor(ContextCompat.getColor(context, R.color.intermarche_red))
                     }
                 }
                 quantityView.apply {

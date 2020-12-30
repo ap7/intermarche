@@ -4,6 +4,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.getUnitsPerWeight
 import com.intermarche.moninter.domain.cart.CartType
@@ -151,7 +152,13 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                 benefitView.show()
 
 
-                totalPriceView.wording = totalPrice
+                totalPriceView.apply {
+                    wording = totalPrice
+                    totalPriceView.setTextColor(ContextCompat.getColor(context, android.R.color.black))
+                    if (benefit != null) {
+                        totalPriceView.setTextColor(ContextCompat.getColor(context, R.color.intermarche_red))
+                    }
+                }
                 quantityView.apply {
                     wording = quantity
                     setOnClickListener { callbacks.onQuantityClick(cartItem) }

@@ -157,7 +157,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                                visibilityMarketPlaceCartPlace.set(true)
                                                eCommerceServiceLabel.set(getAccessModeLabel(uiTwoShopping.eCommerceServices))
                                                eCommerceServiceImageRes.set(getECommerceServiceImageRes(uiTwoShopping.eCommerceServices))
-                                               priceCartInterMarche.set(decorateTotalCartPrice(uiTwoShopping.interMarcheTotalCart, locale))
+                                               priceCartInterMarche.set(decorateTotalCartPrice(uiTwoShopping.interMarcheTotalCart, locale, pricePorpotion = androidResources.getFloat(R.dimen.price_proportion)))
                                                numberProductIntermarche.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, uiTwoShopping.numberProductIntermarche, uiTwoShopping.numberProductIntermarche))
                                                if (uiTwoShopping.discountItm > 0) {
                                                    discountInterMarche.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountItm, locale, resources = androidResources))
@@ -165,7 +165,7 @@ class TwoShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                                                if (uiTwoShopping.discountMkp > 0) {
                                                    discountMkp.set(decorateDiscountTwoShoppingCart(uiTwoShopping.discountMkp, locale, resources = androidResources))
                                                }
-                                               priceCartMarketPlace.set(decorateTotalCartPrice(uiTwoShopping.mkpTotalCart, locale))
+                                               priceCartMarketPlace.set(decorateTotalCartPrice(uiTwoShopping.mkpTotalCart, locale, pricePorpotion = androidResources.getFloat(R.dimen.price_proportion)))
 
                                                numberProductMarketPlace.set(androidResources.getPluralString(R.plurals.product_list_header_results_nbr, uiTwoShopping.numberProductMkp, uiTwoShopping.numberProductMkp))
                                                shouldSendScreenTag.onNext(true)

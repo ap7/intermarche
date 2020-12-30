@@ -51,7 +51,7 @@ fun decoratePrice(price: Double, locale: Locale, currency: Currency = defaultCur
     return PriceFormatter.format(locale, currency, price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
         SpannableStringBuilder(it).apply {
-            setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            setSpan(RelativeSizeSpan(resources.getFloat(R.dimen.price_proportion)), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
             product?.benefit?.let { withColor(resources.getColor(R.color.intermarche_red)) }
         }
     }
@@ -61,7 +61,7 @@ fun decoratePriceMkp(price: Double, locale: Locale, currency: Currency = default
     return PriceFormatter.format(locale, currency, price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
         SpannableStringBuilder(it).apply {
-            setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            setSpan(RelativeSizeSpan(resources.getFloat(R.dimen.price_proportion)), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
             if (hasDiscount) { withColor(resources.getColor(R.color.intermarche_red)) }
         }
     }
@@ -79,12 +79,12 @@ fun decorateDiscountTwoShoppingCart(price: Double, locale: Locale, currency: Cur
     }
 }
 
-fun decorateTotalCartPrice(price: Double?, locale: Locale, currency: Currency = com.intermarche.moninter.core.currency): Spannable? {
+fun decorateTotalCartPrice(price: Double?, locale: Locale, currency: Currency = com.intermarche.moninter.core.currency, pricePorpotion: Float): Spannable? {
     return price?.let {
         PriceFormatter.format(locale, currency, it).let {
             val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
             SpannableStringBuilder(it).apply {
-                setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                setSpan(RelativeSizeSpan(pricePorpotion), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
             }
         }
     }

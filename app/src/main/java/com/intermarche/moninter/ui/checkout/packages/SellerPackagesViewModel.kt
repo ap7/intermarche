@@ -1,7 +1,10 @@
 package com.intermarche.moninter.ui.checkout.packages
 
 import androidx.databinding.ObservableArrayList
+import androidx.lifecycle.Lifecycle.Event.ON_RESUME
+import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
@@ -15,14 +18,14 @@ import com.intermarche.moninter.utils.DividerViewHolder
 import com.intermarche.moninter.utils.isNullOrEmpty
 import java.util.*
 
-class SellerPackagesViewModelFactory(private val seller: SynchronizedItems.CartSeller, private val packages: List<SynchronizedItems.Delivery.Package>, private val cartItems: Collection<ShoppingCart.Item>, val cartNumber: Int, val sellerTotal: Int) : ViewModelProvider.Factory {
+class SellerPackagesViewModelFactory(private val seller: SynchronizedItems.CartSeller, private val packages: List<Package>, private val cartItems: Collection<ShoppingCart.Item>, val cartNumber: Int, val sellerTotal: Int) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return SellerPackagesViewModel(seller, packages, cartItems, cartNumber, sellerTotal) as T
     }
 
 }
 
-class SellerPackagesViewModel(seller: SynchronizedItems.CartSeller, private val packages: List<SynchronizedItems.Delivery.Package>, private val cartItems: Collection<ShoppingCart.Item>, private val cartNumber: Int, private val sellerTotal: Int) : ViewModel() {
+class SellerPackagesViewModel(seller: SynchronizedItems.CartSeller, private val packages: List<Package>, private val cartItems: Collection<ShoppingCart.Item>, private val cartNumber: Int, private val sellerTotal: Int) : ViewModel(),LifecycleObserver {
     val packsPicked: MutableLiveData<List<Package>> = MutableLiveData()
     val onAllPackedPicked: MutableLiveData<Boolean> = MutableLiveData(false)
 
@@ -71,6 +74,19 @@ class SellerPackagesViewModel(seller: SynchronizedItems.CartSeller, private val 
                 autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.white))
             }
         }
+    }
+    @OnLifecycleEvent(ON_RESUME)
+    fun updatePickedPackages(){
+        autoBindedViewModels.filterIsInstance(ShippingPackageChoosePackageItemViewModel::class.java)
+                .filter { it.checked.get() }
+                .forEach {
+                    packageChosenMap[it.packId]= packages[it.packId].copy(pickedShippingType= it.shippingType)
+                    packageChosenMap.values.toList().let { chosenPacks ->
+                        packsPicked.value = chosenPacks
+                        onAllPackedPicked.postValue(chosenPacks.size == allItemsPackagesCount)
+                    }
+                }
+
     }
 
 }

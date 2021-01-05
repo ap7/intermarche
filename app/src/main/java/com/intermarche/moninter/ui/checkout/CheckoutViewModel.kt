@@ -196,6 +196,11 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
         computeTotalPayable()
     }
 
+    fun dropCartSellerPickedPackages(){
+        form.pickedPackages.clear()
+        computeTotalPayable()
+    }
+
     fun getCartSellerPickedPackages(cartSeller: CartSeller):List<Delivery.Package>{
        return form.pickedPackages.get(cartSeller) ?: emptyList()
     }

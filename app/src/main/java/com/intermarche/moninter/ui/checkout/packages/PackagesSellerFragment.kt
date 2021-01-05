@@ -57,6 +57,7 @@ class PackagesSellerFragment : CheckoutFlowFragment() {
                 val sellerPackagesViewModel by viewModels<SellerPackagesViewModel> {
                     viewModelFactory
                 }
+                lifecycle.addObserver(sellerPackagesViewModel)
 
                 activity?.let { fragmentActivity ->
                     sellerPackagesViewModel.packsPicked.observe(fragmentActivity, Observer { pickedPackges ->

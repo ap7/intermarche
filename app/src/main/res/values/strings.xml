@@ -1945,7 +1945,7 @@
     <!-- MKP packges-->
     <string name="seller_package_header">Colis %s</string>
     <string name="seller_package_quantity"><![CDATA[<b>Quantité :</b> %s]]></string>
-    <string name="lead_time_to_delivery_packages"><![CDATA[A partir de <b>%s</b>]]></string>
+    <string name="lead_time_to_delivery_packages"><![CDATA[A partir du : <b>%s</b>]]></string>
     <string name="package_seller_free">OFFERT</string>
     <string name="delivery_title_activity">Retrait et créneaux</string>
 </resources>

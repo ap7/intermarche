@@ -424,7 +424,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             if (itmDeliveries!=null && viewModel.shoppingCart.countUniqueItm>0){
                 DeliveryMethodsActivity.createIntent(this)
             }else{
-                if (mkpDeliveries!=null && viewModel.shoppingCart.countUniqueMkp>0){
+                if (mkpDeliveries!=null && viewModel.shoppingCart.countUniqueMkp>0 && !mkpDeliveries.values.all { it.isEmpty() }){
                     PackagesSellerActivity.createIntent(this)
                 } else{
                     null

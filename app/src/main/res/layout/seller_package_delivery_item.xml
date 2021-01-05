@@ -17,7 +17,7 @@
         <RadioButton android:id="@+id/radio"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:checked="@{model.checked}"
+            android:checked="@={model.checked}"
             android:fontFamily="@font/opensans_bold"
             android:onClick="@{()->model.onClick()}"
             android:text="@{model.name}"

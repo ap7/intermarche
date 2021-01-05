@@ -73,6 +73,7 @@ class PackagesSellerMainViewModel(private val cartSellers: Set<CartSeller>, priv
         nextRedirection.value = if (currentIndex < cartSellers.size) {
             NextSellerRedirection(seller = cartSellers.elementAt(currentIndex), isFirst = false)
         } else {
+            currentIndex--
             ContinueCheckout
         }
 
@@ -81,6 +82,7 @@ class PackagesSellerMainViewModel(private val cartSellers: Set<CartSeller>, priv
     fun onBack() {
           currentIndex--
         if (currentIndex < 0) {
+            checkoutViewModel.dropCartSellerPickedPackages()
             nextRedirection.value = Finish
         } else {
             val sellerPackage = checkoutViewModel.getCartSellerPickedPackages(cartSellers.elementAt(currentIndex))

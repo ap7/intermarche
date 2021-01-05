@@ -111,7 +111,6 @@ import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
-import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -170,6 +169,7 @@ import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
+import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.domain.versionstatus.VersionStatusRepo
 import com.intermarche.moninter.domain.wording.WordingCache
@@ -208,7 +208,7 @@ class DataModule {
                                          gson = gson,
                                          authStateManager = authStateManager,
                                          cartSyncer = cartSyncer,
-                                         userCacheService =userCacheService)
+                                         userCacheService = userCacheService)
     }
 
     @Provides
@@ -303,7 +303,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideDeliveriesTimeSlotsRepository(checkoutTunnelApi: CheckoutTunnelApi, shoppingCartRepository: ShoppingCartRepository, onlinePreferences: OnlinePreferences, gson: Gson ): DeliveriesRepository {
+    fun provideDeliveriesTimeSlotsRepository(checkoutTunnelApi: CheckoutTunnelApi, shoppingCartRepository: ShoppingCartRepository, onlinePreferences: OnlinePreferences, gson: Gson): DeliveriesRepository {
         return DeliveriesRepositoryImpl(checkoutTunnelApi, shoppingCartRepository, onlinePreferences, gson)
     }
 
@@ -706,7 +706,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideHomeRowRemote(remoteConfigApi: RemoteConfigContract, onlinePreferences: OnlinePreferences): RemoteHomeRowRepo = RemoteHomeRowRepoImpl(remoteConfigApi,onlinePreferences)
+    fun provideHomeRowRemote(remoteConfigApi: RemoteConfigContract, onlinePreferences: OnlinePreferences): RemoteHomeRowRepo = RemoteHomeRowRepoImpl(remoteConfigApi, onlinePreferences)
 
     @Provides
     @Singleton

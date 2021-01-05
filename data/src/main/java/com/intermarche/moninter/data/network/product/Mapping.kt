@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product
 
+import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson.ItemJson.ItemInfoJson
 import com.intermarche.moninter.data.network.product.details.toDomain
 import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.AdditiveDetailLevel
@@ -25,6 +26,7 @@ import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -39,6 +41,9 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
         Timber.w(e)
         null
     } ?: emptyList()
+
+    val benefitsJson = buildGson().toJson(ItemInfoJson(this.benefits ?: emptyList()))
+
     val initialPrice = marketPlace?.offers?.firstOrNull {
         marketPlace.offerId == it.offerId
     }?.prixBarre ?: strikethroughPrice.nullIfZero() ?: price
@@ -68,6 +73,7 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
                    imageUrl = imageUrls?.firstOrNull() ?: image,
                    imageUrls = imageUrls,
                    benefits = benefits,
+                   benefitsJson = benefitsJson,
                    productOrigin = productOrigin,
                    privateData = privateData,
                    universeId = universeId,

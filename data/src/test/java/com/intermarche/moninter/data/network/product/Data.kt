@@ -231,6 +231,7 @@ class Data {
                                 privateData = "private data",
                                 isCumbersome = false,
                                 benefits = listOf(amountImmediateReduction),
+                                benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"DEVISE\",\"remise\":1.0,\"dateFin\":\"2018-12-03T10:15:30+01:00\",\"maxDeclenchement\":3}]}",
                                 universeId = 12,
                                 pictograms = listOf(qualityPictogram, pictogram),
                                 shelveId = 15,

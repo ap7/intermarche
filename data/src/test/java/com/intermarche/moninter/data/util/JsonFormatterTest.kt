@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.util
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.junit.Test
 import org.threeten.bp.*

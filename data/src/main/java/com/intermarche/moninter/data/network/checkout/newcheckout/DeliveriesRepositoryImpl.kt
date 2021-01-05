@@ -1,17 +1,6 @@
 package com.intermarche.moninter.data.network.checkout.newcheckout
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.cart.BenefitCategoryEntity
-import com.intermarche.moninter.data.cart.BenefitCategoryEntity.BUNDLE_DISCOUNT
-import com.intermarche.moninter.data.cart.BenefitCategoryEntity.GOOD_DEAL
-import com.intermarche.moninter.data.cart.BenefitCategoryEntity.IMMEDIATE_REDUCTION
-import com.intermarche.moninter.data.cart.BenefitCategoryEntity.LOYALTY_CARD_BENEFIT
-import com.intermarche.moninter.data.cart.BenefitCategoryEntity.PROSPECTUS_BENEFIT
-import com.intermarche.moninter.data.cart.BenefitEntity
-import com.intermarche.moninter.data.cart.BenefitTypeEntity
-import com.intermarche.moninter.data.cart.BenefitTypeEntity.AMOUNT
-import com.intermarche.moninter.data.cart.BenefitTypeEntity.PERCENTAGE
-import com.intermarche.moninter.data.cart.BenefitTypeEntity.UNIT
 import com.intermarche.moninter.data.cart.ProductEntity
 import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.ShoppingCartNotSynced
@@ -20,15 +9,6 @@ import com.intermarche.moninter.data.network.cart.newcart.toSynchronizedItems
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson.ItemJson
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson.ItemJson.ItemInfoJson
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_BUNDLE
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_GOOD_DEAL
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_IMMEDIATE_REDUCTION
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_LOYALTY
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_PROSPECTUS
-import com.intermarche.moninter.data.network.product.BENEFIT_TYPE_AMOUNT
-import com.intermarche.moninter.data.network.product.BENEFIT_TYPE_PERCENTAGE
-import com.intermarche.moninter.data.network.product.BENEFIT_TYPE_UNIT
-import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
@@ -39,6 +19,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.round
+import com.intermarche.moninter.domain.utils.buildGson
 import io.reactivex.Single
 
 class DeliveriesRepositoryImpl(private val checkoutTunnelApi: CheckoutTunnelApi,
@@ -97,30 +78,15 @@ class DeliveriesRepositoryImpl(private val checkoutTunnelApi: CheckoutTunnelApi,
             itemId = itemId,
             itemParentId = itemParentId,
             quantity = quantity,
-            itemInfo = ItemInfoJson(gson.fromJson(productJson, ProductEntity::class.java).benefits.map { it.toBenefitJson() }))
+            itemInfo = toItemInfoJson(gson.fromJson(productJson, ProductEntity::class.java).benefitsJson))
 
-    private fun BenefitEntity.toBenefitJson() = BenefitJson(category = category.toCategoryJson(),
-                                                            type = type.toTypeJson(),
-                                                            value = value,
-                                                            discount = amount,
-                                                            endDate = expirationDate?.toOffsetDateTime().toString(),
-                                                            bundleSize = bundleSize,
-                                                            maxAllowedCount = maxAllowedProductCount,
-                                                            startDate = startDate?.toOffsetDateTime().toString(),
-                                                            notOutOfDate = notOutOfDate
-    )
-
-    private fun BenefitTypeEntity.toTypeJson() = when (this) {
-        AMOUNT -> BENEFIT_TYPE_AMOUNT
-        PERCENTAGE -> BENEFIT_TYPE_PERCENTAGE
-        UNIT -> BENEFIT_TYPE_UNIT
-    }
-
-    private fun BenefitCategoryEntity.toCategoryJson() = when (this) {
-        PROSPECTUS_BENEFIT -> BENEFIT_CATEGORY_PROSPECTUS
-        LOYALTY_CARD_BENEFIT -> BENEFIT_CATEGORY_LOYALTY
-        IMMEDIATE_REDUCTION -> BENEFIT_CATEGORY_IMMEDIATE_REDUCTION
-        BUNDLE_DISCOUNT -> BENEFIT_CATEGORY_BUNDLE
-        GOOD_DEAL -> BENEFIT_CATEGORY_GOOD_DEAL
+    private fun toItemInfoJson(benefitsJson: String?): ItemInfoJson {
+        return benefitsJson?.let {
+            try {
+                buildGson().fromJson(it, ItemInfoJson::class.java)
+            } catch (e: Exception) {
+                ItemInfoJson(emptyList())
+            }
+        } ?: ItemInfoJson(emptyList())
     }
 }

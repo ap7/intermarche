@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.network.account.newsletter
 
 import android.content.Context
-import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.domain.account.NewsletterOption
 import com.intermarche.moninter.domain.account.NewsletterOptions
+import com.intermarche.moninter.domain.utils.buildGson
 
 class LocalNewsletterOptionsStorage(context: Context) {
 

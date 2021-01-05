@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.data.BuildConfig
-import com.intermarche.moninter.data.util.buildGson
+import com.intermarche.moninter.domain.utils.buildGson
 import okhttp3.OkHttpClient
 import okhttp3.OkHttpClient.Builder
 import okhttp3.logging.HttpLoggingInterceptor

@@ -143,6 +143,7 @@ class Data {
                               imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png",
                               privateData = "{\"nfProductId\":102778}",
                               benefits = listOf(ImmediateReduction(BenefitType.AMOUNT, null, 1.1, 3, expirationDate, startDate = startDate)),
+                              benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"DEVISE\",\"remise\":1.1,\"dateFin\":\"1577919599\",\"maxDeclenchement\":3,\"dateDebut\":\"1451602800\"}]}",
                               isCumbersome = false,
                               shelveId = 15,
                               familyId = 18,

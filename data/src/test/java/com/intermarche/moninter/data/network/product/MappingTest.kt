@@ -3,11 +3,11 @@ package com.intermarche.moninter.data.network.product
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.data.util.buildGson
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
@@ -123,7 +123,8 @@ class MappingTest {
                                           strikethroughPrice = 20.0,
                                           benefits = listOf(data.json.unkownTypeBenefit))
         val expected = data.domain.puProduct.copy(initialPrice = 20.0,
-                                                  benefits = emptyList())
+                                                  benefits = emptyList(),
+                                                  benefitsJson = "{\"avantages\":[{\"categorie\":\"RI\",\"type\":\"unknown\",\"valeur\":2.5,\"remise\":1.0,\"dateFin\":\"2018-12-03T10:15:30+01:00\",\"maxDeclenchement\":3}]}")
         // When
         val product = json.toProduct()
         // Then
@@ -137,7 +138,8 @@ class MappingTest {
                                           strikethroughPrice = 0.0,
                                           benefits = emptyList())
         val expected = data.domain.puProduct.copy(initialPrice = 10.0,
-                                                  benefits = emptyList())
+                                                  benefits = emptyList(),
+                                                  benefitsJson = "{\"avantages\":[]}")
         // When
         val product = json.toProduct()
         // Then

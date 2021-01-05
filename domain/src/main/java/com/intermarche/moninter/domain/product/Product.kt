@@ -33,6 +33,7 @@ data class Product(
         val imageUrls: List<String>? = emptyList(),
         var privateData: String?,
         val benefits: List<Benefit> = emptyList(),
+        val benefitsJson: String? = null,
         val isCumbersome: Boolean = false,
         val shelveId: Int?,
         val familyId: Int?,

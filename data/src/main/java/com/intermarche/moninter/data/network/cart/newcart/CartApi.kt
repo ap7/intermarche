@@ -13,7 +13,7 @@ interface CartApi {
     fun synchronizeCart(@Path("storeId") storeId: String, @Query("actions") actions: List<String>, @Body synchronizeCartRequestJson: SynchronizeCartRequestJson,
                         @Query("customerId") rcId: String?): Single<SynchronizeCartResponseJson.ShoppingCartJsonV2>
 
-    @DELETE("panier/v1/customer/{customerId}/carts")
+    @DELETE("panier/v1/customers/{customerId}/carts")
     fun clearSellerCart(@Path("customerId") accountId: String,
                           @Query("sellerId") sellerId: String): Completable
 }

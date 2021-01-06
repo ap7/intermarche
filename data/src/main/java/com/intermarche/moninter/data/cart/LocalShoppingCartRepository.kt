@@ -866,7 +866,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         compositeDisposable += cartApi.clearSellerCart(accountId = accountId, sellerId = sellerId)
                 .doOnError {
                     dao.removeSellerEvents(sellerId)
-                    dao.insert(clearEvent(System.currentTimeMillis(), sellerId))
+                    dao.insertEvent(clearEvent(System.currentTimeMillis(), sellerId))
                 }
                 .subscribeOn(ItmSchedulers.computation())
                 .doFinally {

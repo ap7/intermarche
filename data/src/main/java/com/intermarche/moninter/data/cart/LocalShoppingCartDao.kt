@@ -83,9 +83,13 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
             sharedPref.edit().putString(CART_ID, value).apply()
         }
 
-    fun insert(event: DaoCartEvent) = Completable.create { emitter ->
-        wrappedDao.insertAll(event)
+    fun insert(event: DaoCartEvent): Completable = Completable.create { emitter ->
+        insertEvent(event)
         emitter.onComplete()
+    }
+
+    fun insertEvent(event: DaoCartEvent) {
+        wrappedDao.insertAll(event)
     }
 
     fun getAllEvents(): Single<List<DaoCartEvent>> = Single.create { emitter ->

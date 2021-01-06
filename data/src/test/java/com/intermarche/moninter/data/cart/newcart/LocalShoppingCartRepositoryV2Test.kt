@@ -442,7 +442,7 @@ class LocalShoppingCartRepositoryV2Test {
 
         // Then
         assertThat(repository.getAll(ITM)).isEmpty()
-        verify(dao).insert(argThat { it.type == CLEAR })
+        verify(dao).insertEvent(argThat { it.type == CLEAR })
         verify(dao).removeSellerEvents(ITM_SELLER_ID)
         test.assertValueCount(1)
     }

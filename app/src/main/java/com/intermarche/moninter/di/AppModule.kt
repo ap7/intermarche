@@ -59,6 +59,7 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -73,7 +74,6 @@ import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInterac
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
-import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
@@ -931,8 +931,8 @@ class AppModule(private val application: Application) {
     fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): InnitExplanationViewModelFactory = InnitExplanationViewModelFactory(scoreLevelsRepository)
 
     @Provides
-    fun providePaymentValidationViewModelFactory(paymentRepository: PaymentRepository): PaymentValidationViewModelFactory {
-        return PaymentValidationViewModelFactory(paymentRepository)
+    fun providePaymentValidationViewModelFactory(getOrderValidationUseCase: GetOrderValidationUseCase): PaymentValidationViewModelFactory {
+        return PaymentValidationViewModelFactory(getOrderValidationUseCase)
     }
 
     @Provides

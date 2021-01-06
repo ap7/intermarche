@@ -27,7 +27,9 @@ import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -40,6 +42,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
+import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -300,4 +303,10 @@ class DomainModule {
     @Singleton
     fun provideGetDeliveriesUseCase(deliveryMethodsRepository: DeliveryMethodsRepository,
                                     deliveriesRepository: DeliveriesRepository): GetDeliveriesUseCase = GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository)
+
+    @Provides
+    @Singleton
+    fun provideGetOrderValidationUseCase(paymentRepository: PaymentRepository,
+                                         orderValidationRepository: OrderValidationRepository,
+                                         onlinePreferences: OnlinePreferences): GetOrderValidationUseCase = GetOrderValidationUseCase(paymentRepository, orderValidationRepository, onlinePreferences)
 }

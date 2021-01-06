@@ -65,6 +65,7 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.newcheckout.DeliveriesRepositoryImpl
+import com.intermarche.moninter.data.network.checkout.newcheckout.OrderValidationRepositoryImpl
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
@@ -127,6 +128,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -305,6 +307,12 @@ class DataModule {
     @Singleton
     fun provideDeliveriesTimeSlotsRepository(checkoutTunnelApi: CheckoutTunnelApi, shoppingCartRepository: ShoppingCartRepository, onlinePreferences: OnlinePreferences, gson: Gson): DeliveriesRepository {
         return DeliveriesRepositoryImpl(checkoutTunnelApi, shoppingCartRepository, onlinePreferences, gson)
+    }
+
+    @Provides
+    @Singleton
+    fun provideOrderValidationRepository(checkoutTunnelApi: CheckoutTunnelApi): OrderValidationRepository {
+        return OrderValidationRepositoryImpl(checkoutTunnelApi)
     }
 
     @Provides

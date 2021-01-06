@@ -3,12 +3,12 @@ package com.intermarche.moninter.system
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.data.network.UnavailableServiceException
-import com.intermarche.moninter.domain.payment.PaymentRepository
+import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 
-class PaymentValidationViewModel(private val paymentRepository: PaymentRepository) : ViewModel() {
+class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrderValidationUseCase) : ViewModel() {
 
     companion object {
         const val ERROR_ACTION_DROP = "error-action-drop"
@@ -21,7 +21,7 @@ class PaymentValidationViewModel(private val paymentRepository: PaymentRepositor
     val resultObserver: MutableLiveData<String> = MutableLiveData()
 
     fun validatePayment(token: String) {
-        disposable += paymentRepository.getCommandValidation(token)
+        disposable += getOrderValidationUseCase.validateOrder(token)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ paymentResponse ->
@@ -41,8 +41,8 @@ class PaymentValidationViewModel(private val paymentRepository: PaymentRepositor
     }
 }
 
-class PaymentValidationViewModelFactory(private val paymentRepository: PaymentRepository) {
+class PaymentValidationViewModelFactory(private val getOrderValidationUseCase: GetOrderValidationUseCase) {
     fun supply(): PaymentValidationViewModel {
-        return PaymentValidationViewModel(paymentRepository)
+        return PaymentValidationViewModel(getOrderValidationUseCase)
     }
 }

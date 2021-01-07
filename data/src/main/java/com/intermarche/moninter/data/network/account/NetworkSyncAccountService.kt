@@ -6,6 +6,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.UserCacheService
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
@@ -21,7 +22,8 @@ class NetworkSyncAccountService(private val accountService: AccountService,
                                 private val onlinePreferences: OnlinePreferences,
                                 private val gson: Gson,
                                 private val authStateManager: AuthStateManager,
-                                private val userCacheService: UserCacheService) : SyncAccountService {
+                                private val userCacheService: UserCacheService,
+                                private val userSession: UserSession) : SyncAccountService {
 
     @VisibleForTesting
     fun reloadUponTokenChanges(): Observable<Unit> =
@@ -65,9 +67,7 @@ class NetworkSyncAccountService(private val accountService: AccountService,
                 }
                 .doOnError {
                     if (squashDataOnFailure) {
-                        onlinePreferences.removeAccount()
-                        onlinePreferences.removeAuthProfile()
-                        authStateManager.removeAuthState()
+                       userSession.signOut()
                     }
                 }
                 .toCompletable()

@@ -797,6 +797,17 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         goTo(AuthenticationActivity.createIntent(this, intent))
     }
 
+    fun displayUnsynchronizedCartDialog(onDismiss: (() -> Unit)): AlertDialog {
+        return showAlertDialog {
+            setTitle(R.string.checkout_conflict_dialog_tunel2_title)
+            setMessage(resources.getString(R.string.checkout_conflict_dialog_tunel2_msg))
+            setPositiveButton(R.string.checkout_conflict_dialog_tunel2_cta) { dialog, _ ->
+                dialog.dismiss()
+                onDismiss.invoke()
+            }
+        }
+    }
+
 }
 
 

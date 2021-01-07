@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.os.Bundle
 import androidx.databinding.ObservableBoolean
-import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import com.google.gson.Gson
 import com.intermarche.moninter.BR
@@ -43,7 +42,6 @@ import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.domain.checkout.PackageRequest
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -107,7 +105,7 @@ import java.util.Locale
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package as MkpDeliveryPackage
 
 class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
-                        val packages:Map<SynchronizedItems.CartSeller, List<MkpDeliveryPackage>>?,
+                        val packages: Map<SynchronizedItems.CartSeller, List<MkpDeliveryPackage>>?,
                         private val couponRepository: CouponRepository,
                         private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                         private val storeRepository: StoreRepository,
@@ -141,11 +139,12 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
 
     var cumbersomeProducts = shoppingCart.getItems(ITM).extractCumbersome()
 
-    val cartAmount: Double get() = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-        shoppingCart.getSnapShotCartTotalPrice()
-    } else {
-        shoppingCartSummary.price
-    }
+    val cartAmount: Double
+        get() = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            shoppingCart.getSnapShotCartTotalPrice()
+        } else {
+            shoppingCartSummary.price
+        }
 
     var cashbackAmount: Double = 0.0
 
@@ -162,6 +161,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
         }
 
     val totalPayableObservable = MutableLiveData<Double>()
+
     init {
         computeTotalPayable()
     }
@@ -186,27 +186,27 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
 
     val hasMkpDeliveries get() = !packages.isNullOrEmpty() && shoppingCart.countUniqueMkp > 0
 
-    fun setCartSellerPickedPackage(cartSeller: CartSeller,pickedPackageRequest: List<Delivery.Package>){
+    fun setCartSellerPickedPackage(cartSeller: CartSeller, pickedPackageRequest: List<Delivery.Package>) {
         form.pickedPackages.put(cartSeller, pickedPackageRequest)
         computeTotalPayable()
     }
 
-    fun clearCartSellerPickedPackage(cartSeller: CartSeller){
+    fun clearCartSellerPickedPackage(cartSeller: CartSeller) {
         form.pickedPackages.remove(cartSeller)
         computeTotalPayable()
     }
 
-    fun dropCartSellerPickedPackages(){
+    fun dropCartSellerPickedPackages() {
         form.pickedPackages.clear()
         computeTotalPayable()
     }
 
-    fun getCartSellerPickedPackages(cartSeller: CartSeller):List<Delivery.Package>{
-       return form.pickedPackages.get(cartSeller) ?: emptyList()
+    fun getCartSellerPickedPackages(cartSeller: CartSeller): List<Delivery.Package> {
+        return form.pickedPackages.get(cartSeller) ?: emptyList()
     }
 
-    fun isItmCartPresent():Boolean{
-        return if (FeatureFlippingConfig.isMarketplacev2Enabled())shoppingCart.isItmSellerPresent() else true
+    fun isItmCartPresent(): Boolean {
+        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.isItmSellerPresent() else true
     }
 
 
@@ -220,7 +220,10 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
             return ShoppingCartBenefitsViewModel(emptyList())
         }
     }
-    val totalDiscountCartBenefit :Double = if(FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble { it.totalDiscount?:0.0 }?:0.0 else uiCartBenefits?.totalDiscountSource?:0.0
+
+    val totalDiscountCartBenefit: Double = if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble {
+        it.totalDiscount ?: 0.0
+    } ?: 0.0 else uiCartBenefits?.totalDiscountSource ?: 0.0
 
     var benefitUiVisibility = ObservableBoolean(false)
 
@@ -309,7 +312,9 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
     private fun mapOrderError(throwable: Throwable): Throwable {
         return when (throwable) {
             is ShoppingCartConflictFoundException -> {
-                UnavailableProductException(throwable)
+                return throwable.synchronizedItems.conflict?.maxVolumeExceeded?.let {
+                    MaxVolumeExceededException(throwable, it.toString())
+                } ?: UnavailableProductException(throwable)
             }
 
             is BadRequestException -> {
@@ -409,7 +414,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
         if (timeSlot.serviceProviders.size == 1) {
             deliveryServiceProviderPicked = Pair(timeSlot.serviceProviders[0], method.serviceProvidersMetaData?.firstOrNull { it.idServiceProvider == timeSlot.serviceProviders[0].id })
             fees = method.getFees(timeSlot, timeSlot.serviceProviders[0])
-        } else fees= method.getFees(timeSlot)
+        } else fees = method.getFees(timeSlot)
         form.pickedSlot = TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) })
     }
 
@@ -531,7 +536,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
         var pickedDeliveryMethod: DeliveryMethod? = null
         var useCoupons: Boolean = false
         var needBag: Boolean? = null
-        val pickedPackages :MutableMap<CartSeller,List<Delivery.Package>> = mutableMapOf()
+        val pickedPackages: MutableMap<CartSeller, List<Delivery.Package>> = mutableMapOf()
     }
 
     private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String, idJackPotAccepted: List<Int>?, serviceProvider: ServiceProvider?) = OrderPlacement(
@@ -642,7 +647,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
     fun getDeliveryServicesProvidersMetaDatas(): List<ServiceProviderMetaData> {
         return checkoutMethods?.deliveryMethods?.let {
             it[SHIPPING]?.serviceProvidersMetaData ?: emptyList()
-        }?: emptyList()
+        } ?: emptyList()
     }
 
     fun getDeliveryServiceProvidersOfSlotPicked(): List<ServiceProvider> {
@@ -651,7 +656,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
 
     fun setDeliveryServiceProviderPicked(id: String?) {
         id?.let {
-            checkoutMethods?.deliveryMethods?.let {deliveryMethods ->
+            checkoutMethods?.deliveryMethods?.let { deliveryMethods ->
                 val serviceProvider = form.pickedSlot?.timeSlot?.serviceProviders?.firstOrNull { t -> t.id == id }
                 val serviceProviderMetaData = deliveryMethods[SHIPPING]?.serviceProvidersMetaData?.firstOrNull { t -> t.idServiceProvider == id }
                 if (serviceProvider != null && serviceProviderMetaData != null) {
@@ -667,7 +672,7 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
     }
 
     fun getShippingExtraCostViewModel(): ShippingExtraCostViewModel? {
-        val deliveryMethod =(checkoutMethods?.deliveryMethods)?.get(SHIPPING) ?: return null
+        val deliveryMethod = (checkoutMethods?.deliveryMethods)?.get(SHIPPING) ?: return null
         return ShippingExtraCostViewModel(deliveryMethod)
     }
 

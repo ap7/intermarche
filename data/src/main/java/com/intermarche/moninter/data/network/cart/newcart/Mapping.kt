@@ -28,8 +28,6 @@ import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.computePrice
-import java.time.temporal.TemporalAmount
-import java.util.*
 
 fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
@@ -38,7 +36,7 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
         totalDiscount = if (valorization?.discountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
         acceptsSubstitution = true,
         amount = amount,
-        conflict = metaData?.invalid?.toCheckoutConflicts(),
+        conflict = metaData?.toCheckoutConflicts(),
         animations = animations?.map { it.toShopAnimation() },
         collectors = valorization?.collectors?.map {
             it.toCollector()
@@ -55,13 +53,13 @@ private fun CartJson.toDomain(): Cart = Cart(
         lotProductsList = lotProductsList?.map { it.toDomain() } ?: emptyList(),
         animations = animations?.map { it.toShopAnimation() },
         valorization = valorization?.toDomain(),
-        items = products.map { it.toItem(seller.toDomain(cartType == PDV,amount)) },
+        items = products.map { it.toItem(seller.toDomain(cartType == PDV, amount)) },
         acceptsSubstitution = acceptsSubstitution,
         cartType = cartType,
         amount = amount,
         numberItems = numberItems,
-        seller = seller.toDomain(cartType == PDV,cartAmount = amount),
-        conflict = metaData?.invalid?.toCheckoutConflicts(),
+        seller = seller.toDomain(cartType == PDV, cartAmount = amount),
+        conflict = metaData?.toCheckoutConflicts(),
         delivery = delivery?.toDomain()
 )
 
@@ -98,7 +96,7 @@ private fun ShoppingCartJsonV2.ItemJson.toItem(seller: CartSeller): Item {
     }
 }
 
-private fun CartSellerJson.toDomain(isItm: Boolean,cartAmount:Double?=null) = if (isItm) CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME,amount = cartAmount) else CartSeller(id = id, name = name,amount = cartAmount)
+private fun CartSellerJson.toDomain(isItm: Boolean, cartAmount: Double? = null) = if (isItm) CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME, amount = cartAmount) else CartSeller(id = id, name = name, amount = cartAmount)
 
 private fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscount = if (discountStatus == VALORIZATION_STATUS_SUCCESS) totalDiscount else null,
                                                                      totalLoyaltyCardBenefit = if (loyaltyStatus == VALORIZATION_STATUS_SUCCESS) totalLoyaltyCardBenefit else null,
@@ -107,10 +105,12 @@ private fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscou
 private fun ShoppingCartJsonV2.ItemLotJson.toDomain(): LotProductItem = LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
 
 
-fun ShoppingCartJsonV2.CheckoutConflictsJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalidAdvantagesProducts.mapNotNull { it.itemId },
-                                                                                                          unavailableProducts = unavailableProducts.mapNotNull { it.itemId },
-                                                                                                          noStockProducts = noStockProducts.mapNotNull { it.itemId },
-                                                                                                          stockChanged = stockChanged.mapNotNull { it.itemId })
+fun ShoppingCartJsonV2.MetaDataJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalid?.invalidAdvantagesProducts?.mapNotNull { it.itemId } ?: emptyList(),
+                                                                                                 unavailableProducts = invalid?.unavailableProducts?.mapNotNull { it.itemId } ?: emptyList(),
+                                                                                                 noStockProducts = invalid?.noStockProducts?.mapNotNull { it.itemId } ?: emptyList(),
+                                                                                                 stockChanged = invalid?.stockChanged?.mapNotNull { it.itemId } ?: emptyList(),
+                                                                                                 unsynchronizedItems = unsynchronized?.unsynchronizedClientItems?.mapNotNull { it.itemId } ?: emptyList(),
+                                                                                                 maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume)
 
 private fun ShoppingCartJsonV2.CollectorJson.toCollector(): Collector {
     return Collector(collectorId = collectorId, collectorLibelle = libelleCollector, collectorNumber = vignetteNumber, collectorPictoUrl = vignettePicto)

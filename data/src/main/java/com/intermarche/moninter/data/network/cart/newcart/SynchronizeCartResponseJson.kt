@@ -67,17 +67,28 @@ class SynchronizeCartResponseJson {
                 @SerializedName("pictoCollector") val vignettePicto: String?)
 
         data class MetaDataJson(
-                @SerializedName("invalid") val invalid: CheckoutConflictsJson
+                @SerializedName("invalid") val invalid: CheckoutConflictsJson?,
+                @SerializedName("unsynchronized") val unsynchronized: CheckoutConflictsJson?
         )
 
         data class CheckoutConflictsJson(
                 @SerializedName("advantages") val invalidAdvantagesProducts: List<InvalidItem> = emptyList(),
                 @SerializedName("unavailables") val unavailableProducts: List<InvalidItem> = emptyList(),
                 @SerializedName("stocks") val noStockProducts: List<InvalidItem> = emptyList(),
-                @SerializedName("partialStocks") val stockChanged: List<InvalidItem> = emptyList())
+                @SerializedName("partialStocks") val stockChanged: List<InvalidItem> = emptyList(),
+                @SerializedName("clientItems") val unsynchronizedClientItems: List<InvalidItem> = emptyList(),
+                @SerializedName("volume") val volumeConflict: List<VolumeConflict> = emptyList())
+
+        data class VolumeConflict(
+                @SerializedName("deliveryTypeAuthorizedVolume") val deliveryTypeAuthorizedVolume: List<DeliveryTypeAuthorizedVolume> = emptyList()
+        )
+
+        data class DeliveryTypeAuthorizedVolume(
+                @SerializedName("authorizedVolume") val authorizedVolume: Int?
+        )
 
         data class InvalidItem(
-                @SerializedName("itemId") val itemId: String? ,
+                @SerializedName("itemId") val itemId: String?,
                 @SerializedName("catalog") val catalog: CartType?
         )
 

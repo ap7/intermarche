@@ -23,7 +23,6 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
 import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
 import com.intermarche.moninter.domain.loyalty.UnavailableProductException
@@ -31,6 +30,7 @@ import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -39,8 +39,8 @@ import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
@@ -89,7 +89,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private var dialog: AlertDialog? = null
 
     //To check that it's the same screen that made the payment request
-    private var isOnlinePaymentRequested : Boolean = false
+    private var isOnlinePaymentRequested: Boolean = false
 
     /* ******************* */
     /*      Lifecycle      */
@@ -130,7 +130,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 }
             }
 
-            if (it.action == PaymentValidationActivity.ACTION_PAYMENT_RETRY){
+            if (it.action == PaymentValidationActivity.ACTION_PAYMENT_RETRY) {
                 displaySnackbar(string.payment_validation_error_retry, Snackbar.LENGTH_LONG)
             }
         }
@@ -238,7 +238,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
         when (throwable) {
             is UnavailableProductException -> {
-                handleUnavailableProducts()
+                dialog = displayUnsynchronizedCartDialog {
+                    leaveFlow(LEAVE_FLOW_RESULT_CODE)
+                }
             }
 
             is UnavailableTimeSlotException -> {
@@ -294,17 +296,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
     }
 
-    private fun handleUnavailableProducts() {
-        dialog = showAlertDialog {
-            setTitle(R.string.checkout_conflict_dialog_tunel2_title)
-            setMessage(resources.getString(R.string.checkout_conflict_dialog_tunel2_msg))
-            setPositiveButton(R.string.checkout_conflict_dialog_tunel2_cta) { dialog, _ ->
-                dialog.dismiss()
-                leaveFlow(LEAVE_FLOW_RESULT_CODE)
-            }
-        }
-    }
-
     private fun handelLoyaltyExceedError() {
         dialog = showAlertDialog {
             setTitle(R.string.information)
@@ -318,7 +309,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
     }
 
-    private fun handleMaxVolumeExceededException(maxVolumeValue : String) {
+    private fun handleMaxVolumeExceededException(maxVolumeValue: String) {
         dialog = showAlertDialog {
             setTitle(R.string.information)
             setMessage(getString(R.string.payment_max_volume_dialog_error_msg, maxVolumeValue))
@@ -337,7 +328,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 .doFinally { footerView?.stopLoading() }
                 .subscribe(
                         {
-                            if (viewModel.orderPaymentRedirection!!.url.contains(PAYLINE_TOKEN_PARAMETER_NAME)){
+                            if (viewModel.orderPaymentRedirection!!.url.contains(PAYLINE_TOKEN_PARAMETER_NAME)) {
                                 isOnlinePaymentRequested = true
                                 startActivity(Intent(ACTION_VIEW).apply { data = Uri.parse(viewModel.orderPaymentRedirection!!.url) })
                             } else {
@@ -375,7 +366,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private fun isPaymentValid(): Boolean {
         val validationResult = viewModel.validatePaymentOption()
         val paymentCardResult = viewModel.validatePaymentCard()
-        if (!FeatureFlippingConfig.isPaylineEnabled()){
+        if (!FeatureFlippingConfig.isPaylineEnabled()) {
             viewManager.showCardSelectionError(!paymentCardResult.value)
         }
         return validationResult.value && (paymentCardResult.value || FeatureFlippingConfig.isPaylineEnabled())

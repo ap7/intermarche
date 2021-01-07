@@ -44,7 +44,7 @@ class SellerPackagesViewModelTest{
 
         Truth.assertThat(viewModel.autoBindedViewModels[0]).isEqualTo(CartHeaderViewModel(sellerId = "1",price = 1000.0,sellerName = "Boutique de test",cartNumber = 1,productCount = 2 ,clearCart = null,cartsCount = 2))
         Truth.assertThat(viewModel.autoBindedViewModels[1]).isEqualTo(SellerPackageHeader(1))
-         Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem && it.label=="test1" }).isEqualTo(1)
+        Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem && it.label=="test1" }).isEqualTo(1)
         Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem && it.label=="test2" }).isEqualTo(1)
         Truth.assertThat(viewModel.autoBindedViewModels.count { it is ShippingPackageChoosePackageItemViewModel }).isEqualTo(2)
 

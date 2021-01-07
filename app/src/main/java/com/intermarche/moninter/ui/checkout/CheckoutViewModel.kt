@@ -233,7 +233,8 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
 
     var shippingInstructions: String? = null
 
-    var shippingInstructionsSwitch: Boolean = true
+    var shippingInstructionsSwitch: Boolean = false
+    var prepareConfirmationSwitch: Boolean = true
 
     val useCashback: Boolean
         get() = cashbackAmount > 0

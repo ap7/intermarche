@@ -13,6 +13,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -46,7 +47,7 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
                 is NextSellerRedirection -> {
                     navigateToNextSeller(cartSeller = it.seller, isFirst = it.isFirst)
                 }
-                ContinueCheckout -> goTo(CheckoutRecapActivity.createIntent(this))
+                ContinueCheckout -> goTo(RecapDeliveryDetailsActivity.createIntent(this))
                 Finish -> finish()
             }
         })

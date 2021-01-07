@@ -12,6 +12,7 @@ import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRespons
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
+import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
@@ -78,9 +79,20 @@ private fun PackageItemJson.toDomain() = PackageItem(id = id,
                                                      amount = amount,
                                                      quantity = quantity)
 
-private fun ShippingTypeJson.toDomain() = ShippingType(id = id,
+private fun ShippingTypeJson.toDomain() = ShippingType(type = shippingTypeToEnum(id),
                                                        name = name,
                                                        price = price)
+
+private fun shippingTypeToEnum(id: String): ShippingTypeEnum? {
+    return when (id) {
+        ShippingTypeEnum.STD.name -> ShippingTypeEnum.STD
+        ShippingTypeEnum.ETG.name -> ShippingTypeEnum.ETG
+        ShippingTypeEnum.EXP.name -> ShippingTypeEnum.EXP
+        ShippingTypeEnum.PDOM.name -> ShippingTypeEnum.PDOM
+        ShippingTypeEnum.RETPDV.name -> ShippingTypeEnum.RETPDV
+        else -> null
+    }
+}
 
 private fun ShoppingCartJsonV2.ItemJson.toItem(seller: CartSeller): Item {
     return product.toProduct().let { domainProduct ->

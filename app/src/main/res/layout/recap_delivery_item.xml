@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.recap.RecapDeliveryItemItm" />
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/value_16dp">
+
+        <TextView android:id="@+id/delivery_recap_company"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/intermarche_bold"
+            android:text="@{model.getTitle(context)}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Livraison Intermarché" />
+
+        <ImageView android:id="@+id/recap_access_mode_icon"
+            drawableRes="@{model.deliveryIconResource}"
+            android:layout_width="@dimen/value_24dp"
+            android:layout_height="@dimen/value_24dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:contentDescription="@null"
+            android:tint="@color/intermarche_black"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/delivery_recap_company"
+            app:srcCompat="@drawable/ic_pickup"
+            tools:ignore="RtlSymmetry" />
+
+        <TextView android:id="@+id/delivery_recap_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:text="@{model.deliveryDate}"
+            app:layout_constraintStart_toEndOf="@id/recap_access_mode_icon"
+            app:layout_constraintTop_toTopOf="@id/recap_access_mode_icon"
+            tools:text="Mercredi 06 Novembre" />
+
+        <TextView android:id="@+id/delivery_recap_time"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="@{model.deliveryTime}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/delivery_recap_date"
+            app:layout_constraintTop_toTopOf="@id/recap_access_mode_icon"
+            tools:text="10:30 - 12:30" />
+
+        <TextView android:id="@+id/delivery_recap_price"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            visible="@{model.deliveryPrice != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:text="@{model.deliveryPrice}"
+            android:textColor="@color/red"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/delivery_recap_time"
+            tools:text="13,55€" />
+
+        <ImageView android:id="@+id/recap_delivery_company_icon"
+            imageUrl="@{model.partnerImageUrl}"
+            visible="@{model.partnerVisible &amp;&amp; model.partnerImageUrl != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_4dp"
+            app:layout_constraintStart_toStartOf="@id/delivery_recap_date"
+            app:layout_constraintTop_toBottomOf="@id/delivery_recap_date"
+            tools:src="@drawable/ic_logo_intermarche_signle_ligne" />
+
+        <TextView android:id="@+id/delivery_recap_message"
+            visible="@{model.partnerVisible}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:gravity="end"
+            android:text="@string/recap_delivery_partner_description"
+            app:layout_constraintStart_toStartOf="@id/delivery_recap_date"
+            app:layout_constraintTop_toBottomOf="@id/recap_delivery_company_icon" />
+
+
+        <Button android:id="@+id/partner_desc_button"
+            style="@style/AppTheme.Button.Borderless.NoPadding"
+            visible="@{model.partnerVisible}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/zero"
+            android:onClick="@{() -> model.onDeliveryPartnerClicked(context)}"
+            android:paddingTop="@dimen/value_4dp"
+            android:paddingBottom="@dimen/value_4dp"
+            android:text="@string/checkout_recap_slots_partner_desc_button_text"
+            android:textSize="@dimen/value_13sp"
+            app:layout_constraintStart_toStartOf="@id/delivery_recap_date"
+            app:layout_constraintTop_toBottomOf="@id/delivery_recap_message" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

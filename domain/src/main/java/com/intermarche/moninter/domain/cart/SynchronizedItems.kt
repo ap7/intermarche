@@ -90,7 +90,7 @@ sealed class SynchronizedItems {
     data class CartSeller(
             val id: String,
             val name: String?,
-            val amount:Double?=null
+            val amount: Double? = null
     ) : Parcelable
 
     enum class CartType {
@@ -105,11 +105,11 @@ sealed class SynchronizedItems {
         data class Package(
                 val leadTimeToShip: Int? = null,
                 val allowedShippingTypes: List<ShippingType>?,
-                val pickedShippingType : ShippingType?=null,
+                val pickedShippingType: ShippingType? = null,
                 val items: List<PackageItem>
         ) : Parcelable {
             @Parcelize
-            data class ShippingType(val id: String,
+            data class ShippingType(val type: ShippingTypeEnum?,
                                     val name: String?,
                                     val price: Double?
             ) : Parcelable
@@ -140,4 +140,21 @@ fun FilledSynchronizedItems.getMkpPackages(): Map<CartSeller, List<Package>> {
         }
     }
     return map
+}
+
+enum class ShippingTypeEnum(type: String) {
+    //Retrait magasin (RETPDV)
+    RETPDV("RETPDV"),
+
+    //Express
+    EXP("2"),
+
+    //Au pied du domicile
+    PDOM("3"),
+
+    //Dans chambre de votre choix
+    ETG("4"),
+
+    //Standard
+    STD("5");
 }

@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable name="model" type="com.intermarche.moninter.ui.recap.RecapAddressViewModel" />
+
+    </data>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/recap_address_activity"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <include android:id="@+id/toolbar"
+            layout="@layout/toolbar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ScrollView android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@id/recap_address_footer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+
+            <LinearLayout android:id="@+id/recap_address_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+
+                <TextView android:id="@+id/recap_address_sub_title"
+                    style="@style/AppTheme.TextAppearance.Title.H5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:height="@dimen/value_40dp"
+                    android:background="@color/off_white"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/value_16dp"
+                    android:paddingEnd="@dimen/value_16dp"
+                    android:text="@string/recap_address_sub_title" />
+
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout android:id="@+id/recap_billing_address_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:onClick="@{() -> model.onEditBillingAddress()}"
+                        android:orientation="vertical"
+                        android:padding="@dimen/value_16dp">
+
+                        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/recap_billing_address_title" />
+
+                        <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/value_8dp"
+                            android:drawableEnd="@drawable/ic_modify"
+                            android:minLines="3"
+                            android:text="@{model.billingAddressTitle + `\n` + model.billingAddressName +`\n` + model.billingAddressZipCode + ` ` + model.billingAddressCity}"
+                            tools:text="Geoffroy Pierre\n10 rue du cheval blanc\n75013 Paris" />
+
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/recap_delivery_address_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/value_16dp">
+
+
+                        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/recap_delivery_address_title" />
+
+                        <LinearLayout visible="@{model.shippingMode &amp;&amp; !model.addressError &amp;&amp; !model.addressEmpty}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="@{!model.isAddressLoading()}"
+                            android:onClick="@{() -> model.onEditShippingAddress()}"
+                            android:orientation="vertical">
+
+
+                            <ProgressBar style="?android:attr/progressBarStyleSmall"
+                                visible="@{model.isAddressLoading}"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/value_16dp" />
+
+                            <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                                visible="@{!model.isAddressLoading}"
+                                whenNotVisible="invisible"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/value_8dp"
+                                android:drawableEnd="@drawable/ic_modify"
+                                android:minLines="3"
+                                android:text="@{model.deliveryAddress.label  + `\n` + model.deliveryAddress.addressInfo.mainAddress + `\n` + model.deliveryAddress.addressInfo.zipCode + ` ` + model.deliveryAddress.addressInfo.cityName }"
+                                tools:text="Geoffroy Pierre\n10 rue du cheval blanc\n75013 Paris" />
+
+                        </LinearLayout>
+
+                        <LinearLayout visible="@{model.shippingMode &amp;&amp; model.addressEmpty}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/value_16dp"
+                            android:layout_marginBottom="@dimen/value_16dp"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/value_16dp"
+                            android:visibility="gone">
+
+                            <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/delivery_shipping_address_no_address_state" />
+
+                            <Button android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:onClick="@{() -> model.onEditShippingAddress()}"
+                                android:text="@string/delivery_shipping_address_add_address" />
+
+                        </LinearLayout>
+
+                        <LinearLayout visible="@{model.shippingMode &amp;&amp; model.addressError}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/value_16dp"
+                            android:layout_marginBottom="@dimen/value_16dp"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/value_16dp"
+                            android:visibility="gone">
+
+                            <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/error_unexpected" />
+
+                            <Button style="@style/AppTheme.Button.Borderless"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:onClick="@{() -> model.initAddresses()}"
+                                android:text="@string/retry" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+                <TextView android:id="@+id/recap_tracking_address"
+
+                    style="@style/AppTheme.TextAppearance.Title.H5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:height="@dimen/value_40dp"
+                    android:background="@color/off_white"
+                    android:gravity="center_vertical"
+                    android:paddingStart="@dimen/value_16dp"
+                    android:paddingEnd="@dimen/value_16dp"
+                    android:text="@string/recap_tracking_address_sub_title" />
+
+
+                <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:text="@string/recap_tracking_contact_sub_title" />
+
+
+                <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginBottom="@dimen/value_8dp"
+                    android:text="@string/resource_tracking_phone_message" />
+
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    fieldValidator="@{model.phoneField}"
+                    android:hint="@string/checkout_recap_tel_hint"
+                    android:padding="@dimen/value_16dp"
+                    app:hasStarSuffix="false"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    app:isRequired="true">
+
+                    <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="phone"
+                        android:maxLines="1"
+                        android:text="@={model.phoneNumber}"
+                        tools:text="06 90 90 09 80" />
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+
+                <Switch style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:checked="@={model.isPrepareConfirmationOn}"
+                    android:text="@string/recap_send_message_confirm_title" />
+
+
+                <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginBottom="@dimen/value_8dp"
+                    android:text="@string/recap_send_message_confirm_message" />
+
+
+                <View android:layout_width="match_parent"
+                    android:layout_height="@dimen/value_1dp"
+                    android:background="@color/suggestions_divider" />
+
+
+                <Switch style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    visible="@{model.shippingMode}"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginBottom="@dimen/value_8dp"
+                    android:checked="@={model.isDeliveryInstructionsOn}"
+                    android:text="@string/recap_leave_comment_title" />
+
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout android:id="@+id/delivery_address_message_input_layout"
+                    visible="@{model.shippingMode &amp;&amp; model.isDeliveryInstructionsOn}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginEnd="@dimen/value_16dp"
+                    android:layout_marginBottom="@dimen/value_8dp"
+                    android:hint="@string/delivery_address_message_hint"
+
+                    app:counterEnabled="true"
+                    app:counterMaxLength="@integer/delivery_address_message_max_length"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    app:isRequired="false"
+                    app:layout_constraintTop_toBottomOf="@id/delivery_address_message_switch">
+
+                    <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
+                        focusFlag="@{model.isDeliveryInstructionsOn}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textMultiLine"
+                        android:maxLength="@integer/delivery_address_message_max_length"
+                        android:maxLines="@integer/delivery_address_message_max_height"
+                        android:text="@={model.deliveryInstructions}"
+                        tools:text="Porte de droite, la sonnette ne fonctionne pas il faut bien insister ou bien frapper à la porte" />
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+            </LinearLayout>
+
+
+        </ScrollView>
+
+        <include android:id="@+id/recap_address_footer"
+            layout="@layout/cart_footer_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:viewModel="@{model.cartFooterViewModel}" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

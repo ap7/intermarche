@@ -15,10 +15,11 @@
         <ImageView
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            drawableRes="@{model.iconResource}"
             android:id="@+id/delivery_mode_icon"
             tools:src="@drawable/ic_drive"
-            android:layout_width="22dp"
-            android:layout_height="14dp"/>
+            android:layout_width="@dimen/value_24dp"
+            android:layout_height="@dimen/value_24dp"/>
 
         <TextView android:id="@+id/delivery_title"
             android:layout_width="wrap_content"
@@ -55,12 +56,12 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/opensans_bold"
             android:gravity="end"
-            android:text="@{model.isFree ? @string/package_seller_free :model.priceFormatted}"
+            android:text="@{model.isFree ? @string/gratuit :model.priceFormatted}"
             android:textColor="@{model.isFree ?@color/package_price_free:@color/intermarche_red}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="1"
             app:layout_constraintStart_toEndOf="@+id/textView12"
-            app:layout_constraintTop_toTopOf="@+id/textView12" tools:text="OFFERT" />
+            app:layout_constraintTop_toTopOf="@+id/textView12" tools:text="@string/gratuit" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

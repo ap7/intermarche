@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.packages
 import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.toImageResource
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package.ShippingType
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -16,6 +17,7 @@ open class ShippingPackageItemViewModel (val packId: Int, val timeToShip: Int?, 
     val minDateDelivery :String? = formatDeliveryDatePackages(timeToShip,fullDate)
     val minDateDeliveryVisibility: ObservableBoolean = ObservableBoolean(timeToShip!=null)
 
+    val iconResource : Int = shippingType.toImageResource()
 
 }
 class ShippingPackageChoosePackageItemViewModel(packId: Int, timeToShip: Int?, shippingType: ShippingType, override val layout: Int = R.layout.seller_package_delivery_item, private val onPackageChosen: ((Int, ShippingType) -> Unit)?, fullDate:Boolean=false) : ShippingPackageItemViewModel(packId=packId, shippingType = shippingType, timeToShip = timeToShip, layout =R.layout.seller_package_delivery_item, fullDate = fullDate ) {

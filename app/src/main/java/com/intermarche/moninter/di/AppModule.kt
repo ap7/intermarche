@@ -144,6 +144,7 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory

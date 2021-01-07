@@ -1,0 +1,84 @@
+package com.intermarche.moninter.ui.recap
+
+import android.content.Context
+import androidx.appcompat.app.AppCompatActivity
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.toImageRes
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
+import com.intermarche.moninter.domain.store.delivery.formatDay
+import com.intermarche.moninter.domain.store.delivery.formattedSlot
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment
+import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.PriceFormatter
+import java.util.Currency
+import java.util.Locale
+
+class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
+                           val accessMode: AccessMode?,
+                           val pickedPartner: ServiceProviderMetaData?,
+                           val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
+                           override val layout: Int = R.layout.recap_delivery_item,
+                           override val variable: Int = BR.model) : AutobindedViewModel {
+
+    fun getTitle(context: Context): String {
+        return accessMode?.toLabel(AndroidResources(context)) ?: ""
+    }
+
+    fun isPartnerVisible(): Boolean {
+        return pickedPartner?.partnerType?.let {
+            it != INTERNE
+        } ?: false
+    }
+
+    fun getPartnerImageUrl(): String? {
+        return pickedPartner?.image
+    }
+
+    fun getDeliveryIconResource(): Int {
+        return accessMode?.toImageRes() ?: -1
+    }
+
+    fun getDeliveryDate(): String {
+        return timeSlot?.start?.formatDay() ?: ""
+    }
+
+    fun getDeliveryTime(): String {
+        return timeSlot?.formattedSlot ?: ""
+    }
+
+    fun getDeliveryPrice(): String? {
+        return if (timeSlot?.fees != 0.0) {
+            timeSlot?.fees?.let {
+                PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), it)
+            }
+        } else null
+    }
+
+    fun onDeliveryPartnerClicked(context: Context) {
+        if (context is AppCompatActivity) {
+            pickedPartner?.let {
+                shippingExtraCostViewModel?.let {
+                    context.supportFragmentManager.let { manager ->
+                        DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = pickedPartner, deliveryRule = shippingExtraCostViewModel.getLabel(context.resources))
+                                .show(manager, DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG)
+                    }
+                }
+            }
+        }
+    }
+
+
+}
+
+fun AccessMode.toLabel(androidResources: AndroidResources): String = when (this) {
+    AccessMode.DRIVE -> androidResources.getString(R.string.recap_delivery_access_mode_drive)
+    AccessMode.DRIVE24 -> androidResources.getString(R.string.recap_delivery_access_mode_drive24)
+    AccessMode.PICKUP -> androidResources.getString(R.string.recap_delivery_access_mode_pickup)
+    AccessMode.SHIPPING -> androidResources.getString(R.string.recap_delivery_access_mode_shipping)
+}

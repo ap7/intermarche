@@ -475,6 +475,14 @@
             android:label="Retrait et créneaux"
             android:screenOrientation="portrait"/>
 
+        <activity android:name=".ui.recap.RecapDeliveryDetailsActivity"
+            android:screenOrientation="portrait"
+            android:label="@string/recap_delivery_title"/>
+
+        <activity android:name=".ui.recap.RecapAddressActivity"
+            android:screenOrientation="portrait"
+            android:label="@string/recap_address_title"/>
+
     </application>
 
 </manifest>

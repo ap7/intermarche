@@ -1,0 +1,109 @@
+package com.intermarche.moninter.ui.recap
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import androidx.lifecycle.Observer
+import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.ActivityRecapAddressBinding
+import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
+import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
+
+class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_address) {
+
+    override var id: Int? = null
+    override var screenNamesList: List<String>? = null
+
+    //No need for this model
+    @Inject
+    override lateinit var viewModel: CheckoutViewModel
+
+    @Inject lateinit var viewModelFactory: RecapAddressViewModelFactory
+    lateinit var recapAddressViewModel: RecapAddressViewModel
+
+    private val bindings by bind<ActivityRecapAddressBinding>(R.id.recap_address_activity)
+
+    private val formValidator = FormValidator()
+
+    companion object {
+        fun createIntent(source: Context) = source.intentFor<RecapAddressActivity>()
+
+        private const val CODE_SHIPPING_ADDRESS = 123
+        private const val CODE_BILLING_ADDRESS = 124
+    }
+
+    override fun injectAndInit(savedInstanceState: Bundle?) {
+        injector.checkoutComponent().inject(this)
+
+        displayUpAsBack(true)
+        toolbar?.setNavigationOnClickListener { handleBack() }
+
+        recapAddressViewModel = getViewModel {
+            viewModelFactory.supply()
+        }
+
+        bindings.model = recapAddressViewModel
+        bindings.lifecycleOwner = this
+
+
+        setupActions()
+
+        formValidator.setFormRootView(findViewById(R.id.recap_address_content))
+    }
+
+    private fun setupActions() {
+        recapAddressViewModel.actionNext.observe(this, Observer {
+            onNext()
+        })
+        recapAddressViewModel.actionEditShippingAddress.observe(this, Observer {
+            editShippingAddress(it)
+        })
+        recapAddressViewModel.actionEditBillingAddress.observe(this, Observer {
+            editBillingAddress(it)
+        })
+    }
+
+    private fun onNext() {
+        if (formValidator.validateForm()) {
+            //Todo: go to next screen
+        }
+    }
+
+
+    private fun editShippingAddress(userAddress: UserAddress?) {
+        userAddress?.let {
+            goTo(SelectShippingAddressActivity.createIntent(this, userAddress), CODE_SHIPPING_ADDRESS)
+
+        } ?: run {
+            goTo(AccountEditShippingAddressActivity.createIntent(this,
+                                                                 userAddress,
+                                                                 markAsFavorite = true,
+                                                                 restrictToCurrentStore = true),
+                 CODE_SHIPPING_ADDRESS)
+        }
+    }
+
+    private fun editBillingAddress(billingAddress: BillingAddress) {
+        goTo(AccountEditBillingAddressActivity.createIntent(this, billingAddress), CODE_BILLING_ADDRESS)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if ((requestCode == CODE_SHIPPING_ADDRESS || requestCode == CODE_BILLING_ADDRESS) && resultCode == Activity.RESULT_OK) {
+            leaveFlow()
+        }
+    }
+}

@@ -57,7 +57,7 @@ class SellerPackagesViewModel(seller: SynchronizedItems.CartSeller, private val 
                                                                                    shippingType = it,
                                                                                    onPackageChosen = { packId, shippingType ->
                              autoBindedViewModels.filterIsInstance(ShippingPackageChoosePackageItemViewModel::class.java)
-                                    .filter { item -> item.packId == packId && shippingType.id != item.shippingType.id }
+                                    .filter { item -> item.packId == packId && shippingType.type != item.shippingType.type }
                                     .forEach { viewModel ->
                                         viewModel.checked.set(false)
                                     }

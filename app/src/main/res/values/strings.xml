@@ -1941,6 +1941,27 @@
 	<string name="highlight_new">Nouveau !</string>
 
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
+    <string name="recap_delivery_title">Récapitulatif</string>
+    <string name="recap_address_title">Adresse et suivi</string>
+    <string name="recap_address_sub_title">adresses livraison &amp; facturation</string>
+    <string name="recap_billing_address_title">ADRESSE DE FACTURATION</string>
+    <string name="recap_delivery_address_title">ADDRESSE DE LIVRAISON</string>
+    <string name="recap_tracking_address_sub_title">SUIVIE DE COMMANDE</string>
+    <string name="resource_tracking_phone_message">Ce numéro sera utilisé si le(s) vendeur(s) ont besoin de vous contacter</string>
+    <string name="recap_tracking_contact_sub_title">Contact</string>
+    <string name="recap_send_message_confirm_title">Confirmation de préparation</string>
+    <string name="recap_send_message_confirm_message">M\'envoyer un message quand ma commande intermarché est prête</string>
+    <string name="recap_leave_comment_title">Laisser un commentaire à mon livreur</string>
+    <string name="recap_delivery_seller_title">Livraison</string>
+    <string name="recap_no_address_error">Aucune adresse n\'a été renseigné, veuillez renseigner votre adresse de livraison et de facturation avant de poursuivre.</string>
+    <string name="recap_no_address_error_button_text">Selectionner votre adresse de livraison</string>
+    <string name="recap_delivery_partner_description">s\'occupera de votre livraison.</string>
+
+
+    <string name="recap_delivery_access_mode_drive">@string/store_access_mode_drive</string>
+    <string name="recap_delivery_access_mode_drive24">Drive 24/24</string>
+    <string name="recap_delivery_access_mode_pickup">@string/store_access_mode_pickup</string>
+    <string name="recap_delivery_access_mode_shipping">Livraison Intermarché</string>
 
     <!-- MKP packges-->
     <string name="seller_package_header">Colis %s</string>

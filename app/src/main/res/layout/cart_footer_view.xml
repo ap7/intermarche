@@ -67,6 +67,9 @@
 			android:layout_width="wrap_content"
 			android:layout_height="0dp"
 			android:gravity="center_vertical"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:onClick="@{viewModel::onClickNext}"
+            android:enabled="@{viewModel.isValid}"
 			android:orientation="horizontal"
 			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintEnd_toEndOf="parent"
@@ -89,7 +92,6 @@
 					android:layout_height="wrap_content"
 					android:textColor="@{viewModel.isValid ? @color/cart_footer_enabled : @color/cart_footer_disabled, default = @color/cart_footer_enabled}"
 					android:text="@{viewModel.nextTextId}"
-					android:onClick="@{viewModel::onClickNext}"
 					visible="@{!viewModel.isLoading}"
                     android:drawablePadding="@dimen/value_8dp"
 					whenNotVisible='@{"invisible"}'

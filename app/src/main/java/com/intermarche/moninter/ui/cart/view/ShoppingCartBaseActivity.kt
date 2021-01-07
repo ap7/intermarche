@@ -413,7 +413,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                                resolveNextStep(it)
                            },
                            { throwable ->
-                               Timber.e(throwable.toString())
+                               Timber.e(throwable)
                                retryStepOne = false
                                handleError(throwable)
                            }

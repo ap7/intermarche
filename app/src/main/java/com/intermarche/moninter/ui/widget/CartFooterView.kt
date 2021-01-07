@@ -37,6 +37,7 @@ class CartFooterView : FrameLayout {
         binding.executePendingBindings()
     }
 
+
     fun setLifecycleOwner(lifecycleOwner: LifecycleOwner) {
         binding.lifecycleOwner = lifecycleOwner
     }
@@ -60,8 +61,16 @@ class CartFooterView : FrameLayout {
         binding.executePendingBindings()
     }
 
+    fun setNextText(nextTextResource: Int){
+        viewModel.nextTextId = nextTextResource
+    }
+
     fun setValid(isValid: Boolean) {
         this.isValid.value = isValid
+    }
+
+    fun setNextAction(clickAction: (() -> Unit)?) {
+        viewModel.clickAction = clickAction
     }
 
 

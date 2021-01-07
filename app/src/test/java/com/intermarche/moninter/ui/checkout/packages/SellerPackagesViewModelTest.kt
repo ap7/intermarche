@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.checkout.packages
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.cart.ShippingTypeEnum.EXP
+import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.MKP
@@ -37,7 +39,7 @@ class SellerPackagesViewModelTest{
                                                 packages = listOf(Package(leadTimeToShip=10,
                                                                           pickedShippingType = null,
                                                                           allowedShippingTypes = listOf(shippingType,
-                                                                                                        shippingType.copy(id ="Exp" )),
+                                                                                                        shippingType.copy(type = EXP )),
                                                                           items = listOf(pagakegesItem, pagakegesItem.copy(id = "2",quantity = "3")) )))
 
         Truth.assertThat(viewModel.autoBindedViewModels[0]).isEqualTo(CartHeaderViewModel(sellerId = "1",price = 1000.0,sellerName = "Boutique de test",cartNumber = 1,productCount = 2 ,clearCart = null,cartsCount = 2))
@@ -53,7 +55,7 @@ class SellerPackagesViewModelTest{
         val seller = CartSeller(id = "1",name = "Boutique de test",amount = 1000.0)
         val cartItem =  ShoppingCart.Item(product = productData.domain.product,price = 100.0,seller = seller,acceptsSubstitution = false,comment = "",isSynced = true,offerId = "1000",quantityIncrementCount = 2)
         val pagakegesItem = PackageItem(id = "1",amount = 100.0,quantity = "2",catalog = MKP,unitPrice = "100.0")
-        val shippingType = ShippingType(id = "RTPDV",price = 10.0,name = "Retrait Pdv" )
+        val shippingType = ShippingType(type = RETPDV, price = 10.0, name = "Retrait Pdv" )
 
     }
 }

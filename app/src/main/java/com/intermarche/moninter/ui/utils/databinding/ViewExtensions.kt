@@ -7,6 +7,7 @@ import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.view.View.OnLayoutChangeListener
 import android.view.ViewGroup.MarginLayoutParams
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -24,8 +25,8 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.deepEnable
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.show
-import timber.log.Timber
 
 
 /**
@@ -234,4 +235,14 @@ fun setHorizontalBias(view: View, bias: Float) {
     val params = view.layoutParams as ConstraintLayout.LayoutParams
     params.horizontalBias = bias
     view.layoutParams = params
+}
+
+@BindingAdapter("focusFlag")
+fun setViewFocus(editText: EditText, isFocused: Boolean) {
+    if (isFocused) {
+        editText.requestFocus()
+        editText.context.inputMethodManager.showSoftInput(editText, 0)
+    } else {
+        editText.windowToken?.let { editText.context.inputMethodManager.hideSoftInputFromWindow(it, 0) }
+    }
 }

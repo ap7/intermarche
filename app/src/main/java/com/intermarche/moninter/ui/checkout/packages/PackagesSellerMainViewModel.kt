@@ -7,7 +7,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
+import com.intermarche.moninter.ui.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 
@@ -28,6 +31,13 @@ class PackagesSellerMainViewModel(private val cartSellers: Set<CartSeller>, priv
 
     private fun updateRecapItems(){
         recapItems.clear()
+        checkoutViewModel.form.pickedSlot?.let {
+            recapItems.add(RecapDeliveryItemItm(it.timeSlot,
+                                                checkoutViewModel.form.pickedDeliveryMethod?.accessMode,
+                                                checkoutViewModel.deliveryServiceProviderPicked?.second,
+                                                checkoutViewModel.getShippingExtraCostViewModel()))
+        }
+
         cartSellers.forEach {
             val sellerPickedPackages = checkoutViewModel.getCartSellerPickedPackages(it)
             if (sellerPickedPackages.isNotEmpty()){

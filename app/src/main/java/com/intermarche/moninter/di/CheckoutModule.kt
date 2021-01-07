@@ -26,6 +26,8 @@ import com.intermarche.moninter.ui.checkout.delivery.DeliveryAlertDialogViewMode
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
+import com.intermarche.moninter.ui.recap.RecapAddressViewModelFactory
+import com.intermarche.moninter.ui.recap.RecapDeliveryViewModelFactory
 import dagger.Module
 import dagger.Provides
 
@@ -35,7 +37,7 @@ class CheckoutModule {
     @CheckoutScope
     @Provides
     fun provideCheckoutViewModel(deliveryMethods: DeliveryMethods?,
-                                 packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?,
+                                 packages: Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?,
                                  userProfile: UserProfile,
                                  couponRepository: CouponRepository,
                                  storeRepository: StoreRepository,
@@ -104,4 +106,16 @@ class CheckoutModule {
             checkoutViewModel: CheckoutViewModel)
         = DeliveryServicesProvidersViewModelFactory(
             checkoutViewModel = checkoutViewModel)
+
+    @Provides
+    @CheckoutScope
+    fun provideRecapDeliveryFactory(checkoutViewModel: CheckoutViewModel): RecapDeliveryViewModelFactory {
+        return RecapDeliveryViewModelFactory(checkoutViewModel)
+    }
+
+    @Provides
+    @CheckoutScope
+    fun provideRecapAddressFactory(checkoutViewModel: CheckoutViewModel, userAddressesRepository: UserAddressesRepository): RecapAddressViewModelFactory {
+        return RecapAddressViewModelFactory(checkoutViewModel, userAddressesRepository)
+    }
 }

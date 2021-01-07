@@ -205,6 +205,11 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
         return form.pickedPackages.get(cartSeller) ?: emptyList()
     }
 
+    fun isPackageAlreadyPicked(pack:Delivery.Package): Boolean {
+       return form.pickedPackages.values.flatten().any { it.id==pack.id && it.pickedShippingType==pack.pickedShippingType  }
+    }
+
+
     fun isItmCartPresent(): Boolean {
         return if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.isItmSellerPresent() else true
     }

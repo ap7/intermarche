@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.ZonedDateTime
+import java.util.UUID
 
 sealed class SynchronizedItems {
     object Empty : SynchronizedItems()
@@ -103,6 +104,7 @@ sealed class SynchronizedItems {
                         val packages: List<Package>?) : Parcelable {
         @Parcelize
         data class Package(
+                val id:UUID= UUID.randomUUID(),
                 val leadTimeToShip: Int? = null,
                 val allowedShippingTypes: List<ShippingType>?,
                 val pickedShippingType: ShippingType? = null,

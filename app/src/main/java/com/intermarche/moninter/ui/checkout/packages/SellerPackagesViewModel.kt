@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.DividerViewHolder
+import com.intermarche.moninter.utils.SingleLiveEvent
 import com.intermarche.moninter.utils.isNullOrEmpty
 import java.util.*
 
@@ -26,7 +27,7 @@ class SellerPackagesViewModelFactory(private val seller: SynchronizedItems.CartS
 }
 
 class SellerPackagesViewModel(seller: SynchronizedItems.CartSeller, private val packages: List<Package>, private val cartItems: Collection<ShoppingCart.Item>, private val cartNumber: Int, private val sellerTotal: Int) : ViewModel(),LifecycleObserver {
-    val packsPicked: MutableLiveData<List<Package>> = MutableLiveData()
+    val packsPicked: SingleLiveEvent<List<Package>> = SingleLiveEvent()
     val onAllPackedPicked: MutableLiveData<Boolean> = MutableLiveData(false)
 
     private val packageChosenMap: MutableMap<Int, Package> = mutableMapOf()

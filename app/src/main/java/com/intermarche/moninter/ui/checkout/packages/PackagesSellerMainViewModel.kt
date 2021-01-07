@@ -59,7 +59,7 @@ class PackagesSellerMainViewModel(private val cartSellers: Set<CartSeller>, priv
         isRecapExpanded.set(!isRecapExpanded.get())
     }
     private fun updateCartPrice() {
-        priceLiveData.value = checkoutViewModel.totalPayable + pickedPackages.sumByDouble {
+        priceLiveData.value = checkoutViewModel.totalPayable + pickedPackages.filterNot { checkoutViewModel.isPackageAlreadyPicked(it) }.sumByDouble {
             it.pickedShippingType?.price ?: 0.0
         }
     }
@@ -78,28 +78,25 @@ class PackagesSellerMainViewModel(private val cartSellers: Set<CartSeller>, priv
     private fun onNextClicked() {
         checkoutViewModel.setCartSellerPickedPackage(cartSellers.elementAt(currentIndex), pickedPackages)
         pickedPackages = emptyList()
-        currentIndex++
         updateRecapItems()
-        nextRedirection.value = if (currentIndex < cartSellers.size) {
+        nextRedirection.value = if (currentIndex < (cartSellers.size - 1)) {
+            currentIndex++
             NextSellerRedirection(seller = cartSellers.elementAt(currentIndex), isFirst = false)
         } else {
-            currentIndex--
             ContinueCheckout
         }
 
     }
 
     fun onBack() {
-          currentIndex--
+        checkoutViewModel.clearCartSellerPickedPackage(cartSellers.elementAt(currentIndex))
+        updateCartPrice()
+        currentIndex--
         if (currentIndex < 0) {
             checkoutViewModel.dropCartSellerPickedPackages()
-            nextRedirection.value = Finish
-        } else {
-            val sellerPackage = checkoutViewModel.getCartSellerPickedPackages(cartSellers.elementAt(currentIndex))
-            checkoutViewModel.clearCartSellerPickedPackage(cartSellers.elementAt(currentIndex))
+        }else{
             updateRecapItems()
-            pickedPackages = sellerPackage
-
+            checkoutViewModel.clearCartSellerPickedPackage(cartSellers.elementAt(currentIndex))
         }
 
     }

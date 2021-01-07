@@ -68,7 +68,7 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
         supportFragmentManager.commit {
             if (isFirst) add(R.id.root_packages, PackagesSellerFragment.newInstance(cartSeller = cartSeller)) else replace(R.id.root_packages, PackagesSellerFragment.newInstance(cartSeller = cartSeller))
             setReorderingAllowed(true)
-            addToBackStack(cartSeller.id)
+           if (!isFirst) addToBackStack(cartSeller.id)
         }
     }
 

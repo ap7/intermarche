@@ -62,7 +62,7 @@ class PackagesSellerFragment : CheckoutFlowFragment() {
                 activity?.let { fragmentActivity ->
                     sellerPackagesViewModel.packsPicked.observe(fragmentActivity, Observer { pickedPackges ->
                         Timber.e("all seller Pack Picked")
-                        mainViewModel.pickedPackages = pickedPackges
+                         mainViewModel.pickedPackages = pickedPackges
                     })
                     sellerPackagesViewModel.onAllPackedPicked.observe(fragmentActivity, Observer {
                         mainViewModel.nextEnabled.value = it

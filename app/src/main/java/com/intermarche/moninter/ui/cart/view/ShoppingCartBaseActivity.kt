@@ -110,7 +110,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         })
         signOutViewModel = getViewModel {
             signOutViewModelFactory.supply {
-                showLogoutTab()
+                logoutSessionEnded()
             }
         }
         initToolbar()

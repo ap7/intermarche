@@ -203,14 +203,16 @@ class DataModule {
                                  cartSyncer: ShoppingCartSyncer,
                                  accountService: AccountService,
                                  authStateManager: AuthStateManager,
-                                 userCacheService: UserCacheService): SyncAccountService {
+                                 userCacheService: UserCacheService,
+                                 userSession: UserSession): SyncAccountService {
 
         return NetworkSyncAccountService(accountService = accountService,
                                          onlinePreferences = onlinePreferences,
                                          gson = gson,
                                          authStateManager = authStateManager,
                                          cartSyncer = cartSyncer,
-                                         userCacheService = userCacheService)
+                                         userCacheService = userCacheService,
+                                         userSession= userSession)
     }
 
     @Provides

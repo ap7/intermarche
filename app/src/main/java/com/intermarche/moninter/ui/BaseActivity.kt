@@ -47,6 +47,7 @@ import com.intermarche.moninter.system.*
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.management.CustomTabsLogoutHelper
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
@@ -70,6 +71,7 @@ import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
+import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
@@ -339,7 +341,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         if (!::signOutViewModel.isInitialized) {
             signOutViewModel = getViewModel {
                 signOutViewModelFactory.supply {
-                    showLogoutTab()
+                    logoutSessionEnded()
                 }
             }
         }
@@ -743,7 +745,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
             super.onBackPressed()
         }
     }
-    fun showLogoutTab() {
+    fun logoutSessionEnded() {
         goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
     }
@@ -808,6 +810,21 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
+    fun showCustomTabSignOut(){
+        CustomTabsLogoutHelper(this,
+                               signOutViewModel.endSessionUrl,
+                               {
+                                   onSignOut()
+                               },
+                               {
+                                   onSignOut()
+                               },
+                               BrowserSelector.select(this, signOutViewModel.authConfig.browserMatcher)?.packageName,
+                               true)
+    }
+   open fun onSignOut(){
+
+    }
 }
 
 

@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.account.management
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -14,6 +12,7 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationResponse
+import net.openid.appauth.browser.BrowserSelector
 import javax.inject.Inject
 
 
@@ -104,9 +103,15 @@ class ItmConnectActivity : BaseActivity() {
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ finishWithResult(Activity.RESULT_OK) },
-                           { finishWithResult(FAIL_RESULT_CODE) })
+                           {
+                               showCustomTabSignOut()
+                           })
     }
 
+    //on case of error when loading user info
+    override fun onSignOut() {
+        finishWithResult(FAIL_RESULT_CODE)
+    }
 
     private fun finishWithResult(resultCode: Int) {
         setResult(resultCode)

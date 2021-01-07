@@ -366,7 +366,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
         Builder(session)
                 .setStartAnimations(context, R.anim.fade_in, 0)
                 .build()
-                .apply { intent.flags = Intent.FLAG_ACTIVITY_NO_HISTORY }
+                .apply { intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY) }
                 .launchUrl(activity, Uri.parse(endSessionUrl))
     }
 

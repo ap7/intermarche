@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.store.Data
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
@@ -44,6 +45,7 @@ class NetworkSyncAccountServiceTest {
     @Mock lateinit var authStateManager: AuthStateManager
     @Mock lateinit var currentState: AuthState
     @Mock lateinit var cartSyncer: ShoppingCartSyncer
+    @Mock lateinit var userSession: UserSession
 
     private val gson = Gson()
 
@@ -84,7 +86,9 @@ class NetworkSyncAccountServiceTest {
                                                       gson = gson,
                                                       authStateManager = authStateManager,
                                                       cartSyncer = cartSyncer,
-                                                      userCacheService = mock())
+                                                      userCacheService = mock(),
+                                                      userSession = userSession)
+
     }
 
     @Test
@@ -154,48 +158,21 @@ class NetworkSyncAccountServiceTest {
 
     }
 
+
+
     @Test
-    fun should_remove_auth_profile_when_sign_in_fail() {
+    fun should_call_signOut_when_sign_in_fail() {
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         val throwable = Throwable("")
         given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
-        itmConnectService.syncUserInfo().test()
-                .assertNotComplete()
-                .assertError(throwable)
-        Mockito.verify(onlinePreferences, once()).removeAuthProfile()
-    }
-
-    @Test
-    fun should_remove_auth_state_when_sign_in_fail() {
-        given(authStateManager.currentState).willReturn(currentState)
-        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
-        val throwable = Throwable("")
-        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
-
-        itmConnectService.syncUserInfo().test()
+        itmConnectService.syncUserInfo(true).test()
                 .assertNotComplete()
                 .assertError(throwable)
 
-        Mockito.verify(authStateManager, once()).removeAuthState()
-
+        Mockito.verify(userSession, once()).signOut()
     }
-
-    @Test
-    fun should_remove_account_when_sign_in_fail() {
-        given(authStateManager.currentState).willReturn(currentState)
-        given(currentState.accessToken).willReturn(ACCESS_TOKEN)
-        val throwable = Throwable("")
-        given(accountService.fetchAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
-
-        itmConnectService.syncUserInfo().test()
-                .assertNotComplete()
-                .assertError(throwable)
-
-        Mockito.verify(onlinePreferences, once()).removeAccount()
-    }
-
     @Test
     fun should_not_squash_user_data_when_sync_failed_and_parameter_specified() {
         given(authStateManager.currentState).willReturn(currentState)

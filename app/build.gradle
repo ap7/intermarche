@@ -39,7 +39,7 @@ def releaseCommits = { ->
     def result = new ByteArrayOutputStream()
 
         exec {
-            commandLine 'bash', '-c', 'git log `git describe --tags --abbrev=0`..HEAD --pretty="%B" | grep -E "\\[|\\(" | grep -v "^  " |grep -v "^*" |grep -v "^Merged"'
+            commandLine 'bash', '-c', 'git log --pretty="[%ad] %s (by: %an)" --date=format:\'%d-%m-%Y %H:%M:%S\' | grep -E "\\[|\\(" | grep -v "^  " | grep -v "^*" | grep -v "Merge*" | grep -v "Revert" | head -50'
             standardOutput = result
         }
         return result.toString().trim()

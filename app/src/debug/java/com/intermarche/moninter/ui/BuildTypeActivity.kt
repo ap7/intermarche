@@ -32,7 +32,7 @@ import javax.inject.Inject
 abstract class BuildTypeActivity : AppCompatActivity() {
 
     @Inject
-    lateinit var highlightUtils: HighlightUtils
+    lateinit var debugHighlightUtils: HighlightUtils
 
     var appFeatures: List<Feature> = emptyList()
 
@@ -76,7 +76,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         val resetHighlightButton = debugNavigationView.menu.findItem(R.id.reset_highlight)
         resetHighlightButton.apply {
             setOnMenuItemClickListener {
-                highlightUtils.resetHighlight()
+                debugHighlightUtils.resetHighlight()
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")

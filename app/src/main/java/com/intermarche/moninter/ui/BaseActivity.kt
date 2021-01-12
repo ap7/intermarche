@@ -88,7 +88,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     @Inject lateinit var featureFlippingRepository: FeatureFlippingRepository
     @Inject lateinit var appVersionStatusManager: AppVersionStatusManager
     @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
-
+    @Inject lateinit var highlightUtils: HighlightUtils
 
     lateinit var signOutViewModel: SignOutViewModel
 

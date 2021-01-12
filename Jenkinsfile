@@ -1,10 +1,25 @@
-UPLOAD_COMMAND = ""
-APK_PATH = "app/build/outputs/apk/auto/app-auto.apk"
+enum JobTypes {
+    AUTO, TESTLAB_AUTO, RC, TESTLAB_RC, CT ; JobTypes() {}
+}
+
+String UPLOAD_COMMAND = ""
+String APK_PATH = ""
+String LATEST_RELEASE_BRANCH = "release/1.0.0"
+JobTypes JOB_TYPE = JobTypes.AUTO
+String CAUSE_DESCRIPTION_BRANCH_EVENT = "Branch event"
+String CAUSE_DESCRIPTION_CRON = "Started by timer"
 
 pipeline {
-    agent none
+    agent {
+        docker {
+            image 'registry-red.mousquetaires.com/red/app-android-moninter-builder'
+            registryUrl 'https://registry-red.mousquetaires.com'
+            registryCredentialsId 'docker-stime-registry-credentials'
+            args '-u root'
+        }
+    }
     parameters {
-        choice(name: 'type', choices: ['Auto', 'Sprint', 'Release', 'Test Lab RC'], description: 'Type of build')
+        choice(name: 'type', choices: ['Auto', 'RC', 'Test Lab RC', 'CT'], description: 'Type of build')
         string(defaultValue: "", description: 'The number of the sub version (Integer) => S1, S2, RC1, RC2, ...', name: 'subversion')
     }
     options {
@@ -14,154 +29,119 @@ pipeline {
     }
     environment {
         NEXUS_CREDENTIALS = credentials('docker-stime-registry-credentials')
-        TEAMS_WEBHOOK = "https://outlook.office.com/webhook/c51e9ac4-b41a-47bb-b61e-ba3f0f85185a@ebaeb74c-eeae-40f8-b755-10b0e2bf7528/JenkinsCI/af78def22c6941f9b66f870d01ce2d7c/9d144553-79f1-4bfb-a2cf-357aa1b02c58"
+        TEAMS_WEBHOOK = "https://outlook.office.com/webhook/23c1a09a-845a-4208-887d-453f02808def@ebaeb74c-eeae-40f8-b755-10b0e2bf7528/JenkinsCI/e6bfb815f87d483bad4169f9c551afd7/c1083a02-4421-47c5-a4e3-c3d324c03713"
     }
     triggers {
-        cron('0 6 * * 2,4,6,7')
+        cron(env.BRANCH_NAME == "develop" ? "0 22 * * 2,4,6,7" : "0 22 * * 1-5")
     }
     stages {
-        stage('Init') {
-            agent {
-                docker {
-                    image 'registry-red.mousquetaires.com/red/app-android-moninter-builder'
-                    registryUrl 'https://registry-red.mousquetaires.com'
-                    registryCredentialsId 'docker-stime-registry-credentials'
-                    args '-u root'
+        stage('Check Conditions') {
+            steps {
+                script {
+                    withCredentials([usernamePassword(credentialsId: 'bitbucket-api-credentials', passwordVariable: 'password', usernameVariable: 'username')]) {
+                        sh """git remote set-url origin https://$username:$password@bitbucket.org/Stime_EDC/app-android-moninter.git/"""
+                    }
+                    sh 'git config --add remote.origin.fetch +refs/heads/release/*:refs/remotes/origin/release/*'
+                    LATEST_RELEASE_BRANCH = sh (
+                            script: "(git fetch 2>&1; echo $env.BRANCH_NAME) | sed -E s:.+origin/:: | sort -u | grep 'release/[0-9]' | tail -1",
+                            returnStdout: true).trim()
+                    println("env.BRANCH_NAME = ${env.BRANCH_NAME}")
+                    println("LATEST_RELEASE_BRANCH = ${LATEST_RELEASE_BRANCH}")
+
+                    def causes = currentBuild.getBuildCauses()
+                    causes.each {
+                        echo "$it"
+                    }
+                    echo "${causes.iterator().next().shortDescription}"
+                    echo "${causes.iterator().next().userId}"
+
+                    def causeDescription = causes.iterator().next().shortDescription
+                    def userId = causes.iterator().next().userId
+
+                    if (causeDescription == CAUSE_DESCRIPTION_CRON) {
+                        def buildToCheck = currentBuild.getPreviousSuccessfulBuild()
+                        def okForCTBuild = false
+                        if (buildToCheck != null && buildToCheck.getBuildCauses().iterator().next().shortDescription != CAUSE_DESCRIPTION_CRON) {
+                            okForCTBuild = true
+                        }
+                        println("okForCTBuild = $okForCTBuild")
+
+                        if (env.BRANCH_NAME == "develop") {
+                            JOB_TYPE = JobTypes.TESTLAB_AUTO
+                        } else if (env.BRANCH_NAME == LATEST_RELEASE_BRANCH && okForCTBuild) {
+                            JOB_TYPE = JobTypes.CT
+                        } else {
+                            currentBuild.result = 'ABORTED'
+                            error("CRON was triggered on a branch that is not develop or the latest release with new commits")
+                        }
+                    } else if (causeDescription == CAUSE_DESCRIPTION_BRANCH_EVENT) {
+                        if (env.BRANCH_NAME == "develop") {
+                            JOB_TYPE = JobTypes.AUTO
+                        } else if (env.BRANCH_NAME.contains("release")) {
+                            JOB_TYPE = JobTypes.RC
+                        }
+                    } else if (userId != null) {
+                        if (params.type == "Auto") JOB_TYPE = JobTypes.AUTO
+                        if (params.type == "RC") JOB_TYPE = JobTypes.RC
+                        if (params.type == "Test Lab RC") JOB_TYPE = JobTypes.TESTLAB_RC
+                        if (params.type == "CT") JOB_TYPE = JobTypes.CT
+                    }
+
+                    println("JOB_TYPE = ${JOB_TYPE}")
                 }
             }
-
-            stages {
-                stage('Install Utils') {
+        }
+        stage('Quality & Build') {
+            failFast true // if one of the parallel stages aborts, all the other abort too
+            parallel {
+                stage('Unit Tests, Lint, Detekt') {
                     when {
                         anyOf {
-                            branch 'develop'
-                            branch 'release/*'
-                            branch 'beta/*'
+                            expression { JOB_TYPE == JobTypes.AUTO }
+                            expression { JOB_TYPE == JobTypes.RC }
+                            expression { JOB_TYPE == JobTypes.TESTLAB_AUTO }
+                            expression { JOB_TYPE == JobTypes.TESTLAB_RC }
                         }
                     }
                     steps {
-                        withCredentials([usernamePassword(credentialsId: 'bitbucket-api-credentials', passwordVariable: 'password', usernameVariable: 'username')]) {
-                            sh """git remote set-url origin  https://$username:$password@bitbucket.org/Stime_EDC/app-android-moninter.git/"""
-                        }
-                        sh 'git fetch'
-                        sh """
-                        #!/bin/bash
-                        gcloud auth activate-service-account testlab@intermarche-tools.iam.gserviceaccount.com --key-file=app/intermarche-tools-b73ad099e1ee.json
-                        gcloud config set project intermarche-tools;
-                        """
-                    }
-                }
-                stage('Unit Tests, Lint, Detekt') {
-                    steps {
-                        sh './gradlew clean testDebugUnitTest --stacktrace'
+                        sh './gradlew testDebugUnitTest --stacktrace'
                         sh './gradlew lintDebug --stacktrace'
                         sh './gradlew detekt --stacktrace'
                     }
                 }
-                stage('Build Auto') {
-                    when {
-                        branch 'develop'
-                        anyOf {
-                            expression { params.type == 'Auto' }
-                            triggeredBy 'TimerTrigger'
-                        }
-                    }
+                stage('Build') {
                     steps {
-                        sh './gradlew assembleAuto -P build_number=$BUILD_NUMBER --info --stacktrace'
                         script {
-                            UPLOAD_COMMAND += "appDistributionUploadAuto "
+                            (UPLOAD_COMMAND, APK_PATH) = createBuildStage(JOB_TYPE.toString(), env.BUILD_NUMBER)
+                            println("UPLOAD_COMMAND = ${UPLOAD_COMMAND}")
                         }
-                    }
-                }
-                stage('Build Beta') {
-                    when {
-                        branch 'beta/*'
-                        anyOf {
-                            expression { params.type == 'Auto' }
-                            triggeredBy 'TimerTrigger'
-                        }
-                    }
-                    steps {
-                        sh './gradlew assembleAuto -P build_number=$BUILD_NUMBER --info --stacktrace'
-                        script {
-                            UPLOAD_COMMAND += "appDistributionUploadAuto "
-                        }
-                    }
-                }
-                stage('Build RC') {
-                    when {
-                        anyOf {
-                            branch 'release/*'
-                            expression { params.type == 'Release' }
-                            expression { params.type == 'Test Lab RC' }
-                        }
-                    }
-                    steps {
-                        sh './gradlew assembleRc -P rc_number=$BUILD_NUMBER --info --stacktrace'
-                        script {
-                            APK_PATH = "app/build/outputs/apk/rc/app-rc.apk"
-                            UPLOAD_COMMAND += "appDistributionUploadRc "
-                        }
-                    }
-                }
-                stage('Build CT') {
-                    when {
-                        anyOf {
-                            branch 'release/*'
-                        }
-                        not {
-                            anyOf {
-                                triggeredBy 'TimerTrigger'
-                                expression { params.type == 'Test Lab RC' }
-                            }
-                        }
-                    }
-                    steps {
-                        sh './gradlew assembleCt -P ct_number=$BUILD_NUMBER --info --stacktrace'
-                        script {
-                            UPLOAD_COMMAND += "appDistributionUploadCt "
-                        }
-                    }
-                }
-                stage('Build SP') {
-                    when {
-                        allOf {
-                            branch 'develop'
-                            expression { params.type == 'Sprint' }
-                        }
-                    }
-                    steps {
-                        sh "./gradlew assembleSprint -P sprint_number=${params.subversion} --info --stacktrace"
-                        script {
-                            UPLOAD_COMMAND += "appDistributionUploadSprint "
-                        }
-                    }
-                }
-                stage('App Distribution Upload') {
-                    when {
-                        not {
-                            anyOf {
-                                triggeredBy 'TimerTrigger'
-                                expression { params.type == 'Test Lab RC' }
-                            }
-                        }
-                    }
-                    steps {
-                        sh """./gradlew ${UPLOAD_COMMAND} --stacktrace"""
-                    }
-                }
-                stage('Jira update') {
-                    when {
-                        anyOf {
-                            branch 'develop'
-                            branch 'beta/*'
-                            branch 'release/*'
-                        }
-                    }
 
-                    steps {
-                        catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
-                            sh '''
+                    }
+                }
+            }
+        }
+        stage('App Distribution Upload') {
+            when {
+                anyOf {
+                    expression { JOB_TYPE == JobTypes.AUTO }
+                    expression { JOB_TYPE == JobTypes.RC }
+                    expression { JOB_TYPE == JobTypes.CT }
+                }
+            }
+            steps {
+                sh """./gradlew ${UPLOAD_COMMAND} --stacktrace"""
+            }
+        }
+        stage('Jira update') {
+            when {
+                anyOf {
+                    expression { JOB_TYPE == JobTypes.AUTO }
+                    expression { JOB_TYPE == JobTypes.RC }
+                }
+            }
+            steps {
+                catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                    sh '''
                             version=$(./gradlew -q getAppVersionName)
                             RESULT=$(git log --no-merges -n 1 | grep -o "(.*)")
                             data="{\\"update\\":{\\"labels\\":[{\\"add\\":\\"${version}_$BUILD_NUMBER\\"}]}}"
@@ -174,48 +154,33 @@ pipeline {
                             https://mousquetaires.atlassian.net/rest/api/3/issue/${jira}
                             done
                             '''
-                        }
-                    }
                 }
-
-                stage('Update confluence page') {
-                    when {
-                        anyOf {
-                            branch 'release/*'
-                        }
-
-                        not {
-                            anyOf {
-                                triggeredBy 'TimerTrigger'
-                                expression { params.type == 'Test Lab RC' }
-                            }
-                        }
-                    }
-
-                    steps {
-                        script {
-                            sh """./gradlew -q apkName"""
-                            appVersion = readFile("${WORKSPACE}/version.txt")
-                            sh """ ./release-publisher -b ${env.BUILD_NUMBER} -v ${appVersion} """
-                        }
-                    }
+            }
+        }
+        stage('Update confluence page') {
+            when {
+                expression { JOB_TYPE == JobTypes.RC }
+            }
+            steps {
+                script {
+                    sh """./gradlew -q apkName"""
+                    appVersion = readFile("${WORKSPACE}/version.txt")
+                    sh """ ./release-publisher -b ${env.BUILD_NUMBER} -v ${appVersion} """
                 }
-                stage('Test Lab') {
-                    when {
-                        anyOf {
-                            allOf {
-                                branch 'develop'
-                                triggeredBy 'TimerTrigger'
-                            }
-                            allOf {
-                                branch 'release/*'
-                                expression { params.type == 'Test Lab RC' }
-                            }
-                        }
-                    }
-                    steps {
-                        sh """
+            }
+        }
+        stage('Test Lab') {
+            when {
+                anyOf {
+                    expression { JOB_TYPE == JobTypes.TESTLAB_AUTO }
+                    expression { JOB_TYPE == JobTypes.TESTLAB_RC }
+                }
+            }
+            steps {
+                sh """
                             #!/bin/bash
+                            gcloud auth activate-service-account testlab@intermarche-tools.iam.gserviceaccount.com --key-file=app/intermarche-tools-b73ad099e1ee.json
+                            gcloud config set project intermarche-tools;
                             gcloud firebase test android run \
                             --type robo \
                             --app ${APK_PATH} \
@@ -231,36 +196,60 @@ pipeline {
                             --device model=flame,version=29,locale=fr,orientation=portrait \
                             --timeout 2700s;
                         """
-                    }
-                }
-            }
-            post {
-                always {
-                    sh 'rm -rf .gradle *'
-                    sh 'rm -rf .git'
-                }
-                success {
-                    junit testResults: 'app/build/test-results/testDebugUnitTest/TEST-*.xml', allowEmptyResults: true
-
-                    jacoco(
-                            execPattern: 'app/build/jacoco/*.exec',
-                            classPattern: 'app/build/tmp/kotlin-classes/debug/com/intermarche/moninter',
-                            sourcePattern: 'app/src,data/src,domain/src,commons/src',
-                            exclusionPattern: '**/R.class,**/R$*.class,**/*$ViewInjector*.*,**/*$ViewBinder*.*,**/BuildConfig.*,**/Manifest*.*,**/*$Lambda$*.*,**/*Module.*,**/*Dagger*.*,**/*MembersInjector*.*,**/*_Provide*Factory*.*,**/*_Factory.*,**/*$*$*.*,**/*Activity.*,**/*ActivityKt.*,**/*Activity$Companion.class,**/*View.*,**/*ViewManager.*,**/*ViewExtension.*,**/*ViewHolder.*,**/*Layout*.*,**/*Adapter*.*,**/*Intent*.*,**/*Fragment*.*,**/com/intermarche/moninter/*.class,**/com/intermarche/moninter/data/model/*.class,**/com/intermarche/moninter/data/database,**/com/intermarche/moninter/data/constants,**/com/intermarche/moninter/extensions/android,**/com/intermarche/moninter/extensions/view,**/com/intermarche/moninter/scan,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/ui,**/com/intermarche/moninter/auth,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/network/json/*.class,**/com/intermarche/moninter/network/service,**/com/intermarche/moninter/network/error,**/com/intermarche/moninter/network/exception,**/com/intermarche/moninter/util/ProductTypeConverter.class',
-                            sourceExclusionPattern: '**/R.class,**/R$*.class,**/*$ViewInjector*.*,**/*$ViewBinder*.*,**/BuildConfig.*,**/Manifest*.*,**/*$Lambda$*.*,**/*Module.*,**/*Dagger*.*,**/*MembersInjector*.*,**/*_Provide*Factory*.*,**/*_Factory.*,**/*$*$*.*,**/*Activity.*,**/*ActivityKt.*,**/*Activity$Companion.class,**/*View.*,**/*ViewManager.*,**/*ViewExtension.*,**/*ViewHolder.*,**/*Layout*.*,**/*Adapter*.*,**/*Intent*.*,**/*Fragment*.*,**/com/intermarche/moninter/*.class,**/com/intermarche/moninter/data/model/*.class,**/com/intermarche/moninter/data/database,**/com/intermarche/moninter/data/constants,**/com/intermarche/moninter/extensions/android,**/com/intermarche/moninter/extensions/view,**/com/intermarche/moninter/scan,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/ui,**/com/intermarche/moninter/auth,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/network/json/*.class,**/com/intermarche/moninter/network/service,**/com/intermarche/moninter/network/error,**/com/intermarche/moninter/network/exception,**/com/intermarche/moninter/util/ProductTypeConverter.class'
-                    )
-
-                    office365ConnectorSend(message: "[${env.JOB_NAME}][${env.BUILD_NUMBER}] Build succeeded... Please check the report at ${env.RUN_DISPLAY_URL}", status: "Success", color: "#00ff00", webhookUrl: env.TEAMS_WEBHOOK)
-
-                    recordIssues enabledForFailure: true, tools: [
-                            androidLintParser(pattern: 'app/build/reports/lint-results-debug.xml'),
-                            checkStyle(pattern: 'build/reports/detekt/detekt.xml'),
-                            java()]
-                }
-                regression {
-                    office365ConnectorSend(message: "Build has failed...", status: "Failure", color: "#ff0000", webhookUrl: env.TEAMS_WEBHOOK)
-                }
             }
         }
+    }
+    post {
+        always {
+            sh 'rm -rf .gradle *'
+            sh 'rm -rf .git'
+        }
+        success {
+            junit testResults: 'app/build/test-results/testDebugUnitTest/TEST-*.xml', allowEmptyResults: true
+
+            jacoco(
+                    execPattern: 'app/build/jacoco/*.exec',
+                    classPattern: 'app/build/tmp/kotlin-classes/debug/com/intermarche/moninter',
+                    sourcePattern: 'app/src,data/src,domain/src,commons/src',
+                    exclusionPattern: '**/R.class,**/R$*.class,**/*$ViewInjector*.*,**/*$ViewBinder*.*,**/BuildConfig.*,**/Manifest*.*,**/*$Lambda$*.*,**/*Module.*,**/*Dagger*.*,**/*MembersInjector*.*,**/*_Provide*Factory*.*,**/*_Factory.*,**/*$*$*.*,**/*Activity.*,**/*ActivityKt.*,**/*Activity$Companion.class,**/*View.*,**/*ViewManager.*,**/*ViewExtension.*,**/*ViewHolder.*,**/*Layout*.*,**/*Adapter*.*,**/*Intent*.*,**/*Fragment*.*,**/com/intermarche/moninter/*.class,**/com/intermarche/moninter/data/model/*.class,**/com/intermarche/moninter/data/database,**/com/intermarche/moninter/data/constants,**/com/intermarche/moninter/extensions/android,**/com/intermarche/moninter/extensions/view,**/com/intermarche/moninter/scan,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/ui,**/com/intermarche/moninter/auth,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/network/json/*.class,**/com/intermarche/moninter/network/service,**/com/intermarche/moninter/network/error,**/com/intermarche/moninter/network/exception,**/com/intermarche/moninter/util/ProductTypeConverter.class',
+                    sourceExclusionPattern: '**/R.class,**/R$*.class,**/*$ViewInjector*.*,**/*$ViewBinder*.*,**/BuildConfig.*,**/Manifest*.*,**/*$Lambda$*.*,**/*Module.*,**/*Dagger*.*,**/*MembersInjector*.*,**/*_Provide*Factory*.*,**/*_Factory.*,**/*$*$*.*,**/*Activity.*,**/*ActivityKt.*,**/*Activity$Companion.class,**/*View.*,**/*ViewManager.*,**/*ViewExtension.*,**/*ViewHolder.*,**/*Layout*.*,**/*Adapter*.*,**/*Intent*.*,**/*Fragment*.*,**/com/intermarche/moninter/*.class,**/com/intermarche/moninter/data/model/*.class,**/com/intermarche/moninter/data/database,**/com/intermarche/moninter/data/constants,**/com/intermarche/moninter/extensions/android,**/com/intermarche/moninter/extensions/view,**/com/intermarche/moninter/scan,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/ui,**/com/intermarche/moninter/auth,**/com/intermarche/moninter/analytics,**/com/intermarche/moninter/network/json/*.class,**/com/intermarche/moninter/network/service,**/com/intermarche/moninter/network/error,**/com/intermarche/moninter/network/exception,**/com/intermarche/moninter/util/ProductTypeConverter.class'
+            )
+
+            office365ConnectorSend(message: "Build ${env.BUILD_NUMBER} succeeded. Please check the report at ${env.RUN_DISPLAY_URL}", status: "Success", color: "#00ff00", webhookUrl: env.TEAMS_WEBHOOK)
+
+            recordIssues enabledForFailure: true, tools: [
+                    androidLintParser(pattern: 'app/build/reports/lint-results-debug.xml'),
+                    checkStyle(pattern: 'build/reports/detekt/detekt.xml'),
+                    java()]
+        }
+        failure {
+            office365ConnectorSend(message: "Build ${env.BUILD_NUMBER} has failed. Please check the report at ${env.RUN_DISPLAY_URL}", status: "Failure", color: "#ff0000", webhookUrl: env.TEAMS_WEBHOOK)
+        }
+    }
+}
+
+def createBuildStage(stageName, buildNumber) {
+    stage(stageName) {
+        // default values -> Auto, TestLab Auto
+        def buildCommand = "assembleAuto"
+        def uploadCommand = "appDistributionUploadAuto"
+        def apkPath = "app/build/outputs/apk/auto/app-auto.apk"
+        def additionalParams = "-Ditm.dynatrace.enabled=false"
+
+        if (stageName.contains("RC")) {
+            buildCommand = "compileReleaseSources assembleRc"
+            uploadCommand = "appDistributionUploadRc"
+            apkPath = "app/build/outputs/apk/rc/app-rc.apk"
+            additionalParams = "-Ditm.dynatrace.enabled=true"
+        } else if (stageName == "CT") {
+            buildCommand = "assembleCt"
+            uploadCommand = "appDistributionUploadCt"
+            apkPath = "app/build/outputs/apk/ct/app-ct.apk"
+            additionalParams = "-Ditm.dynatrace.enabled=true"
+        }
+
+        sh "./gradlew $buildCommand -P build_number=$buildNumber $additionalParams --info --stacktrace"
+
+        return [uploadCommand, apkPath]
     }
 }

@@ -28,9 +28,6 @@ def usabilla_live_app_id = "1ec01ea2-3bea-468d-a14c-d1a73c9388ae"
 /* ======== */
 
 def buildNumber = project.properties['build_number'] ?: "XX"
-def sprintNumber = project.properties['sprint_number'] ?: "XX"
-def releaseCandidate = project.properties['rc_number'] ?: 1
-def chargeTest = project.properties['ct_number'] ?: 1
 
 def app_scheme = "monintermarche"
 def app_host = "intermarche.com"
@@ -209,21 +206,10 @@ android {
                 groups = "team-mobile"
             }
         }
-        sprint {
-            initWith(buildTypes.debug)
-            versionNameSuffix = checkVersionNumber("SP", sprintNumber)
-            manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
-
-            firebaseAppDistribution {
-                releaseNotes = releaseCommits()
-                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
-                groups = "team-mobile"
-            }
-        }
 
         rc {
             initWith(buildTypes.debug)
-            versionNameSuffix = checkVersionNumber("RC", releaseCandidate)
+            versionNameSuffix = checkVersionNumber("RC", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
 
             firebaseAppDistribution {
@@ -235,7 +221,7 @@ android {
 
         ct {
             initWith(buildTypes.debug)
-            versionNameSuffix = checkVersionNumber("CT", chargeTest)
+            versionNameSuffix = checkVersionNumber("CT", buildNumber)
             manifestPlaceholders = [appIcon: "@mipmap/ic_launcher_debug"]
             buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${getDefaultEnvironmentOr("PREPROD")}\""
 
@@ -288,9 +274,6 @@ android {
     sourceSets {
         auto.java.srcDirs += "src/debug/java"
         auto.res.srcDirs += "src/debug/res"
-
-        sprint.java.srcDirs += "src/debug/java"
-        sprint.res.srcDirs += "src/debug/res"
 
         rc.java.srcDirs += "src/debug/java"
         rc.res.srcDirs += "src/debug/res"
@@ -393,7 +376,6 @@ dependencies {
     debugImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     autoImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     rcImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
-    sprintImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
     implementation files('libs/Criteo-StoretailSDK-2.0.0-release.aar')
 
@@ -447,8 +429,8 @@ private boolean dynatraceEnabled() {
     /* *************************************************** */
 
     boolean isDynatraceEnabled
-    if (System.hasProperty(dynatraceProperty)) {
-        isDynatraceEnabled = System.getProperty(dynatraceProperty)
+    if (System.properties.containsKey(dynatraceProperty)) {
+        isDynatraceEnabled = System.getProperty(dynatraceProperty).toBoolean()
     } else {
         def properties = new Properties()
         try {

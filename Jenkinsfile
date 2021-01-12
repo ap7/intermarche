@@ -91,28 +91,33 @@ pipeline {
                 }
             }
         }
-        stage('Unit Tests, Lint, Detekt') {
-            when {
-                anyOf {
-                    expression { JOB_TYPE == JobTypes.AUTO }
-                    expression { JOB_TYPE == JobTypes.RC }
-                    expression { JOB_TYPE == JobTypes.TESTLAB_AUTO }
-                    expression { JOB_TYPE == JobTypes.TESTLAB_RC }
+        stage('Quality & Build') {
+            failFast true // if one of the parallel stages aborts, all the other abort too
+            parallel {
+                stage('Unit Tests, Lint, Detekt') {
+                    when {
+                        anyOf {
+                            expression { JOB_TYPE == JobTypes.AUTO }
+                            expression { JOB_TYPE == JobTypes.RC }
+                            expression { JOB_TYPE == JobTypes.TESTLAB_AUTO }
+                            expression { JOB_TYPE == JobTypes.TESTLAB_RC }
+                        }
+                    }
+                    steps {
+                        sh './gradlew testDebugUnitTest --stacktrace'
+                        sh './gradlew lintDebug --stacktrace'
+                        sh './gradlew detekt --stacktrace'
+                    }
                 }
-            }
-            steps {
-                sh './gradlew testDebugUnitTest --stacktrace'
-                sh './gradlew lintDebug --stacktrace'
-                sh './gradlew detekt --stacktrace'
-            }
-        }
-        stage('Build') {
-            steps {
-                script {
-                    (UPLOAD_COMMAND, APK_PATH) = createBuildStage(JOB_TYPE.toString(), env.BUILD_NUMBER)
-                    println("UPLOAD_COMMAND = ${UPLOAD_COMMAND}")
-                }
+                stage('Build') {
+                    steps {
+                        script {
+                            (UPLOAD_COMMAND, APK_PATH) = createBuildStage(JOB_TYPE.toString(), env.BUILD_NUMBER)
+                            println("UPLOAD_COMMAND = ${UPLOAD_COMMAND}")
+                        }
 
+                    }
+                }
             }
         }
         stage('App Distribution Upload') {

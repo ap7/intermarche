@@ -40,14 +40,14 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/opensans_bold"
             android:gravity="end"
-            android:text="@{model.isFree ? @string/package_seller_free :model.priceFormatted}"
+            android:text="@{model.isFree ? @string/gratuit :model.priceFormatted}"
             android:textColor="@{model.isFree ?@color/package_price_free:@color/intermarche_red}"
             app:layout_constraintBottom_toBottomOf="@+id/radio"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="1"
             app:layout_constraintStart_toEndOf="@+id/radio"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="OFFERT" />
+            tools:text="@string/gratuit" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 

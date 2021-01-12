@@ -328,11 +328,10 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
             // User is logged AND a clear event is in the pipe => process an API call to "clearItm shopping cart"
             else -> if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                 val cartSellers = elementsForSync.events.filter { it.type == CLEAR }.mapNotNull { it.sellerId }.toList()
-                Observable.fromIterable(cartSellers)
-                        .flatMapCompletable {
-                            cartApi.clearSellerCart(authProfile.accountId, it)
-                                    .subscribeOn(ItmSchedulers.io())
-                        }
+                Completable.concatArray(*cartSellers.map {
+                    cartApi.clearSellerCart(authProfile.accountId, it)
+                            .subscribeOn(ItmSchedulers.io())
+                }.toTypedArray())
             } else {
                 shoppingCartApi
                         .clear(authProfile.accountId)

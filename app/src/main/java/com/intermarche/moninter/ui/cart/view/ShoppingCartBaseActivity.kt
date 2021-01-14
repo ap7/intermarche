@@ -190,7 +190,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 }
                 displaySnackbar(messageResId = R.string.product_replace_success,
                                 duration = Snackbar.LENGTH_LONG,
-                                view = shopping_cart_v2_snackbar_container)
+                                view = getSnackBarContainer())
 
 
             }

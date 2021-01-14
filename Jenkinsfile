@@ -104,7 +104,7 @@ pipeline {
                         }
                     }
                     steps {
-                        sh './gradlew testDebugUnitTest --stacktrace'
+                        sh './gradlew clean testDebugUnitTest --stacktrace'
                         sh './gradlew lintDebug --stacktrace'
                         sh './gradlew detekt --stacktrace'
                     }

@@ -2,6 +2,8 @@ package com.intermarche.moninter.data.network.cart.newcart
 
 import com.intermarche.moninter.data.network.cart.VALORIZATION_STATUS_SUCCESS
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.AnimationActionJson
+import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.AnimationJson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartJson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.DeliveryJson
@@ -10,7 +12,11 @@ import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRespons
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.DeliveryJson.PackageJson.ShippingTypeJson
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.ValorizationJson
 import com.intermarche.moninter.data.network.product.toProduct
-import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
+import com.intermarche.moninter.data.network.shopAnimations.ActionTypeJson
+import com.intermarche.moninter.data.network.shopAnimations.ActionTypeJson.URL
+import com.intermarche.moninter.data.network.shopAnimations.ActionTypeUrlJson
+import com.intermarche.moninter.data.network.shopAnimations.AnimationTypeJson.JACKPOT
+import com.intermarche.moninter.data.network.shopAnimations.toShopAnimationImages
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
@@ -29,6 +35,11 @@ import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.SHOP
+import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL_JACKPOT
 
 fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
@@ -38,7 +49,7 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
         acceptsSubstitution = true,
         amount = amount,
         conflict = metaData?.toCheckoutConflicts(),
-        animations = animations?.map { it.toShopAnimation() },
+        animations = animations?.map { it.toDomain() },
         collectors = valorization?.collectors?.map {
             it.toCollector()
         } ?: emptyList(),
@@ -52,7 +63,7 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
 private fun CartJson.toDomain(): Cart = Cart(
         cartId = cartId,
         lotProductsList = lotProductsList?.map { it.toDomain() } ?: emptyList(),
-        animations = animations?.map { it.toShopAnimation() },
+        animations = animations?.map { it.toDomain() },
         valorization = valorization?.toDomain(),
         items = products.map { it.toItem(seller.toDomain(cartType == PDV, amount)) },
         acceptsSubstitution = acceptsSubstitution,
@@ -91,6 +102,33 @@ private fun shippingTypeToEnum(id: String): ShippingTypeEnum? {
         ShippingTypeEnum.PDOM.name -> ShippingTypeEnum.PDOM
         ShippingTypeEnum.RETPDV.name -> ShippingTypeEnum.RETPDV
         else -> null
+    }
+}
+
+private fun AnimationJson.toDomain() = ShopAnimation(title = title ?: "",
+                                                     id = id,
+                                                     text = text ?: "",
+                                                     footerText = footerText,
+                                                     order = order,
+                                                     isJackpotGame = type == JACKPOT,
+                                                     actions = actions?.toDomain()
+                                                             ?: emptyList(),
+                                                     images = images.toShopAnimationImages())
+
+private fun List<AnimationActionJson>.toDomain() = map {
+    it.toDomain()
+}
+
+private fun AnimationActionJson.toDomain() = ShopAnimationAction(text = text ?: "",
+                                                                 value = value,
+                                                                 type = toActionEnum())
+
+private fun AnimationActionJson.toActionEnum(): ShopAnimationActionType {
+    return when (type) {
+        ActionTypeJson.SHOP -> SHOP
+        URL -> if (typeActionUrl == null) ShopAnimationActionType.URL else {
+            if (typeActionUrl == ActionTypeUrlJson.LANDING_PAGE) ShopAnimationActionType.URL else URL_JACKPOT
+        }
     }
 }
 

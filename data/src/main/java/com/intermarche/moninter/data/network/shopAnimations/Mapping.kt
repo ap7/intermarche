@@ -29,7 +29,7 @@ fun ShopAnimationJson.toShopAnimation() = ShopAnimation(title = title ?: "",
                                                                 ?: emptyList(),
                                                         images = images.toShopAnimationImages())
 
-private fun List<ShopAnimationImageJson>.toShopAnimationImages() = map { it.toShopAnimationImage() }
+fun List<ShopAnimationImageJson>.toShopAnimationImages() = map { it.toShopAnimationImage() }
 
 private fun ShopAnimationImageJson.toShopAnimationImage() = ShopAnimationImage(url = url, type = type.toImageEnum())
 

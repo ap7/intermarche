@@ -2,7 +2,10 @@ package com.intermarche.moninter.data.network.cart.newcart
 
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
-import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationJson
+import com.intermarche.moninter.data.network.shopAnimations.ActionTypeJson
+import com.intermarche.moninter.data.network.shopAnimations.ActionTypeUrlJson
+import com.intermarche.moninter.data.network.shopAnimations.AnimationTypeJson
+import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationImageJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType
 import com.intermarche.moninter.domain.product.Product.LotType
@@ -14,7 +17,7 @@ class SynchronizeCartResponseJson {
             @SerializedName("id") val globalCartId: String? = null,
             @SerializedName("synchronizeDateTime") val lastSynchronizedDate: ZonedDateTime,
             @SerializedName("amount") val amount: Double,
-            @SerializedName("animations") val animations: List<ShopAnimationJson>? = null,
+            @SerializedName("animations") val animations: List<AnimationJson>? = null,
             @SerializedName("valuations") val valorization: ValorizationJson? = null,
             @SerializedName("itemsNumber") val numberItems: Int,
             @SerializedName("metaData") val metaData: MetaDataJson? = null,
@@ -23,7 +26,7 @@ class SynchronizeCartResponseJson {
         data class CartJson(
                 @SerializedName("id") val cartId: String? = null,
                 @SerializedName("lots") val lotProductsList: List<ItemLotJson>? = null,
-                @SerializedName("animations") val animations: List<ShopAnimationJson>? = null,
+                @SerializedName("animations") val animations: List<AnimationJson>? = null,
                 @SerializedName("valuations") val valorization: ValorizationJson? = null,
                 @SerializedName("items") val products: List<ItemJson>,
                 @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean,
@@ -52,6 +55,23 @@ class SynchronizeCartResponseJson {
                 @SerializedName("produitEan13") val productId: String,
                 @SerializedName("typeLot") val typeLot: LotType
         )
+
+        data class AnimationJson(
+                @SerializedName("id") val id: Int,
+                @SerializedName("title") val title: String?,
+                @SerializedName("label") val text: String?,
+                @SerializedName("footer") val footerText: String?,
+                @SerializedName("order") val order: Int,
+                @SerializedName("images") val images: List<ShopAnimationImageJson>,
+                @SerializedName("actions") val actions: List<AnimationActionJson>?,
+                @SerializedName("type") val type: AnimationTypeJson,
+                @SerializedName("animations") val childAnimations: List<AnimationJson>?
+        )
+
+        data class AnimationActionJson(@SerializedName("redirectionType") val type: ActionTypeJson,
+                                       @SerializedName("type") val typeActionUrl: ActionTypeUrlJson?,
+                                       @SerializedName("redirectionValue") val value: String,
+                                       @SerializedName("label") val text: String?)
 
         data class ValorizationJson(
                 @SerializedName("discountAmount") val totalDiscount: Double,

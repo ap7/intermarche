@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.store.prospectus
 
 import com.intermarche.moninter.domain.product.Benefit
 
-data class ProspectusProduct(val id: Int,
+data class ProspectusProduct(val id: Long,
                              val ean13: String?,
                              val label: String?,
                              val brand: String?,

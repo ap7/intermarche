@@ -7,7 +7,7 @@ data class ProspectusProductListResponseJson(@SerializedName("products") val pro
                                              @SerializedName("universes") val universes: List<ProspectusUniverseJson>)
 
 data class ProspectusProductJson(
-        @SerializedName("idProduit") val productId: Int?,
+        @SerializedName("idProduit") val productId: Long?,
         @SerializedName("libelle") val label: String?,
         @SerializedName("marque") val brand: String?,
         @SerializedName("prix") val price: String?,

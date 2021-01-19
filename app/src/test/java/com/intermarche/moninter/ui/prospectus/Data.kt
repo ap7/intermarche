@@ -30,7 +30,7 @@ class Data {
         )
 
         fun prospectusProduct(
-                id: Int,
+                id: Long,
                 ean13: String? = "ean13_$id",
                 label: String? = "label_$id",
                 brand: String? = "brand_$id",

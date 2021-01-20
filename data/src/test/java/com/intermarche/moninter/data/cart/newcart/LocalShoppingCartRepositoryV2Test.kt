@@ -91,6 +91,7 @@ class LocalShoppingCartRepositoryV2Test {
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
         given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
         given(dao.insert(any())).willReturn(Completable.complete())
+        given(dao.getSellerQuantityEvents(any())).willReturn(Single.just(emptyList()))
         ItmSchedulers.initForTests()
     }
 
@@ -153,6 +154,66 @@ class LocalShoppingCartRepositoryV2Test {
             })
             verify(dao).insert(argThat {
                 it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 2 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID
+            })
+        }
+    }
+
+    @Test
+    fun should_add_product_in_memory_and_merge_new_event_with_old_one_ITM() {
+        // Given
+        given(dao.getSellerQuantityEvents(any())).willReturn(Single.just(emptyList()),
+                                                             Single.just(listOf(quantityEvent(productId = "3571492480009",
+                                                                                              privateData = "private data",
+                                                                                              productJson = "",
+                                                                                              quantityDiff = 1,
+                                                                                              date = 34,
+                                                                                              itemId = "1516",
+                                                                                              sellerId = ITM_SELLER_ID,
+                                                                                              lastQuantity = 0))))
+
+        // When
+        repository.addProductToCart(defaultProduct, 1, {})
+        repository.addProductToCart(defaultProduct, 2) {}
+
+        // Then
+        assertThat(repository[defaultProduct.getIdProduct()]!!.product).isEqualTo(defaultProduct)
+        assertThat(repository[defaultProduct.getIdProduct()]!!.quantityIncrementCount).isEqualTo(3)
+        inOrder(dao) {
+            verify(dao).insert(argThat {
+                it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID && it.lastQuantity == 0
+            })
+            verify(dao).updateEvent(argThat {
+                it.productId == defaultProduct.idProduit && it.itemId == defaultProduct.itemId && it.quantityDiff == 3 && it.type == QUANTITY && it.sellerId == ITM_SELLER_ID && it.lastQuantity == 0
+            })
+        }
+    }
+
+    @Test
+    fun should_update_mkp_product_in_memory_and_update_existing_event_with_new_one() {
+        // Given
+        given(dao.getSellerQuantityEvents(any())).willReturn(Single.just(emptyList()),
+                                                             Single.just(listOf(quantityEvent(productId = "00cdc118-887e-4cf3-8320-5fa0cdd34e50",
+                                                                                              privateData = "private data",
+                                                                                              productJson = "",
+                                                                                              quantityDiff = 1,
+                                                                                              date = 34,
+                                                                                              itemId = "91156",
+                                                                                              sellerId = "2000",
+                                                                                              lastQuantity = 0))))
+
+        // When
+        repository.addMkpProductToCart(defaultMkpProduct, "91156", quantityDiff = 1, isUserConnected = false, onSuccess = {})
+        repository.addMkpProductToCart(defaultMkpProduct, "91156", quantityDiff = 2, isUserConnected = false, onSuccess = {})
+
+        // Then
+        Truth.assertThat(repository[defaultMkpProduct.itemId!!, "91156"]!!.product).isEqualTo(defaultMkpProduct)
+        Truth.assertThat(repository[defaultMkpProduct.getIdProduct("91156"), "91156"]!!.quantityIncrementCount).isEqualTo(3)
+        inOrder(dao) {
+            verify(dao).insert(argThat {
+                it.productId == defaultMkpProduct.idProduit && it.itemId == defaultMkpProduct.itemId && it.quantityDiff == 1 && it.type == QUANTITY && it.sellerId == "2000" && it.lastQuantity == 0
+            })
+            verify(dao).updateEvent(argThat {
+                it.productId == defaultMkpProduct.idProduit && it.itemId == defaultMkpProduct.itemId && it.quantityDiff == 3 && it.type == QUANTITY && it.sellerId == "2000" && it.lastQuantity == 0
             })
         }
     }

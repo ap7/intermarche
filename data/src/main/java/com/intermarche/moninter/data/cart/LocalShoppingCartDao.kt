@@ -10,6 +10,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.TypeConverter
+import androidx.room.Update
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cart.DaoCartEventType.CLEAR
 import com.intermarche.moninter.data.cart.DaoCartEventType.COMMENT
@@ -86,6 +87,16 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
     fun insert(event: DaoCartEvent): Completable = Completable.create { emitter ->
         insertEvent(event)
         emitter.onComplete()
+    }
+
+    fun updateEvent(event: DaoCartEvent): Completable = Completable.create {
+        wrappedDao.updateDaoEvent(event)
+        it.onComplete()
+    }
+
+    fun getSellerQuantityEvents(sellerId: String): Single<List<DaoCartEvent>> = Single.create<List<DaoCartEvent>> { emitter ->
+        val events = wrappedDao.getSellerQuantityEvent(sellerId)
+        emitter.onSuccess(events)
     }
 
     fun insertEvent(event: DaoCartEvent) {
@@ -183,6 +194,9 @@ abstract class ShoppingCartItemsDao {
     @Query("SELECT * FROM dao_cart_event WHERE item_id IS NOT NULL ORDER BY id ASC")
     abstract fun getAllEventsV2(): List<DaoCartEvent>
 
+    @Query("SELECT * FROM dao_cart_event WHERE item_id IS NOT NULL AND seller_id = :sellerId AND type = :type")
+    abstract fun getSellerEvents(sellerId: String, type: DaoCartEventType): List<DaoCartEvent>
+
     @Transaction
     open fun replaceSnapshot(validatedEventIds: List<Long>, newEvents: List<DaoCartEvent>, isUserConnected: Boolean) {
         if (isUserConnected) {
@@ -191,6 +205,10 @@ abstract class ShoppingCartItemsDao {
             insertAll(newEvents)
         }
     }
+
+    fun getSellerQuantityEvent(sellerId: String) = getSellerEvents(sellerId, QUANTITY)
+
+    fun updateDaoEvent(event: DaoCartEvent) = updateEvent(event)
 
     /*
       we should not remove CLEAR event ,
@@ -218,6 +236,9 @@ abstract class ShoppingCartItemsDao {
 
     @Query("DELETE FROM dao_cart_event WHERE id IN (:entries)")
     protected abstract fun removeEntries(entries: List<Long>)
+
+    @Update()
+    protected abstract fun updateEvent(event: DaoCartEvent)
 
     @Insert(onConflict = OnConflictStrategy.FAIL)
     protected abstract fun insertAll(event: List<DaoCartEvent>)

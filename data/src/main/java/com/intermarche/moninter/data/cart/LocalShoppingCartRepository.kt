@@ -262,8 +262,7 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                                                  offerId = it.offerId,
                                                                                                  acceptsSubstitution = false,
                                                                                                  isSynced = true,
-                                                                                                 price = it.amount
-                                                                                                         ?: it.price * it.quantity,
+                                                                                                 price = event.amount ?: (it.amount ?: 0.0) * event.quantityDiff,
                                                                                                  comment = "",
                                                                                                  seller = CartSeller(sellerId, product.marketPlace?.seller?.name)))
                                                     }
@@ -439,17 +438,20 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         val toComplete = mutableListOf<Completable>()
 
         if (units != 0) {
-            toComplete += dao.insert(quantityEvent(productId = product.idProduit,
-                                                   privateData = product.privateData ?: "",
-                                                   productJson = productConverter.toJson(product),
-                                                   quantityDiff = units,
-                                                   comment = currentComment,
-                                                   date = System.currentTimeMillis(),
-                                                   itemId = if (FeatureFlippingConfig.isMarketplacev2Enabled()) product.itemId else null,
-                                                   itemParentId = product.itemParentId,
-                                                   catalog = product.toCatalogType(),
-                                                   sellerId = ITM_SELLER_ID,
-                                                   lastQuantity = currentCartItemQuantity))
+            val event = quantityEvent(productId = product.idProduit,
+                                      privateData = product.privateData ?: "",
+                                      productJson = productConverter.toJson(product),
+                                      quantityDiff = units,
+                                      comment = currentComment,
+                                      date = System.currentTimeMillis(),
+                                      itemId = if (FeatureFlippingConfig.isMarketplacev2Enabled()) product.itemId else null,
+                                      itemParentId = product.itemParentId,
+                                      catalog = product.toCatalogType(),
+                                      sellerId = ITM_SELLER_ID,
+                                      lastQuantity = currentCartItemQuantity)
+            toComplete += if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                mergeQuantityEvent(event)
+            } else dao.insert(event)
         }
 
         compositeDisposable += Completable.concat(toComplete)
@@ -496,7 +498,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                                             quantityGlobal = quantityDiff + currentCartItemQuantity,
                                                                                             offerId = offerId,
                                                                                             date = System.currentTimeMillis())
-            toComplete += dao.insert(cartEvent)
+            toComplete += if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                mergeQuantityEvent(cartEvent)
+            } else dao.insert(cartEvent)
         }
 
         dao.writeDetailsPaniers(null)
@@ -549,23 +553,43 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
 
     }
 
+    //Merge the new Quantity event with current one in the dao if present
+    private fun mergeQuantityEvent(event: DaoCartEvent): Completable {
+        return event.sellerId?.let { sellerId ->
+            dao.getSellerQuantityEvents(sellerId)
+                    .flatMapCompletable {
+                        if (it.isEmpty()) {
+                            //No old event => insert new one
+                            dao.insert(event)
+                        } else it.lastOrNull { it.itemId == event.itemId }?.let { oldEvent ->
+                            //update old event with the new one
+                            val mergedEvent = event.copy(quantityDiff = event.quantityDiff + oldEvent.quantityDiff, lastQuantity = oldEvent.lastQuantity, id = oldEvent.id)
+                            dao.updateEvent(mergedEvent)
+                        } ?: dao.insert(event)
+                    }
+        } ?: dao.insert(event)
+    }
+
     override fun deleteListOfProductsToCart(products: List<Product>): Completable {
         return Flowable.fromIterable(
                 products
         ).flatMapCompletable {
             val currentItem = if (FeatureFlippingConfig.isMarketplacev2Enabled()) cartV2[ITM_SELLER_ID]?.get(it.itemId) else cart[it.idProduit]
             val currentCartItemQuantity = currentItem?.quantityIncrementCount ?: 0
-            dao.insert(quantityEvent(productId = it.idProduit,
-                                     privateData = it.privateData ?: "",
-                                     quantityDiff = 0 - currentCartItemQuantity,
-                                     comment = "",
-                                     productJson = productConverter.toJson(it),
-                                     date = System.currentTimeMillis(),
-                                     itemId = if (FeatureFlippingConfig.isMarketplacev2Enabled()) it.itemId else null,
-                                     itemParentId = it.itemParentId,
-                                     catalog = it.toCatalogType(),
-                                     sellerId = ITM_SELLER_ID,
-                                     lastQuantity = currentCartItemQuantity))
+            val event = quantityEvent(productId = it.idProduit,
+                                      privateData = it.privateData ?: "",
+                                      quantityDiff = 0 - currentCartItemQuantity,
+                                      comment = "",
+                                      productJson = productConverter.toJson(it),
+                                      date = System.currentTimeMillis(),
+                                      itemId = if (FeatureFlippingConfig.isMarketplacev2Enabled()) it.itemId else null,
+                                      itemParentId = it.itemParentId,
+                                      catalog = it.toCatalogType(),
+                                      sellerId = ITM_SELLER_ID,
+                                      lastQuantity = currentCartItemQuantity)
+            if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                mergeQuantityEvent(event)
+            } else dao.insert(event)
         }
                 .subscribeOn(ItmSchedulers.computation())
 

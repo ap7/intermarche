@@ -236,7 +236,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
             }
         })
         viewModel.goToSmartConsoPreferencesObservable.observe(this, Observer { eventLabel ->
-            tagManager.tagEvent(this, appellant = getString(R.string.interaction_score_innit_perso_score), eventLabel = getString(eventLabel))
+            tagManager.tagEvent(this, appellant = getString(R.string.interaction_score_innit_perso_score), eventLabel = getString(eventLabel), eventPageName = ITM_PRODUCT_DETAILS_SCREEN_NAME)
             if (viewModel.isUserSignedIn()) {
                 goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
             } else {

@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.network.DynamicPositionsRepositoryImp
 import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
 import com.intermarche.moninter.data.network.faq.FAQRepositoryImp
+import com.intermarche.moninter.data.network.mobileLanding.MobileLandingImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -36,12 +37,14 @@ import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.faq.FAQRepository
+import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
@@ -291,6 +294,18 @@ class DomainModule {
     @Singleton
     fun provideFAQRepository(remoteConfigContract: RemoteConfigContract): FAQRepository {
         return FAQRepositoryImp(remoteConfigContract = remoteConfigContract)
+    }
+
+    @Provides
+    @Singleton
+    fun provideMobileLandingRepository(remoteConfigContract: RemoteConfigContract): MobileLandingRepository {
+        return MobileLandingImp(remoteConfigContract = remoteConfigContract)
+    }
+
+    @Provides
+    @Singleton
+    fun provideMobileLandingUseCase(mobileLandingRepo: MobileLandingRepository): MobileLandingUseCase {
+        return MobileLandingUseCase(mobileLandingRepo)
     }
 
     @Provides

@@ -68,10 +68,12 @@ import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -161,6 +163,7 @@ import com.intermarche.moninter.ui.favourite.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
+import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
@@ -702,6 +705,12 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideAccountFAQViewModelFactory(faqRepo: FAQRepository): AccountFAQViewModelFactory {
         return AccountFAQViewModelFactory(faqRepo)
+    }
+
+    @Provides
+    @Singleton
+    fun provideMobileLandingViewModelFactory(mobileLandingUsecase: MobileLandingUseCase): MobileLandingViewModelFactory {
+        return MobileLandingViewModelFactory(mobileLandingUsecase)
     }
 
     @Provides

@@ -47,6 +47,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteShoppingListsActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
@@ -58,6 +59,7 @@ import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -176,11 +178,13 @@ class UriToIntentMapper(private val activity: BaseActivity,
                     it.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
                     it.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent(emitter)
                     it.matches(FAVOURITE_PATH.toRegex()) -> manageFavouritePath(emitter)
+                    it.matches(FAQ_PATH.toRegex()) -> emitter.onSuccess(AccountFAQActivity.createIntent(activity, true, false))
                     it.matches(FAVOURITE_USUAL_PRODUCTS_PATH.toRegex()) -> manageUsualProductsPath(emitter)
                     it.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath(emitter)
                     it.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(uri, emitter)
                     it.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri, emitter)
                     it.matches(SEARCH_PATH_PATTERN.toRegex()) -> emitter.onSuccess(searchIntent(uri))
+                    it.matches(MOBILE_LANDING_PATH.toRegex()) -> emitter.onSuccess(mobileLandingIntent(uri))
                     it.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
                     it.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
                     it.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(EmailActivationActivity.createIntentWithUri(activity, uri))
@@ -530,6 +534,11 @@ class UriToIntentMapper(private val activity: BaseActivity,
         return keyword?.let {
             SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(it, filters))
         } ?: splashScreenIntent
+    }
+
+    private fun mobileLandingIntent(uri: Uri): Intent {
+        var keyword = uri.lastPathSegment
+        return MobileLandingActivity.createIntent(activity, keyword ?: "")
     }
 
     @SuppressLint("CheckResult")

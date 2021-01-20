@@ -72,6 +72,7 @@ import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
+import com.intermarche.moninter.ui.mobileLanding.MobileLandingActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
@@ -228,6 +229,7 @@ interface AppComponent {
     fun inject(accountContactFormDetailsActivity: AccountContactFormDetailsActivity)
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
+    fun inject(mobileLandingActivity: MobileLandingActivity)
     fun inject(faqActivity: AccountFAQActivity)
     fun inject(faqActivity: AccountFAQDetailActivity)
     fun inject(additivesActivity: ProductAdditivesExplanationActivity)

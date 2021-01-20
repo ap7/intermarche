@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.mobileLanding.MobileLandingBannerViewHolder" />
+	</data>
+
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:layout_width="match_parent"
+		android:layout_height="146dp">
+
+		<ImageView
+			android:id="@+id/image_background"
+			imageUrl="@{model.imageBanner}"
+			placeholder="@{@drawable/placeholder_landing}"
+			android:layout_width="match_parent"
+			android:layout_height="146dp"
+			android:adjustViewBounds="true"
+			android:scaleType="fitXY"
+			android:src="@drawable/placeholder_landing"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
+
+		<ImageView
+			android:layout_width="@dimen/value_0dp"
+			android:layout_height="10dp"
+			android:src="@drawable/bg_body_smart_conso_recap"
+			app:layout_constraintBottom_toBottomOf="@id/image_background"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent" />
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

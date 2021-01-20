@@ -483,6 +483,11 @@
             android:screenOrientation="portrait"
             android:label="@string/recap_address_title"/>
 
+		<activity android:name=".ui.mobileLanding.MobileLandingActivity"
+			android:screenOrientation="portrait"
+			android:theme="@style/AppTheme.SmartConso"
+			android:label="@string/recap_address_title"/>
+
     </application>
 
 </manifest>

@@ -134,10 +134,6 @@ android {
 
         multiDexEnabled true
 
-        firebaseAppDistribution {
-            serviceCredentialsFile = "$projectDir/api-project-551131903209-0c1258721643.json"
-            groups = "stime"
-        }
     }
 
     signingConfigs {
@@ -188,12 +184,6 @@ android {
             buildConfigField "String", "QUEUE_EVENT_ALIAS", "\"mobiledev\""
 
             buildConfigField "String", "USABILLA_APP_ID", "\"${usabilla_dev_app_id}\""
-
-            firebaseAppDistribution {
-                releaseNotes = releaseCommits()
-                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
-                groups = "team-mobile"
-            }
         }
 
         auto {
@@ -215,7 +205,7 @@ android {
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
-                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                serviceCredentialsFile = "$projectDir/intermarche-recette-1e07ad44cfba.json"
                 groups = "team-mobile, homologateurs-tnr"
             }
         }
@@ -228,7 +218,7 @@ android {
 
             firebaseAppDistribution {
                 releaseNotes = releaseCommits()
-                serviceCredentialsFile = "$projectDir/intermarche-development-da0a18a20f26.json"
+                serviceCredentialsFile = "$projectDir/intermarche-recette-1e07ad44cfba.json"
                 groups = "team-mobile, tests-de-charge"
             }
         }

@@ -952,7 +952,9 @@ class TagManager(private val tagLooper: TagLooper,
                                                                value = eventLabel?.toSlugify()
                                                                        ?: defineValue(it.value as String)
                                                                        ?: UNDEFINED, values = null))
-                    EVENT_SCREEN_KEY -> if (eventPageName != null) eventPageName else {
+                    EVENT_SCREEN_KEY -> if (eventPageName != null) {
+                        newParams.add(FieldJson(it.key, value = eventPageName, values = null))
+                    } else {
                         newParams.add(FieldJson(it.key, value =
                         if (it.value.toString().startsWith(PREFIX_GA)) {
                             tagContext.screensVariables[EVENT_SCREEN_KEY]

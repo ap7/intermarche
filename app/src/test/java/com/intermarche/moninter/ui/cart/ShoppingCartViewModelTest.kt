@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
@@ -564,6 +565,17 @@ class ShoppingCartViewModelTest {
         val isPresentAlcoholProduct = viewModel.isPresentAlcoholProduct()
         //Then(
         assertFalse(isPresentAlcoholProduct)
+    }
+
+    @Test
+    fun should_not_fire_sync_when_store_no_ecommerce(){
+        //Given
+        given(storesManager.observeStoreStatus(any())).willAnswer {Observable.just( StorePresent(store.copy(services = emptyList()) ))}
+        //When
+        val test =  viewModel.syncCart().test()
+        //Then
+        verify(shoppingCart, never()).syncCart()
+        test.assertError(NotECommerceStoreException)
     }
 
 }

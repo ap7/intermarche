@@ -30,6 +30,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -53,6 +54,7 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.rxkotlin.combineLatest
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
@@ -74,7 +76,14 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct()
 
-    fun syncCart(): Completable = shoppingCart.syncForCheckout()
+    fun syncCart(): Completable = observeStoreEcommerceStatus().flatMapCompletable {
+        if (it){
+            shoppingCart.syncForCheckout()
+        }
+        else{
+            Completable.error(NotECommerceStoreException)
+        }
+    }
 
     fun observeShoppingCart(carType: CartType = ITM): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         return Observables.combineLatest(

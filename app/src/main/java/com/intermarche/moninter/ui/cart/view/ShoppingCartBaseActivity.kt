@@ -26,6 +26,7 @@ import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -243,15 +244,18 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { swipeRefresh.isRefreshing = true }
-                .doFinally { swipeRefresh.isRefreshing = false }
+                .doFinally { swipeRefresh.isRefreshing=false }
                 .subscribe({
+
                                val stockChanged = viewModel.getStockChanged()
                                showStockChangedDialog(stockChanged)
 
                            }, {
-
-                               Timber.e(it)
-                               displaySnackbar(it.toCommonErrorString(resources))
+                               if (it == NotECommerceStoreException){
+                                   swipeRefresh.isEnabled = false
+                               }else{
+                                   Timber.e(it)
+                                   displaySnackbar(it.toCommonErrorString(resources))}
                            })
     }
 

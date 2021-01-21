@@ -97,7 +97,6 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
                    customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel, featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
                    weightUnit = weightUnit,
                    libelleGrammage = libelleGrammage,
-                   isPresentAlcoholProduct = isPresentAlcoholProduct ?: false,
                    isRecommended = isRecommended,
                    provider = provider)
 }

@@ -72,7 +72,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     var listener: Listener? = null
     var clearLiveData = MutableLiveData<List<Item>>()
 
-    fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct
+    fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct()
 
     fun syncCart(): Completable = shoppingCart.syncForCheckout()
 

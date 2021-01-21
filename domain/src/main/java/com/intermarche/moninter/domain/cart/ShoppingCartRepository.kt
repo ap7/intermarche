@@ -36,6 +36,11 @@ interface UserShoppingCartRepository {
     val cartId: String?
 
     /**
+     * Get the flag alcohol present product for the cart.
+     */
+    val isPresentAlcoholProduct: Boolean
+
+    /**
      * Obtain the item in cart with the given identifier (or null if it is absent from shoppingCart)
      *
      * idProduct(itemId) is the identifier of every product in new cart
@@ -101,8 +106,6 @@ interface SyncingCartRepository {
      * @param synchronizedItems the contents of the snapshot
      */
     fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String? = null)
-
-    fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String? = null): Completable
 
     /**
      * Drop the contents of the basket (because account requested a disconnect).

@@ -74,7 +74,9 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
         detailPaniers = detailPaniers?.toDomain(),
         lotProductsList = lotProductsList?.map {
             it.toDomain()
-        } ?: emptyList())
+        } ?: emptyList(),
+        isPresentAlcoholProduct = isPresentAlcoholProduct?: false
+        )
 
 private fun ItemLotJson.toDomain(): LotProductItem = LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
 

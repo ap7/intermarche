@@ -68,7 +68,7 @@ class LocalShoppingCartRepositoryTest {
         FeatureFlippingLocal.init(mock())
         given(converter.toJson(any())).willReturn("____product____")
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
+        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
         given(dao.insert(any())).willReturn(Completable.complete())
         ItmSchedulers.initForTests()
     }
@@ -262,14 +262,15 @@ class LocalShoppingCartRepositoryTest {
         val lastSynchronizedDateTime = ZonedDateTime.now()
         val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY, "")
         val isUserConnected = true
-
+        val isPresentAlcoholProduct = true
         val validatedItems = listOf(
                 validatedEvent
         )
         val items = listOf(
                 Item(defaultProduct, 1, acceptsSubstitution = true, isSynced = true)
         )
-        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items.toJavaArrayList(), null, null, true, 127.5, emptyList(), emptyList(), conflict = mock(), lotProductsList = emptyList())
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items.toJavaArrayList(), null, null, true, 127.5, emptyList(), emptyList(), conflict = mock(), lotProductsList = emptyList(), isPresentAlcoholProduct = isPresentAlcoholProduct)
+
 
         // When
         repository.setSnapshotAfterSync(validatedItems, synchronizedItems, isUserConnected, cartId = "CART_ID")
@@ -285,8 +286,8 @@ class LocalShoppingCartRepositoryTest {
                 eq(127.5),
                 ArgumentMatchers.isNull(),
                 eq(isUserConnected),
-                eq("CART_ID")
-
+                eq("CART_ID"),
+                eq(isPresentAlcoholProduct)
         )
 
     }

@@ -96,6 +96,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
             return@run anonymousCartId
         }
 
+    override val isPresentAlcoholProduct: Boolean
+        get() = dao.isAlcoholPresentProduct
+
     private fun getAnonymousCartId(): String {
         val currentDate = Calendar.getInstance().time
         val simpleDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ", Locale.FRANCE)
@@ -736,38 +739,41 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     }
 
     override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String?) {
-        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?) = when (synchronizedItems) {
+        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?, isPresentAlcoholProduct) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
-                              null,
-                              false,
-                              null,
-                              null)
+                    null,
+                    false,
+                    null,
+                    null,
+                    false)
             is FilledSynchronizedItems -> {
                 val eventsV2 = getNewSnapshotEventsV2(synchronizedItems)
                 tuple(if (FeatureFlippingConfig.isMarketplacev2Enabled()) eventsV2 else synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
-                      synchronizedItems.lastSynchronizedDateTime,
-                      synchronizedItems.acceptsSubstitution,
-                      synchronizedItems.amount,
-                      synchronizedItems.detailPaniers
+                        synchronizedItems.lastSynchronizedDateTime,
+                        synchronizedItems.acceptsSubstitution,
+                        synchronizedItems.amount,
+                        synchronizedItems.detailPaniers,
+                        synchronizedItems.isPresentAlcoholProduct
                 )
             }
         }
 
-        compositeDisposable += dao
-                .replaceSnapshot(validatedEventIds = validatedItems.map { it.id },
-                                 newEvents = newEvents,
-                                 lastSnapshotDate = lastSnapshotDate,
-                                 substitutionStatus = isSubstitutable,
-                                 snapshotPrice = snapshotPrice,
-                                 isUserConnected = isUserConnected,
-                                 detailsPaniers = detailsPanier,
-                                 cartId = cartId)
-                .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
-                .doOnComplete { onChange.onNext(some(synchronizedItems)) }
-                .subscribeOn(ItmSchedulers.computation())
-                .subscribe({}, {
-                    Timber.e(it)
-                })
+        compositeDisposable += dao.replaceSnapshot(
+                validatedEventIds = validatedItems.map { it.id },
+                newEvents = newEvents,
+                lastSnapshotDate = lastSnapshotDate,
+                substitutionStatus = isSubstitutable,
+                snapshotPrice = snapshotPrice,
+                isUserConnected = isUserConnected,
+                detailsPaniers = detailsPanier,
+                cartId = cartId,
+                isPresentAlcoholProduct = isPresentAlcoholProduct)
+            .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
+            .doOnComplete { onChange.onNext(some(synchronizedItems)) }
+            .subscribeOn(ItmSchedulers.computation())
+            .subscribe({}, {
+                Timber.e(it)
+            })
     }
 
     private fun getNewSnapshotEventsV2(synchronizedItems: FilledSynchronizedItems): List<DaoCartEvent> {
@@ -775,40 +781,6 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         synchronizedItems.carts?.map { it.items.map { item -> events.add(item.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime)) } }
         return events
     }
-
-    override fun setSnapshotAfterSyncBlocking(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String?): Completable {
-
-        val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?) = when (synchronizedItems) {
-            is Empty -> tuple(emptyList<DaoCartEvent>(),
-                              null,
-                              false,
-                              null,
-                              null)
-            is FilledSynchronizedItems -> {
-                val eventsV2 = getNewSnapshotEventsV2(synchronizedItems)
-                tuple(if (FeatureFlippingConfig.isMarketplacev2Enabled()) eventsV2 else synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
-                      synchronizedItems.lastSynchronizedDateTime,
-                      synchronizedItems.acceptsSubstitution,
-                      synchronizedItems.amount,
-                      synchronizedItems.detailPaniers)
-            }
-        }
-
-        return dao
-                .replaceSnapshot(validatedEventIds = validatedItems.map { it.id },
-                                 newEvents = newEvents,
-                                 lastSnapshotDate = lastSnapshotDate,
-                                 substitutionStatus = isSubstitutable,
-                                 snapshotPrice = snapshotPrice,
-                                 detailsPaniers = detailsPanier,
-                                 isUserConnected = isUserConnected,
-                                 cartId = cartId
-                )
-                .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
-                .doOnComplete { onChange.onNext(some(synchronizedItems)) }
-                .subscribeOn(ItmSchedulers.computation())
-    }
-
 
     private fun Item.toSnapshotEvent(lastSynchronizedDateTime: ZonedDateTime) = snapshotEvent(
             productId = product.idProduit,

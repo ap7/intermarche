@@ -41,6 +41,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         private const val SNAPSHOT_PRICE = "snapshot price"
         private const val PRICE_FACTOR = 10000.0
         private const val CART_ID = "cart identifier"
+        private const val ALCOHOL_PRESENT_PRODUCT = "alcohol_presesnt_product"
     }
 
     private val sharedPref = context.getSharedPreferences("cart_snapshot", Context.MODE_PRIVATE)
@@ -62,6 +63,9 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         } else {
             null
         }
+
+    val isAlcoholPresentProduct: Boolean
+        get() = sharedPref.getBoolean(ALCOHOL_PRESENT_PRODUCT, false)
 
     val detailsPanier: DetailsPaniers?
         get() {
@@ -131,13 +135,15 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
                         snapshotPrice: Double?,
                         detailsPaniers: DetailsPaniers?,
                         isUserConnected: Boolean,
-                        cartId: String?) = Completable.create { emitter ->
-
+                        cartId: String?,
+                        isPresentAlcoholProduct: Boolean)
+            = Completable.create { emitter ->
         wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isUserConnected)
         writeDetailsPaniers(detailsPaniers)
         writeLastSnapshotDate(lastSnapshotDate)
         writeSubstitutable(substitutionStatus)
         writeSnapshotPrice(snapshotPrice)
+        writeIsPresentAlcoholProduct(isPresentAlcoholProduct)
         if (cartId != null) this.cartId = cartId
         emitter.onComplete()
     }
@@ -165,6 +171,10 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         } else {
             sharedPref.edit().putLong(SNAPSHOT_PRICE, (snapshotPrice * PRICE_FACTOR).toLong()).apply()
         }
+    }
+
+    private fun writeIsPresentAlcoholProduct(isAlcoholPresentProduct: Boolean) {
+        sharedPref.edit().putBoolean(ALCOHOL_PRESENT_PRODUCT, isAlcoholPresentProduct).apply()
     }
 
     fun writeDetailsPaniers(detailsPaniers: DetailsPaniers?) {

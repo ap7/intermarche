@@ -169,14 +169,10 @@ class ShoppingCartTest {
     @Test
     fun should_have_flag_alcohol_when_alcohol_item() {
         // Given
-        val itemsFromRepository = listOf(
-                defaultProduct.copy(idProduit = "ean1", isPresentAlcoholProduct = true).toItem(quantity = 1),
-                defaultProduct.copy(idProduit = "ean2", isPresentAlcoholProduct = false).toItem(quantity = 2)
-        )
-        given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
+        given(cartRepository.isPresentAlcoholProduct).willReturn(true)
 
         // When
-        val isPresentAlcoholProduct = localShoppingCart.isPresentAlcoholProduct
+        val isPresentAlcoholProduct = localShoppingCart.isPresentAlcoholProduct()
 
         // Then
         assertThat(isPresentAlcoholProduct).isTrue()
@@ -185,14 +181,10 @@ class ShoppingCartTest {
     @Test
     fun should_not_have_flag_alcohol_when_no_alcohol_item() {
         // Given
-        val itemsFromRepository = listOf(
-                defaultProduct.copy(idProduit = "ean1", isPresentAlcoholProduct = false).toItem(quantity = 1),
-                defaultProduct.copy(idProduit = "ean2", isPresentAlcoholProduct = false).toItem(quantity = 2)
-        )
-        given(cartRepository.getAll(ITM)).willReturn(itemsFromRepository)
+        given(cartRepository.isPresentAlcoholProduct).willReturn(false)
 
         // When
-        val isPresentAlcoholProduct = localShoppingCart.isPresentAlcoholProduct
+        val isPresentAlcoholProduct = localShoppingCart.isPresentAlcoholProduct()
 
         // Then
         assertThat(isPresentAlcoholProduct).isFalse()

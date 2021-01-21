@@ -144,8 +144,7 @@ class ProductSearchApiTest {
                             collectorPoint = 0,
                             marketPlace = null,
                             catalog = PDV,
-                            lotListProductsJson = null,
-                            isPresentAlcoholProduct = false
+                            lotListProductsJson = null
                     )
 
                 }

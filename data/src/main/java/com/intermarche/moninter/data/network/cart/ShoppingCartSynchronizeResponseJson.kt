@@ -19,7 +19,9 @@ class ShoppingCartSynchronizeResponseJson {
             @SerializedName("detailPaniers") val detailPaniers: DetailsPaniersJson? = null,
             @SerializedName("identifiantPanier") val cartId: String? = null,
             @SerializedName("metaData") val metaData: MetaDataJson? = null,
-            @SerializedName("lots") val lotProductsList: List<ItemLotJson>? = null) {
+            @SerializedName("lots") val lotProductsList: List<ItemLotJson>? = null,
+            @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null
+    ) {
 
         data class ItemJson(
                 @SerializedName("product") val product: ProductJson,

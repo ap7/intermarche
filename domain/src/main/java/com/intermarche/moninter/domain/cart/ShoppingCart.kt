@@ -177,8 +177,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     var detailsPaniers: DetailsPaniers? = null
     var lotListProducts: MutableList<LotProductItem>? = mutableListOf()
 
-    val isPresentAlcoholProduct: Boolean
-        get() = getItems(ITM).any { it.product.isPresentAlcoholProduct }
+    fun isPresentAlcoholProduct(): Boolean = shoppingCartRepository.isPresentAlcoholProduct
 
     fun getSellerCount(): Int {
         return shoppingCartRepository.getAllCartItemsV2().filter { it.value.isNotEmpty() }.keys.count()

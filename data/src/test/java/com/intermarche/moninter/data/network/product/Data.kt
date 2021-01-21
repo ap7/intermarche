@@ -208,7 +208,6 @@ class Data {
                                  standardProductScoreInnit = null,
                                  customProductScoreInnit = null,
                                  libelleGrammage = null,
-                                 isPresentAlcoholProduct = false,
                                  weightUnit = null,
                                  provider = null,
                                  isRecommended = false)
@@ -242,8 +241,7 @@ class Data {
                                 isMarketPlace = false,
                                 collector = null,
                                 imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"),
-                                idProduitNtf = "",
-                                isPresentAlcoholProduct = false)
+                                idProduitNtf = "")
 
 
         val pviProduct = Product(idProduit = "3571492480010",
@@ -270,8 +268,7 @@ class Data {
                                  isAvailableInStore = true,
                                  collector = null,
                                  imageUrls = emptyList(),
-                                 idProduitNtf = "",
-                                 isPresentAlcoholProduct = false)
+                                 idProduitNtf = "")
     }
 }
 

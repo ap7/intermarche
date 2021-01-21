@@ -89,7 +89,7 @@ class LocalShoppingCartRepositoryV2Test {
         given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(true)
         given(converter.toJson(any())).willReturn("____product____")
         given(dao.getAllEvents()).willReturn(Single.just(emptyList()))
-        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
+        given(dao.replaceSnapshot(any(), any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Completable.complete())
         given(dao.insert(any())).willReturn(Completable.complete())
         given(dao.getSellerQuantityEvents(any())).willReturn(Single.just(emptyList()))
         ItmSchedulers.initForTests()
@@ -341,14 +341,14 @@ class LocalShoppingCartRepositoryV2Test {
         val lastSynchronizedDateTime = ZonedDateTime.now()
         val validatedEvent = CartEvent(12345L, "productId", "privateData", 1, true, true, now(), CartEventType.QUANTITY, "", itemId = "productId")
         val isUserConnected = true
-
+        val isPresentAlcoholProduct = true
         val validatedItems = listOf(
                 validatedEvent
         )
         val items = listOf(
                 Item(defaultProduct, 1, acceptsSubstitution = true, isSynced = true)
         )
-        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items.toJavaArrayList(), null, null, true, 127.5, emptyList(), emptyList(), conflict = mock(), lotProductsList = emptyList(), carts = listOf(Cart("cartID", cartType = CartType.PDV, items = items.toJavaArrayList(), numberItems = 1, amount = 127.5, acceptsSubstitution = true, seller = null, conflict = null, valorization = null, animations = null, lotProductsList = null)))
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime, items.toJavaArrayList(), null, null, true, 127.5, emptyList(), emptyList(), conflict = mock(), lotProductsList = emptyList(), carts = listOf(Cart("cartID", cartType = CartType.PDV, items = items.toJavaArrayList(), numberItems = 1, amount = 127.5, acceptsSubstitution = true, seller = null, conflict = null, valorization = null, animations = null, lotProductsList = null)), isPresentAlcoholProduct = isPresentAlcoholProduct)
 
         // When
         repository.setSnapshotAfterSync(validatedItems, synchronizedItems, isUserConnected, cartId = "CART_ID")
@@ -364,8 +364,8 @@ class LocalShoppingCartRepositoryV2Test {
                 eq(127.5),
                 ArgumentMatchers.isNull(),
                 eq(isUserConnected),
-                eq("CART_ID")
-
+                eq("CART_ID"),
+                eq(isPresentAlcoholProduct)
         )
 
     }

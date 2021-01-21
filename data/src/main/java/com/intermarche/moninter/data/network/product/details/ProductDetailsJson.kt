@@ -47,7 +47,6 @@ data class ProductDetailsJson(
         @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean = true,
         @SerializedName("produitsHeterogenes") val productsHeterogeneous: List<ProductJson>? = emptyList(),
         @SerializedName("alternativeProducts", alternate = ["produitsAnnexes"]) val alternativeProductsJson: List<AlternativeProductJson>? = emptyList(),
-        @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean?,
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
@@ -199,7 +198,5 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             catalog = marketPlace?.let { MKP } ?: PDV,
             lotListProductsJson = lotListProductsJson,
             weightUnit = categories?.global?.weightUnit,
-            libelleGrammage = categories?.global?.libelleGrammage,
-            isPresentAlcoholProduct = isPresentAlcoholProduct
-    )
+            libelleGrammage = categories?.global?.libelleGrammage)
 }

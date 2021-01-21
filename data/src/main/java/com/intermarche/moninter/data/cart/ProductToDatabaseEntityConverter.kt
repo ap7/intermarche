@@ -67,7 +67,6 @@ private fun ProductEntity.asDomain(isCurrentBenefitEnabled: Boolean = false) = P
         isMarketPlace = marketPlace != null,
         marketPlace = marketPlace?.asDomaine(),
         libelleGrammage = libelleGrammage,
-        isPresentAlcoholProduct = isPresentAlcoholProduct,
         weightUnit = weightUnit,
         itemId = itemId,
         itemParentId = itemParentId
@@ -106,7 +105,6 @@ private fun Product.asEntity() = ProductEntity(
         catalog = if (marketPlace != null) "MKP" else "PDV",
         marketPlace = marketPlace?.asEntity(),
         libelleGrammage = libelleGrammage,
-        isPresentAlcoholProduct = isPresentAlcoholProduct,
         weightUnit = weightUnit,
         itemId = itemId,
         itemParentId = itemParentId
@@ -305,7 +303,6 @@ data class ProductEntity(
         @SerializedName("catalog") val catalog: String,
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceEntity?,
         @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
-        @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean,
         @SerializedName("poidsUnite") val weightUnit: Int? = null,
         @SerializedName("itemId") val itemId: String? = null,
         @SerializedName("itemParentId") val itemParentId: String? = null)

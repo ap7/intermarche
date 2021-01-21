@@ -79,6 +79,5 @@ object Data {
             collectorIcon = "",
             collectorLabel = "",
             productOrigin = "",
-            marketPlace = null,
-            isPresentAlcoholProduct = false)
+            marketPlace = null)
 }

@@ -54,6 +54,7 @@ class LocalShoppingCartDaoTest {
         val newEvents = listOf(snapshotEvent("productId", "-----private--data", "-----------productJSON--------", 2, true, 12.7, 1243564L))
         val substitutionStatus = false
         val lastSnapShotDate = now()
+        val isPresentAlcoholProduct = true
 
         //When
         dao.replaceSnapshot(validatedEventIds = validateIds,
@@ -63,14 +64,16 @@ class LocalShoppingCartDaoTest {
                             snapshotPrice = 27.3,
                             detailsPaniers = null,
                             isUserConnected = isUserConnected,
-                            cartId = "CART_ID").test()
+                            cartId = "CART_ID",
+                            isPresentAlcoholProduct = isPresentAlcoholProduct).test()
 
         //Then
         verify(wrappedDao, once()).replaceSnapshot(eq(validateIds), eq(newEvents), eq(isUserConnected))
-        Truth.assertThat(dao.lastSnapshotDate).isEqualTo(lastSnapShotDate)
-        Truth.assertThat(dao.substitutable).isFalse()
-        Truth.assertThat(dao.cartId).isEqualTo("CART_ID")
-        Truth.assertThat(dao.snapshotPrice).isEqualTo(27.3)
+        assertThat(dao.lastSnapshotDate).isEqualTo(lastSnapShotDate)
+        assertThat(dao.substitutable).isFalse()
+        assertThat(dao.cartId).isEqualTo("CART_ID")
+        assertThat(dao.snapshotPrice).isEqualTo(27.3)
+        assertThat(dao.isAlcoholPresentProduct).isTrue()
     }
 
     @Test

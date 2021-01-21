@@ -548,7 +548,7 @@ class ShoppingCartViewModelTest {
     @Test
     fun should_have_alcohol_present() {
         // Given
-        given(shoppingCart.isPresentAlcoholProduct).willReturn(true)
+        given(shoppingCart.isPresentAlcoholProduct()).willReturn(true)
 
         //When
         val isPresentAlcoholProduct = viewModel.isPresentAlcoholProduct()
@@ -559,7 +559,7 @@ class ShoppingCartViewModelTest {
     @Test
     fun should_not_have_alcohol_present() {
         // Given
-        given(shoppingCart.isPresentAlcoholProduct).willReturn(false)
+        given(shoppingCart.isPresentAlcoholProduct()).willReturn(false)
         //When
         val isPresentAlcoholProduct = viewModel.isPresentAlcoholProduct()
         //Then(

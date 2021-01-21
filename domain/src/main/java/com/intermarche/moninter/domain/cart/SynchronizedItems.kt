@@ -33,7 +33,8 @@ sealed class SynchronizedItems {
             val conflict: CheckoutConflicts? = null,
             val detailPaniers: DetailsPaniers? = null,
             val lotProductsList: List<LotProductItem>? = null,
-            val carts: List<Cart>? = null) : SynchronizedItems(), Parcelable
+            val carts: List<Cart>? = null,
+            val isPresentAlcoholProduct: Boolean = false) : SynchronizedItems(), Parcelable
 
     @Parcelize
     data class DetailsPaniers(

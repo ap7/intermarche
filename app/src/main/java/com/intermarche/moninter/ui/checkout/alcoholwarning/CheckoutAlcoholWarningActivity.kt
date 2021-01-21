@@ -48,7 +48,7 @@ class CheckoutAlcoholWarningActivity: BaseActivity(R.layout.checkout_warning_act
                 actionCart = ::goToNextStep)
         intent.getParcelableExtra<ShoppingCartSummary?>(CART_SUMMARY_PARAM)?.let {
             val viewModel = it.toUiShoppingCartSummary(AndroidResources(this))
-            footerView.update(viewModel.itemCountLabel, viewModel.priceLabel)
+            footerView.update(viewModel.priceLabel, viewModel.itemCountLabel)
         }
     }
 

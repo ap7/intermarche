@@ -44,8 +44,7 @@ class Data {
                               isAvailableInStore = true,
                               collector = null,
                               imageUrls = emptyList(),
-                              idProduitNtf = "",
-                              isPresentAlcoholProduct = false)
+                              idProduitNtf = "")
         val offerId = "091313"
         val marketPlace = ProductMarketPlace(
                 delivery = null,

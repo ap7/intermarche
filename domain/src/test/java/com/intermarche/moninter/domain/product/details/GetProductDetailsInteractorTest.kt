@@ -56,8 +56,7 @@ class GetProductDetailsInteractorTest {
                                   isAvailableInStore = true,
                                   collector = null,
                                   imageUrls = emptyList(),
-                                  idProduitNtf = "",
-                                  isPresentAlcoholProduct = false)
+                                  idProduitNtf = "")
 
     @Before
     fun setUp() {

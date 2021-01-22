@@ -113,7 +113,7 @@ class SynchronizeCartResponseJson {
         )
 
         data class DeliveryJson(@SerializedName("catalog") val catalog: CartType?,
-                                @SerializedName("timeSlots") val timeSlots: StoreDeliveryJson?,
+                                @SerializedName("deliveryMethods") val timeSlots: StoreDeliveryJson?,
                                 @SerializedName("packages") val packages: List<PackageJson>?) {
             data class PackageJson(
                     @SerializedName("id") val id: String?,

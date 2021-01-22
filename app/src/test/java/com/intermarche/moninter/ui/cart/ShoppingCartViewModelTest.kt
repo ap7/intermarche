@@ -570,7 +570,7 @@ class ShoppingCartViewModelTest {
     @Test
     fun should_not_fire_sync_when_store_no_ecommerce(){
         //Given
-        given(storesManager.observeStoreStatus(any())).willAnswer {Observable.just( StorePresent(store.copy(services = emptyList()) ))}
+        given(storesManager.getStoreOrError()).willAnswer {Single.just(store.copy(services = emptyList()))}
         //When
         val test =  viewModel.syncCart().test()
         //Then

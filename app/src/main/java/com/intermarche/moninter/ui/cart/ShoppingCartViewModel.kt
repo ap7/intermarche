@@ -76,8 +76,9 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun isPresentAlcoholProduct(): Boolean = shoppingCart.isPresentAlcoholProduct()
 
-    fun syncCart(): Completable = observeStoreEcommerceStatus().flatMapCompletable {
-        if (it){
+    fun syncCart(): Completable = userStoresManager.getStoreOrError().flatMapCompletable {
+
+        if (it.eCommerceIsAvailable()){
             shoppingCart.syncForCheckout()
         }
         else{

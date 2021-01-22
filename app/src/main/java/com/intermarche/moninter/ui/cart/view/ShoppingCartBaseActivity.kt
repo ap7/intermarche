@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
+import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -221,16 +222,15 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     override fun onResume() {
         super.onResume()
-
+        viewModel.updateValorizationNeeds(true)
         disposables += viewModel.observeStore()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe({ handleStoreStatus(it) }, {
                     Timber.e(it)
+                    if (it is StoreStatusException) handleStoreStatus(it.storeStatus)
                 })
 
-
-        viewModel.updateValorizationNeeds(true)
         if (!retryStepOne) {
             refreshData()
         }
@@ -244,18 +244,19 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { swipeRefresh.isRefreshing = true }
-                .doFinally { swipeRefresh.isRefreshing=false }
+                .doFinally { swipeRefresh.isRefreshing =false}
                 .subscribe({
-
                                val stockChanged = viewModel.getStockChanged()
                                showStockChangedDialog(stockChanged)
-
                            }, {
-                               if (it == NotECommerceStoreException){
-                                   swipeRefresh.isEnabled = false
-                               }else{
-                                   Timber.e(it)
-                                   displaySnackbar(it.toCommonErrorString(resources))}
+                               when(it){
+                                   is NotECommerceStoreException -> swipeRefresh.isEnabled = false
+                                   else->{
+                                       Timber.e(it)
+                                       displaySnackbar(it.toCommonErrorString(resources))}
+                               }
+
+
                            })
     }
 

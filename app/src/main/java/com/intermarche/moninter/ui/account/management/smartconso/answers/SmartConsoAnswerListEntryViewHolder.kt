@@ -6,6 +6,7 @@ import android.graphics.drawable.GradientDrawable
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionAnswer
 import com.intermarche.moninter.domain.score.getChosenValue
@@ -21,7 +22,7 @@ class SmartConsoAnswerListEntryViewHolder(val answer: SmartConsoPreferencesQuest
 
     val label = answer.label
 
-    val urlPicto = if (!answer.picto.isNullOrEmpty()) AccountFAQViewModel.FAQCDNUrl + answer.picto else null
+    val urlPicto = if (!answer.picto.isNullOrEmpty()) BuildConfig.CDN_URL + answer.picto else null
 
     fun onClick(view: View) {
         answer.temporarySelected = !answer.getChosenValue()

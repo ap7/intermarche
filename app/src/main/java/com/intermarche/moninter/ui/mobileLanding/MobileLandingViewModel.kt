@@ -24,10 +24,6 @@ class MobileLandingViewModelFactory(private val mobileLandingUseCase: MobileLand
 
 class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseCase) : ViewModel() {
 
-    companion object {
-        const val FAQCDNUrl: String = "https://cdn.intermarche.com/faq/"
-    }
-
     private val listMobileItems: ArrayList<MobileLandingItem> = arrayListOf()
 
     val landingFullyLoaded: MutableLiveData<Boolean> = MutableLiveData()

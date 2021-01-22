@@ -17,10 +17,6 @@ class AccountFAQViewModelFactory(private val faqRepository: FAQRepository) {
 
 class AccountFAQViewModel(private val faqRepository: FAQRepository) : ViewModel() {
 
-    companion object {
-        const val FAQCDNUrl: String = "https://cdn.intermarche.com/faq/"
-    }
-
     val faqEntryClicked: MutableLiveData<FAQEntry> = MutableLiveData()
     val faqEntriesList = ObservableArrayList<AutobindedViewModel>()
     val loading = ObservableBoolean()

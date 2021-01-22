@@ -33,7 +33,6 @@ import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.ui.product.ScoreInnitViewModel.Companion.scoreInnitCDNUrl
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.setStroke
 import com.intermarche.moninter.utils.go
@@ -47,9 +46,7 @@ import kotlin.math.roundToInt
 
 class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInnitType: SCORE_INNIT_TYPE, private val explanationClicked: (() -> Unit)?, val goToSmartConsoPreferences :(() -> Unit)?,private val onAdditiveClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository, val userSession: UserSession, private val goToPreferencesNutritionInnit:(()->Unit)?, private val goToAdditivesExplanation: (()->Unit)?) {
     companion object {
-        const val pictoCDNBaseUrl ="https://cdn.intermarche.com/pictos"
-        const val scoreInnitCDNUrl: String = "https://cdn.intermarche.com/pastilles"
-        const val bioInnit: String = "${pictoCDNBaseUrl}/BIO.png"
+        const val bioInnit: String = "${BuildConfig.CDN_URL}/BIO.png"
         const val intialQualificationToShow = 3
     }
     val isExpanded: ObservableField<Boolean> = ObservableField(true)
@@ -244,7 +241,7 @@ fun ProductScoreInnit.formattedScore()="${score.roundToInt()}"
 @BindingAdapter("resolveSmileyInit")
 fun loadSmileyInit(view: ImageView, productScoreInnit: ProductScoreInnit?) {
     productScoreInnit?.let {
-        Glide.with(view).load("$scoreInnitCDNUrl/${it.keyRating}.png").into(view)
+        Glide.with(view).load("${BuildConfig.CDN_URL}/${it.keyRating}.png").into(view)
     }
 }
 

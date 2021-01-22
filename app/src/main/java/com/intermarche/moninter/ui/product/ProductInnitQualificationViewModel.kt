@@ -1,19 +1,17 @@
 package com.intermarche.moninter.ui.product
 
 import android.animation.ValueAnimator
-import android.view.View
-import androidx.databinding.BindingAdapter
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableFloat
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.product.ScoreInnitViewModel.Companion.pictoCDNBaseUrl
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 data class ProductInnitQualificationViewModel(var first:Boolean=false, val label:String, private val picto:String, val isVisible: ObservableBoolean = ObservableBoolean(false), override val layout: Int= R.layout.product_innit_qualification_item, override val variable: Int=BR.model) : AutobindedViewModel{
-    val pictoUrl = "${pictoCDNBaseUrl}/$picto.png"
+    val pictoUrl = "${BuildConfig.CDN_URL}/$picto.png"
 }
 
 

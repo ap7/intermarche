@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.faq.detail.answer
 
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.faq.FAQAction
 import com.intermarche.moninter.domain.faq.FAQAnswerValues
@@ -18,6 +19,6 @@ class FAQAnswerImageViewModel(private val faqAnswer: FAQAnswerValues,
         }
     }
 
-    fun getImageUrl() = AccountFAQViewModel.FAQCDNUrl + faqAnswer.value
+    fun getImageUrl() = BuildConfig.CDN_URL + faqAnswer.value
 
 }

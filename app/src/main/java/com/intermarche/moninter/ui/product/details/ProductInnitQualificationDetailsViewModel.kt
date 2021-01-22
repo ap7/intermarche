@@ -15,12 +15,11 @@ import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.RecyclerView.State
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.InnitLabel
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ORDER
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
-import com.intermarche.moninter.domain.product.details.ProductInnitQualification
-import com.intermarche.moninter.ui.product.ScoreInnitViewModel.Companion.pictoCDNBaseUrl
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -92,7 +91,7 @@ class ProductInnitQualificationDetailsViewModel(labelsKeys: IntArray, private va
                     }
                     .subscribe({
                                    innitLabels.forEachIndexed { index, labelTitle ->
-                                       innitLabelViewModels.add(InnitLabelViewModel(key = labelTitle.key, imageUrl = "${pictoCDNBaseUrl}/${labelTitle.picto}.png", isSelectedByDefault = indexSelected == null, onSelected = { key ->
+                                       innitLabelViewModels.add(InnitLabelViewModel(key = labelTitle.key, imageUrl = "${BuildConfig.CDN_URL}/${labelTitle.picto}.png", isSelectedByDefault = indexSelected == null, onSelected = { key ->
 
                                            indexSelected = index
 

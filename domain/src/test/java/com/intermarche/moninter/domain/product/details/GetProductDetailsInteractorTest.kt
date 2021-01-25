@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.product.details
 
+import android.content.SharedPreferences
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.ScoreLevel
@@ -10,6 +11,8 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.deepMock
@@ -30,6 +33,7 @@ class GetProductDetailsInteractorTest {
     @Mock private lateinit var repository: ProductDetailsRepository
     @Mock private lateinit var storesManager: UserStoresManager
     @Mock private lateinit var scoreLevelsRepository: ScoreLevelsRepository
+    @Mock private lateinit var mockPrefs :SharedPreferences
     private lateinit var interactor: GetProductDetailsInteractor
 
     private val product = Product(idProduit = "idProduit",
@@ -61,6 +65,7 @@ class GetProductDetailsInteractorTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        FeatureFlippingLocal.init(mockPrefs)
         interactor = GetProductDetailsInteractor(repository, storesManager, scoreLevelsRepository)
     }
 
@@ -79,11 +84,11 @@ class GetProductDetailsInteractorTest {
     @Test
     fun should_defer_to_repository_when_both_account_store_and_externalId_are_set() {
         // Given
-         val productDetails = deepMock<ProductDetails>()
+        val productDetails = deepMock<ProductDetails>()
         val myProduct = product.copy(idProduit = "myProductId")
         given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(id = "myStoreId")))
         given(scoreLevelsRepository.getScoreLevels()).willAnswer{Single.just(emptyList<ScoreLevel>())}
-        given(repository.getProductDetails(eq("myStoreId"), eq("myProductId"), eq(false), eq(emptyList())))
+        given(repository.getProductDetails(eq("myStoreId"), eq("myProductId"), eq(false), eq(emptyList()), any()))
                 .willReturn(Single.just(Optional(productDetails)))
 
         // When

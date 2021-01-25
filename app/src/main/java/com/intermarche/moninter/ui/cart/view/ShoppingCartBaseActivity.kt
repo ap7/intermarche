@@ -69,7 +69,6 @@ import com.intermarche.moninter.utils.toast
 import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
-import kotlinx.android.synthetic.main.shopping_cart_activity_v2.*
 import kotlinx.android.synthetic.main.shopping_cart_footer.*
 import timber.log.Timber
 import java.util.Locale
@@ -245,7 +244,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { swipeRefresh.isRefreshing = true }
-                .doFinally { swipeRefresh.isRefreshing =false}
+                .doFinally { swipeRefresh.isRefreshing = false }
                 .subscribe({
                                val stockChanged = viewModel.getStockChanged()
                                showStockChangedDialog(stockChanged)
@@ -413,6 +412,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     fun validate(isRetry: Boolean) {
         if (checkProductLimit()) return
         disposables += viewModel.getDeliveriesObservable(isRetry)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { shoppingCartView.startLoading() }
                 .doFinally { shoppingCartView.stopLoading() }
                 .subscribe({

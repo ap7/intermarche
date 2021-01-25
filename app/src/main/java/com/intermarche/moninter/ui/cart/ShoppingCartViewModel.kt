@@ -23,7 +23,6 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
-import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -37,7 +36,6 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
@@ -54,7 +52,6 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
-import io.reactivex.rxkotlin.combineLatest
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
@@ -151,8 +148,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus()
-                ) { sellerToItems, universes, eCommerceStatus ->
-            eCommerceStatus to mapToCartUiV2(sellerToItems, universes,shoppingCart.lastValorisationForCartsV2 )
+        ) { sellerToItems, universes, eCommerceStatus ->
+            eCommerceStatus to mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2)
         }
     }
 
@@ -322,11 +319,9 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
     fun getDeliveriesObservable(isRetry: Boolean): Observable<Deliveries> {
-        return (if (isRetry) {
+        return if (isRetry) {
             shoppingCart.retryStepOne()
         } else observeDeliveries()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread()))
                 .flatMap { conflictCheck(it) }
     }
 
@@ -388,12 +383,12 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
     var uiSellerCartBenefits: MutableMap<String, UiCartBenefits> = mutableMapOf()
 
     fun getCartSummary(carType: CartType): ShoppingCartSummary {
-        return ShoppingCartSummary(when(carType){
+        return ShoppingCartSummary(when (carType) {
                                        MKP -> shoppingCart.totalPriceMkp
                                        ITM -> shoppingCart.totalPriceItm
                                        ALL -> shoppingCart.getSnapShotCartTotalPrice()
                                    },
-                                   when(carType){
+                                   when (carType) {
                                        MKP -> shoppingCart.countUniqueMkp
                                        ITM -> shoppingCart.countUniqueItm
                                        ALL -> shoppingCart.getItems(ALL).count()

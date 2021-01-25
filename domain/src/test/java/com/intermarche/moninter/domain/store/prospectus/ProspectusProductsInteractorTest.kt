@@ -1,10 +1,15 @@
 package com.intermarche.moninter.domain.store.prospectus
 
 import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.domain.remoteconfig.PilotPdv
+import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -14,9 +19,15 @@ import org.mockito.junit.MockitoJUnitRunner
 class ProspectusProductsInteractorTest {
 
     @Mock private lateinit var repository: ProspectusRepository
+    @Mock private lateinit var pdvPilotRepo: RemotePilotPdvRepo
 
-    private val interactor by lazy {
-        ProspectusProductsInteractor(repository)
+    private val useCase by lazy {
+        ProspectusProviderUseCase(repository, pdvPilotRepo)
+    }
+
+    @Before
+    fun init() {
+        FeatureFlippingLocal.init(mock())
     }
 
     @Test
@@ -26,10 +37,11 @@ class ProspectusProductsInteractorTest {
                 prosp(1),
                 prosp(2)
         ).toProducts()
-        given(repository.getProspectusProductsAndFilters(eq(1), any(), eq("query"), eq(listOf(1)), eq(listOf("brand")))).willReturn(Single.just(prospectusProducts))
+        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(emptyList())))
+        given(repository.getProspectusProductsAndFilters(eq(1), any(), eq("query"), eq(listOf(1)), eq(listOf("brand")), any())).willReturn(Single.just(prospectusProducts))
 
         // When
-        val test = interactor.getProductsAndFilters(1, "query", listOf(1), listOf("brand")).test()
+        val test = useCase.getProspectusProductsAndFilters("", 1, query = "query", universes = listOf(1), brands = listOf("brand")).test()
 
         // Then
         test.assertNoErrors()
@@ -39,9 +51,11 @@ class ProspectusProductsInteractorTest {
 
 }
 
-private fun List<ProspectusProduct>.toProducts() = ProspectusProducts(this, ProspectusFilters(this.mapNotNull { it.brand }, this.map { ProspectusUniverse(it.universeId?:0, it.universe ?: "") }))
+private fun List<ProspectusProduct>.toProducts() = ProspectusProducts(this, ProspectusFilters(this.mapNotNull { it.brand }, this.map {
+    ProspectusUniverse(it.universeId ?: 0, it.universe ?: "")
+}))
 
-private fun prosp(id: Long, ean13: String="product_$id", label: String = "label", brand: String = "brand", oldPrice: Double? = null, price: Double = 1.0, universeId: Int = 1, universe: String = "Universe", description: String = "description", zoomImageUrl: String? = null, thumbnailUrl: String? = null, origin: String? = null, conditioning: String? = null, benefit: Benefit? = null, mentions: String? = null) = ProspectusProduct(
+private fun prosp(id: Long, ean13: String = "product_$id", label: String = "label", brand: String = "brand", oldPrice: Double? = null, price: Double = 1.0, universeId: Int = 1, universe: String = "Universe", description: String = "description", zoomImageUrl: String? = null, thumbnailUrl: String? = null, origin: String? = null, conditioning: String? = null, benefit: Benefit? = null, mentions: String? = null) = ProspectusProduct(
         id = id,
         ean13 = ean13,
         label = label,

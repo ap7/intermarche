@@ -37,7 +37,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
-import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -93,7 +93,7 @@ class HomeViewModelTest {
     @Mock private lateinit var sotreNextTimeSlotInteractor: StoreNextTimeSlotInteractor
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var userSession: UserSession
-    @Mock private lateinit var prospectusRepository: ProspectusRepository
+    @Mock private lateinit var prospectusProviderUseCase: ProspectusProviderUseCase
     @Mock private lateinit var orderPlacedRepository: OrdersPlacedRepository
     @Mock private lateinit var loyaltyRepository: LoyaltyRepository
     @Mock private lateinit var storesManager: UserStoresManager
@@ -125,7 +125,7 @@ class HomeViewModelTest {
         viewModel = HomeViewModel(shoppingCart = shoppingCart,
                                   userProfile = userProfile,
                                   storesManager = storesManager,
-                                  prospectusRepository = prospectusRepository,
+                                  prospectusProviderUseCase = prospectusProviderUseCase,
                                   shopAnimationsRepository = shopAnimationsRepository,
                                   orderPlacedRepository = orderPlacedRepository,
                                   loyaltyRepository = loyaltyRepository,
@@ -150,7 +150,7 @@ class HomeViewModelTest {
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
         storeStatusSubject.onNext(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-        given(prospectusRepository.getHomeProspectuses(any(), any())).willReturn(Single.create { emitter -> emitter.onError(mock()) })
+        given(prospectusProviderUseCase.getHomeProspectuses(any(), any())).willReturn(Single.create { emitter -> emitter.onError(mock()) })
         // Then
         viewModel.observeProspectuses()
                 .test()
@@ -167,7 +167,7 @@ class HomeViewModelTest {
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
         storeStatusSubject.onNext(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-        given(prospectusRepository.getHomeProspectuses(any(), any())).willReturn(Single.just(emptyList()))
+        given(prospectusProviderUseCase.getHomeProspectuses(any(), any())).willReturn(Single.just(emptyList()))
 
         // Then
         viewModel.observeProspectuses()
@@ -184,7 +184,7 @@ class HomeViewModelTest {
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
         storeStatusSubject.onNext(UserShouldChoose)
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-        given(prospectusRepository.getHomeProspectuses(any(), any())).willReturn(Single.just(emptyList()))
+        given(prospectusProviderUseCase.getHomeProspectuses(any(), any())).willReturn(Single.just(emptyList()))
 
         val test = viewModel.observeProspectuses()
                 .test()
@@ -209,7 +209,7 @@ class HomeViewModelTest {
     @Test
     fun should_retry_prospectuses() {
         // Given
-        `when`(prospectusRepository.getHomeProspectuses(any(), any()))
+        `when`(prospectusProviderUseCase.getHomeProspectuses(any(), any()))
                 .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
                 .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()

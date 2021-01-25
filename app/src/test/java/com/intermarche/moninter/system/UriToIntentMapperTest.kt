@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
-import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
@@ -66,7 +66,7 @@ internal class UriToIntentMapperTest {
 
     @Mock private lateinit var userStoreManager: UserStoresManager
     @Mock private lateinit var shopRepository: ShopRepository
-    @Mock private lateinit var prospectusRepository: ProspectusRepository
+    @Mock private lateinit var prospectusProviderUseCase: ProspectusProviderUseCase
     @Mock private lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
     @Mock private lateinit var activity: BaseActivity
     @Mock private lateinit var userSession: UserSession
@@ -109,7 +109,7 @@ internal class UriToIntentMapperTest {
         FeatureFlippingLocal.init(mockPreferences)
         FeatureFlippingLocal.appFeatures = listOf(Feature(id = FeatureFlippingConfig.getMarketplaceId(), name = "", isEnabled = true))
         DidomiFeatureFlipping.adjustEnabled = false
-        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusRepository, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock())
+        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusProviderUseCase, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock())
     }
 
     @Test
@@ -351,7 +351,7 @@ internal class UriToIntentMapperTest {
                                         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
                                         catalogId = 3605)
         given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
-        given(prospectusRepository.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(Single.just(listOf(prospectus)))
+        given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(Single.just(listOf(prospectus)))
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(prospectusLink))
         //when
         intentMapper.dispatchIntent(intent)
@@ -373,7 +373,7 @@ internal class UriToIntentMapperTest {
                                         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
                                         catalogId = 36)
         given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
-        given(prospectusRepository.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(Single.just(listOf(prospectus)))
+        given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(Single.just(listOf(prospectus)))
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(prospectusLink))
         //when
         intentMapper.dispatchIntent(intent)

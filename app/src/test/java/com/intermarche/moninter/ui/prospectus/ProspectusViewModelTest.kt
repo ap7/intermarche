@@ -1,15 +1,17 @@
 package com.intermarche.moninter.ui.prospectus
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.prospectus.Data.Domain
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
+import io.reactivex.Observable
 import io.reactivex.Single
-import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,7 +22,8 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ProspectusViewModelTest {
 
-    @Mock private lateinit var repository: ProspectusRepository
+    @Mock private lateinit var prospectusProviderUseCase: ProspectusProviderUseCase
+    @Mock private lateinit var userStoresManager: UserStoresManager
     @Mock private lateinit var productsViewModel: ProspectusProductListViewModel
     @Mock private lateinit var filtersViewModel: ProspectusProductFiltersViewModel
 
@@ -32,13 +35,14 @@ class ProspectusViewModelTest {
     fun before() {
         ItmSchedulers.initForTests()
         given(productsViewModel.filtersViewModel).willReturn(filtersViewModel)
-        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusRepository = repository, productsViewModel = productsViewModel)
+        given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
+        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusProviderUseCase = prospectusProviderUseCase, userStoresManager = userStoresManager, productsViewModel = productsViewModel)
     }
 
     @Test
     fun should_get_errorState_when_repository_failed_to_fetch_data() {
         // Given
-        given(repository.getProspectus(any(), any())).willReturn(Single.error(RuntimeException("Error response.")))
+        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.error(RuntimeException("Error response.")))
 
         // When
         viewModel.refreshData()
@@ -53,7 +57,7 @@ class ProspectusViewModelTest {
     @Test
     fun should_get_prospectus_pages_and_thumbnails_when_fetch_data_succeeded() {
         // Given
-        given(repository.getProspectus(any(), any())).willReturn(Single.just(domain.prospectus))
+        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
 
         // When
         viewModel.refreshData()
@@ -70,7 +74,7 @@ class ProspectusViewModelTest {
     fun should_update_text_when_unique_pagination_changes() {
         // Given
         val countPages = domain.prospectus.pages.count()
-        given(repository.getProspectus(any(), any())).willReturn(Single.just(domain.prospectus))
+        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
 
         // When
         viewModel.refreshData()
@@ -86,7 +90,7 @@ class ProspectusViewModelTest {
     fun should_update_text_when_multiple_items_pagination_change() {
         // Given
         val countPages = domain.prospectus.pages.count()
-        given(repository.getProspectus(any(), any())).willReturn(Single.just(domain.prospectus))
+        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
 
         // When
         viewModel.refreshData()
@@ -103,7 +107,7 @@ class ProspectusViewModelTest {
     @Test
     fun should_call_refresh_subModel_lifecycle_when_viewModel_refreshed() {
         // Given
-        given(repository.getProspectus(any(), any())).willReturn(Single.error(RuntimeException("Test error")))
+        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.error(RuntimeException("Test error")))
 
         // When
         viewModel.refreshData()

@@ -52,6 +52,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
+import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -59,7 +60,7 @@ import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
@@ -260,12 +261,6 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideProspectusProductsInteractor(prospectusRepository: ProspectusRepository): ProspectusProductsInteractor {
-        return ProspectusProductsInteractor(prospectusRepository)
-    }
-
-    @Provides
-    @Singleton
     fun provideGetGalleriesUseCase(shopRepository: ShopRepository,
                                    storesManager: UserStoresManager): GetGalleryInteractor {
         return GetGalleryInteractor(shopRepository, storesManager)
@@ -324,4 +319,9 @@ class DomainModule {
     fun provideGetOrderValidationUseCase(paymentRepository: PaymentRepository,
                                          orderValidationRepository: OrderValidationRepository,
                                          onlinePreferences: OnlinePreferences): GetOrderValidationUseCase = GetOrderValidationUseCase(paymentRepository, orderValidationRepository, onlinePreferences)
+
+    @Provides
+    @Singleton
+    fun provideProspectusUseCase(prospectusRepository: ProspectusRepository,
+                                 remotePilotPdvRepo: RemotePilotPdvRepo): ProspectusProviderUseCase = ProspectusProviderUseCase(prospectusRepository, remotePilotPdvRepo)
 }

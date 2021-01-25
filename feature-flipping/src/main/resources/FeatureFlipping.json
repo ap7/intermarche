@@ -251,9 +251,14 @@
       "isEnabled": false
     },
     {
-      "id": "tech_cacom",
+      "id": "tech_cacom_is_enabled",
       "name": "Cacom (Prospectus)",
-      "isEnabled": true
+      "isEnabled": false
+    },
+    {
+      "id": "tech_cacom_pilot_is_enabled",
+      "name": "Cacom (Prospectus pdv pilot)",
+      "isEnabled": false
     },
     {
       "id": "tech_marketPlaceV2",

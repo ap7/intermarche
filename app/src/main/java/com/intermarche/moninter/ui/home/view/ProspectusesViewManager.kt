@@ -1,11 +1,12 @@
 package com.intermarche.moninter.ui.home.view
 
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.bumptech.glide.Glide
-import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -21,6 +22,7 @@ class ProspectusesViewManager(private val view: View,
                               private val onProspectusSelected: (UiHomeProspectus, Int) -> Unit,
                               private val onRetrySelected: () -> Unit) {
 
+    private val handler = Handler(Looper.getMainLooper())
     private val listViewContainer by view.bindView<View>(R.id.home_prospectuses_list_container)
     private val listView by view.bindView<ViewGroup>(R.id.home_prospectuses_list)
     private val emptyImageView by view.bindView<View>(R.id.home_prospectuses_empty_image)
@@ -50,11 +52,13 @@ class ProspectusesViewManager(private val view: View,
                 listView.addView(prospectusViewManager.view)
                 prospectusViewManager.initialize(index)
             }
-            if (!firstAnimationPlayed) {
-                listViewContainer.expand()
-                firstAnimationPlayed = true
-            } else {
-                listViewContainer.show(true)
+            handler.post {
+                if (!firstAnimationPlayed) {
+                    listViewContainer.expand()
+                    firstAnimationPlayed = true
+                } else {
+                    listViewContainer.show(true)
+                }
             }
 
         }

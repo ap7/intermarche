@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.Single
 
@@ -17,7 +16,7 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                                   private val cacheProductList: Cache<ProspectusProductListResponseJson>) : ProspectusRepository {
 
 
-    override fun getHomeProspectuses(storeId: String, forceLoad: Boolean): Single<List<HomeProspectus>> {
+    override fun getHomeProspectuses(storeId: String, forceLoad: Boolean, isCacom: Boolean): Single<List<HomeProspectus>> {
 
         if (!forceLoad) {
             cacheHomeProspectus.get(storeId)?.let {
@@ -25,7 +24,7 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
             }
         }
 
-        return (if (FeatureFlippingConfig.isCacomEnabled()) prospectusApi.getProspectuses(storeId) else prospectusApiLegacy.getProspectusesLegacy(storeId))
+        return (if (isCacom) prospectusApi.getProspectuses(storeId) else prospectusApiLegacy.getProspectusesLegacy(storeId))
                 .flatMap { response ->
                     if (response.code == 200) Single.create<List<HomeProspectus>> { emitter -> emitter.onSuccess(response.homeProspectuses.map { it.toHomeProspectus() }) }
                     else Single.error(BusinessException())
@@ -34,14 +33,14 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                 .onErrorReturn { cacheHomeProspectus.get(storeId)?.toList() ?: emptyList() }
     }
 
-    override fun getProspectus(prospectusId: Int, forceLoad: Boolean): Single<Prospectus> {
+    override fun getProspectus(prospectusId: Int, forceLoad: Boolean, isCacom: Boolean): Single<Prospectus> {
         if (!forceLoad) {
             cacheProspectus.get(prospectusId.toString())?.let {
                 return Single.just(it)
             }
         }
 
-        return (if (FeatureFlippingConfig.isCacomEnabled()) prospectusApi.getProspectus(prospectusId) else prospectusApiLegacy.getProspectusLegacy(prospectusId))
+        return (if (isCacom) prospectusApi.getProspectus(prospectusId) else prospectusApiLegacy.getProspectusLegacy(prospectusId))
                 .map { it.toProspectus() }
                 .doOnSuccess { cacheProspectus.put(prospectusId.toString(), it) }
                 .onErrorResumeNext {
@@ -50,7 +49,7 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                 }
     }
 
-    override fun getProspectusProductsAndFilters(prospectusId: Int, forceLoad: Boolean, query: String?, universes: List<Int>, brands: List<String>): Single<ProspectusProducts> {
+    override fun getProspectusProductsAndFilters(prospectusId: Int, forceLoad: Boolean, query: String?, universes: List<Int>, brands: List<String>, isCacom: Boolean): Single<ProspectusProducts> {
         val key = "$prospectusId:${query.orEmpty()}:${universes.joinToString("+")}:${brands.joinToString("+")}"
 
         val fromCache = if (!forceLoad) {
@@ -62,7 +61,7 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
         val queryBrands = brands.joinToString(",").nullIfEmpty()
         val queryUniverses = universes.joinToString(",").nullIfEmpty()
         val finalCall = fromCache
-                ?: (if (FeatureFlippingConfig.isCacomEnabled()) prospectusApi.getCatalog(prospectusId, query, queryBrands, queryUniverses) else prospectusApiLegacy.getCatalogLegacy(prospectusId, query, queryBrands, queryUniverses))
+                ?: (if (isCacom) prospectusApi.getCatalog(prospectusId, query, queryBrands, queryUniverses) else prospectusApiLegacy.getCatalogLegacy(prospectusId, query, queryBrands, queryUniverses))
                         .doOnSuccess { cacheProductList.put(key, it) }
 
         return finalCall.map { it.toProspectusProducts() }

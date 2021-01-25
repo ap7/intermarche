@@ -48,13 +48,13 @@ class NetworkProspectusRepositoryTest {
     private val data = Data()
 
     private lateinit var repository: NetworkProspectusRepository
+
     @Before
     fun before() {
         repository = NetworkProspectusRepository(api, apiLegacy, homeProspectusCache, prospectusCache, prospectusListCache)
         FeatureFlippingLocal.init(mockPrefs)
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getEnCeMomentId(), false)).willAnswer { true }
         given(mockPrefs.getBoolean(FeatureFlippingConfig.getBonPlanId(), false)).willAnswer { true }
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getCacomId(), false)).willAnswer { true }
     }
 
     @Test
@@ -62,7 +62,7 @@ class NetworkProspectusRepositoryTest {
         // Given
         given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
         // Then
-        repository.getHomeProspectuses("2")
+        repository.getHomeProspectuses("2", isCacom = true)
                 .test()
                 .assertNoErrors()
                 .assertComplete()
@@ -76,7 +76,7 @@ class NetworkProspectusRepositoryTest {
         given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(300, "message", listOf())) })
 
         // Then
-        repository.getHomeProspectuses("2")
+        repository.getHomeProspectuses("2", isCacom = true)
                 .test()
                 .assertValue(emptyList())
         verify(homeProspectusCache, twice()).get(any())
@@ -85,11 +85,11 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_data_from_cache_when_cache_has_prospectus() {
         // Given
-        FeatureFlippingLocal.isTesting=true
+        FeatureFlippingLocal.isTesting = true
         given(homeProspectusCache.get(eq("12345"))).willReturn(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3))
 
         // When
-        val test = repository.getHomeProspectuses("12345").test()
+        val test = repository.getHomeProspectuses("12345", isCacom = true).test()
 
         // Then
         test.assertNoErrors()
@@ -102,11 +102,11 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_not_get_data_from_cache_when_forceLoad_is_specified() {
         // Given
-        FeatureFlippingLocal.isTesting=true
+        FeatureFlippingLocal.isTesting = true
         given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
 
         // When
-        val test = repository.getHomeProspectuses("12345", forceLoad = true).test()
+        val test = repository.getHomeProspectuses("12345", forceLoad = true, isCacom = true).test()
 
         // Then
         test.assertNoErrors()
@@ -124,7 +124,7 @@ class NetworkProspectusRepositoryTest {
         given(homeProspectusCache.get(eq("12345"))).willReturn(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3))
 
         // When
-        val test = repository.getHomeProspectuses("12345", forceLoad = true).test()
+        val test = repository.getHomeProspectuses("12345", forceLoad = true, isCacom = true).test()
 
         // Then
         test.assertNoErrors()
@@ -145,7 +145,7 @@ class NetworkProspectusRepositoryTest {
 
         given(api.getProspectus(eq(17))).willReturn(Single.just(ProspectusResponseJson("message", data.json.prospectusDetail)))
         // Then
-        repository.getProspectus(17, true)
+        repository.getProspectus(17, true, isCacom = true)
                 .test()
                 .assertNoErrors()
                 .assertComplete()
@@ -163,7 +163,7 @@ class NetworkProspectusRepositoryTest {
         given(prospectusCache.get(eq("17"))).willReturn(prospectusInCache)
 
         // Then
-        repository.getProspectus(17)
+        repository.getProspectus(17, isCacom = true)
                 .test()
                 .assertNoErrors()
                 .assertComplete()
@@ -183,7 +183,7 @@ class NetworkProspectusRepositoryTest {
         given(api.getProspectus(17)).willReturn(Single.error(RuntimeException()))
 
         // Then
-        repository.getProspectus(17, true)
+        repository.getProspectus(17, true, isCacom = true)
                 .test()
                 .assertNoErrors()
                 .assertComplete()
@@ -201,7 +201,7 @@ class NetworkProspectusRepositoryTest {
         given(api.getProspectus(17)).willReturn(Single.error(RuntimeException()))
 
         // Then
-        repository.getProspectus(17, true)
+        repository.getProspectus(17, true, isCacom = true)
                 .test()
                 .assertError(RuntimeException::class.java)
 
@@ -223,7 +223,7 @@ class NetworkProspectusRepositoryTest {
         given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
-        val test = repository.getProspectusProductsAndFilters(17, forceLoad = false).test()
+        val test = repository.getProspectusProductsAndFilters(17, forceLoad = false, isCacom = true).test()
 
         // Then
         test.assertNoErrors()
@@ -246,7 +246,7 @@ class NetworkProspectusRepositoryTest {
         given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
-        val test = repository.getProspectusProductsAndFilters(17, forceLoad = false).test()
+        val test = repository.getProspectusProductsAndFilters(17, forceLoad = false, isCacom = true).test()
 
         // Then
         test.assertNoErrors()
@@ -263,13 +263,13 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_prospectus_from_cache_when_it_has_data() {
         // Given
-        FeatureFlippingLocal.isTesting=true
+        FeatureFlippingLocal.isTesting = true
         val p1 = Data.Domain().prospectusProduct1
         val products = listOf(p1).toProducts()
         given(prospectusListCache.get(any())).willReturn(Data.Json().prospectusProductListResponse)
 
         // When
-        val test = repository.getProspectusProductsAndFilters(17, forceLoad = false).test()
+        val test = repository.getProspectusProductsAndFilters(17, forceLoad = false, isCacom = true).test()
 
         // Then
         test.assertNoErrors()
@@ -291,7 +291,7 @@ class NetworkProspectusRepositoryTest {
         given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
-        val test = repository.getProspectusProductsAndFilters(17, forceLoad = true).test()
+        val test = repository.getProspectusProductsAndFilters(17, forceLoad = true, isCacom = true).test()
 
         // Then
         test.assertNoErrors()
@@ -318,7 +318,7 @@ class NetworkProspectusRepositoryTest {
         given(api.getCatalog(eq(17), any(), any(), any())).willReturn(Single.just(response))
 
         // When
-        val test = repository.getProspectusProductsAndFilters(17, forceLoad = true).test()
+        val test = repository.getProspectusProductsAndFilters(17, forceLoad = true, isCacom = true).test()
 
         // Then
         test.assertNoErrors()
@@ -342,13 +342,12 @@ class NetworkProspectusRepositoryTest {
         given(api.getCatalog(any(), any(), any(), any())).willReturn(Single.error(IllegalStateException("Test error")))
 
         // When
-        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1", "2")).test() // Same key
-        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1", "2")).test() // Same key
-
-        repository.getProspectusProductsAndFilters(1, false, "query2", listOf(1, 2), listOf("1", "2")).test()
-        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1), listOf("1", "2")).test()
-        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1")).test()
-        repository.getProspectusProductsAndFilters(2, false, "query1", listOf(1, 2), listOf("1", "2")).test()
+        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1", "2"), isCacom = true).test() // Same key
+        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1", "2"), isCacom = true).test() // Same key
+        repository.getProspectusProductsAndFilters(1, false, "query2", listOf(1, 2), listOf("1", "2"), isCacom = true).test()
+        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1), listOf("1", "2"), isCacom = true).test()
+        repository.getProspectusProductsAndFilters(1, false, "query1", listOf(1, 2), listOf("1"), isCacom = true).test()
+        repository.getProspectusProductsAndFilters(2, false, "query1", listOf(1, 2), listOf("1", "2"), isCacom = true).test()
 
         // Then
         val keyCaptor = ArgumentCaptor.forClass(String::class.java)

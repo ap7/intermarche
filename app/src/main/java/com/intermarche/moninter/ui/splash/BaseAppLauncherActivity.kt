@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
-import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.MobileNotificationsManager
@@ -30,7 +30,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
     @Inject lateinit var viewModel: SplashViewModel
     @Inject lateinit var userStoresManager: UserStoresManager
     @Inject lateinit var shopRepository: ShopRepository
-    @Inject lateinit var prospectusRepository: ProspectusRepository
+    @Inject lateinit var prospectusProviderUseCase: ProspectusProviderUseCase
     @Inject lateinit var userSession: UserSession
     @Inject lateinit var getProductDetailsInteractor: GetProductDetailsInteractor
     @Inject lateinit var productCategoryRepository: ProductCategoryRepository
@@ -57,7 +57,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
             val uriMapper = UriToIntentMapper(this,
                                               userStoresManager,
                                               shopRepository,
-                                              prospectusRepository,
+                                              prospectusProviderUseCase,
                                               userSession,
                                               getProductDetailsInteractor,
                                               syncer,

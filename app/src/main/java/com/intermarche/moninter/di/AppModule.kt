@@ -73,7 +73,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
-import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -95,8 +94,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
-import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
@@ -758,8 +756,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProspectusViewModelFactory(prospectusRepository: ProspectusRepository, interactor: ProspectusProductsInteractor): ProspectusViewModelFactory {
-        return ProspectusViewModelFactory(prospectusRepository, interactor)
+    fun provideProspectusViewModelFactory(prospectusProviderUseCase: ProspectusProviderUseCase, userStoresManager: UserStoresManager): ProspectusViewModelFactory {
+        return ProspectusViewModelFactory(prospectusProviderUseCase, userStoresManager)
     }
 
     @Provides
@@ -815,7 +813,7 @@ class AppModule(private val application: Application) {
     fun provideHomeViewModel(shoppingCart: ShoppingCart,
                              userProfile: UserProfile,
                              storesManager: UserStoresManager,
-                             prospectusRepository: ProspectusRepository,
+                             prospectusProviderUseCase: ProspectusProviderUseCase,
                              shopAnimations: ShopAnimationsRepository,
                              ordersPlacedRepository: OrdersPlacedRepository,
                              loyaltyRepository: LoyaltyRepository,
@@ -835,7 +833,7 @@ class AppModule(private val application: Application) {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              storesManager = storesManager,
-                             prospectusRepository = prospectusRepository,
+                             prospectusProviderUseCase = prospectusProviderUseCase,
                              shopAnimationsRepository = shopAnimations,
                              orderPlacedRepository = ordersPlacedRepository,
                              loyaltyRepository = loyaltyRepository,
@@ -908,7 +906,7 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideUriToIntentMapperFactory(userStoresManager: UserStoresManager,
                                         shopRepository: ShopRepository,
-                                        prospectusRepository: ProspectusRepository,
+                                        prospectusProviderUseCase: ProspectusProviderUseCase,
                                         userSession: UserSession,
                                         getProductDetailsInteractor: GetProductDetailsInteractor,
                                         syncer: ShoppingCartSyncer,
@@ -919,7 +917,7 @@ class AppModule(private val application: Application) {
                                         tagManager: TagManager): UriToIntentMapperFactory {
         return UriToIntentMapperFactory(userStoresManager,
                                         shopRepository,
-                                        prospectusRepository,
+                                        prospectusProviderUseCase,
                                         userSession,
                                         getProductDetailsInteractor,
                                         syncer,

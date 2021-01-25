@@ -4,14 +4,17 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -23,11 +26,13 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ProspectusProductListViewModelTest {
 
-    @Mock private lateinit var interactor: ProspectusProductsInteractor
+    @Mock private lateinit var prospectusProviderUseCase: ProspectusProviderUseCase
     @Mock private lateinit var filtersViewModel: ProspectusProductFiltersViewModel
+    @Mock private lateinit var userStoresManager: UserStoresManager
+
 
     private val viewModel by lazy {
-        ProspectusProductListViewModel(1, interactor, filtersViewModel)
+        ProspectusProductListViewModel(1, prospectusProviderUseCase, filtersViewModel, userStoresManager)
     }
 
     private val data = Data.Domain()
@@ -35,13 +40,14 @@ class ProspectusProductListViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(com.intermarche.moninter.ui.account.Data.store)))
     }
 
     @Test
     fun should_get_products_from_interactor_when_it_fetched_data() {
         // Given
         val prospectusProducts = data.prospectusProducts
-        given(interactor.getProductsAndFilters(eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
 
         // When
         viewModel.refreshData()
@@ -55,7 +61,7 @@ class ProspectusProductListViewModelTest {
     @Test
     fun should_get_empty_state_when_prospectus_fetched_nothing() {
         val prospectusProducts = ProspectusProducts(emptyList(), ProspectusFilters(emptyList(), emptyList()))
-        given(interactor.getProductsAndFilters(eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
 
         // When
         viewModel.refreshData()
@@ -72,7 +78,7 @@ class ProspectusProductListViewModelTest {
     @Test
     fun should_get_an_error_state_when_something_went_wrong() {
         // Given
-        given(interactor.getProductsAndFilters(eq(1), any(), any(), any(), any())).willReturn(Single.error(IllegalStateException("Test error")))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), eq(1), any(), any(), any(), any())).willReturn(Single.error(IllegalStateException("Test error")))
 
         // When
         viewModel.refreshData()
@@ -87,14 +93,14 @@ class ProspectusProductListViewModelTest {
     fun should_separate_products_with_headers_when_some_share_the_same_universe() {
         // Given
         val prospectusProducts = listOf(
-                data.prospectusProduct(10, label="Marteau", universeId = 1, universe = "Bricolage"),
-                data.prospectusProduct(11, label="Casque", universeId = 1, universe = "Bricolage"),
-                data.prospectusProduct(20, label="TV", universeId = 2, universe = "Multimédia"),
-                data.prospectusProduct(21, label="K7", universeId = 2, universe = "Multimédia"),
-                data.prospectusProduct(22, label="CD", universeId = 2, universe = "Multimédia")
+                data.prospectusProduct(10, label = "Marteau", universeId = 1, universe = "Bricolage"),
+                data.prospectusProduct(11, label = "Casque", universeId = 1, universe = "Bricolage"),
+                data.prospectusProduct(20, label = "TV", universeId = 2, universe = "Multimédia"),
+                data.prospectusProduct(21, label = "K7", universeId = 2, universe = "Multimédia"),
+                data.prospectusProduct(22, label = "CD", universeId = 2, universe = "Multimédia")
         ).toProducts()
 
-        given(interactor.getProductsAndFilters(eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
 
         // When
         viewModel.refreshData()
@@ -126,14 +132,14 @@ class ProspectusProductListViewModelTest {
     fun should_update_filters_in_viewModel_when_product_response_was_set() {
         // Given
         val prospectusProducts = listOf(
-                data.prospectusProduct(10, label="Marteau", universeId = 1, universe = "Bricolage"),
-                data.prospectusProduct(11, label="Casque", universeId = 1, universe = "Bricolage"),
-                data.prospectusProduct(20, label="TV", universeId = 2, universe = "Multimédia"),
-                data.prospectusProduct(21, label="K7", universeId = 2, universe = "Multimédia"),
-                data.prospectusProduct(22, label="CD", universeId = 2, universe = "Multimédia")
+                data.prospectusProduct(10, label = "Marteau", universeId = 1, universe = "Bricolage"),
+                data.prospectusProduct(11, label = "Casque", universeId = 1, universe = "Bricolage"),
+                data.prospectusProduct(20, label = "TV", universeId = 2, universe = "Multimédia"),
+                data.prospectusProduct(21, label = "K7", universeId = 2, universe = "Multimédia"),
+                data.prospectusProduct(22, label = "CD", universeId = 2, universe = "Multimédia")
         ).toProducts()
 
-        given(interactor.getProductsAndFilters(eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), eq(1), any(), any(), any(), any())).willReturn(Single.just(prospectusProducts))
 
         // When
         viewModel.refreshData()

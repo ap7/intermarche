@@ -11,9 +11,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -22,7 +25,10 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.concurrent.atomic.AtomicReference
 
-class ProspectusProductListViewModel(private val prospectusId: Int, private val interactor: ProspectusProductsInteractor, val filtersViewModel: ProspectusProductFiltersViewModel) {
+class ProspectusProductListViewModel(private val prospectusId: Int,
+                                     private val prospectusProviderUseCase: ProspectusProviderUseCase,
+                                     val filtersViewModel: ProspectusProductFiltersViewModel,
+                                     private val userStoresManager: UserStoresManager) {
 
     fun getLayoutManager(context: Context) = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
 
@@ -62,15 +68,21 @@ class ProspectusProductListViewModel(private val prospectusId: Int, private val 
 
     private fun loadProductsAndFilters(brands: Set<String> = emptySet(), universes: Set<ProspectusUniverse> = emptySet()) {
         compositeDisposable.clear()
-        compositeDisposable += interactor.getProductsAndFilters(prospectusId, universes = universes.map { it.id }, brands = brands.toList())
+        compositeDisposable += userStoresManager.observeStoreStatus()
+                .flatMapSingle { storeStatus ->
+                    when (storeStatus) {
+                        is StorePresent -> prospectusProviderUseCase.getProspectusProductsAndFilters(storeStatus.store.id, prospectusId, universes = universes.map { it.id }, brands = brands.toList())
+                        else -> throw StoreNotSelectedException()
+                    }
+                }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { isLoading.set(true) }
-                .doFinally { isLoading.set(false) }
                 .subscribe(::onResult, ::onError)
     }
 
     private fun onResult(prospectusProducts: ProspectusProducts) {
+        isLoading.set(false)
         lastProducts.set(prospectusProducts)
         prospectusSortedItems.clear()
 
@@ -93,6 +105,7 @@ class ProspectusProductListViewModel(private val prospectusId: Int, private val 
     }
 
     private fun onError(throwable: Throwable) {
+        isLoading.set(false)
         prospectusSortedItems.clear()
         emptyState.set(EmptyStateViewModel(
                 titleRes = throwable.toCommonErrorStringRes(false),

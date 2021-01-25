@@ -94,6 +94,7 @@ import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
 import com.intermarche.moninter.data.network.remoteconfig.RemoteAssetsRepoImpl
+import com.intermarche.moninter.data.network.remoteconfig.RemotePilotPdvRepoImpl
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
@@ -150,6 +151,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
+import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
@@ -212,7 +214,7 @@ class DataModule {
                                          authStateManager = authStateManager,
                                          cartSyncer = cartSyncer,
                                          userCacheService = userCacheService,
-                                         userSession= userSession)
+                                         userSession = userSession)
     }
 
     @Provides
@@ -721,6 +723,11 @@ class DataModule {
     @Provides
     @Singleton
     fun provideRemoteAssetsRepo(): RemoteAssetsRepo = RemoteAssetsRepoImpl()
+
+    @Provides
+    @Singleton
+    fun provideRemotePilotPdvRepo(remoteConfigApi: RemoteConfigContract): RemotePilotPdvRepo = RemotePilotPdvRepoImpl(remoteConfigApi)
+
 
     @Provides
     @Singleton

@@ -13,10 +13,12 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
-import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsInteractor
-import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.GRID
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.LIST
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.SINGLE
@@ -30,9 +32,9 @@ import io.reactivex.rxkotlin.plusAssign
 
 class ProspectusViewModel(val title: String,
                           val id: Int,
-                          private val prospectusRepository: ProspectusRepository,
+                          private val prospectusProviderUseCase: ProspectusProviderUseCase,
+                          private val userStoresManager: UserStoresManager,
                           val productsViewModel: ProspectusProductListViewModel) : ViewModel(), LifecycleObserver {
-
 
     /* *********************************************
      * Exposed pagination
@@ -106,10 +108,15 @@ class ProspectusViewModel(val title: String,
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun refreshData() {
         isLoading.set(true)
-        disposables += prospectusRepository.getProspectus(id)
+        disposables += userStoresManager.observeStoreStatus()
+                .flatMapSingle { storeStatus ->
+                    when (storeStatus) {
+                        is StorePresent -> prospectusProviderUseCase.getProspectus(storeStatus.store.id, id)
+                        else -> throw StoreNotSelectedException()
+                    }
+                }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doFinally { isLoading.set(false) }
                 .subscribe(::showProspectus, ::onError)
         productsViewModel.refreshData()
     }
@@ -134,6 +141,7 @@ class ProspectusViewModel(val title: String,
         }
 
     private fun showProspectus(prospectus: Prospectus) {
+        isLoading.set(false)
         emptyState.set(null)
 
         prospectusPages.clear()
@@ -144,7 +152,7 @@ class ProspectusViewModel(val title: String,
 
         count = prospectus.pages.count()
 
-        when(mode.get()) {
+        when (mode.get()) {
             Mode.SINGLE -> listener?.onSinglePageChosen()
             Mode.GRID -> listener?.onGridPageChosen()
             Mode.LIST -> listener?.onSortedListChosen()
@@ -156,6 +164,7 @@ class ProspectusViewModel(val title: String,
     }
 
     private fun onError(throwable: Throwable) {
+        isLoading.set(false)
         emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(false),
                                            actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = ::refreshData, isPrimary = false))))
     }
@@ -230,7 +239,7 @@ class ProspectusViewModel(val title: String,
     }
 
     fun onUpPressed() {
-        if(listener?.onFiltersBack() == false) {
+        if (listener?.onFiltersBack() == false) {
             isFiltersOpened.set(false)
         }
     }
@@ -255,11 +264,13 @@ class ProspectusThumbnailViewModel(private val item: ProspectusPage,
  * Factory part
  * *********************************************/
 
-class ProspectusViewModelFactory(private val prospectusRepository: ProspectusRepository, private val interactor: ProspectusProductsInteractor) {
+class ProspectusViewModelFactory(private val prospectusProviderUseCase: ProspectusProviderUseCase,
+                                 private val userStoresManager: UserStoresManager) {
     fun supply(prospectusTitle: String, prospectusId: Int) = ProspectusViewModel(id = prospectusId,
                                                                                  title = prospectusTitle,
-                                                                                 prospectusRepository = prospectusRepository,
-                                                                                 productsViewModel = ProspectusProductListViewModel(prospectusId, interactor, ProspectusProductFiltersViewModel()))
+                                                                                 prospectusProviderUseCase = prospectusProviderUseCase,
+                                                                                 userStoresManager = userStoresManager,
+                                                                                 productsViewModel = ProspectusProductListViewModel(prospectusId, prospectusProviderUseCase, ProspectusProductFiltersViewModel(), userStoresManager))
 }
 
 

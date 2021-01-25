@@ -34,10 +34,15 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
-import com.intermarche.moninter.domain.store.user.*
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
@@ -64,7 +69,7 @@ import java.util.Calendar
 class HomeViewModel(shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
                     private val storesManager: UserStoresManager,
-                    private val prospectusRepository: ProspectusRepository,
+                    private val prospectusProviderUseCase: ProspectusProviderUseCase,
                     private val shopAnimationsRepository: ShopAnimationsRepository,
                     private val orderPlacedRepository: OrdersPlacedRepository,
                     private val loyaltyRepository: LoyaltyRepository,
@@ -119,7 +124,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
             .replayWhen(prospectusesRetry)
             .switchMap { (storeStatus, force) ->
                 when (storeStatus) {
-                    is StorePresent -> prospectusRepository.getHomeProspectuses(storeStatus.toStoreOrException().id, force)
+                    is StorePresent -> prospectusProviderUseCase.getHomeProspectuses(storeStatus.toStoreOrException().id, force)
                             .subscribeOn(ItmSchedulers.io())
                             .map { list -> list.map { prospectus -> prospectus.toUiHomeProspectus(androidResources) }.toState() }
                             .toObservable()
@@ -262,7 +267,8 @@ class HomeViewModel(shoppingCart: ShoppingCart,
         return remoteHomeRowRepo.fetchRemoteHomeRowModel(tagContext.userProperties)
 
     }
-    fun hideHomeRemoteItem(id:Int){
+
+    fun hideHomeRemoteItem(id: Int) {
         onlinePreferences.hideHomeRemoteRow(id)
 
     }

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.system
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import com.adjust.sdk.Adjust
@@ -16,7 +15,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
-import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -59,7 +58,6 @@ import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -70,7 +68,7 @@ import timber.log.Timber
 
 class UriToIntentMapperFactory(private val userStoresManager: UserStoresManager,
                                private val shopRepository: ShopRepository,
-                               private val prospectusRepository: ProspectusRepository,
+                               private val prospectusProviderUseCase: ProspectusProviderUseCase,
                                private val userSession: UserSession,
                                private val getProductDetailsInteractor: GetProductDetailsInteractor,
                                private val syncer: ShoppingCartSyncer,
@@ -83,7 +81,7 @@ class UriToIntentMapperFactory(private val userStoresManager: UserStoresManager,
         return UriToIntentMapper(activity,
                                  userStoresManager,
                                  shopRepository,
-                                 prospectusRepository,
+                                 prospectusProviderUseCase,
                                  userSession,
                                  getProductDetailsInteractor,
                                  syncer,
@@ -99,7 +97,7 @@ class UriToIntentMapperFactory(private val userStoresManager: UserStoresManager,
 class UriToIntentMapper(private val activity: BaseActivity,
                         private val userStoresManager: UserStoresManager,
                         private val shopRepository: ShopRepository,
-                        private val prospectusRepository: ProspectusRepository,
+                        private val prospectusProviderUseCase: ProspectusProviderUseCase,
                         private val userSession: UserSession,
                         private val getProductDetailsInteractor: GetProductDetailsInteractor,
                         private val syncer: ShoppingCartSyncer,
@@ -212,6 +210,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
             emitter.onError(UserNoAuthenticated(SmartConsoPrefencesRecapActivity.createIntent(activity)))
         }
     }
+
     private fun manageHelpCenter(uri: Uri, emitter: SingleEmitter<Intent>) {
         val pathSegment = uri.pathSegments
         when (pathSegment.size) {
@@ -497,7 +496,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
         userStoresManager.observeStoreStatus()
                 .flatMapSingle { storeStatus ->
                     when (storeStatus) {
-                        is StorePresent -> prospectusRepository.getHomeProspectuses(storeStatus.store.id)
+                        is StorePresent -> prospectusProviderUseCase.getHomeProspectuses(storeStatus.store.id)
                         else -> throw StoreNotSelectedException()
                     }
                 }.subscribe(

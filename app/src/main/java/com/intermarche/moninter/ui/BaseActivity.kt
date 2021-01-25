@@ -829,7 +829,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     }
     fun goToScanActivity(){
-        if (FeatureFlippingConfig.isScanExtandedEnabled()){
+        if (FeatureFlippingConfig.isScanExtendedEnabled()){
             goTo(SearchBarCodeScannerActivity.createIntent(this, true))
         }else{
             goTo(Intent(this, SearchActivity::class.java).apply {

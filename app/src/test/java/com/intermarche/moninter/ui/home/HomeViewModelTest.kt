@@ -232,7 +232,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_TEXT_SCAN_when_store_is_ecommerce_ff_scan_extend_on() {
         // Given
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getScanExtandedId(),false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getScanExtendedId(),false)).willAnswer { true }
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         // Then
@@ -245,7 +245,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_TEXT_SCAN_when_store_is_ecommerce_ff_scan_extend_off() {
         // Given
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getScanExtandedId(),false)).willAnswer { false }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getScanExtendedId(),false)).willAnswer { false }
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         // Then
@@ -258,7 +258,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_SCAN_ONLY_when_store_is_non_ecommerce_ff_scan_extend_on() {
         // Given
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getScanExtandedId(),false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getScanExtendedId(),false)).willAnswer { true }
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         // Then
@@ -271,7 +271,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_NOT_AVAILBLE_when_store_is_non_ecommerce_ff_scan_extend_off() {
         // Given
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getScanExtandedId(),false)).willAnswer { false }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getScanExtendedId(),false)).willAnswer { false }
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         // Then

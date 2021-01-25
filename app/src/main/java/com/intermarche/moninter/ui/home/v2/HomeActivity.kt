@@ -356,7 +356,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                 .subscribe({
                                bindings.stuffContainer.searchType = it
 
-                               if (FeatureFlippingConfig.isScanExtandedEnabled()) {
+                               if (FeatureFlippingConfig.isScanExtendedEnabled()) {
                                    viewModel.searchAvailable.set(it.isTextAvailable||it.isScanAvailable)
                                    viewModel.scanOnly.set(!it.isTextAvailable && it.isScanAvailable)
                                    viewModel.searchTextMode.set(it.isTextAvailable && it.isScanAvailable)

@@ -16,7 +16,6 @@
 		<ImageView android:id="@+id/cart_header_option_menu"
 			android:layout_width="@dimen/value_32dp"
 			android:layout_height="@dimen/value_32dp"
-			android:layout_alignParentEnd="true"
 			android:layout_gravity="end"
 			android:layout_marginTop="@dimen/value_4dp"
 			android:layout_marginEnd="@dimen/value_12dp"
@@ -25,12 +24,12 @@
 			android:alpha="0.8"
 			android:src="@drawable/ic_trash_query"
 			visible="@{viewModel.deleteCartVisible}"
-            whenNotVisible='@{"invisible"}'
             android:onClick="@{viewModel::onClickDeleteCart}"
 			/>
 
 		<RelativeLayout android:layout_width="match_parent"
 			android:layout_height="wrap_content"
+            layoutMarginTopDp="@{viewModel.deleteCartVisible? 0:8}"
 			android:layout_marginEnd="@dimen/value_12dp">
 
 			<ImageView android:id="@+id/cart_header_indicator"

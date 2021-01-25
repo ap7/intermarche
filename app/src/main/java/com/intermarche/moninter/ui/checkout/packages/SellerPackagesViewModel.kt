@@ -8,6 +8,7 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
@@ -43,7 +44,7 @@ class SellerPackagesViewModel(seller: SynchronizedItems.CartSeller, private val 
             pack.items.forEach { packageProductItem ->
                 cartItems.firstOrNull { item: ShoppingCart.Item -> item.product.itemId == packageProductItem.id }?.let { item ->
                     autoBindedViewModels.add(SellerPackageProductItem(
-                            label = item.product.label,
+                            label = item.product.decorateLabel,
                             image = item.product.imageUrl,
                             quantity = packageProductItem.quantity
                                     ?: item.getQuantityLabel(Locale.getDefault())))

@@ -3,15 +3,19 @@ package com.intermarche.moninter.ui.product.families.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
+import androidx.databinding.ViewDataBinding
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
+import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
@@ -45,7 +49,7 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
 
-class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_activity, Type.SHELVES),
+class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.product_families_activity, Type.SHELVES),
         QuantityPickerDialog.OnDialogInteractionListener,
         BaseListProductFragment.Delegate,
         ChooseBetweenShoppingListsDialogFragmentCallback {
@@ -67,13 +71,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
 
     @Inject lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     @Inject lateinit var viewModel: ProductFamiliesViewModel
+    override val bindings by bind<ProductFamiliesActivityBinding>(R.id.root_families)
     private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe, tagContext) }
-    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
-    private val searchView by lazy {
-        findViewById<View>(R.id.toolbar_search).apply {
-            setOnClickListener { goTo(SearchActivity.createIntent(this@ProductFamiliesActivity)) }
-        }
-    }
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
                             navigationDrawerContentView,
@@ -144,17 +143,6 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
                                Timber.e(t)
                            })
 
-        disposables += viewModel.observeShoppingCart()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
-                           { error -> Timber.w(error) })
-
-        disposables += viewModel.observeSearchAvailability()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
-                           { error -> Timber.w(error) })
         viewManager.getCurrentFamily()?.let {
             tagManager.trackScreenCriteo(StoProductsListPage, it.category.productCount, univers = universe.name, shelf = shelf.name, family = it.name)
 

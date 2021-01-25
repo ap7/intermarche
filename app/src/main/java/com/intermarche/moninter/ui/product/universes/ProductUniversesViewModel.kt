@@ -12,7 +12,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.home.view.HomePromoGalleryItemViewModel
 import com.intermarche.moninter.ui.home.view.HomeUniverseItemViewModel
 import com.intermarche.moninter.ui.product.universes.view.UiCategory
-import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
+import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -86,7 +86,7 @@ open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCa
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchAvailability(storesManager)
+    fun observeSearchAvailability() = observeSearchTextAvailability(storesManager)
 
     val homeUniverseItemViewModels = ObservableArrayList<AutobindedViewModel>()
 

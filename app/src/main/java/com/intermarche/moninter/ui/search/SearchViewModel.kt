@@ -19,7 +19,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.productList.QueryParamsSearch
-import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
+import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.SEARCH
@@ -115,7 +115,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
 
 
-    fun observeEcommerceAvailability() = observeSearchAvailability(storesManager)
+    fun observeEcommerceAvailability() = observeSearchTextAvailability(storesManager)
 }
 
 

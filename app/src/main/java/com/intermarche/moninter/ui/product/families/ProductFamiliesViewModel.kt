@@ -4,13 +4,12 @@ package com.intermarche.moninter.ui.product.families
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
+import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -29,7 +28,7 @@ class ProductFamiliesViewModel(private val repository: ProductCategoryRepository
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchAvailability(storesManager)
+    fun observeSearchAvailability() = observeSearchTextAvailability(storesManager)
 
     override fun onCleared() {
         super.onCleared()

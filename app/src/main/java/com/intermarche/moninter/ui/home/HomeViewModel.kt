@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home
 import android.content.Context
 import android.net.Uri
 import android.os.Bundle
+import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
@@ -47,7 +48,8 @@ import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
+import com.intermarche.moninter.ui.shared.logic.SearchType
+import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.Optional
@@ -87,6 +89,10 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     private val shopAnimationRetry = PublishSubject.create<Unit>()
     private val storeRetry = PublishSubject.create<Unit>()
 
+    val searchTextMode : ObservableBoolean  = ObservableBoolean(false)
+    val scanOnly : ObservableBoolean  = ObservableBoolean(false)
+    val searchAvailable : ObservableBoolean = ObservableBoolean(false)
+
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
@@ -101,7 +107,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchAvailability(storesManager)
+    fun observeSearchType(): Observable<SearchType> = observeSearchType(storesManager)
 
     fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus(true)
             .replayWhen(storeRetry)

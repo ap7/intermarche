@@ -3,15 +3,19 @@ package com.intermarche.moninter.ui.product.universes.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
+import androidx.databinding.ViewDataBinding
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.criteo.storetailsdk.view.managing.StoPageType.StoCategoryPage
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.ProductUniversesActivityBinding
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -32,7 +36,7 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
 
-class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_activity, Type.SHELVES, true) {
+class ProductUniversesActivity : NavigableShoppingCartToolbarActivity(R.layout.product_universes_activity, Type.SHELVES, true) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<ProductUniversesActivity>()
@@ -41,17 +45,11 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
     @Inject lateinit var viewModel: ProductUniversesViewModel
     private lateinit var viewManager: ProductUniversesViewManager
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
-    private val searchView by lazy {
-        findViewById<View>(R.id.toolbar_search).apply {
-            setOnClickListener { goTo(SearchActivity.createIntent(this@ProductUniversesActivity)) }
-        }
-    }
-
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_universes)
 
 
     private val disposables = CompositeDisposable()
-
+    override val bindings by bind<ProductUniversesActivityBinding>(R.id.root_unvierses)
 
     /* ***************** */
     /*     Life cycle    */
@@ -103,12 +101,6 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
-                           { error -> Timber.w(error) })
-
-        disposables += viewModel.observeSearchAvailability()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
                            { error -> Timber.w(error) })
 
         tagManager.sendStartDisplayProductsByCategory()

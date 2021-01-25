@@ -10,6 +10,9 @@
 
         <variable name="model"
             type="com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel" />
+        <variable name="shoppingCartToolbarViewModel"
+            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
+
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/favourite_list_products"
@@ -39,19 +42,20 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         app:layout_constraintBottom_toBottomOf="parent"
+                        bind:model="@{shoppingCartToolbarViewModel}"
                         app:layout_constraintEnd_toStartOf="@+id/cart"
                         app:layout_constraintTop_toTopOf="parent"
-                        bind:onClick="@{() -> model.onSearch()}"
-                        bind:visible="@{model.isSearchAvailable}" />
+                        />
                     <!-- Shopping Cart -->
                     <include android:id="@+id/cart"
                         layout="@layout/toolbar_shopping_cart_summary"
                         android:layout_width="@dimen/width_shooping_cart_toolbar"
+                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"
                         android:layout_height="match_parent"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        bind:shoppingCartInfo="@{model.shoppingCartInfo}" />
+                        />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.appcompat.widget.Toolbar>
@@ -103,7 +107,7 @@
                     itemDecoration="@{model.itemDecoration}"
                     lastPositionReached="@{() -> model.onLastPositionReached()}"
                     visible="@{model.listDetailsVisibility}"
-					adaptPagingUpdate="@{true}"
+                    adaptPagingUpdate="@{true}"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:clipChildren="false"

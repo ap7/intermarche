@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:bind="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable name="barCode" type="String" />
+        <variable name="barCodeFormated" type="String" />
+        <variable name="shoppingCartSummery" type="com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model" />
+        <variable
+            name="onCartClick"
+            type="android.view.View.OnClickListener"/>
+
+    </data>
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:id="@+id/root_empty_scan"
+        android:layout_height="match_parent" xmlns:tools="http://schemas.android.com/tools"
+        android:orientation="vertical">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
+            android:elevation="2dp"
+            android:transitionName="@string/shared_elt_toolbar">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/search_terms"
+                    style="@style/AppTheme.TextAppearance.Title.H3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="start|center_vertical"
+                    android:singleLine="true"
+                    android:text="@{barCodeFormated}"
+                    tools:text='"Choucroute"'/>
+
+                <include layout="@layout/toolbar_shopping_cart_summary"
+                    bind:model="@{shoppingCartSummery}" />
+
+            </LinearLayout>
+
+        </androidx.appcompat.widget.Toolbar>
+
+        <LinearLayout
+            android:id="@+id/empty_search_top_section"
+            android:background="@color/off_white"
+            android:gravity="center"
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:padding="@dimen/value_16dp">
+
+            <ImageView
+                android:layout_height="@dimen/value_176dp"
+                android:layout_width="@dimen/value_176dp"
+                android:src="@drawable/img_search_empty" />
+
+            <TextView
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:gravity="center"
+                textHtml="@{@string/search_zero_results(barCode)}"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</layout>

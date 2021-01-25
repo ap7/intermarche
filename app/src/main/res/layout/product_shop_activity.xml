@@ -19,6 +19,9 @@
         <variable
             name="isEcommerceAvailable"
             type="Boolean"/>
+        <variable name="shoppingCartToolbarViewModel"
+            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
+
 
     </data>
 
@@ -73,10 +76,10 @@
                         android:orientation="horizontal">
                         <!-- Search View -->
                         <include layout="@layout/toolbar_search"
-                                 bind:onClick="@{() -> model.onSearch()}"
-                                 bind:visible="@{model.isSearchAvailable}"/>
+                                 bind:model="@{shoppingCartToolbarViewModel}"/>
                         <!-- Shopping Cart -->
-                        <include layout="@layout/toolbar_shopping_cart_summary"/>
+                        <include layout="@layout/toolbar_shopping_cart_summary"
+                            bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"/>
                     </LinearLayout>
 
                 </androidx.appcompat.widget.Toolbar>

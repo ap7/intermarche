@@ -14,7 +14,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
+import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
@@ -43,7 +43,7 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
     }
 
     fun observeSearchAvability() {
-        compositeDisposable += observeSearchAvailability(storesManager)
+        compositeDisposable += observeSearchAvailability()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ isSearchAvailable.set(it) },
@@ -66,7 +66,7 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchAvailability(storesManager)
+    fun observeSearchAvailability() = observeSearchTextAvailability(storesManager)
 
     /**
      * True if Store proposes Ecommerce services else False for "carrelage"

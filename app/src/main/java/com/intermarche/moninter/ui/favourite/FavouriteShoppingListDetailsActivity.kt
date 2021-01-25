@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
@@ -43,7 +44,7 @@ import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
-class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourite_list_details_activity, Type.FAVOURITES),
+class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivity(R.layout.favourite_list_details_activity, Type.FAVOURITES),
         QuantityPickerDialog.OnDialogInteractionListener, FavouriteProductsListener, ListDetailsListener, ChooseBetweenShoppingListsDialogFragmentCallback {
 
     @Inject
@@ -53,7 +54,7 @@ class FavouriteShoppingListDetailsActivity : NavigableActivity(R.layout.favourit
     lateinit var viewModel: FavouriteProductsViewModel
 
     private var dialog: AlertDialog? = null
-    private val bindings by bind<FavouriteListDetailsActivityBinding>(R.id.favourite_list_products)
+    override val bindings by bind<FavouriteListDetailsActivityBinding>(R.id.favourite_list_products)
 
     companion object {
         const val SELECTED_LIST_ID_KEY = "SELECTED_LIST_ID_KEY"

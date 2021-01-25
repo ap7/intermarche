@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.NavigableActivity.Type.SHELVES
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
@@ -20,11 +21,11 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activity, type = NavigableActivity.Type.STORE, isRootActivity = false) {
+class GalleriesActivity : NavigableShoppingCartToolbarActivity(layoutId = R.layout.galleries_activity, type = NavigableActivity.Type.STORE, isRootActivity = false) {
 
     @Inject lateinit var viewModelFactory: GalleriesViewModelFactory
     lateinit var viewModel: GalleriesViewModel
-    private val binding by bind<GalleriesActivityBinding>(R.id.galleries_activity)
+    override val bindings by bind<GalleriesActivityBinding>(R.id.galleries_activity)
 
     companion object {
         const val EXTRAS_IS_FROM_UNIVERSES = "extra_is_from_universes"
@@ -47,7 +48,7 @@ class GalleriesActivity : NavigableActivity(layoutId = R.layout.galleries_activi
             }
 
         }
-        binding.model = viewModel
+        bindings.model = viewModel
 
 
     }

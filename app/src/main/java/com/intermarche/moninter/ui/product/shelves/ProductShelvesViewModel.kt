@@ -1,15 +1,13 @@
 package com.intermarche.moninter.ui.product.shelves
 
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.product.UiCategory
-import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
+import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import io.reactivex.Observable
-import java.util.Locale
 
 class ProductShelvesViewModel(private val repository: ProductCategoryRepository,
                               private val shoppingCart: ShoppingCart,
@@ -20,5 +18,5 @@ class ProductShelvesViewModel(private val repository: ProductCategoryRepository,
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchAvailability(storesManager)
+    fun observeSearchAvailability() = observeSearchTextAvailability(storesManager)
 }

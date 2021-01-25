@@ -9,6 +9,8 @@
         <import type="android.view.View"/>
 
         <variable name="model" type="com.intermarche.moninter.ui.favourite.FavouriteListsViewModel"/>
+        <variable name="shoppingCartToolbarViewModel"
+            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -43,6 +45,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         app:layout_constraintBottom_toBottomOf="parent"
+                        bind:model="@{shoppingCartToolbarViewModel}"
                         app:layout_constraintEnd_toStartOf="@+id/toolbar_shopping_cart_summary"
                         app:layout_constraintTop_toTopOf="parent"
                         />
@@ -53,6 +56,7 @@
                         android:layout_height="match_parent"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
+                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"
                         app:layout_constraintTop_toTopOf="parent"/>
                 </androidx.constraintlayout.widget.ConstraintLayout>
 

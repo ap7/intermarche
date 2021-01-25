@@ -6,6 +6,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteViewModel.Callback
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -18,7 +19,7 @@ import com.intermarche.moninter.utils.launchSignInFragment
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class FavouriteActivity : ShoppingCartToolbarActivity(R.layout.favourite_activity, Type.FAVOURITES, true), Callback {
+class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.FAVOURITES, true), Callback {
 
 
     @Inject lateinit var favouriteViewModelFactory: FavouriteViewModelFactory
@@ -31,7 +32,7 @@ class FavouriteActivity : ShoppingCartToolbarActivity(R.layout.favourite_activit
         fun createIntent(source: Activity) = source.intentFor<FavouriteActivity>()
     }
 
-    private val bindings by bind<FavouriteActivityBinding>(R.id.favourite_activity_layout)
+    override val bindings by bind<FavouriteActivityBinding>(R.id.favourite_activity_layout)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

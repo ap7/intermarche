@@ -54,6 +54,9 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companion.REQUEST_SHOW_SAV
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity.Companion
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
@@ -825,6 +828,16 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
    open fun onSignOut(){
 
     }
+    fun goToScanActivity(){
+        if (FeatureFlippingConfig.isScanExtandedEnabled()){
+            goTo(SearchBarCodeScannerActivity.createIntent(this, true))
+        }else{
+            goTo(Intent(this, SearchActivity::class.java).apply {
+                putExtra(SearchActivity.ARG_START_SCAN, true)
+            })
+        }
+
+    }
 }
 
 
@@ -878,7 +891,6 @@ class MandatoryUpdateDialog : DialogFragment() {
         (dialog as? AlertDialog)?.let { dialog ->
             dialog.getButton(Dialog.BUTTON_POSITIVE).setOnClickListener { delegate?.onUpdate(updateUrl) }
         }
-
 
     }
 

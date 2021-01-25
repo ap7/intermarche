@@ -682,7 +682,6 @@
     <string name="search_sort_title">Trier par</string>
     <string name="search_zero_results"><![CDATA[Il n\'y a aucun résultat pour votre recherche « <font color="#EF1033">%s</font> »]]></string>
     <string name="search_zero_results_sheves_redirection">Rechercher par rayons</string>
-
     <!-- Shipping addresses -->
     <string name="shipping_addresses_title">Adresse de livraison</string>
 
@@ -1598,6 +1597,7 @@
     <string name="bonjour_home_screen">Bonjour</string>
     <string name="bonsoir_home_screen">Bonsoir</string>
     <string name="label_search_product">Rechercher un produit…</string>
+    <string name="label_search_scan_only_product">Scannez un produit…</string>
     <string name="shop_animation_title">Animations commerciales</string>
     <string name="my_order_home_title">Ma commande</string>
     <string name="my_order_home_title_customisation">Ma commande en cours</string>

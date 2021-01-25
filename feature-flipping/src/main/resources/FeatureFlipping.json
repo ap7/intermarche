@@ -294,6 +294,11 @@
       "id": "tech_bag_management",
       "name": "Consigne Sac",
       "isEnabled": true
+    },
+    {
+      "id": "tech_scan_extended",
+      "name": "scan étendu",
+      "isEnabled": false
     }
   ]
 }

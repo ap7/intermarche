@@ -243,11 +243,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         tagManager.sendStartDisplayProductsBySearch()
         scan.setOnClickListener {
-            goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BARCODE_SCAN)
+            goTo(SearchBarCodeScannerActivity.createIntent(this), REQUEST_CODE_BARCODE_SCAN)
         }
 
         if (intent.hasExtra(ARG_START_SCAN)) {
-            goTo(Intent(this, SearchBarCodeScannerActivity::class.java), REQUEST_CODE_BARCODE_SCAN)
+            goTo(SearchBarCodeScannerActivity.createIntent(this), REQUEST_CODE_BARCODE_SCAN)
             isCommingFromHome = true
         }
         autocompleteViewModel.onClickLastQueryBehaviorSubject.observe(this, Observer {

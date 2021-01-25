@@ -17,6 +17,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -57,7 +58,7 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
 
-class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHELVES, useNavigableCoordinatorLayout = false),
+class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop_activity, Type.SHELVES, useNavigableCoordinatorLayout = false),
         QuantityPickerDialog.OnDialogInteractionListener,
         BaseListProductFragment.Delegate,
         ShopViewModelListener,
@@ -76,7 +77,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
     @Inject
     lateinit var viewModel: ShopViewModel
-    private val binding by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
+    override val bindings by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
     private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager, tagManager) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
@@ -127,8 +128,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
         shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
         viewModel.listener = this
-        binding.model = viewModel
-        binding.isEcommerceAvailable = isEcomAvailable
+        bindings.model = viewModel
+        bindings.isEcommerceAvailable = isEcomAvailable
         when {
             isPromotionsById(shopId) -> {
                 shopImageView.setImageResource(R.drawable.bg_shop_promotion)
@@ -159,7 +160,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         disposables += viewModel.isEcommerceAvailable()
                 .subscribe({
                                if (isEcomAvailable == false && it) {
-                                   binding.isEcommerceAvailable = true
+                                   bindings.isEcommerceAvailable = true
                                    isEcomAvailable = it
                                    observeShop()
                                } else {
@@ -196,14 +197,14 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                    state.success -> state.asSuccess().data.let { shop ->
                                        title = shop.title
                                        tagContext.updatePageShopName(shop.title)
-                                       binding.isGlobalLoading = false
+                                       bindings.isGlobalLoading = false
                                        if (shop.defaultCategoryProducts.isNullOrEmpty()) {
                                            shopImageView.go()
-                                           binding.emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
-                                                                                             titleRes = R.string.shop_no_product)
+                                           bindings.emptyStateViewModel = EmptyStateViewModel(imageRes = R.drawable.img_no_product,
+                                                                                              titleRes = R.string.shop_no_product)
                                        } else {
                                            viewManager.setShop(shop)
-                                           binding.emptyStateViewModel = null
+                                           bindings.emptyStateViewModel = null
                                        }
 
                                        shop.images.headerImageUrl?.let {
@@ -216,7 +217,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                        val error = state.asError()
                                        shopImageView.go()
                                        if (!isEcomAvailable) {
-                                           binding.isEcommerceAvailable = false
+                                           bindings.isEcommerceAvailable = false
                                        } else {
                                            val emptyStateViewModel =
                                                    if (error.throwable is ServiceNotFoundException) {
@@ -233,16 +234,16 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                                                                )
                                                        )
                                                    }
-                                           binding.emptyStateViewModel = emptyStateViewModel
+                                           bindings.emptyStateViewModel = emptyStateViewModel
                                        }
-                                       binding.isGlobalLoading = false
+                                       bindings.isGlobalLoading = false
                                    }
                                    else -> {
                                        if (!isEcomAvailable) {
-                                           binding.isEcommerceAvailable = false
+                                           bindings.isEcommerceAvailable = false
                                        } else {
-                                           binding.emptyStateViewModel = null
-                                           binding.isGlobalLoading = true
+                                           bindings.emptyStateViewModel = null
+                                           bindings.isGlobalLoading = true
                                        }
                                    }
 

@@ -56,6 +56,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
@@ -82,6 +83,7 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.VisibilityInHomeListener
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
+import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity.Companion.ARG_START_SCAN
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -109,7 +111,7 @@ import java.util.Calendar
 import javax.inject.Inject
 
 
-class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener, QuantityPickerDialog.OnDialogInteractionListener, FlagShipBannerClickListener {
+class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener, QuantityPickerDialog.OnDialogInteractionListener, FlagShipBannerClickListener {
     override fun onFlagShipBannerClick(optionValue: String, stoFormatOptionType: StoFormatOptionType) {
         openRedirectCriteo(optionValue, stoFormatOptionType)
     }
@@ -142,7 +144,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         }
     }
 
-    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)
 
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
@@ -194,8 +195,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
     @Inject lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
     private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
-    private val binding by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
-    var isSearchAvailabe = false
+    override val bindings by bind<com.intermarche.moninter.databinding.HomeActivityBinding>(R.id.cl_root_content)
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -205,8 +205,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)
-        binding.productUniversesViewModel = productUniversesViewModel
-        binding.flagshipViewModel = if (FeatureFlippingConfig.isCriteoFlagshipEnabled()) {
+        bindings.model=viewModel
+        bindings.productUniversesViewModel = productUniversesViewModel
+        bindings.flagshipViewModel = if (FeatureFlippingConfig.isCriteoFlagshipEnabled()) {
             getViewModel {
                 stoFormatViewModelFactory.supplyFlagship(flagShipProductListener = object : ProductRegularListener {
                     override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
@@ -258,7 +259,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         btnConfigureHome.setOnClickListener {
             goTo(Intent(this, HomeCustomisationActivity::class.java))
         }
-        search_container.setOnClickListener {
+        bindings.searchContainer.setOnClickListener {
             goTo(SearchActivity.createIntent(this@HomeActivity))
         }
         toolbarSearchContainer.setOnClickListener {
@@ -266,16 +267,24 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 goTo(SearchActivity.createIntent(this@HomeActivity))
             }
         }
+        bindings.homeScanToolbar.setOnClickListener{scanIcon->
+            scanIcon?.visibility.let {
+                if (it==View.VISIBLE){
+                    goToScanActivity()
+                }
+            }
+
+        }
 
         handleScanProduct()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         home_pending_order_title.wording = getString(R.string.my_order_home_title)
 
-        binding.homeGalleriesViewModel = viewModel.homeGalleries.apply {
+        bindings.homeGalleriesViewModel = viewModel.homeGalleries.apply {
             listener = this@HomeActivity
             this@HomeActivity.lifecycle.addObserver(this)
         }
-        binding.productUniversesViewModel = productUniversesViewModel
+        bindings.productUniversesViewModel = productUniversesViewModel
         tagManager.setBatchDoNotDisturbMode(false)
     }
 
@@ -306,13 +315,16 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private fun handleScanProduct() {
-        icnSearchWithScan.show()
-        icnSearchWithScan.setOnClickListener {
-            goTo(Intent(this, SearchActivity::class.java).apply {
-                putExtra(ARG_START_SCAN, true)
-            })
+        bindings.icnSearchWithScan.setOnClickListener {
+            goToScanActivity()
         }
+        bindings.scanOnlyContainer.setOnClickListener{
+            goToScanActivity()
+        }
+
     }
+
+
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -332,30 +344,31 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
-                               binding.txtUserName.wording = welcomeMsg
+                               bindings.txtUserName.wording = welcomeMsg
                            },
                            { Timber.e(it, "Account sync failed") })
 
-        disposables += viewModel.observeShoppingCart()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
-                           { error -> Timber.w(error) })
 
-        disposables += viewModel.observeSearchAvailability()
+
+        disposables += viewModel.observeSearchType()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               stuff_container?.isSearchAvailable = it
-                               binding.searchAvailable = it
-                               isSearchAvailabe = it
-                               search_container.apply {
-                                   if (!it) {
-                                       hide()
-                                   } else {
-                                       show()
-                                   }
+                               bindings.stuffContainer.searchType = it
+
+                               if (FeatureFlippingConfig.isScanExtandedEnabled()) {
+                                   viewModel.searchAvailable.set(it.isTextAvailable||it.isScanAvailable)
+                                   viewModel.scanOnly.set(!it.isTextAvailable && it.isScanAvailable)
+                                   viewModel.searchTextMode.set(it.isTextAvailable && it.isScanAvailable)
+
+                               } else {
+                                   viewModel.scanOnly.set(false)
+                                   viewModel.searchTextMode.set(it.isTextAvailable)
+                                   viewModel.searchAvailable.set(it.isTextAvailable)
+
                                }
+
+
                            },
                            { error -> Timber.w(error) })
 
@@ -398,10 +411,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ animations ->
                                if (animations.isEmpty()) {
-                                   binding.shopAnimationsViewModel = null
+                                   bindings.shopAnimationsViewModel = null
                                    shop_animations.go(true)
                                } else {
-                                   binding.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
+                                   bindings.shopAnimationsViewModel = viewModel.shopAnimations(animations, this@HomeActivity)
                                    shop_animations.show(true)
 
                                }
@@ -444,7 +457,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     })
 
         val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
-        binding.txtUserName.wording = welcomeMsg
+        bindings.txtUserName.wording = welcomeMsg
     }
 
     private fun loadHeaderRemoteImage() {

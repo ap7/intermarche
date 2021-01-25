@@ -59,7 +59,7 @@ import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
+import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -269,7 +269,7 @@ class FavouriteProductsViewModel(
 
 
     private fun observeSearchAvailability() {
-        compositeDisposable += observeSearchAvailability(storesManager)
+        compositeDisposable += observeSearchTextAvailability(storesManager)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ isSearchAvailable.set(it) },

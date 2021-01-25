@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.search
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
@@ -20,7 +21,7 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.intentFor
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -35,14 +36,21 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
 
     companion object {
         const val RESULT_PRODUCT_NOT_FOUND = 4
+        const val STORE_NO_ECOMMERCE_KEY = "store_no_ecommerce"
+        fun createIntent(source:Context):Intent = source.intentFor<SearchBarCodeScannerActivity>()
+        fun createIntent(source:Context,storeNoEcommerce:Boolean):Intent = source.intentFor<SearchBarCodeScannerActivity>().apply {
+                this.putExtra(STORE_NO_ECOMMERCE_KEY,storeNoEcommerce)
+        }
     }
 
+    var storeNoEcommerce  :Boolean = false
     override fun injectViewModel() {
         injector.appComponent().inject(this)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        storeNoEcommerce = intent.getBooleanExtra(STORE_NO_ECOMMERCE_KEY,false)
         initToolbar()
         displayUpAsBack(true)
         showTitle(true)
@@ -136,11 +144,17 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
         compositeDisposable.clear()
     }
 
-    fun gotoEmptyState(barCodeText: String) {
-        val dataIntent = Intent()
-        dataIntent.putExtra(EXTRA_BARCODE, barCodeText)
-        setResult(RESULT_PRODUCT_NOT_FOUND, dataIntent)
-        finish()
+    private fun gotoEmptyState(barCodeText: String) {
+        if (storeNoEcommerce){
+            goTo(ScanStoreNoEcommerceEmptyStateActivity.createIntent(this, barCodeText))
+            finish()
+        }else{
+            val dataIntent = Intent()
+            dataIntent.putExtra(EXTRA_BARCODE, barCodeText)
+            setResult(RESULT_PRODUCT_NOT_FOUND, dataIntent)
+            finish()
+        }
+
     }
 
 }

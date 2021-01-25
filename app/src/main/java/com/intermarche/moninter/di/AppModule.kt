@@ -146,7 +146,6 @@ import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
@@ -159,7 +158,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewMode
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
-import com.intermarche.moninter.ui.favourite.ShoppingCartToolbarViewModel
+import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
@@ -418,9 +417,9 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideShoppingCartToolbarViewModel(shoppingCart: ShoppingCart,
-                                            storesManager: UserStoresManager): ShoppingCartToolbarViewModel {
-        return ShoppingCartToolbarViewModel(shoppingCart, storesManager)
+    fun provideShoppingCartToolbarViewModelFactory(shoppingCart: ShoppingCart,
+                                            storesManager: UserStoresManager): ShoppingCartToolbarViewModelFactory {
+        return ShoppingCartToolbarViewModelFactory(shoppingCart, storesManager)
     }
 
     @Provides

@@ -3,13 +3,17 @@ package com.intermarche.moninter.ui.product.shelves.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
+import androidx.databinding.ViewDataBinding
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.ProductShelvesActivityBinding
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
@@ -27,7 +31,7 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
 
-class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activity, Type.SHELVES) {
+class ProductShelvesActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shelves_activity, Type.SHELVES) {
 
     companion object {
         private const val ARG_CATEGORY = "x-category"
@@ -47,15 +51,10 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
             goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category, parentCategory))
         }
     }
-    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
-    private val searchView by lazy {
-        findViewById<View>(R.id.toolbar_search).apply {
-            setOnClickListener { goTo(SearchActivity.createIntent(this@ProductShelvesActivity)) }
-        }
-    }
 
     private val disposables = CompositeDisposable()
     private lateinit var parentCategory: ProductCategory
+    override val bindings by bind<ProductShelvesActivityBinding>(R.id.root_shelves)
 
 
     /* ***************** */
@@ -85,17 +84,6 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeCategories()")
                 })
 
-        disposables += viewModel.observeShoppingCart()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
-                           { error -> Timber.w(error) })
-
-        disposables += viewModel.observeSearchAvailability()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
-                           { error -> Timber.w(error) })
     }
 
     override fun onPause() {

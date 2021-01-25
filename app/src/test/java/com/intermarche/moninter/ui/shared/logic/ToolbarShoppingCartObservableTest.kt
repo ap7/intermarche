@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.logic
 
+import android.content.SharedPreferences
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -7,6 +8,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -14,6 +16,7 @@ import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mock
 import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
 
@@ -23,6 +26,7 @@ class ToolbarShoppingCartObservableTest {
     private lateinit var productData: productData
     private lateinit var storeData: storeData
     private lateinit var storesManager: UserStoresManager
+    private lateinit var mockPrefs : SharedPreferences
 
 
     @Before
@@ -31,6 +35,8 @@ class ToolbarShoppingCartObservableTest {
         shoppingCart = mock()
         productData = productData()
         storeData = storeData()
+        mockPrefs= mock()
+        FeatureFlippingLocal.init(mockPrefs)
     }
 
     @Test
@@ -62,6 +68,7 @@ class ToolbarShoppingCartObservableTest {
         given(shoppingCart.observeToolbar()).willReturn(Observable.create { emitter ->
             emitter.onNext(1)
         })
+
         // Then
         observeShoppingCartForToolbar(storesManager, shoppingCart).test()
                 .assertNotComplete()

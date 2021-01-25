@@ -138,7 +138,7 @@ class GalleriesViewModel(
 
     val compositeDisposable = CompositeDisposable()
     private fun observeSearchAvailability() {
-        compositeDisposable += com.intermarche.moninter.ui.shared.logic.observeSearchAvailability(storesManager)
+        compositeDisposable += com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability(storesManager)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({

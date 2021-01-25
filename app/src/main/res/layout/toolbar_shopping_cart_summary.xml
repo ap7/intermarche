@@ -6,23 +6,18 @@
     <data>
 
         <variable
-            name="shoppingCartInfo"
+            name="model"
             type="com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model"/>
-
-        <variable
-            name="onClick"
-            type="android.view.View.OnClickListener"/>
 
     </data>
 
     <com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
         android:id="@id/toolbar_shopping_cart_summary"
-        shoppingCartInfo="@{shoppingCartInfo}"
+        shoppingCartInfo="@{model}"
         android:layout_width="@dimen/width_shooping_cart_toolbar"
         android:layout_height="@dimen/value_56dp"
         android:background="?colorAccent"
         android:foreground="?selectableItemBackground"
-        overrideOnClick="@{onClick}"
         tools:context=".ui.home.HomeActivity">
 
         <TextView

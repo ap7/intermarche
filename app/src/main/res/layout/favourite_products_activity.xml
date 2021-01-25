@@ -12,6 +12,9 @@
         <variable
             name="model"
             type="com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel"/>
+
+        <variable name="shoppingCartToolbarViewModel"
+            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -48,8 +51,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@+id/cart"
                         app:layout_constraintTop_toTopOf="parent"
-                        bind:onClick="@{() -> model.onSearch()}"
-                        bind:visible="@{model.isSearchAvailable}"
+                        bind:model="@{shoppingCartToolbarViewModel}"
                         />
                     <!-- Shopping Cart -->
                     <include
@@ -60,7 +62,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        bind:shoppingCartInfo="@{model.shoppingCartInfo}"/>
+                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"/>
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.appcompat.widget.Toolbar>

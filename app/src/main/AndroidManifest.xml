@@ -482,6 +482,8 @@
         <activity android:name=".ui.recap.RecapAddressActivity"
             android:screenOrientation="portrait"
             android:label="@string/recap_address_title"/>
+        <activity android:name=".ui.search.ScanStoreNoEcommerceEmptyStateActivity"
+            android:screenOrientation="portrait" />
 
 		<activity android:name=".ui.mobileLanding.MobileLandingActivity"
 			android:screenOrientation="portrait"

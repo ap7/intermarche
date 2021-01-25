@@ -28,7 +28,7 @@ class SearchAvailabilityObservableTest {
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         // Then
-        observeSearchAvailability(storesManager).test()
+        observeSearchTextAvailability(storesManager).test()
                 .assertNoErrors()
                 .assertValueCount(1)
                 .assertValue(true)
@@ -40,7 +40,7 @@ class SearchAvailabilityObservableTest {
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         // Then
-        observeSearchAvailability(storesManager).test()
+        observeSearchTextAvailability(storesManager).test()
                 .assertNoErrors()
                 .assertValueCount(1)
                 .assertValue(false)
@@ -51,7 +51,7 @@ class SearchAvailabilityObservableTest {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
         // Then
-        observeSearchAvailability(storesManager).test()
+        observeSearchTextAvailability(storesManager).test()
                 .assertNoErrors()
                 .assertValueCount(1)
                 .assertValue(false)
@@ -63,7 +63,7 @@ class SearchAvailabilityObservableTest {
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
 
         // Then
-        observeSearchAvailability(storesManager).test()
+        observeSearchTextAvailability(storesManager).test()
                 .assertNoErrors()
                 .assertValueCount(1)
                 .assertValue(false)

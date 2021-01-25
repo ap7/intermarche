@@ -4,8 +4,10 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
 import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.wording.WordingService
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.BuildTypeActivity
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
@@ -94,6 +96,7 @@ import com.intermarche.moninter.ui.prospectus.view.ProspectusGridFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusPagesFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
 import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
+import com.intermarche.moninter.ui.search.ScanStoreNoEcommerceEmptyStateActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -229,6 +232,8 @@ interface AppComponent {
     fun inject(accountContactFormDetailsActivity: AccountContactFormDetailsActivity)
     fun inject(notificationCenterActivity: NotificationCenterActivity)
     fun inject(navigableActivity: NavigableActivity)
+    fun inject(bavigableActivity: BaseShoppingCartToolbarActivity)
+    fun inject(bavigableActivity: NavigableShoppingCartToolbarActivity)
     fun inject(mobileLandingActivity: MobileLandingActivity)
     fun inject(faqActivity: AccountFAQActivity)
     fun inject(faqActivity: AccountFAQDetailActivity)
@@ -251,5 +256,6 @@ interface AppComponent {
     fun inject (tosActivity: TosActivity)
     fun inject(shoppingCartActivityV2: ShoppingCartActivityV2)
     fun inject(activity: CheckoutAlcoholWarningActivity)
+    fun inject(activity:ScanStoreNoEcommerceEmptyStateActivity)
 
 }

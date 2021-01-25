@@ -7,7 +7,10 @@
     <data>
 
         <variable name="model" type="com.intermarche.moninter.ui.galleries.GalleriesViewModel"/>
+        <variable name="shoppingCartToolbarViewModel"
+            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>
+
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/galleries_activity"
@@ -43,13 +46,12 @@
                     <!--Search View -->
                     <include
                         layout="@layout/toolbar_search"
-                        bind:onClick="@{() -> model.onSearch()}"
-                        bind:visible="@{model.isSearchAvailable}"
+                        bind:model="@{shoppingCartToolbarViewModel}"
                         />
                     <!-- Shopping Cart -->
                     <include
                         layout="@layout/toolbar_shopping_cart_summary"
-                        bind:shoppingCartInfo="@{model.shoppingCartInfo}"/>
+                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
                 </LinearLayout>
 
             </androidx.appcompat.widget.Toolbar>

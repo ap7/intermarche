@@ -11,6 +11,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModel.FavouriteListsViewModelCallback
 import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.GeneralFormDialogFragmentListener
 import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext
@@ -30,14 +31,14 @@ import kotlinx.android.synthetic.main.favourite_shopping_lists_activity.*
 import javax.inject.Inject
 
 
-class FavouriteShoppingListsActivity : ShoppingCartToolbarActivity(R.layout.favourite_shopping_lists_activity, Type.FAVOURITES), FavouriteListsViewModelCallback, GeneralFormDialogFragmentListener {
+class FavouriteShoppingListsActivity : NavigableShoppingCartToolbarActivity(R.layout.favourite_shopping_lists_activity, Type.FAVOURITES), FavouriteListsViewModelCallback, GeneralFormDialogFragmentListener {
 
     @Inject
     lateinit var favouriteListsViewModelFactory: FavouriteListsViewModelFactory
 
     private lateinit var favouriteListsViewModel: FavouriteListsViewModel
 
-    private val bindings by bind<com.intermarche.moninter.databinding.FavouriteShoppingListsActivityBinding>(R.id.shopping_list_layout)
+    override val bindings by bind<com.intermarche.moninter.databinding.FavouriteShoppingListsActivityBinding>(R.id.shopping_list_layout)
 
     private var alertDialog: AlertDialog? = null
 

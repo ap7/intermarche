@@ -35,6 +35,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -66,7 +67,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback, ProductRegularListener {
+class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layout.product_details_activity), Listener, QuantityPickerDialog.OnDialogInteractionListener, ChooseBetweenShoppingListsDialogFragmentCallback, ProductRegularListener {
 
 
     companion object {
@@ -129,7 +130,7 @@ class ProductDetailsActivity : BaseActivity(layoutId = R.layout.product_details_
     }
 
     @Inject lateinit var productDetailsViewModelFactory: ProductDetailsViewModelFactory
-    private val bindings by bind<com.intermarche.moninter.databinding.ProductDetailsActivityBinding>(R.id.product_details_activity)
+    override val bindings by bind<com.intermarche.moninter.databinding.ProductDetailsActivityBinding>(R.id.product_details_activity)
     private lateinit var viewModel: ProductDetailsViewModel
     private var dialog: AlertDialog? = null
     lateinit var product: Product

@@ -1,26 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
-        <variable
-            name="onClick"
-            type="android.view.View.OnClickListener"/>
-
-        <variable
-            name="visible"
-            type="boolean"/>
+        <variable name="model"
+        type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel"/>
     </data>
 
     <ImageButton
         android:id="@id/toolbar_search"
-        visible="@{visible}"
+        visible="@{model.searchType.visibleToolbar}"
         android:layout_width="@dimen/value_40dp"
         android:layout_height="@dimen/value_40dp"
         android:layout_gravity="center"
         android:background="?attr/actionBarItemBackground"
         android:contentDescription="@string/search"
-        android:onClick="@{onClick}"
+        android:onClick="@{()->model.onSearchClicked()}"
         android:padding="8dp"
-        android:src="@drawable/ic_search"/>
+        android:layout_marginEnd="@dimen/value_16dp"
+        tools:src="@drawable/ic_search"
+        drawableRes="@{model.searchType.iconToolBar}"/>
 </layout>

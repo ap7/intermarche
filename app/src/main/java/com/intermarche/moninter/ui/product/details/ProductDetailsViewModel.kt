@@ -45,6 +45,8 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel
+import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
+import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -119,6 +121,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               private val dynamicPositionsRepository: DynamicPositionsRepository) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
 
     val searchTextVisibility : ObservableBoolean = ObservableBoolean(false)
+    val productInfoUnavailableType = ((productDetails?.product) ?: product).productInfoUnavailableType
+    val isScanExtendedEnabled = FeatureFlippingConfig.isScanExtendedEnabled()
 
     override fun onTransitionEnd(transition: android.transition.Transition?) {
         initViewModel()
@@ -135,6 +139,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     override fun onTransitionStart(transition: android.transition.Transition?) {
     }
+
 
     private fun manageLotProductsDisplay(productDetails: ProductDetails) {
         val lotProductsList = if (productDetails.product.productsLotList.isNullOrEmpty() || !FeatureFlippingConfig.isLotPicnicEnabled()) productDetails.productHeterogeneous else productDetails.product.productsLotList
@@ -299,32 +304,33 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         countDownTimerFlashSale = benefits.firstOrNull { it.flashSale != null }.getCountDownTimerFlashSale(flashSaleViewModel, product = product, resources = resources, onFinished = {
             onFinishedFlashSaleCountDown()
         })
-        compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
-                .subscribe({ cart ->
-                               shoppingCart.lotListProducts?.firstOrNull { it.productId == product.idProduit }?.let { lotProductItem ->
-                                   val quantity = lotProductItem.quantity
-                                   if (quantity == 0) {
-                                       currentQuantity.set(null)
-                                       isInCart.set(false)
-                                   } else {
-                                       currentQuantity.set(product.formatQuantity(quantity))
-                                       isInCart.set(true)
-                                   }
-                               } ?: kotlin.run {
-                                   val myProductInCart = cart.firstOrNull {
-                                       return@firstOrNull if (isMarketPlace) {
-                                           it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+        if (productInfoUnavailableType == null) {
+            compositeDisposable += shoppingCart.observeItems(if (isMarketPlace) MKP else ITM)
+                    .subscribe({ cart ->
+                                   shoppingCart.lotListProducts?.firstOrNull { it.productId == product.idProduit }?.let { lotProductItem ->
+                                       val quantity = lotProductItem.quantity
+                                       if (quantity == 0) {
+                                           currentQuantity.set(null)
+                                           isInCart.set(false)
                                        } else {
-                                           it.product.idProduit == this.product.idProduit
+                                           currentQuantity.set(product.formatQuantity(quantity))
+                                           isInCart.set(true)
                                        }
+                                   } ?: kotlin.run {
+                                       val myProductInCart = cart.firstOrNull {
+                                           return@firstOrNull if (isMarketPlace) {
+                                               it.product.idProduit == this.product.idProduit && it.offerId == this.currentOfferId
+                                           } else {
+                                               it.product.idProduit == this.product.idProduit
+                                           }
+                                       }
+                                       updateQuantity(myProductInCart)
                                    }
-                                   updateQuantity(myProductInCart)
-                               }
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
-                           })
-
+                               }, {
+                                   Timber.e(it)
+                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.shoppingCart.observeItems()")
+                               })
+        }
         if (productDetails != null) {
             setDetails(productDetails)
         } else {
@@ -895,4 +901,26 @@ fun Benefit?.getCountDownTimerFlashSale(flashSaleViewModel: FlashSaleViewModel, 
 
                       })
     }
+}
+
+val Product.productInfoUnavailableType: ProductInfoUnavailableType?
+    get() =
+        if (isMarketPlace) {
+            if (isAvailable) {
+                null
+            } else {
+                PRODUCT_NOT_SOLD_IN_PDV
+            }
+        } else {
+            val isInPdvCatalog = isAvailableInStore?:false
+            if (isInPdvCatalog){
+                if (stock > 0) null else PRODUCT_STOCK_ZERO
+            }else{
+                PRODUCT_NOT_SOLD_IN_PDV
+            }
+
+        }
+
+enum class ProductInfoUnavailableType(val specialLabel: Int, val alpha: Float = 1.0F, val picto: Int,val enableFavoriteList:Boolean) {
+    PRODUCT_NOT_SOLD_IN_PDV( specialLabel = R.string.product_not_availble, alpha = 0.5F,enableFavoriteList=false,picto = R.drawable.ic_unavailble_catalogue), PRODUCT_STOCK_ZERO(specialLabel = R.string.product_soon_availble,enableFavoriteList = true,picto= R.drawable.ic_unavailable_zero_stock)
 }

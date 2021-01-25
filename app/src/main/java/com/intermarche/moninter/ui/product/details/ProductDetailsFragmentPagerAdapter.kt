@@ -4,11 +4,11 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 
-class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager, isClickable: Boolean) : BaseFragmentPagerAdapter(fragmentManager) {
+class ProductDetailsFragmentPagerAdapter(imageUrls: List<String>?, fragmentManager: FragmentManager, isClickable: Boolean,gray:Boolean=false) : BaseFragmentPagerAdapter(fragmentManager) {
 
     val images = imageUrls?.let {
-        it.map { imageUrl -> ProductDetailsImageFragmentViewModel(imageUrls, it.indexOf(imageUrl), isClickable) }
-    } ?: listOf(ProductDetailsImageFragmentViewModel(listOf(), 0, false))
+        it.map { imageUrl -> ProductDetailsImageFragmentViewModel(imageUrls, it.indexOf(imageUrl), isClickable,gray) }
+    } ?: listOf(ProductDetailsImageFragmentViewModel(listOf(), 0, false,gray))
 
     override fun getItem(position: Int): Fragment = ProductDetailsImageFragment.newInstance(images[position])
 

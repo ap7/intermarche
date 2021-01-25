@@ -66,7 +66,7 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
                            ?: 0).let { if (it == 0 || productType != PVI) quantityIncrement else it },
                    quantityIncrement = quantityIncrement,
                    maxQuantityIncrementCount = maxAmount ?: 100,
-                   stock = stock ?: 100,
+                   stock = stock ?: 0,
                    isSubstitutable = isSubstitutable ?: false,
                    type = productType,
                    priceUnitLabel = unitSalesPriceType?.value,

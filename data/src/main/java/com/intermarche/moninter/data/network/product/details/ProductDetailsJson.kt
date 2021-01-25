@@ -44,13 +44,15 @@ data class ProductDetailsJson(
         @SerializedName("pictoCollector") val collectorIcon: String? = null,
         @SerializedName("origine") val productOrigin: String? = null,
         @SerializedName("idUnivers") val universeId: Int?,
-        @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean = true,
+        @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean?,
         @SerializedName("produitsHeterogenes") val productsHeterogeneous: List<ProductJson>? = emptyList(),
         @SerializedName("alternativeProducts", alternate = ["produitsAnnexes"]) val alternativeProductsJson: List<AlternativeProductJson>? = emptyList(),
         @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
         @SerializedName("score") val productScoreInnitDefaultJson: ProductScoreInnitJson? = null,
+        @SerializedName("itemId") val itemId:String?=null,
+        @SerializedName("itemParentId") val itemParentId:String?=null,
         @SerializedName("customScore")val customProductScoreInnitJson:ProductScoreInnitJson?=null)
 
 data class AlternativeProductJson(@SerializedName("origin") val provider: String?, @SerializedName("product") val productJson: ProductJson)
@@ -175,6 +177,8 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             brand = brand,
             ean13 = ean13,
             price = price,
+            itemId = itemId,
+            itemParentId = itemParentId,
             pviIncrement = pviIncrement,
             benefits = benefits,
             collectorPoint = collectorPoint,

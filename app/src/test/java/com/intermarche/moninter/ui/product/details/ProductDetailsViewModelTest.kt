@@ -11,17 +11,19 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
+import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
+import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -65,11 +67,12 @@ class ProductDetailsViewModelTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
+        FeatureFlippingLocal.init(mockPrefs)
         given(shoppingCart.observeItems(ITM)).willReturn(mockCartObservable)
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = null, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(),productListener = mock(),dynamicPositionsRepository = mock())
+    fun viewModel(productDetails:ProductDetails?=null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(),productListener = mock(),dynamicPositionsRepository = mock())
 
 
     /* ****************************************
@@ -211,7 +214,6 @@ class ProductDetailsViewModelTest {
     @Test
     fun should_product_have_important_picto() {
         //given
-        FeatureFlippingLocal.init(mockPrefs)
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
@@ -225,7 +227,6 @@ class ProductDetailsViewModelTest {
     @Test
     fun should_not_have_collector() {
         //given
-        FeatureFlippingLocal.init(mockPrefs)
         val product = product.copy(collector = null)
         val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock(),productListener = mock(),dynamicPositionsRepository = mock())
         viewModel.initViewModel()
@@ -234,6 +235,35 @@ class ProductDetailsViewModelTest {
         assertThat(viewModel.importantPictoViewModel).isNull()
     }
 
+    @Test
+    fun should_be_minimum_product_info_when_is_catalogue_zero(){
+        //given
+        val viewModelTest1= viewModel(productDetails= Data().domain.productDetails.copy(product=product.copy(isAvailableInStore = false)))
+        val viewModelTest2= viewModel(productDetails= Data().domain.productDetails.copy(product=product.copy(isAvailableInStore = null)))
+        //then
+        assertThat(viewModelTest1.productInfoUnavailableType).isEqualTo(PRODUCT_NOT_SOLD_IN_PDV)
+        assertThat(viewModelTest2.productInfoUnavailableType).isEqualTo(PRODUCT_NOT_SOLD_IN_PDV)
+
+
+    }
+
+    @Test
+    fun should_be_unavailable_product_info_when_stock_is_zero_and_isAvailable_in_store_true(){
+        //given
+        val viewModelTest1= viewModel(productDetails= Data().domain.productDetails.copy(product=product.copy(isAvailableInStore = true,stock = 0)))
+        //then
+        assertThat(viewModelTest1.productInfoUnavailableType).isEqualTo(PRODUCT_STOCK_ZERO)
+
+    }
+
+
+    @Test
+    fun should_be_available_product_info_when_stock_is_not_zero_and_isAvailable_in_store_true(){
+        //given
+        val viewModelTest1= viewModel(productDetails= Data().domain.productDetails.copy(product=product.copy(isAvailableInStore = true,stock = 10)))
+        //then
+        assertThat(viewModelTest1.productInfoUnavailableType).isNull()
+     }
 
     /* ****************************************
      * Helpers

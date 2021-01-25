@@ -28,6 +28,12 @@ class MappingTest {
     }
 
     @Test
+    fun should_map_is_available_store_false_when_is_null_from_json(){
+        Truth.assertThat(data.json.product.copy(isAvailableInStore = null).toProduct().isAvailableInStore).isNull()
+        Truth.assertThat(data.json.product.copy(isAvailableInStore = null,stock = null).toProduct().stock).isEqualTo(0)
+    }
+
+    @Test
     fun should_map_productjson_with_0_min_amount_to_product_with_min_quantity_equal_to_pviincrement() {
         // Given
         val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""),

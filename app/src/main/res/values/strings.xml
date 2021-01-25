@@ -1968,4 +1968,8 @@
     <string name="seller_package_quantity"><![CDATA[<b>Quantité :</b> %s]]></string>
     <string name="lead_time_to_delivery_packages"><![CDATA[A partir du : <b>%s</b>]]></string>
     <string name="delivery_title_activity">Retrait et créneaux</string>
+    <!--scan etandu-->
+    <string name="product_soon_availble">Bientôt Disponible</string>
+    <string name="product_not_availble">Produit Indisponible</string>
 </resources>
+

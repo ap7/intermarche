@@ -18,21 +18,31 @@ import io.reactivex.Single
 
 class NetworkProductDetailsRepository(private val productSearchApi: ProductSearchApi) : ProductDetailsRepository {
 
-    override fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean,scoreLevels:List<ScoreLevel> ): Single<Optional<ProductDetails>> {
-        return productSearchApi.productDetails(storeId, productId, listOf(CATEGORISATION.toString(),
-                                                                          INFORMATIONS.toString(),
-                                                                          NUTRISCORE.toString(),
-                                                                          NUTRITION.toString(),
-                                                                          PRIX.toString(),
-                                                                          ORIGINE.toString()),
-                                               if (isMarketPlace) Catalogue.MKP.value else null).map { Optional(it.toDomain(scoreLevels)) }
+    override fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean,scoreLevels:List<ScoreLevel>,considerStock:Boolean): Single<Optional<ProductDetails>> {
+        return if (considerStock){
+            productSearchApi.scan(productId,storeId,listOf(CATEGORISATION.toString(),
+                                                           INFORMATIONS.toString(),
+                                                           NUTRISCORE.toString(),
+                                                           NUTRITION.toString(),
+                                                           PRIX.toString(),
+                                                           ORIGINE.toString()))
+        }else{
+            productSearchApi.productDetails(storeId, productId, listOf(CATEGORISATION.toString(),
+                                                                       INFORMATIONS.toString(),
+                                                                       NUTRISCORE.toString(),
+                                                                       NUTRITION.toString(),
+                                                                       PRIX.toString(),
+                                                                       ORIGINE.toString()),
+                                            if (isMarketPlace) Catalogue.MKP.value else null)}
+                .map { Optional(it.toDomain(scoreLevels)) }
+
     }
 
     override fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>> {
         return productSearchApi
                 .additiveDetails(ids)
                 .map {
-                   it.toAdditiveDetailResponse() ?: arrayListOf()
+                    it.toAdditiveDetailResponse() ?: arrayListOf()
                 }
     }
 

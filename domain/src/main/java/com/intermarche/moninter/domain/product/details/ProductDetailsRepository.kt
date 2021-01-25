@@ -7,8 +7,10 @@ import io.reactivex.Single
 
 interface ProductDetailsRepository {
 
-    fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean = false,scoreLevels:List<ScoreLevel> = emptyList()): Single<Optional<ProductDetails>>
+    fun getProductDetails(storeId: String, productId: String, isMarketPlace: Boolean = false,scoreLevels:List<ScoreLevel> = emptyList(),considerStock:Boolean=false): Single<Optional<ProductDetails>>
 
     fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>>
 
+
 }
+

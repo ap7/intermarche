@@ -4,7 +4,10 @@ import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
@@ -22,7 +25,7 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
     }
 
 
-    fun getProductById(productId: String, isMarketPlace: Boolean = false): Single<Optional<ProductDetails>> {
+    fun getProductById(productId: String, isMarketPlace: Boolean = false,fromScan:Boolean=false): Single<Optional<ProductDetails>> {
         return scoreLevelsRepository.getScoreLevels()
                 .onErrorReturn {
                     Timber.e(it)
@@ -31,10 +34,11 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                     storesManager.getStoreOrError()
                             .flatMap {
                                 productDetailsRepository.getProductDetails(
-                                        storeId = it.id,
+                                        storeId =it.id,
                                         productId = productId,
                                         isMarketPlace = isMarketPlace,
-                                        scoreLevels = scoreLevels
+                                        scoreLevels = scoreLevels,
+                                        considerStock = if (FeatureFlippingConfig.isScanExtendedEnabled()) fromScan else false
                                 )
                             }
                 }

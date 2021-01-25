@@ -80,7 +80,10 @@
 
                     <View style="@style/separatorHorizontal" />
 
-                    <include layout="@layout/product_details_price_and_add" bind:model="@{model}" />
+                 <include layout="@layout/product_details_price_and_add"  bind:model="@{model}" />
+                 <include layout="@layout/product_details_unavailable"
+                     bind:featureFlipping="@{model.isScanExtendedEnabled}"
+                     bind:typeInfo="@{model.productInfoUnavailableType}"/>
 
                     <View style="@style/separatorHorizontal" />
 

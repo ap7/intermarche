@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.ui.utils.databinding.setGray
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -52,6 +53,7 @@ class ProductDetailsImageFragment : BaseFragment() {
                     this.activity?.let { it1 -> ProductImageZoomActivity.createIntent(it1, viewModel.imageUrls.toTypedArray(), viewModel.position) }?.let { it2 -> goTo(it2) }
                 }
             }
+            setGray(view.product_details_image,viewModel.gray)
         }
 
         return view
@@ -59,4 +61,4 @@ class ProductDetailsImageFragment : BaseFragment() {
 }
 
 @Parcelize
-class ProductDetailsImageFragmentViewModel(val imageUrls: List<String>, val position: Int, val isClickable: Boolean) : Parcelable
+class ProductDetailsImageFragmentViewModel(val imageUrls: List<String>, val position: Int, val isClickable: Boolean,val gray:Boolean) : Parcelable

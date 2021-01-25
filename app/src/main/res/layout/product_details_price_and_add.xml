@@ -17,8 +17,8 @@
         android:paddingTop="@dimen/value_8dp"
         android:paddingEnd="@dimen/value_8dp"
         android:paddingBottom="@dimen/value_8dp"
+        visible="@{model.productInfoUnavailableType==null}"
         android:transitionGroup="false">
-
 
         <!-- Shopping Cart Button -->
         <LinearLayout bind_benefits="@{model.benefitUi}"

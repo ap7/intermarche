@@ -287,7 +287,7 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
         })
 
 
-        pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled())
+        pagerView.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, supportFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled(),gray=if(FeatureFlippingConfig.isScanExtendedEnabled())viewModel.productInfoUnavailableType!=null else false)
     }
 
     private fun scrollToView(view: View?, smoothScroll: Boolean) {
@@ -345,7 +345,7 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
      * ****************************************/
     override fun onAddToCart(offerId: String?) {
         addToShoppingCart(product, tagManager = tagManager, isInDetails = true, productNutrition = productDetails?.nutrition, action = { quantity ->
-            viewModel.updateItemQuantity(product, quantity, offerId = offerId)
+            viewModel.updateItemQuantity(productDetails?.product?:product, quantity, offerId = offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(product)))
         tagManager.sendAddToCartFromProductDetails(product)
     }

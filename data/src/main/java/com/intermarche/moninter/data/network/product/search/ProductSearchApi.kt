@@ -70,4 +70,10 @@ interface ProductSearchApi {
     fun autocompleteV3(@Path("storeId") storeId: String,
                        @Query("keyword") keyword: String): Single<ProductsSearchSuggestionsResponse>
 
- }
+    @GET("produits/v1/products/{productId}/scan")
+    fun scan(@Path("productId") productId: String,
+             @Query("storeId") storeId: String,
+             @Query("extensions") extension: List<String>):Single<ProductDetailsJson>
+
+
+}

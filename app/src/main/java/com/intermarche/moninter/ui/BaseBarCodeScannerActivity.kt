@@ -20,6 +20,7 @@ import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isScanWithLightAndBellEnabled
 import com.intermarche.moninter.utils.CameraSource
 import com.intermarche.moninter.utils.Optional
@@ -207,7 +208,7 @@ class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val get
 
 
     fun getProductByEan(ean: String): Single<Optional<ProductDetails>> {
-        return getProductDetailsInteractor.getProductById(ean)
+        return getProductDetailsInteractor.getProductById(ean,fromScan = true)
                 .subscribeOn(ItmSchedulers.io())
     }
 }

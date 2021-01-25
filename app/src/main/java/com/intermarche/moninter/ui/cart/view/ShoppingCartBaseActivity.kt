@@ -177,7 +177,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                         when {
                             !hasToChangeStore && hasCartChanged -> showCartChangedDialog() // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED, THIS IS NEVER CALLED
                             !hasToChangeStore && !hasCartChanged -> {
-                            }// validateCart() DO NOTHING TO LET USER CHECK HIS CART AGAIN
+                                validateCart(isRetry = true)
+                            }
                         }
 
                     }

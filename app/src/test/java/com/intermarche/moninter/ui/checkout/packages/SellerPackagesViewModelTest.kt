@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.checkout.packages
 
 import android.content.SharedPreferences
+import android.os.Build
 import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.EXP
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -19,14 +21,20 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito
+import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnitRunner
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.util.UUID
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class SellerPackagesViewModelTest{
     @Mock private lateinit var prefsMock: SharedPreferences
     @Before
     fun setup(){
+        MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(prefsMock)
     }
 
@@ -44,8 +52,8 @@ class SellerPackagesViewModelTest{
 
         Truth.assertThat(viewModel.autoBindedViewModels[0]).isEqualTo(CartHeaderViewModel(sellerId = "1",price = 1000.0,sellerName = "Boutique de test",cartNumber = 1,productCount = 2 ,clearCart = null,cartsCount = 2))
         Truth.assertThat(viewModel.autoBindedViewModels[1]).isEqualTo(SellerPackageHeader(1))
-        Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem && it.label=="test1" }).isEqualTo(1)
-        Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem && it.label=="test2" }).isEqualTo(1)
+        Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem && it.label.toString()=="labeyrie - test1" }).isEqualTo(1)
+        Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem && it.label.toString()=="labeyrie - test2" }).isEqualTo(1)
         Truth.assertThat(viewModel.autoBindedViewModels.count { it is ShippingPackageChoosePackageItemViewModel }).isEqualTo(2)
 
 

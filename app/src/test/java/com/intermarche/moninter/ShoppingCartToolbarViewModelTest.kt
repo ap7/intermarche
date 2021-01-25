@@ -28,7 +28,7 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(MockitoJUnitRunner.Silent::class)
 class ShoppingCartToolbarViewModelTest {
     @Mock lateinit var mockPrefs : SharedPreferences
     @Mock lateinit var storesManager: UserStoresManager

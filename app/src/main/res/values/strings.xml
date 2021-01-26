@@ -61,7 +61,7 @@
     <string name="account_item_preferences_subtitle">Contact et notifications</string>
     <string name="account_item_preferences_title">Mes préférences</string>
     <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
-    <string name="account_item_score_title">@string/score_title</string>
+    <string name="account_item_score_title">ConsoMieux</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
     <string name="account_item_meansOfPayment_title">Mes moyens de paiement</string>
@@ -1841,7 +1841,7 @@
     <string name="smart_progession_text">%1s/%2s questions </string>
     <string name="smart_questionnaire_quitting_title">Êtes-vous sûr de vouloir quitter ?</string>
     <string name="smart_questionnaire_quitting_message">Les 3 premières questions sont nécessaires pour profiter d’un score personnalisé sur les produits.</string>
-    <string name="smart_conso_recap_top_text"><b>Pourquoi compléter mes préférences ?​</b>\nParce que l’on ne fait pas tous les mêmes choix alimentaires.\n\nAvec Innit, spécialiste indépendant de la nutrition, on vous propose de répondre à quelques questions, pour adapter les scores des produits à vos préférences alimentaires (Bio, régimes spéciaux, habitudes…).\n\nComme vos attentes évoluent avec le temps, vous pouvez à tout moment modifier ou compléter vos préférences.​</string>
+    <string name="smart_conso_recap_top_text">Avec ConsoMieux, choisissez les produits qui correspondent le plus à vos attentes​\nPour ça, on vous propose de répondre à quelques questions. Elles permettront à Innit, spécialiste indépendant de la nutrition, d’adapter les scores des produits à vos préférences alimentaires.\n\nEt ce n’est pas tout ! En renseignant vos préférences, vous profiterez aussi de recommandations et d\'informations personnalisées sur les produits.\n\nComme vos attentes évoluent avec le temps, vous pouvez à tout moment modifier ou compléter vos préférences.\n\n</string>
     <string name="conset_smart_conso_text">J\'accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
     <string name="conset_smart_conso_text_html"><![CDATA[Consultez <font color="#5B8D5E"> <a href="tos"> <b>  les Conditions générales d’utilisation</b></a></font> ainsi que <font color="#5B8D5E"><b><a href="https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies">la Politique données personnelles et cookies</a></b></font>]]></string>
     <string name="accept">J’accepte</string>
@@ -1853,6 +1853,11 @@
     <string name="milestone_finished_title_cta">Retour à mes courses</string>
     <string name="milestone_finished_title">Bravo !</string>
     <string name="milestone_finished_message">Merci d’avoir répondu à toutes nos questions. Vous profitez maintenant d’un score qui correspond pleinement à vos attentes.\n\nVous pouvez modifier vos réponses à tout moment..</string>
+
+
+
+
+
 
     <string name="smart_conso_beta_title">Une avant-première, rien que pour vous.​</string>
     <string name="smart_conso_shake_title">Votre avis compte pour nous !​</string>
@@ -1868,7 +1873,7 @@
     <string name="smart_conso_theme">De quoi on parle ?</string>
     <string name="c_est_parti">C’est parti !</string>
     <string name="skip"><u>Passer</u></string>
-    <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez d’autres questions sur le score personnalisé ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
+    <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez des questions sur ConsoMieux ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
     <string name="reset">Reinitialiser</string>
     <string name="faq">Consulter la FAQ</string>
     <string name="smart_conso_title_recap">Pourquoi compléter mes préférences?</string>
@@ -1886,11 +1891,11 @@
     <string name="smart_conso_cgu_more_menu">@string/account_menu_terms_of_service</string>
 	<string name="smart_conso_end_questions_title">Fin du questionnaire</string>
 	<string name="smart_conso_end_questions_text">Plus de question à partir d’ici !\n\nN\'oubliez pas, vous pouvez modifier vos réponses à tout moment</string>
-    <string name="questionnaire_completed_title">Votre score est personnalisé !​</string>
-    <string name="questionnaire_start_title">Ici, personnalisez votre score !​</string>
-    <string name="questionnaire_continue_before_mandatory_title">Continuez pour personnaliser votre score ! </string>
-    <string name="questionnaire_continue_after_mandatory_title">Continuez à personnaliser votre score ! </string>
-    <string name="questionnaire_continue_title">Continuez à personnaliser votre score !</string>
+    <string name="questionnaire_completed_title">Toutes vos préférences alimentaires sont prises en compte !​</string>
+    <string name="questionnaire_start_title">Renseignez vos préférences alimentaires​</string>
+    <string name="questionnaire_continue_before_mandatory_title">Continuez à renseigner vos préférences alimentaires!</string>
+    <string name="questionnaire_continue_after_mandatory_title">Continuez à renseigner vos préférences alimentaires!</string>
+    <string name="questionnaire_continue_title">Continuez à renseigner vos préférences alimentaires!</string>
     <!-- Optins-->
     <!-- Account creation -->
     <string name="optin_account_creation_form_title">Profitez des offres et actualités</string>

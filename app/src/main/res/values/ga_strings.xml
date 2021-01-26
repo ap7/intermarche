@@ -75,6 +75,7 @@
     <string name="interaction_my_score_optin">interaction_my_score_optin</string>
     <string name="interaction_my_score_optout">interaction_my_score_optout</string>
     <string name="interaction_my_score_reset">interaction_my_score_reset</string>
+    <string name="interaction_my_score_complete">interaction_my_score_complete</string>
     <string name="screen_sscard_has_card_choice">screen_sscard_hasCard_choice</string>
     <string name="ls_card">carte_ls</string>
     <string name="op_card">carrelage</string>

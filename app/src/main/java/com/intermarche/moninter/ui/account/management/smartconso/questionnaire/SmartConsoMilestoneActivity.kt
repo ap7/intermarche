@@ -54,6 +54,7 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
 
         if (viewModel.isFinished) {
             Usabilla.sendEvent(this, USABILLA_EVENT_END_QUESTIONNAIRE)
+            tagManager.tagEvent(this, getString(R.string.interaction_my_score_complete), questionnaire.smartConsoPreferencesQuestions.size.toString())
         }
     }
 

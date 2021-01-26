@@ -113,7 +113,7 @@ class TimeSlotsView(private val view: RecyclerView,
                 }
             }
         }
-        listItems.add(0, UiDeliverySlotDesc(accessMode, isInSingleMode, AndroidResources(view.context), price, shippingExtraCostViewModel))
+        listItems.add(0, UiDeliverySlotDesc(accessMode, isInSingleMode, AndroidResources(view.context), price, shippingExtraCostViewModel,isInStoreView = true))
 
         if (accessMode == AccessMode.DRIVE && FeatureFlippingConfig.isBagManagementEnabled()) {
             onNeedBagUpdate?.let { it(true) } // init needBag to true if FF is true

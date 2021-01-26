@@ -9,6 +9,8 @@ import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountMobileLandingActivityBinding
+import com.intermarche.moninter.system.CGU_PATH
+import com.intermarche.moninter.system.DATA_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -59,7 +61,17 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
     private fun redirectTo(value: String?) {
         value?.let {
             try {
-                redirect(Uri.parse(it))
+                when {
+                    value.endsWith(CGU_PATH) -> {
+                        goToCGU()
+                    }
+                    value.endsWith(DATA_PATH) -> {
+                        goToCookies()
+                    }
+                    else -> {
+                        redirect(Uri.parse(it))
+                    }
+                }
             } catch (exception: Exception) {
                 Timber.e("NPE triggered while clicking on a mobile landing element")
             }

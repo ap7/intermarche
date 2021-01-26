@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto">
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
 
 	<data>
 
@@ -16,16 +17,28 @@
 		<ImageView
 			android:id="@+id/image_background"
 			imageUrl="@{model.imageBanner}"
-			placeholder="@{@drawable/placeholder_landing}"
 			android:layout_width="match_parent"
 			android:layout_height="146dp"
 			android:adjustViewBounds="true"
 			android:scaleType="fitXY"
-			android:src="@drawable/placeholder_landing"
 			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toTopOf="parent" />
+
+		<TextView
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:fontFamily="@font/opensans_bold"
+			android:gravity="center"
+			android:text="@{model.item.value}"
+			android:textColor="@{model.textColor}"
+			android:textSize="18sp"
+			app:layout_constraintBottom_toBottomOf="@id/image_background"
+			app:layout_constraintLeft_toLeftOf="@id/image_background"
+			app:layout_constraintRight_toRightOf="@id/image_background"
+			app:layout_constraintTop_toTopOf="@id/image_background"
+			tools:text="Mon score avec Innit" />
 
 		<ImageView
 			android:layout_width="@dimen/value_0dp"

@@ -2,8 +2,8 @@ package com.intermarche.moninter.data.network.smartconso
 
 import android.annotation.SuppressLint
 import com.intermarche.moninter.data.local.UserCacheService
-import com.intermarche.moninter.data.network.BadRequestException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredEvent
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredJson
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireAnsweredValueJson
@@ -11,10 +11,6 @@ import com.intermarche.moninter.data.network.account.score.SmartConsoPreferences
 import com.intermarche.moninter.data.network.account.score.toDomaine
 import com.intermarche.moninter.data.network.account.score.toEntityDb
 import com.intermarche.moninter.data.network.account.score.toJson
-import com.intermarche.moninter.data.network.account.score.toQuestionnaireAnsweredValue
-import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
-import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
-import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences

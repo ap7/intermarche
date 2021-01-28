@@ -2,9 +2,9 @@ package com.intermarche.moninter.ui.account.management
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.data.network.BadRequestException
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.data.network.ErrorJson
-import com.intermarche.moninter.data.network.PaylineNotConfiguredException
+import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile

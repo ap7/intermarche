@@ -1004,7 +1004,8 @@ class CheckoutViewModelTest {
 
     private fun checkoutViewModel(checkoutMethods: DeliveryMethods = checkoutMethod,
                                   shoppingCartSummary: ShoppingCartSummary = this.shoppingCartSummary): CheckoutViewModel {
-        return CheckoutViewModel(checkoutMethods = checkoutMethods,
+        return CheckoutViewModel(checkoutInfosRepository = mock(),
+                                 checkoutMethods = checkoutMethods,
                                  couponRepository = couponRepository,
                                  upsertShippingAddressInteractor = upsertShippingAddressInteractor,
                                  storeRepository = storeRepository,

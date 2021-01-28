@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.account.activation
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.network.BadRequestException
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import io.reactivex.Completable
 

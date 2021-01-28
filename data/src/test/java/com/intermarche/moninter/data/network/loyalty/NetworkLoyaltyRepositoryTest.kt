@@ -4,7 +4,7 @@ import android.content.SharedPreferences
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.HttpApiFactory
-import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.Account

@@ -1,13 +1,9 @@
 package com.intermarche.moninter.ui.smartconso
 
 import android.content.SharedPreferences
-import android.net.Uri
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.Observer
 import com.google.common.truth.Truth
-import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
@@ -37,9 +33,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeoutException
 import kotlin.random.Random
 
 

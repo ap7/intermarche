@@ -16,7 +16,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService

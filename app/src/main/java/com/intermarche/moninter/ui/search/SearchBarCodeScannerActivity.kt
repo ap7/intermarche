@@ -7,8 +7,8 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.snackbar.Snackbar.Callback
 import com.google.android.material.snackbar.Snackbar.LENGTH_LONG
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.BadRequestException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BarCodeViewModeSearch

@@ -1,16 +1,13 @@
 package com.intermarche.moninter.di
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.ui.checkout.delivery.BaseDeliveryAlertDialog
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersActivity
-import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsFragment
-import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsShippingFragment
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.ui.checkout.delivery.*
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerFragment
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
@@ -37,7 +34,7 @@ interface CheckoutComponent {
     fun inject(fragment: CheckoutRecapFragment)
     fun inject(fragment: CheckoutRecapShippingFragment)
     fun inject(fragment: DeliverySlotsFragment)
-    fun inject(fragment: BaseDeliveryAlertDialog)
+    fun inject(fragment: ClosedRayonDialogAlert)
     fun inject(fragment: DeliverySlotsShippingFragment)
     fun inject(fragment: PackagesSellerFragment)
 

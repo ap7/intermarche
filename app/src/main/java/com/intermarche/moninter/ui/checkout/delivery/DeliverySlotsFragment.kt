@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
@@ -27,14 +28,14 @@ import javax.inject.Inject
 open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
     interface Callbacks {
-        fun onTimeSlotPicked(item: UiTimeSlotItem, showMessageDelete: Boolean = false, accessMode: AccessMode)
+        fun onTimeSlotPicked(item: UiTimeSlotItem, accessMode: AccessMode)
         fun onNeedBagUpdate(newValue: Boolean)
     }
 
     @Inject
-    lateinit var viewModelFactory: DeliveryMethodsViewModelFactory
+    lateinit var viewModelFactory: DeliveryMethodsMainViewModelFactory
 
-    protected var activityViewModel: DeliveryMethodsViewModel? = null
+    protected val activityViewModel: DeliveryMethodsMainViewModel by activityViewModels() {viewModelFactory }
 
     protected lateinit var viewManager: DeliverySlotsViewManager
     protected lateinit var deliveryMethod: DeliveryMethod
@@ -69,8 +70,6 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     override fun onAttach(context: Context) {
         super.onAttach(context)
         if (context is Callbacks) callbacks = context
-
-        activityViewModel = getActivityViewModel { viewModelFactory.supply() }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -90,7 +89,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
             deliveryMethod = getParcelable(DELIVERY_METHOD_ARG)!!
             val isInSingleMode: Boolean = getBoolean(IS_SINGLE_ARG)
             val benefitExpirationDate = getSerializable(BENEFIT_EXPIRATION_DATE_ARG) as ZonedDateTime?
-            val deliveryMethodAvailabilityStatus = deliveryMethod.isAvailable(activityViewModel?.cartPrice?: 0.0)
+            val deliveryMethodAvailabilityStatus = deliveryMethod.isAvailable(activityViewModel?.getCartPrice()?: 0.0)
 
             isInEmptyState = deliveryMethodAvailabilityStatus.isEmptyView()
 
@@ -104,7 +103,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                                 },
                                                                                 isInSingleMode = isInSingleMode,
                                                                                 shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
-                                                                                price = activityViewModel?.cartPrice?: 0.0,
+                                                                                price = activityViewModel?.getCartPrice()?: 0.0,
                                                                                 onNeedBagUpdate = { newValue ->
                                                                                     callbacks?.onNeedBagUpdate(newValue)
                                                                                 },
@@ -125,10 +124,10 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         }
 
         activityViewModel?.selectedTimeSlot?.observe(viewLifecycleOwner,
-                Observer { selected: Pair<AccessMode, DeliveryMethod.TimeSlot>? ->
-                    val slot = if (selected?.first == deliveryMethod.accessMode)
+                Observer { selected: Pair<AccessMode, Int>? ->
+                    val slotId = if (selected?.first == deliveryMethod.accessMode)
                         selected.second else null
-                    viewManager.updateSelected(slot)
+                    viewManager.updateSelected(slotId)
                 })
 
     }

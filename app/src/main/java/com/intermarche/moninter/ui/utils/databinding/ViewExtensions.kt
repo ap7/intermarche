@@ -49,7 +49,8 @@ fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?) {
 
 @BindingAdapter("animatedVisible")
 fun setAnimatedVisible(view: View, visible: Boolean?) {
-    if (visible != null && visible != (view.visibility == View.VISIBLE)) {
+    val currentState = view.visibility == View.VISIBLE
+    if (visible != null && visible != currentState) {
         if (visible) {
             view.show(true)
         } else {

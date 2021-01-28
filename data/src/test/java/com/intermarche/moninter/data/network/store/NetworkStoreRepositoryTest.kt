@@ -2,7 +2,7 @@ package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.HttpApiFactory
-import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences

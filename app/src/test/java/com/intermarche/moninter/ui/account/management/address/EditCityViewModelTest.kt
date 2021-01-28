@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account.management.address
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests

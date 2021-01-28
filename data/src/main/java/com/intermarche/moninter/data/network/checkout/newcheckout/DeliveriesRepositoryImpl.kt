@@ -2,8 +2,8 @@ package com.intermarche.moninter.data.network.checkout.newcheckout
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cart.ProductEntity
-import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
-import com.intermarche.moninter.data.network.ShoppingCartNotSynced
+import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.ShoppingCartNotSynced
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.CartSellerJson
 import com.intermarche.moninter.data.network.cart.newcart.toSynchronizedItems
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson

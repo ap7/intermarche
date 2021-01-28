@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.product.category
 
 import com.intermarche.moninter.data.cache.Cache
-import com.intermarche.moninter.data.network.NotModifiedException
+import com.intermarche.moninter.domain.NotModifiedException
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

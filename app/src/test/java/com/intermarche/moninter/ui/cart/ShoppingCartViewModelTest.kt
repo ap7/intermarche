@@ -37,8 +37,8 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
@@ -223,96 +223,6 @@ class ShoppingCartViewModelTest {
                               tagContext = mock())
         //then
         then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
-    }
-
-    @Test
-    fun should_succeed_in_cart_validation_with_new_Deliveries_API() {
-        //given
-        val minDeliveryAmount = 40.0
-        val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
-        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(getDeliveriesUseCase.getDeliveries(eq(store.id))).willReturn(Observable.just(checkoutMethods))
-        given(shoppingCart.totalPriceItm).willReturn(minDeliveryAmount + 1)
-        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
-
-        //when
-        val observer = viewModel.observeDeliveries().test()
-
-        //then
-        observer.assertValueAt(0) {
-            val deliveryMethods = it.itmDeliveryMethods
-            deliveryMethods!!.deliveryMethods.getValue(AccessMode.DRIVE).minAmount == checkoutMethods.itmDeliveryMethods!!.deliveryMethods.getValue(AccessMode.DRIVE).minAmount
-
-        }
-        observer.assertValueCount(1)
-        observer.assertNoErrors()
-        observer.assertComplete()
-    }
-
-    @Test
-    fun should_succeed_in_cart_validation_when_min_delivery_is_0_with_new_Deliveries_API() {
-        //given
-        val minDeliveryAmount = 0.0
-        val productPrice = 25.0
-        val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
-
-        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(getDeliveriesUseCase.getDeliveries(any())).will {
-            Observable.create<Deliveries> { emitter -> emitter.onNext(checkoutMethods) }
-        }
-        shoppingCart.addProductIntoCart(product(productPrice), 1, true, offerId = null)
-        val observer = TestObserver<Deliveries>()
-        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
-
-        //when
-        viewModel.observeDeliveries().subscribe(observer)
-
-        //then
-        observer.assertValueCount(1)
-        observer.assertNoErrors()
-    }
-
-    @Test
-    fun should_throw_minimum_amount_exception_with_new_Deliveries_API() {
-        //given
-        val minDeliveryAmount = 40.0
-        val productPrice = 39.9
-        val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
-        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(getDeliveriesUseCase.getDeliveries(any())).will {
-            Observable.create<Deliveries> { emitter -> emitter.onNext(checkoutMethods) }
-        }
-        shoppingCart.addProductIntoCart(product(productPrice), 1, true, offerId = null)
-        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
-        val observer = TestObserver<Deliveries>()
-
-        //when
-        viewModel.observeDeliveries().subscribe(observer)
-
-        //then
-        observer.assertError(MinimumOrderAmountNotReachedException::class.java)
-        observer.assertError {
-            it is MinimumOrderAmountNotReachedException
-                    && it.message == PriceFormatter.format(locale, currency, minDeliveryAmount)
-        }
-    }
-
-    @Test
-    fun should_throw_no_delivery_options_exception_with_new_Deliveries_API() {
-        //given
-        val checkoutMethods = checkoutMethods(mutableMapOf())
-        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
-        given(getDeliveriesUseCase.getDeliveries(any())).will {
-            Observable.create<Deliveries> { emitter -> emitter.onNext(checkoutMethods) }
-        }
-        given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
-        val observer = TestObserver<Deliveries>()
-
-        //when
-        viewModel.observeDeliveries().subscribe(observer)
-
-        //then
-        observer.assertError(NoDeliveryOptionsException::class.java)
     }
 
     @Test

@@ -3,6 +3,10 @@ package com.intermarche.moninter.data.network
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.utils.MockServer
+import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.BusinessException
+import com.intermarche.moninter.domain.NetworkUnavailableException
+import com.intermarche.moninter.domain.UnexpectedHttpException
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver

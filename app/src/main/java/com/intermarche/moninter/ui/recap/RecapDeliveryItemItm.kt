@@ -22,9 +22,10 @@ import java.util.Locale
 class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
                            val accessMode: AccessMode?,
                            val pickedPartner: ServiceProviderMetaData?,
-                           val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
-                           override val layout: Int = R.layout.recap_delivery_item,
-                           override val variable: Int = BR.model) : AutobindedViewModel {
+                           val shippingExtraCostViewModel: ShippingExtraCostViewModel?
+                           ) : AutobindedViewModel {
+    override val layout: Int = R.layout.recap_delivery_item
+    override val variable: Int = BR.model
 
     fun getTitle(context: Context): String {
         return accessMode?.toLabel(AndroidResources(context)) ?: ""
@@ -55,7 +56,7 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
     fun getDeliveryPrice(): String? {
         return if (timeSlot?.fees != 0.0) {
             timeSlot?.fees?.let {
-                PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), it)
+                PriceFormatter.format(price = it)
             }
         } else null
     }

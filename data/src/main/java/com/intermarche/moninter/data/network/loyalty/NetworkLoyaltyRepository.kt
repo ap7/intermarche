@@ -3,8 +3,8 @@ package com.intermarche.moninter.data.network.loyalty
 import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ErrorJson
-import com.intermarche.moninter.data.network.ServiceUnavailableException
-import com.intermarche.moninter.data.network.UnexpectedException
+import com.intermarche.moninter.domain.ServiceUnavailableException
+import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService

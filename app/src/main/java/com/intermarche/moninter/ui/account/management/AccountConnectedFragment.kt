@@ -21,7 +21,7 @@ import androidx.browser.customtabs.CustomTabsServiceConnection
 import androidx.constraintlayout.widget.Group
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.PaylineNotConfiguredException
+import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.user.StoreStatus

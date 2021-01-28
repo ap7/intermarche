@@ -12,9 +12,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError.ERROR_CHECKOUT_MIN_CART
 import com.intermarche.moninter.analytics.TagError.ERROR_TIME_SLOTS_REQUEST
 import com.intermarche.moninter.analytics.TagError.ERROR_UNKOWN
-import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
-import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.BusinessException
+import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.getMkpPackages
 import com.intermarche.moninter.domain.cart.getTimeSlots
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -39,8 +40,8 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.StorePaimentOnlineOnlyMaxReachedException
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.StorePaimentOnlineOnlyMaxReachedException
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
@@ -60,12 +61,8 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.toList
-import com.intermarche.moninter.utils.toast
 import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
@@ -145,7 +142,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             displaySnackbar(R.string.payment_validation_error_drop)
         }
     }
-
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -430,7 +426,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     private fun resolveNextStep(deliveries: Deliveries) {
         val cartSummary = viewModel.getCartSummary(if (FeatureFlippingConfig.isMarketplacev2Enabled()) ALL else ITM)
 
-        injector.initializeCheckoutComponent(deliveries.itmDeliveryMethods, deliveries.mkpDeliveryMethods, cartSummary)
+        injector.initializeCheckoutComponent(deliveries, cartSummary)
         val itmDeliveries = deliveries.itmDeliveryMethods
         val mkpDeliveries = deliveries.mkpDeliveryMethods
         if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
@@ -501,14 +497,16 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             is BusinessException -> {
                 val message: String = when (throwable) {
                     is StorePaimentOnlineOnlyMaxReachedException -> {
-                        getString(R.string.shopping_cart_validation_warning_max_dialog_msg, throwable.message)
+                        getString(R.string.shopping_cart_validation_warning_max_dialog_msg,
+                                PriceFormatter.format(price = throwable.maxOrderAllow))
                     }
                     is MinimumOrderAmountNotReachedException -> {
                         tagManager.sendErrorLaunchCheckout(ERROR_CHECKOUT_MIN_CART, throwable)
                         tagManager.tagScreenView(this, MINIMUM_CART_DIALOG_SCREEN_TAG)
-                        getString(R.string.shopping_cart_validation_warning_dialog_msg, throwable.message)
+                        getString(R.string.shopping_cart_validation_warning_dialog_msg,
+                                PriceFormatter.format(price = throwable.minDeliveryAmount))
                     }
-                    is ShoppingCartViewModel.NoDeliveryOptionsException -> {
+                    is GetDeliveriesUseCase.NoDeliveryOptionsException -> {
                         tagManager.sendErrorLaunchCheckout(ERROR_TIME_SLOTS_REQUEST, throwable)
                         getString(R.string.shopping_cart_no_options_warning_dialog_msg)
                     }

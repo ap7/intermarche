@@ -11,7 +11,7 @@ import android.widget.EditText
 import android.widget.ScrollView
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign

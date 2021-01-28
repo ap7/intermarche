@@ -48,6 +48,7 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
+        viewModel.syncWithData()
         intent?.getBooleanExtra(SHOW_DELETE_MESSAGE_SNACK_BAR, false)?.let {
             if (it) {
                 displaySnackbar(message = getString(R.string.rayons_items_delet), view = root_checkout_recap, duration = Snackbar.LENGTH_SHORT)

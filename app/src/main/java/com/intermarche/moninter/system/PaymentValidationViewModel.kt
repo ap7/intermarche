@@ -2,7 +2,7 @@ package com.intermarche.moninter.system
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.intermarche.moninter.data.network.UnavailableServiceException
+import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.disposables.CompositeDisposable

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.network
+package com.intermarche.moninter.domain
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods

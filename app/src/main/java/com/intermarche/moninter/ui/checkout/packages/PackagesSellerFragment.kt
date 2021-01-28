@@ -18,8 +18,6 @@ import timber.log.Timber
 import javax.inject.Inject
 
 class PackagesSellerFragment : CheckoutFlowFragment() {
-
-
     companion object {
         const val SELLER_KEY = "SELLER_ID"
         fun newInstance(cartSeller: SynchronizedItems.CartSeller): PackagesSellerFragment {
@@ -31,7 +29,6 @@ class PackagesSellerFragment : CheckoutFlowFragment() {
         }
     }
 
-    @Inject lateinit var checkoutViewModel: CheckoutViewModel
     private val mainViewModel by activityViewModels<PackagesSellerMainViewModel>()
 
     override fun inject() {
@@ -47,34 +44,16 @@ class PackagesSellerFragment : CheckoutFlowFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         arguments?.getParcelable<SynchronizedItems.CartSeller>(SELLER_KEY)?.let { cartSeller ->
-            (checkoutViewModel.packages)?.get(cartSeller)?.let { packs ->
-                val viewModelFactory = SellerPackagesViewModelFactory(
-                        seller = cartSeller,
-                        packages = packs,
-                        cartItems = checkoutViewModel.shoppingCart.getItems(sellerId = cartSeller.id),
-                        cartNumber = mainViewModel.getCurrentCartIndex(),
-                        sellerTotal = checkoutViewModel.shoppingCart.getSellerCount())
-                val sellerPackagesViewModel by viewModels<SellerPackagesViewModel> {
-                    viewModelFactory
-                }
+                val sellerPackagesViewModel = SellerPackagesViewModel(cartSeller, mainViewModel,
+                    mainViewModel.totalCommandUseCase, mainViewModel.chooseDeliveryUseCase)
                 lifecycle.addObserver(sellerPackagesViewModel)
 
                 activity?.let { fragmentActivity ->
-                    sellerPackagesViewModel.packsPicked.observe(fragmentActivity, Observer { pickedPackges ->
-                        Timber.e("all seller Pack Picked")
-                         mainViewModel.pickedPackages = pickedPackges
-                    })
                     sellerPackagesViewModel.onAllPackedPicked.observe(fragmentActivity, Observer {
                         mainViewModel.nextEnabled.value = it
                     })
                 }
-
                 binding.model = sellerPackagesViewModel
-
             }
-
-
-        }
     }
-
 }

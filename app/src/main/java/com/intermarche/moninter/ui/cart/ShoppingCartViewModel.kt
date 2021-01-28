@@ -3,10 +3,9 @@ package com.intermarche.moninter.ui.cart
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.CommonConflictFoundException
-import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
-import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.CommonConflictFoundException
+import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -36,21 +35,18 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.StorePaimentOnlineOnlyMaxReachedException
-import com.intermarche.moninter.ui.checkout.MinModeOrderAmountException
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.FourUple
 import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -292,10 +288,6 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         get() = userSession.isSignedIn()
 
 
-    class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
-    class NoDeliveryOptionsException : BusinessException()
-    class StorePaimentOnlineOnlyMaxReachedException(maxOrderAllow: String) : BusinessException(maxOrderAllow)
-
     fun observeAccount(): Observable<Account> {
         return Observable.create<Account> { emitter -> emitter.onNext(userProfile.getAccount()!!) }
     }
@@ -319,10 +311,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
     fun getDeliveriesObservable(isRetry: Boolean): Observable<Deliveries> {
-        return if (isRetry) {
-            shoppingCart.retryStepOne()
-        } else observeDeliveries()
-                .flatMap { conflictCheck(it) }
+        return (if (isRetry) deliveriesUseCase.retryStepOne() else observeDeliveries())
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .flatMapObservable { conflictCheck(it) }
     }
 
 
@@ -337,45 +329,9 @@ interface ShouldLogoutListener {
 
 abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart, val locale: Locale, val userStoresManager: UserStoresManager, val deliveriesUseCase: GetDeliveriesUseCase, userSession: UserSession, tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
-    fun observeDeliveries(): Observable<Deliveries> {
+    fun observeDeliveries(): Single<Deliveries> {
         return userStoresManager.getStoreOrError()
-                .flatMapObservable { deliveriesUseCase.getDeliveries(it.id) }
-                .map { validateCart(it) }
-    }
-
-    fun validateCart(deliveries: Deliveries, accessMode: AccessMode? = null): Deliveries {
-        val deliveryMethods = deliveries.itmDeliveryMethods
-        deliveryMethods?.let {
-            checkPaymentOptions(it)
-            val minAmount = it.deliveryMethods.values.minBy { it.minAmount }?.minAmount
-                    ?: throw NoDeliveryOptionsException()
-            if (minAmount > shoppingCart.totalPriceItm) {
-                throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
-            }
-            if (accessMode != null) {
-                if (it.deliveryMethods.containsKey(accessMode)) {
-                    it.deliveryMethods[accessMode]?.minAmount?.let {
-                        if (it > shoppingCart.totalPriceItm) {
-                            throw MinModeOrderAmountException(PriceFormatter.format(locale, currency, it))
-                        }
-                    }
-                }
-            }
-        }
-        return deliveries
-    }
-
-    private fun checkPaymentOptions(deliveryMethods: DeliveryMethods) {
-        val paymentsOptions = deliveryMethods.deliveryMethods.values.flatMap { it.paymentsList }
-        if (paymentsOptions.all { it.type == ONLINE && it.isBlockingOrderAmount }) {
-            paymentsOptions.maxBy {
-                it.maxOrderAmount
-            }?.maxOrderAmount?.let {
-                if (shoppingCart.totalPriceItm > it && FeatureFlippingConfig.isMaxPaymentReachedEnabled()) throw StorePaimentOnlineOnlyMaxReachedException(PriceFormatter.format(locale, currency, it))
-            }
-
-        }
-
+                .flatMap { deliveriesUseCase.getDeliveries(it.id) }
     }
 
     var uiCartBenefits: UiCartBenefits? = null

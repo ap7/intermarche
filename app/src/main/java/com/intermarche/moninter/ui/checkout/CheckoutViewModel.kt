@@ -19,10 +19,9 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
-import com.intermarche.moninter.data.network.BadRequestException
-import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.data.network.ErrorJson
-import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -37,8 +36,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
+import com.intermarche.moninter.domain.checkout.*
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -104,7 +102,9 @@ import timber.log.Timber
 import java.util.Locale
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package as MkpDeliveryPackage
 
-class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
+@Deprecated("Since 2021-01 : use or create domains usecases instead.")
+class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
+                        var checkoutMethods: DeliveryMethods?,
                         val packages: Map<SynchronizedItems.CartSeller, List<MkpDeliveryPackage>>?,
                         private val couponRepository: CouponRepository,
                         private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
@@ -410,10 +410,33 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
         )
     }
 
-
     //================================================
     // Form update
     //================================================
+
+    fun syncWithData() {
+        val data = checkoutInfosRepository.checkoutData
+
+        // DeliveryMethods could have changed, reset accordingly.
+        checkoutMethods = data.deliveries.itmDeliveryMethods
+        shoppingCartSummary = getCartSummary(ITM)
+        reinitValues()
+        tagContext.updateStoreDeliveryPartners(getDeliveryServicesProvidersMetaDatas())
+
+        // Update user choices.
+        val selectedMethod = data.deliveries.itmDeliveryMethods?.deliveryMethods?.get(data.chosenAccessMode)
+        val selectedSlot = selectedMethod?.daysList?.flatMap { it.timeSlots }
+                ?.find { it.id == data.chosenSlotId }
+        if (selectedMethod != null && selectedSlot != null) {
+            updateSlot(selectedMethod, selectedSlot)
+        }
+
+        if (data.chosenDeliveryProviderId != null) {
+            setDeliveryServiceProviderPicked(data.chosenDeliveryProviderId)
+        }
+
+        form.needBag = data.needBag
+    }
 
     fun updateSlot(method: DeliveryMethod, timeSlot: DeliveryMethod.TimeSlot) {
         form.pickedDeliveryMethod = method
@@ -596,24 +619,6 @@ class CheckoutViewModel(var checkoutMethods: DeliveryMethods?,
             .doOnComplete {
                 onlinePreferences.removeConsentAnimation()
             }
-
-    fun retryStepOne(items: List<Item> = emptyList(), accessMode: AccessMode? = null): Observable<Deliveries> {
-
-        return shoppingCart.retryStepOne(items)
-                .map {
-                    val deliveryMethods = it.itmDeliveryMethods
-                    deliveryMethods?.let {
-                        checkoutMethods = it
-                    }
-                    val deliveryPartners = getDeliveryServicesProvidersMetaDatas()
-                    tagContext.updateStoreDeliveryPartners(deliveryPartners)
-                    shoppingCartSummary = getCartSummary(ITM)
-                    reinitValues()
-                    validateCart(it, accessMode)
-                }.subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-
-    }
 
     fun reinitValues() {
         sortedDeliveryMethodList = checkoutMethods?.toSortedList()
@@ -812,4 +817,4 @@ private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: Strin
                                           })
 }
 
-class MinModeOrderAmountException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
+

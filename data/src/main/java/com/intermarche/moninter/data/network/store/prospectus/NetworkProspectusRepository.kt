@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.cache.Cache
-import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts

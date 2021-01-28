@@ -4,7 +4,7 @@ import android.content.Context
 import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import org.junit.Before
 import org.junit.Test

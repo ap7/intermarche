@@ -2,6 +2,9 @@ package com.intermarche.moninter.ui.recap
 
 import androidx.databinding.ObservableArrayList
 import androidx.lifecycle.MutableLiveData
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.packages.SellerRecapDeliveryItemViewHolder
@@ -9,7 +12,10 @@ import com.intermarche.moninter.ui.checkout.packages.ShippingPackageItemViewMode
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
-class RecapDeliveryViewModel(val checkoutViewModel: CheckoutViewModel) : RecapBaseViewModel(checkoutViewModel) {
+class RecapDeliveryViewModel(
+        private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+        totalCommandUseCase: TotalCommandUseCase
+    ): RecapBaseViewModel(totalCommandUseCase) {
 
     val deliveryRecap = ObservableArrayList<AutobindedViewModel>()
 
@@ -18,12 +24,15 @@ class RecapDeliveryViewModel(val checkoutViewModel: CheckoutViewModel) : RecapBa
     }
 
     private fun initPackages() {
-        deliveryRecap.add(RecapDeliveryItemItm(checkoutViewModel.form.pickedSlot?.timeSlot,
-                                               checkoutViewModel.form.pickedDeliveryMethod?.accessMode,
-                                               checkoutViewModel.deliveryServiceProviderPicked?.second,
-                                               checkoutViewModel.getShippingExtraCostViewModel()))
+        chooseDeliveryUseCase.getSelectedMethod()?.let {
+            deliveryRecap.add(RecapDeliveryItemItm(
+                    chooseDeliveryUseCase.getSelectedSlot(),
+                    it.accessMode,
+                    chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
+                    ShippingExtraCostViewModel(it)))
+        }
 
-        checkoutViewModel.form.pickedPackages.forEach {
+        chooseDeliveryUseCase.getPickedPackages().forEach {
             deliveryRecap.add(SellerRecapDeliveryItemViewHolder(it.key.name ?: ""))
             it.value.forEachIndexed { index, packages ->
                 deliveryRecap.add(ShippingPackageItemViewModel(packId = index + 1, timeToShip = packages.leadTimeToShip, shippingType = packages.pickedShippingType!!))
@@ -32,11 +41,12 @@ class RecapDeliveryViewModel(val checkoutViewModel: CheckoutViewModel) : RecapBa
     }
 
     override fun saveRecap() {}
-
 }
 
-class RecapDeliveryViewModelFactory(private val checkoutViewModel: CheckoutViewModel) {
+class RecapDeliveryViewModelFactory(
+        private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+        private val totalCommandUseCase: TotalCommandUseCase) {
     fun supply(): RecapDeliveryViewModel {
-        return RecapDeliveryViewModel(checkoutViewModel)
+        return RecapDeliveryViewModel(chooseDeliveryUseCase, totalCommandUseCase)
     }
 }

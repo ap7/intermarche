@@ -125,10 +125,10 @@ class TimeSlotsView(private val view: RecyclerView,
         adapter.setItems(listItems, notifyChanges = false)
     }
 
-    fun updateSelected(slot: DeliveryMethod.TimeSlot?) {
+    fun updateSelected(slotId: Int?) {
         adapter.getItems().forEachIndexed { index, item ->
             if (item is UiTimeSlotItem) {
-                val selected = item.slot == slot
+                val selected = item.slot.id == slotId
                 if (item.selected != selected) {
                     item.selected = selected
                     adapter.notifyItemChanged(index)

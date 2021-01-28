@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.discount
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.network.ApiException
+import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import io.reactivex.Single

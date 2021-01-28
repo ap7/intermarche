@@ -1,6 +1,6 @@
 package com.intermarche.moninter.app.data
 
-import com.intermarche.moninter.data.network.NotModifiedException
+import com.intermarche.moninter.domain.NotModifiedException
 import com.intermarche.moninter.domain.StartAppWorker
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.NotECommerceStoreException

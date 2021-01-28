@@ -8,15 +8,21 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.delivery.ClosedRayonAlertDialogViewModel
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.BDDMockito.given
+import org.mockito.Mock
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import com.intermarche.moninter.ui.product.Data
+import org.threeten.bp.ZonedDateTime
+
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -29,38 +35,14 @@ class ClosedRayonAlertDialogViewModelTest {
     lateinit var oneItemList: List<ShoppingCart.Item>
     lateinit var twoItemList: List<ShoppingCart.Item>
 
+    var mainViewModel = mock(DeliveryMethodsMainViewModel::class.java)
+
     @Before
     fun setup() {
         context = RuntimeEnvironment.application
 
         androidResources = AndroidResources(context)
-        val product = Product(idProduit = "3571492480009",
-                              brand = "labeyrie",
-                              label = "Saumon fumé BIO",
-                              conditioning = "La barquette de 4 tranches ",
-                              volume = 130,
-                              initialPrice = 7.43,
-                              pricePerUnit = 7.43,
-                              firstQuantityIncrement = 1,
-                              quantityIncrement = 1,
-                              maxQuantityIncrementCount = 99,
-                              stock = 500,
-                              isSubstitutable = true,
-                              type = PU,
-                              priceUnitLabel = "€/Kilo",
-                              isCumbersome = false,
-                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                              privateData = "private data",
-                              benefits = emptyList(),
-                              universeId = 12,
-                              pictograms = emptyList(),
-                              familyId = 1,
-                              shelveId = 35,
-                              isAvailableInStore = true,
-                              collector = null,
-                              imageUrls = emptyList(),
-                              idProduitNtf = "")
-
+        val product = Data().domain.product
         rayonsLabelsOne = listOf<String>("pain")
         rayonsLabelTwo = listOf<String>("pain", "poisson")
         rayonsLabelThree = listOf<String>("pain", "poisson", "viande")
@@ -69,10 +51,35 @@ class ClosedRayonAlertDialogViewModelTest {
                              ShoppingCart.Item(product = product.copy(idProduit = "2", isCumbersome = true), quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable, isSynced = true))
     }
 
+    private fun buildTimeSlot(rayonsLabels: List<String>): DeliveryMethod.TimeSlot {
+        val start = ZonedDateTime.now().withDayOfYear(1)
+                .withYear(2018)
+                .withHour(17)
+                .withMinute(0)
+
+        return DeliveryMethod.TimeSlot(start = start,
+                end = start.plusHours(2),
+                id = 40058,
+                fees = 0.0,
+                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
+                freeShipping = true,
+                rayonTimeSlots = rayonsLabels.map {
+                    DeliveryMethod.RayonTimeSlot(id = 1,
+                            labelRayon = it,
+                            productsIds = null,
+                            open = null)
+                })
+    }
+
     @Test
     fun should_show_one_product_one_rayon_when_one_product() {
         // Given
-        val viewModel = ClosedRayonAlertDialogViewModel(resources = androidResources, context = context, onDialogClickListener = mock(), rayonsLabel = rayonsLabelsOne, items = oneItemList, selectedSlot = mock())
+        given(mainViewModel.selectedSlot).willReturn(buildTimeSlot(rayonsLabelsOne))
+        given(mainViewModel.getClosedRayonItems()).willReturn(oneItemList)
+
+        // When
+        val viewModel = ClosedRayonAlertDialogViewModel(context = context, mainViewModel = mainViewModel)
 
         //Then
         Truth.assertThat(viewModel.setupTitle()).contains("Un produit")
@@ -82,7 +89,9 @@ class ClosedRayonAlertDialogViewModelTest {
     @Test
     fun should_show_many_product_one_rayon_when_many_product_one_rayon() {
         // Given
-        val viewModel = ClosedRayonAlertDialogViewModel(resources = androidResources, context = context, onDialogClickListener = mock(), rayonsLabel = rayonsLabelsOne, items = twoItemList, selectedSlot = mock())
+        given(mainViewModel.selectedSlot).willReturn(buildTimeSlot(rayonsLabelsOne))
+        given(mainViewModel.getClosedRayonItems()).willReturn(twoItemList)
+        val viewModel = ClosedRayonAlertDialogViewModel(context = context, mainViewModel = mainViewModel)
 
         //Then
         Truth.assertThat(viewModel.setupTitle()).contains("Des produits")
@@ -92,7 +101,10 @@ class ClosedRayonAlertDialogViewModelTest {
     @Test
     fun should_show_many_product_many_rayon_when_many_product_many_rayon() {
         // Given
-        val viewModel = ClosedRayonAlertDialogViewModel(resources = androidResources, context = context, onDialogClickListener = mock(), rayonsLabel = rayonsLabelTwo, items = twoItemList, selectedSlot = mock())
+        given(mainViewModel.selectedSlot).willReturn(buildTimeSlot(rayonsLabelTwo))
+        given(mainViewModel.getClosedRayonItems()).willReturn(twoItemList)
+        val viewModel = ClosedRayonAlertDialogViewModel(context = context, mainViewModel = mainViewModel)
+
 
         //Then
         Truth.assertThat(viewModel.setupTitle()).contains("Des produits")
@@ -103,12 +115,14 @@ class ClosedRayonAlertDialogViewModelTest {
     @Test
     fun should_show_many_product_many_rayon_when_many_product_many_rayon_labels() {
         // Given
-        val viewModel = ClosedRayonAlertDialogViewModel(resources = androidResources, context = context, onDialogClickListener = mock(), rayonsLabel = rayonsLabelThree, items = twoItemList, selectedSlot = mock())
+        given(mainViewModel.selectedSlot).willReturn(buildTimeSlot(rayonsLabelThree))
+        given(mainViewModel.getClosedRayonItems()).willReturn(twoItemList)
+        val viewModel = ClosedRayonAlertDialogViewModel(context = context, mainViewModel = mainViewModel)
 
         //Then
         Truth.assertThat(viewModel.setupTitle()).contains("Des produits")
         Truth.assertThat(viewModel.setupTitle()).contains("des rayon")
-        Truth.assertThat(viewModel.setupTitle()).contains("pain , poisson et viande")
+        Truth.assertThat(viewModel.setupTitle()).contains("pain, poisson et viande")
     }
 
 }

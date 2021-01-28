@@ -4,9 +4,9 @@ import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.data.network.ApiException
-import com.intermarche.moninter.data.network.BadRequestException
-import com.intermarche.moninter.data.network.UnexpectedException
+import com.intermarche.moninter.domain.ApiException
+import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country

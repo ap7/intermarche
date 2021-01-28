@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.cart
 
-import com.intermarche.moninter.data.network.ShoppingCartConflictFoundException
-import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson

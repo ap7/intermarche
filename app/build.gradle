@@ -322,6 +322,7 @@ dependencies {
     implementation "androidx.lifecycle:lifecycle-runtime:$android_lifecycle_version"
     implementation "androidx.lifecycle:lifecycle-extensions:$android_lifecycle_version"
     kapt "androidx.lifecycle:lifecycle-compiler:$android_lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-reactivestreams-ktx:$android_lifecycle_version"
     implementation "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
     implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"

@@ -6,6 +6,9 @@ import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
@@ -14,9 +17,11 @@ import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class RecapAddressViewModel(val checkoutViewModel: CheckoutViewModel, val userAddressesRepository: UserAddressesRepository) : RecapBaseViewModel(checkoutViewModel) {
-
-
+class RecapAddressViewModel(
+        totalCommandUseCase: TotalCommandUseCase,
+        val checkoutViewModel: CheckoutViewModel,
+        val userAddressesRepository: UserAddressesRepository
+    ) : RecapBaseViewModel(totalCommandUseCase) {
     val phoneNumber: MutableLiveData<String> = MutableLiveData(checkoutViewModel.form.orderPhoneNumber
                                                                        ?: "")
     val phoneField = PhoneField(MOBILE) { Country(Country.FRANCE_CODE, "") }
@@ -157,8 +162,12 @@ class RecapAddressViewModel(val checkoutViewModel: CheckoutViewModel, val userAd
 
 }
 
-class RecapAddressViewModelFactory(private val checkoutViewModel: CheckoutViewModel, private val userAddressesRepository: UserAddressesRepository) {
+class RecapAddressViewModelFactory(
+        private val totalCommandUseCase: TotalCommandUseCase,
+        private val checkoutViewModel: CheckoutViewModel,
+        private val userAddressesRepository: UserAddressesRepository) {
     fun supply(): RecapAddressViewModel {
-        return RecapAddressViewModel(checkoutViewModel, userAddressesRepository)
+        return RecapAddressViewModel(totalCommandUseCase,
+                checkoutViewModel, userAddressesRepository)
     }
 }

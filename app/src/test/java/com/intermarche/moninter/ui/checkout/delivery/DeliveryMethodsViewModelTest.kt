@@ -2,15 +2,14 @@ package com.intermarche.moninter.ui.checkout.delivery
 
 import android.content.SharedPreferences
 import android.os.Build
-import androidx.lifecycle.MutableLiveData
-import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -21,23 +20,19 @@ import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import org.threeten.bp.ZonedDateTime
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class DeliveryMethodsViewModelTest {
 
     @Mock
-    private lateinit var shoppingCart: ShoppingCart
+    private lateinit var chooseDeliveryUseCase: ChooseDeliveryUseCase
 
     @Mock
-    private lateinit var checkoutViewModel: CheckoutViewModel
+    private lateinit var removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase
 
     @Mock
-    private lateinit var tagManager: TagManager
-
-    @Mock
-    private lateinit var tagContext: TagContext
+    private lateinit var totalCommandUseCase: TotalCommandUseCase
 
     @Mock
     private lateinit var mockPrefs: SharedPreferences
@@ -49,10 +44,6 @@ class DeliveryMethodsViewModelTest {
     fun before() {
         MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(mockPrefs)
-
-        given(checkoutViewModel.shoppingCart).willReturn(shoppingCart)
-        given(checkoutViewModel.totalPayableObservable).willReturn(MutableLiveData(0.0))
-
     }
 
     private fun buildDeliveryMethod(accessMode: Store.AccessMode = Store.AccessMode.DRIVE)
@@ -88,16 +79,16 @@ class DeliveryMethodsViewModelTest {
     @Test
     fun should_create_tab_for_deliveries() {
         // given
-        given(checkoutViewModel.sortedDeliveryMethodList).willReturn(listOf(
-                buildDeliveryMethod(Store.AccessMode.SHIPPING),
-                buildDeliveryMethod(Store.AccessMode.DRIVE)
+        given(chooseDeliveryUseCase.sortedDeliveryMethods).willReturn(listOf(
+            buildDeliveryMethod(Store.AccessMode.DRIVE),
+            buildDeliveryMethod(Store.AccessMode.SHIPPING)
         ))
-        viewModel = DeliveryMethodsViewModel(checkoutViewModel, tagManager, tagContext)
+        viewModel = DeliveryMethodsViewModel(chooseDeliveryUseCase, removeItemsForDeliveryUseCase, totalCommandUseCase)
 
         //when
         // then
-        assertEquals(Store.AccessMode.SHIPPING, viewModel.getDeliveryMethod(0).accessMode)
-        assertEquals(Store.AccessMode.DRIVE, viewModel.getDeliveryMethod(1).accessMode)
+        assertEquals(Store.AccessMode.DRIVE, viewModel.getDeliveryMethod(0).accessMode)
+        assertEquals(Store.AccessMode.SHIPPING, viewModel.getDeliveryMethod(1).accessMode)
         assertEquals(2, viewModel.tabsCount)
         assertTrue(viewModel.isManyTabs)
     }
@@ -106,17 +97,17 @@ class DeliveryMethodsViewModelTest {
     @Test
     fun should_update_selected_access_mode() {
         // given
-        given(checkoutViewModel.sortedDeliveryMethodList).willReturn(listOf(
-                buildDeliveryMethod(Store.AccessMode.SHIPPING),
-                buildDeliveryMethod(Store.AccessMode.DRIVE)
+        given(chooseDeliveryUseCase.sortedDeliveryMethods).willReturn(listOf(
+                buildDeliveryMethod(Store.AccessMode.DRIVE),
+                buildDeliveryMethod(Store.AccessMode.SHIPPING)
         ))
-        viewModel = DeliveryMethodsViewModel(checkoutViewModel, tagManager, tagContext)
+        viewModel = DeliveryMethodsViewModel(chooseDeliveryUseCase, removeItemsForDeliveryUseCase, totalCommandUseCase)
 
         // when
-        viewModel.onPageSelected(0)
+        viewModel.onPageSelected(1)
 
         // then
         assertEquals(Store.AccessMode.SHIPPING, viewModel.accessMode)
-        assertEquals(0, viewModel.getSelectedPageIndex())
+        assertEquals(1, viewModel.getSelectedPageIndex())
     }
 }

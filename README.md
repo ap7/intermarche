@@ -81,3 +81,41 @@ In order to run only "latest" flavor test, you can use this command to run tests
 - viewholders/
 - util/
 - util/
+
+## Architecture (targeted as of january 2021)
+
+App code is made of three main blocks:
+
+* Domain, which includes data models and use cases
+* Data, which includes way to communicate with _external_ interfaces (gate-
+ways, db, ...)
+* The app itself, which uses the two Domain and Data blocks and includes
+directly views.
+
+### Domain
+
+The Domain module is where the definition of the business logic of the product
+is lay. It has minimal dependencies.
+
+One use-case prepares or computes the data for one specific business feature. They get and set data
+ from external sources through the Data module. The view depends on the use-case to interact with
+ the data.
+
+### Data
+
+This module is the interfaces between the use-cases and the various external interfaces of data. It
+ implements various repositories. They implement the interfaces defined in the Domain module, and
+  convert the data coming from external sources to the data models of the app.
+
+
+### View
+
+The view module uses a MVVM (Model View View-Model) architecture. Each screen has its view-model
+ which get data from the appropriate use case, and prepare them to be automatically displayed in the
+ layout using data binding.
+
+### Developer cheatsheet to follow this architecture
+
+* ViewModel uses UseCases - theys don't use Repositories.
+* Usecase uses repositories: they don't use other usecases.
+* Usecase provides observables interfaces using RX when asynchronicity is required.

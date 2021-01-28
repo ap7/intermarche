@@ -32,7 +32,7 @@ open class DeliverySlotsViewManager(private val view: View,
         cumbersomeViewManager?.hide()
     }
 
-    fun updateSelected(slot: DeliveryMethod.TimeSlot?) {
-        timeSlotView.updateSelected(slot)
+    fun updateSelected(slotId: Int?) {
+        timeSlotView.updateSelected(slotId)
     }
 }

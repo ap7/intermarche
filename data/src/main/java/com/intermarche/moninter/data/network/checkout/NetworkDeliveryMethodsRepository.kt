@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.checkout
 
-import com.intermarche.moninter.data.network.ShoppingCartNotSynced
-import com.intermarche.moninter.data.network.ValidationShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.ShoppingCartNotSynced
+import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.ProductCommentEventJson

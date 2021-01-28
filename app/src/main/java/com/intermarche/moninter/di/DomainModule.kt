@@ -311,8 +311,11 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideGetDeliveriesUseCase(deliveryMethodsRepository: DeliveryMethodsRepository,
-                                    deliveriesRepository: DeliveriesRepository): GetDeliveriesUseCase = GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository)
+    fun provideGetDeliveriesUseCase(
+            deliveryMethodsRepository: DeliveryMethodsRepository,
+            deliveriesRepository: DeliveriesRepository,
+            shoppingCart: ShoppingCart
+        ): GetDeliveriesUseCase = GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
 
     @Provides
     @Singleton

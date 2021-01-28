@@ -7,6 +7,10 @@
 		<import type="android.view.View"/>
 		<variable
 			name="viewModel"
+			type="com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewModel"
+			/>
+		<variable
+			name="methodsViewModel"
 			type="com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsViewModel"
 			/>
 	</data>
@@ -43,7 +47,7 @@
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				app:layout_scrollFlags="scroll"
-				app:viewModel="@{viewModel.cartHeaderViewModel}"
+				app:viewModel="@{methodsViewModel.cartHeaderViewModel}"
 				android:visibility="@{viewModel.cartHeaderVisible ? View.VISIBLE : View.GONE}"
 				/>
 
@@ -52,7 +56,7 @@
                 style="@style/AppTheme.TabLayout"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/value_48dp"
-				visible="@{viewModel.manyTabs}"
+				visible="@{methodsViewModel.manyTabs}"
                 app:tabMode="fixed"/>
         </com.google.android.material.appbar.AppBarLayout>
 

@@ -4,7 +4,7 @@ import android.content.SharedPreferences
 import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
-import com.intermarche.moninter.data.network.NetworkUnavailableException
+import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.CartType.ALL

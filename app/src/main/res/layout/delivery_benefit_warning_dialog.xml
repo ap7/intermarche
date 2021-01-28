@@ -8,7 +8,7 @@
 
         <variable
             name="viewModel"
-            type="com.intermarche.moninter.ui.checkout.delivery.BaseDeliveryAlertDialogViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.delivery.ClosedRayonAlertDialogViewModel"/>
     </data>
 
     <LinearLayout
@@ -22,13 +22,13 @@
             style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:drawableLeft="@{viewModel.drawableDialogAlert ? @drawable/ic_card_warning:@drawable/ic_warning_closed_rayon}"
+            android:drawableStart="@drawable/ic_warning_closed_rayon"
             android:drawablePadding="@dimen/value_16dp"
             android:paddingBottom="@dimen/value_8dp"
             android:paddingLeft="@dimen/value_16dp"
             android:paddingRight="@dimen/value_16dp"
             android:paddingTop="@dimen/value_16dp"
-            android:text="@{viewModel.titleDialogAlert}"
+            android:text="@string/closed_rayon_popu_title"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>

@@ -25,10 +25,9 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
 
     @Inject
     override lateinit var viewModel: CheckoutViewModel
-    private val mainViewModel by viewModels<PackagesSellerMainViewModel>() {
-        PackagesSellerMainViewModelFactory(cartSellers = viewModel.packages?.keys
-                ?: emptySet(), viewModel = viewModel)
-    }
+    @Inject
+    lateinit var viewModelFactory: PackagesSellerMainViewModelFactory
+    private val mainViewModel by viewModels<PackagesSellerMainViewModel>() { viewModelFactory }
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)

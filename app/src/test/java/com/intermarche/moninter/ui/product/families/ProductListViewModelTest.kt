@@ -4,7 +4,7 @@ import android.os.Build
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.data.network.NetworkUnavailableException
+import com.intermarche.moninter.domain.NetworkUnavailableException
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductList

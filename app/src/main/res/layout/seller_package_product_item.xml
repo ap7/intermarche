@@ -25,15 +25,17 @@
         app:layout_constraintEnd_toStartOf="@+id/quantity"
         app:layout_constraintStart_toEndOf="@+id/image"
         app:layout_constraintTop_toTopOf="parent"
+        android:gravity="center_vertical"
         android:layout_marginEnd="@dimen/value_8dp"
         tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette " />
 
     <TextView
         android:id="@+id/quantity"
+        style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        tools:text="Quantité : 1"
-        textHtml="@{@string/seller_package_quantity(model.quantity)}"
+        tools:text="1"
+        android:text="@{model.quantity}"
         app:layout_constraintBottom_toBottomOf="@id/label"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/label" />

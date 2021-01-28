@@ -1931,7 +1931,12 @@
 		<item quantity="other">%1$d produits</item>
 	</plurals>
 	<string name="op_cart_footer_total_price">Total commande : %s</string>
-	<string name="op_cart_footer_total_products">Produits : %s</string>
+
+    <plurals name="op_cart_footer_total_products">
+        <item quantity="one">%1$d produit</item>
+        <item quantity="other">%1$d produits</item>
+    </plurals>
+
 	<string name="op_cart_footer_total_economies">Économies : %s</string>
     <string name="op_cart_footer_next">Suivant</string>
     <string name="op_cart_footer_validate">Valider</string>
@@ -1967,6 +1972,8 @@
     <string name="recap_delivery_access_mode_drive24">Drive 24/24</string>
     <string name="recap_delivery_access_mode_pickup">@string/store_access_mode_pickup</string>
     <string name="recap_delivery_access_mode_shipping">Livraison Intermarché</string>
+    <string name="recap_pdv_address">POINT DE RETRAIT</string>
+    <string name="free_fee">Gratuit</string>
 
     <!-- MKP packges-->
     <string name="seller_package_header">Colis %s</string>

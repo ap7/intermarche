@@ -53,12 +53,22 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
         return timeSlot?.formattedSlot ?: ""
     }
 
-    fun getDeliveryPrice(): String? {
-        return if (timeSlot?.fees != 0.0) {
-            timeSlot?.fees?.let {
-                PriceFormatter.format(price = it)
-            }
-        } else null
+    fun getDeliveryPrice(context: Context): String? {
+        return if (timeSlot == null){
+            null
+        } else if (timeSlot.fees == .0) {
+            context.getString(R.string.free_fee)
+        } else {
+            PriceFormatter.format(price = timeSlot.fees)
+        }
+    }
+
+    fun getDeliveryColor(): Int {
+        return if (timeSlot?.fees == null || timeSlot.fees == .0) {
+            R.color.package_price_free
+        } else {
+            R.color.red
+        }
     }
 
     fun onDeliveryPartnerClicked(context: Context) {

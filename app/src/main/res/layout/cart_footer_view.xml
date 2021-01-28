@@ -45,8 +45,8 @@
 			app:layout_constraintStart_toEndOf="@id/cart_footer_cart_icon"
 			app:layout_constraintTop_toBottomOf="@id/cart_footer_total_command"
 			app:layout_goneMarginBottom="@dimen/value_8dp"
-			android:text="@{@string/op_cart_footer_total_products(viewModel.count)}"
-			tools:text="Produits  : 8654" />
+			android:text="@{@plurals/op_cart_footer_total_products(viewModel.count, viewModel.count)}"
+			tools:text="8654 Produits" />
 
 
 		<TextView android:id="@+id/cart_footer_economies"

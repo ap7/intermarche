@@ -304,6 +304,11 @@
       "id": "tech_scan_extended",
       "name": "scan étendu",
       "isEnabled": false
+    },
+    {
+      "id": "show_recap_packages",
+      "name": "récap-colis visible",
+      "isEnabled": false
     }
   ]
 }

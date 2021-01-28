@@ -5,14 +5,9 @@ import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
-import com.intermarche.moninter.domain.checkout.ChoosePackagesUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -21,7 +16,7 @@ import com.intermarche.moninter.utils.toLiveData
 
 class PackagesSellerMainViewModel(
         val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        val totalCommandUseCase: TotalCommandUseCase): ViewModel() {
+        val totalCommandUseCase: TotalCommandUseCase) : ViewModel() {
     private val cartSellers = chooseDeliveryUseCase.mkpSellers
 
     private var currentIndex: Int = 0
@@ -31,7 +26,10 @@ class PackagesSellerMainViewModel(
     val recapItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val nextRedirection: MutableLiveData<NextPackagesSellerRedirection> = MutableLiveData(if (!cartSellers.isEmpty()) NextSellerRedirection(cartSellers.first(), isFirst = true) else Finish)
 
-    private fun updateRecapItems(){
+    fun updateRecapItems() {
+        if (!FeatureFlippingConfig.isShowRecapPackagesEnabled()) {
+            return
+        }
         recapItems.clear()
         val itmMethod = chooseDeliveryUseCase.getSelectedMethod()
         if (itmMethod != null) {
@@ -44,10 +42,10 @@ class PackagesSellerMainViewModel(
 
         cartSellers.forEach {
             val sellerPickedPackages = chooseDeliveryUseCase.getCartSellerPickedPackages(it)
-            if (sellerPickedPackages.isNotEmpty()){
-                recapItems.add(SellerRecapDeliveryItemViewHolder(it.name?:""))
-                sellerPickedPackages.filter {item-> item.pickedShippingType!=null }.forEachIndexed { index, packages ->
-                    recapItems.add(ShippingPackageItemViewModel(packId = index+1, timeToShip = packages.leadTimeToShip, shippingType = packages.pickedShippingType!!))
+            if (sellerPickedPackages.isNotEmpty()) {
+                recapItems.add(SellerRecapDeliveryItemViewHolder(it.name ?: ""))
+                sellerPickedPackages.filter { item -> item.pickedShippingType != null }.forEachIndexed { index, packages ->
+                    recapItems.add(ShippingPackageItemViewModel(packId = index + 1, timeToShip = packages.leadTimeToShip, shippingType = packages.pickedShippingType!!))
                 }
 
             }
@@ -59,7 +57,8 @@ class PackagesSellerMainViewModel(
     init {
         updateRecapItems()
     }
-    fun toggleRecapVisibility(){
+
+    fun toggleRecapVisibility() {
         isRecapExpanded.set(!isRecapExpanded.get())
     }
 
@@ -88,7 +87,7 @@ class PackagesSellerMainViewModel(
         currentIndex--
         if (currentIndex < 0) {
             chooseDeliveryUseCase.dropCartSellerPickedPackages()
-        }else{
+        } else {
             updateRecapItems()
             chooseDeliveryUseCase.clearCartSellerPickedPackage(cartSellers.elementAt(currentIndex))
         }

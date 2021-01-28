@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout>
+
     <data>
 
         <variable name="model"
             type="com.intermarche.moninter.ui.checkout.packages.ShippingPackageChoosePackageItemViewModel" />
     </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
@@ -12,35 +14,54 @@
         android:layout_height="wrap_content"
         android:background="@color/off_white"
         android:onClick="@{()->model.onClick()}"
-        android:padding="@dimen/value_16dp">
+        android:paddingStart="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_16dp"
+        android:paddingEnd="@dimen/value_12dp"
+        android:paddingBottom="@dimen/value_16dp">
 
         <RadioButton android:id="@+id/radio"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="@={model.checked}"
-            android:fontFamily="@font/opensans_bold"
             android:onClick="@{()->model.onClick()}"
-            android:text="@{model.name}"
-            android:textSize="@dimen/value_13sp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Livraison devant mon domicile" />
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView android:id="@+id/time"
-            textHtml="@{@string/lead_time_to_delivery_packages(model.minDateDelivery)}"
-            android:layout_width="wrap_content"
+        <LinearLayout android:id="@+id/packages_delivery_item_container"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/value_32dp"
-            visible="@{model.minDateDeliveryVisibility}"
-            app:layout_constraintStart_toStartOf="@+id/radio"
-            app:layout_constraintTop_toBottomOf="@id/radio"
-            tools:text="À partir du" />
+            android:orientation="vertical"
+            android:paddingStart="@dimen/value_4dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/radio"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <TextView android:id="@+id/packages_delivery_item_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/value_2dp"
+                android:fontFamily="@font/opensans_bold"
+                android:text="@{model.name}"
+                android:textSize="@dimen/value_13sp"
+                tools:text="Livraison devant mon domicile" />
+
+            <TextView android:id="@+id/time"
+                textHtml="@{@string/lead_time_to_delivery_packages(model.minDateDelivery)}"
+                visible="@{model.minDateDeliveryVisibility}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_2dp"
+                tools:text="À partir du" />
+        </LinearLayout>
+
 
         <TextView android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:fontFamily="@font/opensans_bold"
             android:gravity="end"
-            android:text="@{model.isFree ? @string/gratuit :model.priceFormatted}"
+            android:text="@{model.isFree ? @string/free_fee :model.priceFormatted}"
             android:textColor="@{model.isFree ?@color/package_price_free:@color/intermarche_red}"
             app:layout_constraintBottom_toBottomOf="@+id/radio"
             app:layout_constraintEnd_toEndOf="parent"

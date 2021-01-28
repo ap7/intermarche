@@ -58,7 +58,7 @@ class RecapDeliveryDetailsActivity : CheckoutFlowActivity(R.layout.activity_reca
     }
 
     fun onNext() {
-        goTo(RecapAddressActivity.createIntent(this))
+        goTo(RecapAddressActivity.createIntent(this), 1)
     }
 
 }

@@ -81,7 +81,7 @@ class SellerPackagesViewModel(
                                 }
                             }
 
-
+                        mainViewModel.updateRecapItems()
                         }))
                 autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.white))
             }

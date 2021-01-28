@@ -103,7 +103,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if ((requestCode == CODE_SHIPPING_ADDRESS || requestCode == CODE_BILLING_ADDRESS) && resultCode == Activity.RESULT_OK) {
-            leaveFlow()
+            leaveFlow(LEAVE_FLOW_RESULT_CODE)
         }
     }
 }

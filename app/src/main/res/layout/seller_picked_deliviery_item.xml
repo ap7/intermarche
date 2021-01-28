@@ -56,12 +56,12 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/opensans_bold"
             android:gravity="end"
-            android:text="@{model.isFree ? @string/gratuit :model.priceFormatted}"
+            android:text="@{model.isFree ? @string/free_fee :model.priceFormatted}"
             android:textColor="@{model.isFree ?@color/package_price_free:@color/intermarche_red}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="1"
             app:layout_constraintStart_toEndOf="@+id/textView12"
-            app:layout_constraintTop_toTopOf="@+id/textView12" tools:text="@string/gratuit" />
+            app:layout_constraintTop_toTopOf="@+id/textView12" tools:text="@string/free_fee" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

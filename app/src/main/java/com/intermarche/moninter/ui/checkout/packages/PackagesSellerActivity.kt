@@ -46,7 +46,7 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
                 is NextSellerRedirection -> {
                     navigateToNextSeller(cartSeller = it.seller, isFirst = it.isFirst)
                 }
-                ContinueCheckout -> goTo(RecapDeliveryDetailsActivity.createIntent(this))
+                ContinueCheckout -> goTo(RecapDeliveryDetailsActivity.createIntent(this), 1)
                 Finish -> finish()
             }
         })

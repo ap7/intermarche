@@ -139,8 +139,8 @@ class DeliveryServicesProviderItemViewModel(
                     R.string.delivery_services_provider_fees_remak_volume_fees_only,
                     PriceFormatter.format(price = volumeFee))
             volumeFee <= 0.0 && locationFee > 0.0 -> context.getString(
-                    R.string.delivery_services_provider_fees_remak_volume_fees_only,
-                    PriceFormatter.format(price = volumeFee))
+                R.string.delivery_services_provider_fees_remak_location_fees_only,
+                PriceFormatter.format(price = locationFee))
             else -> ""
         }
     }

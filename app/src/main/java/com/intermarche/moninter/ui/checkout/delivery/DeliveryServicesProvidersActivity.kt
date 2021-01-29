@@ -76,7 +76,7 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
             DeliveryServicesProvidersViewModel.NextActivityType.MKP_PACKAGES_SELLER ->
                 PackagesSellerActivity.createIntent(this)
             DeliveryServicesProvidersViewModel.NextActivityType.CHECKOUT_RECAP_ACTIVITY ->
-                CheckoutRecapActivity.createIntent(this)
+                CheckoutRecapActivity.createIntent(this, false)
         }
         goTo(intent, DeliveryMethodsActivity.INSTRUCTIONS_REQUEST_CODE)
     }

@@ -139,7 +139,7 @@ private fun ShoppingCartJsonV2.ItemJson.toItem(seller: CartSeller): Item {
                 quantityIncrementCount = quantity,
                 acceptsSubstitution = acceptsSubstitution,
                 isSynced = true,
-                price = this.price ?: domainProduct.computePrice(quantity),
+                price = this.amount ?: domainProduct.computePrice(quantity),
                 comment = comment,
                 seller = seller
         )
@@ -155,11 +155,16 @@ private fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscou
 private fun ShoppingCartJsonV2.ItemLotJson.toDomain(): LotProductItem = LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
 
 
-fun ShoppingCartJsonV2.MetaDataJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalid?.invalidAdvantagesProducts?.mapNotNull { it.itemId } ?: emptyList(),
-                                                                                                 unavailableProducts = invalid?.unavailableProducts?.mapNotNull { it.itemId } ?: emptyList(),
-                                                                                                 noStockProducts = invalid?.noStockProducts?.mapNotNull { it.itemId } ?: emptyList(),
-                                                                                                 stockChanged = invalid?.stockChanged?.mapNotNull { it.itemId } ?: emptyList(),
-                                                                                                 unsynchronizedItems = unsynchronized?.unsynchronizedClientItems?.mapNotNull { it.itemId } ?: emptyList(),
+fun ShoppingCartJsonV2.MetaDataJson.toCheckoutConflicts(): CheckoutConflicts = CheckoutConflicts(invalidAdvantagesProducts = invalid?.invalidAdvantagesProducts?.mapNotNull { it.itemId }
+        ?: emptyList(),
+                                                                                                 unavailableProducts = invalid?.unavailableProducts?.mapNotNull { it.itemId }
+                                                                                                         ?: emptyList(),
+                                                                                                 noStockProducts = invalid?.noStockProducts?.mapNotNull { it.itemId }
+                                                                                                         ?: emptyList(),
+                                                                                                 stockChanged = invalid?.stockChanged?.mapNotNull { it.itemId }
+                                                                                                         ?: emptyList(),
+                                                                                                 unsynchronizedItems = unsynchronized?.unsynchronizedClientItems?.mapNotNull { it.itemId }
+                                                                                                         ?: emptyList(),
                                                                                                  maxVolumeExceeded = invalid?.volumeConflict?.firstOrNull()?.deliveryTypeAuthorizedVolume?.firstOrNull()?.authorizedVolume)
 
 private fun ShoppingCartJsonV2.CollectorJson.toCollector(): Collector {

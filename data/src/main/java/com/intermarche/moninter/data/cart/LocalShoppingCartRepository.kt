@@ -265,7 +265,9 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                                                                                  offerId = it.offerId,
                                                                                                  acceptsSubstitution = false,
                                                                                                  isSynced = true,
-                                                                                                 price = event.amount ?: (it.amount ?: 0.0) * event.quantityDiff,
+                                                                                                 price = event.amount
+                                                                                                         ?: (it.amount
+                                                                                                                 ?: 0.0) * event.quantityDiff,
                                                                                                  comment = "",
                                                                                                  seller = CartSeller(sellerId, product.marketPlace?.seller?.name)))
                                                     }
@@ -741,19 +743,19 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
     override fun setSnapshotAfterSync(validatedItems: List<CartEvent>, synchronizedItems: SynchronizedItems, isUserConnected: Boolean, cartId: String?) {
         val (newEvents, lastSnapshotDate, isSubstitutable, snapshotPrice, detailsPanier: DetailsPaniers?, isPresentAlcoholProduct) = when (synchronizedItems) {
             is Empty -> tuple(emptyList<DaoCartEvent>(),
-                    null,
-                    false,
-                    null,
-                    null,
-                    false)
+                              null,
+                              false,
+                              null,
+                              null,
+                              false)
             is FilledSynchronizedItems -> {
                 val eventsV2 = getNewSnapshotEventsV2(synchronizedItems)
                 tuple(if (FeatureFlippingConfig.isMarketplacev2Enabled()) eventsV2 else synchronizedItems.items.map { it.toSnapshotEvent(synchronizedItems.lastSynchronizedDateTime) },
-                        synchronizedItems.lastSynchronizedDateTime,
-                        synchronizedItems.acceptsSubstitution,
-                        synchronizedItems.amount,
-                        synchronizedItems.detailPaniers,
-                        synchronizedItems.isPresentAlcoholProduct
+                      synchronizedItems.lastSynchronizedDateTime,
+                      synchronizedItems.acceptsSubstitution,
+                      synchronizedItems.amount,
+                      synchronizedItems.detailPaniers,
+                      synchronizedItems.isPresentAlcoholProduct
                 )
             }
         }
@@ -768,12 +770,12 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 detailsPaniers = detailsPanier,
                 cartId = cartId,
                 isPresentAlcoholProduct = isPresentAlcoholProduct)
-            .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
-            .doOnComplete { onChange.onNext(some(synchronizedItems)) }
-            .subscribeOn(ItmSchedulers.computation())
-            .subscribe({}, {
-                Timber.e(it)
-            })
+                .andThen(reloadDataCompletable(isUserConnected, synchronizedItems))
+                .doOnComplete { onChange.onNext(some(synchronizedItems)) }
+                .subscribeOn(ItmSchedulers.computation())
+                .subscribe({}, {
+                    Timber.e(it)
+                })
     }
 
     private fun getNewSnapshotEventsV2(synchronizedItems: FilledSynchronizedItems): List<DaoCartEvent> {
@@ -909,7 +911,8 @@ private fun DaoCartEvent.toItem(marketPlace: ProductMarketPlace?) = SnapshotItem
         catalog = catalog,
         sellerId = sellerId,
         sellerName = marketPlace?.seller?.name ?: ITM_SELLER_NAME,
-        productJson = productJson
+        productJson = productJson,
+        modificationDate = date.toZonedDateTime()
 )
 
 private fun DaoCartEvent.toCartEvent() = CartEvent(

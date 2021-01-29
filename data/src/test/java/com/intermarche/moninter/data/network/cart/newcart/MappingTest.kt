@@ -94,8 +94,9 @@ class MappingTest {
                         lotListProductsJson = null),
                 quantity = 4,
                 acceptsSubstitution = true,
-                price = 3.16,
-                comment = ""
+                amount = 3.16,
+                comment = "",
+                modificationDate = null
         )
     }
 

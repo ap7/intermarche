@@ -45,10 +45,11 @@ class SynchronizeCartResponseJson {
 
         data class ItemJson(
                 @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean,
-                @SerializedName("commentaire") val comment: String?,
-                @SerializedName("amount") val price: Double?,
+                @SerializedName("comment") val comment: String?,
+                @SerializedName("amount") val amount: Double?,
                 @SerializedName("item") val product: ProductJson,
-                @SerializedName("quantity") val quantity: Int)
+                @SerializedName("quantity") val quantity: Int,
+                @SerializedName("modificationDate") val modificationDate: ZonedDateTime?)
 
         data class ItemLotJson(
                 @SerializedName("quantity") val quantity: Int,

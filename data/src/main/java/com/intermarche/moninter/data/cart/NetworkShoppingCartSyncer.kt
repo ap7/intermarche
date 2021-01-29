@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.cart
 
-import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
-import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
+import com.google.gson.Gson
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.EventJson.CartSubstitutionEventJson
 import com.intermarche.moninter.data.network.cart.EventJson.MkpQuantityEventJson
@@ -28,9 +27,12 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
+import com.intermarche.moninter.data.network.checkout.newcheckout.toJson
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType.CART_SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CartEventType.CLEAR
@@ -69,7 +71,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                                 private val onlinePreferences: OnlinePreferences,
                                 private val checkoutApi: CheckoutApi,
                                 private val checkoutTunnelApi: CheckoutTunnelApi,
-                                private val debounceTimeMillis: Long = 1000) : ShoppingCartSyncer() {
+                                private val debounceTimeMillis: Long = 1000,
+                                private val gson: Gson) : ShoppingCartSyncer() {
 
 
     private val needsUpdate = PublishSubject.create<Unit>()
@@ -179,7 +182,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
                     if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-                        synchronizeAndWriteRepositoryV2(cartSnapshot, events, valorisationNeeded)
+                        synchronizeAndWriteRepositoryV2(cartSnapshot, events, valorisationNeeded, isUserConnected)
                                 .map { it.toSynchronizedItems() }
                     } else {
                         synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
@@ -215,7 +218,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
                     if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-                        synchronizeAndWriteRepositoryV2(cartSnapshot = cartSnapshot, events = events, valorisationNeeded = valorisationNeeded)
+                        synchronizeAndWriteRepositoryV2(cartSnapshot = cartSnapshot, events = events, valorisationNeeded = valorisationNeeded, isUserConnected = isUserConnected)
                                 .map { it.toSynchronizedItems() }
                     } else {
                         synchronizeAndWriteRepository(cartSnapshot, events, valorisationNeeded, isUserConnected)
@@ -260,7 +263,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                             .toSingleDefault(it)
                 }
                 .flatMap { (cartSnapshot, events) ->
-                    synchronizeAndWriteRepositoryV2(cartSnapshot, events, false)
+                    synchronizeAndWriteRepositoryV2(cartSnapshot, events, false, isUserConnected)
                             .map {
                                 cartRepository.setSnapshotAfterSync(
                                         validatedItems = events,
@@ -293,7 +296,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 }.subscribeOn(ItmSchedulers.io())
     }
 
-    private fun synchronizeAndWriteRepositoryV2(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean): Single<ShoppingCartJsonV2> {
+    private fun synchronizeAndWriteRepositoryV2(cartSnapshot: CartSnapshot?, events: List<CartEvent>, valorisationNeeded: Boolean, isUserConnected: Boolean): Single<ShoppingCartJsonV2> {
         val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
         val rcId = onlinePreferences.getAuthProfile()?.accountId
         val keptEvents = (
@@ -305,7 +308,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                             storeId = it.id,
                             actions = getActions(valorisationNeeded),
                             synchronizeCartRequestJson = SynchronizeCartRequestJson(
-                                    events = keptEvents
+                                    events = keptEvents,
+                                    lastSynchronizedCart = if (!isUserConnected) null else cartSnapshot?.toJson(it.id, gson)
                             ),
                             rcId = rcId)
                 }.subscribeOn(ItmSchedulers.io())

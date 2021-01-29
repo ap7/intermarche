@@ -323,10 +323,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     }
 
-    fun addOrUpdateComment(product: Product, comment: String): Item {
-        val item = shoppingCartRepository.addOrUpdateComment(product = product, comment = comment)
-        syncer.notifyChange()
-        return item
+    fun addOrUpdateComment(product: Product, comment: String) {
+        shoppingCartRepository.addOrUpdateComment(product = product, comment = comment)
     }
 
     fun delete(product: Product, withSync: Boolean = true, offerId: String?, onSuccess: (() -> Unit)? = null) {

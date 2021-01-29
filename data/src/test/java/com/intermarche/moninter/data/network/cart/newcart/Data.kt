@@ -84,8 +84,9 @@ class Data {
                             lotListProductsJson = null),
                     quantity = 4,
                     acceptsSubstitution = true,
-                    price = 3.16,
-                    comment = ""
+                    amount = 3.16,
+                    comment = "",
+                    modificationDate = null
             )
         }
 
@@ -125,8 +126,9 @@ class Data {
                             lotListProductsJson = null),
                     quantity = 1,
                     acceptsSubstitution = true,
-                    price = 2.0,
-                    comment = "")
+                    amount = 2.0,
+                    comment = "",
+                    modificationDate = null)
         }
 
         val productType1 by lazy { ProductJson.ProductTypeJson("PUP", "Pièce avec poids") }

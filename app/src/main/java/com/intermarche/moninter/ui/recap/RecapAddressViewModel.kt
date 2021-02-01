@@ -6,8 +6,6 @@ import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -20,7 +18,7 @@ import timber.log.Timber
 class RecapAddressViewModel(
         totalCommandUseCase: TotalCommandUseCase,
         val checkoutViewModel: CheckoutViewModel,
-        val userAddressesRepository: UserAddressesRepository
+        private val userAddressesRepository: UserAddressesRepository
     ) : RecapBaseViewModel(totalCommandUseCase) {
     val phoneNumber: MutableLiveData<String> = MutableLiveData(checkoutViewModel.form.orderPhoneNumber
                                                                        ?: "")
@@ -159,7 +157,6 @@ class RecapAddressViewModel(
         checkoutViewModel.prepareConfirmationSwitch = isPrepareConfirmationOn.value ?: false
         checkoutViewModel.form.orderPhoneNumber = phoneNumber.value
     }
-
 }
 
 class RecapAddressViewModelFactory(

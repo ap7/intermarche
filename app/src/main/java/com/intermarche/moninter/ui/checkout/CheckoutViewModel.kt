@@ -414,7 +414,10 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     // Form update
     //================================================
 
-    fun syncWithData() {
+    /**
+     * Prepare data for the CheckoutRecapActivity
+     */
+    fun updateFromCheckoutInfosRepository() {
         val data = checkoutInfosRepository.checkoutData
 
         // DeliveryMethods could have changed, reset accordingly.
@@ -436,6 +439,27 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         }
 
         form.needBag = data.needBag
+
+        // Payment
+        form.paymentMethod = data.getMethod()?.paymentsList?.firstOrNull { it.type == data.paymentType }?.toUiPaymentOption(androidResources)
+        form.paymentCard = data.paymentCard
+    }
+
+    /**
+     * Put data set in CheckoutRecapActivity in repository.
+     */
+    fun updateToCheckoutInfosRepository() {
+        val data = checkoutInfosRepository.checkoutData
+
+        data.pickedShippingAddress = pickedShippingAddress
+
+        data.isDeliveryInstructionsOn = shippingInstructionsSwitch
+        data.deliveryInstructions = shippingInstructions
+
+        data.prepareConfirmationSms = form.orderPhoneOptin?: false
+        data.phoneNumber = form.orderPhoneNumber
+
+        checkoutInfosRepository.updateData(data)
     }
 
     fun updateSlot(method: DeliveryMethod, timeSlot: DeliveryMethod.TimeSlot) {

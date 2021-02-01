@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.payment
 
 import android.content.Context
 import android.graphics.Typeface
@@ -9,39 +9,24 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableDouble
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
-import androidx.lifecycle.ViewModel
+import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNomadismEnabled
-import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
-import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.product.round
-import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.asError
-import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.mapState
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.setSpan
-import io.reactivex.Observable
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
-import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
-import java.util.Locale
 
-class CashbackViewModel(private val userProfile: UserProfile,
-                        private val loyaltyRepository: LoyaltyRepository,
-                        val finalTotalCartAmount: BehaviorSubject<Double>) : ViewModel() {
+class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase): AutobindedViewModel {
 
     companion object {
         @JvmStatic
@@ -53,8 +38,6 @@ class CashbackViewModel(private val userProfile: UserProfile,
                                 val strRes = if (maxCashbackAmount >= 2.0) R.string.cashback_balance else R.string.cashback_balance_under_2
                                 val balanceStr = context.getString(strRes,
                                                                    PriceFormatter.format(
-                                                                           locale = Locale.getDefault(),
-                                                                           currency = currency,
                                                                            price = maxCashbackAmount,
                                                                            round = true
                                                                    ))
@@ -67,9 +50,11 @@ class CashbackViewModel(private val userProfile: UserProfile,
 
     }
 
-    var currentTotalAmmount : Double = finalTotalCartAmount.value
+    override val layout: Int = R.layout.payment_cashback_view
+    override val variable: Int = BR.model
 
-    val isShown = ObservableBoolean(true)
+
+    val isShown = reductionsUseCase.hasLoyaltyCard()
 
     /**
      * True if the cashback is possible at all (business rules based on store, fid status, etc...)
@@ -84,12 +69,12 @@ class CashbackViewModel(private val userProfile: UserProfile,
     /**
      * True when the current store is not the local store (then UI should display a warning)
      */
-    val isDifferentStoreWarning = ObservableBoolean(false)
+    val isDifferentStoreWarning = !reductionsUseCase.isLoyaltyUsableOnCurrentStore()
 
     /**
      * Name of the current fidelity store
      */
-    val fidStoreName = ObservableField<String>()
+    val fidStoreName = reductionsUseCase.getLoyaltyStoreName()
 
     /**
      * Current loyalty balance
@@ -113,33 +98,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
      */
     val error = ObservableInt()
 
-    /**
-     * Current validated amount (as Double subject). Used by the wrapping viewModel.
-     */
-    val validatedAmount = BehaviorSubject.createDefault<Double>(.0)
-
-    /**
-     * Local loyalty balance
-     */
-    private var balance: Double = 0.0
-        set(value) {
-            field = value
-            preFillDefaultAmount()
-        }
-
-    /**
-     * Pre-fill default amount, only possible when amount is not folded.
-     */
-    private fun preFillDefaultAmount() {
-        usedAmount.set(Math.min(balance, currentTotalAmmount - 1).round().toString())
-    }
-
-    fun onCheckedChanged(isChecked: Boolean) {
-        currentTotalAmmount = finalTotalCartAmount.value
-        preFillDefaultAmount()
-    }
-
-    fun isValid(): Boolean = !isShown.get() || !isCashbackActive.get() || amountError.get() == 0
+    fun isValid(): Boolean = !isShown || !isCashbackActive.get() || amountError.get() == 0
 
     val amountField = DelegatedField<String> { strValue ->
         val isActive = isCashbackActive.get()
@@ -150,35 +109,6 @@ class CashbackViewModel(private val userProfile: UserProfile,
     /* ****************************************
      * Internal
      * ****************************************/
-    private fun onAccountChanged(account: Account, status: LoyaltyState?) {
-        isLoading.set(false)
-        error.set(0)
-        val isFidStore = account.storeId == account.loyaltyCard?.storeId
-        val hasLoyaltyCard = account.loyaltyCard != null
-        balance = status?.infos?.balance?.let { it / 100.0 } ?: .0
-
-        isShown.set(hasLoyaltyCard)
-        isDifferentStoreWarning.set(hasLoyaltyCard && !isFidStore && !isNomadismEnabled())
-        isCashbackPossible.set((isFidStore || isNomadismEnabled()) && hasLoyaltyCard && balance > .0)
-        maxCashbackAmount.set(balance)
-        fidStoreName.set(userProfile.getLoyaltyStore()?.fullStoreName)
-    }
-
-    private fun getLoyaltyCardInfo(account: Account): Single<Pair<Account, LoyaltyState?>> {
-        val loyaltyCard = account.loyaltyCard
-        return if (loyaltyCard == null) {
-            Single.just(account to null)
-        } else {
-            loyaltyRepository.getLoyaltyInfos(
-                    loyaltyNumber = loyaltyCard.cardNumber,
-                    firstName = account.firstName!!,
-                    lastName = account.lastName!!,
-                    birthDate = account.birthDate,
-                    forceLoad = true,
-                    withCacheFallBack = false
-            ).map { account to it }
-        }
-    }
 
     private fun onLoading() {
         error.set(0)
@@ -198,26 +128,9 @@ class CashbackViewModel(private val userProfile: UserProfile,
                     !isActive -> Either(0.0, 0)
                     it == null -> Either(null, R.string.cashback_error_not_a_valid_amount)
                     it > maxCashbackAmount.get() -> Either(null, R.string.cashback_error_not_enough_balance)
-                    currentTotalAmmount - it < 1 -> Either(null, R.string.cashback_maximum_value)
                     else -> Either(it, 0)
                 }
             }
-
-    private fun displayLoyaltyInfo(loyaltyCardInfo: Observable<Pair<Account, LoyaltyState?>>) {
-        compositeDisposable += loyaltyCardInfo
-                .mapState()
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe({ state ->
-                               when {
-                                   state.success -> state.asSuccess().data.let { (account, status) -> onAccountChanged(account, status) }
-                                   state.loading -> onLoading()
-                                   state.error -> onError(state.asError().throwable)
-                               }
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAccount()")
-                           })
-    }
 
     /* ****************************************
      * Lifecycle
@@ -225,33 +138,53 @@ class CashbackViewModel(private val userProfile: UserProfile,
 
     private val compositeDisposable = CompositeDisposable()
 
-
     init {
-        displayLoyaltyInfo(userProfile.observeAccount()
-                                   .filter { it.isPresent }
-                                   .map { it.get() }
-                                   .flatMapSingle(::getLoyaltyCardInfo))
+        reset()
         compositeDisposable += Observables.combineLatest(usedAmount.observe(), isCashbackActive.observe())
                 .subscribeOn(ItmSchedulers.io())
                 .distinctUntilChanged()
                 .forEach { (strValue, isActive) ->
                     val (value, errMessage) = validateAmount(strValue, isActive)
                     amountError.set(errMessage)
-                    validatedAmount.onNext(value ?: .0)
+                    try {
+                        reductionsUseCase.setLoyaltyCashback(value)
+                    } catch (e: UseItmReductionsUseCase.PaymentTotalMustBePositiveException) {
+                        amountError.set(R.string.cashback_maximum_value)
+                    }
                 }
-        compositeDisposable += finalTotalCartAmount.subscribe({}, {})
     }
 
     fun reset() {
+        compositeDisposable.clear()
         usedAmount.set("")
         error.set(0)
-        isLoading.set(true)
-        userProfile.getAccount()?.let {
-            displayLoyaltyInfo(getLoyaltyCardInfo(it).toObservable())
+        if (isShown) {
+            isLoading.set(true)
+            compositeDisposable += reductionsUseCase.getAvailableBalance()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({ balance ->
+                        isLoading.set(false)
+                        error.set(0)
+                        isCashbackPossible.set(reductionsUseCase.isLoyaltyUsableOnCurrentStore() && balance > .0)
+                        maxCashbackAmount.set(balance)
+                        initUsableReductionAmountObserver()
+                    }, ::onError)
         }
     }
 
-    public override fun onCleared() {
+    private fun initUsableReductionAmountObserver() {
+        compositeDisposable += reductionsUseCase.usableReductionAmount
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    if (usedAmount.get() == "" ||(usedAmount.get()?.toDouble() ?: 0.0) > it) {
+                        usedAmount.set(Math.min(maxCashbackAmount.get(), it).round().toString())
+                    }
+                }, { Timber.e(it) })
+    }
+
+    override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
     }

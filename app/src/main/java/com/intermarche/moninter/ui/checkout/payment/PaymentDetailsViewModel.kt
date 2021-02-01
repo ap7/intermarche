@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout.payment
 
 import android.content.Context
 import androidx.annotation.VisibleForTesting
+import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.store.delivery.Amount
@@ -10,10 +11,17 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
-class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, val cashbackValue: Double, val discountValue: Double, val couponValue: Double) {
+class PaymentDetailsViewModel(cartPrice: Double,
+                              fees: List<Fee>,
+                              val cashbackValue: Double,
+                              val discountValue: Double,
+                              val couponValue: Double): AutobindedViewModel {
+    override val layout: Int = R.layout.payment_balance_details
+    override val variable: Int = BR.paymentDetails
 
     private val sortedFees = fees.associateBy { it.type }
 

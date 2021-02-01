@@ -35,6 +35,9 @@ data class UserAddress(
     }
 }
 
+fun UserAddress.toFormattedAddress() = "$label\n${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}"
+
+fun BillingAddress.toFormattedAddress() = "$building\n$address\n$zipCode $city"
 
 @Parcelize
 data class UserAddressInfo(

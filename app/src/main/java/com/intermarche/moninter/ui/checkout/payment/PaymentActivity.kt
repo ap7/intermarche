@@ -9,7 +9,9 @@ import android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
 import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
+import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -41,7 +43,6 @@ import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
@@ -81,10 +82,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
-    private lateinit var paymentViewModel: PaymentViewModel
+    private val paymentViewModel: PaymentViewModel by viewModels<PaymentViewModel> { paymentViewModelFactory }
     private val bindings by bind<PaymentActivityBinding>(R.id.payment_activity)
 
-    lateinit var viewManager: PaymentViewManager
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
 
@@ -97,25 +97,35 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-        initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
-                           isDisplayingCartSummary = false) { validate() }
-
-        viewManager = PaymentViewManager(view = rootView,
-                                         model = viewModel.paymentSummary(),
-                                         defaultPaymentOption = viewModel.form.paymentMethod,
-                                         paymentSelectionAction = {
-                                             viewModel.form.paymentMethod = it
-                                         },
-                                         paymentCardSelectionAction = {
-                                             viewModel.form.paymentCard = it
-                                         })
-        paymentViewModel = getViewModel { paymentViewModelFactory.supply(viewModel) }
+        if (paymentViewModel.isOldFooter) {
+            initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
+                    isDisplayingCartSummary = false) { validate() }
+        }
 
         bindings.viewModel = paymentViewModel
+        bindings.lifecycleOwner = this
 
         viewModel.form.pickedSlot?.let { (method, timeSlot) ->
             tagManager.sendPaymentView(method, timeSlot, viewModel.form.orderPhoneOptin)
         }
+
+        paymentViewModel.actionOpenActivity.observe(this, Observer {
+            when(it) {
+                PaymentViewModel.ActivityType.EDIT_BILLING_ADDRESS ->
+                    paymentViewModel.billingAddressViewModel?.rawAddress?.let {
+                        goTo(AccountEditBillingAddressActivity.createIntent(this, it), EDIT_ADDRESS_REQUEST_CODE)
+                    }
+                null -> {}
+            }
+            paymentViewModel.actionOpenActivity.postValue(null)
+        })
+
+        paymentViewModel.actionOpenUrl.observe(this, Observer {
+            if (it != null) {
+                openCustomTab(it)
+            }
+            paymentViewModel.actionOpenUrl.postValue(null)
+        })
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -139,13 +149,11 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     override fun onResume() {
         tagContext.updateCheckoutStep(PAIMENT)
         super.onResume()
-        paymentViewModel.listener = paymentListener
     }
 
     override fun onPause() {
         dialog?.dismiss()
         disposables.clear()
-        paymentViewModel.listener = null
         super.onPause()
     }
 
@@ -205,15 +213,16 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
         if (isPaymentValid()) {
             tagGaPayementEvent()
+            viewModel.paymentDetailsViewModel = paymentViewModel.paymentDetails.get()
             if (viewModel.isOnlinePayment()) placeOrderWithPayment()
             else placeOrder()
         }
     }
 
     private fun tagGaPayementEvent() {
-        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_loyalty_used), eventLabel = paymentViewModel.cashback.validatedAmount.value.toString())
-        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_voucher_used), eventLabel = paymentViewModel.coupons.validatedAmount.value.toString())
-        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_discount_code_used), eventLabel = paymentViewModel.discount.validatedAmount.value.toString())
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_loyalty_used), eventLabel = paymentViewModel.cashbackAmount.toString())
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_voucher_used), eventLabel = paymentViewModel.vouchersAmount.toString())
+        tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_discount_code_used), eventLabel = paymentViewModel.discountAmount.toString())
     }
 
     private fun placeOrder() {
@@ -263,7 +272,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun handleCommonError(throwable: Throwable) {
         if (isNetworkErrorCodeDisplayEnabled()) {
-            displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
+            displaySnackbar(view = rootView.findViewById(R.id.recycler_view),
                             message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
                             duration = Snackbar.LENGTH_SHORT)
         } else {
@@ -273,7 +282,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun legacyMessage(throwable: Throwable) {
         val message = throwable.toCommonErrorStringRes(true)
-        displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
+        displaySnackbar(view = rootView.findViewById(R.id.recycler_view),
                         messageResId = message,
                         duration = Snackbar.LENGTH_SHORT)
     }
@@ -303,8 +312,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             setPositiveButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()
                 paymentViewModel.resetCashback()
-                viewManager.scrollToCashBack()
-
+                paymentViewModel.scrollTo(paymentViewModel.cashback)
             }
         }
     }
@@ -364,11 +372,10 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     }
 
     private fun isPaymentValid(): Boolean {
+        viewModel.updateFromCheckoutInfosRepository()
+
         val validationResult = viewModel.validatePaymentOption()
         val paymentCardResult = viewModel.validatePaymentCard()
-        if (!FeatureFlippingConfig.isPaylineEnabled()) {
-            viewManager.showCardSelectionError(!paymentCardResult.value)
-        }
         return validationResult.value && (paymentCardResult.value || FeatureFlippingConfig.isPaylineEnabled())
     }
 
@@ -397,19 +404,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             TIMEOUT -> R.string.payment_error_dialog_desc_timeout
             ERROR -> R.string.payment_error_dialog_desc_error
             else -> R.string.payment_error_dialog_desc_error
-        }
-    }
-
-    /* *********************************************
-     * Listener
-     * *********************************************/
-    private val paymentListener = object : Listener {
-        override fun onEditBillingAddress(address: BillingAddress) {
-            goTo(AccountEditBillingAddressActivity.createIntent(this@PaymentActivity, address), EDIT_ADDRESS_REQUEST_CODE)
-        }
-
-        override fun onRequestTermsOfSale(url: String) {
-            openCustomTab(url)
         }
     }
 }

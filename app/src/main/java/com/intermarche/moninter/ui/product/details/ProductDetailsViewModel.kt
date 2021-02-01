@@ -58,6 +58,7 @@ import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.*
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.Companion.bindFlashSale
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -732,7 +733,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             !it.modes.isNullOrEmpty()
         } ?: false)
         deliveryModesMarketPlaceViewModel.clear()
-        deliveryModesMarketPlaceViewModel.add(DeliveryModeSeparatorItemView())
+        deliveryModesMarketPlaceViewModel.add(ItemSeparatorViewModel(R.color.light_separtor))
         delivery?.modes?.filter {
             it.code == delivery.shippingMode
         }?.map {
@@ -871,9 +872,6 @@ class SimilarOffersItemViewModel(private val androidResources: AndroidResources,
         onSimilarOfferClicked.invoke(similarOffer)
     }
 }
-
-
-class DeliveryModeSeparatorItemView(override val layout: Int = R.layout.delivery_methodes_separtor_layout, override val variable: Int = BR.model) : AutobindedViewModel
 
 fun Benefit?.getCountDownTimerFlashSale(flashSaleViewModel: FlashSaleViewModel, onFinished: () -> Unit, resources: AndroidResources, product: Product): CountDownTimer? {
     return this?.flashSale?.let {

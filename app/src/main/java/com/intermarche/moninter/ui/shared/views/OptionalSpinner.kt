@@ -177,6 +177,11 @@ fun setPossibleValues(view: OptionalSpinner, possibleValues: List<Pair<Any, Stri
     view.values = possibleValues
 }
 
+@BindingAdapter(value = ["possibleValuesRes"])
+fun setPossibleValuesRes(view: OptionalSpinner, possibleValues: List<Pair<Any, Int>>?) {
+    view.values = possibleValues?.map { Pair(it.first, view.context.getString(it.second))}
+}
+
 @BindingAdapter(value = ["selectedValue", "selectedValueAttrChanged"], requireAll = false)
 fun bindSpinnerData(view: OptionalSpinner, newSelectedValue: Any?, changeListener: InverseBindingListener?) {
     view.addOnValueChangeListener(true) { changeListener?.onChange() }

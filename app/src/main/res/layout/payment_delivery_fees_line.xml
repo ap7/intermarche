@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+	<data>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.checkout.payment.PaymentDeliveryFeesLineViewModel" />
+	</data>
+	<FrameLayout
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/value_24dp"
+		>
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			style="@style/AppTheme.TextAppearance.black"
+			android:textSize="13sp"
+			android:text='@{"- " + context.getString(model.label)}'
+			android:layout_gravity="start|center_vertical"
+			/>
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			style="@style/AppTheme.TextAppearance.Bold"
+			android:textSize="13sp"
+			android:text="@{model.isFree ? @string/market_place_free_mode :model.priceFormatted}"
+			android:textColor="@{model.isFree ?@color/package_price_free : @color/intermarche_red}"
+			android:layout_gravity="end|center_vertical"
+			/>
+	</FrameLayout>
+</layout>

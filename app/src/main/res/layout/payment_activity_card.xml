@@ -1,21 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--suppress RequiredAttributes, AndroidDomInspection -->
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="wrap_content"
-    app:layout_columnWeight="1"
-    tools:showIn="@layout/payment_activity">
-
+<layout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+	<data>
+		<variable
+			name="viewModel"
+			type="com.intermarche.moninter.ui.checkout.payment.PaymentCardViewModel" />
+		<variable name="selected" type="boolean" />
+	</data>
     <ImageView
         android:id="@+id/payment_card"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+		android:layout_width="wrap_content"
+		app:layout_columnWeight="1"
+		android:tag="@{viewModel.id}"
+		android:background="@drawable/bg_payment_card_selector"
         android:layout_gravity="center"
         android:adjustViewBounds="true"
-        android:background="@drawable/bg_payment_card_selector"
         android:clickable="true"
         android:focusable="true"
-        android:foreground="?android:attr/selectableItemBackground"/>
-</FrameLayout>
+		app:selected="@{selected}"
+        android:foreground="?android:attr/selectableItemBackground"
+		drawableRes="@{viewModel.imageRes}"
+		android:onClick="@{viewModel::onClick}"
+		android:contentDescription="@{viewModel.contentDescRes}"
+		/>
+</layout>

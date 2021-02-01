@@ -13,7 +13,7 @@ class CartFooterViewModel(
         price: LiveData<Double>,
         val count: LiveData<Int>,
         savings: LiveData<Double>,
-        // Should be a val. Call binding.execitePendingBindings if it updated.
+        // Should be a val. Call binding.executePendingBindings if it updated.
         var nextTextId: Int = R.string.next,
         val isValid: LiveData<Boolean>,
         val isLoading: LiveData<Boolean>,

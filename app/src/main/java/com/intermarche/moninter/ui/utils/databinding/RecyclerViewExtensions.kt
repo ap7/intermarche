@@ -131,6 +131,14 @@ fun setItemDecoration(recycler: RecyclerView, oldItemsDecoration: Collection<Ite
     itemsDecoration?.forEach { recycler.addItemDecoration(it) }
 }
 
+
+@BindingAdapter("scrollToPosition")
+fun scrollToPosition(recycler: RecyclerView, position: Int?) {
+    if (position != null && position >= 0) {
+        recycler.smoothScrollToPosition(position)
+    }
+}
+
 private fun onScroll(recycler: RecyclerView, firstPosition: Int?, lastPosition: Int?, firstPositionChangedEvent: InverseBindingListener?, lastPositionChangedEvent: InverseBindingListener?, lastPositionReached: InverseBindingListener?) {
     if (recycler.getTag(R.id.binding_init_was_done) as? Boolean != true && (firstPositionChangedEvent != null || lastPositionChangedEvent != null || lastPositionReached != null)) {
         recycler.addOnScrollListener(object : OnScrollListener() {

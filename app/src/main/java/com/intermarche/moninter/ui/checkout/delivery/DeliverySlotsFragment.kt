@@ -20,7 +20,6 @@ import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
-import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.injector
 import org.threeten.bp.ZonedDateTime
 import javax.inject.Inject

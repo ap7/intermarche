@@ -1,78 +1,81 @@
 package com.intermarche.moninter.ui.checkout.payment
 
-import androidx.annotation.VisibleForTesting
+import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableField
-import androidx.lifecycle.Lifecycle.Event
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
-import androidx.lifecycle.ViewModel
+import androidx.databinding.ObservableInt
+import androidx.databinding.library.baseAdapters.BR
+import androidx.lifecycle.*
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
-import com.intermarche.moninter.domain.discount.DiscountCodeRepository
-import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.checkout.*
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
-import com.intermarche.moninter.ui.checkout.CashbackViewModel
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.DiscountViewModel
-import com.intermarche.moninter.ui.checkout.TermsOfServiceViewModel
+import com.intermarche.moninter.ui.checkout.recap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.widget.CartFooterViewModel
+import com.intermarche.moninter.ui.widget.CartHeaderViewModel
+import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
+import com.intermarche.moninter.utils.toLiveData
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.toMaybe
-import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
 class PaymentViewModelFactory(private val userProfile: UserProfile,
-                              private val loyaltyRepository: LoyaltyRepository,
-                              private val discountCodeRepository: DiscountCodeRepository,
-                              private val couponInteractor: ComputeAvailableCouponsAmountInteractor,
-                              private val resources: AndroidResources) {
-    fun supply(checkoutViewModel: CheckoutViewModel) = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository, discountCodeRepository, couponInteractor, resources)
+                              private val itmReductionsUseCase: UseItmReductionsUseCase,
+                              private val paymentMethodUseCase: PaymentMethodUseCase,
+                              private val totalCommandUseCase: TotalCommandUseCase,
+                              private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+                              private val resources: AndroidResources
+    ): ViewModelProvider.Factory {
+    override fun <T : ViewModel?> create(modelClass: Class<T>)
+        = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase,
+            totalCommandUseCase, checkoutAddressesUseCase, resources) as T
 }
 
 class PaymentViewModel(
-        @Deprecated("Bridge parameter to avoid doing complete refactoring") private var checkoutViewModel: CheckoutViewModel,
-        private val userProfile: UserProfile,
-        val loyaltyRepository: LoyaltyRepository,
-        discountRepository: DiscountCodeRepository,
-        couponInteractor: ComputeAvailableCouponsAmountInteractor,
+        userProfile: UserProfile,
+        private val itmReductionsUseCase: UseItmReductionsUseCase,
+        private val paymentMethodUseCase: PaymentMethodUseCase,
+        private val totalCommandUseCase: TotalCommandUseCase,
+        private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
         resources: AndroidResources,
-        val formValidator: FormValidator = FormValidator()) : ViewModel(), LifecycleObserver {
+        val formValidator: FormValidator = FormValidator()): ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed values
      * *********************************************/
-    val billingAddress = ObservableField<BillingUserAddressViewModel>()
+    val actionOpenUrl = MutableLiveData<String>()
+    val actionOpenActivity = MutableLiveData<ActivityType>()
 
-    val totalCartAmount: BehaviorSubject<Double> = BehaviorSubject.createDefault(checkoutViewModel.cartAmount)
+    var billingAddressViewModel: BillingUserAddressViewModel? = null
+    var addressesViewModel: OrderRecapAddressesViewHolder? = null
 
-    var cashback = CashbackViewModel(userProfile, loyaltyRepository, totalCartAmount)
+    var cashback = CashbackViewModel(itmReductionsUseCase)
 
-    val discount = DiscountViewModel(userProfile = userProfile,
-                                     discountCodeRepository = discountRepository,
-                                     currentBenefitCode = checkoutViewModel.currentBenefitCode,
-                                     deliveryType = checkoutViewModel.form.pickedDeliveryMethod?.deliveryType,
-                                     cartAmount = checkoutViewModel.cartAmount,
-                                     resources = resources,
-                                     finalTotalCartAmount = totalCartAmount)
+    val discount = DiscountViewModel(itmReductionsUseCase, resources)
 
-    var listener: Listener? = null
-        set(value) {
-            termsOfService.listener = value
-            field = value
-        }
-
-    val termsOfService = TermsOfServiceViewModel(userProfile, listener, resources)
+    val termsOfService = TermsOfServiceViewModel(userProfile) { url -> actionOpenUrl.postValue(url) }
 
     val paymentDetails = ObservableField<PaymentDetailsViewModel>()
 
-    val coupons = PaymentCouponViewModel(couponInteractor, resources, checkoutViewModel.form.pickedDeliveryMethod!!.accessMode, finalTotalCartAmount = totalCartAmount)
+    var coupons: PaymentVouchersViewModel? = null
 
+    private val paymentMethodViewModel = PaymentMethodViewModel(
+            parentViewModel = this,
+            paymentMethodUseCase = paymentMethodUseCase)
+
+    val scrollToPosition = ObservableInt(-1)
+
+    val items = ObservableArrayList<AutobindedViewModel>()
+
+    val discountAmount get() = itmReductionsUseCase.discountAmount
+    val vouchersAmount get() = itmReductionsUseCase.vouchersAmount
+    val cashbackAmount get() = itmReductionsUseCase.cashbackAmount
 
     //TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
     fun validate(): Boolean {
@@ -80,12 +83,8 @@ class PaymentViewModel(
                 && formValidator.validateForm()
                 && cashback.isValid()
                 && paymentDetails.get()!!.isValid
-        if (testValidate) {
-            paymentDetails.get()?.let {
-                checkoutViewModel.paymentDetailsViewModel = it
-                checkoutViewModel.totalOrderPaid = it.totalPriceWithoutLoyalty
-            }
-        }
+                && paymentMethodViewModel.isValid()
+
         return testValidate
     }
 
@@ -93,101 +92,186 @@ class PaymentViewModel(
         cashback.reset()
     }
 
+    fun scrollTo(child: AutobindedViewModel) {
+        scrollToPosition.set(items.indexOf(child))
+    }
+
+    fun scrollToBottom() {
+        scrollToPosition.set(items.size - 1)
+    }
+
+    val isOldFooter = !FeatureFlippingConfig.isMarketplacev2Enabled()
+
+    var footerViewModel = CartFooterViewModel(
+            price = totalCommandUseCase.totalPayable.toLiveData(),
+            count = MutableLiveData(totalCommandUseCase.count),
+            savings = MutableLiveData(totalCommandUseCase.savings),
+            nextTextId = R.string.payment_cta,
+            isValid = termsOfService.isTosChecked,
+            isLoading = MutableLiveData<Boolean>(false),
+            clickAction = null)
 
     /* *********************************************
      * Internal
      * *********************************************/
     private val compositeDisposable = CompositeDisposable()
 
-    @VisibleForTesting
-    fun subscribeToBillingAddressChanges() {
-        compositeDisposable += userProfile.observeAccount()
-                .filter { it.isPresent }
-                .map { it.get() }
-                .flatMapMaybe { it.address.toMaybe() }
-                .map { address -> BillingUserAddressViewModel(address, { listener?.onEditBillingAddress(address) }, R.string.payment_billing_address) }
-                .subscribeOn(ItmSchedulers.computation())
-                .subscribe({ billingAddress.set(it) }, {
-                    Timber.e(it)
-                })
+    private fun refreshItems() {
+        var list = ArrayList<AutobindedViewModel>()
+
+        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            buildItems(list)
+        } else {
+            buildItemsOld(list)
+        }
+        items.clear()
+        items.addAll(list)
     }
 
-    @VisibleForTesting
-    fun subscribeToCashbackChanges() {
-        compositeDisposable += cashback.validatedAmount.subscribe({
-                                                                      refreshPaymentDetails()
-                                                                      checkoutViewModel.cashbackAmount = it
-                                                                  }, {
-                                                                      Timber.e(it)
-                                                                      CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.cashback.validatedAmount()")
-                                                                  })
+    private fun buildItems(list: MutableList<AutobindedViewModel>) {
+        if (paymentMethodUseCase.hasItmDeliveries) {
+            buildItmCartHeader(list)
+            buildTogglesItems(list)
+        }
+
+        buildPackagesItems(list)
+        buildAddressesItem(list)
+        buildPaymentMethodsItems(list)
     }
 
-    //TODO: test
-    @VisibleForTesting
-    fun subscribeToDiscountAmountChanges() {
-        compositeDisposable += discount.benefitCode
-                .subscribe({
-                               checkoutViewModel.currentBenefitCode = it.value
-                               refreshPaymentDetails()
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.discount.benefitCode()")
-                           })
+    private fun buildItemsOld(list: MutableList<AutobindedViewModel>) {
+        buildTogglesItems(list)
+        buildOldPaymentDetailsItem(list)
+        buildOldShippingAddressItem(list)
+        buildPaymentMethodsItems(list)
     }
 
-    private fun subscribeToCouponChanges() {
-        compositeDisposable += coupons.validatedAmount.subscribe({
-                                                                     checkoutViewModel.form.useCoupons = it > 0.0
-                                                                     refreshPaymentDetails()
-                                                                 }, {
-                                                                     Timber.e(it)
-                                                                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.coupons.validatedAmount()")
-                                                                 })
+    private fun buildItmCartHeader(list: MutableList<AutobindedViewModel>) {
+        list.add(CartHeaderViewModel(
+                sellerId = ITM_SELLER_ID,
+                sellerName = ITM_SELLER_NAME,
+                cartsCount = totalCommandUseCase.sellerCount,
+                cartNumber = 1,
+                productCount = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
+                price = totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
+                clearCart = null))
+
+        list.add(PaymentDeliveryFeesViewModel(paymentMethodUseCase.itmFees, true))
     }
 
+    private fun buildTogglesItems(list: MutableList<AutobindedViewModel>) {
+        list.add(ItemSeparatorViewModel())
+        // Discount
+        list.add(discount)
+        if (coupons?.isShown == true) {
+            coupons?.let { list.add(it) }
+        }
+        list.add(ItemSeparatorViewModel())
+
+        // Cashback
+        if (cashback.isShown) {
+            list.add(cashback)
+            list.add(ItemSeparatorViewModel())
+        }
+    }
+
+    private fun buildPackagesItems(list: MutableList<AutobindedViewModel>) {
+        paymentMethodUseCase.pickedPackages?.entries?.forEachIndexed { index, (seller, pkgs) ->
+            list.add(CartHeaderViewModel(
+                    sellerId = seller.id,
+                    sellerName = seller.name?: "",
+                    cartNumber = index + if (paymentMethodUseCase.hasItmDeliveries) 2 else 1,
+                    cartsCount = totalCommandUseCase.sellerCount,
+                    price = seller.amount ?: 0.0,
+                    productCount = totalCommandUseCase.getProductCount(seller.id),
+                    clearCart = null))
+
+            list.add(PaymentDeliveryFeesViewModel(pkgs))
+        }
+    }
+
+    private fun buildAddressesItem(list: MutableList<AutobindedViewModel>) {
+        addressesViewModel?.let {
+            list.add(it)
+            list.add(ItemSeparatorViewModel())
+        }
+    }
+
+    private fun buildOldShippingAddressItem(list: MutableList<AutobindedViewModel>) {
+        billingAddressViewModel?.let {
+            list.add(it)
+            list.add(ItemSeparatorViewModel())
+        }
+    }
+
+    private fun buildOldPaymentDetailsItem(list: MutableList<AutobindedViewModel>) {
+        paymentDetails.get()?.let {
+            list.add(it)
+            list.add(ItemSeparatorViewModel())
+        }
+    }
+
+    private fun buildPaymentMethodsItems(list: MutableList<AutobindedViewModel>) {
+        list.add(paymentMethodViewModel)
+
+        list.add(object: AutobindedViewModel {
+            override val layout: Int = R.layout.alcohol_law_layout
+            override val variable: Int = BR.model
+        })
+    }
 
     /* *********************************************
      * Lifecycle
      * *********************************************/
     init {
-        subscribeToBillingAddressChanges()
-        subscribeToCashbackChanges()
-        subscribeToDiscountAmountChanges()
-        subscribeToCouponChanges()
-    }
+        if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            compositeDisposable += totalCommandUseCase.totalPayable.subscribe {
+                paymentDetails.set(PaymentDetailsViewModel(
+                        totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
+                        paymentMethodUseCase.itmFees,
+                        itmReductionsUseCase.cashbackAmount,
+                        itmReductionsUseCase.discountAmount,
+                        itmReductionsUseCase.vouchersAmount))
 
-    @OnLifecycleEvent(Event.ON_RESUME)
-    fun refreshPaymentSummary() {
-        val maxMinus1 = checkoutViewModel.totalPayable - 1
-        coupons.maxValue = maxMinus1
-        coupons.allCoupons = checkoutViewModel.userCoupons
-        refreshPaymentDetails()
-    }
-
-    private fun refreshPaymentDetails() {
-        paymentDetails.set(PaymentDetailsViewModel(checkoutViewModel.cartAmount, checkoutViewModel.fees,
-                                                   cashback.validatedAmount.value,
-                                                   discount.validatedAmount.value,
-                                                   coupons.validatedAmount.value))
-        paymentDetails.get()?.totalPrice?.let {
-            totalCartAmount.onNext(it)
+                refreshItems()
+            }
         }
+
+        //initAddresses
+        compositeDisposable += checkoutAddressesUseCase.getCheckoutAddresses()
+                .subscribe({ (billingAddress, shippingAddress, pickupAddress) ->
+                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                        addressesViewModel = OrderRecapAddressesViewHolder(
+                                billingAddress = billingAddress,
+                                shippingAddress = shippingAddress,
+                                pickUpAddress = pickupAddress)
+                    } else {
+                        billingAddressViewModel = BillingUserAddressViewModel(
+                                billingAddress,
+                                { actionOpenActivity.postValue(ActivityType.EDIT_BILLING_ADDRESS) },
+                                R.string.payment_billing_address)
+                    }
+                    refreshItems()
+                }, { Timber.e(it) })
+
+        compositeDisposable += itmReductionsUseCase.getVouchersAvailableAmount()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.io())
+                .subscribe({
+                    if (it != 0.0) {
+                        coupons = PaymentVouchersViewModel(it, resources, itmReductionsUseCase)
+                        refreshItems()
+                    }
+                }, { Timber.e(it) })
     }
 
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
         cashback.onCleared()
-        coupons.onCleared()
     }
 
-    /* *********************************************
-     * Listener
-     * *********************************************/
-
-    interface Listener {
-        fun onEditBillingAddress(address: BillingAddress)
-        fun onRequestTermsOfSale(url: String)
+    enum class ActivityType {
+        EDIT_BILLING_ADDRESS
     }
 }

@@ -4,6 +4,7 @@ import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.databinding.ObservableInt
 import io.reactivex.subjects.BehaviorSubject
 
 fun <T> ObservableField<T>.observe(): io.reactivex.Observable<T> {
@@ -35,4 +36,20 @@ fun ObservableBoolean.observe(): io.reactivex.Observable<Boolean> {
     this.addOnPropertyChangedCallback(callback)
     subject.doOnDispose { this.removeOnPropertyChangedCallback(callback) }
     return subject
+}
+
+fun ObservableBoolean.addObserver(observer: (Boolean) -> Unit) {
+    this.addOnPropertyChangedCallback(object: Observable.OnPropertyChangedCallback() {
+        override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+            observer(this@addObserver.get())
+        }
+    })
+}
+
+fun ObservableInt.addObserver(observer: (Int) -> Unit) {
+    this.addOnPropertyChangedCallback(object: Observable.OnPropertyChangedCallback() {
+        override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+            observer(this@addObserver.get())
+        }
+    })
 }

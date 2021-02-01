@@ -52,20 +52,6 @@ fun setWeightSum(linearLayout: LinearLayout, sum: Float?) {
     }
 }
 
-/**
- * Autobind a list of views inside a LinearLayout.
- */
-@BindingAdapter("autobind")
-fun autobindViewModels(linearLayout: LinearLayout, contentModels: List<AutobindedViewModel>?) {
-    linearLayout.apply {
-        removeAllViews()
-        contentModels?.forEach { model ->
-            val bindings = DataBindingUtil.inflate<ViewDataBinding>(LayoutInflater.from(context), model.layout, this, false)
-            bindings.setVariable(model.variable, model)
-            addView(bindings.root)
-        }
-    }
-}
 
 @BindingAdapter("bind_benefits")
 fun bindBenefit(linearLayout: LinearLayout, uiBenefits: List<UiBenefit>?) {

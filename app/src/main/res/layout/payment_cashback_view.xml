@@ -5,10 +5,10 @@
 
     <data>
 
-        <import type="com.intermarche.moninter.ui.checkout.CashbackViewModel"/>
+        <import type="com.intermarche.moninter.ui.checkout.payment.CashbackViewModel"/>
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.checkout.CashbackViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.payment.CashbackViewModel"/>
     </data>
 
     <LinearLayout
@@ -23,7 +23,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checked="@={model.isCashbackActive}"
-            android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
             android:drawablePadding="@dimen/value_16dp"
             android:drawableStart="@drawable/ic_store_fidelity"
             android:enabled="@{model.isCashbackPossible}"

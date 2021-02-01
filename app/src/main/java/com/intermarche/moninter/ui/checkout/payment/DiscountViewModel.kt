@@ -1,35 +1,35 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.payment
 
+import android.view.View
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
+import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.discount.BenefitCode
-import com.intermarche.moninter.domain.discount.DiscountCodeRepository
-import com.intermarche.moninter.domain.discount.InvalidBenefitCodeException
-import com.intermarche.moninter.domain.discount.PaymentBenefit
-import com.intermarche.moninter.domain.discount.Type
-import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
+import com.intermarche.moninter.domain.discount.*
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.some
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.toMaybe
-import io.reactivex.subjects.BehaviorSubject
 
-class DiscountViewModel(private val userProfile: UserProfile,
-                        private val discountCodeRepository: DiscountCodeRepository,
-                        private val resources: AndroidResources,
-                        private val deliveryType: String?,
-                        private val cartAmount: Double,
-                        currentBenefitCode: PaymentBenefit?,
-                        val finalTotalCartAmount: BehaviorSubject<Double>) : ViewModel() {
+class DiscountViewModel(
+        private val reductionsUseCase: UseItmReductionsUseCase,
+        private val resources: AndroidResources
+): AutobindedViewModel {
+    override val layout: Int = if (FeatureFlippingConfig.isMarketplacev2Enabled())
+                                        R.layout.payment_discount_view
+                                    else R.layout.payment_discount_view_premkpv2
+    override val variable: Int = BR.model
+
+    /**
+     * Toggle use discount code
+     */
+    val isDiscountActive = ObservableBoolean(false)
 
     /**
      * User-filled value
@@ -78,15 +78,17 @@ class DiscountViewModel(private val userProfile: UserProfile,
 
     val isLoading = ObservableBoolean(false)
 
-    /**
-     * Current validated payment benefit amount (as Double subject). Used by the wrapping viewModel.
-     */
-    val validatedAmount: BehaviorSubject<Double> = BehaviorSubject.createDefault<Double>(.0)
-
-    /**
-     * Current validated payment benefit. Used by the wrapping viewModel.
-     */
-    val benefitCode: BehaviorSubject<Optional<PaymentBenefit>> = BehaviorSubject.create<Optional<PaymentBenefit>>()
+    fun onChangeDiscountActive(isChecked: Boolean) {
+        isDiscountActive.set(isChecked)
+        if (isChecked) {
+            if (!benefitCodeValue.get().isNullOrBlank()) {
+                onClickValidateDiscountCode(null)
+            }
+        } else {
+            reductionsUseCase.setDiscount(null)
+            isValidDiscountMessageVisible.set(validBenefitMessage.get() != null)
+        }
+    }
 
 /* ****************************************
  * Internal
@@ -105,6 +107,7 @@ class DiscountViewModel(private val userProfile: UserProfile,
 
         when (throwable) {
             is InvalidBenefitCodeException -> benefitCodeError.set(throwable.message)
+            is UseItmReductionsUseCase.PaymentTotalMustBePositiveException -> benefitCodeError.set(resources.getString(R.string.payment_total_error_must_be_positive))
             else -> error.set(throwable.toCommonErrorStringRes())
         }
     }
@@ -113,24 +116,18 @@ class DiscountViewModel(private val userProfile: UserProfile,
         isAddDiscountButtonActive.set(count > 0)
     }
 
-    fun validateDiscountCode() {
+    fun onClickValidateDiscountCode(view: View?) {
         onLoading()
-        compositeDisposable += userProfile.getAuthProfile().toMaybe()
-                .subscribeOn(ItmSchedulers.io())
-                .flatMapSingle {
-                    discountCodeRepository.validateDiscountCode(accountId = it.accountId,
-                                                                discountCode = benefitCodeValue.get()!!,
-                                                                deliveryType = deliveryType)
+        compositeDisposable += reductionsUseCase.validateDiscount(benefitCodeValue.get() ?: "")
+                .map {
+                    reductionsUseCase.setDiscount(it)
+                    it
                 }
                 .subscribe(::onBenefitCodeValidated, ::onError)
     }
 
     private fun onBenefitCodeValidated(benefitCode: BenefitCode) {
         isLoading.set(false)
-        if (finalTotalCartAmount.value - benefitCode.reductionAmount() < 1) {
-            onError(InvalidBenefitCodeException("", resources.getString(R.string.payment_total_error_must_be_positive)))
-            return
-        }
         isAddDiscountButtonVisible.set(false)
         isDeleteDiscountButtonVisible.set(true)
         benefitCode.run {
@@ -140,20 +137,17 @@ class DiscountViewModel(private val userProfile: UserProfile,
             }
         }
         isValidDiscountMessageVisible.set(true)
-
-        if (benefitCode is BenefitCode.DiscountBenefit && benefitCode.isImmediate) validatedAmount.onNext(benefitCode.amountInCurrency())
-        this.benefitCode.onNext(some(benefitCode as PaymentBenefit))
     }
 
-    fun deleteDiscountCode() {
+    fun onClickDeleteDiscountCode(view: View?) {
+        reductionsUseCase.setDiscount(null)
+        benefitCodeValue.set(null)
+
         validBenefitMessage.set(null)
         isValidDiscountMessageVisible.set(false)
-        benefitCodeValue.set(null)
         isTypingEnabled.set(true)
         isDeleteDiscountButtonVisible.set(false)
         isAddDiscountButtonVisible.set(true)
-        validatedAmount.onNext(.0)
-        benefitCode.onNext(empty())
     }
 
     private fun BenefitCode.DiscountBenefit.toDescriptionRes() = if (this.isImmediate) {
@@ -162,13 +156,8 @@ class DiscountViewModel(private val userProfile: UserProfile,
         R.string.payment_discount_code_deferred_msg
     }
 
-    private fun BenefitCode.DiscountBenefit.amountInCurrency(): Double = when (type) {
-        Type.AMOUNT -> discountAmount
-        Type.PERCENTAGE -> Math.round(discountAmount * cartAmount).toDouble() / 100
-    }
-
     private fun BenefitCode.DiscountBenefit.format() = when (type) {
-        Type.AMOUNT ->PriceFormatter.format(price = discountAmount,round = true)
+        Type.AMOUNT -> PriceFormatter.format(price = discountAmount, round = true)
         Type.PERCENTAGE -> "${discountAmount.toInt()}%"
     }
 
@@ -178,16 +167,16 @@ class DiscountViewModel(private val userProfile: UserProfile,
     private val compositeDisposable = CompositeDisposable()
 
     init {
-        currentBenefitCode?.let {
-            onBenefitCodeValidated(it as BenefitCode)
-            benefitCodeValue.set(it.code)
-            isTypingEnabled.set(false)
+        val previousBenefitCode = reductionsUseCase.discount
+        if (previousBenefitCode != null) {
+            benefitCodeValue.set(previousBenefitCode.code)
+            onChangeDiscountActive(true)
+        } else {
+            isDiscountActive.set(!FeatureFlippingConfig.isMarketplacev2Enabled())
         }
-        compositeDisposable += finalTotalCartAmount.subscribe({}, {})
     }
 
-    public override fun onCleared() {
-        super.onCleared()
+    override fun onCleared() {
         compositeDisposable.clear()
     }
 }

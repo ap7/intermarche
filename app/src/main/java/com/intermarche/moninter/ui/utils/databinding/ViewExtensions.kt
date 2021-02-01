@@ -15,18 +15,15 @@ import androidx.annotation.DrawableRes
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.isVisible
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.card.MaterialCardView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.convertDpToPixel
-import com.intermarche.moninter.utils.deepEnable
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.inputMethodManager
-import com.intermarche.moninter.utils.show
 
 
 /**
@@ -58,6 +55,23 @@ fun setAnimatedVisible(view: View, visible: Boolean?) {
         }
     }
 }
+
+/**
+ * Expand the view if [expand] is true and view is not visible,
+ * collapse the view if [expand] is false and view is visible,
+ * otherwise, do nothing.
+ */
+@BindingAdapter("expand")
+fun setExpandable(view: View, expand: Boolean?) {
+    if (expand != null) {
+        when {
+            !expand && view.isVisible -> view.collapse()
+            expand && !view.isVisible -> view.expand()
+        }
+    }
+}
+
+
 
 @BindingAdapter("backgroundColorRes", "backgroundRes", "backgroundColorCode", requireAll = false)
 fun setBackgroundColor(view: View, @ColorRes color: Int?, @DrawableRes drawableRes: Int?, colorCode: String?) {

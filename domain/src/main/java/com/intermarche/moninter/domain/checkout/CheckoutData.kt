@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.store.Store
@@ -16,10 +17,16 @@ data class CheckoutData(
 
         var prepareConfirmationSms: Boolean = false,
         var phoneNumber: String? = null,
-
-        var usedLoyalty: Double = 0.0, // <-> cashback
-
-        var usedDiscount: PaymentBenefit? = null) {
+        var useVouchers: Boolean? = null,
+        var usableVouchersAmount: Double = 0.0,
+        var usedLoyalty: Double = 0.0, // <-> cashbackvar loyaltyCashBackAmount: Int? = null,
+        var paymentType: DeliveryMethod.PaymentOption.Type? = null,
+        var paymentCard: DeliveryMethod.PaymentOption.PaymentCard? = null,
+        var usedDiscount: PaymentBenefit? = null,
+        var animationIds: List<Int>? = null,
+        var pickedShippingAddress: UserAddress? = null,
+        var isDeliveryInstructionsOn: Boolean = false,
+        var deliveryInstructions: String? = null) {
 
     fun getMethod(am: Store.AccessMode? = this.chosenAccessMode): DeliveryMethod? {
         return deliveries.itmDeliveryMethods?.deliveryMethods?.get(am)
@@ -35,4 +42,3 @@ data class CheckoutData(
         return deliveries.mkpDeliveryMethods?.entries?.find { it.key.id == sellerId }?.value
     }
 }
-

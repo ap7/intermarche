@@ -1,150 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:bind="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-
         <variable
             name="viewModel"
             type="com.intermarche.moninter.ui.checkout.payment.PaymentViewModel"/>
+		<import type="android.view.View" />
     </data>
 
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/payment_activity"
         validateWith="@{viewModel.formValidator}"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+		android:orientation="vertical"
+        >
 
-        <include layout="@layout/toolbar"/>
+        <include layout="@layout/toolbar"
+			app:layout_constraintTop_toTopOf="parent"
+			/>
 
         <!-- Terms of service -->
-
         <include
-            android:id="@+id/payment_tos"
+            android:id="@+id/payment_tos_old_footer"
             layout="@layout/payment_terms_of_service_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/toolbar"
-            bind:model="@{viewModel.termsOfService}"/>
+            app:model="@{viewModel.termsOfService}"
+			android:visibility="@{viewModel.oldFooter ? View.VISIBLE : View.GONE}"
+			/>
 
-        <ScrollView
-            android:id="@+id/payment_scroll_view"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_above="@+id/shopping_cart_footer"
-            android:layout_below="@+id/payment_tos"
-            android:fillViewport="true">
+		<!-- Scrollable content -->
+		<!-- use descendantFocusability="beforeDescendants" and focusableInTouchMode="true"
+		     to avoid focus and scroll to edit texts on each autobind update -->
+		<androidx.recyclerview.widget.RecyclerView
+			android:id="@+id/recycler_view"
+			android:layout_width="match_parent"
+			android:layout_height="0dp"
+			android:layout_weight="1"
+			autobind="@{viewModel.items}"
+			scrollToPosition="@{viewModel.scrollToPosition}"
+			android:descendantFocusability="beforeDescendants"
+			android:focusableInTouchMode="true"
+			/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:focusableInTouchMode="true"
-                android:orientation="vertical">
-
-                <View style="@style/separatorHorizontal"/>
-
-                <!-- Discount -->
-                <include
-                    android:id="@+id/payment_discount"
-                    layout="@layout/payment_discount_view"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    bind:model="@{viewModel.discount}"/>
-
-                <include
-                    layout="@layout/payment_coupon"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    bind:model="@{viewModel.coupons}"
-                    />
-
-                <View
-                    style="@style/separatorHorizontal"/>
-
-                <!-- Cashback -->
-                <include
-                    android:id="@+id/payment_cashback"
-                    layout="@layout/payment_cashback_view"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    bind:model="@{viewModel.cashback}"/>
-
-                <View
-                    style="@style/separatorHorizontal"/>
-
-                <!-- Fees -->
-                <include
-                    android:id="@+id/payment_group_fees"
-                    layout="@layout/payment_balance_details"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    bind:paymentDetails="@{viewModel.paymentDetails}"/>
-
-                <View
-                    style="@style/separatorHorizontal"/>
-
-                <!-- Billing address -->
-                <include
-                    android:id="@+id/payment_billing_address"
-                    layout="@layout/account_address_billing"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    bind:model="@{viewModel.billingAddress}"
-                    />
-
-                <View
-                    style="@style/separatorHorizontal"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/value_16dp"
-                    android:layout_marginTop="@dimen/value_16dp"
-                    android:text="@string/payment_method_title"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.Bold"/>
-
-                <!-- Payment -->
-                <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-                    android:id="@+id/payment_method_spinner"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/value_24dp"
-                    android:layout_marginStart="@dimen/value_16dp"
-                    android:layout_marginTop="@dimen/value_8dp"
-                    android:hint="@string/payment_method_desc"
-                    app:isRequired="true"/>
-
-                <!-- PaymentCards -->
-                <include layout="@layout/payment_cards"/>
-                <include layout="@layout/alcohol_law_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_16dp"
-                    android:layout_marginEnd="@dimen/value_8dp"
-                    android:layout_marginStart="@dimen/value_8dp"
-                    android:layout_marginBottom="@dimen/value_16dp"/>
-
-            </LinearLayout>
-        </ScrollView>
-
-        <androidx.coordinatorlayout.widget.CoordinatorLayout
-            android:id="@+id/payment_snackbar_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_above="@+id/shopping_cart_footer"
-            android:elevation="@dimen/snackbar_elevation"
-            android:minHeight="@dimen/snackbar_min_height"/>
-
-        <!-- FOOTER VIEW-->
+		<include
+			android:id="@+id/payment_tos"
+			layout="@layout/payment_terms_of_service_layout"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:model="@{viewModel.termsOfService}"
+			android:visibility="@{viewModel.oldFooter ? View.GONE : View.VISIBLE}"
+			/>
         <include
             android:id="@+id/shopping_cart_footer"
             layout="@layout/shopping_cart_footer"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_56dp"
-            android:layout_alignParentBottom="true"/>
-    </RelativeLayout>
+			android:visibility="@{viewModel.oldFooter ? View.VISIBLE : View.GONE}"
+			/>
+		<include
+			layout="@layout/cart_footer_view"
+			app:viewModel="@{viewModel.footerViewModel}"
+			android:visibility="@{viewModel.oldFooter ? View.GONE : View.VISIBLE}"
+			/>
+    </LinearLayout>
 </layout>

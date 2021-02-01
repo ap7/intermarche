@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.checkout
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.utils.capture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import org.junit.Assert.assertEquals
@@ -23,9 +24,6 @@ class ChooseDeliveryUseCaseTest {
     @Mock lateinit var shoppingCart: ShoppingCart
 
     lateinit var useCase: ChooseDeliveryUseCase
-
-    // https://github.com/android/architecture-components-samples/blob/master/BasicRxJavaSampleKotlin/app/src/test/java/com/example/android/observability/MockitoKotlinHelpers.kt
-    private fun <T> capture(argumentCaptor: ArgumentCaptor<T>): T = argumentCaptor.capture()
 
     @Before
     fun setUp() {

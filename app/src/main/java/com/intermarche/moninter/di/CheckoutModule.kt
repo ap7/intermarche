@@ -1,6 +1,5 @@
 package com.intermarche.moninter.di
 
-import android.content.Context
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdsFactory
@@ -16,17 +15,20 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.*
 import com.intermarche.moninter.domain.coupon.CouponRepository
+import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.checkout.*
-import com.intermarche.moninter.ui.checkout.delivery.DeliveryAlertDialogViewModelFactory
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerMainViewModelFactory
+import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
 import com.intermarche.moninter.ui.recap.RecapAddressViewModelFactory
 import com.intermarche.moninter.ui.recap.RecapDeliveryViewModelFactory
@@ -146,6 +148,18 @@ class CheckoutModule {
 
     @Provides
     @CheckoutScope
+    fun providePaymentViewModelFactory(
+            userProfile: UserProfile,
+            itmReductionsUseCase: UseItmReductionsUseCase,
+            paymentMethodUseCase: PaymentMethodUseCase,
+            totalCommandUseCase: TotalCommandUseCase,
+            checkoutAddressesUseCase: CheckoutAddressesUseCase,
+            resources: AndroidResources
+    ) = PaymentViewModelFactory(userProfile, itmReductionsUseCase, paymentMethodUseCase,
+            totalCommandUseCase, checkoutAddressesUseCase, resources)
+
+    @Provides
+    @CheckoutScope
     fun provideCheckoutInfosRepository(
             deliveryMethods: DeliveryMethods?,
             packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?
@@ -154,6 +168,31 @@ class CheckoutModule {
                 itmDeliveryMethods =  deliveryMethods,
                 mkpDeliveryMethods = packages))
     }
+
+    @Provides
+    @CheckoutScope
+    fun provideCheckoutAddressesUseCase(
+            checkoutInfosRepository: CheckoutInfosRepository,
+            userAddressesRepository: UserAddressesRepository)
+        = CheckoutAddressesUseCase(checkoutInfosRepository, userAddressesRepository)
+
+
+    @Provides
+    @CheckoutScope
+    fun providePaymentMethodUseCase(checkoutInfosRepository: CheckoutInfosRepository)
+        = PaymentMethodUseCase(checkoutInfosRepository)
+
+    @Provides
+    @CheckoutScope
+    fun provideUseItmReductionsUseCase(
+            checkoutInfosRepository: CheckoutInfosRepository,
+            couponRepository: CouponRepository,
+            discountCodeRepository: DiscountCodeRepository,
+            loyaltyRepository: LoyaltyRepository,
+            userProfile: UserProfile,
+            shoppingCart: ShoppingCart)
+        = UseItmReductionsUseCase(checkoutInfosRepository, couponRepository,
+            discountCodeRepository, loyaltyRepository, userProfile, shoppingCart)
 
     @Provides
     @CheckoutScope
@@ -178,6 +217,7 @@ class CheckoutModule {
     fun provideTotalCommandUseCase(
             checkoutInfosRepository: CheckoutInfosRepository,
             shoppingCart: ShoppingCart) = TotalCommandUseCase(
-                checkoutInfosRepository = checkoutInfosRepository,
-                shoppingCart = shoppingCart)
+            checkoutInfosRepository = checkoutInfosRepository,
+            shoppingCart = shoppingCart)
+
 }

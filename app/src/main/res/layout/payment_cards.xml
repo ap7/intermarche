@@ -1,15 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<layout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	>
+	<data>
+		<variable
+			type="com.intermarche.moninter.ui.checkout.payment.PaymentMethodViewModel"
+			name="viewModel" />
+	</data>
+<androidx.constraintlayout.widget.ConstraintLayout
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
+
+	<TextView
+		android:id="@+id/payment_method_title"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+		app:layout_constraintTop_toTopOf="parent"
+		android:layout_marginTop="@dimen/value_16dp"
+		android:text="@string/payment_method_title"
+		android:textAppearance="@style/AppTheme.TextAppearance.Title.Bold"/>
+
+	<com.intermarche.moninter.ui.shared.views.OptionalSpinner
+		android:id="@+id/payment_method_spinner"
+		style="@style/AppTheme.TextAppearance.EditText"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		app:layout_constraintTop_toBottomOf="@+id/payment_method_title"
+		app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+		app:layout_constraintRight_toRightOf="@+id/guideline_right"
+		android:layout_marginEnd="@dimen/value_8dp"
+		android:layout_marginTop="@dimen/value_8dp"
+		android:hint="@string/payment_method_desc"
+		app:isRequired="true"
+		possibleValuesRes="@{viewModel.paymentOptions}"
+		selectedValue="@={viewModel.selectedPaymentType}"
+		/>
+
+
 
     <androidx.constraintlayout.widget.Group android:id="@+id/payment_card_group"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:visibility="gone"
-        app:constraint_referenced_ids="payment_card_title,payment_cards_layout"
+		visible="@{viewModel.cardListVisible}"
+		app:constraint_referenced_ids="payment_card_title,payment_cards_layout"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
@@ -20,7 +56,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="@color/off_white"
-        android:visibility="gone"
+        visible="@{viewModel.cardSecurityVisible}"
         app:constraint_referenced_ids="payment_card_security_title,payment_card_security_separator,payment_verified_by,payment_security_3d_secure_description,payment_security_3d_secure_see_more,payment_card_security_know_more_top_separator"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -32,9 +68,9 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="@string/payment_choose_payment_card"
-        app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+        app:layout_constraintLeft_toLeftOf="@+id/guideline_left"
         app:layout_constraintRight_toLeftOf="@+id/guideline_right"
-        app:layout_constraintTop_toBottomOf="@+id/payment_tos" />
+        app:layout_constraintTop_toBottomOf="@+id/payment_method_spinner" />
 
     <androidx.gridlayout.widget.GridLayout android:id="@+id/payment_cards_layout"
         android:layout_width="0dp"
@@ -43,18 +79,21 @@
         android:paddingTop="@dimen/value_16dp"
         android:paddingRight="@dimen/value_8dp"
         android:paddingBottom="@dimen/value_12dp"
-        app:columnCount="2"
+        app:columnCount="@{viewModel.paymentCardsColumnCount}"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/payment_card_title" />
-
+        app:layout_constraintTop_toBottomOf="@id/payment_card_title"
+		android:visibility="visible"
+		autobind="@{viewModel.paymentCards}"
+		selectedChildTag="@{viewModel.selectedPaymentCardId}"
+		/>
     <TextView android:id="@+id/payment_card_error"
         style="@style/AppTheme.TextAppearance.Warning"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:paddingBottom="@dimen/value_8dp"
         android:text="@string/payment_choose_payment_card_error"
-        android:visibility="gone"
+        animatedVisible="@{viewModel.cardErrorVisible}"
         app:layout_constraintLeft_toLeftOf="@id/guideline_left"
         app:layout_constraintRight_toRightOf="@id/guideline_right"
         app:layout_constraintTop_toBottomOf="@id/payment_cards_layout"
@@ -113,14 +152,16 @@
         style="@style/AppTheme.TextAppearance.Title.H4"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:drawableEnd="@drawable/ic_keyboard_arrow_down"
         android:paddingTop="@dimen/value_16dp"
         android:paddingBottom="@dimen/value_16dp"
         android:text="@string/payment_security_see_more"
         app:layout_constraintBottom_toTopOf="@+id/payment_security_3d_secure_desc"
         app:layout_constraintLeft_toLeftOf="@id/guideline_left"
         app:layout_constraintRight_toRightOf="@id/guideline_right"
-        app:layout_constraintTop_toBottomOf="@id/payment_card_security_know_more_top_separator" />
+        app:layout_constraintTop_toBottomOf="@id/payment_card_security_know_more_top_separator"
+		drawableEnd="@{viewModel.isSeeMoreSecurityVisible ? @drawable/ic_keyboard_arrow_down :  @drawable/ic_keyboard_arrow_up}"
+		android:onClick="@{viewModel::onClickSeeMoreSecurity}"
+		/>
 
     <TextView android:id="@+id/payment_security_3d_secure_desc"
         style="@style/AppTheme.TextAppearance.Title.H4.Regular"
@@ -129,7 +170,8 @@
         android:paddingTop="@dimen/value_8dp"
         android:paddingBottom="@dimen/value_16dp"
         android:text="@string/payment_security_3d_secure_description"
-        android:visibility="gone"
+		expand="@{viewModel.seeMoreSecurityVisible}"
+		android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/payment_info_separator"
         app:layout_constraintLeft_toLeftOf="@id/guideline_left"
         app:layout_constraintRight_toRightOf="@id/guideline_right"
@@ -176,6 +218,7 @@
         android:paddingTop="@dimen/value_8dp"
         android:paddingBottom="@dimen/value_12dp"
         android:visibility="gone"
+		textHtml="@{viewModel.paymentTypeDesc}"
         app:layout_constraintLeft_toLeftOf="@id/guideline_left"
         app:layout_constraintRight_toRightOf="@id/guideline_right"
         app:layout_constraintTop_toBottomOf="@id/payment_info_desc" />
@@ -191,6 +234,8 @@
         app:layout_constraintLeft_toLeftOf="@id/guideline_left"
         app:layout_constraintRight_toRightOf="@id/guideline_right"
         app:layout_constraintTop_toBottomOf="@id/payment_type_desc"
+		textHtml="@{viewModel.paymentMethodDesc}"
+		animatedVisible="@{viewModel.paymentMethodDescVisible}"
         tools:visibility="visible" />
 
     <!-- Guidelines -->
@@ -208,3 +253,4 @@
         app:layout_constraintGuide_end="@dimen/value_16dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

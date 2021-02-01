@@ -121,7 +121,7 @@ class DeliveryServicesProviderItemViewModel(
     override val layout: Int = R.layout.delivery_service_provider_item_layout
     override val variable: Int = BR.model
 
-    val totalFees: Double? =  deliveryCost.totalCost
+    val totalFees: Double? = deliveryCost.totalCost
     private val locationFee: Double = deliveryCost.locationFees
     private val volumeFee: Double = deliveryCost.volumeFees
 

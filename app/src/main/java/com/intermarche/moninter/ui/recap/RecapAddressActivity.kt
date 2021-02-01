@@ -14,6 +14,7 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditBilling
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.getViewModel
@@ -43,6 +44,8 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
         private const val CODE_SHIPPING_ADDRESS = 123
         private const val CODE_BILLING_ADDRESS = 124
+        private const val PAYMENT_REQUEST_CODE = 1602
+
     }
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
@@ -79,6 +82,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     private fun onNext() {
         if (formValidator.validateForm()) {
             //Todo: go to next screen
+            goTo(PaymentActivity.Companion.createIntent(this), PAYMENT_REQUEST_CODE)
         }
     }
 

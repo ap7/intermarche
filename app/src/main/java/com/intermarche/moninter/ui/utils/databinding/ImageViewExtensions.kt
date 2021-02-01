@@ -66,6 +66,10 @@ fun setGray(view: ImageView, isGray: Boolean) {
 @BindingAdapter("colorFilter")
 fun setColorFilter(imageView: ImageView, color: Int) {
     imageView.setColorFilter(color, PorterDuff.Mode.SRC_ATOP);
+}
 
+@BindingAdapter("android:contentDescription")
+fun setContentDescriptionRes(imageView: ImageView, resId: Int) {
+    imageView.contentDescription = imageView.resources.getString(resId)
 }
 

@@ -562,15 +562,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun providePaymentViewModelFactory(userProfile: UserProfile,
-                                       loyaltyRepository: LoyaltyRepository,
-                                       discountCodeRepository: DiscountCodeRepository,
-                                       couponInteractor: ComputeAvailableCouponsAmountInteractor,
-                                       resources: AndroidResources): PaymentViewModelFactory {
-        return PaymentViewModelFactory(userProfile, loyaltyRepository, discountCodeRepository, couponInteractor, resources)
-    }
-
-    @Provides
     fun provideFavouriteProductsViewModelFactory(resources: AndroidResources,
                                                  context: Context,
                                                  userProfile: UserProfile,

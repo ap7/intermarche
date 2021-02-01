@@ -2,6 +2,8 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.discount.BenefitCode
+import com.intermarche.moninter.domain.discount.PaymentBenefit
+import com.intermarche.moninter.domain.discount.Type
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -11,7 +13,7 @@ class TotalCommandUseCase(
         private val checkoutInfosRepository: CheckoutInfosRepository,
         private val shoppingCart: ShoppingCart) {
 
-    val totalPayable: Observable<Double> = checkoutInfosRepository.checkoutDataObservable.map(::computeTotalPayable)
+    val totalPayable: Observable<Double> = checkoutInfosRepository.checkoutDataObservable.map(::computeTotalPayable).distinctUntilChanged()
 
     val totalPayableValue get() = computeTotalPayable(checkoutInfosRepository.checkoutData)
 
@@ -58,13 +60,12 @@ class TotalCommandUseCase(
         total += getFees(data)
         //fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
 
-        // reductions :
+        // itm reductions :
         total -= data.usedLoyalty
-        if (data.usedDiscount?.isImmediate == true) {
-            val amount = (data.usedDiscount as BenefitCode.DiscountBenefit).discountAmount
-            total -= amount
+        total -= data.usedDiscount?.computeImmediateAmount(shoppingCart.totalPriceItm)?: 0.0
+        if (data.useVouchers == true) {
+            total -= data.usableVouchersAmount
         }
-
         return total
     }
 
@@ -76,5 +77,17 @@ class TotalCommandUseCase(
                     selectedSlot.serviceProviders.find { it.id == data.chosenDeliveryProviderId })
                     .sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
         } else return 0.0
+    }
+}
+
+
+fun PaymentBenefit.computeImmediateAmount(itmCartPrice: Double): Double {
+    return if (this is BenefitCode.DiscountBenefit && isImmediate) {
+        when (type) {
+            Type.AMOUNT -> discountAmount
+            Type.PERCENTAGE -> Math.round(discountAmount * itmCartPrice).toDouble() / 100
+        }
+    } else {
+        0.0
     }
 }

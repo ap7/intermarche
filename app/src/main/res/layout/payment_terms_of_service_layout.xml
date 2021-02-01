@@ -2,12 +2,10 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools">
-
     <data>
-
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.checkout.TermsOfServiceViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.payment.TermsOfServiceViewModel"/>
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -33,7 +31,7 @@
             android:foreground="?selectableItemBackground"
             android:onClick="@{() -> model.showTermsOfSale()}"
             android:paddingStart="@dimen/value_16dp"
-            android:text="@{model.termsOfService}"
+			textHtml="@{@string/payment_tos}"
             app:isRequired="true"
             app:layout_constraintLeft_toRightOf="@+id/payment_tos_checkbox"
             app:layout_constraintRight_toRightOf="parent"/>

@@ -2,10 +2,16 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.coupon.Coupon
+import com.intermarche.moninter.domain.coupon.CouponStatus
+import com.intermarche.moninter.domain.coupon.CouponType
+import com.intermarche.moninter.domain.coupon.StoreCoupons
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
 
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.utils.now
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
@@ -98,4 +104,34 @@ object Data {
 
 
     val checkoutData = CheckoutData(deliveries = deliveries)
+
+
+
+    ///
+    val coupon = Coupon(
+            id = 1,
+            orderId = null,
+            type = CouponType.DISCOUNT_CODE,
+            internalComment = "",
+            amount = 12.0,
+            creationDate = now().minusDays(1),
+            deliveryModes = listOf(Store.AccessMode.DRIVE),
+            emitter = "emitter",
+            usageDate = null,
+            endDate = now().plusDays(1),
+            motive = "motive",
+            status = CouponStatus.ACTIVE)
+
+    val storeCoupon = StoreCoupons(
+            storeId = "MyStoreId",
+            storeName = "My Store",
+            cityName = "CityName",
+            vocation = "vocation",
+            coupons = listOf(coupon),
+            expiration = now().plusDays(1))
+
+    val loyaltyState = LoyaltyState(
+            infos = LoyaltyState.Infos("12345", 2, 4, 2, "storeId", now(), "Encore 2 visites !", LoyaltyState.BalanceReset(1, LocalDate.now(), LocalDate.now().plusDays(1)), true),
+            status = LoyaltyState.Status.OK
+    )
 }

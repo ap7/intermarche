@@ -165,6 +165,15 @@ fun setTextHtml(textView: TextView, textHtml: String) {
     textView.text = spannable
 }
 
+@BindingAdapter("textHtml")
+fun setTextHtml(textView: TextView, textId: Int) {
+    if (textId == 0) {
+        textView.text = null
+    } else {
+        setTextHtml(textView, textView.resources.getString(textId))
+    }
+}
+
 @BindingAdapter("textUrlSpan")
 fun setTextUrlSpan(textView: TextView, text: String) {
     textView.setTextUrlSpan(text)

@@ -3,136 +3,133 @@ package com.intermarche.moninter.ui.checkout.payment
 import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
-import com.intermarche.moninter.domain.coupon.Coupon
-import com.intermarche.moninter.domain.coupon.CouponStatus.UNKNOWN_STATUS
-import com.intermarche.moninter.domain.coupon.CouponType.COMMERCIAL_GESTURE
-import com.intermarche.moninter.domain.coupon.StoreCoupons
-import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.now
-import io.reactivex.subjects.BehaviorSubject
+import io.reactivex.Observable
+import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentCaptor
+import org.mockito.BDDMockito.given
+import org.mockito.Mockito
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.times
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
-class PaymentCouponViewModelTest {
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P], qualifiers = "fr-rFR")
 
-    private val interactor = mock<ComputeAvailableCouponsAmountInteractor>()
-    lateinit var resources: AndroidResources
-    lateinit var viewModel: PaymentCouponViewModel
+class PaymentVouchersViewModelTest {
+    lateinit var androidResources: AndroidResources
+    lateinit var reductionsUseCase: UseItmReductionsUseCase
 
-    private val coupons = listOf(StoreCoupons("storeId", "storeName", "cityName", "vocation", listOf(
-            Coupon(1, 1, 12.0, "", now(), now(), now(), "emitter", "motive", UNKNOWN_STATUS, COMMERCIAL_GESTURE, emptyList())
-    ), now()))
+
+    lateinit var viewModel: PaymentVouchersViewModel
+
 
     @Before
     fun setUp() {
-        resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = PaymentCouponViewModel(interactor, resources, DRIVE, Locale.FRANCE, BehaviorSubject.createDefault(20.0))
         ItmSchedulers.initForTests()
+        androidResources = AndroidResources(RuntimeEnvironment.application)
+        reductionsUseCase = mock(UseItmReductionsUseCase::class.java)
+
+        given(reductionsUseCase.usableReductionAmount).willReturn(Observable.just(19.0))
     }
 
     @Test
-    fun should_get_null_amount_and_hide_cell_when_interactor_found_no_coupon() {
+    fun should_get_null_amount_and_hide_cell_when_no_coupon_availables() {
         // Given
-        given(interactor.getAvailableAmount(any(), eq(coupons))).willReturn(0.0)
+        val availableAmount = 0.0
 
         // When
-        viewModel.allCoupons = coupons
+        viewModel = PaymentVouchersViewModel(availableAmount, androidResources, reductionsUseCase)
 
         // Then
-        assertThat(viewModel.isShown.get()).isFalse()
-        assertThat(viewModel.validatedAmount.value).isEqualTo(0.0)
+        assertThat(viewModel.isShown).isFalse()
     }
+
 
     @Test
     fun should_show_amount_text_and_activate_switch_when_amount_is_available_and_inferior_to_cartAmount() {
         // Given
-        given(interactor.getAvailableAmount(any(), eq(coupons))).willReturn(1.0)
-        viewModel.maxValue = 19.0
-        viewModel.isChecked.set(true)
+        val availableAmount = 1.0
 
         // When
-        viewModel.allCoupons = coupons
+        viewModel = PaymentVouchersViewModel(availableAmount, androidResources, reductionsUseCase)
 
         // Then
-        assertThat(viewModel.isShown.get()).isTrue()
+        assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.isMinimumWarningShown.get()).isFalse()
         assertThat(viewModel.text.get().toString()).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
-        assertThat(viewModel.validatedAmount.value).isEqualTo(1.0)
         assertThat(viewModel.isSwitchEnabled.get()).isTrue()
-        assertThat(viewModel.isChecked.get()).isTrue()
     }
+
+
 
     @Test
     fun should_show_amount_text_and_validate_0e_when_switch_is_off() {
         // Given
-        given(interactor.getAvailableAmount(any(), eq(coupons))).willReturn(1.0)
-        viewModel.maxValue = 19.0
-        viewModel.isChecked.set(false)
+        val availableAmount = 1.0
 
         // When
-        viewModel.allCoupons = coupons
+        viewModel = PaymentVouchersViewModel(availableAmount, androidResources, reductionsUseCase)
+        viewModel.onChecked(false)
 
         // Then
-        assertThat(viewModel.isShown.get()).isTrue()
+        assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.isMinimumWarningShown.get()).isFalse()
         assertThat(viewModel.text.get().toString()).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
-        assertThat(viewModel.validatedAmount.value).isEqualTo(0.0)
         assertThat(viewModel.isSwitchEnabled.get()).isTrue()
-        assertThat(viewModel.isChecked.get()).isFalse()
+
+        val arg1: ArgumentCaptor<Double> = ArgumentCaptor.forClass(Double::class.java)
+        val arg2: ArgumentCaptor<Boolean> = ArgumentCaptor.forClass(Boolean::class.java)
+        Mockito.verify(reductionsUseCase).setUseVouchers(arg1.capture(), arg2.capture())
+
+        assertFalse(arg2.allValues.last())
     }
+
 
     @Test
     fun should_disable_amount_with_explanations_when_it_is_superior_to_maxValue() {
         // Given
-        given(interactor.getAvailableAmount(any(), eq(coupons))).willReturn(1.0)
-        viewModel.maxValue = 1.9
-        viewModel.isChecked.set(true)
+        val availableAmount = 19.0
+
+        given(reductionsUseCase.setUseVouchers(19.0, true)).willThrow(UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class.java)
 
         // When
-        viewModel.allCoupons = coupons
+        viewModel = PaymentVouchersViewModel(availableAmount, androidResources, reductionsUseCase)
+        viewModel.onChecked(true)
 
         // Then
-        assertThat(viewModel.isShown.get()).isTrue()
+        assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.isMinimumWarningShown.get()).isTrue()
-        assertThat(viewModel.isChecked.get()).isFalse()
         assertThat(viewModel.isSwitchEnabled.get()).isFalse()
-        assertThat(viewModel.text.get().toString()).isEqualTo("Utiliser mes bons d'achat\n1 € disponibles")
-        assertThat(viewModel.validatedAmount.value).isEqualTo(0.0)
+        assertThat(viewModel.text.get().toString()).isEqualTo("Utiliser mes bons d'achat\n19 € disponibles")
     }
 
     @Test
-    fun should_toggle_validatedAmount_when_toggle_switch() {
+    fun should_save_amount_when_toggle_switch() {
         // Given
-        given(interactor.getAvailableAmount(any(), eq(coupons))).willReturn(1.0)
-        viewModel.maxValue = 19.0
-        viewModel.isChecked.set(false)
-        viewModel.allCoupons = coupons
+        val availableAmount = 1.0
 
-        // Pre-when
-        assertThat(viewModel.validatedAmount.value).isEqualTo(0.0)
+        // When
+        viewModel = PaymentVouchersViewModel(availableAmount, androidResources, reductionsUseCase)
+        viewModel.onChecked(true)
 
-        // When-then (toggle1)
-        viewModel.isChecked.set(true)
-        assertThat(viewModel.validatedAmount.value).isEqualTo(1.0)
+        viewModel.onChecked(false)
 
-        // When-then (toggle2)
-        viewModel.isChecked.set(false)
-        assertThat(viewModel.validatedAmount.value).isEqualTo(0.0)
+        // Then
+        val arg1: ArgumentCaptor<Double> = ArgumentCaptor.forClass(Double::class.java)
+        val arg2: ArgumentCaptor<Boolean> = ArgumentCaptor.forClass(Boolean::class.java)
+        Mockito.verify(reductionsUseCase, times(2)).setUseVouchers(arg1.capture(), arg2.capture())
 
+        assertEquals(1.0, arg1.allValues.last(), 0.001)
+        assertTrue(arg2.allValues[0])
+        assertFalse(arg2.allValues[1])
     }
 }

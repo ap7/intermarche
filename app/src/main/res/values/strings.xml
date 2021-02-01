@@ -546,6 +546,7 @@
 
 
     <!-- Payment -->
+	<string name="payment_discount_code_main_title">Utiliser un code de réduction</string>
     <string name="payment_discount_code_title">Saisir un code</string>
     <string name="payment_discount_code_immediate_msg">Code de réduction valide : %s de remise immédiate</string>
     <string name="payment_discount_code_deferred_msg">Code de réduction valide : %s de réduction sur votre prochaine commande sous forme de bon d\'achat</string>
@@ -554,6 +555,7 @@
     <string name="payment_fees_liquid">Frais de liquide</string>
     <string name="payment_fees_floor">Frais d\'étages</string>
     <string name="payment_fees_preparation">Frais de préparation</string>
+	<string name="payment_fees_shipping_mkp">Dont frais de livraison</string>
     <string name="payment_cashback_alert_title">Information</string>
     <string name="payment_cashback_alert_message">Le montant que vous voyez ici est une réserve. Il ne comprend pas la réduction après utilisation de votre solde fidélité.
         \nCependant, le montant qui vous sera réellement débité apparaîtra sur l\'email de récapitulatif, envoyé dès la fin de la préparation de votre commande.</string>
@@ -604,6 +606,7 @@
         Ne remplissez pas le chèque à l\'avance.<br/>]]></string>
 
     <string name="payment_fees">Frais</string>
+	<string name="payment_cta">Payer</string>
 
     <string name="payment_cb_content_desc">Carte bancaire</string>
     <string name="payment_visa_content_desc">Visa</string>
@@ -1955,7 +1958,8 @@
     <string name="recap_address_title">Adresse et suivi</string>
     <string name="recap_address_sub_title">adresses livraison &amp; facturation</string>
     <string name="recap_billing_address_title">ADRESSE DE FACTURATION</string>
-    <string name="recap_delivery_address_title">ADDRESSE DE LIVRAISON</string>
+	<string name="recap_pickup_address_title">POINT DE RETRAIT</string>
+	<string name="recap_delivery_address_title">ADDRESSE DE LIVRAISON</string>
     <string name="recap_tracking_address_sub_title">SUIVIE DE COMMANDE</string>
     <string name="resource_tracking_phone_message">Ce numéro sera utilisé si le(s) vendeur(s) ont besoin de vous contacter</string>
     <string name="recap_tracking_contact_sub_title">Contact</string>

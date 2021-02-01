@@ -69,6 +69,7 @@
 				<Button
 					android:id="@+id/cta"
 					style="style/AppTheme.Button"
+                    alignTextButton="@{model.remoteRowModel.alignText}"
 					setHorizontalBias="@{model.buttonHorizontalBias}"
 					visible="@{model.ctaVisible}"
 					android:layout_width="wrap_content"
@@ -81,24 +82,30 @@
 					app:layout_constraintEnd_toEndOf="parent"
 					app:layout_constraintBottom_toBottomOf="parent"
 					android:layout_marginBottom="@dimen/value_32dp"
-					app:layout_constraintHorizontal_bias="0.5"
-					android:layout_marginTop="@dimen/value_16dp"
-					app:layout_constraintStart_toStartOf="parent"
+ 					android:layout_marginTop="@dimen/value_16dp"
+					app:layout_constraintStart_toStartOf="@id/message_guide_line"
 					app:layout_constraintTop_toBottomOf="@+id/message"
 					tools:backgroundTint="@color/red"
-					tools:text="Mes prefences Alimentaires " />
+					tools:text="En savoir plus" />
+                <androidx.constraintlayout.widget.Guideline
+                    android:layout_width="wrap_content"
+                    android:id="@+id/message_guide_line"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    tools:layout_constraintGuide_percent="0.37"
+                    constraintGuidePercent="@{model.guidelinePercent}" />
 
 
 				<TextView
 					android:id="@+id/message"
-					alignTextButton="@{model.remoteRowModel.alignText}"
-					imageUrlStart="@{model.imageMessage}"
+ 					imageUrlStart="@{model.imageMessage}"
 					textAlignment="@{model.remoteRowModel.textAlignment}"
 					visible="@{model.messageVisible}"
 					android:layout_width="0dp"
 					android:layout_height="wrap_content"
 					android:layout_marginEnd="@dimen/value_8dp"
  					android:drawablePadding="@dimen/value_8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
 					android:maxLines="3"
 					android:layout_marginTop="32dp"
 					android:ellipsize="end"
@@ -108,8 +115,7 @@
 					android:textColor="@{model.textColor}"
 					android:textSize="15sp"
  					app:layout_constraintEnd_toEndOf="parent"
-					app:layout_constraintHorizontal_bias="0.5"
-					app:layout_constraintStart_toStartOf="@id/cta"
+ 					app:layout_constraintStart_toStartOf="@id/message_guide_line"
 					app:layout_constraintTop_toTopOf="parent"
  					tools:text="Toutes nos équipes sont mobilisées pour résoudre ce problème au plus vite. Veuillez nous excuser pour la gêne occasionnée."
 					tools:textAlignment="textStart" />

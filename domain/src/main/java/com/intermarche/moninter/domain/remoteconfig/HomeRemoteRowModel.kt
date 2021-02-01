@@ -47,7 +47,9 @@ data class HomeRemoteRowModel(
         @SerializedName("tracking_event")
         val eventName : String?,
         @SerializedName("text_is_bold")
-        val isMessageBold : Boolean?=false
+        val isMessageBold : Boolean?=false,
+        @SerializedName("text_guide_line")
+        val textGuideLine :Float=0.0F
 
 )
 

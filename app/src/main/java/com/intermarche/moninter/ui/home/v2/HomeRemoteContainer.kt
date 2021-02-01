@@ -5,19 +5,15 @@ import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.view.View
-import android.widget.Button
-import android.widget.GridLayout
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
-import androidx.core.content.ContextCompat
 import androidx.databinding.*
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.card.MaterialCardView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -25,7 +21,6 @@ import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.toColor
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.convertPixelToDp
-import com.intermarche.moninter.utils.dpToPx
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -35,6 +30,7 @@ class HomeRemoteCardViewModel(val remoteRowModel: HomeRemoteRowModel, val remote
     val compositeDisposable = CompositeDisposable()
     val titleVisible: ObservableBoolean = ObservableBoolean(!remoteRowModel.title.isNullOrBlank())
     val messageVisible: ObservableBoolean = ObservableBoolean(!remoteRowModel.message.isNullOrBlank())
+    val guidelinePercent : ObservableFloat = ObservableFloat(remoteRowModel.textGuideLine)
     val buttonHorizontalBias: ObservableFloat = ObservableFloat(getHorizntalBiasByKey(remoteRowModel.buttonPosition
             ?: "end"))
     val buttonColorTint: ObservableField<Int?> = ObservableField(remoteRowModel.buttonColor?.toColor())
@@ -103,11 +99,8 @@ fun setAlignTextButton(view: View, alignTextButton: Boolean) {
         clear(view.id, ConstraintSet.START)
         if (!alignTextButton) {
             connect(view.id, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START)
-            view.setPadding(view.context.dpToPx(16F).toInt(), 0, view.context.dpToPx(16F).toInt(), 0)
         } else {
-            connect(view.id, ConstraintSet.START, R.id.cta, ConstraintSet.START)
-            view.setPadding(0, 0, view.context.dpToPx(16F).toInt(), 0)
-
+            connect(view.id, ConstraintSet.START, R.id.message, ConstraintSet.START)
         }
         applyTo(constraintLayout)
     }

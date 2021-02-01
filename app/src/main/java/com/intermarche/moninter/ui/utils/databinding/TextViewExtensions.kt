@@ -16,6 +16,7 @@ import android.view.MotionEvent
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
 import androidx.databinding.BindingAdapter
@@ -172,6 +173,11 @@ fun setTextUrlSpan(textView: TextView, text: String) {
 @BindingAdapter("setLinkClickInterceptor")
 fun setLinkClickInterceptor( textView: TextView,textViewLinkHandler: TextViewLinkHandler){
     textView.movementMethod = textViewLinkHandler
+}
+
+@BindingAdapter("constraintGuidePercent")
+fun setConstraintGuidePercent(guideline: Guideline, value:Float){
+    guideline.setGuidelinePercent(value)
 }
 
 abstract class TextViewLinkHandler : LinkMovementMethod() {

@@ -733,7 +733,7 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
             !it.modes.isNullOrEmpty()
         } ?: false)
         deliveryModesMarketPlaceViewModel.clear()
-        deliveryModesMarketPlaceViewModel.add(ItemSeparatorViewModel(R.color.light_separtor))
+        deliveryModesMarketPlaceViewModel.add(ItemSeparatorViewModel(colorRes = R.color.light_separtor))
         delivery?.modes?.filter {
             it.code == delivery.shippingMode
         }?.map {

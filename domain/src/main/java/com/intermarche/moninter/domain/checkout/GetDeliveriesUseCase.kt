@@ -11,27 +11,27 @@ import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.rxkotlin.toSingle
 import kotlinx.android.parcel.Parcelize
 
 class GetDeliveriesUseCase(
-     private val deliveryMethodsRepository: DeliveryMethodsRepository,
-     private val deliveriesRepository: DeliveriesRepository,
-     private val shoppingCart: ShoppingCart
-    ) {
+        private val deliveryMethodsRepository: DeliveryMethodsRepository,
+        private val deliveriesRepository: DeliveriesRepository,
+        private val shoppingCart: ShoppingCart
+) {
     fun getDeliveries(storeId: String): Single<Deliveries> {
         val observable = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
             deliveriesRepository.getDeliveries(storeId).map { filledSynchronizedItems ->
                 Deliveries(itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
-                        mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages())
+                           mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages(),
+                           defaultPaymentTypes = filledSynchronizedItems.defaultPayments)
             }
         } else {
             deliveryMethodsRepository.getDeliveryMethods(storeId)
-                .map { itmDeliveryMethods -> Deliveries(itmDeliveryMethods = itmDeliveryMethods) }
+                    .map { itmDeliveryMethods -> Deliveries(itmDeliveryMethods = itmDeliveryMethods) }
         }
         return observable.map { validateCart(it, null) }
     }
@@ -78,15 +78,16 @@ class GetDeliveriesUseCase(
 
     @Parcelize
     data class Deliveries(val itmDeliveryMethods: DeliveryMethods? = null,
-                     val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null
+                          val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null,
+                          val defaultPaymentTypes: List<Type>? = null
     ) : Parcelable
 
-    class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double): BusinessException()
-    class NoDeliveryOptionsException: BusinessException()
-    class StorePaimentOnlineOnlyMaxReachedException(val maxOrderAllow: Double): BusinessException()
-    class MinModeOrderAmountException(minDeliveryAmount: Double): BusinessException()
+    class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()
+    class NoDeliveryOptionsException : BusinessException()
+    class StorePaimentOnlineOnlyMaxReachedException(val maxOrderAllow: Double) : BusinessException()
+    class MinModeOrderAmountException(minDeliveryAmount: Double) : BusinessException()
 }
 
-fun Deliveries.isNull() : Boolean {
+fun Deliveries.isNull(): Boolean {
     return itmDeliveryMethods == null && mkpDeliveryMethods == null
 }

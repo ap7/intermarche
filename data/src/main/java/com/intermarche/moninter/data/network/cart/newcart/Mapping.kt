@@ -18,6 +18,7 @@ import com.intermarche.moninter.data.network.shopAnimations.ActionTypeUrlJson
 import com.intermarche.moninter.data.network.shopAnimations.AnimationTypeJson.JACKPOT
 import com.intermarche.moninter.data.network.shopAnimations.toShopAnimationImages
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
+import com.intermarche.moninter.data.network.store.delivery.toPaymentType
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.ShoppingCart.Collector
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -57,7 +58,10 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
         detailPaniers = null,
         lotProductsList = carts?.firstOrNull { it.cartType == PDV }?.lotProductsList?.map { it.toDomain() }
                 ?: emptyList(),
-        carts = carts?.map { it.toDomain() }
+        carts = carts?.map { it.toDomain() },
+        defaultPayments = defaultPayments?.map {
+            it.paymentType.toPaymentType()
+        }
 )
 
 private fun CartJson.toDomain(): Cart = Cart(

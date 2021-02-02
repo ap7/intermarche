@@ -148,7 +148,8 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
                 }
                 .flatMapObservable {
                     Observable.just(Deliveries(itmDeliveryMethods = it.getTimeSlots(),
-                                               mkpDeliveryMethods = it.getMkpPackages()))
+                                               mkpDeliveryMethods = it.getMkpPackages(),
+                                               defaultPaymentTypes = it.defaultPayments))
                 }
                 .doOnError { error ->
                     if (error is ShoppingCartConflictFoundException) {

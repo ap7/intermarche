@@ -1,13 +1,15 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.checkout.CheckoutData
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
-import com.intermarche.moninter.ui.checkout.delivery.*
+import com.intermarche.moninter.ui.checkout.delivery.ClosedRayonDialogAlert
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersActivity
+import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsFragment
+import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsShippingFragment
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerFragment
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
@@ -41,10 +43,7 @@ interface CheckoutComponent {
     @dagger.Subcomponent.Builder
     interface Builder {
         @BindsInstance
-        fun setCheckoutMethods(deliveryMethods: DeliveryMethods?): Builder
-
-        @BindsInstance
-        fun setPackages(packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?):Builder
+        fun setDeliveries(deliveries: Deliveries): Builder
 
         @BindsInstance
         fun setCartSummary(cartSummary: ShoppingCartSummary): Builder

@@ -555,7 +555,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 val itmDeliveries = throwable.synchronizedItems.getTimeSlots()
                 val mkpDeliveries = throwable.synchronizedItems.getMkpPackages()
                 if (itmDeliveries != null || mkpDeliveries.keys.isEmpty()) {
-                    resolveNextStep(Deliveries(itmDeliveryMethods = itmDeliveries, mkpDeliveryMethods = throwable.synchronizedItems.getMkpPackages()))
+                    resolveNextStep(Deliveries(itmDeliveryMethods = itmDeliveries, mkpDeliveryMethods = throwable.synchronizedItems.getMkpPackages(), defaultPaymentTypes = throwable.synchronizedItems.defaultPayments))
                 } else {
                     displayCommonError(throwable)
                 }
@@ -565,7 +565,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                         refreshData()
                     }
                 } else {
-                    val deliveries = Deliveries(itmDeliveryMethods = throwable.synchronizedItems.getTimeSlots(), mkpDeliveryMethods = throwable.synchronizedItems.getMkpPackages())
+                    val deliveries = Deliveries(itmDeliveryMethods = throwable.synchronizedItems.getTimeSlots(), mkpDeliveryMethods = throwable.synchronizedItems.getMkpPackages(), defaultPaymentTypes = throwable.synchronizedItems.defaultPayments)
                     goTo(CheckoutConflictActivity.createIntent(this, deliveries = deliveries, conflicts = throwable.synchronizedItems.conflict), COMPLETE_CONFLICT_DELETION_CODE)
                 }
             }

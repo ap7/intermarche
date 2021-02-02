@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronized
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.ZonedDateTime
@@ -34,7 +35,8 @@ sealed class SynchronizedItems {
             val detailPaniers: DetailsPaniers? = null,
             val lotProductsList: List<LotProductItem>? = null,
             val carts: List<Cart>? = null,
-            val isPresentAlcoholProduct: Boolean = false) : SynchronizedItems(), Parcelable
+            val isPresentAlcoholProduct: Boolean = false,
+            val defaultPayments: List<Type>? = null) : SynchronizedItems(), Parcelable
 
     @Parcelize
     data class DetailsPaniers(
@@ -105,7 +107,7 @@ sealed class SynchronizedItems {
                         val packages: List<Package>?) : Parcelable {
         @Parcelize
         data class Package(
-                val id:UUID= UUID.randomUUID(),
+                val id: UUID = UUID.randomUUID(),
                 val leadTimeToShip: Int? = null,
                 val allowedShippingTypes: List<ShippingType>?,
                 val pickedShippingType: ShippingType? = null,

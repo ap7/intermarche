@@ -17,11 +17,11 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
-import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.OrderErrorMapper
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
@@ -36,7 +36,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
@@ -58,8 +57,7 @@ class CheckoutModule {
     @Provides
     fun provideCheckoutViewModel(
             checkoutInfosRepository: CheckoutInfosRepository,
-            deliveryMethods: DeliveryMethods?,
-            packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?,
+            deliveries: Deliveries,
             userProfile: UserProfile,
             couponRepository: CouponRepository,
             storeRepository: StoreRepository,
@@ -78,8 +76,8 @@ class CheckoutModule {
             tagManager: TagManager,
             orderErrorMapper: OrderErrorMapper): CheckoutViewModel {
         return CheckoutViewModel(checkoutInfosRepository = checkoutInfosRepository,
-                                 checkoutMethods = deliveryMethods,
-                                 packages = packages,
+                                 checkoutMethods = deliveries.itmDeliveryMethods,
+                                 packages = deliveries.mkpDeliveryMethods,
                                  couponRepository = couponRepository,
                                  upsertShippingAddressInteractor = upsertShippingAddressInteractor,
                                  storeRepository = storeRepository,
@@ -118,19 +116,18 @@ class CheckoutModule {
             getDeliveriesUseCase: GetDeliveriesUseCase,
             tagManager: TagManager,
             tagContext: TagContext) = DeliveryMethodsMainViewModelFactory(
-                chooseDeliveryUseCase = chooseDeliveryUseCase,
-                removeItemsForDeliveryUseCase = removeItemsForDeliveryUseCase,
-                totalCommandUseCase = totalCommandUseCase,
-                getDeliveriesUseCase = getDeliveriesUseCase,
-                tagManager = tagManager,
-                tagContext = tagContext)
+            chooseDeliveryUseCase = chooseDeliveryUseCase,
+            removeItemsForDeliveryUseCase = removeItemsForDeliveryUseCase,
+            totalCommandUseCase = totalCommandUseCase,
+            getDeliveriesUseCase = getDeliveriesUseCase,
+            tagManager = tagManager,
+            tagContext = tagContext)
 
     @Provides
     @CheckoutScope
     fun provideDeliveryServicesProvidersViewModelFactory(
             chooseDeliveryUseCase: ChooseDeliveryUseCase,
-            totalCommandUseCase: TotalCommandUseCase)
-        = DeliveryServicesProvidersViewModelFactory(
+            totalCommandUseCase: TotalCommandUseCase) = DeliveryServicesProvidersViewModelFactory(
             chooseDeliveryUseCase = chooseDeliveryUseCase,
             totalCommandUseCase = totalCommandUseCase)
 
@@ -138,8 +135,7 @@ class CheckoutModule {
     @CheckoutScope
     fun providePackagesSellerMainViewModelFactory(
             chooseDeliveryUseCase: ChooseDeliveryUseCase,
-            totalCommandUseCase: TotalCommandUseCase)
-            = PackagesSellerMainViewModelFactory(
+            totalCommandUseCase: TotalCommandUseCase) = PackagesSellerMainViewModelFactory(
             chooseDeliveryUseCase = chooseDeliveryUseCase,
             totalCommandUseCase = totalCommandUseCase)
 
@@ -192,17 +188,12 @@ class CheckoutModule {
             checkoutAddressesUseCase: CheckoutAddressesUseCase,
             resources: AndroidResources
     ) = PaymentViewModelFactory(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-            totalCommandUseCase, checkoutAddressesUseCase, resources)
+                                totalCommandUseCase, checkoutAddressesUseCase, resources)
 
     @Provides
     @CheckoutScope
-    fun provideCheckoutInfosRepository(
-            deliveryMethods: DeliveryMethods?,
-            packages:Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>?
-    ): CheckoutInfosRepository {
-        return CheckoutInfosLocalRepository(GetDeliveriesUseCase.Deliveries(
-                itmDeliveryMethods =  deliveryMethods,
-                mkpDeliveryMethods = packages))
+    fun provideCheckoutInfosRepository(deliveries: Deliveries): CheckoutInfosRepository {
+        return CheckoutInfosLocalRepository(deliveries)
     }
 
     @Provides
@@ -215,14 +206,12 @@ class CheckoutModule {
     @CheckoutScope
     fun provideCheckoutAddressesUseCase(
             checkoutInfosRepository: CheckoutInfosRepository,
-            userAddressesRepository: UserAddressesRepository)
-        = CheckoutAddressesUseCase(checkoutInfosRepository, userAddressesRepository)
+            userAddressesRepository: UserAddressesRepository) = CheckoutAddressesUseCase(checkoutInfosRepository, userAddressesRepository)
 
 
     @Provides
     @CheckoutScope
-    fun providePaymentMethodUseCase(checkoutInfosRepository: CheckoutInfosRepository)
-        = PaymentMethodUseCase(checkoutInfosRepository)
+    fun providePaymentMethodUseCase(checkoutInfosRepository: CheckoutInfosRepository) = PaymentMethodUseCase(checkoutInfosRepository)
 
     @Provides
     @CheckoutScope
@@ -232,9 +221,8 @@ class CheckoutModule {
             discountCodeRepository: DiscountCodeRepository,
             loyaltyRepository: LoyaltyRepository,
             userProfile: UserProfile,
-            shoppingCart: ShoppingCart)
-        = UseItmReductionsUseCase(checkoutInfosRepository, couponRepository,
-            discountCodeRepository, loyaltyRepository, userProfile, shoppingCart)
+            shoppingCart: ShoppingCart) = UseItmReductionsUseCase(checkoutInfosRepository, couponRepository,
+                                                                  discountCodeRepository, loyaltyRepository, userProfile, shoppingCart)
 
     @Provides
     @CheckoutScope

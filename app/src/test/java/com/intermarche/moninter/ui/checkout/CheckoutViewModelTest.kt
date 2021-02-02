@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.cart.CartType.ITM
-import com.intermarche.moninter.domain.cart.PreOrderStatus
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
@@ -1024,7 +1023,8 @@ class CheckoutViewModelTest {
                                  tagContext = mock(),
                                  adsFactory = mock(),
                                  tagManager = mock(),
-                                 packages = mock())
+                                 packages = mock(),
+                                 orderErrorMapper = mock())
     }
 
     private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())

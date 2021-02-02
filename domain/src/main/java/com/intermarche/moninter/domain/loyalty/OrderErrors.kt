@@ -36,3 +36,19 @@ class MaxVolumeExceededException(throwable: Throwable, val maxVolume: String) : 
     }
 }
 
+class UnsupportedCartsTypeException(throwable: Throwable) : Exception(throwable)
+class MkpSellerNotFoundException(throwable: Throwable) : Exception(throwable)
+class UnsupportedPaymentProviderException(throwable: Throwable) : Exception(throwable)
+class UnsupportedPaymentTypeException(throwable: Throwable) : Exception(throwable)
+class BasketNotSyncedException(throwable: Throwable) : Exception(throwable)
+class MinAmountNotReachedException(throwable: Throwable) : Exception(throwable)
+class MaxAmountExceededException(throwable: Throwable) : Exception(throwable)
+class BillingAddressNotFoundException(throwable: Throwable) : Exception(throwable)
+class UnknownOrderRankException(throwable: Throwable) : Exception(throwable)
+class UnknownSalePointException(throwable: Throwable) : Exception(throwable)
+class UnsynchronizedCustomerException(throwable: Throwable) : Exception(throwable)
+class UnknownCustomerException(throwable: Throwable) : Exception(throwable)
+class UnavailableDeliverySlotException(throwable: Throwable) : Exception(throwable)
+class EmptyCartException(throwable: Throwable) : Exception(throwable)
+class MissingRequestParameterException(throwable: Throwable) : Exception(throwable)
+

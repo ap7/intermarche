@@ -1,48 +1,50 @@
 package com.intermarche.moninter.ui.recap
 
-import androidx.lifecycle.MutableLiveData
+import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableField
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
+import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.PaymentUseCase
+import com.intermarche.moninter.domain.checkout.RecapUseCase
+import com.intermarche.moninter.domain.checkout.RecapUseCase.EmptyAddressesException
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 
 class RecapAddressViewModel(
         totalCommandUseCase: TotalCommandUseCase,
-        val checkoutViewModel: CheckoutViewModel,
-        private val userAddressesRepository: UserAddressesRepository
-    ) : RecapBaseViewModel(totalCommandUseCase) {
-    val phoneNumber: MutableLiveData<String> = MutableLiveData(checkoutViewModel.form.orderPhoneNumber
-                                                                       ?: "")
+        private val deliveryUseCase: ChooseDeliveryUseCase,
+        private val recapUseCase: RecapUseCase
+) : RecapBaseViewModel(totalCommandUseCase) {
+
+    val phoneNumber = ObservableString(recapUseCase.phoneNumber ?: "")
+
     val phoneField = PhoneField(MOBILE) { Country(Country.FRANCE_CODE, "") }
 
-    val addressError: MutableLiveData<Boolean> = MutableLiveData(false)
-    val addressEmpty: MutableLiveData<Boolean> = MutableLiveData(false)
+    val addressError = ObservableBoolean(false)
+    val addressEmpty = ObservableBoolean(false)
 
 
     //Billing address data
-    val billingAddressTitle: MutableLiveData<String> = MutableLiveData("")
-    val billingAddressName: MutableLiveData<String> = MutableLiveData("")
-    val billingAddressCity: MutableLiveData<String> = MutableLiveData("")
-    val billingAddressZipCode: MutableLiveData<String> = MutableLiveData("")
+    val billingAddressTitle = ObservableString("")
+    val billingAddressName = ObservableString("")
+    val billingAddressCity = ObservableString("")
+    val billingAddressZipCode = ObservableString("")
 
 
     //Shipping address data
-    val deliveryAddress = MutableLiveData<UserAddress>(checkoutViewModel.pickedShippingAddress)
-    val isAddressLoading = MutableLiveData<Boolean>(false)
+    val deliveryAddress = ObservableField<UserAddress>(recapUseCase.pickedShippingAddress)
+    val isAddressLoading = ObservableBoolean(false)
 
     //Tracking delivery data
-    val deliveryInstructions = MutableLiveData<String>(checkoutViewModel.shippingInstructions)
-    val isDeliveryInstructionsOn = MutableLiveData<Boolean>(checkoutViewModel.shippingInstructionsSwitch)
-    val isPrepareConfirmationOn = MutableLiveData<Boolean>(checkoutViewModel.prepareConfirmationSwitch)
+    val deliveryInstructions = ObservableString(recapUseCase.deliveryInstructions ?: "")
+    val isDeliveryInstructionsOn = ObservableBoolean(recapUseCase.isDeliveryInstructionsOn)
+    val isPrepareConfirmationOn = ObservableBoolean(recapUseCase.isDeliveryConfirmationOn)
 
     init {
         initAddresses()
@@ -57,114 +59,103 @@ class RecapAddressViewModel(
     }
 
     private fun initShippingData() {
-        if (checkoutViewModel.pickedShippingAddress != null) {
-            deliveryAddress.value = checkoutViewModel.pickedShippingAddress
-            flagsAddressValid()
-        } else {
-            disposable += userAddressesRepository.getShippableAddressesForCurrentStore()
-                    .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe {
-                        flagsAddressLoading()
-                    }
-                    .subscribe({
-                                   updateShippingAddress(it)
-                               }, {
-                                   Timber.e(it)
+        disposable += recapUseCase.loadShippingAddress()
+                .doOnSubscribe {
+                    flagsAddressLoading()
+                }
+                .subscribe({
+                               deliveryAddress.set(it)
+                               flagsAddressValid()
+                           }, {
+                               if (it is EmptyAddressesException) {
+                                   flagsAddressEmpty()
+                               } else {
                                    flagsAddressError()
-                               })
-        }
+                               }
+                           })
     }
 
     private fun resetFlags() {
-        addressError.value = false
-        addressEmpty.value = false
+        addressError.set(false)
+        addressEmpty.set(false)
         isValid.value = !isShippingMode()
         isLoading.value = false
-        isAddressLoading.value = false
+        isAddressLoading.set(false)
     }
 
     private fun flagsAddressError() {
-        addressError.value = true
-        addressEmpty.value = false
+        addressError.set(true)
+        addressEmpty.set(false)
         isValid.value = false
         isLoading.value = false
-        isAddressLoading.value = false
+        isAddressLoading.set(false)
     }
 
     private fun flagsAddressEmpty() {
-        addressError.value = false
-        addressEmpty.value = true
+        addressError.set(false)
+        addressEmpty.set(true)
         isValid.value = false
         isLoading.value = false
-        isAddressLoading.value = false
+        isAddressLoading.set(false)
     }
 
     private fun flagsAddressLoading() {
-        addressError.value = false
-        addressEmpty.value = false
+        addressError.set(false)
+        addressEmpty.set(false)
         isValid.value = false
         isLoading.value = false
-        isAddressLoading.value = true
+        isAddressLoading.set(true)
     }
 
     private fun flagsAddressValid() {
-        addressError.value = false
-        addressEmpty.value = false
+        addressError.set(false)
+        addressEmpty.set(false)
         isValid.value = true
         isLoading.value = false
-        isAddressLoading.value = false
+        isAddressLoading.set(false)
     }
 
     fun isShippingMode(): Boolean {
         //panier itm en mode livraison ou au moins un des packages mkp en mode livraison.
-        return checkoutViewModel.form.pickedDeliveryMethod?.accessMode == SHIPPING ||
-                checkoutViewModel.form.pickedPackages.values.any {packages ->
-                    packages.any { it.pickedShippingType?.let { it.type != RETPDV} ?: false }
+        return deliveryUseCase.getSelectedMethod()?.accessMode == SHIPPING ||
+                deliveryUseCase.getPickedPackages().values.any { packages ->
+                    packages.any { it.pickedShippingType?.let { it.type != RETPDV } ?: false }
                 }
     }
 
-    private fun updateShippingAddress(it: List<CandidateUserAddress>) {
-        if (it.isNotEmpty()) {
-            deliveryAddress.value = it[0].userAddress
-            checkoutViewModel.pickedShippingAddress = it[0].userAddress
-            flagsAddressValid()
-        } else {
-            flagsAddressEmpty()
-        }
-    }
-
     private fun initBillingData() {
-        val billingAddress = userAddressesRepository.getBillingAddress()
-        billingAddressTitle.value = billingAddress?.building ?: ""
-        billingAddressCity.value = billingAddress?.city ?: ""
-        billingAddressName.value = billingAddress?.address ?: ""
-        billingAddressZipCode.value = billingAddress?.zipCode ?: ""
+        val billingAddress = recapUseCase.pickedBillingAddress
+        billingAddressTitle.set(billingAddress?.building ?: "")
+        billingAddressCity.set(billingAddress?.city ?: "")
+        billingAddressName.set(billingAddress?.address ?: "")
+        billingAddressZipCode.set(billingAddress?.zipCode ?: "")
     }
 
     fun onEditShippingAddress() {
-        actionEditShippingAddress.value = deliveryAddress.value
+        actionEditShippingAddress.value = deliveryAddress.get()
     }
 
     fun onEditBillingAddress() {
-        actionEditBillingAddress.value = userAddressesRepository.getBillingAddress()
+        actionEditBillingAddress.value = recapUseCase.getBillingAddress()
     }
 
 
     override fun saveRecap() {
-        checkoutViewModel.pickedShippingAddress = deliveryAddress.value
-        checkoutViewModel.shippingInstructions = deliveryInstructions.value
-        checkoutViewModel.shippingInstructionsSwitch = isDeliveryInstructionsOn.value ?: false
-        checkoutViewModel.prepareConfirmationSwitch = isPrepareConfirmationOn.value ?: false
-        checkoutViewModel.form.orderPhoneNumber = phoneNumber.value
+        recapUseCase.pickedShippingAddress = deliveryAddress.get()
+        recapUseCase.deliveryInstructions = deliveryInstructions.get()
+        recapUseCase.isDeliveryInstructionsOn = isDeliveryInstructionsOn.get()
+        recapUseCase.isDeliveryConfirmationOn = isPrepareConfirmationOn.get()
+        recapUseCase.phoneNumber = phoneNumber.get()
     }
+
 }
 
 class RecapAddressViewModelFactory(
         private val totalCommandUseCase: TotalCommandUseCase,
-        private val checkoutViewModel: CheckoutViewModel,
-        private val userAddressesRepository: UserAddressesRepository) {
+        private val deliveryUseCase: ChooseDeliveryUseCase,
+        private val recapUseCase: RecapUseCase) {
     fun supply(): RecapAddressViewModel {
         return RecapAddressViewModel(totalCommandUseCase,
-                checkoutViewModel, userAddressesRepository)
+                                     deliveryUseCase, recapUseCase)
     }
 }

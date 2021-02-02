@@ -72,7 +72,6 @@ class ClosedRayonAlertDialogViewModel(
             }
 }
 
-
 class DeliveryAlertDialogItemViewModel(val item: ShoppingCart.Item, resources: Resources, override val layout: Int = R.layout.delivery_benefit_warning_dialog_product_item, override val variable: Int = BR.model) : AutobindedViewModel {
     val productTitle =
             if (!item.product.brand.isNullOrEmpty()) resources.getString(R.string.delivery_slot_picker_warning_product_title, item.product.brand!!, item.product.label).toHtmlSpanned()

@@ -227,6 +227,7 @@ class DeliveryMethodsMainViewModel(
     }
 }
 
+
 /**
  * This viewmodel provides data for the delivery methods pager. It can be deleted and refreshed
  * after a retryStepOne call.

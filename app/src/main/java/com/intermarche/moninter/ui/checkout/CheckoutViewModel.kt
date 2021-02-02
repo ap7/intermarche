@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Bundle
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
-import com.google.gson.Gson
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -36,7 +35,9 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery
-import com.intermarche.moninter.domain.checkout.*
+import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.OrderErrorMapper
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -44,12 +45,6 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
-import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
-import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
-import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException.Companion.MAX_VOLUME_TEXT_KEY
-import com.intermarche.moninter.domain.loyalty.OrderException
-import com.intermarche.moninter.domain.loyalty.UnavailableProductException
-import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
@@ -89,7 +84,6 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DateFormatter.formatSlotTag
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.android.getErrorTextValues
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import io.reactivex.Completable
 import io.reactivex.Maybe
@@ -123,7 +117,8 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                         val onlinePreferences: OnlinePreferences,
                         tagContext: TagContext,
                         val tagManager: TagManager,
-                        val adsFactory: AdsFactory) : BaseShoppingCartViewModel(shoppingCart, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext, deliveriesUseCase = getDeliveriesUseCase) {
+                        val adsFactory: AdsFactory,
+                        val orderErrorMapper: OrderErrorMapper) : BaseShoppingCartViewModel(shoppingCart, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext, deliveriesUseCase = getDeliveriesUseCase) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)
@@ -205,8 +200,8 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         return form.pickedPackages.get(cartSeller) ?: emptyList()
     }
 
-    fun isPackageAlreadyPicked(pack:Delivery.Package): Boolean {
-       return form.pickedPackages.values.flatten().any { it.id==pack.id && it.pickedShippingType==pack.pickedShippingType  }
+    fun isPackageAlreadyPicked(pack: Delivery.Package): Boolean {
+        return form.pickedPackages.values.flatten().any { it.id == pack.id && it.pickedShippingType == pack.pickedShippingType }
     }
 
 
@@ -310,43 +305,9 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                     onlinePreferences.removeConsentAnimation()
                 }
                 .onErrorResumeNext {
-                    Single.error(mapOrderError(it))
+                    Single.error(orderErrorMapper.getErrorFromException(it))
                 }
                 .toCompletable()
-    }
-
-    private fun mapOrderError(throwable: Throwable): Throwable {
-        return when (throwable) {
-            is ShoppingCartConflictFoundException -> {
-                return throwable.synchronizedItems.conflict?.maxVolumeExceeded?.let {
-                    MaxVolumeExceededException(throwable, it.toString())
-                } ?: UnavailableProductException(throwable)
-            }
-
-            is BadRequestException -> {
-                val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
-                return if (errorObject != null) {
-                    if (FeatureFlippingConfig.isUnavailableSlotsEnabled() && UnavailableTimeSlotException.isUnavailableTimeSlotException(errorObject.code)) {
-                        UnavailableTimeSlotException(errorObject.code, throwable)
-                    } else if (LoyaltyBalanceExceededException.isLoyaltyBalanceExceededException(errorObject.code)) {
-                        LoyaltyBalanceExceededException(throwable)
-                    } else if (FeatureFlippingConfig.is60lErrorManagementEnabled() && MaxVolumeExceededException.isMaxVolumeExceededException(errorObject.code)) {
-                        val errorTextValues = errorObject.message?.getErrorTextValues()
-                        errorTextValues?.get(MAX_VOLUME_TEXT_KEY)?.let {
-                            MaxVolumeExceededException(throwable = throwable, maxVolume = it)
-                        } ?: OrderException(throwable)
-                    } else {
-                        OrderException(throwable)
-                    }
-                } else {
-                    OrderException(throwable)
-
-                }
-            }
-            else -> {
-                OrderException(throwable)
-            }
-        }
     }
 
     private fun getShippingFees(): Double {
@@ -362,7 +323,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                     placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted, deliveryServiceProviderPicked?.first), FeatureFlippingConfig.isPaylineEnabled())
                 }
                 .onErrorResumeNext {
-                    Single.error(mapOrderError(it))
+                    Single.error(orderErrorMapper.getErrorFromException(it))
                 }
                 .doOnSuccess {
                     orderPaymentRedirection = it

@@ -16,6 +16,10 @@ interface CheckoutTunnelApi {
 
     @POST("tunnelachat/v1/tunnels/{customerId}/validate")
     fun validateOrder(@Path("customerId") customerId: String, @Body orderValidationRequestBody: OrderValidationRequestBody): Single<OrderValidationResponse>
+
+    @POST("tunnelachat/v1/tunnels/{customerId}/order")
+    fun placeOrder(@Path("customerId") customerId: String, @Body request: CheckoutRequestV2Json): Single<OrderResponseJson>
+
 }
 
 data class OrderValidationRequestBody(@SerializedName("token") val token: String)

@@ -78,12 +78,6 @@
                         android:orientation="vertical"
                         android:padding="@dimen/value_16dp">
 
-
-                        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/recap_delivery_address_title" />
-
                         <LinearLayout visible="@{model.shippingMode &amp;&amp; !model.addressError &amp;&amp; !model.addressEmpty}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -91,6 +85,10 @@
                             android:onClick="@{() -> model.onEditShippingAddress()}"
                             android:orientation="vertical">
 
+                            <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/recap_delivery_address_title" />
 
                             <ProgressBar style="?android:attr/progressBarStyleSmall"
                                 visible="@{model.isAddressLoading}"

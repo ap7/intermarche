@@ -1,12 +1,8 @@
 package com.intermarche.moninter.ui.recap
 
 import androidx.databinding.ObservableArrayList
-import androidx.lifecycle.MutableLiveData
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.packages.SellerRecapDeliveryItemViewHolder
 import com.intermarche.moninter.ui.checkout.packages.ShippingPackageItemViewModel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel

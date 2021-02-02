@@ -1,9 +1,13 @@
 package com.intermarche.moninter.di
 
+import com.google.gson.Gson
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.checkout.CheckoutInfosLocalRepository
+import com.intermarche.moninter.data.network.checkout.OrderErrorMapperImpl
+import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
+import com.intermarche.moninter.data.network.checkout.newcheckout.OrderRepositoryImpl
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -12,8 +16,20 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.checkout.*
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
+import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
+import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.OrderErrorMapper
+import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
+import com.intermarche.moninter.domain.checkout.PaymentUseCase
+import com.intermarche.moninter.domain.checkout.RecapUseCase
+import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -59,7 +75,8 @@ class CheckoutModule {
             userSession: UserSession,
             onlinePreferences: OnlinePreferences,
             adsFactory: AdsFactory,
-            tagManager: TagManager): CheckoutViewModel {
+            tagManager: TagManager,
+            orderErrorMapper: OrderErrorMapper): CheckoutViewModel {
         return CheckoutViewModel(checkoutInfosRepository = checkoutInfosRepository,
                                  checkoutMethods = deliveryMethods,
                                  packages = packages,
@@ -80,7 +97,8 @@ class CheckoutModule {
                                  onlinePreferences = onlinePreferences,
                                  tagContext = tagManager.tagContext,
                                  adsFactory = adsFactory,
-                                 tagManager = tagManager).apply {
+                                 tagManager = tagManager,
+                                 orderErrorMapper = orderErrorMapper).apply {
             saveStartTime()
         }
     }
@@ -139,11 +157,29 @@ class CheckoutModule {
     @CheckoutScope
     fun provideRecapAddressFactory(
             totalCommandUseCase: TotalCommandUseCase,
-            checkoutViewModel: CheckoutViewModel,
-            userAddressesRepository: UserAddressesRepository): RecapAddressViewModelFactory {
+            deliveryUseCase: ChooseDeliveryUseCase,
+            recapUseCase: RecapUseCase): RecapAddressViewModelFactory {
         return RecapAddressViewModelFactory(
                 totalCommandUseCase,
-                checkoutViewModel, userAddressesRepository)
+                deliveryUseCase, recapUseCase)
+    }
+
+
+    @Provides
+    @CheckoutScope
+    fun providePaymentUseCase(userStoresManager: UserStoresManager,
+                              checkoutInfosRepository: CheckoutInfosRepository,
+                              orderRepository: OrderRepository,
+                              shoppingCartRepository: ShoppingCartRepository,
+                              orderErrorMapper: OrderErrorMapper,
+                              onlinePreferences: OnlinePreferences): PaymentUseCase {
+        return PaymentUseCase(userStoresManager, checkoutInfosRepository, orderRepository, orderErrorMapper, shoppingCartRepository, onlinePreferences)
+    }
+
+    @Provides
+    @CheckoutScope
+    fun provideOrderRepository(checkoutTunnelApi: CheckoutTunnelApi, gson: Gson): OrderRepository {
+        return OrderRepositoryImpl(checkoutTunnelApi, gson)
     }
 
     @Provides
@@ -167,6 +203,12 @@ class CheckoutModule {
         return CheckoutInfosLocalRepository(GetDeliveriesUseCase.Deliveries(
                 itmDeliveryMethods =  deliveryMethods,
                 mkpDeliveryMethods = packages))
+    }
+
+    @Provides
+    @CheckoutScope
+    fun provideRecapUseCase(checkoutInfosRepository: CheckoutInfosRepository, userAddressesRepository: UserAddressesRepository, userProfile: UserProfile): RecapUseCase {
+        return RecapUseCase(checkoutInfosRepository, userAddressesRepository, userProfile)
     }
 
     @Provides
@@ -220,4 +262,7 @@ class CheckoutModule {
             checkoutInfosRepository = checkoutInfosRepository,
             shoppingCart = shoppingCart)
 
+    @Provides
+    @CheckoutScope
+    fun provideOrderErrorRepository(): OrderErrorMapper = OrderErrorMapperImpl()
 }

@@ -19,6 +19,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKO
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.TUNNEL_STEP_1
 import com.intermarche.moninter.databinding.DeliveryMethodsActivityBinding
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
@@ -27,6 +28,7 @@ import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewMode
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
+import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -159,13 +161,18 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     /* ***************** */
 
     private fun startNextActivity(type: DeliveryMethodsNextActivityType) {
-        val intent = when(type) {
+        val intent = when (type) {
             DeliveryMethodsNextActivityType.DELIVERY_SERVICE_PROVIDERS ->
                 DeliveryServicesProvidersActivity.createIntent(this)
-                DeliveryMethodsNextActivityType.MKP_PACKAGES_SELLER ->
-                    PackagesSellerActivity.createIntent(this)
-                DeliveryMethodsNextActivityType.CHECKOUT_RECAP_ACTIVITY ->
+            DeliveryMethodsNextActivityType.MKP_PACKAGES_SELLER ->
+                PackagesSellerActivity.createIntent(this)
+            DeliveryMethodsNextActivityType.CHECKOUT_RECAP_ACTIVITY ->
+                if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                    RecapDeliveryDetailsActivity.createIntent(this)
+                } else {
                     CheckoutRecapActivity.createIntent(this, mainViewModel.showMessageDelete)
+
+                }
         }
         goTo(intent, INSTRUCTIONS_REQUEST_CODE)
     }

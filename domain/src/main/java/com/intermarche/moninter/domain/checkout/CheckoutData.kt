@@ -5,6 +5,9 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 
 data class CheckoutData(
         var deliveries: GetDeliveriesUseCase.Deliveries,
@@ -16,6 +19,10 @@ data class CheckoutData(
         val pickedPackages: MutableMap<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>> = mutableMapOf(),
 
         var prepareConfirmationSms: Boolean = false,
+        var isDeliveryInstructionsOn: Boolean = false,
+        var deliveryInstructions: String? = null,
+        //phone optin
+        var isDeliveryConfirmationOn: Boolean = false,
         var phoneNumber: String? = null,
         var useVouchers: Boolean? = null,
         var usableVouchersAmount: Double = 0.0,
@@ -24,9 +31,7 @@ data class CheckoutData(
         var paymentCard: DeliveryMethod.PaymentOption.PaymentCard? = null,
         var usedDiscount: PaymentBenefit? = null,
         var animationIds: List<Int>? = null,
-        var pickedShippingAddress: UserAddress? = null,
-        var isDeliveryInstructionsOn: Boolean = false,
-        var deliveryInstructions: String? = null) {
+        var pickedShippingAddress: UserAddress? = null) {
 
     fun getMethod(am: Store.AccessMode? = this.chosenAccessMode): DeliveryMethod? {
         return deliveries.itmDeliveryMethods?.deliveryMethods?.get(am)

@@ -13,15 +13,12 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliveryBenefitWarningDialogBinding
-import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.utils.requiredArguments
-import com.intermarche.moninter.utils.getActivityViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class ClosedRayonDialogAlert: DialogFragment() {
+class ClosedRayonDialogAlert : DialogFragment() {
     companion object {
         fun newInstance() = ClosedRayonDialogAlert()
     }
@@ -34,6 +31,7 @@ class ClosedRayonDialogAlert: DialogFragment() {
     private val viewModel by viewModels<ClosedRayonAlertDialogViewModel> {
         DeliveryAlertDialogViewModelFactory(requireContext(), mainViewModel)
     }
+
 
     override fun onAttach(context: Context) {
         super.onAttach(context)

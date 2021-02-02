@@ -18,10 +18,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/intermarche_bold"
-            android:text="@{model.getTitle(context)}"
+            android:text="@string/recap_delivery_access_mode_shipping"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Livraison Intermarché" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView android:id="@+id/recap_access_mode_icon"
             drawableRes="@{model.deliveryIconResource}"
@@ -101,6 +100,13 @@
             android:textSize="@dimen/value_13sp"
             app:layout_constraintStart_toStartOf="@id/delivery_recap_date"
             app:layout_constraintTop_toBottomOf="@id/delivery_recap_message" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="@id/delivery_recap_date"
+            app:layout_constraintTop_toBottomOf="@id/partner_desc_button"
+            visible="@{!model.partnerVisible}"
+            android:text="@{model.getAccessMode(context)}"
+            tools:text="Livraison à domicile"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

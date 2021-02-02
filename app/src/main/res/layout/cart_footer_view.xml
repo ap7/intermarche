@@ -51,13 +51,16 @@
 
 		<TextView android:id="@+id/cart_footer_economies"
 			style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-			android:layout_width="wrap_content"
+			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:padding="@dimen/value_2dp"
 			android:textColor="@color/white"
+            android:gravity="center_vertical|end"
 			app:layout_constraintBottom_toBottomOf="@id/cart_footer_total_products"
 			app:layout_constraintStart_toEndOf="@id/cart_footer_total_products"
 			app:layout_constraintTop_toTopOf="@id/cart_footer_total_products"
+            android:layout_marginEnd="@dimen/value_8dp"
+            app:layout_constraintEnd_toStartOf="@id/cart_footer_validate"
 			visible="@{viewModel.savingsVisible}"
 			android:text="@{@string/op_cart_footer_total_economies(viewModel.savings)}"
 			tools:text="Économies : 913,45 €" />

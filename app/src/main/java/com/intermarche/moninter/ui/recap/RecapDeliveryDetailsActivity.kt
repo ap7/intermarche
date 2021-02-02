@@ -6,7 +6,6 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityRecapDeliveryDetailsBinding
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.utils.getViewModel
@@ -54,6 +53,9 @@ class RecapDeliveryDetailsActivity : CheckoutFlowActivity(R.layout.activity_reca
     private fun setupActions() {
         recapDeliveryViewModel.actionNext.observe(this, Observer {
             onNext()
+            if (!it) {
+                finish()
+            }
         })
     }
 

@@ -36,6 +36,8 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
@@ -195,12 +197,7 @@ class CheckoutModule {
     fun provideCheckoutInfosRepository(deliveries: Deliveries): CheckoutInfosRepository {
         return CheckoutInfosLocalRepository(deliveries)
     }
-
-    @Provides
-    @CheckoutScope
-    fun provideRecapUseCase(checkoutInfosRepository: CheckoutInfosRepository, userAddressesRepository: UserAddressesRepository, userProfile: UserProfile): RecapUseCase {
-        return RecapUseCase(checkoutInfosRepository, userAddressesRepository, userProfile)
-    }
+    
 
     @Provides
     @CheckoutScope
@@ -250,6 +247,12 @@ class CheckoutModule {
             checkoutInfosRepository = checkoutInfosRepository,
             shoppingCart = shoppingCart)
 
+    @Provides
+    @CheckoutScope
+    fun provideRecapUseCase(checkoutInfosRepository: CheckoutInfosRepository,
+                            userAddressesRepository: UserAddressesRepository,
+                            userLocalStoreRepository: UserLocalStoreRepository,
+                            userProfile: UserProfile): RecapUseCase = RecapUseCase(checkoutInfosRepository, userAddressesRepository, userLocalStoreRepository, userProfile)
     @Provides
     @CheckoutScope
     fun provideOrderErrorRepository(): OrderErrorMapper = OrderErrorMapperImpl()

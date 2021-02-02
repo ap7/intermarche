@@ -47,14 +47,44 @@
 
                 <LinearLayout android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/value_16dp"
+                    android:paddingEnd="@dimen/value_16dp"
+                    android:paddingTop="@dimen/value_16dp">
+
+                    <LinearLayout android:id="@+id/recap_pdvAddressContainer"
+                        visible="@{model.selectionHasDriveMode()}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingBottom="@dimen/value_12dp">
+
+                        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/recap_pdv_address" />
+
+                        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/value_4dp"
+                            android:text="@{model.storeAddressTitle}"
+                            tools:text="INTERMARCHE Senlis" />
+
+                        <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@{model.storeAddressLabel}"
+                            tools:text="Geoffroy Pierre\n10 rue du cheval blanc\n75013 Paris" />
+
+                    </LinearLayout>
 
                     <LinearLayout android:id="@+id/recap_billing_address_container"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:onClick="@{() -> model.onEditBillingAddress()}"
                         android:orientation="vertical"
-                        android:padding="@dimen/value_16dp">
+                        android:paddingBottom="@dimen/value_12dp">
 
                         <TextView style="@style/AppTheme.TextAppearance.Title.H4"
                             android:layout_width="match_parent"
@@ -64,10 +94,9 @@
                         <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/value_8dp"
+                            android:layout_marginTop="@dimen/value_4dp"
                             android:drawableEnd="@drawable/ic_modify"
-                            android:minLines="3"
-                            android:text="@{model.billingAddressTitle + `\n` + model.billingAddressName +`\n` + model.billingAddressZipCode + ` ` + model.billingAddressCity}"
+                            android:text="@{model.billingAddressLabel}"
                             tools:text="Geoffroy Pierre\n10 rue du cheval blanc\n75013 Paris" />
 
                     </LinearLayout>
@@ -75,15 +104,15 @@
                     <LinearLayout android:id="@+id/recap_delivery_address_container"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/value_16dp">
+                        android:orientation="vertical">
 
-                        <LinearLayout visible="@{model.shippingMode &amp;&amp; !model.addressError &amp;&amp; !model.addressEmpty}"
+                        <LinearLayout visible="@{model.selectionHasShippingMode &amp;&amp; !model.addressError &amp;&amp; !model.addressEmpty}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:clickable="@{!model.isAddressLoading()}"
                             android:onClick="@{() -> model.onEditShippingAddress()}"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:paddingBottom="@dimen/value_12dp">
 
                             <TextView style="@style/AppTheme.TextAppearance.Title.H4"
                                 android:layout_width="match_parent"
@@ -101,15 +130,14 @@
                                 whenNotVisible="invisible"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/value_8dp"
+                                android:layout_marginTop="@dimen/value_4dp"
                                 android:drawableEnd="@drawable/ic_modify"
-                                android:minLines="3"
                                 android:text="@{model.deliveryAddress.label  + `\n` + model.deliveryAddress.addressInfo.mainAddress + `\n` + model.deliveryAddress.addressInfo.zipCode + ` ` + model.deliveryAddress.addressInfo.cityName }"
                                 tools:text="Geoffroy Pierre\n10 rue du cheval blanc\n75013 Paris" />
 
                         </LinearLayout>
 
-                        <LinearLayout visible="@{model.shippingMode &amp;&amp; model.addressEmpty}"
+                        <LinearLayout visible="@{model.selectionHasShippingMode &amp;&amp; model.addressEmpty}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/value_16dp"
@@ -132,7 +160,7 @@
 
                         </LinearLayout>
 
-                        <LinearLayout visible="@{model.shippingMode &amp;&amp; model.addressError}"
+                        <LinearLayout visible="@{model.selectionHasShippingMode &amp;&amp; model.addressError}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/value_16dp"
@@ -191,10 +219,9 @@
                     android:layout_marginBottom="@dimen/value_8dp"
                     android:text="@string/resource_tracking_phone_message" />
 
-                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout fieldValidator="@{model.phoneField}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    fieldValidator="@{model.phoneField}"
                     android:hint="@string/checkout_recap_tel_hint"
                     android:padding="@dimen/value_16dp"
                     app:hasStarSuffix="false"
@@ -236,9 +263,9 @@
 
 
                 <Switch style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                    visible="@{model.selectionHasShippingMode}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    visible="@{model.shippingMode}"
                     android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_8dp"
                     android:layout_marginEnd="@dimen/value_16dp"
@@ -247,7 +274,7 @@
                     android:text="@string/recap_leave_comment_title" />
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout android:id="@+id/delivery_address_message_input_layout"
-                    visible="@{model.shippingMode &amp;&amp; model.isDeliveryInstructionsOn}"
+                    visible="@{model.selectionHasShippingMode &amp;&amp; model.isDeliveryInstructionsOn}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/value_16dp"

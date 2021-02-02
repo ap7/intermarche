@@ -4,16 +4,18 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
 
 class RecapUseCase(private val checkoutInfosRepository: CheckoutInfosRepository,
                    val userAddressesRepository: UserAddressesRepository,
+                   private val userLocalStoreRepository: UserLocalStoreRepository,
                    private val userProfile: UserProfile) {
 
 
     var pickedShippingAddress: UserAddress? = null
-    val pickedBillingAddress: BillingAddress? = userProfile.getAccount()?.address
 
     var deliveryInstructions: String?
         get() = checkoutInfosRepository.checkoutData.deliveryInstructions
@@ -63,6 +65,10 @@ class RecapUseCase(private val checkoutInfosRepository: CheckoutInfosRepository,
 
     fun getBillingAddress(): BillingAddress? {
         return userAddressesRepository.getBillingAddress()
+    }
+
+    fun getStore(): Store? {
+        return userLocalStoreRepository.getLocalStore()
     }
 
     class EmptyAddressesException : Exception()

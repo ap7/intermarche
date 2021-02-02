@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
-import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase.EmptyAddressesException
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
@@ -31,10 +30,11 @@ class RecapAddressViewModel(
 
 
     //Billing address data
-    val billingAddressTitle = ObservableString("")
-    val billingAddressName = ObservableString("")
-    val billingAddressCity = ObservableString("")
-    val billingAddressZipCode = ObservableString("")
+    val billingAddressLabel = ObservableString("")
+
+    //store address data
+    val storeAddressTitle = ObservableString("")
+    val storeAddressLabel = ObservableString("")
 
 
     //Shipping address data
@@ -53,8 +53,12 @@ class RecapAddressViewModel(
     fun initAddresses() {
         resetFlags()
         initBillingData()
-        if (isShippingMode()) {
+        if (selectionHasShippingMode()) {
             initShippingData()
+        }
+
+        if (selectionHasDriveMode()) {
+            initPdvAddress()
         }
     }
 
@@ -78,7 +82,7 @@ class RecapAddressViewModel(
     private fun resetFlags() {
         addressError.set(false)
         addressEmpty.set(false)
-        isValid.value = !isShippingMode()
+        isValid.value = !selectionHasShippingMode()
         isLoading.value = false
         isAddressLoading.set(false)
     }
@@ -115,7 +119,7 @@ class RecapAddressViewModel(
         isAddressLoading.set(false)
     }
 
-    fun isShippingMode(): Boolean {
+    fun selectionHasShippingMode(): Boolean {
         //panier itm en mode livraison ou au moins un des packages mkp en mode livraison.
         return deliveryUseCase.getSelectedMethod()?.accessMode == SHIPPING ||
                 deliveryUseCase.getPickedPackages().values.any { packages ->
@@ -123,12 +127,31 @@ class RecapAddressViewModel(
                 }
     }
 
+    fun selectionHasDriveMode(): Boolean {
+        return deliveryUseCase.getSelectedMethod()?.accessMode?.let { it != SHIPPING } ?: false ||
+                deliveryUseCase.getPickedPackages().values.any { packages ->
+                    packages.any { it.pickedShippingType?.let { it.type == RETPDV } ?: false }
+                }
+    }
+
     private fun initBillingData() {
-        val billingAddress = recapUseCase.pickedBillingAddress
-        billingAddressTitle.set(billingAddress?.building ?: "")
-        billingAddressCity.set(billingAddress?.city ?: "")
-        billingAddressName.set(billingAddress?.address ?: "")
-        billingAddressZipCode.set(billingAddress?.zipCode ?: "")
+        recapUseCase.getBillingAddress()?.let { billingAddress ->
+            billingAddressLabel.set(
+                    billingAddress.address + "\n" +
+                            billingAddress.zipCode + " " +
+                            billingAddress.city
+            )
+        }
+    }
+
+    private fun initPdvAddress() {
+        recapUseCase.getStore()?.let { store ->
+            storeAddressTitle.set(store.modelLabel + " " + store.address.townLabel)
+            storeAddressLabel.set(
+                    (store.address.address?.let { it + "\n" } ?: "") +
+                            (store.address.additionalAddress?.let { it + "\n" } ?: "") +
+                            (store.address.postCode ?: "") + " " + (store.address.townLabel ?: ""))
+        }
     }
 
     fun onEditShippingAddress() {

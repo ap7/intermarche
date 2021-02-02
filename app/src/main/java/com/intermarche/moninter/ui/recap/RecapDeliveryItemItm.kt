@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
+import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
@@ -16,18 +17,16 @@ import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionD
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
-import java.util.Currency
-import java.util.Locale
 
 class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
                            val accessMode: AccessMode?,
                            val pickedPartner: ServiceProviderMetaData?,
                            val shippingExtraCostViewModel: ShippingExtraCostViewModel?
-                           ) : AutobindedViewModel {
+) : AutobindedViewModel {
     override val layout: Int = R.layout.recap_delivery_item
     override val variable: Int = BR.model
 
-    fun getTitle(context: Context): String {
+    fun getAccessMode(context: Context): String {
         return accessMode?.toLabel(AndroidResources(context)) ?: ""
     }
 
@@ -85,11 +84,4 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
     }
 
 
-}
-
-fun AccessMode.toLabel(androidResources: AndroidResources): String = when (this) {
-    AccessMode.DRIVE -> androidResources.getString(R.string.recap_delivery_access_mode_drive)
-    AccessMode.DRIVE24 -> androidResources.getString(R.string.recap_delivery_access_mode_drive24)
-    AccessMode.PICKUP -> androidResources.getString(R.string.recap_delivery_access_mode_pickup)
-    AccessMode.SHIPPING -> androidResources.getString(R.string.recap_delivery_access_mode_shipping)
 }

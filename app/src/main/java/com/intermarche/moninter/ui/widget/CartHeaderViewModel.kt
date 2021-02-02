@@ -1,10 +1,11 @@
 package com.intermarche.moninter.ui.widget
 
 import android.view.View
+import android.widget.PopupMenu
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.id
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.*
@@ -29,7 +30,26 @@ data class CartHeaderViewModel(
 
     val deleteCartVisible get() = clearCart != null
     fun onClickDeleteCart(view: View?) {
-        clearCart?.invoke(sellerId)
+
+        val headerMenu = createMenu(view)
+
+        headerMenu.show()
+
+    }
+
+    private fun createMenu(view: View?): PopupMenu {
+        return PopupMenu(view?.context, view).apply {
+            setOnMenuItemClickListener { menuItem ->
+                when (menuItem?.itemId) {
+                    id.empty_shop_cart -> {
+                        clearCart?.invoke(sellerId)
+                        true
+                    }
+                    else -> false
+                }
+            }
+            inflate(R.menu.cart_header_more_menu)
+        }
     }
 }
 

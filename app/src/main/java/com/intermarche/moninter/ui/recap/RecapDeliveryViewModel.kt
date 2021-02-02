@@ -20,15 +20,23 @@ class RecapDeliveryViewModel(
     }
 
     private fun initPackages() {
-        chooseDeliveryUseCase.getSelectedMethod()?.let {
-            deliveryRecap.add(RecapDeliveryItemItm(
-                    chooseDeliveryUseCase.getSelectedSlot(),
-                    it.accessMode,
-                    chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
-                    ShippingExtraCostViewModel(it)))
+
+        val itmMethod = chooseDeliveryUseCase.getSelectedMethod()
+
+        val mkpPackages = chooseDeliveryUseCase.getPickedPackages()
+
+        if (itmMethod == null || mkpPackages.isEmpty()){
+            actionNext.value = false
+            return
         }
 
-        chooseDeliveryUseCase.getPickedPackages().forEach {
+        deliveryRecap.add(RecapDeliveryItemItm(
+                chooseDeliveryUseCase.getSelectedSlot(),
+                itmMethod.accessMode,
+                chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
+                ShippingExtraCostViewModel(itmMethod)))
+
+        mkpPackages.forEach {
             deliveryRecap.add(SellerRecapDeliveryItemViewHolder(it.key.name ?: ""))
             it.value.forEachIndexed { index, packages ->
                 deliveryRecap.add(ShippingPackageItemViewModel(packId = index + 1, timeToShip = packages.leadTimeToShip, shippingType = packages.pickedShippingType!!))

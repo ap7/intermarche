@@ -1970,11 +1970,6 @@
     <string name="recap_no_address_error">Aucune adresse n\'a été renseigné, veuillez renseigner votre adresse de livraison et de facturation avant de poursuivre.</string>
     <string name="recap_no_address_error_button_text">Selectionner votre adresse de livraison</string>
     <string name="recap_delivery_partner_description">s\'occupera de votre livraison.</string>
-
-
-    <string name="recap_delivery_access_mode_drive">@string/store_access_mode_drive</string>
-    <string name="recap_delivery_access_mode_drive24">Drive 24/24</string>
-    <string name="recap_delivery_access_mode_pickup">@string/store_access_mode_pickup</string>
     <string name="recap_delivery_access_mode_shipping">Livraison Intermarché</string>
     <string name="recap_pdv_address">POINT DE RETRAIT</string>
     <string name="free_fee">Gratuit</string>

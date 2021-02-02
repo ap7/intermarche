@@ -1,91 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:tools="http://schemas.android.com/tools">
-	<data>
-		<variable
-			name="viewModel"
-			type="com.intermarche.moninter.ui.widget.CartHeaderViewModel" />
-	</data>
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-	<LinearLayout
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
+    <data>
+
+        <variable name="viewModel" type="com.intermarche.moninter.ui.widget.CartHeaderViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:background="@color/off_white"
-		android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_8dp">
 
-		<ImageView android:id="@+id/cart_header_option_menu"
-			android:layout_width="@dimen/value_32dp"
-			android:layout_height="@dimen/value_32dp"
-			android:layout_gravity="end"
-			android:layout_marginTop="@dimen/value_4dp"
-			android:layout_marginEnd="@dimen/value_12dp"
-			android:padding="@dimen/value_8dp"
-			android:background="@drawable/circle_gray"
-			android:alpha="0.8"
-			android:src="@drawable/ic_trash_query"
-			visible="@{viewModel.deleteCartVisible}"
+        <ImageView android:id="@+id/cart_header_option_menu"
+            visible="@{viewModel.deleteCartVisible}"
+            whenNotVisible='@{"invisible"}'
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:alpha="0.8"
             android:onClick="@{viewModel::onClickDeleteCart}"
-			/>
+            android:paddingStart="@dimen/value_12dp"
+            android:paddingTop="@dimen/value_4dp"
+            android:paddingEnd="@dimen/value_12dp"
+            android:paddingBottom="@dimen/value_4dp"
+            android:src="@drawable/more_menu_horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-		<RelativeLayout android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-            layoutMarginTopDp="@{viewModel.deleteCartVisible? 0:8}"
-			android:layout_marginEnd="@dimen/value_12dp">
+        <ImageView android:id="@+id/cart_header_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/semi_circle_red"
+            app:layout_constraintBottom_toBottomOf="@id/cart_header_title"
+            app:layout_constraintStart_toStartOf="parent" />
 
-			<ImageView android:id="@+id/cart_header_indicator"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:src="@drawable/semi_circle_red" />
+        <TextView android:id="@+id/cart_header_title"
+            style="@style/AppTheme.TextAppearance.Title.H3"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/value_12dp"
+            android:layout_toEndOf="@id/cart_header_indicator"
+            android:gravity="center_vertical"
+            android:text="@{@string/op_cart_header_title(viewModel.sellerName)}"
+            app:layout_constraintBottom_toBottomOf="@id/cart_header_cart_number"
+            app:layout_constraintStart_toEndOf="@id/cart_header_indicator"
+            app:layout_constraintTop_toTopOf="@id/cart_header_indicator"
+            tools:text="Mon panier Intermarche" />
+        <!--			android:text="@{@string/op_cart_header_title_prefix(viewModel.sellerName)}"-->
 
-			<TextView android:id="@+id/cart_header_title"
-				style="@style/AppTheme.TextAppearance.Title.H3"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_centerVertical="true"
-				android:layout_marginStart="@dimen/value_12dp"
-				android:layout_toEndOf="@id/cart_header_indicator"
-				android:text="@{@string/op_cart_header_title(viewModel.sellerName)}"
-				tools:text="Mon panier Intermarche" />
-<!--			android:text="@{@string/op_cart_header_title_prefix(viewModel.sellerName)}"-->
-			<TextView android:id="@+id/cart_header_cart_number"
-				style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_alignParentEnd="true"
-				android:layout_centerVertical="true"
-				android:layout_toEndOf="@id/cart_header_title"
-				visible="@{viewModel.cartNumberVisible}"
-				android:textStyle="bold"
-				android:gravity="end"
-				android:text="@{@string/op_cart_header_cart_number(viewModel.cartNumber, viewModel.cartsCount)}"
-				tools:text="1/3" />
-		</RelativeLayout>
 
-		<RelativeLayout android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginEnd="@dimen/value_12dp"
-			android:layout_marginBottom="@dimen/value_12dp">
+        <TextView android:id="@+id/cart_header_price"
+            style="@style/AppTheme.TextAppearance.Title.H3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:text="@{viewModel.priceFormatted}"
+            app:layout_constraintStart_toStartOf="@id/cart_header_title"
+            app:layout_constraintTop_toBottomOf="@id/cart_header_title"
+            tools:text="56,45 €" />
 
-			<TextView android:id="@+id/cart_header_price"
-				style="@style/AppTheme.TextAppearance.Title.H3"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_centerVertical="true"
-				android:layout_marginStart="27dp"
-				android:text="@{viewModel.priceFormatted}"
-				tools:text="56,45 €" />
+        <TextView android:id="@+id/cart_header_cart_number"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            visible="@{viewModel.cartNumberVisible}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:gravity="end"
+            android:paddingStart="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_4dp"
+            android:paddingEnd="@dimen/value_16dp"
+            android:paddingBottom="@dimen/value_4dp"
+            android:text="@{@string/op_cart_header_cart_number(viewModel.cartNumber, viewModel.cartsCount)}"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cart_header_option_menu"
+            tools:text="1/3" />
 
-			<TextView android:id="@+id/cart_header_size"
-				style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
-				android:layout_alignParentEnd="true"
-				android:layout_centerVertical="true"
-				android:gravity="end"
-				isPlural="@{true}"
-				textArgs="@{viewModel.productCountArgs}"
-				textRes="@{viewModel.productCountTextRes}"
-				tools:text="8 produits" />
-		</RelativeLayout>
-	</LinearLayout>
+        <TextView android:id="@+id/cart_header_size"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            isPlural="@{true}"
+            textArgs="@{viewModel.productCountArgs}"
+            textRes="@{viewModel.productCountTextRes}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:paddingStart="@dimen/value_16dp"
+            android:paddingEnd="@dimen/value_16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cart_header_cart_number"
+            tools:text="8 produits" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

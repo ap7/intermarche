@@ -25,16 +25,18 @@ class RecapDeliveryViewModel(
 
         val mkpPackages = chooseDeliveryUseCase.getPickedPackages()
 
-        if (itmMethod == null || mkpPackages.isEmpty()){
+        if (itmMethod == null && mkpPackages.size == 1 || itmMethod != null && mkpPackages.isEmpty()){
             actionNext.value = false
             return
         }
 
-        deliveryRecap.add(RecapDeliveryItemItm(
-                chooseDeliveryUseCase.getSelectedSlot(),
-                itmMethod.accessMode,
-                chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
-                ShippingExtraCostViewModel(itmMethod)))
+        if (itmMethod != null) {
+            deliveryRecap.add(RecapDeliveryItemItm(
+                    chooseDeliveryUseCase.getSelectedSlot(),
+                    itmMethod.accessMode,
+                    chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
+                    ShippingExtraCostViewModel(itmMethod)))
+        }
 
         mkpPackages.forEach {
             deliveryRecap.add(SellerRecapDeliveryItemViewHolder(it.key.name ?: ""))

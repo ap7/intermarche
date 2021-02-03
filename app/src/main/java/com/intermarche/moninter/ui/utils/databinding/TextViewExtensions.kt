@@ -14,6 +14,7 @@ import android.text.style.ImageSpan
 import android.text.style.URLSpan
 import android.view.MotionEvent
 import android.widget.TextView
+import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.Guideline
@@ -93,10 +94,10 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
     }
 }
 
-@BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", requireAll = false)
-fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?) {
-    view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom
-            ?: 0)
+@BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", "drawableTint", requireAll = false)
+fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?, @ColorInt color: Int?) {
+    val drawables = listOf(start, top, end, bottom).map { if (it != null) { view.context.getDrawable(it) } else it }
+    drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color)
 }
 
 @BindingAdapter("drawableResourceStart", "drawableTint")
@@ -110,8 +111,11 @@ fun startDrawableResWithColorTint(view: TextView, @DrawableRes start: Int?, @Col
     }
 }
 
-@BindingAdapter("drawableStart", "drawableTop", "drawableEnd", "drawableBottom", requireAll = false)
-fun drawable(view: TextView, start: Drawable?, @DrawableRes top: Drawable?, @DrawableRes end: Drawable?, @DrawableRes bottom: Drawable?) {
+@BindingAdapter("drawableStart", "drawableTop", "drawableEnd", "drawableBottom", "drawableTint", requireAll = false)
+fun drawable(view: TextView, start: Drawable?, top: Drawable?, end: Drawable?, bottom: Drawable?, @ColorInt color: Int?) {
+    if (color != null) {
+        listOf(start, top, end, bottom).forEach { if (it != null) DrawableCompat.setTint(it, color) }
+    }
     view.setCompoundDrawablesRelativeWithIntrinsicBounds(start, top, end, bottom)
 }
 

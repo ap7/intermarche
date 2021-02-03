@@ -31,6 +31,8 @@ data class CheckoutData(
         var paymentCard: DeliveryMethod.PaymentOption.PaymentCard? = null,
         var usedDiscount: PaymentBenefit? = null,
         var animationIds: List<Int>? = null,
+
+        //TODO: looks unused ?
         var pickedShippingAddress: UserAddress? = null) {
 
     fun getMethod(am: Store.AccessMode? = this.chosenAccessMode): DeliveryMethod? {

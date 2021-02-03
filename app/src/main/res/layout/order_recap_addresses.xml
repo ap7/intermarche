@@ -12,6 +12,28 @@
         android:layout_height="wrap_content"
         android:padding="@dimen/value_16dp">
 
+		<TextView style="@style/AppTheme.TextAppearance.Title.H4"
+			android:id="@+id/pickUp_address_title"
+			android:layout_height="wrap_content"
+			android:layout_width="match_parent"
+			visible="@{model.pickUpAddress != null}"
+			android:text="@string/recap_pickup_address_title"
+			android:layout_marginTop="@dimen/value_16dp"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@+id/shipping_address_value" />
+
+		<TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+			android:id="@+id/pickUp_address_value"
+			visible="@{model.pickUpAddress != null}"
+			android:layout_height="wrap_content"
+			android:layout_width="match_parent"
+			app:layout_constraintTop_toBottomOf="@+id/pickUp_address_title"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			android:text="@{model.formattedPickUpAddress}"
+			tools:text="INTERMARCHE SUPER Balma\n31 avenue des Arènes\n31130 Balma" />
+
         <TextView style="@style/AppTheme.TextAppearance.Title.H4"
             android:id="@+id/shipping_address_title"
             android:layout_height="wrap_content"
@@ -32,28 +54,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:text="@{model.formattedShippingAddress}"
             tools:text="10 rue du cheval blanc\n75013 Paris" />
-
-        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
-            android:id="@+id/pickUp_address_title"
-            android:layout_height="wrap_content"
-            android:layout_width="match_parent"
-            visible="@{model.pickUpAddress != null}"
-            android:text="@string/recap_pickup_address_title"
-            android:layout_marginTop="@dimen/value_16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/shipping_address_value" />
-
-        <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-            android:id="@+id/pickUp_address_value"
-            visible="@{model.pickUpAddress != null}"
-            android:layout_height="wrap_content"
-            android:layout_width="match_parent"
-            app:layout_constraintTop_toBottomOf="@+id/pickUp_address_title"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:text="@{model.formattedPickUpAddress}"
-            tools:text="INTERMARCHE SUPER Balma\n31 avenue des Arènes\n31130 Balma" />
 
         <TextView style="@style/AppTheme.TextAppearance.Title.H4"
             android:id="@+id/billing_address_title"

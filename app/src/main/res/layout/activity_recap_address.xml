@@ -21,11 +21,16 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+		<!-- use descendantFocusability="beforeDescendants" and focusableInTouchMode="true"
+		     to avoid focus scroll and open keyboard on phone field on enter screen -->
         <ScrollView android:layout_width="match_parent"
             android:layout_height="0dp"
             app:layout_constraintBottom_toTopOf="@id/recap_address_footer"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toolbar">
+            app:layout_constraintTop_toBottomOf="@id/toolbar"
+			android:descendantFocusability="beforeDescendants"
+			android:focusableInTouchMode="true"
+			>
 
 
             <LinearLayout android:id="@+id/recap_address_content"
@@ -75,28 +80,6 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@{model.storeAddressLabel}"
-                            tools:text="Geoffroy Pierre\n10 rue du cheval blanc\n75013 Paris" />
-
-                    </LinearLayout>
-
-                    <LinearLayout android:id="@+id/recap_billing_address_container"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:onClick="@{() -> model.onEditBillingAddress()}"
-                        android:orientation="vertical"
-                        android:paddingBottom="@dimen/value_12dp">
-
-                        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/recap_billing_address_title" />
-
-                        <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/value_4dp"
-                            android:drawableEnd="@drawable/ic_modify"
-                            android:text="@{model.billingAddressLabel}"
                             tools:text="Geoffroy Pierre\n10 rue du cheval blanc\n75013 Paris" />
 
                     </LinearLayout>
@@ -183,9 +166,29 @@
                                 android:text="@string/retry" />
 
                         </LinearLayout>
-
                     </LinearLayout>
 
+					<LinearLayout android:id="@+id/recap_billing_address_container"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:onClick="@{() -> model.onEditBillingAddress()}"
+						android:orientation="vertical"
+						android:paddingBottom="@dimen/value_12dp">
+
+						<TextView style="@style/AppTheme.TextAppearance.Title.H4"
+							android:layout_width="match_parent"
+							android:layout_height="wrap_content"
+							android:text="@string/recap_billing_address_title" />
+
+						<TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+							android:layout_width="match_parent"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="@dimen/value_4dp"
+							android:drawableEnd="@drawable/ic_modify"
+							android:text="@{model.billingAddressLabel}"
+							tools:text="Geoffroy Pierre\n10 rue du cheval blanc\n75013 Paris" />
+
+					</LinearLayout>
                 </LinearLayout>
 
 

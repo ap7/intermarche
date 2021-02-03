@@ -1972,7 +1972,7 @@
     <string name="recap_delivery_partner_description">s\'occupera de votre livraison.</string>
     <string name="recap_delivery_access_mode_shipping">Livraison Intermarché</string>
     <string name="recap_pdv_address">POINT DE RETRAIT</string>
-    <string name="free_fee">Gratuit</string>
+    <string name="free_fee">GRATUIT</string>
 
     <!-- MKP packges-->
     <string name="seller_package_header">Colis %s</string>

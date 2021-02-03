@@ -155,12 +155,10 @@ class CheckoutModule {
     @CheckoutScope
     fun provideRecapAddressFactory(
             totalCommandUseCase: TotalCommandUseCase,
-            deliveryUseCase: ChooseDeliveryUseCase,
-            recapUseCase: RecapUseCase): RecapAddressViewModelFactory {
-        return RecapAddressViewModelFactory(
-                totalCommandUseCase,
-                deliveryUseCase, recapUseCase)
-    }
+            checkoutAddressesUseCase: CheckoutAddressesUseCase,
+            recapUseCase: RecapUseCase) = RecapAddressViewModelFactory(
+                totalCommandUseCase, checkoutAddressesUseCase, recapUseCase)
+
 
 
     @Provides
@@ -197,13 +195,16 @@ class CheckoutModule {
     fun provideCheckoutInfosRepository(deliveries: Deliveries): CheckoutInfosRepository {
         return CheckoutInfosLocalRepository(deliveries)
     }
-    
+
 
     @Provides
     @CheckoutScope
     fun provideCheckoutAddressesUseCase(
             checkoutInfosRepository: CheckoutInfosRepository,
-            userAddressesRepository: UserAddressesRepository) = CheckoutAddressesUseCase(checkoutInfosRepository, userAddressesRepository)
+            userAddressesRepository: UserAddressesRepository,
+            userLocalStoreRepository: UserLocalStoreRepository
+    ) = CheckoutAddressesUseCase(
+            checkoutInfosRepository, userAddressesRepository, userLocalStoreRepository)
 
 
     @Provides
@@ -249,10 +250,10 @@ class CheckoutModule {
 
     @Provides
     @CheckoutScope
-    fun provideRecapUseCase(checkoutInfosRepository: CheckoutInfosRepository,
-                            userAddressesRepository: UserAddressesRepository,
-                            userLocalStoreRepository: UserLocalStoreRepository,
-                            userProfile: UserProfile): RecapUseCase = RecapUseCase(checkoutInfosRepository, userAddressesRepository, userLocalStoreRepository, userProfile)
+    fun provideRecapUseCase(
+            checkoutInfosRepository: CheckoutInfosRepository,
+            userProfile: UserProfile) = RecapUseCase(checkoutInfosRepository, userProfile)
+
     @Provides
     @CheckoutScope
     fun provideOrderErrorRepository(): OrderErrorMapper = OrderErrorMapperImpl()

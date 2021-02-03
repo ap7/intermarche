@@ -1,32 +1,59 @@
 package com.intermarche.moninter.domain.checkout
 
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.cart.ShippingTypeEnum
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
 
 class CheckoutAddressesUseCase(
-    private val checkoutInfosRepository: CheckoutInfosRepository,
-    val userAddressesRepository: UserAddressesRepository) {
+        private val checkoutInfosRepository: CheckoutInfosRepository,
+        private val userAddressesRepository: UserAddressesRepository,
+        private val userLocalStoreRepository: UserLocalStoreRepository
+) {
 
+    private val data get() = checkoutInfosRepository.checkoutData
+
+    // Local var to minimize loading duration.
     var pickedShippingAddress: UserAddress? = null
+
+    fun isShippingMode(): Boolean {
+        //panier itm en mode livraison ou au moins un des packages mkp en mode livraison.
+        return data.chosenAccessMode == Store.AccessMode.SHIPPING
+        || data.pickedPackages.values.any { packages ->
+            packages.any { it.pickedShippingType?.let { it.type != ShippingTypeEnum.RETPDV } ?: false }
+        }
+    }
+
+    fun isDriveMode(): Boolean {
+        return data.chosenAccessMode != null && data.chosenAccessMode != Store.AccessMode.SHIPPING
+            ||data.pickedPackages.values.any { packages ->
+                packages.any { it.pickedShippingType?.type == ShippingTypeEnum.RETPDV }
+            }
+    }
+
+
+    fun getStore(): Store? {
+        return userLocalStoreRepository.getLocalStore()
+    }
 
     fun loadShippingAddress(): Single<UserAddress?> {
         return if (pickedShippingAddress != null) {
             Single.just(pickedShippingAddress)
         } else {
             userAddressesRepository.getShippableAddressesForCurrentStore()
-                    .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
-                    .flatMap {
-                        if (it.isNotEmpty()) {
-                            pickedShippingAddress = it[0].userAddress
-                            Single.just(pickedShippingAddress)
-                        } else {
-                            Single.error(EmptyAddressesException())
-                        }
+                .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+                .map {
+                    if (it.isEmpty()) {
+                        throw EmptyAddressesException()
+                    } else {
+                        pickedShippingAddress = it[0].userAddress
+                        pickedShippingAddress!!
                     }
+                }
         }
     }
 
@@ -35,20 +62,22 @@ class CheckoutAddressesUseCase(
     }
 
     /**
-     * Return the tripple billingAddress, shippingAddress, pickupAddress.
+     * Return the triple billingAddress, shippingAddress, pickupAddress.
      * shippingAddress or pickupAddress can be null if they should not be displayed.
      */
-    fun getCheckoutAddresses(): Single<Triple<BillingAddress, UserAddress?, UserAddress?>> {
-        // TODO: when is some address shown or not ?
+    fun getCheckoutAddresses(): Single<Triple<BillingAddress, UserAddress?, Store?>> {
         val billingAddress = getBillingAddress()
         if (billingAddress == null) {
             return Single.error(EmptyAddressesException())
         }
 
-        return loadShippingAddress()
-                .map { Triple(billingAddress, it as UserAddress?, null as UserAddress?)}
-                // TODO: temporary hack.
-                .onErrorReturn { Triple(billingAddress, null, null) }
+        val storeAddress = if (isDriveMode()) getStore() else null
+
+        return if (isShippingMode()) {
+            loadShippingAddress().map { Triple(billingAddress, it, storeAddress)}
+        } else {
+            Single.just(Triple(billingAddress, null as UserAddress?, storeAddress))
+        }
     }
 
     class EmptyAddressesException : Exception()

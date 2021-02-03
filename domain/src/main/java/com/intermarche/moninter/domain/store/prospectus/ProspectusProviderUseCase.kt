@@ -48,5 +48,4 @@ class ProspectusProviderUseCase(private val prospectusRepository: ProspectusRepo
             false
         }
     }
-
 }

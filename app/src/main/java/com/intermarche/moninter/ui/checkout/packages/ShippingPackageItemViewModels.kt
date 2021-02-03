@@ -20,7 +20,7 @@ open class ShippingPackageItemViewModel (val packId: Int, val timeToShip: Int?, 
     val iconResource : Int = shippingType.toImageResource()
 
 }
-class ShippingPackageChoosePackageItemViewModel(packId: Int, timeToShip: Int?, shippingType: ShippingType, override val layout: Int = R.layout.seller_package_delivery_item, private val onPackageChosen: ((Int, ShippingType) -> Unit)?, fullDate:Boolean=false) : ShippingPackageItemViewModel(packId=packId, shippingType = shippingType, timeToShip = timeToShip, layout =R.layout.seller_package_delivery_item, fullDate = fullDate ) {
+class ShippingPackageChoosePackageItemViewModel(packId: Int, timeToShip: Int?, shippingType: ShippingType, override val layout: Int = R.layout.seller_package_delivery_item, private val onPackageChosen: ((Int, ShippingType) -> Unit)?, fullDate:Boolean=false) : ShippingPackageItemViewModel(packId=packId, shippingType = shippingType, timeToShip = timeToShip, layout = R.layout.seller_package_delivery_item, fullDate = fullDate ) {
     val checked: ObservableBoolean = ObservableBoolean(false)
     fun onClick() {
         if (!checked.get()) {

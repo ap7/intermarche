@@ -10,12 +10,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Single
 
 class RecapUseCase(private val checkoutInfosRepository: CheckoutInfosRepository,
-                   val userAddressesRepository: UserAddressesRepository,
-                   private val userLocalStoreRepository: UserLocalStoreRepository,
                    private val userProfile: UserProfile) {
-
-
-    var pickedShippingAddress: UserAddress? = null
 
     var deliveryInstructions: String?
         get() = checkoutInfosRepository.checkoutData.deliveryInstructions
@@ -45,31 +40,4 @@ class RecapUseCase(private val checkoutInfosRepository: CheckoutInfosRepository,
         set(value) {
             checkoutInfosRepository.checkoutData.phoneNumber = value
         }
-
-    fun loadShippingAddress(): Single<UserAddress?> {
-        return if (pickedShippingAddress != null) {
-            Single.just(pickedShippingAddress)
-        } else {
-            userAddressesRepository.getShippableAddressesForCurrentStore()
-                    .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
-                    .flatMap {
-                        if (it.isNotEmpty()) {
-                            pickedShippingAddress = it[0].userAddress
-                            Single.just(pickedShippingAddress)
-                        } else {
-                            Single.error(EmptyAddressesException())
-                        }
-                    }
-        }
-    }
-
-    fun getBillingAddress(): BillingAddress? {
-        return userAddressesRepository.getBillingAddress()
-    }
-
-    fun getStore(): Store? {
-        return userLocalStoreRepository.getLocalStore()
-    }
-
-    class EmptyAddressesException : Exception()
 }

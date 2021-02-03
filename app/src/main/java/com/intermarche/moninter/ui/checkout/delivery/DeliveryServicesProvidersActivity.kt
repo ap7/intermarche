@@ -63,8 +63,8 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        setResult(LEAVE_FLOW_RESULT_CODE)
-        return finish().let { true }
+        onBackPressed()
+        return true
     }
 
     private fun goToNextActivity(type: DeliveryServicesProvidersViewModel.NextActivityType) {

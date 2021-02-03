@@ -38,8 +38,8 @@ class ProspectusProviderUseCase(private val prospectusRepository: ProspectusRepo
     }
 
     private fun getValueForFF(isPilotPdv: Boolean): Boolean {
-        return if (FeatureFlippingConfig.isCacomIsEnabledEnabled()) {
-            if (FeatureFlippingConfig.isCacomPilotIsEnabledEnabled()) {
+        return if (FeatureFlippingConfig.isCacomEnabled()) {
+            if (FeatureFlippingConfig.isCacomPilotEnabled()) {
                 isPilotPdv
             } else {
                 true

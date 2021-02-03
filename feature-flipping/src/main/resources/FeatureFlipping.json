@@ -251,19 +251,19 @@
       "isEnabled": false
     },
     {
-      "id": "tech_cacom_is_enabled",
+      "id": "cacom",
       "name": "Cacom (Prospectus)",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
-      "id": "tech_cacom_pilot_is_enabled",
+      "id": "cacom_pilot",
       "name": "Cacom (Prospectus pdv pilot)",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "tech_marketPlaceV2",
       "name": "MarketPlace V2",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "additives_explanations",
@@ -296,12 +296,12 @@
       "isEnabled": true
     },
     {
-      "id": "tech_bag_management",
+      "id": "bag_management",
       "name": "Consigne Sac",
       "isEnabled": true
     },
     {
-      "id": "tech_scan_extended",
+      "id": "scan_extended",
       "name": "scan étendu",
       "isEnabled": false
     },

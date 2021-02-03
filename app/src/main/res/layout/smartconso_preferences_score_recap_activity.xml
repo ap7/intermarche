@@ -39,7 +39,8 @@
 				<ImageView
 					android:id="@+id/image_background"
 					android:layout_width="match_parent"
-					android:layout_height="146dp"
+					android:minHeight="@dimen/smartconso_lettuce_height"
+                    android:layout_height="match_parent"
 					android:layout_marginTop="?actionBarSize"
 					android:adjustViewBounds="true"
 					android:alpha="@{model.visibleAfterAnimation}"
@@ -50,7 +51,8 @@
 
 				<FrameLayout
 					android:layout_width="match_parent"
-					android:layout_height="@dimen/smartconso_lettuce_height"
+					android:layout_height="wrap_content"
+                    android:minHeight="@dimen/smartconso_lettuce_height"
 					android:layout_marginTop="?actionBarSize"
 					android:animateLayoutChanges="true"
 					app:layout_collapseMode="parallax">
@@ -62,7 +64,8 @@
 						android:layout_gravity="end|top"
 						android:src="@drawable/ic_objet_question" />
 
-                    <androidx.constraintlayout.widget.ConstraintLayout android:alpha="@{model.visibleAfterAnimation}"
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:alpha="@{model.visibleAfterAnimation}"
                         android:id="@+id/title_container"
                         android:layout_height="match_parent"
                         android:layout_width="match_parent"

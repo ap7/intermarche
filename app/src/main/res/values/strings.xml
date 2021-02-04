@@ -1031,6 +1031,7 @@
     <string name="checkout_conflict_dialog_tunel2_title">Petit changement dans votre panier</string>
     <string name="checkout_conflict_dialog_tunel2_msg">Certains produits de votre panier ne sont plus disponibles ou leur prix a changé. Veuillez vérifier votre panier pour passer commande.</string>
     <string name="checkout_conflict_dialog_tunel2_cta">Vérifier mon panier</string>
+    <string name="checkout_commun_error_action_cta">Voir mon panie</string>
 
 
     <!-- Account -->

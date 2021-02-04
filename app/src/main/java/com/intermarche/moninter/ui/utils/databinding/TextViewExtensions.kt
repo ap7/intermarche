@@ -96,7 +96,13 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
 
 @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", "drawableTint", requireAll = false)
 fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?, @ColorInt color: Int?) {
-    val drawables = listOf(start, top, end, bottom).map { if (it != null) { view.context.getDrawable(it) } else it }
+    val drawables = listOf(start, top, end, bottom).map { try {
+        if (it!=null)
+            view.context.getDrawable(it)else null
+    }catch (e:Exception){
+        null
+    }
+    }
     drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color)
 }
 

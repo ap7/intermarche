@@ -30,7 +30,6 @@ class SellerPackagesViewModel(
     ): ViewModel(), LifecycleObserver {
     private val packages = chooseDeliveryUseCase.getSellerPackages(seller.id)
 
-    val packsPicked: SingleLiveEvent<List<Package>> = SingleLiveEvent()
     val onAllPackedPicked: MutableLiveData<Boolean> = MutableLiveData(false)
 
     private val packageChosenMap: MutableMap<Int, Package> = mutableMapOf()

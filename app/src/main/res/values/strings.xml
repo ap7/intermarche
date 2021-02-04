@@ -1973,6 +1973,7 @@
     <string name="recap_delivery_access_mode_shipping">Livraison Intermarché</string>
     <string name="recap_pdv_address">POINT DE RETRAIT</string>
     <string name="free_fee">GRATUIT</string>
+    <string name="recap_date_from">à partir du %s</string>
 
     <!-- MKP packges-->
     <string name="seller_package_header">Colis %s</string>

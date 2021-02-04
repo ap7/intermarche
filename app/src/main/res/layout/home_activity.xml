@@ -160,49 +160,29 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
-                            <androidx.cardview.widget.CardView style="@style/card_view_search_app_bar_home"
-                                android:layout_marginTop="@dimen/value_8dp"
-                                app:cardCornerRadius="@dimen/value_8dp"
-                                app:cardElevation="@dimen/value_4dp"
+                            <androidx.cardview.widget.CardView android:id="@+id/search_container"
+                                style="@style/card_view_search_app_bar_home"
+                                visible="@{model.searchTextMode}"
+                                android:layout_marginTop="24dp"
                                 android:clickable="true"
                                 android:focusable="true"
-                                android:id="@+id/search_container"
+                                app:cardCornerRadius="@dimen/value_8dp"
+                                app:cardElevation="@dimen/value_4dp"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/txtLabelCommande"
-                                visible="@{model.searchTextMode}">
+                                app:layout_constraintTop_toBottomOf="@id/txtLabelCommande">
+
                                 <androidx.constraintlayout.widget.ConstraintLayout
-                                    android:layout_width="match_parent"
-                                     android:layout_height="match_parent">
+                                    android:layout_width="match_parent" android:layout_height="match_parent">
 
-                                    <ImageView android:id="@+id/imageView8"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:src="@drawable/ic_search"
-                                        android:layout_marginStart="@dimen/value_16dp"
-                                        app:layout_constraintBottom_toBottomOf="parent"
-                                        app:layout_constraintStart_toStartOf="parent"
-                                        app:layout_constraintTop_toTopOf="parent" />
-
-                                    <TextView android:id="@+id/place_holder_search"
-                                        android:layout_width="0dp"
-                                        android:layout_height="0dp"
-                                        android:gravity="center_vertical"
-                                        android:text="@string/label_search_product"
-                                        app:layout_constraintBottom_toBottomOf="parent"
-                                        app:layout_constraintEnd_toStartOf="@id/separator_scan"
-                                        app:layout_constraintStart_toEndOf="@+id/imageView8"
-                                        android:layout_marginStart="@dimen/value_16dp"
-                                        app:layout_constraintTop_toTopOf="parent" />
-
-                                    <FrameLayout android:layout_width="@dimen/value_1dp"
+                                    <FrameLayout android:id="@+id/separator_scan"
+                                        android:layout_width="@dimen/value_1dp"
                                         android:layout_height="@dimen/value_0dp"
-                                        android:layout_marginTop="@dimen/value_4dp"
-                                        app:layout_constraintBottom_toBottomOf="parent"
                                         android:layout_marginBottom="@dimen/value_4dp"
-                                        android:id="@+id/separator_scan"
-                                        app:layout_constraintHorizontal_bias="0.825"
+                                        android:layout_marginTop="@dimen/value_4dp"
                                         android:background="@color/grey_border"
+                                        app:layout_constraintBottom_toBottomOf="parent"
                                         app:layout_constraintEnd_toEndOf="parent"
+                                        app:layout_constraintHorizontal_bias="0.825"
                                         app:layout_constraintStart_toStartOf="parent"
                                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -212,6 +192,26 @@
                                         app:layout_constraintBottom_toBottomOf="parent"
                                         app:layout_constraintEnd_toEndOf="parent"
                                         app:layout_constraintStart_toEndOf="@+id/separator_scan"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <ImageView android:id="@+id/imageView8"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/value_16dp"
+                                        android:src="@drawable/ic_search"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <TextView android:id="@+id/place_holder_search"
+                                        android:layout_width="0dp"
+                                        android:layout_height="0dp"
+                                        android:layout_marginStart="@dimen/value_16dp"
+                                        android:gravity="center_vertical"
+                                        android:text="@string/label_search_product"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintEnd_toStartOf="@id/separator_scan"
+                                        app:layout_constraintStart_toEndOf="@+id/imageView8"
                                         app:layout_constraintTop_toTopOf="parent" />
                                 </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -58,6 +58,7 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     @Inject lateinit var cameraSource: CameraSource
     private var isLampEnabled : Boolean = false
     protected val compositeDisposable = CompositeDisposable()
+    var detectFrameSet = false
 
     abstract val actionDetector: () -> Unit
 
@@ -111,16 +112,28 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
         if (isScanWithLightAndBellEnabled()) {
             requestABeep()
 
-            changeCornersColor()
+            changeCornersColor(true)
 
         }
     }
 
-    private fun changeCornersColor() {
-        cornerBottomLeft.setImageResource(drawable.ic_rect_camera_green)
-        cornerBottomRight.setImageResource(drawable.ic_rect_camera_green)
-        cornerTopLeft.setImageResource(drawable.ic_rect_camera_green)
-        cornerTopRight.setImageResource(drawable.ic_rect_camera_green)
+    private fun changeCornersColor(barCodeDetected:Boolean) {
+        if(barCodeDetected){
+            cornerBottomLeft.setImageResource(drawable.ic_rect_camera_green)
+            cornerBottomRight.setImageResource(drawable.ic_rect_camera_green)
+            cornerTopLeft.setImageResource(drawable.ic_rect_camera_green)
+            cornerTopRight.setImageResource(drawable.ic_rect_camera_green)
+            detectFrameSet=true
+        }else{
+            if (detectFrameSet){
+                cornerBottomLeft.setImageResource(drawable.ic_rect_camera_red)
+                cornerBottomRight.setImageResource(drawable.ic_rect_camera_red)
+                cornerTopLeft.setImageResource(drawable.ic_rect_camera_red)
+                cornerTopRight.setImageResource(drawable.ic_rect_camera_red)
+                detectFrameSet=false
+            }
+        }
+
     }
 
     //Phone reaction to a barcode detection : beep + vibration OR vibration OR nothing
@@ -148,6 +161,7 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     override fun onResume() {
         super.onResume()
         actionDetector.invoke()
+        changeCornersColor(false)
 
     }
 

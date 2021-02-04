@@ -653,7 +653,7 @@
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
 
     <!-- Search -->
-    <string name="scan_bar_title">Scan de code-barre</string>
+    <string name="scan_bar_title">Scannez un code-barres</string>
     <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_deselect">Effacer</string>
     <string name="search_filter_deselect_all">Tout effacer</string>
@@ -683,7 +683,7 @@
     <string name="search_sort_price_cap_desc">Prix au kg/litre décroissant</string>
     <string name="search_sort_price_desc">Prix décroissant</string>
     <string name="search_sort_title">Trier par</string>
-    <string name="search_zero_results"><![CDATA[Il n\'y a aucun résultat pour votre recherche « <font color="#EF1033">%s</font> »]]></string>
+    <string name="search_zero_results"><![CDATA[Nous ne trouvons pas de produit correspondant à votre recherche « <font color="#EF1033">%s</font> »]]></string>
     <string name="search_zero_results_sheves_redirection">Rechercher par rayons</string>
     <!-- Shipping addresses -->
     <string name="shipping_addresses_title">Adresse de livraison</string>

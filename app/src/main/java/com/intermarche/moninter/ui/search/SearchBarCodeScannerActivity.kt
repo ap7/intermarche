@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -93,7 +94,9 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
                                val productDetails = it.second.value
                                if (productDetails != null) {
                                    goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
-                                   finish()
+                                   if (!FeatureFlippingConfig.isScanExtendedEnabled()){
+                                       finish()
+                                   }
                                } else {
                                    val throwable = it.third
                                    if (throwable != null) {

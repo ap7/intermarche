@@ -1,0 +1,4 @@
+package com.intermarche.moninter.domain.checkout.newcheckout
+
+interface OrderContractOffline
+interface OrderContractOnline

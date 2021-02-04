@@ -2,22 +2,52 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartSnapshot
+import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
 import com.intermarche.moninter.domain.checkout.newcheckout.CustomerInfo
-import com.intermarche.moninter.domain.checkout.newcheckout.OfflineOrderResponse
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import com.intermarche.moninter.domain.checkout.newcheckout.OnlineOrderResponse
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOffline
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOnline
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 
-class PaymentUseCase(private val userStoresManager: UserStoresManager, private val checkoutInfosRepository: CheckoutInfosRepository, private val orderRepository: OrderRepository, private val orderErrorMapper: OrderErrorMapper, private val shoppingCartRepository: ShoppingCartRepository, private val onlinePreferences: OnlinePreferences) {
+class PaymentUseCase(private val userStoresManager: UserStoresManager,
+                     private val checkoutInfosRepository: CheckoutInfosRepository,
+                     private val orderRepository: OrderRepository,
+                     private val orderErrorMapper: OrderErrorMapper,
+                     private val shoppingCartRepository: ShoppingCartRepository,
+                     private val onlinePreferences: OnlinePreferences,
+                     private val checkoutLegacyRepo: CheckoutLegacyRepo) {
 
-    //Payement en ligne
-    fun placeOrderOnline(): Single<OnlineOrderResponse> {
+    //Paiement en ligne
+    fun placeOrderOnline(serviceProvider: ServiceProvider? = null): Single<out OrderContractOnline> {
+        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            orderOnline()
+        } else {
+            orderOnlineLegacy(serviceProvider)
+        }
+    }
+
+    //Paiement à la réception
+    fun placeOrderOffline(serviceProvider: ServiceProvider? = null): Single<out OrderContractOffline> {
+        return if (FeatureFlippingConfig.isMarketplacev2Enabled()){
+            orderOffline()
+        } else {
+            orderOfflineLegacy(serviceProvider)
+        }
+    }
+
+    private fun orderOnline(): Single<OnlineOrderResponse> {
         return getElementToInfoRequest().flatMap {
-            orderRepository.placeOrder(it.second, checkoutInfosRepository.checkoutData, it.first).flatMap {response ->
-                if (response.isValidOnline()){
-                    Single.just(OnlineOrderResponse(response.paymentType, response.url!!))
+            orderRepository.placeOrder(it.second, checkoutInfosRepository.checkoutData, it.first).flatMap { response ->
+                if (response.isValidOnline()) {
+                    Single.just(OnlineOrderResponse(response.paymentType!!, response.url!!))
                 } else {
                     Single.error(Exception("Parsing error: response does not match online payment expectations"))
                 }
@@ -27,18 +57,37 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager, private v
         }
     }
 
-    //Paymenet à la livraison
-    fun placeOrderOffline(): Single<OfflineOrderResponse> {
+    private fun orderOffline(): Single<OrderData> {
         return getElementToInfoRequest().flatMap {
             orderRepository.placeOrder(it.second, checkoutInfosRepository.checkoutData, it.first).flatMap { response ->
                 if (response.isValidOffline()) {
-                    Single.just(OfflineOrderResponse(response.amount!!, response.id!!, response.orders!!, response.paymentType, response.storeId!!))
-                }else {
+                    Single.just(OrderData(response.amount, response.billingAddress, response.id, response.orders, response.shippingAddress, response.smsInfos, response.valuations, response.paymentType))
+                } else {
                     Single.error(Exception("Parsing error: response does not match offline payment expectations"))
                 }
             }
         }.onErrorResumeNext {
             Single.error(orderErrorMapper.getErrorFromException(it))
+        }
+    }
+
+    private fun orderOnlineLegacy(serviceProvider: ServiceProvider? = null): Single<OrderPaymentRedirection> {
+        return getOrderResponseLegacy(serviceProvider).flatMap {
+            Single.just(it.toOrderPaymentRedirection(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList()))
+        }
+    }
+
+    private fun orderOfflineLegacy(serviceProvider: ServiceProvider? = null): Single<OrderRecap> {
+        return getOrderResponseLegacy(serviceProvider).flatMap {
+            Single.just(it.toOrderRecap(shoppingCartRepository.cartId, shoppingCartRepository.getAll(ITM).toList()))
+        }
+    }
+
+    private fun getOrderResponseLegacy(serviceProvider: ServiceProvider?): Single<OrderResponseLegacy> {
+        return getElementToInfoRequest().flatMap {
+            checkoutLegacyRepo.placeOrder(checkoutInfosRepository.checkoutData.run {
+                getOrderPlacement(it.second.storeId, serviceProvider)
+            }, it.first, it.second)
         }
     }
 
@@ -67,6 +116,31 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager, private v
                     }
         }
     }
+
+
+    private fun CheckoutData.getOrderPlacement(storeId: String, serviceProvider: ServiceProvider?): OrderPlacement {
+        return OrderPlacement(
+                storeId = storeId,
+                slotId = getSlot()?.id!!,
+                smsInfos = SmsInfos(isDeliveryConfirmationOn, phoneNumber),
+                deliveryMethod = getMethod()?.deliveryType!!,
+                paymentType = paymentType!!,
+                usingLoyalty = usedLoyalty,
+                discountCode = usedDiscount?.code,
+                paymentCard = paymentCard,
+                idJackpotAccepted = onlinePreferences.getAnimationAcceptedId(),
+                useCoupons = useVouchers ?: false,
+                serviceProvider = serviceProvider,
+                needBag = needBag
+        )
+    }
+
+
+    internal fun OrderResponseLegacy.toOrderRecap(cartId: String?, cartItemsSnap: List<Item>): OrderRecap {
+        return OrderRecap(orderId = orderNumber!!, cartId = cartId, cartItemsSnap = cartItemsSnap)
+    }
+
+    internal fun OrderResponseLegacy.toOrderPaymentRedirection(cartId: String?, cartItemsSnap: List<Item>) = OrderPaymentRedirection(url = orderUrl!!, cartItemsSnap = cartItemsSnap, cartId = cartId)
 
 
 }

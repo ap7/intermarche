@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -47,5 +48,9 @@ data class CheckoutData(
 
     fun getSellerPackages(sellerId: String?): List<SynchronizedItems.Delivery.Package>? {
         return deliveries.mkpDeliveryMethods?.entries?.find { it.key.id == sellerId }?.value
+    }
+
+    fun getPickedPackages(sellerId: String?) : List<Package>? {
+        return pickedPackages.asSequence().firstOrNull { it.key.id == sellerId }?.value
     }
 }

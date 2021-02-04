@@ -18,9 +18,6 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
-import com.intermarche.moninter.domain.BadRequestException
-import com.intermarche.moninter.data.network.ErrorJson
-import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -41,6 +38,7 @@ import com.intermarche.moninter.domain.checkout.OrderErrorMapper
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -118,7 +116,8 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                         tagContext: TagContext,
                         val tagManager: TagManager,
                         val adsFactory: AdsFactory,
-                        val orderErrorMapper: OrderErrorMapper) : BaseShoppingCartViewModel(shoppingCart, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext, deliveriesUseCase = getDeliveriesUseCase) {
+                        val orderErrorMapper: OrderErrorMapper,
+                        val paymentUseCase: PaymentUseCase) : BaseShoppingCartViewModel(shoppingCart, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext, deliveriesUseCase = getDeliveriesUseCase) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                  country = country)
@@ -287,13 +286,9 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     fun observeDriveStore(): Single<Store> = storesManager.getStoreOrError()
 
     fun observePlacingOrder(): Completable {
-        val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
-        return storesManager.getStoreOrError()
-                .flatMap {
-                    placeOrderService.placeOrder(form.toOrderPlacement(it.id, idJackPotAccepted, serviceProvider = deliveryServiceProviderPicked?.first), onOrderPlaced)
-
-                }.map {
-                    orderRecap = it
+        return paymentUseCase.placeOrderOffline()
+                .map {
+                    orderRecap = it as OrderRecap
                     orderTag = OrderTag(orderId = it.orderId,
                                         orderShipping = getShippingFees(),
                                         shoppingCartItems = it.cartItemsSnap,
@@ -301,7 +296,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                                         orderCoupon = paymentDetailsViewModel?.couponDiscount
                     )
                     buildOrderPurchaseTag(it.orderId, false)
-
+                    onOrderPlaced.invoke(it.orderId)
                     onlinePreferences.removeConsentAnimation()
                 }
                 .onErrorResumeNext {
@@ -317,16 +312,12 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     }
 
     fun observePlacingOrderWithPayment(): Completable {
-        val idJackPotAccepted = onlinePreferences.getAnimationAcceptedId()
-        return storesManager.getStoreOrError()
-                .flatMap {
-                    placeOrderService.placeOrderWithPayment(form.toOrderPlacement(it.id, idJackPotAccepted, deliveryServiceProviderPicked?.first), FeatureFlippingConfig.isPaylineEnabled())
-                }
+        return paymentUseCase.placeOrderOnline(deliveryServiceProviderPicked?.first)
                 .onErrorResumeNext {
                     Single.error(orderErrorMapper.getErrorFromException(it))
                 }
                 .doOnSuccess {
-                    orderPaymentRedirection = it
+                    orderPaymentRedirection = it as OrderPaymentRedirection
                     orderTag = OrderTag(
                             orderShipping = getShippingFees(),
                             shoppingCartItems = it.cartItemsSnap,

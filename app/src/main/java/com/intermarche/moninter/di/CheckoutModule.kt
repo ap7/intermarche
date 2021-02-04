@@ -5,6 +5,8 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.checkout.CheckoutInfosLocalRepository
+import com.intermarche.moninter.data.network.checkout.CheckoutApi
+import com.intermarche.moninter.data.network.checkout.CheckoutLegacyRepoImpl
 import com.intermarche.moninter.data.network.checkout.OrderErrorMapperImpl
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderRepositoryImpl
@@ -12,6 +14,7 @@ import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
@@ -19,6 +22,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
+import com.intermarche.moninter.domain.checkout.CheckoutLegacyRepo
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
@@ -76,7 +80,8 @@ class CheckoutModule {
             onlinePreferences: OnlinePreferences,
             adsFactory: AdsFactory,
             tagManager: TagManager,
-            orderErrorMapper: OrderErrorMapper): CheckoutViewModel {
+            orderErrorMapper: OrderErrorMapper,
+            paymentUseCase: PaymentUseCase): CheckoutViewModel {
         return CheckoutViewModel(checkoutInfosRepository = checkoutInfosRepository,
                                  checkoutMethods = deliveries.itmDeliveryMethods,
                                  packages = deliveries.mkpDeliveryMethods,
@@ -98,7 +103,8 @@ class CheckoutModule {
                                  tagContext = tagManager.tagContext,
                                  adsFactory = adsFactory,
                                  tagManager = tagManager,
-                                 orderErrorMapper = orderErrorMapper).apply {
+                                 orderErrorMapper = orderErrorMapper,
+                                 paymentUseCase = paymentUseCase).apply {
             saveStartTime()
         }
     }
@@ -168,14 +174,21 @@ class CheckoutModule {
                               orderRepository: OrderRepository,
                               shoppingCartRepository: ShoppingCartRepository,
                               orderErrorMapper: OrderErrorMapper,
-                              onlinePreferences: OnlinePreferences): PaymentUseCase {
-        return PaymentUseCase(userStoresManager, checkoutInfosRepository, orderRepository, orderErrorMapper, shoppingCartRepository, onlinePreferences)
+                              onlinePreferences: OnlinePreferences,
+                              checkoutLegacyRepo: CheckoutLegacyRepo): PaymentUseCase {
+        return PaymentUseCase(userStoresManager, checkoutInfosRepository, orderRepository, orderErrorMapper, shoppingCartRepository, onlinePreferences, checkoutLegacyRepo)
     }
 
     @Provides
     @CheckoutScope
-    fun provideOrderRepository(checkoutTunnelApi: CheckoutTunnelApi, gson: Gson): OrderRepository {
-        return OrderRepositoryImpl(checkoutTunnelApi, gson)
+    fun provideCheckoutLegacyRepository(checkoutApi: CheckoutApi): CheckoutLegacyRepo {
+        return CheckoutLegacyRepoImpl(checkoutApi)
+    }
+
+    @Provides
+    @CheckoutScope
+    fun provideOrderRepository(checkoutTunnelApi: CheckoutTunnelApi, gson: Gson, countries: List<Country>): OrderRepository {
+        return OrderRepositoryImpl(checkoutTunnelApi, gson, countries)
     }
 
     @Provides

@@ -152,7 +152,7 @@ private fun ShoppingCartJsonV2.ItemJson.toItem(seller: CartSeller): Item {
 
 private fun CartSellerJson.toDomain(isItm: Boolean, cartAmount: Double? = null) = if (isItm) CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME, amount = cartAmount) else CartSeller(id = id, name = name, amount = cartAmount)
 
-private fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscount = if (discountStatus == VALORIZATION_STATUS_SUCCESS) totalDiscount else null,
+fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscount = if (discountStatus == VALORIZATION_STATUS_SUCCESS) totalDiscount else null,
                                                                      totalLoyaltyCardBenefit = if (loyaltyStatus == VALORIZATION_STATUS_SUCCESS) totalLoyaltyCardBenefit else null,
                                                                      collectors = collectors?.map { it.toCollector() } ?: emptyList())
 

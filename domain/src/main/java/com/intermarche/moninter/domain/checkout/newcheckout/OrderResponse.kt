@@ -1,23 +1,63 @@
 package com.intermarche.moninter.domain.checkout.newcheckout
 
-import com.intermarche.moninter.domain.checkout.newcheckout.OfflineOrderResponse.Order
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.cart.CatalogType
+import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
+import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
 
 data class OrderResponse(
+        //--------> payment offline
         val amount: Double?,
+        val billingAddress: UserAddress?,
         val id: String?,
         val orders: List<Order>?,
-        val paymentType: String,
-        val storeId: String?,
-        val url: String?) {
-
-    //Payement en ligne
+        val shippingAddress: UserAddress?,
+        val smsInfos: SmsInfos?,
+        val valuations: Valorization?,
+        //<--------
+        val url: String?,
+        val paymentType: String
+        //--------> payment online
+) {
     fun isValidOnline(): Boolean {
         return url != null
     }
 
-    //Paymenet à la livraison
     fun isValidOffline(): Boolean {
-        return amount != null && id != null && orders != null && storeId != null
+        return url == null && id != null
     }
 
+    data class Order(
+            val amount: Double?,
+            val backOfficeOrderId: String?,
+            val catalog: CatalogType?,
+            val deliveryType: String?,
+            val discountCodeAmount: Double?,
+            val id: String?,
+            val itemsNumber: Int?,
+            val leadTimeToShip: Int?,
+            val selectedShippingType: String?,
+            val seller: CartSeller?,
+            val shippingPrice: Double?,
+            val status: OrderStatus?,
+            val usedLoyaltyAmount: Double?,
+            val valuations: Valorization?,
+            val voucherAmount: Double?
+    )
+
+    enum class OrderStatus{
+        INITIALIZED,
+        SENT_BO,
+        SENT_BO_FAILED,
+        PENDING,
+        VALIDATED,
+        PREPARATION_IN_PROGRESS,
+        PREPARED,
+        DELIVERY_IN_PROGRESS,
+        DELIVERED,
+        REFUSED,
+        CANCELED,
+        CONTACT_STORE
+    }
 }

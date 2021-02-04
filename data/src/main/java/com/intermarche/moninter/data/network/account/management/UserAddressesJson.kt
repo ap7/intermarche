@@ -18,22 +18,22 @@ class UserAddressesJson(
             @SerializedName("adresse2") val address2: String?,
             @SerializedName("adresse3") val address3: String?,
             @SerializedName("adresse4") val address4: String?,
-            @SerializedName("adresseRc") val isGroundFloor: Boolean?,
-            @SerializedName("appartement") val isFlat: Boolean?,
-            @SerializedName("ascenseur") val hasElevator: Boolean?,
-            @SerializedName("civilite") val civility: String?=null,
-            @SerializedName("codePostal") val zipCode: String,
+            @SerializedName("adresseRc" , alternate= ["rcAddress"]) val isGroundFloor: Boolean?,
+            @SerializedName("appartement" , alternate= ["apartment"]) val isFlat: Boolean?,
+            @SerializedName("ascenseur", alternate= ["elevator"]) val hasElevator: Boolean?,
+            @SerializedName("civilite", alternate= ["civility"]) val civility: String?=null,
+            @SerializedName("codePostal", alternate= ["zipCode"]) val zipCode: String,
             @SerializedName("consigneLivreur") val adviceForDeliveryMan: String?,
             @SerializedName("digicode") val digiCode: String?,
             @SerializedName("id") val id: Int,
-            @SerializedName("libelle") val label: String,
+            @SerializedName("libelle", alternate= ["addressLabel"]) val label: String,
             @SerializedName("mob") val mobilePhoneNumber: String?,
-            @SerializedName("nom") val lastName: String,
-            @SerializedName("pays") val countryCode: String,
-            @SerializedName("prenom") val firstName: String,
-            @SerializedName("principale") val isMainAddress: Boolean,
+            @SerializedName("nom", alternate= ["lastName"]) val lastName: String,
+            @SerializedName("pays", alternate= ["country"]) val countryCode: String,
+            @SerializedName("prenom", alternate= ["firstName"]) val firstName: String,
+            @SerializedName("principale", alternate= ["isMainAddress"]) val isMainAddress: Boolean,
             @SerializedName("tel") val homePhoneNumber: String?,
-            @SerializedName("ville") val cityName: String
+            @SerializedName("ville", alternate= ["city"]) val cityName: String
     )
 
 }

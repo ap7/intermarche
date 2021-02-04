@@ -210,7 +210,7 @@ private fun toItemInfoJson(benefitsJson: String?): ItemInfoJson {
 
 private fun createMkpDeliveryModel(item: SnapshotItem, checkoutData: CheckoutData): MkpDeliveryJson? {
     return MkpDeliveryJson(catalog = item.catalog,
-                           packages = checkoutData.getSellerPackages(item.sellerId)?.map {
+                           packages = checkoutData.getPickedPackages(item.sellerId)?.map {
                                it.toJson(item.itemId, item.catalog, item.quantity)
                            }
     )

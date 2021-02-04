@@ -1,6 +1,8 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOffline
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOnline
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
@@ -25,7 +27,7 @@ data class OrderPlacement(val storeId: String,
     data class SmsInfos(val optin: Boolean, val phoneNumber: String?)
 }
 
-data class OrderRecap(val orderId: String, val cartItemsSnap: List<Item>, val cartId: String?)
+data class OrderRecap(val orderId: String, val cartItemsSnap: List<Item>, val cartId: String?) : OrderContractOffline
 
-data class OrderPaymentRedirection(val url: String, val cartItemsSnap: List<Item>, val cartId: String?)
+data class OrderPaymentRedirection(val url: String, val cartItemsSnap: List<Item>, val cartId: String?) : OrderContractOnline
 

@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.product.BenefitType.AMOUNT
 import com.intermarche.moninter.domain.product.ImmediateReduction
@@ -47,7 +48,20 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.check
+import com.intermarche.moninter.utils.deepMock
+import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.fullMock
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -64,7 +78,6 @@ import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import java.util.Locale
-import kotlin.collections.toList
 import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.ui.store.delivery.Data as DeliveryMethodsData
 
@@ -123,6 +136,8 @@ class CheckoutViewModelTest {
     @Mock lateinit var mockPrefs: SharedPreferences
     private val stringResource = AndroidResources(RuntimeEnvironment.application)
     private val franceCountry = Account.Country("FRA", "France")
+
+    @Mock lateinit var paymentUseCase: PaymentUseCase
 
     private fun checkoutMethods(deliveryMethod: Map<Store.AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                          isLoyaltyActive = false,
@@ -663,7 +678,7 @@ class CheckoutViewModelTest {
                                            orderTypeId = "COMMANDE",
                                            paymentType = PaymentOption.Type.TERMINAL)
 
-        given(placeOrderService.placeOrder(orderExpected, viewModel.onOrderPlaced)).will {
+        given(paymentUseCase.placeOrderOffline()).will{
             Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
         //when
@@ -703,9 +718,10 @@ class CheckoutViewModelTest {
                                            orderTypeId = "COMMANDE",
                                            paymentType = PaymentOption.Type.TERMINAL)
 
-        given(placeOrderService.placeOrder(orderExpected, viewModel.onOrderPlaced)).will {
+        given(paymentUseCase.placeOrderOffline()).will{
             Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
+
         //when
         viewModel.observePlacingOrder().test()
         //then
@@ -721,9 +737,10 @@ class CheckoutViewModelTest {
         viewModel.form.pickedSlot = fullMock()
         viewModel.form.pickedDeliveryMethod = fullMock()
 
-        given(placeOrderService.placeOrder(any(), eq(viewModel.onOrderPlaced))).will {
+        given(paymentUseCase.placeOrderOffline()).will{
             Single.create<OrderRecap> { emitter -> emitter.onError(Exception()) }
         }
+
         //when
         viewModel.observePlacingOrder().test()
                 //then
@@ -777,7 +794,7 @@ class CheckoutViewModelTest {
                                            paymentType = PaymentOption.Type.ONLINE,
                                            paymentCard = PaymentCard.CB)
 
-        given(placeOrderService.placeOrderWithPayment(orderExpected)).will {
+        given(paymentUseCase.placeOrderOnline()).will{
             Single.create<OrderPaymentRedirection> { emitter -> emitter.onSuccess(orderPaymentRedirection) }
         }
         //when
@@ -1024,7 +1041,8 @@ class CheckoutViewModelTest {
                                  adsFactory = mock(),
                                  tagManager = mock(),
                                  packages = mock(),
-                                 orderErrorMapper = mock())
+                                 orderErrorMapper = mock(),
+                                 paymentUseCase = paymentUseCase)
     }
 
     private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())

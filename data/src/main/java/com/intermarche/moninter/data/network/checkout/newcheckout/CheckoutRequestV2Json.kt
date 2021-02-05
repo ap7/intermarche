@@ -162,25 +162,26 @@ fun CartSnapshot?.toJson(storeId: String, gson: Gson, customerInfo: CustomerInfo
         paymentType = checkoutData?.paymentType?.toJson()
 )
 
-fun List<SnapshotItem>.toCartsJson(gson: Gson, checkoutData: CheckoutData? = null): List<CartJson> {
+private fun List<SnapshotItem>.toCartsJson(gson: Gson, checkoutData: CheckoutData? = null): List<CartJson> {
     val listOfCarts = mutableListOf<CartJson>()
-    filter { it.sellerId != null }.forEach { item ->
-        val sellerItemsList = this.filter { it.sellerId == item.sellerId }.toList()
-        listOfCarts.add(CartJson(cartType = if (item.sellerId == ITM_SELLER_ID) PDV else MKP,
+    val sellersList = this.mapNotNull { it.sellerId }.toSet()
+    sellersList.map { sellerId ->
+        val sellerItemsList = this.filter { it.sellerId == sellerId }.toList()
+        listOfCarts.add(CartJson(cartType = if (sellerId == ITM_SELLER_ID) PDV else MKP,
                                  numberItems = sellerItemsList.count(),
                                  amount = sellerItemsList.sumByDouble { it.price }.round(),
-                                 seller = CartSellerJson(item.sellerId!!, sellerItemsList.firstOrNull()?.sellerName
+                                 seller = CartSellerJson(sellerId, sellerItemsList.firstOrNull()?.sellerName
                                          ?: ""),
                                  products = sellerItemsList.map { it.toJson(gson) },
                                  delivery = when {
                                      checkoutData == null -> {
                                          null
                                      }
-                                     item.sellerId == ITM_SELLER_ID -> {
-                                         createItmDeliveryModel(item, checkoutData)
+                                     sellerId == ITM_SELLER_ID -> {
+                                         createItmDeliveryModel(checkoutData)
                                      }
                                      else -> {
-                                         createMkpDeliveryModel(item, checkoutData)
+                                         createMkpDeliveryModel(sellerId, checkoutData)
                                      }
                                  }
         ))
@@ -208,21 +209,23 @@ private fun toItemInfoJson(benefitsJson: String?): ItemInfoJson {
     } ?: ItemInfoJson(emptyList())
 }
 
-private fun createMkpDeliveryModel(item: SnapshotItem, checkoutData: CheckoutData): MkpDeliveryJson? {
-    return MkpDeliveryJson(catalog = item.catalog,
-                           packages = checkoutData.getPickedPackages(item.sellerId)?.map {
-                               it.toJson(item.itemId, item.catalog, item.quantity)
+private fun createMkpDeliveryModel(sellerId: String, checkoutData: CheckoutData): MkpDeliveryJson? {
+    return MkpDeliveryJson(catalog = CatalogType.MKP,
+                           packages = checkoutData.getPickedPackages(sellerId)?.flatMap {
+                               it.toMkpPackageJson()
                            }
     )
 }
 
-private fun SynchronizedItems.Delivery.Package.toJson(itemId: String?, catalog: CatalogType?, quantity: Int): CheckoutRequestV2Json.CartJson.MkpDeliveryJson.PackageJson {
-    return PackageJson(itemId, catalog, leadTimeToShip, quantity, pickedShippingType?.type)
+private fun SynchronizedItems.Delivery.Package.toMkpPackageJson(): List<PackageJson> {
+    return items.map { packageItem ->
+        PackageJson(packageItem.id, CatalogType.MKP, leadTimeToShip, packageItem.quantity, pickedShippingType?.type)
+    }
 }
 
-private fun createItmDeliveryModel(item: SnapshotItem, checkoutData: CheckoutData): ItmDeliveryJson? {
-    return ItmDeliveryJson(acceptSubstitution = item.acceptSubstitution,
-                           catalog = item.catalog,
+private fun createItmDeliveryModel(checkoutData: CheckoutData): ItmDeliveryJson? {
+    return ItmDeliveryJson(acceptSubstitution = true,
+                           catalog = CatalogType.PDV,
                            commercialGameId = checkoutData.animationIds,
                            deliveryProviderId = checkoutData.chosenDeliveryProviderId,
                            deliveryTimeSlotEndDateTime = checkoutData.getSlot()?.end,

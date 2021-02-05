@@ -124,7 +124,7 @@ sealed class SynchronizedItems {
                                    val catalog: CartType?,
                                    val unitPrice: String?,
                                    val amount: Double?,
-                                   val quantity: String?
+                                   val quantity: Int
             ) : Parcelable
         }
     }

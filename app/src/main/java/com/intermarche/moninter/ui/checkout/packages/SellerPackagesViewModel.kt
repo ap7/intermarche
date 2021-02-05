@@ -54,7 +54,7 @@ class SellerPackagesViewModel(
                 autoBindedViewModels.add(SellerPackageProductItem(
                         label = cartItem.product.decorateLabel,
                         image = cartItem.product.imageUrl,
-                        quantity = packageItem.quantity?: cartItem.getQuantityLabel(Locale.getDefault())))
+                        quantity = packageItem.quantity))
 
                 autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.grey_border))
             }

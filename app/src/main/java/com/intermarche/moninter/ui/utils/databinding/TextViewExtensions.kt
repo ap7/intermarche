@@ -35,6 +35,7 @@ import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withSpan
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.getStringResourceId
+import timber.log.Timber
 import java.util.Locale
 
 @BindingAdapter("bold")
@@ -96,14 +97,16 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
 
 @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", "drawableTint", requireAll = false)
 fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?, @ColorInt color: Int?) {
-    val drawables = listOf(start, top, end, bottom).map { try {
-        if (it!=null)
-            view.context.getDrawable(it)else null
-    }catch (e:Exception){
-        null
+    try {
+        val drawables = listOf(start, top, end, bottom).map {
+            if (it != null)
+                view.context.getDrawable(it) else null
+        }
+        drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color)
+    } catch (e: Exception) {
+        Timber.e(e)
     }
-    }
-    drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color)
+
 }
 
 @BindingAdapter("drawableResourceStart", "drawableTint")

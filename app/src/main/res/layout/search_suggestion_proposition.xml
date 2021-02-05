@@ -18,7 +18,6 @@
         android:paddingTop="@dimen/value_16dp"
         android:text="@{model.getText(context)}"
         tools:text="Poisson cru"
-        drawableStartRes="@{model.drawable}"
         android:onClick="@{() -> model.onSuggestionSelected()}"
         android:background="@color/white"
         android:foreground="?selectableItemBackground"

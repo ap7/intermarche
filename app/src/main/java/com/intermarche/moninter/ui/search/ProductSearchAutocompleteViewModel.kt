@@ -469,8 +469,6 @@ data class SearchSuggestionPropositionsViewHolder(
     fun onSuggestionSelected() {
         onChoose(suggestion)
     }
-
-    val drawable: Int = 0
 }
 
 /**

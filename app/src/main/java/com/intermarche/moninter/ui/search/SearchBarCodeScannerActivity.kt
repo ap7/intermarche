@@ -150,7 +150,6 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity() {
     private fun gotoEmptyState(barCodeText: String) {
         if (storeNoEcommerce){
             goTo(ScanStoreNoEcommerceEmptyStateActivity.createIntent(this, barCodeText))
-            finish()
         }else{
             val dataIntent = Intent()
             dataIntent.putExtra(EXTRA_BARCODE, barCodeText)

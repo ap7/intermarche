@@ -45,7 +45,7 @@ class SellerPackagesViewModelTest{
 
     @Test
     fun should_well_format_pack(){
-        val packageItems = listOf(packagesItem, packagesItem.copy(id = "2",quantity = "3"))
+        val packageItems = listOf(packagesItem, packagesItem.copy(id = "2",quantity = 3))
         val cartItems = listOf(
                 cartItem.copy(product = productData.domain.product.copy(itemId = "1",label = "test1") ),
                 cartItem.copy(product = productData.domain.product.copy(itemId = "2",label = "test2")))
@@ -80,7 +80,7 @@ class SellerPackagesViewModelTest{
         val productData = Data()
         val seller = CartSeller(id = "1",name = "Boutique de test",amount = 1000.0)
         val cartItem =  ShoppingCart.Item(product = productData.domain.product,price = 100.0,seller = seller,acceptsSubstitution = false,comment = "",isSynced = true,offerId = "1000",quantityIncrementCount = 2)
-        val packagesItem = PackageItem(id = "1",amount = 100.0,quantity = "2",catalog = MKP,unitPrice = "100.0")
+        val packagesItem = PackageItem(id = "1",amount = 100.0,quantity = 2,catalog = MKP,unitPrice = "100.0")
         val shippingType = ShippingType(type = RETPDV, price = 10.0, name = "Retrait Pdv" )
 
     }

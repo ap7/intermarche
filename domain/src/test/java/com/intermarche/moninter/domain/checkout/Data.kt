@@ -79,7 +79,7 @@ object Data {
     val seller = SynchronizedItems.CartSeller(id = "1", name = "Boutique de test", amount = 1000.0)
 
     val shippingType = SynchronizedItems.Delivery.Package.ShippingType(type = ShippingTypeEnum.RETPDV, price = 10.0, name = "Retrait Pdv")
-    val packageItem = SynchronizedItems.Delivery.Package.PackageItem(id = "1", amount = 100.0, quantity = "2", catalog = SynchronizedItems.CartType.MKP, unitPrice = "100.0")
+    val packageItem = SynchronizedItems.Delivery.Package.PackageItem(id = "1", amount = 100.0, quantity = 2, catalog = SynchronizedItems.CartType.MKP, unitPrice = "100.0")
 
     val pkg = SynchronizedItems.Delivery.Package(leadTimeToShip = 10,
                     pickedShippingType = null,

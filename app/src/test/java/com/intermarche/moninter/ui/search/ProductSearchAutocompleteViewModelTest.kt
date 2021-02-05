@@ -92,13 +92,10 @@ class ProductSearchAutocompleteViewModelTest {
         assertThat(viewModel.suggestions).hasSize(3)
         assertThat(viewModel.suggestions[0]).isInstanceOf(SearchSuggestionPropositionsViewHolder::class.java)
         assertThat((viewModel.suggestions[0] as SearchSuggestionPropositionsViewHolder).suggestion).isEqualTo("poisson")
-        assertThat((viewModel.suggestions[0] as SearchSuggestionPropositionsViewHolder).drawable).isEqualTo(0)
         assertThat(viewModel.suggestions[1]).isInstanceOf(SearchSuggestionPropositionsViewHolder::class.java)
         assertThat((viewModel.suggestions[1] as SearchSuggestionPropositionsViewHolder).suggestion).isEqualTo("pois")
-        assertThat((viewModel.suggestions[1] as SearchSuggestionPropositionsViewHolder).drawable).isEqualTo(0)
         assertThat(viewModel.suggestions[2]).isInstanceOf(SearchSuggestionPropositionsViewHolder::class.java)
         assertThat((viewModel.suggestions[2] as SearchSuggestionPropositionsViewHolder).suggestion).isEqualTo("point")
-        assertThat((viewModel.suggestions[2] as SearchSuggestionPropositionsViewHolder).drawable).isEqualTo(0)
     }
 
 

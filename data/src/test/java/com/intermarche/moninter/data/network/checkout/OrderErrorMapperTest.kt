@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.network.checkout
 
 import android.content.SharedPreferences
-import com.intermarche.moninter.domain.order.BasketNotSyncedException
 import com.intermarche.moninter.domain.order.BillingAddressNotFoundException
 import com.intermarche.moninter.domain.order.EmptyCartException
 import com.intermarche.moninter.domain.order.LoyaltyBalanceExceededException
@@ -10,7 +9,6 @@ import com.intermarche.moninter.domain.order.MaxVolumeExceededException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException
 import com.intermarche.moninter.domain.order.MissingRequestParameterException
 import com.intermarche.moninter.domain.order.OrderException
-import com.intermarche.moninter.domain.order.UnavailableDeliverySlotException
 import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
 import com.intermarche.moninter.domain.order.UnknownCustomerException
 import com.intermarche.moninter.domain.order.UnknownOrderRankException
@@ -62,7 +60,6 @@ class OrderErrorMapperTest {
         testBadRequest("BILLING_ADDRESS_NOT_FOUND")
         testBadRequest("MAX_AMOUNT_EXCEEDED")
         testBadRequest("MIN_AMOUNT_NOT_REACHED")
-        testBadRequest("BASKET_NOT_SYNC")
         testBadRequest("UNSUPPORTED_PAYMENT_TYPE")
         testBadRequest("UNSUPPORTED_PAYMENT_PROVIDER")
     }
@@ -80,12 +77,11 @@ class OrderErrorMapperTest {
     private fun testBadRequest(errorCode: String?, errorMessage: String? = null) {
         val throwable = orderErrorRepository.getBadRequestException(errorCode, errorMessage, Exception())
         return when (errorCode) {
-            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND" -> Assert.assertTrue(throwable is UnavailableTimeSlotException)
+            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND","UNAVAILABLE_DELIVERY_SLOT" -> Assert.assertTrue(throwable is UnavailableTimeSlotException)
             "LOYALTY_BALANCE_EXCEEDED" -> Assert.assertTrue(throwable is LoyaltyBalanceExceededException)
             "MAX_VOLUME_EXCEEDED" -> Assert.assertTrue(throwable is MaxVolumeExceededException)
             "MISSING_REQUEST_PARAMETER" -> Assert.assertTrue(throwable is MissingRequestParameterException)
             "EMPTY_CART" -> Assert.assertTrue(throwable is EmptyCartException)
-            "UNAVAILABLE_DELIVERY_SLOT" -> Assert.assertTrue(throwable is UnavailableDeliverySlotException)
             "UNKNOWN_CUSTOMER" -> Assert.assertTrue(throwable is UnknownCustomerException)
             "UNSYNCHRONIZED_CUSTOMER" -> Assert.assertTrue(throwable is UnsynchronizedCustomerException)
             "UNKNOWN_SALE_POINT" -> Assert.assertTrue(throwable is UnknownSalePointException)
@@ -93,7 +89,6 @@ class OrderErrorMapperTest {
             "BILLING_ADDRESS_NOT_FOUND" -> Assert.assertTrue(throwable is BillingAddressNotFoundException)
             "MAX_AMOUNT_EXCEEDED" -> Assert.assertTrue(throwable is MaxAmountExceededException)
             "MIN_AMOUNT_NOT_REACHED" -> Assert.assertTrue(throwable is MinAmountNotReachedException)
-            "BASKET_NOT_SYNC" -> Assert.assertTrue(throwable is BasketNotSyncedException)
             "UNSUPPORTED_PAYMENT_TYPE" -> Assert.assertTrue(throwable is UnsupportedPaymentTypeException)
             "UNSUPPORTED_PAYMENT_PROVIDER" -> Assert.assertTrue(throwable is UnsupportedPaymentProviderException)
             else -> {

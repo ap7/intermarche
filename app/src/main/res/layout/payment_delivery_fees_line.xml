@@ -22,8 +22,8 @@
 			android:layout_height="wrap_content"
 			style="@style/AppTheme.TextAppearance.Bold"
 			android:textSize="13sp"
-			android:text="@{model.isFree ? @string/market_place_free_mode :model.priceFormatted}"
-			android:textColor="@{model.isFree ?@color/package_price_free : @color/intermarche_red}"
+			android:text="@{model.isFree ? @string/free_fee : model.priceFormatted}"
+			android:textColor="@{model.isFree ? @color/package_price_free : @color/intermarche_red}"
 			android:layout_gravity="end|center_vertical"
 			/>
 	</FrameLayout>

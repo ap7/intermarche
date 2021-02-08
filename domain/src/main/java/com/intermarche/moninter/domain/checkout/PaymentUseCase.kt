@@ -6,12 +6,7 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
-import com.intermarche.moninter.domain.checkout.newcheckout.CustomerInfo
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
-import com.intermarche.moninter.domain.checkout.newcheckout.OnlineOrderResponse
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOffline
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOnline
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
+import com.intermarche.moninter.domain.checkout.newcheckout.*
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -61,7 +56,9 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
         return getElementToInfoRequest().flatMap {
             orderRepository.placeOrder(it.second, checkoutInfosRepository.checkoutData, it.first).flatMap { response ->
                 if (response.isValidOffline()) {
-                    Single.just(OrderData(response.amount, response.billingAddress, response.id, response.orders, response.shippingAddress, response.smsInfos, response.valuations, response.paymentType))
+                    val orderRecap = OrderData(response.amount, response.billingAddress, response.id, response.orders, response.shippingAddress, response.smsInfos, response.valuations, response.paymentType)
+                    checkoutInfosRepository.setOrderRecap(orderRecap)
+                    Single.just(orderRecap)
                 } else {
                     Single.error(Exception("Parsing error: response does not match offline payment expectations"))
                 }
@@ -88,6 +85,10 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
             checkoutLegacyRepo.placeOrder(checkoutInfosRepository.checkoutData.run {
                 getOrderPlacement(it.second.storeId, serviceProvider)
             }, it.first, it.second)
+            .map {
+                checkoutInfosRepository.setOrderRecap(null, it.orderNumber)
+                it
+            }
         }
     }
 
@@ -121,9 +122,9 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
     private fun CheckoutData.getOrderPlacement(storeId: String, serviceProvider: ServiceProvider?): OrderPlacement {
         return OrderPlacement(
                 storeId = storeId,
-                slotId = getSlot()?.id!!,
+                slotId = chosenSlotId?: 0,
                 smsInfos = SmsInfos(isDeliveryConfirmationOn, phoneNumber),
-                deliveryMethod = getMethod()?.deliveryType!!,
+                deliveryMethod = getMethod()?.deliveryType?: "",
                 paymentType = paymentType!!,
                 usingLoyalty = usedLoyalty,
                 discountCode = usedDiscount?.code,

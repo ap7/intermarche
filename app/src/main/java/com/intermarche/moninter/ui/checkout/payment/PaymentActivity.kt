@@ -2,12 +2,14 @@ package com.intermarche.moninter.ui.checkout.payment
 
 import android.app.Activity
 import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.Intent.ACTION_VIEW
 import android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
 import android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.Menu
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
@@ -17,21 +19,19 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
 import com.intermarche.moninter.databinding.PaymentActivityBinding
-import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
-import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
-import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
-import com.intermarche.moninter.domain.loyalty.UnavailableProductException
-import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.domain.order.LoyaltyBalanceExceededException
+import com.intermarche.moninter.domain.order.MaxVolumeExceededException
+import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
+import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
+import com.intermarche.moninter.domain.order.UnavailableProductException
+import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
+import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.databinding.bind
@@ -39,6 +39,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartStockChangedDialogFragment
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
@@ -47,16 +48,12 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
-import timber.log.Timber
 import javax.inject.Inject
 
-class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
+class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogInterface.OnDismissListener {
+
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
@@ -79,6 +76,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     /*       Fields       */
     /* ****************** */
 
+    @Deprecated("")
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
@@ -88,9 +86,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
 
-    //To check that it's the same screen that made the payment request
-    private var isOnlinePaymentRequested: Boolean = false
-
     /* ******************* */
     /*      Lifecycle      */
     /* ******************* */
@@ -99,15 +94,22 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         injector.checkoutComponent().inject(this)
         if (paymentViewModel.isOldFooter) {
             initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
-                    isDisplayingCartSummary = false) { validate() }
+                    isDisplayingCartSummary = false) { paymentViewModel.order() }
+            paymentViewModel.isLoading.observe(this, Observer {
+                if (it) footerView?.startLoading() else footerView?.stopLoading()
+            })
         }
 
         bindings.viewModel = paymentViewModel
         bindings.lifecycleOwner = this
 
+
+        // TODO: remove checkoutViewModel dependency !
         viewModel.form.pickedSlot?.let { (method, timeSlot) ->
             tagManager.sendPaymentView(method, timeSlot, viewModel.form.orderPhoneOptin)
         }
+
+
 
         paymentViewModel.actionOpenActivity.observe(this, Observer {
             when(it) {
@@ -115,6 +117,22 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                     paymentViewModel.billingAddressViewModel?.rawAddress?.let {
                         goTo(AccountEditBillingAddressActivity.createIntent(this, it), EDIT_ADDRESS_REQUEST_CODE)
                     }
+                PaymentViewModel.ActivityType. ORDER_RECAP -> {
+                    // TODO: remove when OrderRecapActivity doesn't depend on checkoutViewModel.
+                    viewModel.updateFromCheckoutInfosRepository(paymentViewModel.paymentDetails.get())
+                    goTo(OrderRecapActivity.createIntent(this))
+                }
+                PaymentViewModel.ActivityType.PAYLINE_WEBVIEW ->
+                    startActivity(Intent(ACTION_VIEW).apply {
+                        data = Uri.parse(paymentViewModel.paymentRedirectionUrl)
+                    })
+
+                PaymentViewModel.ActivityType.PAYMENT_WEBVIEW -> paymentViewModel.paymentRedirectionUrl?.let {
+                    goTo(PaymentWebViewActivity.createIntent(this,
+                            it, paymentViewModel.isCashbackUsed()),
+                            ONLINE_PAYMENT_REQUEST_CODE)
+                }
+
                 null -> {}
             }
             paymentViewModel.actionOpenActivity.postValue(null)
@@ -123,8 +141,34 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         paymentViewModel.actionOpenUrl.observe(this, Observer {
             if (it != null) {
                 openCustomTab(it)
+                paymentViewModel.actionOpenUrl.postValue(null)
             }
-            paymentViewModel.actionOpenUrl.postValue(null)
+
+        })
+
+        paymentViewModel.actionShowExceptionDialog.observe(this, Observer {
+            if (it != null) {
+                showBusinessExceptionDialog(it)
+                paymentViewModel.actionShowExceptionDialog.value = null
+            }
+
+        })
+
+        paymentViewModel.actionHandleOrderError.observe(this, Observer {
+            if (it != null) {
+                handleError(it)
+                paymentViewModel.actionShowExceptionDialog.value = null
+            }
+
+        })
+
+        paymentViewModel.eventPlaceOrder.observe(this, Observer {
+            if (it) {
+                tagGaPayementEvent()
+                tagManager.sendPlaceOrder()
+                paymentViewModel.eventPlaceOrder.value = false
+            }
+
         })
     }
 
@@ -132,9 +176,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         super.onNewIntent(intent)
         intent?.let {
             it.getStringExtra(PAYLINE_PAYMENT_COMMAND_ID)?.let {
-                if (isOnlinePaymentRequested) {
-                    viewModel.orderRecap = OrderRecap(it, viewModel.orderPaymentRedirection!!.cartItemsSnap, viewModel.orderPaymentRedirection!!.cartId)
-                    orderWasPaid()
+                if (paymentViewModel.isOnlinePaymentRequested) {
+                    paymentViewModel.onlinePaymentDone()
                 } else {
                     displaySnackbar(string.payment_validation_error_drop)
                 }
@@ -146,19 +189,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
     }
 
-    override fun onResume() {
-        tagContext.updateCheckoutStep(PAIMENT)
-        super.onResume()
-    }
-
-    override fun onPause() {
-        dialog?.dismiss()
-        disposables.clear()
-        super.onPause()
-    }
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+
         if (resultCode != Activity.RESULT_OK) return
 
         when (requestCode) {
@@ -168,8 +201,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             ONLINE_PAYMENT_REQUEST_CODE -> {
                 data?.let {
                     val status = it.extras?.get(PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER) as CBPaymentStatus
+                    Log.d("testPAYBOX", "PaymentAct::onActResult: status; $status, ordierId: ${it.extras?.getString(PaymentWebViewActivity.PAYMENT_ORDER_ID_PARAMETER)}")
                     when (status) {
-                        SUCCESS -> orderWasPaid()
+                        SUCCESS -> paymentViewModel.onPayboxPaymentDone(it.extras?.getString(PaymentWebViewActivity.PAYMENT_ORDER_ID_PARAMETER))
                         FAIL_SECURITY,
                         FAIL,
                         TIMEOUT,
@@ -181,6 +215,18 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 }
             }
         }
+    }
+
+
+    override fun onResume() {
+        tagContext.updateCheckoutStep(PAIMENT)
+        super.onResume()
+    }
+
+    override fun onPause() {
+        dialog?.dismiss()
+        disposables.clear()
+        super.onPause()
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -202,54 +248,23 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     /*      Private      */
     /* ***************** */
 
-    private fun validate() {
-        if (!paymentViewModel.validate()) return
-        if (FeatureFlippingConfig.isMaxPaymentReachedEnabled()) {
-            val maxOrderAmountReachedResult = viewModel.checkMaxAllowedOrderReached()
-            if (maxOrderAmountReachedResult.first && maxOrderAmountReachedResult.second != null) {
-                showBusinessExceptionDialog(getString(R.string.shopping_cart_validation_warning_max_dialog_msg, maxOrderAmountReachedResult.second))
-                return
-            }
-        }
-        if (isPaymentValid()) {
-            tagGaPayementEvent()
-            viewModel.paymentDetailsViewModel = paymentViewModel.paymentDetails.get()
-            if (viewModel.isOnlinePayment()) placeOrderWithPayment()
-            else placeOrder()
-        }
-    }
-
     private fun tagGaPayementEvent() {
         tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_loyalty_used), eventLabel = paymentViewModel.cashbackAmount.toString())
         tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_voucher_used), eventLabel = paymentViewModel.vouchersAmount.toString())
         tagManager.tagEvent(this, appellant = getString(R.string.interaction_checkout_discount_code_used), eventLabel = paymentViewModel.discountAmount.toString())
     }
 
-    private fun placeOrder() {
-        disposables += viewModel.observePlacingOrder()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { footerView?.startLoading() }
-                .doFinally { footerView?.stopLoading() }
-                .subscribe(
-                        {
-                            goTo(OrderRecapActivity.createIntent(this))
-                        },
-                        { throwable ->
-                            handleError(throwable)
-                        }
-                )
-        tagManager.sendPlaceOrder()
-    }
-
-
     private fun handleError(throwable: Throwable) {
-
         when (throwable) {
             is UnavailableProductException -> {
                 dialog = displayUnsynchronizedCartDialog {
                     leaveFlow(LEAVE_FLOW_RESULT_CODE)
                 }
+            }
+            is StockChangedProductsCheckout ->{
+                ShoppingCartStockChangedDialogFragment.newInstance(paymentViewModel.getCheckoutStockChangedProducts(throwable.productsId))
+                        .show(supportFragmentManager, this::class.java.simpleName)
+
             }
 
             is UnavailableTimeSlotException -> {
@@ -263,7 +278,19 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             is MaxVolumeExceededException -> {
                 handleMaxVolumeExceededException(throwable.maxVolume)
             }
-
+            is OrderErrorNeedReturnToCart ->{
+                if (throwable.needToBeTracked){
+                    CrashlyticsExceptionReporter.reportNotFatalException(throwable.throwable, PaymentActivity::class.simpleName.toString())
+                }
+                displaySnackbar(view = rootView.findViewById(R.id.recycler_view),
+                                actionResId = string.error_checkout_common_cta,
+                                snackbarType = SnackbarType.ERROR,
+                                action={
+                                    leaveFlow(LEAVE_FLOW_RESULT_CODE)
+                                },
+                                message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
+                                duration = Snackbar.LENGTH_INDEFINITE)
+            }
             else -> {
                 handleCommonError(throwable.cause ?: throwable)
             }
@@ -328,56 +355,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
     }
 
-    private fun placeOrderWithPayment() {
-        disposables += viewModel.observePlacingOrderWithPayment()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { footerView?.startLoading() }
-                .doFinally { footerView?.stopLoading() }
-                .subscribe(
-                        {
-                            if (viewModel.orderPaymentRedirection!!.url.contains(PAYLINE_TOKEN_PARAMETER_NAME)) {
-                                isOnlinePaymentRequested = true
-                                startActivity(Intent(ACTION_VIEW).apply { data = Uri.parse(viewModel.orderPaymentRedirection!!.url) })
-                            } else {
-                                goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url, viewModel.useCashback, viewModel.orderPaymentRedirection!!.cartItemsSnap, viewModel.orderPaymentRedirection!!.cartId), ONLINE_PAYMENT_REQUEST_CODE)
-                            }
-                        },
-                        { throwable ->
-                            handleError(throwable)
-                        }
-                )
-        tagManager.sendPlaceOrderWithPayment()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        isOnlinePaymentRequested = false
-    }
-
-    private fun orderWasPaid() {
-        disposables += viewModel.orderWasPaid()
-                .subscribeOn(ItmSchedulers.computation())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnError(Timber::e)
-                .subscribe({
-                               isOnlinePaymentRequested = false
-                               goTo(OrderRecapActivity.createIntent(this))
-                           }, {
-                               isOnlinePaymentRequested = false
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.orderWasPaid()")
-                           })
-
-    }
-
-    private fun isPaymentValid(): Boolean {
-        viewModel.updateFromCheckoutInfosRepository()
-
-        val validationResult = viewModel.validatePaymentOption()
-        val paymentCardResult = viewModel.validatePaymentCard()
-        return validationResult.value && (paymentCardResult.value || FeatureFlippingConfig.isPaylineEnabled())
-    }
 
     private fun displayPaymentErrorDialog(status: CBPaymentStatus) {
         dialog = AlertDialogHelper(this)
@@ -405,5 +382,10 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             ERROR -> R.string.payment_error_dialog_desc_error
             else -> R.string.payment_error_dialog_desc_error
         }
+    }
+
+    override fun onDismiss(dialog: DialogInterface?) {
+        //in case of stock partiel
+        leaveFlow(LEAVE_FLOW_RESULT_CODE)
     }
 }

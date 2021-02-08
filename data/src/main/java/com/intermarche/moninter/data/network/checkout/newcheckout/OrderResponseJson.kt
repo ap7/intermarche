@@ -67,3 +67,13 @@ data class OrderResponseJson(
         CONTACT_STORE
     }
 }
+
+// OrderValidationJson is similar to a OrderResponseJson in offline payment situation.
+data class OrderValidationJson(
+    @SerializedName("id") val id: String?,
+    @SerializedName("amount") val amount: Double?,
+    @SerializedName("smsInfos") val smsInfos: SmsInfosJson?,
+    @SerializedName("valuations") val valuations: ValorizationJson?,
+    @SerializedName("shippingAddress") val shippingAddress: UserAddressJson?,
+    @SerializedName("billingAddress") val billingAddress: UserAddressJson?,
+    @SerializedName("orders") val orders: List<OrderResponseJson.OrderJson>?)

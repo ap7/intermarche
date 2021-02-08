@@ -24,8 +24,10 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
         disposable += getOrderValidationUseCase.validateOrder(token)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ paymentResponse ->
-                               resultObserver.postValue(paymentResponse.commandId)
+                .subscribe({
+                    // TODO: 20210205 - refact this result observer, as no data are send
+                    //  in result anymore.
+                    resultObserver.postValue("")
                            }, {
                                if (it is UnavailableServiceException) {
                                    resultObserver.postValue(ERROR_ACTION_RETRY)

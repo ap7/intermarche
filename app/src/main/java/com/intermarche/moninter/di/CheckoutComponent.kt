@@ -1,6 +1,7 @@
 package com.intermarche.moninter.di
 
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
+import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
@@ -26,6 +27,7 @@ interface CheckoutComponent {
     fun inject(activity: DeliveryMethodsActivity)
     fun inject(activity: CheckoutRecapActivity)
     fun inject(activity: PaymentActivity)
+    fun inject(activity: PaymentValidationActivity)
     fun inject(activity: OrderRecapActivity)
     fun inject(activity: PaymentWebViewActivity)
     fun inject(activity: DeliveryServicesProvidersActivity)

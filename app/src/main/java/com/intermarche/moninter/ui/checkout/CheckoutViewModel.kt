@@ -369,7 +369,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     /**
      * Prepare data for the CheckoutRecapActivity
      */
-    fun updateFromCheckoutInfosRepository() {
+    fun updateFromCheckoutInfosRepository(paymentDetailsViewModel: PaymentDetailsViewModel? = null) {
         val data = checkoutInfosRepository.checkoutData
 
         // DeliveryMethods could have changed, reset accordingly.
@@ -395,6 +395,13 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         // Payment
         form.paymentMethod = data.getMethod()?.paymentsList?.firstOrNull { it.type == data.paymentType }?.toUiPaymentOption(androidResources)
         form.paymentCard = data.paymentCard
+
+        if (paymentDetailsViewModel != null) {
+            this.paymentDetailsViewModel = paymentDetailsViewModel
+        }
+        data.orderId?.let { orderId ->
+            orderRecap = OrderRecap(orderId, shoppingCart.getItems(ITM).toList(), shoppingCart.cartId)
+        }
     }
 
     /**

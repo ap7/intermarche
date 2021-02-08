@@ -5,26 +5,27 @@ import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.checkout.OrderErrorMapper
-import com.intermarche.moninter.domain.loyalty.BasketNotSyncedException
-import com.intermarche.moninter.domain.loyalty.BillingAddressNotFoundException
-import com.intermarche.moninter.domain.loyalty.EmptyCartException
-import com.intermarche.moninter.domain.loyalty.LoyaltyBalanceExceededException
-import com.intermarche.moninter.domain.loyalty.MaxAmountExceededException
-import com.intermarche.moninter.domain.loyalty.MaxVolumeExceededException
-import com.intermarche.moninter.domain.loyalty.MinAmountNotReachedException
-import com.intermarche.moninter.domain.loyalty.MissingRequestParameterException
-import com.intermarche.moninter.domain.loyalty.MkpSellerNotFoundException
-import com.intermarche.moninter.domain.loyalty.OrderException
-import com.intermarche.moninter.domain.loyalty.UnavailableDeliverySlotException
-import com.intermarche.moninter.domain.loyalty.UnavailableProductException
-import com.intermarche.moninter.domain.loyalty.UnavailableTimeSlotException
-import com.intermarche.moninter.domain.loyalty.UnknownCustomerException
-import com.intermarche.moninter.domain.loyalty.UnknownOrderRankException
-import com.intermarche.moninter.domain.loyalty.UnknownSalePointException
-import com.intermarche.moninter.domain.loyalty.UnsupportedCartsTypeException
-import com.intermarche.moninter.domain.loyalty.UnsupportedPaymentProviderException
-import com.intermarche.moninter.domain.loyalty.UnsupportedPaymentTypeException
-import com.intermarche.moninter.domain.loyalty.UnsynchronizedCustomerException
+import com.intermarche.moninter.domain.order.BillingAddressNotFoundException
+import com.intermarche.moninter.domain.order.EmptyCartException
+import com.intermarche.moninter.domain.order.LoyaltyBalanceExceededException
+import com.intermarche.moninter.domain.order.MaxAmountExceededException
+import com.intermarche.moninter.domain.order.MaxVolumeExceededException
+import com.intermarche.moninter.domain.order.MinAmountNotReachedException
+import com.intermarche.moninter.domain.order.MissingRequestParameterException
+import com.intermarche.moninter.domain.order.MkpSellerNotFoundException
+import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
+import com.intermarche.moninter.domain.order.OrderException
+import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
+import com.intermarche.moninter.domain.order.UnavailableDeliverySlotException
+import com.intermarche.moninter.domain.order.UnavailableProductException
+import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
+import com.intermarche.moninter.domain.order.UnknownCustomerException
+import com.intermarche.moninter.domain.order.UnknownOrderRankException
+import com.intermarche.moninter.domain.order.UnknownSalePointException
+import com.intermarche.moninter.domain.order.UnsupportedCartsTypeException
+import com.intermarche.moninter.domain.order.UnsupportedPaymentProviderException
+import com.intermarche.moninter.domain.order.UnsupportedPaymentTypeException
+import com.intermarche.moninter.domain.order.UnsynchronizedCustomerException
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import java.util.regex.Pattern
 
@@ -35,7 +36,14 @@ class OrderErrorMapperImpl : OrderErrorMapper {
             is ShoppingCartConflictFoundException -> {
                 return throwable.synchronizedItems.conflict?.maxVolumeExceeded?.let {
                     MaxVolumeExceededException(throwable, it.toString())
-                } ?: UnavailableProductException(throwable)
+                } ?:kotlin.run {
+                    throwable.synchronizedItems.conflict?.let {
+                        if (it.stockChanged.isNotEmpty()){
+                          return StockChangedProductsCheckout(it.stockChanged)
+                        }
+                    }
+                    UnavailableProductException(throwable)
+                }
             }
 
             is BadRequestException -> {
@@ -52,11 +60,11 @@ class OrderErrorMapperImpl : OrderErrorMapper {
 
     fun getBadRequestException(errorCode: String?, errorMessage: String?, throwable: Throwable): Throwable {
         return when (errorCode) {
-            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND" -> {
+            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND","UNAVAILABLE_DELIVERY_SLOT" -> {
                 if (FeatureFlippingConfig.isUnavailableSlotsEnabled()) {
                     UnavailableTimeSlotException(errorCode, throwable)
                 } else {
-                    OrderException(throwable)
+                    OrderErrorNeedReturnToCart(throwable)
                 }
             }
             "LOYALTY_BALANCE_EXCEEDED" -> LoyaltyBalanceExceededException(throwable)
@@ -65,14 +73,13 @@ class OrderErrorMapperImpl : OrderErrorMapper {
                     val errorTextValues = errorMessage?.let {getErrorTextValues(it)}
                     errorTextValues?.get(MaxVolumeExceededException.MAX_VOLUME_TEXT_KEY)?.let {
                         MaxVolumeExceededException(throwable = throwable, maxVolume = it)
-                    } ?: OrderException(throwable)
+                    } ?: OrderErrorNeedReturnToCart(throwable)
                 } else {
-                    OrderException(throwable)
+                    OrderErrorNeedReturnToCart(throwable)
                 }
             }
             "MISSING_REQUEST_PARAMETER" -> MissingRequestParameterException(throwable)
             "EMPTY_CART" -> EmptyCartException(throwable)
-            "UNAVAILABLE_DELIVERY_SLOT" -> UnavailableDeliverySlotException(throwable)
             "UNKNOWN_CUSTOMER" -> UnknownCustomerException(throwable)
             "UNSYNCHRONIZED_CUSTOMER" -> UnsynchronizedCustomerException(throwable)
             "UNKNOWN_SALE_POINT" -> UnknownSalePointException(throwable)
@@ -80,13 +87,12 @@ class OrderErrorMapperImpl : OrderErrorMapper {
             "BILLING_ADDRESS_NOT_FOUND" -> BillingAddressNotFoundException(throwable)
             "MAX_AMOUNT_EXCEEDED" -> MaxAmountExceededException(throwable)
             "MIN_AMOUNT_NOT_REACHED" -> MinAmountNotReachedException(throwable)
-            "BASKET_NOT_SYNC" -> BasketNotSyncedException(throwable)
-            "UNSUPPORTED_PAYMENT_TYPE" -> UnsupportedPaymentTypeException(Throwable())
+            "UNSUPPORTED_PAYMENT_TYPE" -> UnsupportedPaymentTypeException(throwable)
             "UNSUPPORTED_PAYMENT_PROVIDER" -> UnsupportedPaymentProviderException(throwable)
             "MKP_SELLER_NOT_FOUND" -> MkpSellerNotFoundException(throwable)
             "UNSUPPORTED_CARTS_TYPE" -> UnsupportedCartsTypeException(throwable)
             else -> {
-                OrderException(throwable)
+                OrderErrorNeedReturnToCart(throwable)
             }
         }
     }

@@ -929,11 +929,6 @@ class AppModule(private val application: Application) {
     fun provideScoreInitExplanationViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): InnitExplanationViewModelFactory = InnitExplanationViewModelFactory(scoreLevelsRepository)
 
     @Provides
-    fun providePaymentValidationViewModelFactory(getOrderValidationUseCase: GetOrderValidationUseCase): PaymentValidationViewModelFactory {
-        return PaymentValidationViewModelFactory(getOrderValidationUseCase)
-    }
-
-    @Provides
     fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo): AppVersionStatusManager {
         return AppVersionStatusManager(versionStatusRepo)
     }

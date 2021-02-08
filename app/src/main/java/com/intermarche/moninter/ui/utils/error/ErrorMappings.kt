@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.data.network.account.activation.ErrorBody
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
+import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
 import com.intermarche.moninter.ui.account.loyalty.toMessageRes
 
 
@@ -42,6 +43,11 @@ fun Throwable.toCommonErrorString(resources: Resources, isWriteOperation: Boolea
 }
 
 fun generateMessage(error: NetworkBaseException, resources: Resources, writeOperation: Boolean, specificMessageRes: Int?, showServiceMessage: Boolean): String {
+    if (error is OrderErrorNeedReturnToCart){
+        (error.cause as? NetworkBaseException)?.let {
+           return generateMessage(it,resources=resources,writeOperation=true,specificMessageRes = null,showServiceMessage = true)
+        }
+    }
     return if (error is ApiException && showServiceMessage) {
         error.errorBody?.let { body ->
             try {

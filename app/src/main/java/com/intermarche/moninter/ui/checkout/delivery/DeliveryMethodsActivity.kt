@@ -70,7 +70,6 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (resultCode) {
             SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE -> mainViewModel.retryStepOne()
-            LEAVE_FLOW_RESULT_CODE -> finish()
         }
         super.onActivityResult(requestCode, resultCode, data)
     }

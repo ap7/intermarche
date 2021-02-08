@@ -64,13 +64,17 @@ class PaymentMethodViewModel(
     }
 
     fun isValid(): Boolean {
-        return selectedPaymentType != null
-            && if (selectedPaymentType == ONLINE &&
-                !FeatureFlippingConfig.isPaylineEnabled() && selectedPaymentCardId.get() < 0) {
-                cardErrorVisible.set(true)
-                parentViewModel.scrollTo(this)
-                false
-            } else true
+        if (selectedPaymentType == null) return false
+
+        if (selectedPaymentType == ONLINE
+            && !FeatureFlippingConfig.isPaylineEnabled() && selectedPaymentCardId.get() < 0) {
+            cardErrorVisible.set(true)
+            parentViewModel.scrollTo(this)
+            return false
+
+        } else {
+            return true
+        }
     }
 
     // *********************************************

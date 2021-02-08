@@ -29,7 +29,13 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        injector.appComponent().inject(this)
+        try {
+            injector.checkoutComponent().inject(this)
+        } catch(e: Exception) {
+            // abort if checkout component not ready.
+            handleRedirection(PaymentValidationViewModel.ERROR_ACTION_DROP)
+        }
+
         super.onCreate(savedInstanceState)
 
         viewModel = getViewModel {

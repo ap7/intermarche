@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -36,15 +37,13 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     override var screenNamesList: List<String>? = null
 
     companion object {
-        fun createIntent(source: Activity, url: String, useCashback: Boolean = false, cartItemsSnap: List<Item>, cartId: String?) = source.intentFor<PaymentWebViewActivity>().apply {
+        fun createIntent(source: Activity, url: String, useCashback: Boolean = false) = source.intentFor<PaymentWebViewActivity>().apply {
             putExtra(URL_PARAM, url)
             putExtra(USE_CASHBACK_PARAM, useCashback)
-
-            putExtra(CART_ITEMS_SNAP, cartItemsSnap.toJavaArrayList())
-            putExtra(CART_ID, cartId)
         }
 
         const val PAYMENT_STATUS_PARAMETER = "PAYMENT_STATUS_PARAMETER"
+        const val PAYMENT_ORDER_ID_PARAMETER = "PAYMENT_ORDER_ID_PARAMETER"
     }
 
     private val webView by bindView<WebView>(R.id.payment_webview)
@@ -53,15 +52,11 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
 
-    override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(newBase)
-    }
+
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
 
         val url = intent.getStringExtra(URL_PARAM)
-        val cartItemsSnap: ArrayList<Item> = intent.getParcelableArrayListExtra<Item>(CART_ITEMS_SNAP)
-        val cartId: String = intent.getStringExtra(CART_ID)
 
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
@@ -80,9 +75,12 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
             private fun shouldOverrideUrl(url: Uri): Boolean {
                 when {
                     url.isPaymentUrl() -> {
-                        viewModel.orderRecap = url.getQueryParameter(ORDER_ID_QUERY_PARAM)?.let { OrderRecap(it, cartItemsSnap.toList(), cartId) }
+                        Log.d("testPAYBOX", "isPaymentUrl: ${url.toString()}")
                         tagManager.sendOrderWithPaymentConfirmed()
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS) })
+                        setResult(Activity.RESULT_OK, Intent().apply {
+                            putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS)
+                            putExtra(PAYMENT_ORDER_ID_PARAMETER, url.getQueryParameter(ORDER_ID_QUERY_PARAM))
+                        })
                         finish()
                     }
                     url.isCancelUrl() -> {
@@ -151,5 +149,3 @@ private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"
 
 private const val URL_PARAM = "URL"
 private const val USE_CASHBACK_PARAM = "USE_CASHBACK"
-private const val CART_ITEMS_SNAP = "CART_ITEMS_SNAP"
-private const val CART_ID = "CART_ID"

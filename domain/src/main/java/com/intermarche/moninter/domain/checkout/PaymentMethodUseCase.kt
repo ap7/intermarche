@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.Fee
@@ -56,4 +57,20 @@ class PaymentMethodUseCase(
             checkoutInfosRepository.updateData(data)
         }
     }
+
+    @Throws(OnlineMaxOrderAmountReachedException::class)
+    fun validateAmount(totalCommand: Double): Boolean {
+        if (FeatureFlippingConfig.isMaxPaymentReachedEnabled()) {
+            val paymentOption = checkoutInfosRepository.checkoutData.getMethod()?.paymentsList
+                    ?.first { it.type == checkoutInfosRepository.checkoutData.paymentType }
+
+            if (paymentOption != null && paymentOption.isBlockingOrderAmount
+                    && totalCommand < paymentOption.maxOrderAmount) {
+                throw OnlineMaxOrderAmountReachedException(paymentOption.maxOrderAmount)
+            }
+        }
+        return true
+    }
+
+    class OnlineMaxOrderAmountReachedException(val maxOrderAmount: Double): BusinessException()
 }

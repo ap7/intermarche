@@ -5,29 +5,17 @@ import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
-import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
-import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
-import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
-import com.intermarche.moninter.domain.discount.DiscountCodeRepository
-import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
-import com.intermarche.moninter.domain.store.delivery.Amount
-import com.intermarche.moninter.domain.store.delivery.Fee
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
+import com.intermarche.moninter.domain.checkout.*
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.billingAddress
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -35,12 +23,10 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import com.intermarche.moninter.ui.store.delivery.Data as CheckoutData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
@@ -50,6 +36,8 @@ class PaymentViewModelTest {
     @Mock private lateinit var itmReductionsUseCase: UseItmReductionsUseCase
     @Mock private lateinit var totalCommandUseCase: TotalCommandUseCase
     @Mock private lateinit var checkoutAddressesUseCase: CheckoutAddressesUseCase
+    @Mock private lateinit var paymentUseCase: PaymentUseCase
+    @Mock private lateinit var getOrderValidationUseCase: GetOrderValidationUseCase
     @Mock lateinit var sharedPreferences: SharedPreferences
 
     @Mock private lateinit var validator: FormValidator
@@ -69,9 +57,10 @@ class PaymentViewModelTest {
 
         given(itmReductionsUseCase.getVouchersAvailableAmount()).willReturn(Single.just(0.0))
 
-        viewModel = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-                totalCommandUseCase, checkoutAddressesUseCase,
-                AndroidResources(RuntimeEnvironment.application))
+        viewModel = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase=paymentMethodUseCase,
+                                     totalCommandUseCase =  totalCommandUseCase, checkoutAddressesUseCase=checkoutAddressesUseCase, paymentUseCase = paymentUseCase,getOrderValidationUseCase = getOrderValidationUseCase,
+                                     resources=AndroidResources(RuntimeEnvironment.application),
+                                     getCheckoutStockChangedUseCase = mock(),formValidator = mock())
     }
 
     @Test
@@ -81,9 +70,10 @@ class PaymentViewModelTest {
         val totalPayable = BehaviorSubject.createDefault(20.0)
         given(totalCommandUseCase.totalPayable).willReturn(totalPayable)
 
-        viewModel = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-                totalCommandUseCase, checkoutAddressesUseCase,
-                AndroidResources(RuntimeEnvironment.application))
+        viewModel = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase=paymentMethodUseCase,
+                                     totalCommandUseCase =  totalCommandUseCase, checkoutAddressesUseCase=checkoutAddressesUseCase,paymentUseCase =  paymentUseCase,getOrderValidationUseCase = getOrderValidationUseCase,
+                                     resources=AndroidResources(RuntimeEnvironment.application),
+                                     getCheckoutStockChangedUseCase = mock(),formValidator = mock())
 
         // When
         totalPayable.onNext(19.0)

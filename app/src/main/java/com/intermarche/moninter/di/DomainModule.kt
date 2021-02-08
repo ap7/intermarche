@@ -11,26 +11,13 @@ import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.EmailActivationRepository
-import com.intermarche.moninter.domain.account.GetOptInsUseCase
-import com.intermarche.moninter.domain.account.NewsletterService
-import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
-import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.account.SyncAccountService
-import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
-import com.intermarche.moninter.domain.account.UpdateProfileInteractor
-import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
-import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
-import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.*
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -45,7 +32,6 @@ import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInterac
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
-import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -55,18 +41,10 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
-import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
-import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
-import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
-import com.intermarche.moninter.domain.store.StoreRepository
-import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
+import com.intermarche.moninter.domain.store.*
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
-import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
-import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
-import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
-import com.intermarche.moninter.domain.store.shop.GetShopUseCase
-import com.intermarche.moninter.domain.store.shop.ShopRepository
+import com.intermarche.moninter.domain.store.shop.*
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.DefaultNow
@@ -317,11 +295,6 @@ class DomainModule {
             shoppingCart: ShoppingCart
         ): GetDeliveriesUseCase = GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
 
-    @Provides
-    @Singleton
-    fun provideGetOrderValidationUseCase(paymentRepository: PaymentRepository,
-                                         orderValidationRepository: OrderValidationRepository,
-                                         onlinePreferences: OnlinePreferences): GetOrderValidationUseCase = GetOrderValidationUseCase(paymentRepository, orderValidationRepository, onlinePreferences)
 
     @Provides
     @Singleton

@@ -88,6 +88,7 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
         setResult(resultCode)
         tagManager.sendAbortCheckout()
         finish()
+        goTo(ShoppingCartActivity.createIntent(this))
     }
 
     protected fun initCheckoutFooter(actionNameResource: Int,

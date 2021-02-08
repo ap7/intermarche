@@ -806,6 +806,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         return showAlertDialog {
             setTitle(R.string.checkout_conflict_dialog_tunel2_title)
             setMessage(resources.getString(R.string.checkout_conflict_dialog_tunel2_msg))
+            setCancelable(false)
             setPositiveButton(R.string.checkout_conflict_dialog_tunel2_cta) { dialog, _ ->
                 dialog.dismiss()
                 onDismiss.invoke()

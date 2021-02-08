@@ -300,6 +300,7 @@
     <string name="error_operation_failed_title">Aie !Aie !Aie !</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
     <string name="error_pel_not_configured">Vos moyens de paiement enregistrés ne sont pas disponibles dans ce magasin.</string>
+    <string name="error_checkout_common_cta">Voir mon panier</string>
 
     <!-- favourite Products -->
     <string name="favourite_title">Mes produits habituels</string>

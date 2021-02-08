@@ -1,7 +1,8 @@
 package com.intermarche.moninter.data.payment
 
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderValidationRequestBody
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationResponse
+import com.intermarche.moninter.domain.payment.OrderValidationResponse
+
 import io.reactivex.Single
 import retrofit2.http.Body
 import retrofit2.http.PUT

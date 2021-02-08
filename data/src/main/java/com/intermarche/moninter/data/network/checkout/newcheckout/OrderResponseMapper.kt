@@ -6,24 +6,15 @@ import com.intermarche.moninter.data.network.cart.newcart.toDomain
 import com.intermarche.moninter.data.network.checkout.OrderRequestJson.SmsInfosJson
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderJson
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.CANCELED
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.CONTACT_STORE
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.DELIVERED
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.DELIVERY_IN_PROGRESS
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.INITIALIZED
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.PENDING
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.PREPARATION_IN_PROGRESS
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.PREPARED
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.REFUSED
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.SENT_BO
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.SENT_BO_FAILED
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.VALIDATED
+import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.*
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.Order
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus
+import com.intermarche.moninter.domain.order.OrderPlaced
 
 
 fun OrderResponseJson.toOrderResponse(countries: List<Country>): OrderResponse {
@@ -36,6 +27,17 @@ fun OrderResponseJson.toOrderResponse(countries: List<Country>): OrderResponse {
                          valuations?.toDomain(),
                          url,
                          paymentType)
+}
+
+fun OrderValidationJson.toOrderRecap(countries: List<Country>): OrderData {
+    return OrderData(amount,
+            billingAddress?.asUserAddress(countries.associateBy { it.code }),
+            id,
+            orders?.map { it.toOrder() },
+            shippingAddress?.asUserAddress(countries.associateBy { it.code }),
+            smsInfos?.toSmsInfo(),
+            valuations?.toDomain(),
+            OrderPlaced.PaymentOption.Type.ONLINE.name)
 }
 
 private fun SmsInfosJson.toSmsInfo(): SmsInfos {

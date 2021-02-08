@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.cart.view
 
+import android.content.DialogInterface
+import android.content.DialogInterface.OnDismissListener
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -15,6 +17,7 @@ import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.toJavaArrayList
 import java.util.Locale
+
 
 class ShoppingCartStockChangedDialogFragment : DialogFragment() {
 
@@ -65,6 +68,10 @@ class ShoppingCartStockChangedDialogFragment : DialogFragment() {
         }
     }
 
+    override fun onDismiss(dialog: DialogInterface) {
+        super.onDismiss(dialog)
+        (activity as? OnDismissListener)?.onDismiss(dialog)
+    }
 
     companion object {
         const val ITEMS_KEY = "item_key"

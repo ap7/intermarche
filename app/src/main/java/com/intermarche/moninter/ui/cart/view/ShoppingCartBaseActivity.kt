@@ -86,7 +86,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         internal const val REPLACE_REQUEST_CODE = 170
         internal const val COMPLETE_FORM_REQUEST_CODE = 15
         internal const val COMPLETE_CONFLICT_DELETION_CODE = 140
-
         const val EXTRA_PAYMENT_ERROR = "extra-payment-error"
 
     }

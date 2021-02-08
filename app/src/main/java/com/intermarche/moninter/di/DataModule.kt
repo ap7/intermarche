@@ -315,12 +315,6 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideOrderValidationRepository(checkoutTunnelApi: CheckoutTunnelApi): OrderValidationRepository {
-        return OrderValidationRepositoryImpl(checkoutTunnelApi)
-    }
-
-    @Provides
-    @Singleton
     fun provideLocalShoppingCartDao(shoppingcartItemsDao: ShoppingCartItemsDao, context: Context): LocalShoppingCartDao {
         return LocalShoppingCartDao(shoppingcartItemsDao, context)
     }

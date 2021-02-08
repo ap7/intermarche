@@ -2,57 +2,32 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.LinkDispatcherActivity
-import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.wording.WordingService
-import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.BuildTypeActivity
-import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.SignOutActivity
-import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
-import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
-import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationLegacyActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
-import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
-import com.intermarche.moninter.ui.tos.TosFragment
-import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFragment
-import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
-import com.intermarche.moninter.ui.account.loyalty.voucher.LoadedVouchersFragment
-import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity
-import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersFragment
-import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersListFragment
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
+import com.intermarche.moninter.ui.account.loyalty.*
+import com.intermarche.moninter.ui.account.loyalty.voucher.*
 import com.intermarche.moninter.ui.account.management.*
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressRestrictZipcodeFragment
-import com.intermarche.moninter.ui.account.management.discount.AccountCouponsFragment
-import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodeDetailsFragment
-import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodesFragment
-import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
-import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsMainFragment
+import com.intermarche.moninter.ui.account.management.discount.*
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
-import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
 import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingFragment
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoMilestoneActivity
+import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.PlaceholderMarketPlaceOrdersListFragment
-import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsActivity
-import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
-import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
-import com.intermarche.moninter.ui.account.sav.OrdersListSavActivity
-import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
+import com.intermarche.moninter.ui.account.sav.*
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
@@ -64,12 +39,7 @@ import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
-import com.intermarche.moninter.ui.favourite.FavouriteActivity
-import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
-import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
-import com.intermarche.moninter.ui.favourite.FavouriteShoppingListsActivity
-import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment
+import com.intermarche.moninter.ui.favourite.*
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -79,8 +49,8 @@ import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
-import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
+import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationSourcesActivity
 import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -90,12 +60,7 @@ import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
-import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
-import com.intermarche.moninter.ui.prospectus.view.ProspectusFiltersFragment
-import com.intermarche.moninter.ui.prospectus.view.ProspectusGridFragment
-import com.intermarche.moninter.ui.prospectus.view.ProspectusPagesFragment
-import com.intermarche.moninter.ui.prospectus.view.ProspectusSortedListFragment
-import com.intermarche.moninter.ui.prospectus.view.ProspectusSubFiltersFragment
+import com.intermarche.moninter.ui.prospectus.view.*
 import com.intermarche.moninter.ui.search.ScanStoreNoEcommerceEmptyStateActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -114,8 +79,10 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
+import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugDetailActivity
 import com.intermarche.moninter.ui.tos.TosActivity
+import com.intermarche.moninter.ui.tos.TosFragment
 import com.intermarche.moninter.ui.widget.GaClickListener
 import dagger.Component
 import javax.inject.Singleton
@@ -241,7 +208,6 @@ interface AppComponent {
     fun inject(additivesSourcesActivity: ProductAdditivesExplanationSourcesActivity)
     fun inject(queueActivity: QueueActivity)
     fun inject(scoreInnitExplanationDialogFragment: ScoreInnitExplanationDialogFragment)
-    fun inject(paymentValidationActivity: PaymentValidationActivity)
 
     fun inject(tagDebugActivity: TagDebugActivity)
     fun inject(tagDebugDetailActivity: TagDebugDetailActivity)

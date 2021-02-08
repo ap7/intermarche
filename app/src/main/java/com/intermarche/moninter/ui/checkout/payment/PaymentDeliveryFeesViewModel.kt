@@ -52,6 +52,6 @@ class PaymentDeliveryFeesLineViewModel(
     override val layout: Int = R.layout.payment_delivery_fees_line
     override val variable: Int = BR.model
 
-    val isFree = price?: 0 == 0
+    val isFree = (price?: 0.0) == 0.0
     val priceFormatted = PriceFormatter.format(price = price?: 0.0)
 }

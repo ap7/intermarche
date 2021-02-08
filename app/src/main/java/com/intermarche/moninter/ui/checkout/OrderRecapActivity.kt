@@ -82,6 +82,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity, f
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
+        viewModel.updateFromCheckoutInfosRepository()
         viewModel.inValidateCacheAfterOrder()
         supportActionBar?.setDisplayShowTitleEnabled(true)
         order_recap_price_list.go()

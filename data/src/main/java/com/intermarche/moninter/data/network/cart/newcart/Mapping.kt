@@ -61,7 +61,8 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
         carts = carts?.map { it.toDomain() },
         defaultPayments = defaultPayments?.map {
             it.paymentType.toPaymentType()
-        }
+        },
+        isPresentAlcoholProduct = isPresentAlcoholProduct?: false
 )
 
 private fun CartJson.toDomain(): Cart = Cart(

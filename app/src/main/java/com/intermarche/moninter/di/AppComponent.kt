@@ -221,7 +221,6 @@ interface AppComponent {
     fun inject(tosFragment: TosFragment)
     fun inject (tosActivity: TosActivity)
     fun inject(shoppingCartActivityV2: ShoppingCartActivityV2)
-    fun inject(activity: CheckoutAlcoholWarningActivity)
     fun inject(activity:ScanStoreNoEcommerceEmptyStateActivity)
 
 }

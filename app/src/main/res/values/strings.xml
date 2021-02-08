@@ -1962,7 +1962,7 @@
     <string name="recap_billing_address_title">ADRESSE DE FACTURATION</string>
 	<string name="recap_pickup_address_title">POINT DE RETRAIT</string>
 	<string name="recap_delivery_address_title">ADDRESSE DE LIVRAISON</string>
-    <string name="recap_tracking_address_sub_title">SUIVIE DE COMMANDE</string>
+    <string name="recap_tracking_address_sub_title">SUIVI DE COMMANDE</string>
     <string name="resource_tracking_phone_message">Ce numéro sera utilisé si le(s) vendeur(s) ont besoin de vous contacter</string>
     <string name="recap_tracking_contact_sub_title">Contact</string>
     <string name="recap_send_message_confirm_title">Confirmation de préparation</string>

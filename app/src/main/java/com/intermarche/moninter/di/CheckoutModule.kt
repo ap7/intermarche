@@ -40,6 +40,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.PaymentValidationViewModelFactory
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerMainViewModelFactory
@@ -103,6 +104,12 @@ class CheckoutModule {
             saveStartTime()
         }
     }
+
+    @Provides
+    @CheckoutScope
+    fun provideCheckoutAlcoholWarningViewModelFactory(totalCommandUseCase: TotalCommandUseCase
+        ) = CheckoutAlcoholWarningViewModelFactory(totalCommandUseCase)
+
 
     @Provides
     @CheckoutScope

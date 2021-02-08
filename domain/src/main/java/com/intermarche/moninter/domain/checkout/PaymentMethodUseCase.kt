@@ -24,7 +24,7 @@ class PaymentMethodUseCase(
             else emptyList()
         }
 
-    val pickedPackages get() = checkoutInfosRepository.checkoutData.deliveries.mkpDeliveryMethods
+    val pickedPackages get() = checkoutInfosRepository.checkoutData.pickedPackages
 
     val paymentTypes: List<Type>
         get() {

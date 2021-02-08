@@ -6,6 +6,7 @@ import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.delivery.ClosedRayonDialogAlert
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersActivity
@@ -24,6 +25,7 @@ import dagger.Subcomponent
 @CheckoutScope
 @Subcomponent(modules = [(CheckoutModule::class)])
 interface CheckoutComponent {
+    fun inject(activity: CheckoutAlcoholWarningActivity)
     fun inject(activity: DeliveryMethodsActivity)
     fun inject(activity: CheckoutRecapActivity)
     fun inject(activity: PaymentActivity)

@@ -22,7 +22,9 @@ class SynchronizeCartResponseJson {
             @SerializedName("itemsNumber") val numberItems: Int,
             @SerializedName("metaData") val metaData: MetaDataJson? = null,
             @SerializedName("carts") val carts: List<CartJson>? = null,
-            @SerializedName("defaultPayments") val defaultPayments: List<DefaultPayment>? = null) {
+            @SerializedName("defaultPayments") val defaultPayments: List<DefaultPayment>? = null,
+            @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null
+            ) {
 
         data class DefaultPayment(@SerializedName("paymentType") val paymentType: String? = null)
 

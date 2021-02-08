@@ -1,6 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
-interface OrderErrorMapper {
+interface ErrorMapper {
 
     fun getErrorFromException(throwable: Throwable) : Throwable
 }

@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.checkout.*
 import com.intermarche.moninter.domain.checkout.newcheckout.OnlineOrderResponse
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
@@ -307,10 +308,10 @@ class PaymentViewModel(
     }
 
     private fun buildPackagesItems(list: MutableList<AutobindedViewModel>) {
-        paymentMethodUseCase.pickedPackages?.entries?.forEachIndexed { index, (seller, pkgs) ->
+        paymentMethodUseCase.pickedPackages.entries.forEachIndexed { index, (seller, pkgs) ->
             list.add(CartHeaderViewModel(
                     sellerId = seller.id,
-                    sellerName = seller.name?: "",
+                    sellerName = seller.name ?: "",
                     cartNumber = index + if (paymentMethodUseCase.hasItmDeliveries) 2 else 1,
                     cartsCount = totalCommandUseCase.sellerCount,
                     price = seller.amount ?: 0.0,
@@ -345,7 +346,7 @@ class PaymentViewModel(
     private fun buildPaymentMethodsItems(list: MutableList<AutobindedViewModel>) {
         list.add(paymentMethodViewModel)
 
-        list.add(object: AutobindedViewModel {
+        list.add(object : AutobindedViewModel {
             override val layout: Int = R.layout.alcohol_law_layout
             override val variable: Int = BR.model
         })
@@ -371,29 +372,29 @@ class PaymentViewModel(
         //initAddresses
         compositeDisposable += checkoutAddressesUseCase.getCheckoutAddresses()
                 .subscribe({ (billingAddress, shippingAddress, pickupAddress) ->
-                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-                        addressesViewModel = OrderRecapAddressesViewHolder(
-                                billingAddress = billingAddress,
-                                shippingAddress = shippingAddress,
-                                pickUpAddress = pickupAddress)
-                    } else {
-                        billingAddressViewModel = BillingUserAddressViewModel(
-                                billingAddress,
-                                { actionOpenActivity.postValue(ActivityType.EDIT_BILLING_ADDRESS) },
-                                R.string.payment_billing_address)
-                    }
-                    refreshItems()
-                }, { Timber.e(it) })
+                               if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                                   addressesViewModel = OrderRecapAddressesViewHolder(
+                                           billingAddress = billingAddress,
+                                           shippingAddress = shippingAddress,
+                                           pickUpAddress = pickupAddress)
+                               } else {
+                                   billingAddressViewModel = BillingUserAddressViewModel(
+                                           billingAddress,
+                                           { actionOpenActivity.postValue(ActivityType.EDIT_BILLING_ADDRESS) },
+                                           R.string.payment_billing_address)
+                               }
+                               refreshItems()
+                           }, { Timber.e(it) })
 
         compositeDisposable += itmReductionsUseCase.getVouchersAvailableAmount()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.io())
                 .subscribe({
-                    if (it != 0.0) {
-                        coupons = PaymentVouchersViewModel(it, resources, itmReductionsUseCase)
-                        refreshItems()
-                    }
-                }, { Timber.e(it) })
+                               if (it != 0.0) {
+                                   coupons = PaymentVouchersViewModel(it, resources, itmReductionsUseCase)
+                                   refreshItems()
+                               }
+                           }, { Timber.e(it) })
     }
 
     override fun onCleared() {

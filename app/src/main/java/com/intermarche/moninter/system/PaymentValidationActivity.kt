@@ -62,13 +62,15 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
                 action = ACTION_PAYMENT_RETRY
             })
 
-            PaymentValidationViewModel.ERROR_ACTION_DROP -> goTo(ShoppingCartActivity.createIntent(this, true))
+            PaymentValidationViewModel.ERROR_ACTION_DROP -> goTo(ShoppingCartActivity.createIntent(this, R.string.payment_validation_error_drop))
+
+            PaymentValidationViewModel.ERROR_ACTION_PAYMENT_REFUSED -> goTo(ShoppingCartActivity.createIntent(this, R.string.error_validation_payment_refused))
 
             else -> goTo(PaymentActivity.createIntent(this).apply {
                 putExtra(PaymentActivity.PAYLINE_PAYMENT_COMMAND_ID, commandId)
             })
         }
-
+        
         finish()
     }
 }

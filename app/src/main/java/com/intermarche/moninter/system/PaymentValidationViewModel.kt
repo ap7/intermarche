@@ -2,6 +2,7 @@ package com.intermarche.moninter.system
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.intermarche.moninter.data.network.checkout.PaylineTransactionRefusedException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -11,6 +12,7 @@ import io.reactivex.rxkotlin.plusAssign
 class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrderValidationUseCase) : ViewModel() {
 
     companion object {
+        const val ERROR_ACTION_PAYMENT_REFUSED = "error-action-payment-refuesed"
         const val ERROR_ACTION_DROP = "error-action-drop"
         const val ERROR_ACTION_RETRY = "error-action-retry"
     }
@@ -29,10 +31,18 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
                     //  in result anymore.
                     resultObserver.postValue("")
                            }, {
-                               if (it is UnavailableServiceException) {
-                                   resultObserver.postValue(ERROR_ACTION_RETRY)
-                               } else {
-                                   resultObserver.postValue(ERROR_ACTION_DROP)
+
+                               when (it) {
+                                   is UnavailableServiceException -> {
+                                       resultObserver.postValue(ERROR_ACTION_RETRY)
+                                   }
+                                   is PaylineTransactionRefusedException -> {
+                                       resultObserver.postValue(ERROR_ACTION_PAYMENT_REFUSED)
+                                   }
+
+                                   else -> {
+                                       resultObserver.postValue(ERROR_ACTION_DROP)
+                                   }
                                }
                            })
     }

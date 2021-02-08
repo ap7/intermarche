@@ -4,7 +4,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
-import com.intermarche.moninter.domain.checkout.OrderErrorMapper
+import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.order.BillingAddressNotFoundException
 import com.intermarche.moninter.domain.order.EmptyCartException
 import com.intermarche.moninter.domain.order.LoyaltyBalanceExceededException
@@ -29,7 +29,7 @@ import com.intermarche.moninter.domain.order.UnsynchronizedCustomerException
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import java.util.regex.Pattern
 
-class OrderErrorMapperImpl : OrderErrorMapper {
+class OrderErrorMapper : ErrorMapper {
 
     override fun getErrorFromException(throwable: Throwable): Throwable {
         return when (throwable) {

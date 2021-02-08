@@ -32,7 +32,7 @@ import org.mockito.junit.MockitoJUnitRunner
 class OrderErrorMapperTest {
 
 
-    lateinit var orderErrorRepository: OrderErrorMapperImpl
+    lateinit var orderErrorRepository: OrderErrorMapper
     @Mock private lateinit var mockPreferences: SharedPreferences
 
     @Before
@@ -40,7 +40,7 @@ class OrderErrorMapperTest {
         given(mockPreferences.getBoolean(eq(FeatureFlippingConfig.getUnavailableSlotsId()), any())).willReturn(true)
         given(mockPreferences.getBoolean(eq(FeatureFlippingConfig.get60lErrorManagementId()), any())).willReturn(true)
         FeatureFlippingLocal.init(mockPreferences)
-        orderErrorRepository = OrderErrorMapperImpl()
+        orderErrorRepository = OrderErrorMapper()
     }
 
     @Test

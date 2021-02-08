@@ -43,21 +43,23 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         private const val CART_MKP_SCREEN_NAME = "commandes_mon_panier_mkp"
         private const val CAME_FROM_DOUBLE_CART = "come_from_double_cart"
         const val EXTRA_PAYMENT_ERROR = "extra-payment-error"
-        fun createIntent(source: Context, paymentError: Boolean = false) = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        const val ERROR_RES_UNAVAILABLE = -1
+
+        fun createIntent(source: Context, paymentErrorMsgRes: Int? = null) = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
             source.intentFor<ShoppingCartActivityV2>().apply {
-                putExtra(EXTRA_PAYMENT_ERROR, paymentError)
+                putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
             }
         } else {
             (if (FeatureFlippingConfig.isMarketplaceEnabled()) source.intentFor<TwoShoppingCartActivity>() else source.intentFor<ShoppingCartActivity>()).apply {
-                putExtra(EXTRA_PAYMENT_ERROR, paymentError)
+                putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
             }
         }
 
-        fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType, paymentError: Boolean = false) =
+        fun createIntent(source: Context, doubleCart: Boolean, cartType: CartType, paymentErrorMsgRes: Int? = null) =
                 source.intentFor<ShoppingCartActivity>().apply {
                     putExtra(CAME_FROM_DOUBLE_CART, doubleCart)
                     putExtra(CART_TYPE_EXTRA_KEY, cartType)
-                    putExtra(EXTRA_PAYMENT_ERROR, paymentError)
+                    putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
                 }
 
     }

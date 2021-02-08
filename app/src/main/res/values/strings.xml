@@ -1985,5 +1985,7 @@
     <!--scan etandu-->
     <string name="product_soon_availble">Bientôt Disponible</string>
     <string name="product_not_availble">Produit Indisponible</string>
+    
+    <string name="error_validation_payment_refused">Paiement refusé</string>
 </resources>
 

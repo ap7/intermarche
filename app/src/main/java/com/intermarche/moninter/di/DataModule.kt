@@ -63,6 +63,8 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.newcart.CartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkDeliveryMethodsRepository
+import com.intermarche.moninter.data.network.checkout.OrderErrorMapper
+import com.intermarche.moninter.data.network.checkout.ValidationErrorMapper
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.newcheckout.DeliveriesRepositoryImpl
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderValidationRepositoryImpl
@@ -128,6 +130,7 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
+import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
@@ -772,4 +775,14 @@ class DataModule {
     fun provideSuggestionsRemoteRepository(remoteConfigContract: RemoteConfigContract): SuggestionsConfigRepository {
         return SuggestionsConfigRepositoryImpl(remoteConfigContract)
     }
+
+    @Provides
+    @Singleton
+    @ValidationErrorQualifier
+    fun provideValidationErrorMapper(gson: Gson): ErrorMapper = ValidationErrorMapper(gson)
+
+    @Provides
+    @Singleton
+    @OrderErrorQualifier
+    fun provideOrderErrorMapper(): ErrorMapper = OrderErrorMapper()
 }

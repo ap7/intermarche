@@ -34,7 +34,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.OrderErrorMapper
+import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -116,7 +116,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                         tagContext: TagContext,
                         val tagManager: TagManager,
                         val adsFactory: AdsFactory,
-                        val orderErrorMapper: OrderErrorMapper,
+                        val orderErrorMapper: ErrorMapper,
                         val paymentUseCase: PaymentUseCase) : BaseShoppingCartViewModel(shoppingCart, locale = Locale.FRANCE, userStoresManager = storesManager, userSession = userSession, tagContext = tagContext, deliveriesUseCase = getDeliveriesUseCase) {
 
     val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
@@ -409,8 +409,6 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
      */
     fun updateToCheckoutInfosRepository() {
         val data = checkoutInfosRepository.checkoutData
-
-        data.pickedShippingAddress = pickedShippingAddress
 
         data.isDeliveryInstructionsOn = shippingInstructionsSwitch
         data.deliveryInstructions = shippingInstructions

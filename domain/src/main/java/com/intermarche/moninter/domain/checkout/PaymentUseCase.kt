@@ -15,7 +15,7 @@ import io.reactivex.Single
 class PaymentUseCase(private val userStoresManager: UserStoresManager,
                      private val checkoutInfosRepository: CheckoutInfosRepository,
                      private val orderRepository: OrderRepository,
-                     private val orderErrorMapper: OrderErrorMapper,
+                     private val orderErrorMapper: ErrorMapper,
                      private val shoppingCartRepository: ShoppingCartRepository,
                      private val onlinePreferences: OnlinePreferences,
                      private val checkoutLegacyRepo: CheckoutLegacyRepo) {
@@ -31,7 +31,7 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
 
     //Paiement à la réception
     fun placeOrderOffline(serviceProvider: ServiceProvider? = null): Single<out OrderContractOffline> {
-        return if (FeatureFlippingConfig.isMarketplacev2Enabled()){
+        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
             orderOffline()
         } else {
             orderOfflineLegacy(serviceProvider)

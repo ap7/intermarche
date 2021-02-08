@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.cart.v2
 
 import android.annotation.SuppressLint
 import android.os.Bundle
-import com.criteo.storetailsdk.tracker.utils.StoTrackerUtils
 import com.criteo.storetailsdk.view.managing.StoPageType.StoCheckoutPage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -71,15 +70,19 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
     }
 
     override fun showPaymentErrorMessage() {
-        if (!isErrorDisplayed && intent?.getBooleanExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, false) == true) {
-            displaySnackbar(string.payment_validation_error_drop)
-            isErrorDisplayed = true
+        if (!isErrorDisplayed) {
+            intent?.getIntExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, ShoppingCartActivity.ERROR_RES_UNAVAILABLE).let {
+                if (it != ShoppingCartActivity.ERROR_RES_UNAVAILABLE) {
+                    displaySnackbar(string.payment_validation_error_drop)
+                    isErrorDisplayed = true
+                }
+            }
         }
     }
 
 
     override fun showInterMarcheShoppingCart(finish: Boolean) {
-        goTo(ShoppingCartActivity.createIntent(this, !finish, ITM, intent?.getBooleanExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, false) ?: false))
+        goTo(ShoppingCartActivity.createIntent(this, !finish, ITM, intent?.getIntExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, ShoppingCartActivity.ERROR_RES_UNAVAILABLE)))
         overridePendingTransition(0, 0)
         if (finish) {
             finish()
@@ -87,7 +90,7 @@ class TwoShoppingCartActivity : BaseActivity(R.layout.shopping_carts_types_activ
     }
 
     override fun onMarketPlaceCartClick(finish: Boolean) {
-        goTo(ShoppingCartActivity.createIntent(this, !finish, MKP, intent?.getBooleanExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, false) ?: false))
+        goTo(ShoppingCartActivity.createIntent(this, !finish, MKP, intent?.getIntExtra(ShoppingCartActivity.EXTRA_PAYMENT_ERROR, ShoppingCartActivity.ERROR_RES_UNAVAILABLE)))
         overridePendingTransition(0, 0)
         if (finish) {
             finish()

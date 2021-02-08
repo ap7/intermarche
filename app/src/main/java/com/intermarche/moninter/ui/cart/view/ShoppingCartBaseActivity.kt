@@ -43,6 +43,7 @@ import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity.Companion.ERROR_RES_UNAVAILABLE
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
@@ -142,8 +143,10 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     }
 
     private fun checkPaymentError(intent: Intent?) {
-        if (intent?.getBooleanExtra(EXTRA_PAYMENT_ERROR, false) == true) {
-            displaySnackbar(R.string.payment_validation_error_drop)
+        intent?.getIntExtra(EXTRA_PAYMENT_ERROR, ERROR_RES_UNAVAILABLE)?.let {
+            if (it != ERROR_RES_UNAVAILABLE) {
+                displaySnackbar(it, Snackbar.LENGTH_LONG, getSnackBarContainer())
+            }
         }
     }
 

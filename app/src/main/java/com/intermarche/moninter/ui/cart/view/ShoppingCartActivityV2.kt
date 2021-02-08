@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
@@ -17,6 +18,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import kotlinx.android.synthetic.main.shopping_cart_activity_v2.*
@@ -34,6 +36,7 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
         setTitle(R.string.op_cart_screen_title)
         swipeRefresh = findViewById(R.id.swipe_refresh_cart)
         swipeRefresh.setOnRefreshListener(::refreshData)
+
     }
 
     override fun onCreateShoppingCartView(): BaseShoppingCartView {

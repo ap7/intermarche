@@ -2,10 +2,14 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 
 data class CheckoutData(
         var deliveries: GetDeliveriesUseCase.Deliveries,
@@ -14,7 +18,7 @@ data class CheckoutData(
         var chosenDeliveryProviderId: String? = null,
         var needBag: Boolean = true,
 
-        val pickedPackages: MutableMap<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>> = mutableMapOf(),
+        val pickedPackages: MutableMap<SynchronizedItems.CartSeller, List<Package>> = mutableMapOf(),
 
         var prepareConfirmationSms: Boolean = false,
         var isDeliveryInstructionsOn: Boolean = false,
@@ -25,8 +29,8 @@ data class CheckoutData(
         var useVouchers: Boolean? = null,
         var usableVouchersAmount: Double = 0.0,
         var usedLoyalty: Double = 0.0, // <-> cashbackvar loyaltyCashBackAmount: Int? = null,
-        var paymentType: DeliveryMethod.PaymentOption.Type? = null,
-        var paymentCard: DeliveryMethod.PaymentOption.PaymentCard? = null,
+        var paymentType: PaymentOption.Type? = null,
+        var paymentCard: PaymentCard? = null,
         var usedDiscount: PaymentBenefit? = null,
         var animationIds: List<Int>? = null,
         //TODO: looks unused ?
@@ -39,7 +43,7 @@ data class CheckoutData(
         return deliveries.itmDeliveryMethods?.deliveryMethods?.get(am)
     }
 
-    fun getSlot(id: Int? = this.chosenSlotId, am: Store.AccessMode? = this.chosenAccessMode): DeliveryMethod.TimeSlot? {
+    fun getSlot(id: Int? = this.chosenSlotId, am: Store.AccessMode? = this.chosenAccessMode): TimeSlot? {
         return getMethod(am)
                 ?.daysList?.flatMap { it.timeSlots }
                 ?.find { it.id == id }
@@ -49,7 +53,7 @@ data class CheckoutData(
         return deliveries.mkpDeliveryMethods?.entries?.find { it.key.id == sellerId }?.value
     }
 
-    fun getPickedPackages(sellerId: String?) : List<SynchronizedItems.Delivery.Package>? {
+    fun getPickedPackages(sellerId: String?): List<SynchronizedItems.Delivery.Package>? {
         return pickedPackages.asSequence().firstOrNull { it.key.id == sellerId }?.value
     }
 }

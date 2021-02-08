@@ -7,20 +7,24 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepos
 import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
+import io.reactivex.Single
 
 class GetOrderValidationUseCase(
         private val paymentRepository: PaymentRepository,
         private val orderValidationRepository: OrderValidationRepository,
         private val onlinePreferences: OnlinePreferences,
         private val cartSyncer: ShoppingCartSyncer,
-        private val checkoutInfosRepository: CheckoutInfosRepository
-    ) {
+        private val checkoutInfosRepository: CheckoutInfosRepository,
+        private val errorMapper: ErrorMapper) {
 
     fun validateOrder(token: String): Completable {
         return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
             val rcId = onlinePreferences.getAuthProfile()?.accountId
             rcId?.let {
                 orderValidationRepository.validateOrder(token, it)
+                        .onErrorResumeNext {
+                            Single.error(errorMapper.getErrorFromException(it))
+                        }
                     .flatMapCompletable {
                         checkoutInfosRepository.setOrderRecap(it)
                         orderWasPaid()

@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Method.CHECK
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.*
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class PaymentMethodViewModel(
@@ -25,6 +26,8 @@ class PaymentMethodViewModel(
     // *******************************************
     override val layout: Int = R.layout.payment_cards
     override val variable: Int = BR.viewModel
+
+    val formValidator: FormValidator = FormValidator()
 
     val paymentOptions = paymentMethodUseCase.paymentTypes.map {
         it to when (it) {
@@ -64,7 +67,7 @@ class PaymentMethodViewModel(
     }
 
     fun isValid(): Boolean {
-        if (selectedPaymentType == null) return false
+        if (!formValidator.validateForm() ||selectedPaymentType == null) return false
 
         if (selectedPaymentType == ONLINE
             && !FeatureFlippingConfig.isPaylineEnabled() && selectedPaymentCardId.get() < 0) {
@@ -80,6 +83,8 @@ class PaymentMethodViewModel(
     // *********************************************
     // * Internal
     // *********************************************
+
+
     private fun onPaymentSelection(selectedPaymentType: DeliveryMethod.PaymentOption.Type?) {
         paymentMethodUseCase.setPayment(selectedPaymentType)
 

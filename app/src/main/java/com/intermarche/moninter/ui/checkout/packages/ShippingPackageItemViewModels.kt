@@ -9,18 +9,25 @@ import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 
-open class ShippingPackageItemViewModel (val packId: Int, val timeToShip: Int?, val shippingType: ShippingType, override val layout:Int=R.layout.seller_picked_deliviery_item, override val variable: Int = BR.model, val fullDate:Boolean=true) : AutobindedViewModel{
+open class ShippingPackageItemViewModel(val packId: Int, val timeToShip: Int?, val shippingType: ShippingType, val isEnabled: Boolean = true, override val layout: Int = R.layout.seller_picked_deliviery_item, override val variable: Int = BR.model, val fullDate: Boolean = true) : AutobindedViewModel {
     val isFree = shippingType.price == 0.0
     val priceFormatted = PriceFormatter.format(price = shippingType.price
             ?: 0.0)
     val name: String? = shippingType.name
-    val minDateDelivery :String? = formatDeliveryDatePackages(timeToShip,fullDate)
-    val minDateDeliveryVisibility: ObservableBoolean = ObservableBoolean(timeToShip!=null)
+    val minDateDelivery: String? = formatDeliveryDatePackages(timeToShip, fullDate)
+    val minDateDeliveryVisibility: ObservableBoolean = ObservableBoolean(timeToShip != null)
 
-    val iconResource : Int = shippingType.toImageResource()
+    val iconResource: Int = shippingType.toImageResource()
+
+    fun getTextColorRes(): Int {
+        return if (isEnabled) {
+            if (isFree) R.color.package_price_free else R.color.intermarche_red
+        } else R.color.grey_shade
+    }
 
 }
-class ShippingPackageChoosePackageItemViewModel(packId: Int, timeToShip: Int?, shippingType: ShippingType, override val layout: Int = R.layout.seller_package_delivery_item, private val onPackageChosen: ((Int, ShippingType) -> Unit)?, fullDate:Boolean=false) : ShippingPackageItemViewModel(packId=packId, shippingType = shippingType, timeToShip = timeToShip, layout = R.layout.seller_package_delivery_item, fullDate = fullDate ) {
+
+class ShippingPackageChoosePackageItemViewModel(packId: Int, timeToShip: Int?, shippingType: ShippingType, override val layout: Int = R.layout.seller_package_delivery_item, private val onPackageChosen: ((Int, ShippingType) -> Unit)?, fullDate: Boolean = false) : ShippingPackageItemViewModel(packId = packId, shippingType = shippingType, timeToShip = timeToShip, layout = R.layout.seller_package_delivery_item, fullDate = fullDate) {
     val checked: ObservableBoolean = ObservableBoolean(false)
     fun onClick() {
         if (!checked.get()) {

@@ -11,7 +11,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
-import kotlinx.android.synthetic.main.order_recap_activity.view.*
 import timber.log.Timber
 
 /**

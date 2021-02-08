@@ -9,15 +9,18 @@ import com.intermarche.moninter.domain.store.delivery.toSortedList
 class ChooseDeliveryUseCase(
         private val checkoutInfosRepository: CheckoutInfosRepository,
         private val shoppingCart: ShoppingCart
-    ) {
+) {
 
     private val data get() = checkoutInfosRepository.checkoutData
 
-    val sortedDeliveryMethods get() = data.deliveries.itmDeliveryMethods?.toSortedList() ?: emptyList()
+    val sortedDeliveryMethods
+        get() = data.deliveries.itmDeliveryMethods?.toSortedList() ?: emptyList()
 
     fun getSelectedMethod(): DeliveryMethod? = data.getMethod()
 
     fun getSelectedSlot(): DeliveryMethod.TimeSlot? = data.getSlot()
+
+    fun getChosenAccessMode() = data.chosenAccessMode
 
     // Choose ITM Delivery
     fun getSlot(id: Int?, am: Store.AccessMode?) = data.getSlot(id, am)
@@ -48,10 +51,10 @@ class ChooseDeliveryUseCase(
     // END Choose ITM Delivery
 
     // Choose MKP packages
-    val mkpSellers get() = data.deliveries.mkpDeliveryMethods?.keys?: emptySet()
+    val mkpSellers get() = data.deliveries.mkpDeliveryMethods?.keys ?: emptySet()
 
     fun getSellerPackages(sellerId: String?): List<SynchronizedItems.Delivery.Package> {
-        return data.getSellerPackages(sellerId)?: emptyList()
+        return data.getSellerPackages(sellerId) ?: emptyList()
     }
 
     fun getDeliveryServiceProviderMetadatas(): DeliveryMethod.ServiceProviderMetaData? {
@@ -62,7 +65,7 @@ class ChooseDeliveryUseCase(
         val seller = data.deliveries.mkpDeliveryMethods?.keys?.find { it.id == sellerId }
         if (seller != null) {
             data.pickedPackages.put(seller,
-                    packagesWithShippingChosen)
+                                    packagesWithShippingChosen)
             checkoutInfosRepository.updateData(data)
         }
     }
@@ -78,7 +81,7 @@ class ChooseDeliveryUseCase(
     }
 
     fun getCartSellerPickedPackages(cartSeller: SynchronizedItems.CartSeller): List<SynchronizedItems.Delivery.Package> {
-        return data.pickedPackages.get(cartSeller) ?: emptyList()
+        return data.pickedPackages.filter { it.key.id == cartSeller.id }.flatMap { it.value } ?: emptyList()
     }
 
     fun getPickedPackages() = data.pickedPackages
@@ -88,13 +91,14 @@ class ChooseDeliveryUseCase(
         return packageItems.mapNotNull { packageItem ->
             cartItems.firstOrNull { it.product.itemId == packageItem.id }
                     ?.let {
-                    Pair(packageItem, it)}
+                        Pair(packageItem, it)
+                    }
         }
     }
     // END Choose MKP packages
 
     fun getDeliveryServiceProviders(): List<DeliveryMethod.ServiceProvider> {
-        return getSelectedSlot()?.serviceProviders?: emptyList()
+        return getSelectedSlot()?.serviceProviders ?: emptyList()
     }
 
     fun getDeliveryServiceMetadatasById(providerId: String?): DeliveryMethod.ServiceProviderMetaData? {
@@ -104,8 +108,9 @@ class ChooseDeliveryUseCase(
 
     val hasItmDeliveries get() = data.deliveries.itmDeliveryMethods != null
 
-    val hasMkpDeliveries get() = !data.deliveries.mkpDeliveryMethods.isNullOrEmpty()
-            && shoppingCart.countUniqueMkp > 0
+    val hasMkpDeliveries
+        get() = !data.deliveries.mkpDeliveryMethods.isNullOrEmpty()
+                && shoppingCart.countUniqueMkp > 0
 
 
     fun refreshDeliveries(newDeliveries: GetDeliveriesUseCase.Deliveries) {

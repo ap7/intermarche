@@ -111,6 +111,11 @@
         <item name="android:textStyle">normal</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Title.H4.Bold">
+        <item name="android:fontFamily">@font/opensans</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.Title.H4.Regular.grey">
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textSize">13sp</item>

@@ -38,7 +38,7 @@ data class OrderResponse(
             val itemsNumber: Int?,
             val leadTimeToShip: Int?,
             val selectedShippingType: String?,
-            val seller: CartSeller?,
+            val seller: CartSeller,
             val shippingPrice: Double?,
             val status: OrderStatus?,
             val usedLoyaltyAmount: Double?,

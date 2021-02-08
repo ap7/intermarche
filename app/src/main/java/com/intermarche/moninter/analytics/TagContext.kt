@@ -651,7 +651,7 @@ fun OrderPurchaseTag.toBundlePurchase(): Bundle = Bundle().apply {
     putString(ORDER_PREPARATION_VALUE_KEY, orderPreparationFee?.round().toString())
     putString(ORDER_DELIVERY_VALUE_KEY, orderDeliveryValue?.round().toString())
     putString(ORDER_DELIVERY_EXTRACOST_KEY, orderDeliveryExtraCost.round().toString())
-    putString(ORDER_VOUCHER_CODE_VALUE_KEY, orderVoucherCodeValue.round().toString())
+    putString(ORDER_VOUCHER_CODE_VALUE_KEY, orderDiscountCodeValue.round().toString())
     putString(ORDER_COUPON_VALUE_KEY, orderCouponValue?.round().toString())
     putString(ORDER_REFUND_VALUE_KEY, orderRefundValue?.round().toString())
     putString(ORDER_PAYMENT_OPTION_KEY, orderPaymentOption)
@@ -666,7 +666,7 @@ fun OrderPurchaseTag.toBundlePurchase(): Bundle = Bundle().apply {
 
 
 data class OrderTag(var orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
-data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderVoucherCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int, val pickedDeliveryPartner: String? = null)
+data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderDiscountCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int, val pickedDeliveryPartner: String? = null)
 
 fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
     val bundle = Bundle()

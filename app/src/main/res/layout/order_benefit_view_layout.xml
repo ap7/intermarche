@@ -1,0 +1,50 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools">
+    <data>
+        <variable name="viewModel"
+            type="com.intermarche.moninter.ui.checkout.recap.OderRecapBenefitsInfoViewHolder" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/benefit_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@{viewModel.isGrayBackground ? @color/off_white : @color/white}"
+        visible="@{viewModel.uiVisibility}"
+        android:paddingTop="@dimen/value_8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/benfits_header"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:drawablePadding="@dimen/value_16dp"
+            android:drawableStart="@drawable/ic_benfits_recap"
+            android:text="@string/recap_benefits_titles"/>
+
+        <include
+            android:id="@+id/benefits_list"
+            layout="@layout/shopping_cart_benefits_recycler_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/benfits_header"
+            app:layout_constraintEnd_toEndOf="parent"
+            bind:model="@{viewModel.getUiBenefit(context)}"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/value_1dp"
+            android:background="@color/grey_border"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/benefits_list"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>
+

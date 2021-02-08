@@ -31,7 +31,7 @@ import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
 import com.intermarche.moninter.domain.order.UnavailableProductException
 import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
-import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.databinding.bind
@@ -42,8 +42,8 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditBilling
 import com.intermarche.moninter.ui.cart.view.ShoppingCartStockChangedDialogFragment
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.recap.OrderRecapActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString

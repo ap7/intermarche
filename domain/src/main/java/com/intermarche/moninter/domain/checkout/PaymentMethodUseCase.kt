@@ -48,6 +48,8 @@ class PaymentMethodUseCase(
         }
     }
 
+    fun getSelectedPaymentOption() = checkoutInfosRepository.checkoutData.getMethod()?.paymentsList?.firstOrNull { it.type == checkoutInfosRepository.checkoutData.paymentType }
+
     fun setPayment(paymentType: Type?, paymentCard: DeliveryMethod.PaymentOption.PaymentCard? = null) {
         val data = checkoutInfosRepository.checkoutData
         if (data.paymentType != paymentType || data.paymentCard != paymentCard) {

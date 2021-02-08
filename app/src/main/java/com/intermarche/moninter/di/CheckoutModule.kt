@@ -21,14 +21,17 @@ import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.checkout.*
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
 import com.intermarche.moninter.domain.checkout.CheckoutLegacyRepo
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.ErrorMapper
+import com.intermarche.moninter.domain.checkout.GetCheckoutStockChangedUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
+import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
+import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
+import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
@@ -55,12 +58,12 @@ import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewMode
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
+import com.intermarche.moninter.ui.checkout.recap.OrderRecapViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
 import com.intermarche.moninter.ui.recap.RecapAddressViewModelFactory
 import com.intermarche.moninter.ui.recap.RecapDeliveryViewModelFactory
 import dagger.Module
 import dagger.Provides
-import javax.inject.Singleton
 
 @Module
 class CheckoutModule {
@@ -118,7 +121,7 @@ class CheckoutModule {
     @Provides
     @CheckoutScope
     fun provideCheckoutAlcoholWarningViewModelFactory(totalCommandUseCase: TotalCommandUseCase
-        ) = CheckoutAlcoholWarningViewModelFactory(totalCommandUseCase)
+    ) = CheckoutAlcoholWarningViewModelFactory(totalCommandUseCase)
 
 
     @Provides
@@ -178,7 +181,6 @@ class CheckoutModule {
             totalCommandUseCase, checkoutAddressesUseCase, recapUseCase)
 
 
-
     @Provides
     @CheckoutScope
     fun providePaymentUseCase(userStoresManager: UserStoresManager,
@@ -222,7 +224,7 @@ class CheckoutModule {
             getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
             resources: AndroidResources
     ) = PaymentViewModelFactory(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase,resources)
+                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, resources)
 
     @Provides
     @CheckoutScope
@@ -232,10 +234,43 @@ class CheckoutModule {
 
     @Provides
     @CheckoutScope
+    fun provideOrderRecapViewModelFactory(invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
+                                          adsFactory: AdsFactory,
+                                          orderRecapUseCase: OrderRecapUseCase,
+                                          shoppingCartSummary: ShoppingCartSummary,
+                                          shoppingCart: ShoppingCart,
+                                          orderRecapAnimationsInteractor: GetOrderRecapAnimationsInteractor,
+                                          userStoresManager: UserStoresManager,
+                                          orderTotalCommandUseCase: TotalCommandUseCase,
+                                          chooseDeliveryUseCase: ChooseDeliveryUseCase,
+                                          paymentMethodUseCase: PaymentMethodUseCase,
+                                          itmReductionsUseCase: UseItmReductionsUseCase,
+                                          recapUseCase: RecapUseCase,
+                                          addressesUseCase: CheckoutAddressesUseCase) = OrderRecapViewModelFactory(invalidateCacheAfterOrderUseCase,
+                                                                                                                   adsFactory,
+                                                                                                                   orderRecapUseCase,
+                                                                                                                   shoppingCartSummary,
+                                                                                                                   shoppingCart,
+                                                                                                                   orderRecapAnimationsInteractor,
+                                                                                                                   userStoresManager,
+                                                                                                                   orderTotalCommandUseCase,
+                                                                                                                   chooseDeliveryUseCase,
+                                                                                                                   paymentMethodUseCase,
+                                                                                                                   itmReductionsUseCase,
+                                                                                                                   recapUseCase,
+                                                                                                                   addressesUseCase)
+
+
+    @Provides
+    @CheckoutScope
     fun provideCheckoutInfosRepository(deliveries: Deliveries): CheckoutInfosRepository {
         return CheckoutInfosLocalRepository(deliveries)
     }
 
+
+    @Provides
+    @CheckoutScope
+    fun provideOrderRecapUseCase(checkoutInfosRepository: CheckoutInfosRepository): OrderRecapUseCase = OrderRecapUseCase(checkoutInfosRepository)
 
     @Provides
     @CheckoutScope
@@ -302,14 +337,14 @@ class CheckoutModule {
             onlinePreferences: OnlinePreferences,
             cartSyncer: ShoppingCartSyncer,
             checkoutInfosRepository: CheckoutInfosRepository,
-            @ValidationErrorQualifier errorMapper: ErrorMapper): GetOrderValidationUseCase = GetOrderValidationUseCase(paymentRepository, orderValidationRepository, onlinePreferences, cartSyncer, checkoutInfosRepository,errorMapper)
+            @ValidationErrorQualifier errorMapper: ErrorMapper): GetOrderValidationUseCase = GetOrderValidationUseCase(paymentRepository, orderValidationRepository, onlinePreferences, cartSyncer, checkoutInfosRepository, errorMapper)
 
 
     @Provides
     @CheckoutScope
     fun provideGetCheckoutStockChangedUseCase(
             shoppingCart: ShoppingCart
-    ): GetCheckoutStockChangedUseCase{
+    ): GetCheckoutStockChangedUseCase {
         return GetCheckoutStockChangedUseCase(shoppingCart)
     }
 }

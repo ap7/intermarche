@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
-import android.os.Bundle
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.BR
@@ -15,9 +14,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
-import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
-import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -72,7 +69,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
@@ -345,7 +341,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
                 orderId = orderId,
                 orderTotalValue = paymentDetailsViewModel?.totalPriceWithoutLoyalty,
                 orderCouponValue = paymentDetailsViewModel?.couponValue ?: 0.0,
-                orderVoucherCodeValue = paymentDetailsViewModel?.discountValue ?: 0.0,
+                orderDiscountCodeValue = paymentDetailsViewModel?.discountValue ?: 0.0,
                 orderPreparationFee = fees.firstOrNull { fee -> fee.type == PREPARATION }?.amount?.value,
                 orderDeliveryValue = fees.firstOrNull { fee -> fee.type == DELIVERY }?.amount?.value
                         ?: 0.0,
@@ -413,7 +409,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         data.isDeliveryInstructionsOn = shippingInstructionsSwitch
         data.deliveryInstructions = shippingInstructions
 
-        data.prepareConfirmationSms = form.orderPhoneOptin?: false
+        data.prepareConfirmationSms = form.orderPhoneOptin ?: false
         data.phoneNumber = form.orderPhoneNumber
 
         checkoutInfosRepository.updateData(data)
@@ -618,24 +614,6 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
         return diffInHours >= 1
     }
 
-    fun inValidateCacheAfterOrder() {
-        userProfile.getAuthProfile()?.accountId?.let {
-            storesManager.getStoreSafe()
-                    .toObservable()
-                    .flatMap { store ->
-                        return@flatMap usualProductsRepository.invalidateCacheUsualProducts(accountId = it, store = store)
-                    }
-                    .subscribe({
-                                   Timber.e("Entry removed")
-                               },
-                               {
-                                   CrashlyticsExceptionReporter.reportNotFatalException(it, "${CheckoutViewModel::class.java.simpleName}inValidateCacheAfterOrder")
-                                   Timber.e(it.toString())
-                               })
-
-        }
-    }
-
     fun getDeliveryServicesProvidersMetaDatas(): List<ServiceProviderMetaData> {
         return checkoutMethods?.deliveryMethods?.let {
             it[SHIPPING]?.serviceProvidersMetaData ?: emptyList()
@@ -674,18 +652,6 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
 
     fun getLocationFeeAmount(): Amount? {
         return fees.firstOrNull { it.type == LOCATION }?.amount
-    }
-
-    fun getLuckyCartGame(): Single<Banner> {
-        orderRecap?.orderId?.let { orderId ->
-            return adsFactory.loadBanner(LUCKY_CART_GAME, Bundle().apply {
-                putString(AdsFactory.LUCKY_GAME_ORDER_ID, orderId)
-            })
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-        }
-
-        return Single.error(Exception("Order id not available."))
     }
 
 }

@@ -77,7 +77,7 @@ class OrderErrorMapperTest {
     private fun testBadRequest(errorCode: String?, errorMessage: String? = null) {
         val throwable = orderErrorRepository.getBadRequestException(errorCode, errorMessage, Exception())
         return when (errorCode) {
-            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND","UNAVAILABLE_DELIVERY_SLOT" -> Assert.assertTrue(throwable is UnavailableTimeSlotException)
+            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND", "UNAVAILABLE_DELIVERY_SLOT" -> Assert.assertTrue(throwable is UnavailableTimeSlotException)
             "LOYALTY_BALANCE_EXCEEDED" -> Assert.assertTrue(throwable is LoyaltyBalanceExceededException)
             "MAX_VOLUME_EXCEEDED" -> Assert.assertTrue(throwable is MaxVolumeExceededException)
             "MISSING_REQUEST_PARAMETER" -> Assert.assertTrue(throwable is MissingRequestParameterException)

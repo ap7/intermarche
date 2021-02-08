@@ -55,7 +55,7 @@ fun OrderJson.toOrder(): Order {
                  itemsNumber,
                  leadTimeToShip,
                  selectedShippingType,
-                 seller?.toSeller(),
+                 seller.toSeller(),
                  shippingPrice,
                  status?.toOrderStatus(),
                  usedLoyaltyAmount,
@@ -80,6 +80,6 @@ private fun OrderStatusJson.toOrderStatus(): OrderResponse.OrderStatus? {
     }
 }
 
-private fun CartSellerJson.toSeller(): CartSeller? {
+private fun CartSellerJson.toSeller(): CartSeller {
     return CartSeller(id, name)
 }

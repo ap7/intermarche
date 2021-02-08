@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.checkout.recap.OrderRecapStatusViewHolder" />
+
+        <import type="android.view.View"/>
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/order_recap_title_section"
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:paddingBottom="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingEnd="@dimen/value_16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView android:id="@+id/order_recap_picto"
+            android:layout_height="@dimen/value_80dp"
+            android:layout_marginBottom="@dimen/value_16dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:layout_width="@dimen/value_80dp"
+            android:src="@drawable/ic_recap_order"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView android:fontFamily="@font/opensans"
+            android:id="@+id/order_recap_title_bold"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginStart="@dimen/value_32dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:layout_width="0dp"
+            android:text="@{model.getTitle(context)}"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/order_recap_picto"
+            app:layout_constraintBottom_toBottomOf="@+id/order_recap_picto"
+            app:layout_constraintTop_toTopOf="@+id/order_recap_picto"
+            tools:text="@string/order_recap_status_title_all_success"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/order_recap_picto"
+            app:layout_constraintTop_toBottomOf="@id/order_recap_picto"
+            android:orientation="vertical">
+
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView android:id="@+id/order_status_desc"
+                    style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:maxLines="@{model.maxLines}"
+                    android:text="@{model.getDescription(context)}"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="@string/order_recap_status_desc_all_success"/>
+
+                <View android:id="@+id/order_status_desc_foreground"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="@{model.foregroundVisibility ? View.VISIBLE : View.GONE}"
+                    android:background="@drawable/bg_alpha_gradient_textview"
+                    app:layout_constraintBottom_toBottomOf="@id/order_status_desc"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <LinearLayout android:id="@+id/see_more"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/value_16dp"
+                android:layout_marginTop="@dimen/value_8dp"
+                android:orientation="vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="@{model.seeMoreButtonVisibility ? View.VISIBLE : View.GONE}"
+                android:onClick="@{() -> model.onSeeAllClick()}">
+
+                <TextView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:layout_marginBottom="@dimen/value_8dp"
+                    android:fontFamily="@font/opensans"
+                    android:text="@string/signup_rgpd_see_more"
+                    android:textColor="@color/color_accent_state_list"
+                    android:textSize="14sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

@@ -59,6 +59,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_8dp"
+                    android:paddingStart="@dimen/value_16dp"
+                    android:paddingEnd="@dimen/value_16dp"
                     visible="@{model.isRecapExpanded}"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.0"

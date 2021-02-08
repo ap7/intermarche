@@ -4,11 +4,11 @@ import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.CommonConflictFoundException
-import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
-import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.ValidationShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ALL
@@ -29,8 +29,6 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
-import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -71,10 +69,9 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun syncCart(): Completable = userStoresManager.getStoreOrError().flatMapCompletable {
 
-        if (it.eCommerceIsAvailable()){
+        if (it.eCommerceIsAvailable()) {
             shoppingCart.syncForCheckout()
-        }
-        else{
+        } else {
             Completable.error(NotECommerceStoreException)
         }
     }
@@ -153,7 +150,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
         val map = HashMap<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>()
 
+        //Manage general Cart valorisation
+        uiGlobalCartV2Benefits = getBenefitsFromStatus(shoppingCart.lastGlobalCartValorisationV2)
 
+        //Manage every seller cart
         sellerToItems.forEach { entry ->
             var preOrderStatus: PreOrderStatus? = null
             if (allPreOrderStatus.isPresent) {
@@ -312,9 +312,9 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     fun getDeliveriesObservable(isRetry: Boolean): Observable<Deliveries> {
         return (if (isRetry) deliveriesUseCase.retryStepOne() else observeDeliveries())
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .flatMapObservable { conflictCheck(it) }
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .flatMapObservable { conflictCheck(it) }
     }
 
 
@@ -336,6 +336,7 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
 
     var uiCartBenefits: UiCartBenefits? = null
 
+    var uiGlobalCartV2Benefits: UiCartBenefits? = null
     var uiSellerCartBenefits: MutableMap<String, UiCartBenefits> = mutableMapOf()
 
     fun getCartSummary(carType: CartType): ShoppingCartSummary {
@@ -349,7 +350,7 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                                        ITM -> shoppingCart.countUniqueItm
                                        ALL -> shoppingCart.getItems(ALL).count()
                                    },
-                                   uiCartBenefits)
+                                   if (FeatureFlippingConfig.isMarketplacev2Enabled()) uiGlobalCartV2Benefits else uiCartBenefits)
     }
 
 

@@ -9,6 +9,7 @@
     <androidx.recyclerview.widget.RecyclerView
         autobind="@{model.benefitsCumulated}"
         layoutManager="@{model.getAvailableLayoutManager(context)}"
+        forceLayoutManager="@{true}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 

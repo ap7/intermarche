@@ -14,19 +14,25 @@ import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment
+import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.addEventToCalendar
 
 class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
                            val accessMode: AccessMode?,
                            val pickedPartner: ServiceProviderMetaData?,
-                           val shippingExtraCostViewModel: ShippingExtraCostViewModel?
+                           val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
+                           val details: PaymentDetailsViewModel? = null,
+                           val isEnabled: Boolean = true,
+                           val isOrderRecap: Boolean = false,
+                           val storeName: String? = null
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.recap_delivery_item
     override val variable: Int = BR.model
 
-    fun getAccessMode(context: Context): String {
+    fun getTitle(context: Context): String {
         return accessMode?.toLabel(AndroidResources(context)) ?: ""
     }
 
@@ -53,7 +59,7 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
     }
 
     fun getDeliveryPrice(context: Context): String? {
-        return if (timeSlot == null){
+        return if (timeSlot == null) {
             null
         } else if (timeSlot.fees == .0) {
             context.getString(R.string.free_fee)
@@ -63,11 +69,13 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
     }
 
     fun getDeliveryColor(): Int {
-        return if (timeSlot?.fees == null || timeSlot.fees == .0) {
-            R.color.package_price_free
-        } else {
-            R.color.red
-        }
+        return if (isEnabled) {
+            if (timeSlot?.fees == null || timeSlot.fees == .0) {
+                R.color.package_price_free
+            } else {
+                R.color.red
+            }
+        } else R.color.grey_shade
     }
 
     fun onDeliveryPartnerClicked(context: Context) {
@@ -83,5 +91,13 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
         }
     }
 
+    fun onAddReminderClick(context: Context) {
+        timeSlot?.let {
+            context.addEventToCalendar(title = context.resources.getString(R.string.order_reminder_event_title),
+                                       startDate = it.start,
+                                       endDate = it.end,
+                                       location = storeName)
+        }
+    }
 
 }

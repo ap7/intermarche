@@ -4,7 +4,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
-import com.intermarche.moninter.ui.checkout.OrderRecapActivity
+import com.intermarche.moninter.ui.checkout.recap.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.uitests.utils.*

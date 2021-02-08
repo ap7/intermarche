@@ -21,6 +21,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isMarketplacev2Enabled
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -59,7 +60,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
 
     val snapshotPrice: Double?
         get() = if (sharedPref.contains(SNAPSHOT_PRICE)) {
-            sharedPref.getLong(SNAPSHOT_PRICE, 0L) / PRICE_FACTOR
+            (sharedPref.getLong(SNAPSHOT_PRICE, 0L) / PRICE_FACTOR).round()
         } else {
             null
         }

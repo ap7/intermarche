@@ -22,6 +22,8 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="@dimen/value_16dp"
+            android:paddingStart="@dimen/value_16dp"
+            android:paddingEnd="@dimen/value_16dp"
             app:layout_constraintBottom_toTopOf="@id/recap_delivery_footer"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/toolbar" />

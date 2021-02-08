@@ -18,6 +18,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
+import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
@@ -38,6 +40,7 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
@@ -294,11 +297,17 @@ class DomainModule {
             deliveryMethodsRepository: DeliveryMethodsRepository,
             deliveriesRepository: DeliveriesRepository,
             shoppingCart: ShoppingCart
-        ): GetDeliveriesUseCase = GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
+    ): GetDeliveriesUseCase = GetDeliveriesUseCase(deliveryMethodsRepository, deliveriesRepository, shoppingCart)
 
 
     @Provides
     @Singleton
     fun provideProspectusUseCase(prospectusRepository: ProspectusRepository,
                                  remotePilotPdvRepo: RemotePilotPdvRepo): ProspectusProviderUseCase = ProspectusProviderUseCase(prospectusRepository, remotePilotPdvRepo)
+
+    @Provides
+    @Singleton
+    fun provideInvalidateCacheAfterOrderUseCase(onlinePreferences: OnlinePreferences,
+                                                userStoresManager: UserStoresManager,
+                                                productSearchRepository: ProductSearchRepository): InvalidateCacheAfterOrderUseCase = InvalidateCacheAfterOrderUseCase(onlinePreferences, userStoresManager, productSearchRepository)
 }

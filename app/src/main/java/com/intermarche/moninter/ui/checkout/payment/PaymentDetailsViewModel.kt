@@ -16,10 +16,10 @@ import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
 class PaymentDetailsViewModel(cartPrice: Double,
-                              fees: List<Fee>,
+                              val fees: List<Fee>,
                               val cashbackValue: Double,
                               val discountValue: Double,
-                              val couponValue: Double): AutobindedViewModel {
+                              val couponValue: Double) : AutobindedViewModel {
     override val layout: Int = R.layout.payment_balance_details
     override val variable: Int = BR.paymentDetails
 
@@ -61,6 +61,23 @@ class PaymentDetailsViewModel(cartPrice: Double,
 
     val isValid = totalPrice >= 1.0
 
+    fun getItmShippingFees(): Double {
+        return fees.filter {
+            it.type == DELIVERY || it.type == PREPARATION
+        }.sumByDouble { it.amount.value }
+    }
+
+    fun getItmPreparationFee(): Double {
+        return fees.filter { fee -> fee.type == PREPARATION }.sumByDouble { it.amount.value }
+    }
+
+    fun getItmDeliveryFee(): Double {
+        return fees.filter { fee -> fee.type == DELIVERY }.sumByDouble { it.amount.value }
+    }
+
+    fun getDeliveryExtraCost(): Double {
+        return fees.filter { fee -> fee.type == DELIVERY || fee.type == VOLUME }.sumByDouble { it.amount.value }
+    }
 }
 
 private fun Double.toPriceLabel(trim0s: Boolean = false): String = PriceFormatter.format(Locale.getDefault(), currency, this, round = trim0s)

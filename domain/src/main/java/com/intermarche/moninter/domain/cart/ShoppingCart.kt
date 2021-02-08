@@ -171,6 +171,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     var lastValorisationMKP: Optional<PreOrderStatus> = empty()
 
 
+    var lastGlobalCartValorisationV2: Optional<PreOrderStatus> = empty()
     var lastValorisationForCartsV2: Optional<MutableMap<String, PreOrderStatus>> = empty()
 
 
@@ -407,6 +408,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     private fun updateValorisationValuesV2(syncedItems: FilledSynchronizedItems) {
+        lastGlobalCartValorisationV2 = some(PreOrderStatus(syncedItems.totalLoyaltyCardBenefit, syncedItems.totalDiscount, syncedItems.animations, syncedItems.collectors))
         val cartsValorizations = mutableMapOf<String, PreOrderStatus>()
         syncedItems.carts?.map { cart ->
             val valorization = cart.valorization

@@ -5,7 +5,7 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.checkout.CheckoutShopAnimationViewModel"/>
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.CheckoutShopAnimationViewModel"/>
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

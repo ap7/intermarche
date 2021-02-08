@@ -531,6 +531,25 @@
     <string name="order_recap_remaining_cart_validation_title">Terminez vos courses en validant votre deuxième panier.</string>
     <string name="order_recap_see_remaining_cart">Voir mon panier</string>
     <string name="order_recap_remaining_cart_details">%s produits : <b>%s</b></string>
+    <string name="order_recap_delivery_comment">Commentaire pour la livraison Intermarché</string>
+    <string name="order_recap_delivery_phone_bloc_title">Numéro de téléphone​</string>
+    <string name="order_recap_delivery_phone_bloc_desc">Ce numéro pourra être utilisé pour vous envoyer des informations sur votre commande.</string>
+    <!-- Order recap V2 -->
+    <string name="order_recap_status_title_all_success">VOTRE COMMANDE EST ENREGISTRÉE !</string>
+    <string name="order_recap_status_title_partial_fail">VOTRE COMMANDE A ÉTÉ PARTIELLEMENT ENREGISTRÉE.</string>
+    <string name="order_recap_status_title_all_ko">VOTRE COMMANDE N\'A PU ABOUTIR</string>
+
+    <string name="order_recap_status_desc_all_success">Pour votre panier Intermarché, vous allez recevoir un mail de confirmation de la part d\'Intermarché et vous serez débité lorsque vous récupérerez votre panier. Si vous avez des produits de vendeurs partenaires, vous recevrez un mail de confirmation de la part de chaque vendeur. Vous serez débité dès qu\'ils auront validé vos paniers.</string>
+    <string name="order_recap_status_desc_partial_fail">Il y eu un problème sur un ou plusieurs de vos paniers. Certaines commandes n\'ont malheureusement pas pu aboutir. Vous ne serez pas débité pour ces paniers. Mais bonne nouvelle, vos autres paniers ont bien été enregistrés. Vous recevrez un email de confirmation pour ceux-ci.</string>
+    <string name="order_recap_status_desc_all_ko"> Il y a eu un souci sur votre panier, la commande n\'a malheureusement pas pu être validée. Vous ne serez pas débité pour ce panier. Nous vous invitons à renouveler votre commande.</string>
+
+    <string name="order_recap_status_success">Validée</string>
+    <string name="order_recap_status_fail">Non validée</string>
+
+    <string name="order_recap_page_title_success">Félicitations !</string>
+    <string name="order_recap_page_title_fail">Désolé !</string>
+
+    <string name="order_recap_reminder_add_event">Ajouter à mon agenda</string>
     <!-- Order Recap content description -->
     <string name="cart_image_content_description">image de panier</string>
 

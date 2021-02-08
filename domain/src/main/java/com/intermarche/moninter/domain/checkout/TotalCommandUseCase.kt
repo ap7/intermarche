@@ -17,14 +17,15 @@ class TotalCommandUseCase(
 
     val totalPayableValue get() = computeTotalPayable(checkoutInfosRepository.checkoutData)
 
-    val savings: Double get() = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-        shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble {
-            it.totalDiscount ?: 0.0
-        } ?: 0.0
-    } else {
-        // Unused if MKP V2 disabed
-        0.0
-    }
+    val savings: Double
+        get() = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble {
+                it.totalDiscount ?: 0.0
+            } ?: 0.0
+        } else {
+            // Unused if MKP V2 disabed
+            0.0
+        }
 
     val count get() = shoppingCart.getTotalItemsCount()
 
@@ -40,21 +41,29 @@ class TotalCommandUseCase(
     }
 
     fun getProductCount(sellerId: String): Int {
-        return if (sellerId == ITM_SELLER_ID) {
+        return if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
             shoppingCart.countUniqueItm
         } else {
             shoppingCart.getItems(sellerId = sellerId).size
         }
     }
 
+    fun getOrderItemsCount(): Int {
+        return if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            shoppingCart.countUniqueItm
+        } else {
+            shoppingCart.getTotalItemsCount()
+        }
+    }
+
     private fun computeTotalPayable(data: CheckoutData): Double {
         var total = if (FeatureFlippingConfig.isMarketplacev2Enabled())
-                        shoppingCart.getTotalCartsPrice()
-                    else shoppingCart.totalPriceItm
+            shoppingCart.getTotalCartsPrice()
+        else shoppingCart.totalPriceItm
 
         // MKP packages
         total += data.pickedPackages.values.flatten().sumByDouble {
-                it.pickedShippingType?.price ?: 0.0
+            it.pickedShippingType?.price ?: 0.0
         }
 
         total += getFees(data)
@@ -62,7 +71,7 @@ class TotalCommandUseCase(
 
         // itm reductions :
         total -= data.usedLoyalty
-        total -= data.usedDiscount?.computeImmediateAmount(shoppingCart.totalPriceItm)?: 0.0
+        total -= data.usedDiscount?.computeImmediateAmount(shoppingCart.totalPriceItm) ?: 0.0
         if (data.useVouchers == true) {
             total -= data.usableVouchersAmount
         }
@@ -74,7 +83,7 @@ class TotalCommandUseCase(
         val selectedSlot = data.getSlot()
         if (method != null && selectedSlot != null) {
             return method.getFees(selectedSlot,
-                    selectedSlot.serviceProviders.find { it.id == data.chosenDeliveryProviderId })
+                                  selectedSlot.serviceProviders.find { it.id == data.chosenDeliveryProviderId })
                     .sumByDouble { if (it.amount.isFree) .0 else it.amount.value }
         } else return 0.0
     }

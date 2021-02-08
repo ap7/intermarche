@@ -214,8 +214,7 @@
             android:theme="@style/ToolbarLowerCase"
             android:windowSoftInputMode="adjustPan"/>
         <activity
-            android:name=".ui.checkout.OrderRecapActivity"
-            android:label="@string/order_recap_title"
+            android:name=".ui.checkout.recap.OrderRecapActivity"
             android:theme="@style/AppTheme.Modal"/>
         <activity
             android:name=".ui.checkout.shipping.SelectShippingAddressActivity"

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable name="model"
+            type="com.intermarche.moninter.ui.checkout.recap.SellerOrderRecapViewHolder" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/value_12dp"
+        android:paddingBottom="@dimen/value_12dp"
+        android:paddingEnd="@dimen/value_12dp"
+        android:paddingStart="@dimen/zero">
+
+        <Button style="@style/AppTheme.Button.Borderless.Toggler"
+            toggleView="@{sellerOrderRecapContainer}"
+            android:paddingStart="@dimen/zero"
+            android:paddingEnd="@dimen/zero"
+            android:drawableStart="@drawable/semi_circle_red"
+            android:fontFamily="@font/intermarche"
+            android:id="@+id/toggle_button"
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:text="@{@string/op_cart_header_title(model.cartSeller.name)}"
+            android:textSize="@dimen/value_16sp"
+            android:textStyle="bold"
+            tools:drawableStart="@drawable/semi_circle_red"
+            tools:text="Ma livraison Intermarché" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/seller_order_recap_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toBottomOf="@+id/toggle_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:paddingStart="@dimen/value_32dp"
+            android:paddingEnd="@dimen/zero">
+
+            <ImageView
+                android:id="@+id/ic_order_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_content_facture"
+                android:layout_marginTop="@dimen/value_16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <TextView
+                android:id="@+id/order_number"
+                style="@style/AppTheme.TextAppearance.Title.H4.Bold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/value_12dp"
+                app:layout_constraintStart_toEndOf="@+id/ic_order_number"
+                app:layout_constraintTop_toTopOf="@+id/ic_order_number"
+                app:layout_constraintBottom_toBottomOf="@+id/ic_order_number"
+                android:text="@{@string/order_recap_number(model.transactionId)}"
+                tools:text="N°12348374"/>
+
+
+            <TextView
+                android:id="@+id/order_status"
+                style="@style/AppTheme.TextAppearance.Title.H4.Bold"
+                android:textColor="@{model.orderSuccessful ? @color/green_preorder : @color/intermarche_red}"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="@+id/order_number"
+                android:text="@{model.orderSuccessful ? @string/order_recap_status_success : @string/order_recap_status_fail}"
+                tools:text="validée"
+                tools:textColor="@color/green_preorder"/>
+
+            <ImageView
+                android:id="@+id/ic_products_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_content_panier"
+                android:layout_marginTop="@dimen/value_8dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ic_order_number"
+                tools:src="@drawable/ic_content_panier"/>
+
+            <TextView
+                android:id="@+id/products_count"
+                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/value_12dp"
+                app:layout_constraintStart_toEndOf="@+id/ic_products_count"
+                app:layout_constraintTop_toTopOf="@+id/ic_products_count"
+                app:layout_constraintBottom_toBottomOf="@+id/ic_products_count"
+                android:textColor="@{model.isOrderSuccessful ? @color/black : @color/grey_shade}"
+                isPlural="@{true}"
+                textArgs="@{model.productCountArgs}"
+                textRes="@{model.productCountTextRes}"
+                tools:text="8 produits"/>
+
+            <TextView
+                android:id="@+id/total_price"
+                style="@style/AppTheme.TextAppearance.price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/ic_products_count"
+                app:layout_constraintBottom_toBottomOf="@+id/ic_products_count"
+                android:textColor="@{model.isOrderSuccessful ? @color/black : @color/grey_shade}"
+                android:text="@{model.price}"
+                tools:text="56,45 €" />
+
+
+            <LinearLayout
+                autobind="@{model.recapItems}"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/value_8dp"
+                app:layout_constraintTop_toBottomOf="@+id/products_count"
+                app:layout_constraintStart_toStartOf="@+id/ic_order_number"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:orientation="vertical"/>
+
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

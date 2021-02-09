@@ -26,6 +26,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.product.*
+import com.intermarche.moninter.ui.product.details.productInfoUnavailableType
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
@@ -72,6 +73,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val productOriginTextView by bindView<TextView>(R.id.search_result_product_origin)
     val pictogramView by bindView<ImageView>(R.id.cart_item_product_quality_picto)
     val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
+    val unavailableProductContainer by bindView<ConstraintLayout>(R.id.search_result_cell_unavailable_product_container)
     val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
     val importantPictoContainer by bindView<LinearLayout>(R.id.search_result_cell_important_picto)
     val importantPictoForAnimations by bindView<ImageView>(R.id.product_important_picto_icon_animations)
@@ -290,7 +292,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     private fun setProductAvailable(model: CellProductModel, isAvailable: Boolean) {
         if (isAvailable) {
-            unavailableProductTextView.visibility = View.GONE
+            unavailableProductContainer.go()
             priceTextView.show()
             this@ProductCellLayout.isEnabled = true
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_black))
@@ -312,8 +314,15 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         } else {
             volumePriceTextView.go()
             originPriceTextView.go()
-            unavailableProductTextView.visibility = VISIBLE
-            unavailableProductTextView.wording = context.getString(R.string.search_product_unavailable)
+            unavailableProductContainer.show()
+            unavailableProductContainer.visibility = VISIBLE
+            unavailableProductTextView.wording = if (FeatureFlippingConfig.isScanExtendedEnabled()||FeatureFlippingConfig.isScanExtendedV2Enabled()) context.getString(R.string.search_product_unavailable) else {
+                model.product.productInfoUnavailableType?.let {
+                    unavailableProductContainer.alpha=it.alpha
+                    unavailableProductTextView.setDrawableRight(it.picto)
+                    context.getString(it.specialLabel)
+                }?:""
+            }
             this@ProductCellLayout.isEnabled = false
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_light))
             conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))

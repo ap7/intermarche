@@ -54,6 +54,7 @@ import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanation
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationSourcesActivity
 import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.details.ProductDetailsFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsImageFragment
 import com.intermarche.moninter.ui.product.details.ProductImageZoomActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
@@ -63,6 +64,9 @@ import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivi
 import com.intermarche.moninter.ui.prospectus.view.*
 import com.intermarche.moninter.ui.search.ScanStoreNoEcommerceEmptyStateActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
+import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
+import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
+import com.intermarche.moninter.ui.search.scanResult.ScanResultFragment
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.GaCheckbox
@@ -222,5 +226,10 @@ interface AppComponent {
     fun inject (tosActivity: TosActivity)
     fun inject(shoppingCartActivityV2: ShoppingCartActivityV2)
     fun inject(activity:ScanStoreNoEcommerceEmptyStateActivity)
+    fun inject(scanResultFragment: ScanResultFragment)
+    fun inject(productDetailsFragment: ProductDetailsFragment)
+    fun inject(productDetailsFragment: ScanProductDetailsFragment)
+    fun inject(scanEmptyFragment: ScanEmptyFragment)
+
 
 }

@@ -25,7 +25,6 @@ class SimpleBarCodeScannerActivity : BaseBarCodeScannerActivity() {
         }
     }
 
-    @Inject override lateinit var barCodeviewModel: BarCodeViewModeSearch
     override fun injectViewModel() {
         injector.appComponent().inject(this)
     }

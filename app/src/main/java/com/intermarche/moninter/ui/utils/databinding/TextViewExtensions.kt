@@ -53,6 +53,7 @@ fun setBold(view: TextView, bold: Boolean) {
 
 @BindingAdapter(value = ["textRes", "textArgs", "isPlural", "textString"], requireAll = false)
 fun setTextResource(view: TextView, stringRes: Int?, args: Array<Any?>?, isPlural: Boolean?, textStringValue: String?) {
+    if (stringRes==null) return
     val stringRes = stringRes ?: 0
     val isPlural = isPlural ?: false
     val text = if (stringRes == 0) {

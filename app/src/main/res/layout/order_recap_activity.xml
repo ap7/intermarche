@@ -1,7 +1,7 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/tools">
-    
+
     <data>
         <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.OrderRecapViewModel" />
     </data>
@@ -63,7 +63,7 @@
 
             </LinearLayout>
         </ScrollView>
-        
+
     </androidx.constraintlayout.widget.ConstraintLayout>
-    
+
 </layout>

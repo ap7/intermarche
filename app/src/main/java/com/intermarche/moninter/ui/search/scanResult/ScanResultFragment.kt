@@ -1,0 +1,181 @@
+package com.intermarche.moninter.ui.search.scanResult
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.view.ViewGroup.MarginLayoutParams
+import androidx.core.view.get
+import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Observer
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
+import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_DRAGGING
+import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.databinding.ScanResultLayoutBinding
+import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
+import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.utils.collapse
+import com.intermarche.moninter.utils.expand
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import javax.inject.Inject
+
+class ScanResultFragment : BottomSheetDialogFragment() {
+    lateinit var binding: ScanResultLayoutBinding
+
+    @Inject lateinit var scanResultViewModelFactory: ScanResultViewModelFactory
+
+    @Inject lateinit var tagManager: TagManager
+    @Inject lateinit var tagContext: TagContext
+    @Inject lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
+    var toolbarExpanded = false
+    var previousState = STATE_COLLAPSED
+
+    companion object {
+        const val PRODUCT_DETAILS_KEY = "product_details"
+        fun newInstance(productDetails: ProductDetails): ScanResultFragment {
+            return ScanResultFragment().apply {
+                val bundle = Bundle()
+                bundle.putParcelable(PRODUCT_DETAILS_KEY, productDetails)
+                this.arguments = bundle
+            }
+        }
+    }
+
+    lateinit var viewModel: ScanResultViewModel
+    lateinit var shoppingCartToolbarViewModel: ShoppingCartToolbarViewModel
+    override fun getTheme(): Int = R.style.BaseBottomSheetDialog
+    override fun onCreate(savedInstanceState: Bundle?) {
+        injector.appComponent().inject(this)
+        super.onCreate(savedInstanceState)
+        arguments?.getParcelable<ProductDetails>(PRODUCT_DETAILS_KEY)?.let {
+            viewModel = getViewModel {
+                scanResultViewModelFactory.supply(it)
+            }
+            shoppingCartToolbarViewModel = shoppingCartToolbarViewModelFactory.create(ShoppingCartToolbarViewModel::class.java)
+            this.lifecycle.addObserver(shoppingCartToolbarViewModel)
+
+        } ?: kotlin.run {
+            dismiss()
+        }
+    }
+
+    var initialProductCellHeight: Int? = null
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        binding = DataBindingUtil.inflate(inflater, R.layout.scan_result_layout, container, false)
+        binding.model = viewModel
+        binding.shoppingCartToolbarViewModel = shoppingCartToolbarViewModel
+        viewModel.productDetails.let {
+            val productDetailsFragment = ScanProductDetailsFragment.newInstance(it)
+            childFragmentManager.beginTransaction()
+                    .add(R.id.product_details_fragment, productDetailsFragment)
+                    .commit()
+        }
+        dialog?.setOnShowListener {
+            (it as? BottomSheetDialog)?.behavior?.let { bottomSheetBehavior ->
+                bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
+                previousState = STATE_COLLAPSED
+                bottomSheetBehavior.peekHeight = 0
+                binding.scanResultRoot.viewTreeObserver.addOnGlobalLayoutListener { bottomSheetBehavior.peekHeight = binding.scanResultRoot[0].bottom }
+
+                bottomSheetBehavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
+                    override fun onSlide(bottomSheet: View, slideOffset: Float) {
+                        viewModel.alphaProductDetails.set(slideOffset)
+                        val quickView = bottomSheet.findViewById<View>(R.id.quick_view)
+                        val productDetails = bottomSheet.findViewById<View>(R.id.product_details)
+                        quickView?.let {
+                            if (initialProductCellHeight == null) {
+                                initialProductCellHeight = quickView.height
+                            }
+                            productDetails?.let {
+                                val layoutParamsProductDetails = productDetails.layoutParams as? MarginLayoutParams
+                                layoutParamsProductDetails?.setMargins(0, if (slideOffset >= 0) (-initialProductCellHeight!! * slideOffset).toInt() else 0, 0, 0)
+                                it.layoutParams = layoutParamsProductDetails
+                            }
+
+                        }
+                    }
+
+
+                    override fun onStateChanged(bottomSheet: View, newState: Int) {
+                        //Here listen all of action bottomsheet
+
+                        when (newState) {
+                            STATE_EXPANDED -> {
+                                bottomSheet.findViewById<View>(R.id.app_bar_layout).expand {
+                                    toolbarExpanded = true
+                                }
+                                previousState = newState
+                            }
+                            STATE_DRAGGING -> {
+                                if (previousState == STATE_EXPANDED) {
+                                    bottomSheet.findViewById<View>(R.id.app_bar_layout).collapse()
+                                }
+                                previousState = newState
+                            }
+
+                            STATE_COLLAPSED -> {
+                                previousState = newState
+                            }
+                        }
+
+
+                    }
+                })
+            }
+        }
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        viewModel.onAddToCart.observe(viewLifecycleOwner, Observer { addToCartParams ->
+            addToShoppingCart(addToCartParams.product, tagManager = tagManager, isInDetails = true, productNutrition = addToCartParams.productNutrition, action = { quantity ->
+                viewModel.updateItemQuantity(addToCartParams.product, quantity, offerId = addToCartParams.offerId)
+            }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(addToCartParams.product)))
+            tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
+        })
+        viewModel.onShowDetails.observe(viewLifecycleOwner, Observer { productLocal ->
+            activity?.let { context ->
+                productLocal?.let {
+                    goTo(ProductDetailsActivity.createIntent(context, productLocal, null))
+                }
+            }
+        })
+        viewModel.onOpenQuantityPicker.observe(viewLifecycleOwner, Observer { quantityUpdateParams ->
+            activity?.let { context ->
+                quantityUpdateParams?.let { paramas ->
+                    QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
+                            ?: paramas.quantityIncrementCount, offerId = paramas.offerId)
+                }
+            }
+        })
+        viewModel.onAddToShoppingListClick.observe(viewLifecycleOwner, Observer { params ->
+            activity?.let { context ->
+                params?.let {
+                    tagManager.sendAddToCartECom(it.product, context, 1, 0, form = SHOPPING_LIST, isInDetails = true, productNutrition = it.productNutrition)
+                    tagManager.sendAddToSHoppingListInteractionEvent(context, it.product.idProduit)
+                    ChooseBetweenShoppingListsDialogFragment.newInstance(product = it.product, fragmentManager = context.supportFragmentManager)
+                }
+            }
+        })
+
+    }
+
+
+}
+
+

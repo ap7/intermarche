@@ -202,5 +202,7 @@ fun ProductDetailsJson.toProductJson(): ProductJson {
             catalog = marketPlace?.let { MKP } ?: PDV,
             lotListProductsJson = lotListProductsJson,
             weightUnit = categories?.global?.weightUnit,
+            standardProductScoreInnitJson = productScoreInnitDefaultJson,
+            customProductScoreInnitJson = customProductScoreInnitJson,
             libelleGrammage = categories?.global?.libelleGrammage)
 }

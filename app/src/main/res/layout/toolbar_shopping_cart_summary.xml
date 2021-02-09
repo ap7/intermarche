@@ -13,10 +13,11 @@
 
     <com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
         android:id="@id/toolbar_shopping_cart_summary"
+        style="@style/AppTheme"
         shoppingCartInfo="@{model}"
         android:layout_width="@dimen/width_shooping_cart_toolbar"
         android:layout_height="@dimen/value_56dp"
-        android:background="?colorAccent"
+        android:background="@color/intermarche_red"
         android:foreground="?selectableItemBackground"
         tools:context=".ui.home.HomeActivity">
 

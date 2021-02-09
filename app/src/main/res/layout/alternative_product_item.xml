@@ -5,7 +5,6 @@
 
 	<data>
 
-		<import type="androidx.core.content.ContextCompat" />
 
 		<variable
 			name="model"
@@ -144,7 +143,7 @@
 				android:layout_marginBottom="@dimen/value_4dp"
 				android:background="@drawable/volume_textview_shape"
 				android:text="@{model.volume}"
-				android:textColor="@{ContextCompat.getColor(context,model.isAvailable?model.textColorBlack: model.textColorLight)}"
+				textColorRes="@{model.isAvailable?model.textColorBlack: model.textColorLight}"
 				app:layout_constraintBottom_toBottomOf="@id/search_result_cell_image"
 				app:layout_constraintStart_toStartOf="@id/score_container"
 				tools:text="6x50cl" />
@@ -179,7 +178,7 @@
 				android:fontFamily="@font/intermarche_regular"
 				android:gravity="center"
 				android:text="@{model.label}"
-				android:textColor="@{ContextCompat.getColor(context,model.isAvailable?model.textColorBlack: model.textColorLight)}"
+				textColorRes="@{model.isAvailable?model.textColorBlack: model.textColorLight}"
 				android:textSize="16sp"
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"

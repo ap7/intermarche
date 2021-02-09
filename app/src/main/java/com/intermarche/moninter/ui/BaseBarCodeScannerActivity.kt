@@ -8,20 +8,34 @@ import android.graphics.Color
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Bundle
+import android.view.Gravity
 import android.view.SurfaceHolder
 import android.view.SurfaceView
+import android.widget.FrameLayout
+import android.widget.FrameLayout.LayoutParams
 import android.widget.ImageView
+import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider.Factory
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.DynamicPositionsRepository
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isScanWithLightAndBellEnabled
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.search.scanResult.ScanResultViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.CameraSource
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.ViewPort
@@ -53,8 +67,8 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     private val cornerTopRight by bindView<ImageView>(R.id.scan_corner_top_right)
     private val cornerBottomRight by bindView<ImageView>(R.id.scan_corner_bottom_right)
     private val cornerBottomLeft by bindView<ImageView>(R.id.scan_corner_bottom_left)
-
-    abstract var barCodeviewModel: BarCodeViewModeSearch
+    @Inject lateinit var barCodeViewModeSearchFactory: BarCodeViewModeSearchFactory
+    val barCodeviewModel: BarCodeViewModeSearch by viewModels<BarCodeViewModeSearch> { barCodeViewModeSearchFactory }
     @Inject lateinit var cameraSource: CameraSource
     private var isLampEnabled : Boolean = false
     protected val compositeDisposable = CompositeDisposable()
@@ -75,6 +89,7 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
                 when (ContextCompat.checkSelfPermission(this@BaseBarCodeScannerActivity, permission.CAMERA)) {
                     PackageManager.PERMISSION_GRANTED -> {
                         cameraSource.start(camera.holder)
+                        actionDetector.invoke()
                     }
                     PackageManager.PERMISSION_DENIED -> {
                         requestPermissions()
@@ -91,6 +106,13 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
     private fun initButtons() {
         if (isScanWithLightAndBellEnabled()) {
+            val params:FrameLayout.LayoutParams = lampButton.layoutParams as LayoutParams
+            params.gravity= if (FeatureFlippingConfig.isScanExtendedV2Enabled()){
+                Gravity.TOP.or(Gravity.END)
+            }else{
+                Gravity.BOTTOM.or(Gravity.END)
+            }
+            lampButton.layoutParams = params
             lampButton.setImageResource(R.drawable.ic_scanner_lamp_off)
             lampButton.setOnClickListener {
                 lampButton.setImageResource(if (isLampEnabled) {
@@ -160,10 +182,9 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
     override fun onResume() {
         super.onResume()
-        actionDetector.invoke()
         changeCornersColor(false)
-
     }
+
 
     @SuppressLint("MissingPermission")
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -210,16 +231,18 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     }
 
 }
-
-class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor) {
+class BarCodeViewModeSearchFactory(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, val shoppingCart: ShoppingCart, val userSession: UserSession, val tagContext: TagContext):Factory{
+    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+        return BarCodeViewModeSearch(barcodeEmitter=barcodeEmitter,getProductDetailsInteractor = getProductDetailsInteractor,shoppingCart = shoppingCart,userSession = userSession,tagContext = tagContext) as T
+    }
+}
+class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, override val shoppingCart: ShoppingCart, override val userSession: UserSession, override val tagContext: TagContext):QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
     fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<Barcode> {
         return barcodeEmitter
                 .distinctUntilChanged()
                 .subscribeOn(scheduler)
                 .onErrorResumeNext(Observable.empty<Barcode>())
     }
-
-
 
     fun getProductByEan(ean: String): Single<Optional<ProductDetails>> {
         return getProductDetailsInteractor.getProductById(ean,fromScan = true)

@@ -189,12 +189,12 @@
         <item name="android:textSize">10sp</item>
     </style>
 
+    <style name="AppTheme.ProductCell.UnavailableProduct" parent="AppTheme">
+        <item name="android:background">@drawable/product_unavailable_label_shape</item>
+    </style>
     <style name="AppTheme.TextAppearence.ProductCell.UnavailableProduct" parent="AppTheme">
         <item name="android:fontFamily">@font/opensans</item>
         <item name="android:textColor">@color/text_normal</item>
-        <item name="android:gravity">center</item>
-        <item name="android:background">@drawable/product_unavailable_label_shape</item>
-        <item name="android:elevation">1dp</item>
         <item name="android:text">@string/search_product_unavailable</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
@@ -1020,5 +1020,20 @@
 	<style name="redCursor" parent="ThemeOverlay.MaterialComponents.TextInputEditText.OutlinedBox">
 		<item name="colorControlActivated">@color/accent</item>
 	</style>
+
+    <style name="BaseBottomSheetDialog" parent="@style/Theme.MaterialComponents.Light.BottomSheetDialog">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="shapeAppearanceOverlay">@style/roundedShapeBottomSheet</item>
+
+    </style>
+    <style name="roundedShapeBottomSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopRight">16dp</item>
+        <item name="cornerSizeTopLeft">16dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+    </style>
 
 </resources>

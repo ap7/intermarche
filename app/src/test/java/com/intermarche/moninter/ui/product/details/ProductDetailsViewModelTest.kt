@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.details
 
 import android.content.SharedPreferences
 import android.os.Build
+import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
@@ -21,7 +22,6 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.product.Data
-import com.intermarche.moninter.ui.product.details.ProductDetailsViewModel.Listener
 import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
 import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
 import com.intermarche.moninter.utils.any
@@ -72,7 +72,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel(productDetails:ProductDetails?=null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(),productListener = mock(),dynamicPositionsRepository = mock())
+    fun viewModel(productDetails:ProductDetails?=null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(),dynamicPositionsRepository = mock())
 
 
     /* ****************************************
@@ -102,15 +102,16 @@ class ProductDetailsViewModelTest {
 
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE))))))
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(shoppingCart()))
-        val listener = mock<Listener>()
-        viewModel.listener = listener
+
 
         // When
         viewModel.onResume()
         viewModel.onGotoShoppingCart()
 
         // Then
-        verify(listener).onGotoShoppingCart()
+        viewModel.onGotoShoppingCart.observeForever {
+            assertThat(it).isNotNull()
+        }
     }
 
     @Test
@@ -120,15 +121,16 @@ class ProductDetailsViewModelTest {
         viewModel.initViewModel()
 
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
-        val listener = mock<Listener>()
-        viewModel.listener = listener
+
 
         // When
         viewModel.onResume()
         viewModel.onGotoShoppingCart()
 
         // Then
-        verify(listener, never()).onGotoShoppingCart()
+        viewModel.onGotoShoppingCart.observeForever {
+            assertThat(it).isNotNull()
+        }
     }
 
     @Test
@@ -152,13 +154,16 @@ class ProductDetailsViewModelTest {
         val viewModel = viewModel()
         viewModel.initViewModel()
 
-        viewModel.listener = mock()
+
 
         // When
         viewModel.addToCart()
 
         // Then
-        verify(viewModel.listener)?.onAddToCart(any())
+        viewModel.onAddToCart.observeForever {
+            Truth.assertThat(it.product).isEqualTo(product)
+        }
+
     }
 
     @Test
@@ -217,7 +222,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock(),productListener = mock(),dynamicPositionsRepository = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock(),dynamicPositionsRepository = mock())
         viewModel.initViewModel()
 
         //Then
@@ -228,7 +233,7 @@ class ProductDetailsViewModelTest {
     fun should_not_have_collector() {
         //given
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock(),productListener = mock(),dynamicPositionsRepository = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock(),dynamicPositionsRepository = mock())
         viewModel.initViewModel()
 
         //Then

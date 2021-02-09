@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:id="@+id/score_container_top"
         android:layout_height="wrap_content"
-        tools:showIn="@layout/product_details_activity">
+        tools:showIn="@layout/product_details_fragment">
 
         <com.google.android.material.card.MaterialCardView android:id="@+id/score_container"
             android:layout_width="0dp"

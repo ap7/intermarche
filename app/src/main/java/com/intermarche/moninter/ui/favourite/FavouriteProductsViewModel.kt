@@ -56,6 +56,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.Favourit
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.details.getCountDownTimerFlashSale
+import com.intermarche.moninter.ui.product.details.productInfoUnavailableType
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -728,7 +729,7 @@ class AlternativeProductItemViewHolder(cellModel: CellProductModel,
 open class ProductItemViewHolder(val cellModel: CellProductModel,
                                  val resources: AndroidResources,
                                  val listener: BaseProductsListListener?,
-                                 val expandedViews: MutableSet<String>,
+                                 val expandedViews: MutableSet<String> = mutableSetOf(),
                                  val isEditable: Boolean = false,
                                  val readOnly: Boolean = false,
                                  private val isUserConnected: Boolean = false,
@@ -742,6 +743,7 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
     // Exposed data
     //================================================
     var isAvailable = cellModel.product.isAvailable
+    val productInfoUnavailableType = cellModel.product.productInfoUnavailableType
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: ObservableString = ObservableString(cellModel.quantityLabel)
     val regulationPictoUrl = cellModel.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl

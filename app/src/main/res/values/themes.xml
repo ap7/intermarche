@@ -40,6 +40,7 @@
         <item name="android:windowActivityTransitions">true</item>
     </style>
 
+
     <style name="AppTheme.Launcher" parent="AppTheme">
         <item name="android:windowBackground">@drawable/splash_background</item>
     </style>

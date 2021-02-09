@@ -5,12 +5,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
-        <import type="androidx.core.content.ContextCompat" />
-
-
         <variable name="model"
             type="com.intermarche.moninter.ui.favourite.ProductItemViewHolder" />
+        <variable name="alpha" type="Float" />
+        <variable name="visible" type="Boolean" />
+        <variable name="dragVisible" type="Boolean" />
     </data>
 
     <com.intermarche.moninter.ui.shared.views.product.ProductCellLayout hasImportantPicto="@{model.hasImportantPicto}"
@@ -20,8 +19,22 @@
         android:clipToPadding="false"
         android:onClick="@{model::onProductClicked}"
         android:paddingEnd="@dimen/value_8dp"
+        android:alpha='@{alpha ?? 1.0f}'
+        visible='@{visible ?? true}'
         android:background="@color/white"
         tools:ignore="RtlSymmetry">
+        <FrameLayout android:id="@+id/drag"
+            android:layout_width="@dimen/value_40dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/value_8dp"
+            visible="@{dragVisible ?? false}"
+            android:visibility="gone"
+            android:background="@drawable/shape_drag_buttom_sheet"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="@dimen/value_8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <FrameLayout android:id="@+id/cart_buttons_container"
             android:layout_width="wrap_content"
@@ -32,6 +45,7 @@
             bind:layout_constraintEnd_toEndOf="parent"
             bind:layout_constraintTop_toBottomOf="@id/pictos"
             bind:layout_constraintVertical_bias="1"
+            visible="@{model.productInfoUnavailableType==null}"
             tools:visibility="visible">
 
             <TextView style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
@@ -140,7 +154,6 @@
             android:layout_height="wrap_content"
             android:background="@drawable/volume_textview_shape"
             android:text="@{model.volume}"
-            android:textColor="@{ContextCompat.getColor(context,model.isAvailable?model.textColorBlack: model.textColorLight)}"
             bind:layout_constraintBottom_toBottomOf="@id/search_result_cell_image"
             bind:layout_constraintStart_toStartOf="@id/search_result_cell_image"
             tools:text="6x50cl" />
@@ -158,6 +171,8 @@
             android:paddingBottom="@dimen/value_16dp"
             android:onClick="@{() -> model.onAddToShoppingListCLick()}"
             visible="@{model.isShoppingListButtonVisible}"
+            android:enabled="@{model.productInfoUnavailableType == null ? true : model.productInfoUnavailableType.enableFavoriteList}"
+            android:alpha="@{model.productInfoUnavailableType == null ? 1.0f : model.productInfoUnavailableType.alpha}"
             android:src="@drawable/ic_add_to_list"
             bind:layout_constraintEnd_toEndOf="parent"
             bind:layout_constraintTop_toTopOf="@+id/search_result_cell_description" />
@@ -206,7 +221,6 @@
             android:layout_marginTop="@dimen/value_8dp"
             android:layout_marginEnd="@dimen/value_8dp"
             android:text="@{model.description}"
-            android:textColor="@{ContextCompat.getColor(context,model.isAvailable?model.textColorBlack: model.textColorLight)}"
             bind:layout_constraintEnd_toStartOf="@+id/add_product_to_list_button"
             bind:layout_constraintStart_toEndOf="@id/search_result_cell_image"
             bind:layout_constraintTop_toBottomOf="@id/flash_sale_container"
@@ -287,20 +301,34 @@
             tools:text="36,00 €/Kg"
             tools:visibility="visible" />
 
-        <TextView android:id="@+id/search_result_cell_unavailable_product"
-            style="@style/AppTheme.TextAppearence.ProductCell.UnavailableProduct"
-            visible="@{model.cellModel.product.stock == 0}"
-            android:layout_width="0dp"
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="0dp"
             android:layout_height="@dimen/value_40dp"
+            android:id="@+id/search_result_cell_unavailable_product_container"
             android:layout_marginBottom="@dimen/value_8dp"
             bind:layout_constraintBottom_toBottomOf="parent"
             bind:layout_constraintEnd_toEndOf="parent"
             bind:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
-            bind:layout_constraintTop_toTopOf="@+id/pictos"
+            bind:layout_constraintTop_toBottomOf="@+id/pictos"
             bind:layout_constraintVertical_bias="1"
-            tools:visibility="gone" />
+            tools:visibility="visible"
+            android:alpha="@{model.productInfoUnavailableType.alpha}"
+            visible="@{model.productInfoUnavailableType!=null}"
+            style="@style/AppTheme.ProductCell.UnavailableProduct">
 
-
+            <TextView android:id="@+id/search_result_cell_unavailable_product"
+                style="@style/AppTheme.TextAppearence.ProductCell.UnavailableProduct"
+                drawableStartRes="@{model.productInfoUnavailableType.picto}"
+                textRes="@{model.productInfoUnavailableType.specialLabel}"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:alpha="@{model.productInfoUnavailableType.alpha}"
+                android:gravity="center"
+                android:drawablePadding="@dimen/value_8dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
         <include android:id="@+id/flash_sale_container"
             layout="@layout/binded_flash_sale"
             android:layout_width="0dp"
@@ -309,7 +337,7 @@
             android:visibility="gone"
             bind:layout_constraintEnd_toEndOf="parent"
             bind:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
-            bind:layout_constraintTop_toTopOf="parent"
+            bind:layout_constraintTop_toBottomOf="@id/drag"
             tools:visibility="visible" />
 
         <View android:id="@+id/score_border"
@@ -331,7 +359,7 @@
 			android:orientation="vertical"
 			android:paddingEnd="@dimen/value_8dp"
 			bind:layout_constraintStart_toEndOf="@id/score_border"
-			bind:layout_constraintTop_toTopOf="parent">
+			bind:layout_constraintTop_toBottomOf="@id/drag">
 
 			<ImageView
 				android:id="@+id/image_circle"

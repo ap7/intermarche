@@ -38,7 +38,7 @@ class GetProductDetailsInteractor(private val productDetailsRepository: ProductD
                                         productId = productId,
                                         isMarketPlace = isMarketPlace,
                                         scoreLevels = scoreLevels,
-                                        considerStock = if (FeatureFlippingConfig.isScanExtendedEnabled()) fromScan else false
+                                        considerStock = if (FeatureFlippingConfig.isScanExtendedEnabled()||FeatureFlippingConfig.isScanExtendedV2Enabled()) fromScan else false
                                 )
                             }
                 }

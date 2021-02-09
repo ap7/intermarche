@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
 import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
@@ -19,6 +20,14 @@ import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
 
+fun Fragment.addToShoppingCart(product: Product,
+                               action: (Int) -> Unit,
+                               tagManager: TagManager,
+                               isLimitationExceeded: Boolean = false,
+                               isInDetails: Boolean = false,
+                               productNutrition: ProductNutrition? = null):AlertDialog?{
+    return activity?.addToShoppingCart(product, action, tagManager, isLimitationExceeded, isInDetails, productNutrition)
+}
 fun Context.addToShoppingCart(product: Product,
                               action: (Int) -> Unit,
                               tagManager: TagManager,

@@ -102,7 +102,7 @@ class StoreListLayoutManager(private val rootView: View) {
                     peekHeight = PEEK_HEIGHT_AUTO
                     skipCollapsed = true
                     isHideable = true
-                    setBottomSheetCallback(object : BottomSheetCallback() {
+                    addBottomSheetCallback(object : BottomSheetCallback() {
                         override fun onStateChanged(bottomSheet: View, newState: Int) {
                         }
 

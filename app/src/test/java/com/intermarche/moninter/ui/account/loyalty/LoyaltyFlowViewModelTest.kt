@@ -88,7 +88,7 @@ class LoyaltyFlowViewModelTest {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(mockPreferences)
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
-        barcodeViewModel = BarCodeViewModeSearch(barcodeEmitter, mock())
+        barcodeViewModel = BarCodeViewModeSearch(barcodeEmitter, mock(), mock(), mock(), mock())
         verifyLoyaltyCardUseCase = mock()
         form = FullFormModel(null, listOf(), listOf())
         loyaltyRepository = mock()

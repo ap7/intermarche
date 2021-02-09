@@ -19,7 +19,7 @@ private fun observeECommerceAvailability(storesManager: UserStoresManager): Obse
                     if(status.store.eCommerceIsAvailable()) {
                         TEXT_AND_SCAN
                     }else{
-                        if (FeatureFlippingConfig.isScanExtendedEnabled()) SCAN_ONLY else NOT_AVAILABLE
+                        if (FeatureFlippingConfig.isScanExtendedEnabled()||FeatureFlippingConfig.isScanExtendedV2Enabled()) SCAN_ONLY else NOT_AVAILABLE
                     }
                 }
 

@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.product.hasPicnicLotProducts
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.CompletableObserver
 
-open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, val userSession: UserSession, open val tagContext: TagContext) : ViewModel() {
+open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, open val userSession: UserSession, open val tagContext: TagContext) : ViewModel() {
     companion object {
         const val MAXIMUM_ITM_PRODUCTS_COUNT = 244
     }

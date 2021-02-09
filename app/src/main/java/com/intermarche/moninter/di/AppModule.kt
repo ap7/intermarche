@@ -119,6 +119,7 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearch
+import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
@@ -175,6 +176,7 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
+import com.intermarche.moninter.ui.search.scanResult.ScanResultViewModelFactory
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
@@ -691,6 +693,12 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
+    fun provideScanResultViewModelFactory(shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources):ScanResultViewModelFactory{
+        return ScanResultViewModelFactory(shoppingCart,userSession,tagContext,resources)
+    }
+
+    @Provides
+    @Singleton
     fun provideAccountFAQViewModelFactory(faqRepo: FAQRepository): AccountFAQViewModelFactory {
         return AccountFAQViewModelFactory(faqRepo)
     }
@@ -796,8 +804,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideBarCodeViewModeSearch(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor): BarCodeViewModeSearch {
-        return BarCodeViewModeSearch(barcodeEmitter, getProductDetailsInteractor)
+    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor,shoppingCart: ShoppingCart,userSession: UserSession,tagContext: TagContext): BarCodeViewModeSearchFactory {
+        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor,shoppingCart,userSession,tagContext)
     }
 
     @Provides

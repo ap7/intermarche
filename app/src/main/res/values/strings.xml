@@ -2001,10 +2001,13 @@
     <string name="seller_package_quantity"><![CDATA[<b>Quantité :</b> %s]]></string>
     <string name="lead_time_to_delivery_packages"><![CDATA[A partir du : <b>%s</b>]]></string>
     <string name="delivery_title_activity">Retrait et créneaux</string>
-    <!--scan etandu-->
+    <string name="error_validation_payment_refused">Paiement refusé</string>
+
+    <!--scan etendu-->
     <string name="product_soon_availble">Bientôt Disponible</string>
     <string name="product_not_availble">Produit Indisponible</string>
-    
-    <string name="error_validation_payment_refused">Paiement refusé</string>
+    <string name="scan_title_empty_state_quick_view">Produit non reconnu</string>
+    <string name="scan_message_empty_state_quick_view">Mince, nous ne reconnaissons pas ce produit.</string>
+    <string name="bar_code_format_empty_state">N° %s</string>
 </resources>
 

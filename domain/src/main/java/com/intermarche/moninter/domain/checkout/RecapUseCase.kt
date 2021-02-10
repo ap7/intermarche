@@ -1,13 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressesRepository
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.Single
 
 class RecapUseCase(private val checkoutInfosRepository: CheckoutInfosRepository,
                    private val userProfile: UserProfile) {
@@ -40,4 +33,6 @@ class RecapUseCase(private val checkoutInfosRepository: CheckoutInfosRepository,
         set(value) {
             checkoutInfosRepository.checkoutData.phoneNumber = value
         }
+
+    val account = userProfile.getAccount()
 }

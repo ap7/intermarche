@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.checkout.recap.toFormattedAddress
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import io.reactivex.rxkotlin.plusAssign
@@ -30,12 +31,12 @@ class RecapAddressViewModel(
     val billingAddressLabel = ObservableString("")
 
     //store address data
-    val storeAddressTitle = ObservableString("")
     val storeAddressLabel = ObservableString("")
 
 
     //Shipping address data
     val deliveryAddress = ObservableField<UserAddress>(checkoutAddressesUseCase.pickedShippingAddress)
+    val shippingAddressLabel = ObservableString("")
     val isAddressLoading = ObservableBoolean(false)
 
     //Tracking delivery data
@@ -65,7 +66,7 @@ class RecapAddressViewModel(
                     flagsAddressLoading()
                 }
                 .subscribe({
-                               deliveryAddress.set(it)
+                               setupShippingAddress(it)
                                flagsAddressValid()
                            }, {
                                if (it is CheckoutAddressesUseCase.EmptyAddressesException) {
@@ -74,6 +75,10 @@ class RecapAddressViewModel(
                                    flagsAddressError()
                                }
                            })
+    }
+
+    private fun setupShippingAddress(userAddress: UserAddress) {
+        shippingAddressLabel.set(userAddress.toFormattedAddress())
     }
 
     private fun resetFlags() {
@@ -122,21 +127,13 @@ class RecapAddressViewModel(
 
     private fun initBillingData() {
         checkoutAddressesUseCase.getBillingAddress()?.let { billingAddress ->
-            billingAddressLabel.set(
-                    billingAddress.address + "\n" +
-                            billingAddress.zipCode + " " +
-                            billingAddress.city
-            )
+            billingAddressLabel.set(billingAddress.toFormattedAddress(recapUseCase.account?.firstName, recapUseCase.account?.lastName))
         }
     }
 
     private fun initPdvAddress() {
         checkoutAddressesUseCase.getStore()?.let { store ->
-            storeAddressTitle.set(store.modelLabel + " " + store.address.townLabel)
-            storeAddressLabel.set(
-                    (store.address.address?.let { it + "\n" } ?: "") +
-                            (store.address.additionalAddress?.let { it + "\n" } ?: "") +
-                            (store.address.postCode ?: "") + " " + (store.address.townLabel ?: ""))
+            storeAddressLabel.set(store.toFormattedAddress())
         }
     }
 

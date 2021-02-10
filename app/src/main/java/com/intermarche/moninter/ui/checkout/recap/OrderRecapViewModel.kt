@@ -124,6 +124,8 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
                             }
                             .subscribe({ (adresses, banner) ->
                                            addressesViewHolder = OrderRecapAddressesViewHolder(
+                                                   firstName = recapUseCase.account?.firstName,
+                                                   lastName = recapUseCase.account?.lastName,
                                                    billingAddress = adresses.first,
                                                    shippingAddress = adresses.second,
                                                    pickUpAddress = adresses.third)

@@ -374,6 +374,8 @@ class PaymentViewModel(
                 .subscribe({ (billingAddress, shippingAddress, pickupAddress) ->
                                if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                                    addressesViewModel = OrderRecapAddressesViewHolder(
+                                           userProfile.getAccount()?.firstName,
+                                           userProfile.getAccount()?.lastName,
                                            billingAddress = billingAddress,
                                            shippingAddress = shippingAddress,
                                            pickUpAddress = pickupAddress)

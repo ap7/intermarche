@@ -69,13 +69,6 @@
                             android:layout_height="wrap_content"
                             android:text="@string/recap_pdv_address" />
 
-                        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/value_4dp"
-                            android:text="@{model.storeAddressTitle}"
-                            tools:text="INTERMARCHE Senlis" />
-
                         <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -115,7 +108,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/value_4dp"
                                 android:drawableEnd="@drawable/ic_modify"
-                                android:text="@{model.deliveryAddress.label  + `\n` + model.deliveryAddress.addressInfo.mainAddress + `\n` + model.deliveryAddress.addressInfo.zipCode + ` ` + model.deliveryAddress.addressInfo.cityName }"
+                                android:text="@{model.shippingAddressLabel}"
                                 tools:text="Geoffroy Pierre\n10 rue du cheval blanc\n75013 Paris" />
 
                         </LinearLayout>

@@ -35,7 +35,7 @@ class RecapAddressViewModel(
 
 
     //Shipping address data
-    val deliveryAddress = ObservableField<UserAddress>(checkoutAddressesUseCase.pickedShippingAddress)
+    private var shippingAddress : UserAddress? = checkoutAddressesUseCase.pickedShippingAddress
     val shippingAddressLabel = ObservableString("")
     val isAddressLoading = ObservableBoolean(false)
 
@@ -78,6 +78,7 @@ class RecapAddressViewModel(
     }
 
     private fun setupShippingAddress(userAddress: UserAddress) {
+        shippingAddress = userAddress
         shippingAddressLabel.set(userAddress.toFormattedAddress())
     }
 
@@ -138,7 +139,7 @@ class RecapAddressViewModel(
     }
 
     fun onEditShippingAddress() {
-        actionEditShippingAddress.value = deliveryAddress.get()
+        actionEditShippingAddress.value = shippingAddress
     }
 
     fun onEditBillingAddress() {
@@ -147,7 +148,7 @@ class RecapAddressViewModel(
 
 
     override fun saveRecap() {
-        checkoutAddressesUseCase.pickedShippingAddress = deliveryAddress.get()
+        checkoutAddressesUseCase.pickedShippingAddress = shippingAddress
         recapUseCase.deliveryInstructions = deliveryInstructions.get()
         recapUseCase.isDeliveryInstructionsOn = isDeliveryInstructionsOn.get()
         recapUseCase.isDeliveryConfirmationOn = isPrepareConfirmationOn.get()

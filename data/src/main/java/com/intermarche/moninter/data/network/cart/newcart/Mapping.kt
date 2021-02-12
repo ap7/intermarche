@@ -62,7 +62,7 @@ fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchroni
         defaultPayments = defaultPayments?.map {
             it.paymentType.toPaymentType()
         },
-        isPresentAlcoholProduct = isPresentAlcoholProduct?: false
+        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false
 )
 
 private fun CartJson.toDomain(): Cart = Cart(
@@ -99,7 +99,7 @@ private fun ShippingTypeJson.toDomain() = ShippingType(type = shippingTypeToEnum
                                                        name = name,
                                                        price = price)
 
-private fun shippingTypeToEnum(id: String): ShippingTypeEnum? {
+fun shippingTypeToEnum(id: String): ShippingTypeEnum? {
     return when (id) {
         ShippingTypeEnum.STD.name -> ShippingTypeEnum.STD
         ShippingTypeEnum.ETG.name -> ShippingTypeEnum.ETG
@@ -154,8 +154,9 @@ private fun ShoppingCartJsonV2.ItemJson.toItem(seller: CartSeller): Item {
 private fun CartSellerJson.toDomain(isItm: Boolean, cartAmount: Double? = null) = if (isItm) CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME, amount = cartAmount) else CartSeller(id = id, name = name, amount = cartAmount)
 
 fun ValorizationJson.toDomain(): Valorization = Valorization(totalDiscount = if (discountStatus == VALORIZATION_STATUS_SUCCESS) totalDiscount else null,
-                                                                     totalLoyaltyCardBenefit = if (loyaltyStatus == VALORIZATION_STATUS_SUCCESS) totalLoyaltyCardBenefit else null,
-                                                                     collectors = collectors?.map { it.toCollector() } ?: emptyList())
+                                                             totalLoyaltyCardBenefit = if (loyaltyStatus == VALORIZATION_STATUS_SUCCESS) totalLoyaltyCardBenefit else null,
+                                                             collectors = collectors?.map { it.toCollector() }
+                                                                     ?: emptyList())
 
 private fun ShoppingCartJsonV2.ItemLotJson.toDomain(): LotProductItem = LotProductItem(quantity = quantity, productId = productId, lotType = typeLot)
 

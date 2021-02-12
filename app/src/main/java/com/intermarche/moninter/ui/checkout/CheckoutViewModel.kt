@@ -205,17 +205,6 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     }
 
 
-    fun getUiBenefit(context: Context): ShoppingCartBenefitsViewModel {
-        return shoppingCartSummary.uiCartBenefits?.let {
-            benefitUiVisibility.set(true)
-            val globalBenefitsList = generateGlobalBenefitsList(it, context)
-            ShoppingCartBenefitsViewModel(globalBenefitsList)
-        } ?: kotlin.run {
-            benefitUiVisibility.set(false)
-            return ShoppingCartBenefitsViewModel(emptyList())
-        }
-    }
-
     val totalDiscountCartBenefit: Double = if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble {
         it.totalDiscount ?: 0.0
     } ?: 0.0 else uiCartBenefits?.totalDiscountSource ?: 0.0

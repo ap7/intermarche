@@ -4,6 +4,8 @@ import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.Fee
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
@@ -60,6 +62,12 @@ class PaymentMethodUseCase(
         }
     }
 
+    fun getItmShippingFees(): Double {
+        return itmFees.filter {
+            it.type == DELIVERY || it.type == PREPARATION
+        }.sumByDouble { it.amount.value }
+    }
+
     @Throws(OnlineMaxOrderAmountReachedException::class)
     fun validateAmount(totalCommand: Double): Boolean {
         if (FeatureFlippingConfig.isMaxPaymentReachedEnabled()) {
@@ -74,5 +82,5 @@ class PaymentMethodUseCase(
         return true
     }
 
-    class OnlineMaxOrderAmountReachedException(val maxOrderAmount: Double): BusinessException()
+    class OnlineMaxOrderAmountReachedException(val maxOrderAmount: Double) : BusinessException()
 }

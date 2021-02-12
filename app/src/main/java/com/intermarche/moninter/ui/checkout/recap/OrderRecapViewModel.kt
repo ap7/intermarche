@@ -21,12 +21,12 @@ import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
+import com.intermarche.moninter.domain.cart.toPreOrderStatus
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.InvalidateCacheAfterOrderUseCase
@@ -39,6 +39,9 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO_FAILED
+import com.intermarche.moninter.domain.checkout.newcheckout.getItmOrder
+import com.intermarche.moninter.domain.checkout.newcheckout.isDriveMode
+import com.intermarche.moninter.domain.checkout.newcheckout.isShippingMode
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -49,6 +52,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.cart.toUiCartBenefits
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.FAIL
@@ -77,7 +81,8 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
                           val paymentMethodUseCase: PaymentMethodUseCase,
                           val itmReductionsUseCase: UseItmReductionsUseCase,
                           private val recapUseCase: RecapUseCase,
-                          checkoutAddressesUseCase: CheckoutAddressesUseCase) : ViewModel(), LifecycleObserver {
+                          val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+                          userProfile: UserProfile) : ViewModel(), LifecycleObserver {
 
     private val disposables = CompositeDisposable()
     val orderRecapViewHoldersList = ObservableArrayList<AutobindedViewModel>()
@@ -86,7 +91,6 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
     var orderRecap: OrderData? = null
     var paymentDetailsViewModel: PaymentDetailsViewModel? = null
     var orderRecapBenefitsViewHolder: OderRecapBenefitsInfoViewHolder? = null
-    var orderBottomSectionViewHolder: OderRecapBottomInfoViewHolder? = null
     var luckyCartBannerViewHolder: LuckyCartBannerViewHolder? = null
     val luckyCartUrl = MutableLiveData<String>()
     val isLoading = ObservableBoolean(false)
@@ -94,26 +98,32 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
     val orderStatus = MutableLiveData<CartOrdersStatus>()
 
     init {
-        paymentDetailsViewModel = PaymentDetailsViewModel(
+        orderRecap = orderRecapUseCase.orderRecap
+
+        paymentDetailsViewModel = if (FeatureFlippingConfig.isMarketplacev2Enabled()) PaymentDetailsViewModel(
+                cartPrice = orderRecap?.getItmOrder()?.amount ?: 0.0,
+                fees = paymentMethodUseCase.itmFees,
+                couponValue = orderRecap?.getItmOrder()?.voucherAmount ?: 0.0,
+                discountValue = orderRecap?.getItmOrder()?.discountCodeAmount ?: 0.0,
+                cashbackValue = orderRecap?.getItmOrder()?.usedLoyaltyAmount ?: 0.0)
+        else PaymentDetailsViewModel(
                 orderTotalCommandUseCase.getCartPrice(ITM_SELLER_ID),
                 paymentMethodUseCase.itmFees,
                 itmReductionsUseCase.cashbackAmount,
                 itmReductionsUseCase.discountAmount,
                 itmReductionsUseCase.vouchersAmount)
 
-        orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(uiCartBenefits = shoppingCartSummary.uiCartBenefits, isGrayBackground = true)
-        orderBottomSectionViewHolder = OderRecapBottomInfoViewHolder()
-
-        orderRecap = orderRecapUseCase.orderRecap
+        orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(uiCartBenefits = if (FeatureFlippingConfig.isMarketplacev2Enabled()) orderRecap?.valuations?.toPreOrderStatus()?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()) else shoppingCartSummary.valorization?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()), isGrayBackground = true)
+        addressesViewHolder = OrderRecapAddressesViewHolder(
+                firstName = recapUseCase.account?.firstName,
+                lastName = recapUseCase.account?.lastName,
+                billingAddress = orderRecap?.billingAddress,
+                shippingAddress = if (orderRecap?.isShippingMode() == true) orderRecap?.shippingAddress else null,
+                pickUpAddress = if (orderRecap?.isDriveMode() == true) checkoutAddressesUseCase.getStore() else null)
 
         if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
             disposables.add(
-                    Single.zip(
-                            checkoutAddressesUseCase.getCheckoutAddresses(),
-                            getLuckyCartGame(),
-                            BiFunction<Triple<BillingAddress, UserAddress?, Store?>, Banner, Pair<Triple<BillingAddress, UserAddress?, Store?>, Banner>> { adresses, banner ->
-                                Pair(adresses, banner)
-                            })
+                    getLuckyCartGame()
                             .subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
                             .doOnSubscribe { isLoading.set(true) }
@@ -122,13 +132,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
                                 pageVisibility.set(true)
                                 prepareViews()
                             }
-                            .subscribe({ (adresses, banner) ->
-                                           addressesViewHolder = OrderRecapAddressesViewHolder(
-                                                   firstName = recapUseCase.account?.firstName,
-                                                   lastName = recapUseCase.account?.lastName,
-                                                   billingAddress = adresses.first,
-                                                   shippingAddress = adresses.second,
-                                                   pickUpAddress = adresses.third)
+                            .subscribe({ banner ->
                                            luckyCartBannerViewHolder = LuckyCartBannerViewHolder(banner = banner, onClick = { url ->
                                                luckyCartUrl.postValue(url)
                                            })
@@ -151,17 +155,19 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
         orderRecapViewHoldersList.add(ItemSeparatorViewModel())
 
         //lucky Cart
-        orderRecapViewHoldersList.add(luckyCartBannerViewHolder)
+        luckyCartBannerViewHolder?.let {
+            orderRecapViewHoldersList.add(it)
+        }
 
         //sellers order recap
         ordersBySeller.map { (seller, order) ->
             val cartSeller = CartSeller(seller.id, seller.name)
             orderRecapViewHoldersList.add(SellerOrderRecapViewHolder(
                     cartSeller = cartSeller,
-                    sellerPickedPackages = chooseDeliveryUseCase.getCartSellerPickedPackages(cartSeller),
+                    sellerPickedPackage = order.selectedPackage,
                     pickedDeliveryMethod = chooseDeliveryUseCase.getSelectedMethod(),
                     pickedTimeSlot = chooseDeliveryUseCase.getSelectedSlot(),
-                    paymentDetailsViewModel = paymentDetailsViewModel,
+                    paymentDetailsViewModel = if (seller.id == ITM_SELLER_ID) paymentDetailsViewModel else null,
                     pickedServiceProvider = chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
                     transactionId = order.id ?: "",
                     productsNumber = order.itemsNumber ?: 0,
@@ -185,12 +191,15 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
         }
 
         //contact info
-        recapUseCase.phoneNumber?.let {
-            if (it.isNotBlank()) {
+        orderRecap?.smsInfos?.phoneNumber?.let {
+            if (it.isNotBlank() && orderRecap?.smsInfos?.optin == true) {
                 orderRecapViewHoldersList.add(OrderRecapContactNumberViewHolder(phoneNumber = it))
-                orderRecapViewHoldersList.add(ItemSeparatorViewModel())
             }
         }
+        orderRecapViewHoldersList.add(ItemSeparatorViewModel())
+
+        //benefit
+        orderRecapViewHoldersList.add(orderRecapBenefitsViewHolder)
     }
 
     private fun getGlobalOrderStatus(): CartOrdersStatus {
@@ -268,7 +277,8 @@ class OrderRecapViewModelFactory(val invalidateCacheAfterOrderUseCase: Invalidat
                                  val paymentMethodUseCase: PaymentMethodUseCase,
                                  val itmReductionsUseCase: UseItmReductionsUseCase,
                                  val recapUseCase: RecapUseCase,
-                                 val checkoutAddressesUseCase: CheckoutAddressesUseCase) : Factory {
+                                 val checkoutAddressesUseCase: CheckoutAddressesUseCase,
+                                 val userProfile: UserProfile) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return OrderRecapViewModel(invalidateCacheAfterOrderUseCase,
                                    adsFactory,
@@ -282,7 +292,8 @@ class OrderRecapViewModelFactory(val invalidateCacheAfterOrderUseCase: Invalidat
                                    paymentMethodUseCase,
                                    itmReductionsUseCase,
                                    recapUseCase,
-                                   checkoutAddressesUseCase) as T
+                                   checkoutAddressesUseCase,
+                                   userProfile) as T
     }
 }
 

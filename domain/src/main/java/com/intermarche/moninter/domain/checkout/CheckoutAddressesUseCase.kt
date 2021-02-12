@@ -23,16 +23,18 @@ class CheckoutAddressesUseCase(
     fun isShippingMode(): Boolean {
         //panier itm en mode livraison ou au moins un des packages mkp en mode livraison.
         return data.chosenAccessMode == Store.AccessMode.SHIPPING
-        || data.pickedPackages.values.any { packages ->
-            packages.any { it.pickedShippingType?.let { it.type != ShippingTypeEnum.RETPDV } ?: false }
+                || data.pickedPackages.values.any { packages ->
+            packages.any {
+                it.pickedShippingType?.let { it.type != ShippingTypeEnum.RETPDV } ?: false
+            }
         }
     }
 
     fun isDriveMode(): Boolean {
         return data.chosenAccessMode != null && data.chosenAccessMode != Store.AccessMode.SHIPPING
-            ||data.pickedPackages.values.any { packages ->
-                packages.any { it.pickedShippingType?.type == ShippingTypeEnum.RETPDV }
-            }
+                || data.pickedPackages.values.any { packages ->
+            packages.any { it.pickedShippingType?.type == ShippingTypeEnum.RETPDV }
+        }
     }
 
 
@@ -45,15 +47,15 @@ class CheckoutAddressesUseCase(
             Single.just(pickedShippingAddress)
         } else {
             userAddressesRepository.getShippableAddressesForCurrentStore()
-                .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
-                .map {
-                    if (it.isEmpty()) {
-                        throw EmptyAddressesException()
-                    } else {
-                        pickedShippingAddress = it[0].userAddress
-                        pickedShippingAddress!!
+                    .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+                    .map {
+                        if (it.isEmpty()) {
+                            throw EmptyAddressesException()
+                        } else {
+                            pickedShippingAddress = it[0].userAddress
+                            pickedShippingAddress!!
+                        }
                     }
-                }
         }
     }
 
@@ -66,15 +68,12 @@ class CheckoutAddressesUseCase(
      * shippingAddress or pickupAddress can be null if they should not be displayed.
      */
     fun getCheckoutAddresses(): Single<Triple<BillingAddress, UserAddress?, Store?>> {
-        val billingAddress = getBillingAddress()
-        if (billingAddress == null) {
-            return Single.error(EmptyAddressesException())
-        }
+        val billingAddress = getBillingAddress() ?: return Single.error(EmptyAddressesException())
 
         val storeAddress = if (isDriveMode()) getStore() else null
 
         return if (isShippingMode()) {
-            loadShippingAddress().map { Triple(billingAddress, it, storeAddress)}
+            loadShippingAddress().map { Triple(billingAddress, it, storeAddress) }
         } else {
             Single.just(Triple(billingAddress, null as UserAddress?, storeAddress))
         }

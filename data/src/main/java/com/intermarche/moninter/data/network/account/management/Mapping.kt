@@ -175,6 +175,14 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
         userInfo = UserInfo(firstName, lastName, mobilePhoneNumber, homePhoneNumber)
 )
 
+internal fun UserAddressJson.toBillingAddress(countries: Map<String, Country>) = BillingAddress(address = address3 ?: "",
+                                                                                                zipCode = zipCode,
+                                                                                                city = cityName,
+                                                                                                country = countryCode.toCountry(countries),
+                                                                                                building = address2,
+                                                                                                sublocality = address4,
+                                                                                                floor = address1?.toFloor())
+
 internal fun UserAddress.toJson() = UserAddressJson(
         id = id,
         address1 = addressInfo.floor?.serverValue,

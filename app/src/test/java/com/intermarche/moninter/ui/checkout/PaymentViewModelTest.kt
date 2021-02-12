@@ -5,7 +5,12 @@ import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.checkout.*
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
+import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
+import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
+import com.intermarche.moninter.domain.checkout.PaymentUseCase
+import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -57,10 +62,14 @@ class PaymentViewModelTest {
 
         given(itmReductionsUseCase.getVouchersAvailableAmount()).willReturn(Single.just(0.0))
 
-        viewModel = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase=paymentMethodUseCase,
-                                     totalCommandUseCase =  totalCommandUseCase, checkoutAddressesUseCase=checkoutAddressesUseCase, paymentUseCase = paymentUseCase,getOrderValidationUseCase = getOrderValidationUseCase,
-                                     resources=AndroidResources(RuntimeEnvironment.application),
-                                     getCheckoutStockChangedUseCase = mock(),formValidator = mock())
+        viewModel = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase = paymentMethodUseCase,
+                                     totalCommandUseCase = totalCommandUseCase, checkoutAddressesUseCase = checkoutAddressesUseCase, paymentUseCase = paymentUseCase, getOrderValidationUseCase = getOrderValidationUseCase,
+                                     resources = AndroidResources(RuntimeEnvironment.application),
+                                     getCheckoutStockChangedUseCase = mock(), formValidator = mock(),
+                                     chooseDeliveryUseCase = mock(),
+                                     shoppingCartSummary = mock(),
+                                     recapUseCase = mock()
+        )
     }
 
     @Test
@@ -70,10 +79,13 @@ class PaymentViewModelTest {
         val totalPayable = BehaviorSubject.createDefault(20.0)
         given(totalCommandUseCase.totalPayable).willReturn(totalPayable)
 
-        viewModel = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase=paymentMethodUseCase,
-                                     totalCommandUseCase =  totalCommandUseCase, checkoutAddressesUseCase=checkoutAddressesUseCase,paymentUseCase =  paymentUseCase,getOrderValidationUseCase = getOrderValidationUseCase,
-                                     resources=AndroidResources(RuntimeEnvironment.application),
-                                     getCheckoutStockChangedUseCase = mock(),formValidator = mock())
+        viewModel = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase = paymentMethodUseCase,
+                                     totalCommandUseCase = totalCommandUseCase, checkoutAddressesUseCase = checkoutAddressesUseCase, paymentUseCase = paymentUseCase, getOrderValidationUseCase = getOrderValidationUseCase,
+                                     resources = AndroidResources(RuntimeEnvironment.application),
+                                     getCheckoutStockChangedUseCase = mock(), formValidator = mock(),
+                                     chooseDeliveryUseCase = mock(),
+                                     shoppingCartSummary = mock(),
+                                     recapUseCase = mock())
 
         // When
         totalPayable.onNext(19.0)

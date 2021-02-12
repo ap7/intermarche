@@ -13,8 +13,18 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
-import com.intermarche.moninter.domain.checkout.*
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
+import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.GetCheckoutStockChangedUseCase
+import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
+import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
+import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
+import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
+import com.intermarche.moninter.domain.checkout.PaymentUseCase
+import com.intermarche.moninter.domain.checkout.RecapUseCase
+import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.checkout.newcheckout.OnlineOrderResponse
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
@@ -28,6 +38,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
+import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.recap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
@@ -51,7 +62,10 @@ class PaymentViewModel(
         private val getOrderValidationUseCase: GetOrderValidationUseCase,
         private val resources: AndroidResources,
         val formValidator: FormValidator = FormValidator(),
-        private val getCheckoutStockChangedUseCase:GetCheckoutStockChangedUseCase): ViewModel(), LifecycleObserver {
+        private val getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
+        private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+        private val shoppingCartSummary: ShoppingCartSummary,
+        private val recapUseCase: RecapUseCase) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed values
@@ -102,7 +116,8 @@ class PaymentViewModel(
     var paymentRedirectionUrl: String? = null
         private set
 
-    var isOnlinePaymentRequested: Boolean get() = paymentRedirectionUrl != null
+    var isOnlinePaymentRequested: Boolean
+        get() = paymentRedirectionUrl != null
         private set(value) {
             if (!value) paymentRedirectionUrl = null
         }
@@ -116,11 +131,11 @@ class PaymentViewModel(
     //TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
     fun validate(): Boolean {
         if (!(termsOfService.validateTos()
-            && formValidator.validateForm()
-            && cashback.isValid()
-            && paymentMethodViewModel.isValid()
-            && paymentDetails.get().let { it == null || it.isValid }
-            )) {
+                        && formValidator.validateForm()
+                        && cashback.isValid()
+                        && paymentMethodViewModel.isValid()
+                        && paymentDetails.get().let { it == null || it.isValid }
+                        )) {
             return false
         }
 
@@ -144,7 +159,7 @@ class PaymentViewModel(
     fun order() {
         try {
             if (!validate()) return
-        } catch(e: PaymentMethodUseCase.OnlineMaxOrderAmountReachedException) {
+        } catch (e: PaymentMethodUseCase.OnlineMaxOrderAmountReachedException) {
             actionShowExceptionDialog.value = resources.getString(
                     R.string.shopping_cart_validation_warning_max_dialog_msg,
                     PriceFormatter.format(price = e.maxOrderAmount))
@@ -164,26 +179,26 @@ class PaymentViewModel(
         }
 
         compositeDisposable += observable
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doFinally { isLoading.value = false }
-            .subscribe({
-                if (isOnlinePayment()) {
-                    val url = when(it) {
-                        is OnlineOrderResponse -> it.url
-                        is OrderPaymentRedirection -> it.url
-                        else -> throw(InvalidParameterException("No redirection url"))
-                    }
-                    paymentRedirectionUrl = url
-                    actionOpenActivity.value = if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME))
-                            ActivityType.PAYLINE_WEBVIEW
-                        else ActivityType.PAYMENT_WEBVIEW
-                } else {
-                    actionOpenActivity.value = ActivityType.ORDER_RECAP
-                }
-            }, {
-                actionHandleOrderError.value = it
-            })
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doFinally { isLoading.value = false }
+                .subscribe({
+                               if (isOnlinePayment()) {
+                                   val url = when (it) {
+                                       is OnlineOrderResponse -> it.url
+                                       is OrderPaymentRedirection -> it.url
+                                       else -> throw(InvalidParameterException("No redirection url"))
+                                   }
+                                   paymentRedirectionUrl = url
+                                   actionOpenActivity.value = if (url.contains(PAYLINE_TOKEN_PARAMETER_NAME))
+                                       ActivityType.PAYLINE_WEBVIEW
+                                   else ActivityType.PAYMENT_WEBVIEW
+                               } else {
+                                   actionOpenActivity.value = ActivityType.ORDER_RECAP
+                               }
+                           }, {
+                               actionHandleOrderError.value = it
+                           })
     }
 
     // Paybox case.
@@ -194,44 +209,46 @@ class PaymentViewModel(
 
         val orderRecap = if (FeatureFlippingConfig.isMarketplacev2Enabled())
             OrderData(
-            id = orderId,
-            amount = totalCommandUseCase.totalPayableValue,
-            paymentType = OrderPlaced.PaymentOption.Type.ONLINE.name,
-            // only one ITM order in this case.
-            orders = listOf(OrderResponse.Order(
-                    amount = totalCommandUseCase.totalPayableValue,
                     id = orderId,
-                    backOfficeOrderId = orderId,
-                    catalog = CatalogType.PDV,
-                    deliveryType = null,
-                    discountCodeAmount = discountAmount,
-                    itemsNumber = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
-                    leadTimeToShip = null, // PDV delivery.
-                    selectedShippingType = null, // PDV delivery.
-                    seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME),
-                    shippingPrice = null, // Unused in PaymentRecap.
-                    status = OrderResponse.OrderStatus.SENT_BO,
-                    usedLoyaltyAmount = cashbackAmount,
-                    voucherAmount = vouchersAmount,
-                    valuations = null // Unused in PaymentRecap.
-            )),
-            billingAddress = null, // unused in PaymentRecap
-            shippingAddress = null, // unused in PaymentRecap
-            smsInfos = null, // unused in PaymentRecap
-            valuations = null // unused in PaymentRecap
-        ) else null
+                    amount = totalCommandUseCase.totalPayableValue,
+                    paymentType = OrderPlaced.PaymentOption.Type.ONLINE.name,
+                    // only one ITM order in this case.
+                    orders = listOf(OrderResponse.Order(
+                            amount = totalCommandUseCase.totalPayableValue,
+                            id = orderId,
+                            backOfficeOrderId = orderId,
+                            catalog = CatalogType.PDV,
+                            deliveryType = chooseDeliveryUseCase.getSelectedMethod()?.deliveryType,
+                            discountCodeAmount = discountAmount,
+                            itemsNumber = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
+                            selectedPackage = null, // PDV delivery.
+                            seller = SynchronizedItems.CartSeller(ITM_SELLER_ID, ITM_SELLER_NAME),
+                            shippingPrice = paymentMethodUseCase.getItmShippingFees(),
+                            status = OrderResponse.OrderStatus.SENT_BO,
+                            usedLoyaltyAmount = cashbackAmount,
+                            voucherAmount = vouchersAmount,
+                            valuations = null// Unused in PaymentRecap.
+                    )),
+                    billingAddress = addressesViewModel?.billingAddress,
+                    shippingAddress = addressesViewModel?.shippingAddress,
+                    smsInfos = SmsInfos(recapUseCase.isDeliveryConfirmationOn, recapUseCase.phoneNumber),
+                    valuations = Valorization(totalDiscount = shoppingCartSummary.valorization?.totalDiscount,
+                                              totalLoyaltyCardBenefit = shoppingCartSummary.valorization?.totalLoyaltyBenefit,
+                                              collectors = shoppingCartSummary.valorization?.collectors
+                                                      ?: emptyList())
+            ) else null
 
         compositeDisposable += getOrderValidationUseCase.orderWasPaid(orderRecap, orderId)
                 .subscribeOn(ItmSchedulers.computation())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnError(Timber::e)
                 .subscribe({
-                    onlinePaymentDone()
-                }, {
-                    isOnlinePaymentRequested = false
-                    Timber.e(it)
-                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.orderWasPaid()")
-                })
+                               onlinePaymentDone()
+                           }, {
+                               isOnlinePaymentRequested = false
+                               Timber.e(it)
+                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.orderWasPaid()")
+                           })
     }
 
     fun onlinePaymentDone() {
@@ -239,7 +256,7 @@ class PaymentViewModel(
         actionOpenActivity.value = ActivityType.ORDER_RECAP
     }
 
-    fun getCheckoutStockChangedProducts(productIds:List<String>):List<ShoppingCart.Item>{
+    fun getCheckoutStockChangedProducts(productIds: List<String>): List<ShoppingCart.Item> {
         return getCheckoutStockChangedUseCase.execute(productIds)
     }
 
@@ -421,9 +438,21 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
                               private val paymentUseCase: PaymentUseCase,
                               private val getOrderValidationUseCase: GetOrderValidationUseCase,
                               private val getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
+                              private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+                              private val shoppingCartSummary: ShoppingCartSummary,
+                              private val recapUseCase: RecapUseCase,
                               private val resources: AndroidResources
-): ViewModelProvider.Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>)
-            = PaymentViewModel(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-            totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase,resources,getCheckoutStockChangedUseCase=getCheckoutStockChangedUseCase) as T
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel?> create(modelClass: Class<T>) = PaymentViewModel(userProfile,
+                                                                                  itmReductionsUseCase,
+                                                                                  paymentMethodUseCase,
+                                                                                  totalCommandUseCase,
+                                                                                  checkoutAddressesUseCase,
+                                                                                  paymentUseCase,
+                                                                                  getOrderValidationUseCase,
+                                                                                  resources,
+                                                                                  getCheckoutStockChangedUseCase = getCheckoutStockChangedUseCase,
+                                                                                  chooseDeliveryUseCase = chooseDeliveryUseCase,
+                                                                                  shoppingCartSummary = shoppingCartSummary,
+                                                                                  recapUseCase = recapUseCase) as T
 }

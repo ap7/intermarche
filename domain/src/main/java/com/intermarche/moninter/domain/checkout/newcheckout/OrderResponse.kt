@@ -1,15 +1,17 @@
 package com.intermarche.moninter.domain.checkout.newcheckout
 
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
 
 data class OrderResponse(
         //--------> payment offline
         val amount: Double?,
-        val billingAddress: UserAddress?,
+        val billingAddress: BillingAddress?,
         val id: String?,
         val orders: List<Order>?,
         val shippingAddress: UserAddress?,
@@ -36,8 +38,7 @@ data class OrderResponse(
             val discountCodeAmount: Double?,
             val id: String?,
             val itemsNumber: Int?,
-            val leadTimeToShip: Int?,
-            val selectedShippingType: String?,
+            val selectedPackage: Package?,
             val seller: CartSeller,
             val shippingPrice: Double?,
             val status: OrderStatus?,
@@ -46,7 +47,7 @@ data class OrderResponse(
             val voucherAmount: Double?
     )
 
-    enum class OrderStatus{
+    enum class OrderStatus {
         INITIALIZED,
         SENT_BO,
         SENT_BO_FAILED,

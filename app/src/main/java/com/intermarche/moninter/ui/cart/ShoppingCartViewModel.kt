@@ -151,7 +151,7 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         val map = HashMap<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>()
 
         //Manage general Cart valorisation
-        uiGlobalCartV2Benefits = getBenefitsFromStatus(shoppingCart.lastGlobalCartValorisationV2)
+        totalCartValorization = shoppingCart.lastGlobalCartValorisationV2
 
         //Manage every seller cart
         sellerToItems.forEach { entry ->
@@ -335,8 +335,8 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
     }
 
     var uiCartBenefits: UiCartBenefits? = null
+    var totalCartValorization: PreOrderStatus? = null
 
-    var uiGlobalCartV2Benefits: UiCartBenefits? = null
     var uiSellerCartBenefits: MutableMap<String, UiCartBenefits> = mutableMapOf()
 
     fun getCartSummary(carType: CartType): ShoppingCartSummary {
@@ -350,13 +350,7 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                                        ITM -> shoppingCart.countUniqueItm
                                        ALL -> shoppingCart.getItems(ALL).count()
                                    },
-                                   if (FeatureFlippingConfig.isMarketplacev2Enabled()) uiGlobalCartV2Benefits else uiCartBenefits)
-    }
-
-
-    fun getCartSummary(sellerId: String): ShoppingCartSummary {
-        val uiCartBenefits = uiSellerCartBenefits[sellerId]
-        return ShoppingCartSummary(shoppingCart.getCartPrice(sellerId), shoppingCart.getItems(sellerId).size, uiCartBenefits)
+                                   if (FeatureFlippingConfig.isMarketplacev2Enabled()) totalCartValorization else shoppingCart.lastValorisationITM.get())
     }
 
 

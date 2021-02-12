@@ -118,8 +118,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
                         goTo(AccountEditBillingAddressActivity.createIntent(this, it), EDIT_ADDRESS_REQUEST_CODE)
                     }
                 PaymentViewModel.ActivityType. ORDER_RECAP -> {
-                    // TODO: remove when OrderRecapActivity doesn't depend on checkoutViewModel.
-                    viewModel.updateFromCheckoutInfosRepository(paymentViewModel.paymentDetails.get())
                     goTo(OrderRecapActivity.createIntent(this))
                 }
                 PaymentViewModel.ActivityType.PAYLINE_WEBVIEW ->

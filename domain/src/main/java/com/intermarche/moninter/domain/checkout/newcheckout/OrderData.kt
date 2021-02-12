@@ -1,17 +1,35 @@
 package com.intermarche.moninter.domain.checkout.newcheckout
 
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.Order
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.store.Store
 
 data class OrderData(
         val amount: Double?,
-        val billingAddress: UserAddress?,
+        val billingAddress: BillingAddress?,
         val id: String?,
         val orders: List<Order>?,
         val shippingAddress: UserAddress?,
         val smsInfos: SmsInfos?,
         val valuations: Valorization?,
         val paymentType: String
-)  : OrderContractOffline
+) : OrderContractOffline
+
+fun OrderData.getItmOrder() = this.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }
+
+fun OrderData.isShippingMode(): Boolean {
+    return orders?.any {
+        it.deliveryType == Store.AccessMode.SHIPPING.value || it.selectedPackage?.pickedShippingType?.type != null && it.selectedPackage.pickedShippingType.type != ShippingTypeEnum.RETPDV
+    } ?: false
+}
+
+fun OrderData.isDriveMode(): Boolean {
+    return orders?.any {
+        it.deliveryType != null && it.deliveryType != Store.AccessMode.SHIPPING.value || it.selectedPackage?.pickedShippingType?.type == ShippingTypeEnum.RETPDV
+    } ?: false
+}

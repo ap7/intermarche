@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.MKP
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -163,3 +164,5 @@ enum class ShippingTypeEnum(type: String) {
     //Standard
     STD("5");
 }
+
+fun Valorization.toPreOrderStatus() = PreOrderStatus(totalLoyaltyCardBenefit, totalDiscount, emptyList(), collectors)

@@ -59,12 +59,16 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
     }
 
     fun getDeliveryPrice(context: Context): String? {
-        return if (timeSlot == null) {
-            null
-        } else if (timeSlot.fees == .0) {
-            context.getString(R.string.free_fee)
-        } else {
-            PriceFormatter.format(price = timeSlot.fees)
+        return when {
+            timeSlot == null -> {
+                null
+            }
+            timeSlot.fees == .0 -> {
+                context.getString(R.string.free_fee)
+            }
+            else -> {
+                PriceFormatter.format(price = timeSlot.fees)
+            }
         }
     }
 

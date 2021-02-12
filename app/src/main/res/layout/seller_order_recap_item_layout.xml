@@ -111,6 +111,66 @@
                 android:text="@{model.price}"
                 tools:text="56,45 €" />
 
+            <TableLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:paddingTop="@dimen/value_8dp"
+                android:shrinkColumns="0"
+                android:stretchColumns="0"
+                visible="@{model.paymentDetailsViewModel != null}"
+                app:layout_constraintStart_toStartOf="@+id/order_number"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/products_count">
+
+
+                <TableRow
+                    visible="@{model.paymentDetailsViewModel.hasDiscount}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+
+                    <TextView android:text="@string/payment_reduction_discount_code"
+                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}"/>
+
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Reduction"
+                        android:gravity="end"
+                        android:textColor="@{model.isOrderSuccessful ? @color/payment_discounts : @color/grey_shade}"
+                        android:text="@{model.paymentDetailsViewModel.discount}"
+                        tools:text="-5 €"/>
+                </TableRow>
+
+                <TableRow
+                    visible="@{model.paymentDetailsViewModel.hasCoupon}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+
+                    <TextView android:text="@string/payment_reduction_coupon"
+                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}"/>
+
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Reduction"
+                        android:gravity="end"
+                        android:textColor="@{model.isOrderSuccessful ? @color/payment_discounts : @color/grey_shade}"
+                        android:text="@{model.paymentDetailsViewModel.couponDiscount}"
+                        tools:text="-7 €"/>
+                </TableRow>
+
+
+                <TableRow
+                    visible="@{model.paymentDetailsViewModel.hasLoyaltyCashback}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+
+                    <TextView android:text="@string/payment_fidelity_cashback"
+                        android:textColor="@{model.isOrderSuccessful ? @color/intermarche_black : @color/grey_shade}"/>
+
+                    <TextView
+                        style="@style/AppTheme.TextAppearance.Reduction"
+                        android:gravity="end"
+                        android:textColor="@{model.isOrderSuccessful ? @color/payment_discounts : @color/grey_shade}"
+                        android:text="@{model.paymentDetailsViewModel.loyaltyCashback}"
+                        tools:text="-8 €"/>
+                </TableRow>
+            </TableLayout>
+
 
             <LinearLayout
                 autobind="@{model.recapItems}"

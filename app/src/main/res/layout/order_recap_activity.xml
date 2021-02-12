@@ -1,44 +1,44 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:bind="http://schemas.android.com/tools">
-
+    
     <data>
         <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.OrderRecapViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/order_recap_activity"
         android:layout_height="match_parent"
         android:layout_width="match_parent">
 
-        <androidx.appcompat.widget.Toolbar
-            android:id="@id/toolbar"
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            android:layout_height="wrap_content">
+            <androidx.appcompat.widget.Toolbar
+                android:id="@id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+        </com.google.android.material.appbar.AppBarLayout>
 
         <ProgressBar
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             visible="@{model.isLoading}"
             app:layout_constraintTop_toBottomOf="@+id/toolbar"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_gravity="center"
             />
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             app:layout_constraintTop_toBottomOf="@+id/toolbar"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="vertical">
-
+            app:layout_constraintEnd_toEndOf="parent"
+            android:fillViewport="true"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
             <LinearLayout
                 android:id="@+id/items"
                 autobind="@{model.orderRecapViewHoldersList}"
@@ -46,24 +46,8 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 visible="@{model.pageVisibility}"/>
-
-                <include
-                    layout="@layout/order_benefit_view_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/items"
-                    bind:viewModel="@{model.orderRecapBenefitsViewHolder}"/>
-
-                <include layout="@layout/order_recap_bottom_info_layout"
-                    android:layout_height="wrap_content"
-                    android:layout_width="match_parent"
-                    bind:model="@{model.orderBottomSectionViewHolder}"/>
-
-            </LinearLayout>
         </ScrollView>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
+        
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    
 </layout>

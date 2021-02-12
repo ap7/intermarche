@@ -14,10 +14,10 @@ class UserAddressesJson(
      * A user address.
      */
     class UserAddressJson(
-            @SerializedName("adresse1") val address1: String?,
-            @SerializedName("adresse2") val address2: String?,
-            @SerializedName("adresse3") val address3: String?,
-            @SerializedName("adresse4") val address4: String?,
+            @SerializedName("adresse1", alternate= ["address1"]) val address1: String?,
+            @SerializedName("adresse2", alternate= ["address2"]) val address2: String?,
+            @SerializedName("adresse3", alternate= ["address3"]) val address3: String?,
+            @SerializedName("adresse4", alternate= ["address4"]) val address4: String?,
             @SerializedName("adresseRc" , alternate= ["rcAddress"]) val isGroundFloor: Boolean?,
             @SerializedName("appartement" , alternate= ["apartment"]) val isFlat: Boolean?,
             @SerializedName("ascenseur", alternate= ["elevator"]) val hasElevator: Boolean?,

@@ -56,7 +56,7 @@ data class OrderRequestJson(@SerializedName("paymentApi") val paymentTag: String
                             @SerializedName("needBag") val needBag: Boolean? = null) {
 
     data class SmsInfosJson(@SerializedName("optinSMS") val optin: Boolean,
-                            @SerializedName("numeroTelephoneSms") val phoneNumber: String?)
+                            @SerializedName("numeroTelephoneSms", alternate = ["mobilePhoneNumber"]) val phoneNumber: String?)
 
     data class CustomerInfosJson(@SerializedName("firstName") val firstName: String,
                                  @SerializedName("lastName") val lastName: String)

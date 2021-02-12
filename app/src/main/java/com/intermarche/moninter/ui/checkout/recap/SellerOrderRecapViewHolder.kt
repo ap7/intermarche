@@ -16,7 +16,7 @@ import com.intermarche.moninter.ui.recap.RecapDeliveryItemItm
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class SellerOrderRecapViewHolder(val cartSeller: CartSeller,
-                                 val sellerPickedPackages: List<Package>?,
+                                 val sellerPickedPackage: Package?,
                                  val pickedDeliveryMethod: DeliveryMethod?,
                                  val pickedTimeSlot: TimeSlot?,
                                  val paymentDetailsViewModel: PaymentDetailsViewModel?,
@@ -50,10 +50,8 @@ class SellerOrderRecapViewHolder(val cartSeller: CartSeller,
                         isOrderRecap = true))
             }
         } else {
-            if (!sellerPickedPackages.isNullOrEmpty()) {
-                sellerPickedPackages.filter { item -> item.pickedShippingType != null }.forEachIndexed { index, packages ->
-                    recapItems.add(ShippingPackageItemViewModel(packId = index + 1, timeToShip = packages.leadTimeToShip, shippingType = packages.pickedShippingType!!, isEnabled = isOrderSuccessful))
-                }
+            sellerPickedPackage?.pickedShippingType?.let {
+                recapItems.add(ShippingPackageItemViewModel(packId = 1, timeToShip = sellerPickedPackage.leadTimeToShip, shippingType = it, isEnabled = isOrderSuccessful))
             }
         }
     }

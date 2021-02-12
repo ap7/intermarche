@@ -222,9 +222,12 @@ class CheckoutModule {
             paymentUseCase: PaymentUseCase,
             getOrderValidationUseCase: GetOrderValidationUseCase,
             getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
+            chooseDeliveryUseCase: ChooseDeliveryUseCase,
+            shoppingCartSummary: ShoppingCartSummary,
+            recapUseCase: RecapUseCase,
             resources: AndroidResources
     ) = PaymentViewModelFactory(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, resources)
+                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, chooseDeliveryUseCase, shoppingCartSummary, recapUseCase, resources)
 
     @Provides
     @CheckoutScope
@@ -246,19 +249,21 @@ class CheckoutModule {
                                           paymentMethodUseCase: PaymentMethodUseCase,
                                           itmReductionsUseCase: UseItmReductionsUseCase,
                                           recapUseCase: RecapUseCase,
-                                          addressesUseCase: CheckoutAddressesUseCase) = OrderRecapViewModelFactory(invalidateCacheAfterOrderUseCase,
-                                                                                                                   adsFactory,
-                                                                                                                   orderRecapUseCase,
-                                                                                                                   shoppingCartSummary,
-                                                                                                                   shoppingCart,
-                                                                                                                   orderRecapAnimationsInteractor,
-                                                                                                                   userStoresManager,
-                                                                                                                   orderTotalCommandUseCase,
-                                                                                                                   chooseDeliveryUseCase,
-                                                                                                                   paymentMethodUseCase,
-                                                                                                                   itmReductionsUseCase,
-                                                                                                                   recapUseCase,
-                                                                                                                   addressesUseCase)
+                                          addressesUseCase: CheckoutAddressesUseCase,
+                                          userProfile: UserProfile) = OrderRecapViewModelFactory(invalidateCacheAfterOrderUseCase,
+                                                                                                 adsFactory,
+                                                                                                 orderRecapUseCase,
+                                                                                                 shoppingCartSummary,
+                                                                                                 shoppingCart,
+                                                                                                 orderRecapAnimationsInteractor,
+                                                                                                 userStoresManager,
+                                                                                                 orderTotalCommandUseCase,
+                                                                                                 chooseDeliveryUseCase,
+                                                                                                 paymentMethodUseCase,
+                                                                                                 itmReductionsUseCase,
+                                                                                                 recapUseCase,
+                                                                                                 addressesUseCase,
+                                                                                                 userProfile)
 
 
     @Provides

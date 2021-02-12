@@ -11,7 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 data class ProductInnitQualificationViewModel(var first:Boolean=false, val label:String, private val picto:String, val isVisible: ObservableBoolean = ObservableBoolean(false), override val layout: Int= R.layout.product_innit_qualification_item, override val variable: Int=BR.model) : AutobindedViewModel{
-    val pictoUrl = "${BuildConfig.CDN_URL}/$picto.png"
+    val pictoUrl = "${BuildConfig.CDN_URL}$picto.png"
 }
 
 

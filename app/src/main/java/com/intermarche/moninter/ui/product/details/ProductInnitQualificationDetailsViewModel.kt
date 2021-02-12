@@ -91,7 +91,7 @@ class ProductInnitQualificationDetailsViewModel(labelsKeys: IntArray, private va
                     }
                     .subscribe({
                                    innitLabels.forEachIndexed { index, labelTitle ->
-                                       innitLabelViewModels.add(InnitLabelViewModel(key = labelTitle.key, imageUrl = "${BuildConfig.CDN_URL}/${labelTitle.picto}.png", isSelectedByDefault = indexSelected == null, onSelected = { key ->
+                                       innitLabelViewModels.add(InnitLabelViewModel(key = labelTitle.key, imageUrl = "${BuildConfig.CDN_URL}${labelTitle.picto}.png", isSelectedByDefault = indexSelected == null, onSelected = { key ->
 
                                            indexSelected = index
 

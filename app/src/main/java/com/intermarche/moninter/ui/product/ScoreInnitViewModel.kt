@@ -46,7 +46,7 @@ import kotlin.math.roundToInt
 
 class ScoreInnitViewModel(val productScoreInnit: ProductScoreInnit,val scoreInnitType: SCORE_INNIT_TYPE, private val explanationClicked: (() -> Unit)?, val goToSmartConsoPreferences :(() -> Unit)?,private val onAdditiveClicked: (() -> Unit)?, private val scoreLevelsRepository: ScoreLevelsRepository, val userSession: UserSession, private val goToPreferencesNutritionInnit:(()->Unit)?, private val goToAdditivesExplanation: (()->Unit)?) {
     companion object {
-        const val bioInnit: String = "${BuildConfig.CDN_URL}/BIO.png"
+        const val bioInnit: String = "${BuildConfig.CDN_URL}BIO.png"
         const val intialQualificationToShow = 3
     }
     val isExpanded: ObservableField<Boolean> = ObservableField(true)
@@ -241,7 +241,7 @@ fun ProductScoreInnit.formattedScore()="${score.roundToInt()}"
 @BindingAdapter("resolveSmileyInit")
 fun loadSmileyInit(view: ImageView, productScoreInnit: ProductScoreInnit?) {
     productScoreInnit?.let {
-        Glide.with(view).load("${BuildConfig.CDN_URL}/${it.keyRating}.png").into(view)
+        Glide.with(view).load("${BuildConfig.CDN_URL}${it.keyRating}.png").into(view)
     }
 }
 

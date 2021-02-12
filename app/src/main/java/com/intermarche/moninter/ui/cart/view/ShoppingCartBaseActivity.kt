@@ -460,7 +460,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             }
 
             tagManager.sendEnterCheckout(
-                    viewModel.shoppingCart.getSnapShotCartTotalPrice(),
+                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) viewModel.shoppingCart.getSnapShotCartTotalPrice() else viewModel.shoppingCart.totalPriceItm + viewModel.shoppingCart.totalPriceMkp,
                     viewModel.shoppingCart.count(),
                     viewModel.shoppingCart.cartId,
                     viewModel.shoppingCart.getItems().flatMap { it.toList() })

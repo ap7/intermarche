@@ -4,11 +4,11 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityRecapAddressBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
@@ -68,14 +68,15 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     }
 
     private fun setupActions() {
-        recapAddressViewModel.actionNext.observe(this, Observer {
+        recapAddressViewModel.actionNext.observe(this, EventObserver {
             onNext()
         })
-        recapAddressViewModel.actionEditShippingAddress.observe(this, Observer {
+        recapAddressViewModel.actionEditShippingAddress.observe(this, EventObserver {
             editShippingAddress(it)
         })
-        recapAddressViewModel.actionEditBillingAddress.observe(this, Observer {
-            editBillingAddress(it)
+        recapAddressViewModel.actionEditBillingAddress.observe(this, EventObserver {
+            if (it != null)
+                editBillingAddress(it)
         })
     }
 

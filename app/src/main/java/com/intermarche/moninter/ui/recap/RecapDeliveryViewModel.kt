@@ -26,7 +26,7 @@ class RecapDeliveryViewModel(
         val mkpPackages = chooseDeliveryUseCase.getPickedPackages()
 
         if (itmMethod == null && mkpPackages.size == 1 || itmMethod != null && mkpPackages.isEmpty()){
-            actionNext.value = false
+            actionNext.pushEvent(false)
             return
         }
 

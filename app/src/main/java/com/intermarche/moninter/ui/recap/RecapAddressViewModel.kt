@@ -139,11 +139,11 @@ class RecapAddressViewModel(
     }
 
     fun onEditShippingAddress() {
-        actionEditShippingAddress.value = shippingAddress
+        actionEditShippingAddress.pushEvent(shippingAddress)
     }
 
     fun onEditBillingAddress() {
-        actionEditBillingAddress.value = checkoutAddressesUseCase.getBillingAddress()
+        actionEditBillingAddress.pushEvent(checkoutAddressesUseCase.getBillingAddress())
     }
 
 

@@ -7,6 +7,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import io.reactivex.BackpressureStrategy
 import io.reactivex.disposables.CompositeDisposable
@@ -20,16 +21,17 @@ abstract class RecapBaseViewModel(totalCommandUseCase: TotalCommandUseCase): Vie
     val savings: MutableLiveData<Double> = MutableLiveData(totalCommandUseCase.savings)
 
     //Actions
-    var actionNext = MutableLiveData<Boolean>()
-    var actionEditShippingAddress = MutableLiveData<UserAddress>()
-    var actionEditBillingAddress = MutableLiveData<BillingAddress>()
+    //action next's value: if true : keep current activity alive else finish it.
+    var actionNext = LiveEvent<Boolean>()
+    var actionEditShippingAddress = LiveEvent<UserAddress?>()
+    var actionEditBillingAddress = LiveEvent<BillingAddress?>()
 
     val isValid: MutableLiveData<Boolean> = MutableLiveData(true)
     val isLoading: MutableLiveData<Boolean> = MutableLiveData(false)
 
     var cartFooterViewModel = CartFooterViewModel(price, count, savings, string.op_cart_footer_next, isValid, isLoading) {
         saveRecap()
-        actionNext.value = true
+        actionNext.pushEvent(true)
     }
 
     abstract fun saveRecap()

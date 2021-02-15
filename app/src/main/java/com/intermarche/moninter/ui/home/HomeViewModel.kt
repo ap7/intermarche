@@ -126,6 +126,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                 when (storeStatus) {
                     is StorePresent -> prospectusProviderUseCase.getHomeProspectuses(storeStatus.toStoreOrException().id, force)
                             .subscribeOn(ItmSchedulers.io())
+                            .observeOn(ItmSchedulers.mainThread())
                             .map { list -> list.map { prospectus -> prospectus.toUiHomeProspectus(androidResources) }.toState() }
                             .toObservable()
                             .startWith(loading())

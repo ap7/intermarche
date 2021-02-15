@@ -261,9 +261,9 @@
       "isEnabled": true
     },
     {
-      "id": "tech_marketPlaceV2",
+      "id": "marketPlaceV2",
       "name": "MarketPlace V2",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "additives_explanations",

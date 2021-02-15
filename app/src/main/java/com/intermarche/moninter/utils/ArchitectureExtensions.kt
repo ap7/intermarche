@@ -14,7 +14,7 @@ import androidx.lifecycle.ViewModelProviders
  * @param f the factory closure that will instantiate the ViewModel when it does not exist already.
  */
 internal inline fun <reified T : ViewModel> AppCompatActivity.getViewModel(crossinline f: () -> T): T {
-    return ViewModelProviders.of(this, factory(f)).get(T::class.java).also {
+    return ViewModelProvider(this, factory(f)).get(T::class.java).also {
         if (it is LifecycleObserver) {
             lifecycle.addObserver(it)
         }
@@ -26,7 +26,7 @@ internal inline fun <reified T : ViewModel> AppCompatActivity.getViewModel(cross
  * @param f the factory closure that will instantiate the ViewModel when it does not exist already.
  */
 internal inline fun <reified T : ViewModel> Fragment.getViewModel(crossinline f: () -> T): T {
-    return ViewModelProviders.of(this, factory(f)).get(T::class.java).also {
+    return ViewModelProvider(this, factory(f)).get(T::class.java).also {
         if (it is LifecycleObserver) {
             lifecycle.addObserver(it)
         }
@@ -39,7 +39,7 @@ internal inline fun <reified T : ViewModel> Fragment.getViewModel(crossinline f:
  */
 internal inline fun <reified T : ViewModel> Fragment.getActivityViewModel(crossinline f: () -> T): T {
     val parentActivity = this.requireActivity()
-    return ViewModelProviders.of(parentActivity, factory(f)).get(T::class.java).also {
+    return ViewModelProvider(parentActivity, factory(f)).get(T::class.java).also {
         if (it is LifecycleObserver) {
             parentActivity.lifecycle.addObserver(it)
         }

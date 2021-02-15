@@ -183,10 +183,10 @@ class ProductSearchAutocompleteViewModelTest {
 
     @Test
     fun test_search_config() {
-        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null),
-                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null),
-                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null),
-                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null))
+        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null, false),
+                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null, false),
+                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null, false),
+                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null, false))
 
         val models = viewModel.getViewModels(SearchSuggestions(listOf(Family(1, "Universe"), Family(5, "Universe"), Family(2, "shelf")),
                                                                listOf(Data().domain.product.copy(idProduit ="1"), Data().domain.product.copy(idProduit ="2"), Data().domain.product.copy(idProduit ="3")),
@@ -201,30 +201,30 @@ class ProductSearchAutocompleteViewModelTest {
 
     @Test
     fun test_family_path() {
-        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null),
-                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null),
-                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null),
-                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null))
+        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null, false),
+                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null, false),
+                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null, false),
+                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null, false))
         val path = getPath(3, entities)
         assertThat(path.map { it.id }).containsExactly(1, 2, 3)
     }
 
     @Test
     fun test_shelves_path() {
-        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null),
-                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null),
-                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null),
-                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null))
+        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null, false),
+                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null, false),
+                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null, false),
+                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null, false))
         val path = getPath(2, entities)
         assertThat(path.map { it.id }).containsExactly(1, 2)
     }
 
     @Test
     fun test_universes_path() {
-        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null),
-                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null),
-                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null),
-                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null))
+        val entities = listOf(ProductCategoryEntity(1, "CAT UNIVERSE", null, 1, true, null, 1, null, false),
+                              ProductCategoryEntity(2, "CAT SHELF", null, 1, true, 1, 1, null, false),
+                              ProductCategoryEntity(3, "CAT FAMILY", null, 1, true, 2, 1, null, false),
+                              ProductCategoryEntity(5, "CAT SHELF", null, 1, true, 4, 1, null, false))
         val path = getPath(1, entities)
         assertThat(path.map { it.id }).containsExactly(1)
     }

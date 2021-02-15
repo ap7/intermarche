@@ -17,14 +17,14 @@ class Data {
     }
 
     class Domain {
-        val category1 = ProductCategory(1, "name1", "url1", 0, true)
-        val category2 = ProductCategory(2, "name2", "url2", 2, false)
-        val category4 = ProductCategory(4, "name4", "url4", 3, true)
+        val category1 = ProductCategory(1, "name1", "url1", 0, true, isPresentAlcoholProduct = false)
+        val category2 = ProductCategory(2, "name2", "url2", 2, false, isPresentAlcoholProduct = false)
+        val category4 = ProductCategory(4, "name4", "url4", 3, true, isPresentAlcoholProduct = false)
     }
 
     class Db {
-        val category1 = ProductCategoryEntity(1, "name1", "url1", 0, true, null, 0,imageHomeUrl = null)
-        val category2 = ProductCategoryEntity(2, "name2", "url2", 2, false, 1, 1,imageHomeUrl = null)
-        val category3 = ProductCategoryEntity(3, "name", "url3", 0, false, null, 0,imageHomeUrl = null)
+        val category1 = ProductCategoryEntity(1, "name1", "url1", 0, true, null, 0, imageHomeUrl = null, isPresentAlcoholProduct = false)
+        val category2 = ProductCategoryEntity(2, "name2", "url2", 2, false, 1, 1, imageHomeUrl = null, isPresentAlcoholProduct = false)
+        val category3 = ProductCategoryEntity(3, "name", "url3", 0, false, null, 0, imageHomeUrl = null, isPresentAlcoholProduct = false)
     }
 }

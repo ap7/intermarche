@@ -9,4 +9,5 @@ data class ProductCategory(val id: Int,
                            val imageUrl: String?,
                            val productCount: Int,
                            val hasSubCategories: Boolean,
-                           val imageHome: String? = null) : Parcelable
+                           val imageHome: String? = null,
+                           val isPresentAlcoholProduct: Boolean? = null) : Parcelable

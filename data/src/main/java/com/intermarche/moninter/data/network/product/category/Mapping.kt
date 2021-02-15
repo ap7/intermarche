@@ -8,7 +8,8 @@ internal fun ProductCategoryJson.toCategory() = ProductCategory(categoryId!!,
                                                                 imageUrl,
                                                                 productCount ?: 0,
                                                                 categories?.isNotEmpty() ?: false,
-                                                                getImageHomeUrl())
+                                                                getImageHomeUrl(),
+                                                                isPresentAlcoholProduct)
 
 
 fun ProductCategoryJson.getImageHomeUrl() = images?.firstOrNull { it.format == PORTRAIT }?.url

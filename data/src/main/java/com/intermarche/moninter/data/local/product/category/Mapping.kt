@@ -10,7 +10,8 @@ fun ProductCategoryEntity.toCategory() = ProductCategory(
         imageUrl,
         productCount,
         hasChildren,
-        imageHomeUrl
+        imageHomeUrl,
+        isPresentAlcoholProduct
 )
 
 internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) = ProductCategoryEntity(
@@ -21,7 +22,8 @@ internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) = P
         productCount = productCount ?: 0,
         hasChildren = categories?.isNotEmpty() ?: false,
         parentCategoryId = parentId,
-        order = order
+        order = order,
+        isPresentAlcoholProduct = isPresentAlcoholProduct ?: false
 )
 
 internal fun Iterable<ProductCategoryJson>.toEntities(parentId: Int? = null,

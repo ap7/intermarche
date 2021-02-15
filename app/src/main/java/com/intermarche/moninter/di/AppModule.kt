@@ -59,11 +59,8 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
-import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
-import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -110,7 +107,6 @@ import com.intermarche.moninter.system.AppVersionManager
 import com.intermarche.moninter.system.AppVersionStatusManager
 import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
-import com.intermarche.moninter.system.PaymentValidationViewModelFactory
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
@@ -118,8 +114,8 @@ import com.intermarche.moninter.tools.criteo.StoRetrieverInterfaceImp
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.BarCodeViewModeSearch
 import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
+import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
@@ -147,7 +143,6 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
-import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
@@ -157,7 +152,6 @@ import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewMode
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
-import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
@@ -171,7 +165,7 @@ import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitList
 import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
-import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
+import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
@@ -410,10 +404,10 @@ class AppModule(private val application: Application) {
     fun provideSmartConsoRefreshStrategy(smartConsoPreferencesRepository: SmartConsoPreferencesRepository, smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository, userProfile: UserProfile) = SmartConsoRefreshStrategy(smartConsoPreferencesRepository, smartConsoPreferencesQuestionnaireRepository, userProfile)
 
     @Provides
-    fun provideProductShelvesViewModel(productCategoryRepository: ProductCategoryRepository,
-                                       shoppingCart: ShoppingCart,
-                                       storesManager: UserStoresManager): ProductShelvesViewModel {
-        return ProductShelvesViewModel(productCategoryRepository, shoppingCart, storesManager)
+    fun provideProductShelvesViewModelFactory(productCategoryRepository: ProductCategoryRepository,
+                                              shoppingCart: ShoppingCart,
+                                              storesManager: UserStoresManager): ProductShelvesViewModelFactory {
+        return ProductShelvesViewModelFactory(productCategoryRepository, shoppingCart, storesManager)
     }
 
     @Provides

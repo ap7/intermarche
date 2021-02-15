@@ -2,8 +2,6 @@ package com.intermarche.moninter.ui.product.shelves.view
 
 import android.app.Activity
 import android.os.Bundle
-import android.view.View
-import androidx.databinding.ViewDataBinding
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductShelvesActivityBinding
@@ -12,21 +10,12 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
+import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
-import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.rootView
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
@@ -41,7 +30,9 @@ class ProductShelvesActivity : NavigableShoppingCartToolbarActivity(R.layout.pro
         }
     }
 
-    @Inject lateinit var viewModel: ProductShelvesViewModel
+    @Inject lateinit var vmFactory: ProductShelvesViewModelFactory
+    private lateinit var viewModel: ProductShelvesViewModel
+
     private val viewManager by unsafeLazy {
         ProductShelvesViewManager(rootView
         ) { uiCategory ->
@@ -67,6 +58,9 @@ class ProductShelvesActivity : NavigableShoppingCartToolbarActivity(R.layout.pro
         parentCategory = intent.extras?.getParcelable(ARG_CATEGORY)!!
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = parentCategory.name
+
+        viewModel = getViewModel { vmFactory.supply() }
+        bindings.model = viewModel
     }
 
     override fun onStart() {
@@ -79,7 +73,9 @@ class ProductShelvesActivity : NavigableShoppingCartToolbarActivity(R.layout.pro
         disposables += viewModel.observeCategories(parentCategory)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ categories -> viewManager.setData(categories) }, {
+                .subscribe({ categories ->
+                    viewManager.setData(categories)
+                }, {
                     Timber.e(it)
                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeCategories()")
                 })

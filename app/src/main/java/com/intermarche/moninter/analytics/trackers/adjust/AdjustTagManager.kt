@@ -46,8 +46,7 @@ class AdjustTagManager(val onlinePreferences: OnlinePreferences, val isDebugMode
     var adjustProspectusTagAlreadySent = false
 
     fun orderRecap(amount: Double, orderId: String) {
-        val orderRecapEvent = AdjustEvent(if (isDebugMode) ADJUST_ORDER_RECAP_EVENT_DEBUG else ADJUST_ORDER_RECAP_EVENT_RELEASE)
-        Adjust.trackEvent(orderRecapEvent)
+        trackEvent("Order", if (isDebugMode) ADJUST_ORDER_RECAP_EVENT_DEBUG else ADJUST_ORDER_RECAP_EVENT_RELEASE)
 
         val eventToken = if (isDebugMode) ADJUST_REVENUE_EVENT_DEBUG else ADJUST_REVENUE_EVENT_RELEASE
         val revenueEvent = AdjustEvent(eventToken)

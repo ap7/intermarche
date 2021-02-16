@@ -22,7 +22,7 @@
 			android:layout_height="wrap_content"
 			style="@style/AppTheme.TextAppearance.Bold"
 			android:textSize="13sp"
-			android:text="@{model.isFree ? @string/free_fee : model.priceFormatted}"
+			android:text="@{model.isFree ? context.getString(model.freeRes) : model.priceFormatted}"
 			android:textColor="@{model.isFree ? @color/package_price_free : @color/intermarche_red}"
 			android:layout_gravity="end|center_vertical"
 			/>

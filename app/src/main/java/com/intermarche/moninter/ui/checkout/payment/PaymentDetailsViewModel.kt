@@ -42,7 +42,16 @@ class PaymentDetailsViewModel(cartPrice: Double,
     val hasFees = fees.isNotEmpty()
 
     val hasPreparationFees = sortedFees[PREPARATION] != null
-    fun getPreparationFeeAmount(context: Context) = sortedFees[PREPARATION]?.amount?.toLabel(context)
+    fun getPreparationFeeAmount(context: Context) = sortedFees[PREPARATION]?.amount?.run {
+            if (isFree) {
+                context.getString(R.string.free)
+            } else if (value == 0.0) {
+                // Sepcial case for Preparation Fee in mkpV2, displaying "OFFERT"
+                context.getString(R.string.given_fee)
+            } else {
+                PriceFormatter.format(Locale.getDefault(), currency, this.value)
+            }
+        }
 
     val hasDeliveryFees = sortedFees[DELIVERY] != null
     fun getDeliveryFeeAmount(context: Context) = sortedFees[DELIVERY]?.amount?.toLabel(context)
@@ -85,6 +94,8 @@ private fun Double.toPriceLabel(trim0s: Boolean = false): String = PriceFormatte
 private fun Amount.toLabel(context: Context): String =
         if (isFree) {
             context.getString(R.string.free)
+        } else if (value == 0.0) {
+            context.getString(R.string.free_fee)
         } else {
             PriceFormatter.format(Locale.getDefault(), currency, this.value)
         }

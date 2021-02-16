@@ -9,7 +9,6 @@
             type="com.intermarche.moninter.ui.checkout.payment.PaymentViewModel"/>
 		<import type="android.view.View" />
     </data>
-
     <LinearLayout
         android:id="@+id/payment_activity"
         validateWith="@{viewModel.formValidator}"

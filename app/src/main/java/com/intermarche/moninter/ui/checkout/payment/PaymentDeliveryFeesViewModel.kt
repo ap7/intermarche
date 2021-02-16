@@ -18,7 +18,7 @@ class PaymentDeliveryFeesViewModel: AutobindedViewModel {
 
     constructor(pkgs: List<SynchronizedItems.Delivery.Package>) {
         lines = listOf(PaymentDeliveryFeesLineViewModel(
-                R.string.payment_fees_shipping_mkp,
+                null,
                 pkgs.sumByDouble { it.pickedShippingType?.price?: 0.0 }))
     }
 
@@ -28,30 +28,34 @@ class PaymentDeliveryFeesViewModel: AutobindedViewModel {
         listOf(PREPARATION, DELIVERY, VOLUME, LOCATION).forEach {type ->
             val fee = fees.find { it.type == type }
             if (fee != null) {
-                val label = when (type) {
-                    PREPARATION -> R.string.payment_fees_preparation
-                    DELIVERY -> R.string.payment_fees_shipping
-                    VOLUME -> R.string.payment_fees_liquid
-                    LOCATION -> R.string.payment_fees_floor
+                when (type) {
+                    PREPARATION,
+                    DELIVERY -> lines.add(PaymentDeliveryFeesLineViewModel(type, fee.amount.value))
+                    VOLUME,
+                    LOCATION -> if (fee.amount.value > 0)
+                        lines.add(PaymentDeliveryFeesLineViewModel(type, fee.amount.value))
                 }
-
-                lines.add(PaymentDeliveryFeesLineViewModel(label, fee.amount.value))
             }
         }
 
         this.lines = lines
     }
-
-
-
 }
 
-class PaymentDeliveryFeesLineViewModel(
-        val label: Int,
-        price: Double?): AutobindedViewModel {
+class PaymentDeliveryFeesLineViewModel(type: Fee.Type?, price: Double?): AutobindedViewModel {
     override val layout: Int = R.layout.payment_delivery_fees_line
     override val variable: Int = BR.model
 
+    val label = when (type) {
+        PREPARATION -> R.string.payment_fees_preparation
+        DELIVERY -> R.string.payment_fees_shipping
+        VOLUME -> R.string.payment_fees_liquid
+        LOCATION -> R.string.payment_fees_floor
+        else -> R.string.payment_fees_shipping_mkp
+    }
+
     val isFree = (price?: 0.0) == 0.0
+    val freeRes = if (type == PREPARATION) R.string.given_fee else R.string.free_fee
+
     val priceFormatted = PriceFormatter.format(price = price?: 0.0)
 }

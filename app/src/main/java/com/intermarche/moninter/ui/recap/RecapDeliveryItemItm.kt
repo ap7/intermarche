@@ -22,12 +22,12 @@ import com.intermarche.moninter.utils.addEventToCalendar
 
 class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
                            val accessMode: AccessMode?,
-                           val pickedPartner: ServiceProviderMetaData?,
-                           val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
+                           private val pickedPartner: ServiceProviderMetaData?,
+                           private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
                            val details: PaymentDetailsViewModel? = null,
                            val isEnabled: Boolean = true,
                            val isOrderRecap: Boolean = false,
-                           val storeName: String? = null
+                           private val storeName: String? = null
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.recap_delivery_item
     override val variable: Int = BR.model

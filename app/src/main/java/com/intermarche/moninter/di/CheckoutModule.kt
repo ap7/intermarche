@@ -225,9 +225,10 @@ class CheckoutModule {
             chooseDeliveryUseCase: ChooseDeliveryUseCase,
             shoppingCartSummary: ShoppingCartSummary,
             recapUseCase: RecapUseCase,
+            orderRecapUseCase: OrderRecapUseCase,
             resources: AndroidResources
     ) = PaymentViewModelFactory(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, chooseDeliveryUseCase, shoppingCartSummary, recapUseCase, resources)
+                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, chooseDeliveryUseCase, shoppingCartSummary, recapUseCase, orderRecapUseCase, resources)
 
     @Provides
     @CheckoutScope
@@ -340,9 +341,9 @@ class CheckoutModule {
             paymentRepository: PaymentRepository,
             orderValidationRepository: OrderValidationRepository,
             onlinePreferences: OnlinePreferences,
-            cartSyncer: ShoppingCartSyncer,
+            shoppingCartRepository: ShoppingCartRepository,
             checkoutInfosRepository: CheckoutInfosRepository,
-            @ValidationErrorQualifier errorMapper: ErrorMapper): GetOrderValidationUseCase = GetOrderValidationUseCase(paymentRepository, orderValidationRepository, onlinePreferences, cartSyncer, checkoutInfosRepository, errorMapper)
+            @ValidationErrorQualifier errorMapper: ErrorMapper): GetOrderValidationUseCase = GetOrderValidationUseCase(paymentRepository, orderValidationRepository, onlinePreferences, shoppingCartRepository, checkoutInfosRepository, errorMapper)
 
 
     @Provides

@@ -111,4 +111,6 @@ interface SyncingCartRepository {
      * Drop the contents of the basket (because account requested a disconnect).
      */
     fun drop(cartType: CartType = ALL): Completable
+
+    fun clearSellersCarts(sellersIds: List<String> = emptyList()): Completable
 }

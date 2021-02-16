@@ -70,6 +70,7 @@ import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -237,7 +238,7 @@ class CheckoutViewModelTest {
         //when
         viewModel.deleteCumbersomeProducts()
         //then
-        then(shoppingCart).should(never()).delete(eq(emptyList()))
+        then(shoppingCart).should(never()).delete(eq(emptyList()), isNull())
     }
 
     @Test

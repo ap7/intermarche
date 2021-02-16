@@ -65,6 +65,11 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
                            })
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.refreshData()
+    }
+
     override fun onStop() {
         super.onStop()
         compositeDisposable.clear()

@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_CURRENT_CHOSEN_ADDRESS
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -90,7 +91,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
     private fun editShippingAddress(userAddress: UserAddress?) {
         userAddress?.let {
-            goTo(SelectShippingAddressActivity.createIntent(this, userAddress), CODE_SHIPPING_ADDRESS)
+            goTo(SelectShippingAddressActivity.createIntent(this, userAddress, recapAddressViewModel.isAddressRestrictedToCurrentStore()), CODE_SHIPPING_ADDRESS)
 
         } ?: run {
             goTo(AccountEditShippingAddressActivity.createIntent(this,
@@ -107,8 +108,24 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if ((requestCode == CODE_SHIPPING_ADDRESS || requestCode == CODE_BILLING_ADDRESS) && resultCode == Activity.RESULT_OK) {
-            leaveFlow(LEAVE_FLOW_RESULT_CODE)
+        if (resultCode == Activity.RESULT_OK) {
+            if (requestCode == CODE_SHIPPING_ADDRESS) {
+                updateShippingAddress(data)
+            } else if (requestCode == CODE_BILLING_ADDRESS){
+                updateBillingAddress()
+            }
+
+        }
+
+    }
+
+    private fun updateBillingAddress() {
+        recapAddressViewModel.updateBillingData()
+    }
+
+    private fun updateShippingAddress(data: Intent?) {
+        data?.getParcelableExtra<UserAddress>(EXTRA_CURRENT_CHOSEN_ADDRESS)?.let {
+            recapAddressViewModel.setupShippingAddress(it)
         }
     }
 }

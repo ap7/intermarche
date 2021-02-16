@@ -15,16 +15,19 @@
         android:layout_height="match_parent">
 
         <androidx.constraintlayout.widget.Group
-            visible="@{viewModel.deliveryAddress != null}"
+            visible="@{viewModel.deliveryAddress != null &amp;&amp; !viewModel.isLoading()}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:constraint_referenced_ids="delivery_slots_main_view"/>
 
         <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-            style="@style/AppTheme.Progress.Horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             visible="@{viewModel.isLoading}"
-            app:layout_constraintTop_toTopOf="parent"
-            />
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Filled programmatically by parent fragment -->
         <include

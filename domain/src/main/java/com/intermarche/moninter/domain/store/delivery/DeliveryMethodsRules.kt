@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -79,7 +80,8 @@ fun LocalDate.formatToSimpleDate(locale: Locale = Locale.getDefault()): String =
 fun DeliveryMethod.getFees(timeSlot: TimeSlot, serviceProvider: ServiceProvider? = null): List<Fee> {
     var feesList = mutableListOf<Fee>()
     feesList = serviceProvider?.let {
-        if (it.deliveryCost.cost > 0) {
+        // With FF mpkV2 we want to display FREE delivery costs.
+        if (it.deliveryCost.cost > 0 || FeatureFlippingConfig.isMarketplacev2Enabled()) {
             feesList.add(Fee(accessMode.toFeeType(), Amount(it.deliveryCost.cost)))
         }
         if (it.deliveryCost.volumeFees > 0) {
@@ -94,7 +96,8 @@ fun DeliveryMethod.getFees(timeSlot: TimeSlot, serviceProvider: ServiceProvider?
 }
 
 private fun DeliveryMethod.getFees(timeSlot: TimeSlot) = mutableListOf<Fee>().apply {
-    if (timeSlot.fees > 0.0 || timeSlot.freeShipping) this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
+    // With FF mpkV2 we want to display FREE delivery costs.
+    if (timeSlot.fees > 0.0 || timeSlot.freeShipping||FeatureFlippingConfig.isMarketplacev2Enabled()) this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
     volumeFees.let { if (it > 0.0) this += Fee(VOLUME, Amount(it)) }
     locationFees.let { if (it > 0.0) this += Fee(LOCATION, Amount(it)) }
 }

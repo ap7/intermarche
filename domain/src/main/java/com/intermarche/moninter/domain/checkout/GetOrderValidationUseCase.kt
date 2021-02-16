@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
+import com.intermarche.moninter.domain.checkout.newcheckout.getSuccessfulOrdersSellerIds
 import com.intermarche.moninter.domain.payment.PaymentRepository
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -13,7 +15,7 @@ class GetOrderValidationUseCase(
         private val paymentRepository: PaymentRepository,
         private val orderValidationRepository: OrderValidationRepository,
         private val onlinePreferences: OnlinePreferences,
-        private val cartSyncer: ShoppingCartSyncer,
+        private val shoppingCartRepository: ShoppingCartRepository,
         private val checkoutInfosRepository: CheckoutInfosRepository,
         private val errorMapper: ErrorMapper) {
 
@@ -25,17 +27,17 @@ class GetOrderValidationUseCase(
                         .onErrorResumeNext {
                             Single.error(errorMapper.getErrorFromException(it))
                         }
-                    .flatMapCompletable {
-                        checkoutInfosRepository.setOrderRecap(it)
-                        orderWasPaid()
-                    }
+                        .flatMapCompletable {
+                            checkoutInfosRepository.setOrderRecap(it)
+                            orderWasPaid()
+                        }
             } ?: Completable.error(Throwable("no account found"))
         } else {
             paymentRepository.getCommandValidation(token)
-                .flatMapCompletable {
-                    checkoutInfosRepository.setOrderRecap(null, it.commandId)
+                    .flatMapCompletable {
+                        checkoutInfosRepository.setOrderRecap(null, it.commandId)
                         orderWasPaid()
-                }
+                    }
         }
     }
 
@@ -48,9 +50,12 @@ class GetOrderValidationUseCase(
     }
 
     private fun orderWasPaid(): Completable {
-        return cartSyncer.clearData()
-            .onErrorComplete()
-            .doOnComplete { onlinePreferences.removeConsentAnimation() }
+        val sellerIds = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            checkoutInfosRepository.checkoutData.orderRecap?.getSuccessfulOrdersSellerIds()
+        } else {
+            listOf(ITM_SELLER_ID)
+        }
+        return shoppingCartRepository.clearSellersCarts(sellerIds ?: emptyList())
     }
 
 }

@@ -820,6 +820,28 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                 }
     }
 
+    private fun clearSellersLocalCarts(sellersIds: List<String>): Completable {
+        return Completable.fromCallable {
+            sellersIds.map { dao.removeSellerEvents(it) }
+        }.subscribeOn(ItmSchedulers.io())
+                .doFinally {
+                    sellersIds.map {
+                        cartV2.remove(it)
+                    }
+                    onChange.onNext(empty())
+                }
+    }
+
+    override fun clearSellersCarts(sellersIds: List<String>): Completable {
+        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            clearSellersLocalCarts(sellersIds)
+        } else {
+            drop(ITM)
+        }
+                .doOnComplete { onlinePreferences.removeConsentAnimation() }
+                .onErrorComplete()
+    }
+
     /**
      * Clear the basket (user action). Adds a CLEAR_BASKET event on the stack of events.
      */

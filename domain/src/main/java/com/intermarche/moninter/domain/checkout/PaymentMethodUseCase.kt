@@ -22,8 +22,8 @@ class PaymentMethodUseCase(
                 it.id == checkoutInfosRepository.checkoutData.chosenDeliveryProviderId
             }
             return if (method != null && selectedSlot != null)
-                method.getFees(selectedSlot, serviceProvider)
-            else emptyList()
+                    method.getFees(selectedSlot, serviceProvider)
+                else emptyList()
         }
 
     val pickedPackages get() = checkoutInfosRepository.checkoutData.pickedPackages

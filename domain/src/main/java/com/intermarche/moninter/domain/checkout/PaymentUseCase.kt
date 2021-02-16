@@ -6,10 +6,18 @@ import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
-import com.intermarche.moninter.domain.checkout.newcheckout.*
+import com.intermarche.moninter.domain.checkout.newcheckout.CustomerInfo
+import com.intermarche.moninter.domain.checkout.newcheckout.OnlineOrderResponse
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOffline
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOnline
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
+import com.intermarche.moninter.domain.checkout.newcheckout.getSuccessfulOrdersSellerIds
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import io.reactivex.Completable
 import io.reactivex.Single
 
 class PaymentUseCase(private val userStoresManager: UserStoresManager,
@@ -35,6 +43,9 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
             orderOffline()
         } else {
             orderOfflineLegacy(serviceProvider)
+        }.flatMap {
+            deleteLocalSellerCarts()
+                    .toSingleDefault(it)
         }
     }
 
@@ -85,10 +96,10 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
             checkoutLegacyRepo.placeOrder(checkoutInfosRepository.checkoutData.run {
                 getOrderPlacement(it.second.storeId, serviceProvider)
             }, it.first, it.second)
-            .map {
-                checkoutInfosRepository.setOrderRecap(null, it.orderNumber)
-                it
-            }
+                    .map {
+                        checkoutInfosRepository.setOrderRecap(null, it.orderNumber)
+                        it
+                    }
         }
     }
 
@@ -118,13 +129,22 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
         }
     }
 
+    private fun deleteLocalSellerCarts(): Completable {
+        val sellerIds = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            checkoutInfosRepository.checkoutData.orderRecap?.getSuccessfulOrdersSellerIds()
+        } else {
+            listOf(ITM_SELLER_ID)
+        }
+        return shoppingCartRepository.clearSellersCarts(sellerIds ?: emptyList())
+    }
+
 
     private fun CheckoutData.getOrderPlacement(storeId: String, serviceProvider: ServiceProvider?): OrderPlacement {
         return OrderPlacement(
                 storeId = storeId,
-                slotId = chosenSlotId?: 0,
+                slotId = chosenSlotId ?: 0,
                 smsInfos = SmsInfos(isDeliveryConfirmationOn, phoneNumber),
-                deliveryMethod = getMethod()?.deliveryType?: "",
+                deliveryMethod = getMethod()?.deliveryType ?: "",
                 paymentType = paymentType!!,
                 usingLoyalty = usedLoyalty,
                 discountCode = usedDiscount?.code,

@@ -31,7 +31,7 @@ import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
 import com.intermarche.moninter.domain.order.UnavailableProductException
 import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
-import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.databinding.bind
@@ -118,6 +118,10 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
                         goTo(AccountEditBillingAddressActivity.createIntent(this, it), EDIT_ADDRESS_REQUEST_CODE)
                     }
                 PaymentViewModel.ActivityType. ORDER_RECAP -> {
+                    if(!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                        tagManager.sendOrderConfirmation(orderId = paymentViewModel.orderRecapUseCase.getItmOrderId() ?: "",
+                                                         totalPrice = paymentViewModel.totalCommandUseCase.totalPayableValue)
+                    }
                     goTo(OrderRecapActivity.createIntent(this))
                 }
                 PaymentViewModel.ActivityType.PAYLINE_WEBVIEW ->

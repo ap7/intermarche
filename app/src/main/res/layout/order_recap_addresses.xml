@@ -7,10 +7,24 @@
         <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.OrderRecapAddressesViewHolder" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/value_16dp">
+		android:orientation="vertical"
+		android:paddingBottom="@dimen/value_16dp"
+        >
+		<TextView android:id="@+id/recap_address_sub_title"
+			style="@style/AppTheme.TextAppearance.Title.H5"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:height="@dimen/value_40dp"
+			android:background="@color/off_white"
+			android:gravity="center_vertical"
+			android:paddingStart="@dimen/value_16dp"
+			android:paddingEnd="@dimen/value_16dp"
+			android:text="@string/recap_address_sub_title"
+			visible="@{model.sectionHeaderVisible}"
+			/>
 
 		<TextView style="@style/AppTheme.TextAppearance.Title.H4"
 			android:id="@+id/pickUp_address_title"
@@ -19,18 +33,17 @@
 			visible="@{model.pickUpAddress != null}"
 			android:text="@string/recap_pickup_address_title"
 			android:layout_marginTop="@dimen/value_16dp"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintTop_toBottomOf="@+id/shipping_address_value" />
-
+			android:layout_marginBottom="@dimen/value_8dp"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginRight="@dimen/value_16dp"
+			/>
 		<TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
 			android:id="@+id/pickUp_address_value"
 			visible="@{model.pickUpAddress != null}"
 			android:layout_height="wrap_content"
 			android:layout_width="match_parent"
-			app:layout_constraintTop_toBottomOf="@+id/pickUp_address_title"
-			app:layout_constraintStart_toStartOf="parent"
-			app:layout_constraintEnd_toEndOf="parent"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginRight="@dimen/value_16dp"
 			android:text="@{model.formattedPickUpAddress}"
 			tools:text="INTERMARCHE SUPER Balma\n31 avenue des Arènes\n31130 Balma" />
 
@@ -38,20 +51,20 @@
             android:id="@+id/shipping_address_title"
             android:layout_height="wrap_content"
             android:layout_width="match_parent"
+			android:layout_marginTop="@dimen/value_16dp"
+			android:layout_marginBottom="@dimen/value_8dp"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginRight="@dimen/value_16dp"
             visible="@{model.shippingAddress != null}"
             android:text="@string/recap_delivery_address_title"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
+            />
         <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:id="@+id/shipping_address_value"
             visible="@{model.shippingAddress != null}"
             android:layout_height="wrap_content"
             android:layout_width="match_parent"
-            app:layout_constraintTop_toBottomOf="@+id/shipping_address_title"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginRight="@dimen/value_16dp"
             android:text="@{model.formattedShippingAddress}"
             tools:text="10 rue du cheval blanc\n75013 Paris" />
 
@@ -59,23 +72,22 @@
             android:id="@+id/billing_address_title"
             android:layout_height="wrap_content"
             android:layout_width="match_parent"
+			android:layout_marginTop="@dimen/value_16dp"
+			android:layout_marginBottom="@dimen/value_8dp"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginRight="@dimen/value_16dp"
             visible="@{model.billingAddress != null}"
             android:text="@string/recap_billing_address_title"
-            android:layout_marginTop="@dimen/value_16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/pickUp_address_value" />
-
+            />
         <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:id="@+id/billing_address_value"
             visible="@{model.billingAddress != null}"
             android:layout_height="wrap_content"
             android:layout_width="match_parent"
-            app:layout_constraintTop_toBottomOf="@+id/billing_address_title"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+			android:layout_marginLeft="@dimen/value_16dp"
+			android:layout_marginRight="@dimen/value_16dp"
             android:text="@{model.formattedBillingAddress}"
             tools:text="10 rue du cheval blanc\n75013 Paris" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 </layout>

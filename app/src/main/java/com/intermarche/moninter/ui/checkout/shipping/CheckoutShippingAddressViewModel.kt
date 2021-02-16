@@ -133,6 +133,10 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
      * if necessary (network error, etc...)
      */
     fun refreshData() {
+        if (isLoading.get()){
+            return
+        }
+        emptyState.set(null)
         isLoading.set(true)
         compositeDisposable += userAddressesRepository.getShippableAddressesForCurrentStore()
                 .flatMap { addresses ->

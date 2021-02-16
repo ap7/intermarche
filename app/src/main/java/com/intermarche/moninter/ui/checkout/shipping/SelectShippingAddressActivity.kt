@@ -30,10 +30,12 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
     companion object {
         const val EXTRA_CURRENT_CHOSEN_ADDRESS = "EXTRA_CURRENT_CHOSEN_ADDRESS"
         const val REQUEST_CODE_CREATE = 1
+        const val EXTRA_RESTRICTED_TO_CURRENT_STORE = "extra-restricted-to-current-store"
 
-        fun createIntent(source: Context, currentAddress: UserAddress?): Intent {
+        fun createIntent(source: Context, currentAddress: UserAddress?, restrictedToCurrentStore: Boolean = true): Intent {
             return source.intentFor<SelectShippingAddressActivity>().apply {
                 putExtra(EXTRA_CURRENT_CHOSEN_ADDRESS, currentAddress)
+                putExtra(EXTRA_RESTRICTED_TO_CURRENT_STORE, restrictedToCurrentStore)
             }
         }
     }
@@ -42,6 +44,7 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
 
     lateinit var viewModel: SelectShippingAddressViewModel
     private val bindings by bind<DeliveryShippingAddressesActivityBinding>(R.id.delivery_shipping_addresses)
+    private var isRestrictedToCurrentStore = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,6 +59,9 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         viewModel = getViewModel { viewModelFactory.supply() }
         if (savedInstanceState == null) {
             viewModel.selectedAddress = intent.getParcelableExtra(EXTRA_CURRENT_CHOSEN_ADDRESS)
+        }
+        viewModel.isRestrictedToCurrentStore = intent.getBooleanExtra(EXTRA_RESTRICTED_TO_CURRENT_STORE, false).also {
+            isRestrictedToCurrentStore = it
         }
 
         bindings.viewModel = viewModel
@@ -84,7 +90,7 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
     }
 
     private fun onCreateAddress() {
-        goTo(AccountEditShippingAddressActivity.createIntent(this, markAsFavorite = true, restrictToCurrentStore = true), REQUEST_CODE_CREATE)
+        goTo(AccountEditShippingAddressActivity.createIntent(this, markAsFavorite = true, restrictToCurrentStore = isRestrictedToCurrentStore), REQUEST_CODE_CREATE)
     }
 
     override fun onSupportNavigateUp(): Boolean = finish().let { return true }

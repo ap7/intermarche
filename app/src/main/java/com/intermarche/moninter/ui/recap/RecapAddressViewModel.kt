@@ -35,7 +35,6 @@ class RecapAddressViewModel(
 
 
     //Shipping address data
-    private var shippingAddress : UserAddress? = checkoutAddressesUseCase.pickedShippingAddress
     val shippingAddressLabel = ObservableString("")
     val isAddressLoading = ObservableBoolean(false)
 
@@ -50,7 +49,7 @@ class RecapAddressViewModel(
 
     fun initAddresses() {
         resetFlags()
-        initBillingData()
+        updateBillingData()
         if (selectionHasShippingMode()) {
             initShippingData()
         }
@@ -77,8 +76,8 @@ class RecapAddressViewModel(
                            })
     }
 
-    private fun setupShippingAddress(userAddress: UserAddress) {
-        shippingAddress = userAddress
+    fun setupShippingAddress(userAddress: UserAddress) {
+        checkoutAddressesUseCase.pickedShippingAddress = userAddress
         shippingAddressLabel.set(userAddress.toFormattedAddress())
     }
 
@@ -126,7 +125,7 @@ class RecapAddressViewModel(
 
     fun selectionHasDriveMode(): Boolean = checkoutAddressesUseCase.isDriveMode()
 
-    private fun initBillingData() {
+    fun updateBillingData() {
         checkoutAddressesUseCase.getBillingAddress()?.let { billingAddress ->
             billingAddressLabel.set(billingAddress.toFormattedAddress(recapUseCase.account?.firstName, recapUseCase.account?.lastName))
         }
@@ -139,16 +138,19 @@ class RecapAddressViewModel(
     }
 
     fun onEditShippingAddress() {
-        actionEditShippingAddress.pushEvent(shippingAddress)
+        actionEditShippingAddress.pushEvent(checkoutAddressesUseCase.pickedShippingAddress)
     }
 
     fun onEditBillingAddress() {
         actionEditBillingAddress.pushEvent(checkoutAddressesUseCase.getBillingAddress())
     }
 
+    fun isAddressRestrictedToCurrentStore(): Boolean {
+        return recapUseCase.isAddressRestrictedToCurrentStore
+    }
+
 
     override fun saveRecap() {
-        checkoutAddressesUseCase.pickedShippingAddress = shippingAddress
         recapUseCase.deliveryInstructions = deliveryInstructions.get()
         recapUseCase.isDeliveryInstructionsOn = isDeliveryInstructionsOn.get()
         recapUseCase.isDeliveryConfirmationOn = isPrepareConfirmationOn.get()

@@ -30,6 +30,7 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
      * *********************************************/
 
     val addresses = ObservableArrayList<SelectableShippingAddressViewModel>()
+    var isRestrictedToCurrentStore = true
     val isLoading = ObservableBoolean(false)
     val error = ObservableField<Int>()
 
@@ -73,7 +74,7 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
         addresses.addAll(userAddresses.map {
             SelectableShippingAddressViewModel(
                     rawAddress = it.userAddress,
-                    isAvailable = it.isDelivered,
+                    isAvailable = it.isDelivered || !isRestrictedToCurrentStore,
                     onSelect = ::onSelect
             )
         })
@@ -82,7 +83,7 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
 
     private fun onSelect(userAddress: UserAddress) {
         if (selectedAddress?.id == userAddress.id) return
-        upsertShippingAddressInteractor
+        compositeDisposable += upsertShippingAddressInteractor
                 .execute(userAddress.id, userAddress.label, true, userAddress.addressInfo)
                 .subscribeOn(ItmSchedulers.io())
                 .doOnSubscribe { isLoading.set(true) }

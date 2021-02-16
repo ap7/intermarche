@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.checkout.GetCheckoutStockChangedUseCase
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
+import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
@@ -41,8 +42,11 @@ import com.intermarche.moninter.ui.account.management.address.BillingUserAddress
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.recap.OrderRecapAddressesViewHolder
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
@@ -53,10 +57,10 @@ import timber.log.Timber
 import java.security.InvalidParameterException
 
 class PaymentViewModel(
-        userProfile: UserProfile,
+        private val userProfile: UserProfile,
         private val itmReductionsUseCase: UseItmReductionsUseCase,
         private val paymentMethodUseCase: PaymentMethodUseCase,
-        private val totalCommandUseCase: TotalCommandUseCase,
+        val totalCommandUseCase: TotalCommandUseCase,
         private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
         private val paymentUseCase: PaymentUseCase,
         private val getOrderValidationUseCase: GetOrderValidationUseCase,
@@ -65,7 +69,8 @@ class PaymentViewModel(
         private val getCheckoutStockChangedUseCase: GetCheckoutStockChangedUseCase,
         private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
         private val shoppingCartSummary: ShoppingCartSummary,
-        private val recapUseCase: RecapUseCase) : ViewModel(), LifecycleObserver {
+        private val recapUseCase: RecapUseCase,
+        val orderRecapUseCase: OrderRecapUseCase) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed values
@@ -373,6 +378,10 @@ class PaymentViewModel(
      * Lifecycle
      * *********************************************/
     init {
+        refreshData()
+    }
+
+    private fun refreshData() {
         if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
             compositeDisposable += totalCommandUseCase.totalPayable.subscribe {
                 paymentDetails.set(PaymentDetailsViewModel(
@@ -395,7 +404,8 @@ class PaymentViewModel(
                                            userProfile.getAccount()?.lastName,
                                            billingAddress = billingAddress,
                                            shippingAddress = shippingAddress,
-                                           pickUpAddress = pickupAddress)
+                                           pickUpAddress = pickupAddress,
+                                           isSectionHeaderVisible = true)
                                } else {
                                    billingAddressViewModel = BillingUserAddressViewModel(
                                            billingAddress,
@@ -403,7 +413,17 @@ class PaymentViewModel(
                                            R.string.payment_billing_address)
                                }
                                refreshItems()
-                           }, { Timber.e(it) })
+                           }, {
+                               Timber.e(it)
+                               items.clear()
+                               items.add(EmptyStateViewModel(
+                                       titleRes = it.toCommonErrorStringRes(),
+                                       actions = listOf(ActionViewModel(
+                                               actionRes = R.string.retry,
+                                               isPrimary = false,
+                                               onClick = ::refreshData))
+                               ))
+                           })
 
         compositeDisposable += itmReductionsUseCase.getVouchersAvailableAmount()
                 .subscribeOn(ItmSchedulers.io())
@@ -441,6 +461,7 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
                               private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
                               private val shoppingCartSummary: ShoppingCartSummary,
                               private val recapUseCase: RecapUseCase,
+                              private val orderRecapUseCase: OrderRecapUseCase,
                               private val resources: AndroidResources
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>) = PaymentViewModel(userProfile,
@@ -454,5 +475,6 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
                                                                                   getCheckoutStockChangedUseCase = getCheckoutStockChangedUseCase,
                                                                                   chooseDeliveryUseCase = chooseDeliveryUseCase,
                                                                                   shoppingCartSummary = shoppingCartSummary,
-                                                                                  recapUseCase = recapUseCase) as T
+                                                                                  recapUseCase = recapUseCase,
+                                                                                  orderRecapUseCase = orderRecapUseCase) as T
 }

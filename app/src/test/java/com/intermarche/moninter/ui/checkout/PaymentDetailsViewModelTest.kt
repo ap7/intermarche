@@ -68,7 +68,7 @@ class PaymentDetailsViewModelTest {
         val fees = listOf(
                 Fee(Fee.Type.PREPARATION, Amount(3.0, false)),
                 Fee(Fee.Type.VOLUME, Amount(0.0, true)),
-                Fee(Fee.Type.LOCATION, Amount(0.0, false))
+                Fee(Fee.Type.LOCATION, Amount(1.0, false))
         )
         val cashback = 0.0
 
@@ -91,7 +91,7 @@ class PaymentDetailsViewModelTest {
         assertThat(viewModel.hasDeliveryFees).isFalse()
 
         assertThat(viewModel.hasFloorFees).isTrue()
-        assertThat(viewModel.getFloorFeeAmount(context)).isEqualTo("0,00 €")
+        assertThat(viewModel.getFloorFeeAmount(context)).isEqualTo("1,00 €")
 
         assertThat(viewModel.hasPreparationFees).isTrue()
         assertThat(viewModel.getPreparationFeeAmount(context)).isEqualTo("3,00 €")
@@ -99,8 +99,8 @@ class PaymentDetailsViewModelTest {
         assertThat(viewModel.hasLiquidFees).isTrue()
         assertThat(viewModel.getLiquidFeeAmount(context)).isEqualTo("Offert")
 
-        assertThat(viewModel.totalPrice).isEqualTo(28.0)
-        assertThat(viewModel.total).isEqualTo("28,00 €")
+        assertThat(viewModel.totalPrice).isEqualTo(29.0)
+        assertThat(viewModel.total).isEqualTo("29,00 €")
 
         assertThat(viewModel.isValid).isTrue()
     }

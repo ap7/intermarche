@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
+import android.annotation.SuppressLint
 import android.os.Parcelable
 import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
@@ -27,6 +28,7 @@ import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
 import io.reactivex.Observable
+import io.reactivex.disposables.Disposable
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 
@@ -336,13 +338,13 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
 
-    fun delete(products: List<Item>) {
+    fun delete(products: List<Item>,observer: CompletableObserver?=null) {
         var index = products.size - 1
         products.forEach {
             delete(it.product, false, it.offerId) {
                 index -= 1
                 if (index == 0) {
-                    syncCart()
+                    syncCart(observer)
                 }
 
             }
@@ -357,12 +359,30 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         }
     }
 
-    fun syncCart() {
-        if (syncer.valorizationNeeded.value)
-            syncForCheckout().subscribe({}, {
-                Timber.e(it)
-            })
-        else syncer.notifyChange()
+    @SuppressLint("CheckResult")
+    fun syncCart(observer: CompletableObserver?=null) {
+        if (syncer.valorizationNeeded.value||observer!=null){
+            syncForCheckout().subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe(observer?:kotlin.run {
+                        object :CompletableObserver{
+                            override fun onComplete() {
+                            }
+
+                            override fun onSubscribe(d: Disposable) {
+
+                            }
+
+                            override fun onError(e: Throwable) {
+                                Timber.e(e)
+                            }
+
+                        }
+                    }
+                    )
+
+
+        } else {syncer.notifyChange()}
     }
 
     fun updateValorizationNeed(needsValorization: Boolean) {

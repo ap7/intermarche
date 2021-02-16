@@ -43,8 +43,10 @@ import com.intermarche.moninter.utils.FourUple
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
+import io.reactivex.CompletableObserver
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.Observables
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -211,18 +213,32 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
 
-    fun deleteUnavailableItems(): List<Pair<Product, Int>> {
+    fun deleteUnavailableItems(onDeleted:(List<Pair<Product, Int>>)->Unit, onDeletedFail: () -> Unit) {
         val unAvailable = shoppingCart.getItems(ITM).filter { !it.product.isAvailable }
         val undoRemove = unAvailable
                 .map {
                     Pair(it.product, it.quantityIncrementCount)
                 }
-        deleteListItems(items = unAvailable)
-        return undoRemove
+        deleteListItems(items = unAvailable,observer = object :CompletableObserver{
+            override fun onComplete() {
+                onDeleted(undoRemove)
+            }
+
+            override fun onSubscribe(d: Disposable) {
+
+            }
+
+            override fun onError(e: Throwable) {
+                Timber.e(e)
+                onDeletedFail()
+            }
+
+        })
+
     }
 
-    private fun deleteListItems(items: List<Item>) {
-        shoppingCart.delete(items)
+    private fun deleteListItems(items: List<Item>,observer: CompletableObserver?=null) {
+        shoppingCart.delete(items,observer)
     }
 
     fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {

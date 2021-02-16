@@ -487,13 +487,20 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     }
 
     internal fun onDeleteUnavailableItems() {
-        val undoRemove = viewModel.deleteUnavailableItems()
-        displaySnackbar(view = getSnackBarContainer(),
-                        messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
-                        actionResId = R.string.shopping_cart_cancel_deletion_action,
-                        duration = Snackbar.LENGTH_LONG) {
-            viewModel.addListOfProductToCart(undoRemove)
-        }
+        footer_button?.setLoading(true)
+        viewModel.deleteUnavailableItems(onDeleted = {undoRemove ->
+            footer_button?.setLoading(false)
+
+            displaySnackbar(view = getSnackBarContainer(),
+                            messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
+                            actionResId = R.string.shopping_cart_cancel_deletion_action,
+                            duration = Snackbar.LENGTH_LONG) {
+                viewModel.addListOfProductToCart(undoRemove)
+            }
+        },onDeletedFail = {
+            footer_button?.setLoading(false)
+
+        })
     }
 
     private fun startAccountCompletionFlow() {

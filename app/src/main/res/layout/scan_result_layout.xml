@@ -35,7 +35,7 @@
                 android:visibility="gone"
                 android:layout_height="wrap_content">
 
-                <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar"
+                <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar_scan"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:transitionGroup="true"

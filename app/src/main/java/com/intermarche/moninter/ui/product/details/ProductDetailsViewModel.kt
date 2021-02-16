@@ -14,7 +14,6 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoFormat
-import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -28,11 +27,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.*
 import com.intermarche.moninter.domain.product.Product.Pictogram
-import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
-import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
-import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.domain.product.details.ProductNutrition
-import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.domain.product.details.*
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -42,15 +37,15 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
+import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel
 import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
 import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
-import com.intermarche.moninter.ui.search.scanResult.ScanResultViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
+import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
@@ -70,30 +65,10 @@ import com.intermarche.moninter.utils.android.withStrikethrough
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.subjects.PublishSubject
 import timber.log.Timber
 import java.util.*
 import java.util.concurrent.TimeUnit.*
 import kotlin.collections.ArrayList
-import kotlin.collections.List
-import kotlin.collections.any
-import kotlin.collections.distinct
-import kotlin.collections.emptyList
-import kotlin.collections.filter
-import kotlin.collections.filterNot
-import kotlin.collections.firstOrNull
-import kotlin.collections.flatMap
-import kotlin.collections.flatten
-import kotlin.collections.forEach
-import kotlin.collections.indexOfFirst
-import kotlin.collections.isNotEmpty
-import kotlin.collections.joinToString
-import kotlin.collections.listOf
-import kotlin.collections.map
-import kotlin.collections.mutableListOf
-import kotlin.collections.mutableSetOf
-import kotlin.collections.take
-import kotlin.collections.toIntArray
 
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
@@ -233,7 +208,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val hasScoreInnitNutrition: ObservableBoolean = ObservableBoolean(false)
 
 
-    var isAddToListVisible = !product.isMarketPlace && userSession.isSignedIn()
+    var isAddToListVisible = ObservableBoolean(!product.isMarketPlace && userSession.isSignedIn())
 
     // Shopping cart (for toolbar)
     val shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
@@ -422,13 +397,19 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     @OnLifecycleEvent(ON_RESUME)
     fun onResume() {
+        compositeDisposable += observeEcommerceAvailable(storesManager)
+                .subscribe({ isEcommerce ->
+                    // We refresh the visibility of the shopping list icon with the new status of the PDV
+                    isAddToListVisible.set(isEcommerce && !product.isMarketPlace && userSession.isSignedIn())
+                }, {
+                    Timber.e(it)
+                })
         compositeDisposable += observeSearchTextAvailability(storesManager)
                 .subscribe({
-                               searchTextVisibility.set(it)
-                           },{
-                               Timber.e(it)
-
-                           })
+                    searchTextVisibility.set(it)
+                }, {
+                    Timber.e(it)
+                })
         compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
                 .subscribeOn(ItmSchedulers.computation())
                 .observeOn(ItmSchedulers.mainThread())

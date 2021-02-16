@@ -60,6 +60,7 @@ import com.intermarche.moninter.ui.product.details.productInfoUnavailableType
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
+import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -242,6 +243,7 @@ class FavouriteProductsViewModel(
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initContent() {
         observeSearchAvailability()
+        observeEcommAvailable()
         observeShoppingCart()
         if (userSession.isSignedIn()) {
             observeProducts()
@@ -275,6 +277,18 @@ class FavouriteProductsViewModel(
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ isSearchAvailable.set(it) },
                            { error -> Timber.w(error) })
+    }
+
+    private fun observeEcommAvailable() {
+        compositeDisposable += observeEcommerceAvailable(storesManager)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ eCommerce ->
+                    productsViewModel.filterIsInstance(ProductItemViewHolder::class.java).forEach {
+                        it.updateShoppingListAvailability(eCommerce)
+                    }
+                },
+                        { error -> Timber.w(error) })
     }
 
     private fun observeShoppingCart() {
@@ -804,8 +818,10 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
         }
     }
 
-    fun isShoppingListButtonVisible(): Boolean {
-        return (!cellModel.product.isMarketPlace && isUserConnected)
+    var isAddToShoppingListVisible = ObservableBoolean(!cellModel.product.isMarketPlace && isUserConnected)
+
+    fun updateShoppingListAvailability(ecommerce: Boolean) {
+        isAddToShoppingListVisible.set(ecommerce && !cellModel.product.isMarketPlace && isUserConnected)
     }
 
     fun onCheckedChanged(checked: Boolean) {

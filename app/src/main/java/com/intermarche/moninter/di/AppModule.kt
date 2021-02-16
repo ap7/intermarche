@@ -687,8 +687,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideScanResultViewModelFactory(shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources):ScanResultViewModelFactory{
-        return ScanResultViewModelFactory(shoppingCart,userSession,tagContext,resources)
+    fun provideScanResultViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources):ScanResultViewModelFactory{
+        return ScanResultViewModelFactory(storesManager, shoppingCart,userSession,tagContext,resources)
     }
 
     @Provides

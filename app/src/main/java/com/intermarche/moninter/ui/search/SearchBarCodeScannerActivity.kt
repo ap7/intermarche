@@ -3,17 +3,19 @@ package com.intermarche.moninter.ui.search
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.snackbar.Snackbar.Callback
 import com.google.android.material.snackbar.Snackbar.LENGTH_LONG
 import com.intermarche.moninter.R
- import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
@@ -37,6 +39,7 @@ import timber.log.Timber
 class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(),OnDialogInteractionListener{
     val disposables: CompositeDisposable = CompositeDisposable()
     var snackbarError: Snackbar? = null
+    var allowScanning = true
 
     companion object {
         const val BOTTOM_SHEET_TAG="quck_view_scan"
@@ -79,6 +82,10 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(),OnDialogIntera
                 .distinctUntilChanged()
                 .filter {
                     it.isNotEmpty()
+                }
+                .filter {
+                    // We disable the scan while the bottomsheet is fully expanded
+                    allowScanning
                 }
                 .flatMapSingle { barCode ->
                     notifyDetection()
@@ -181,8 +188,14 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(),OnDialogIntera
     }
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
-        barCodeviewModel.updateItemQuantity(product,newQuantity,oldQuantity,offerId = offerId)
+        barCodeviewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
     }
 
-
+    fun onBottomSheetStatusChanged(state: Int) {
+        if (state == BottomSheetBehavior.STATE_COLLAPSED) {
+            initToolbar()
+            displayUpAsBack(true)
+        }
+        allowScanning = (state != BottomSheetBehavior.STATE_EXPANDED && state != BottomSheetBehavior.STATE_DRAGGING)
+    }
 }

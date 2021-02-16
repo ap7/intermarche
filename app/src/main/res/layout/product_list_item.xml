@@ -170,7 +170,7 @@
             android:paddingEnd="@dimen/zero"
             android:paddingBottom="@dimen/value_16dp"
             android:onClick="@{() -> model.onAddToShoppingListCLick()}"
-            visible="@{model.isShoppingListButtonVisible}"
+            visible="@{model.isAddToShoppingListVisible}"
             android:enabled="@{model.productInfoUnavailableType == null ? true : model.productInfoUnavailableType.enableFavoriteList}"
             android:alpha="@{model.productInfoUnavailableType == null ? 1.0f : model.productInfoUnavailableType.alpha}"
             android:src="@drawable/ic_add_to_list"

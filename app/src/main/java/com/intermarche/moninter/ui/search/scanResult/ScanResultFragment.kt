@@ -1,10 +1,11 @@
 package com.intermarche.moninter.ui.search.scanResult
 
+import android.app.Activity
+import android.content.DialogInterface
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.view.*
 import android.view.ViewGroup.MarginLayoutParams
+import androidx.appcompat.widget.Toolbar
 import androidx.core.view.get
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
@@ -20,17 +21,22 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ScanResultLayoutBinding
 import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.utils.collapse
 import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.usabilla.sdk.ubform.telemetry.TelemetryData
 import javax.inject.Inject
 
 class ScanResultFragment : BottomSheetDialogFragment() {
@@ -66,11 +72,16 @@ class ScanResultFragment : BottomSheetDialogFragment() {
                 scanResultViewModelFactory.supply(it)
             }
             shoppingCartToolbarViewModel = shoppingCartToolbarViewModelFactory.create(ShoppingCartToolbarViewModel::class.java)
+            shoppingCartToolbarViewModel.searchClicked.observe(this, Observer {searchType ->
+                // When the user clicks on the search icon (while in the ScanResultFragment) we dismiss the BottomSheet to allow the scan back
+                dismiss()
+            })
             this.lifecycle.addObserver(shoppingCartToolbarViewModel)
 
         } ?: kotlin.run {
             dismiss()
         }
+        setHasOptionsMenu(true)
     }
 
     var initialProductCellHeight: Int? = null
@@ -112,15 +123,20 @@ class ScanResultFragment : BottomSheetDialogFragment() {
 
                     override fun onStateChanged(bottomSheet: View, newState: Int) {
                         //Here listen all of action bottomsheet
-
+                        (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(newState)
                         when (newState) {
                             STATE_EXPANDED -> {
                                 bottomSheet.findViewById<View>(R.id.app_bar_layout).expand {
                                     toolbarExpanded = true
                                 }
                                 previousState = newState
+                                (activity as? BaseActivity)?.let { baseActivity ->
+                                    baseActivity.setSupportActionBar(bottomSheet.findViewById(R.id.toolbar_scan))
+                                    baseActivity.displayUpAsBack(true)
+                                }
                             }
                             STATE_DRAGGING -> {
+                                (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(newState)
                                 if (previousState == STATE_EXPANDED) {
                                     bottomSheet.findViewById<View>(R.id.app_bar_layout).collapse()
                                 }
@@ -175,7 +191,17 @@ class ScanResultFragment : BottomSheetDialogFragment() {
 
     }
 
+    override fun onDismiss(dialog: DialogInterface) {
+        (activity as? SearchBarCodeScannerActivity)?.onBottomSheetStatusChanged(BottomSheetBehavior.STATE_HIDDEN)
+        super.onCancel(dialog)
+    }
 
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return if (item.itemId == android.R.id.home) {
+            dismiss()
+            true
+        } else super.onOptionsItemSelected(item)
+    }
 }
 
 

@@ -98,23 +98,27 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) { }
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                viewModel.isModifyPasswordButtonEnabledWithStyle.set(false)
                 currentPasswordLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
                 newPasswordLayout.editText?.setImeOption(EditorInfo.IME_ACTION_DONE)
 
-                val isCurrentPasswordValid = currentPasswordLayout.validate()
-                val isNewPasswordValid = newPasswordParentLayout.validate()
-                if (isCurrentPasswordValid) {
-                    currentPasswordLayout.editText?.setImeOption(EditorInfo.IME_ACTION_NEXT)
-                }
+                s?.let {
+                    if (s.isNotBlank()) {
+                        viewModel.isModifyPasswordButtonEnabledWithStyle.set(false)
 
-                if (isCurrentPasswordValid && isNewPasswordValid) {
-                    newPasswordLayout.editText?.setImeOption(EditorInfo.IME_ACTION_SEND)
-                    viewModel.isModifyPasswordButtonEnabledWithStyle.set(true)
+                        val isCurrentPasswordValid = currentPasswordLayout.validate()
+                        val isNewPasswordValid = newPasswordParentLayout.validate()
+                        if (isCurrentPasswordValid) {
+                            currentPasswordLayout.editText?.setImeOption(EditorInfo.IME_ACTION_NEXT)
+                        }
+
+                        if (isCurrentPasswordValid && isNewPasswordValid) {
+                            newPasswordLayout.editText?.setImeOption(EditorInfo.IME_ACTION_SEND)
+                            viewModel.isModifyPasswordButtonEnabledWithStyle.set(true)
+                        }
+                    }
                 }
 
                 // reset to default style if strings are empty, button will remain disabled
-                if (currentPasswordLayout.editText?.text.isNullOrEmpty()) currentPasswordLayout.error = null
                 if (newPasswordLayout.editText?.text.isNullOrEmpty()) newPasswordLayout.error = null
             }
         }

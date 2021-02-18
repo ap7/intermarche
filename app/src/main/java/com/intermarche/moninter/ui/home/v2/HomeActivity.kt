@@ -41,6 +41,7 @@ import com.intermarche.moninter.domain.remoteconfig.FROM_GRAVITY_REMOTE
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -696,6 +697,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                             if (nextTimeSlot.isNotEmpty()) {
                                 tagContext.updateNextSlot(nextTimeSlot = nextTimeSlot.first())
                                 homeStoreLayout.updateNextTimeSlot(nextTimeSlot.first())
+                                homeStoreLayout.updateNextLadTimeSlot(nextTimeSlot.firstOrNull { it.accessMode ==  SHIPPING})
                             } else {
                                 homeStoreLayout.displayTimeSlotErrorValues()
                                 tagContext.updateNextSlot(null)

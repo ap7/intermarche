@@ -36,6 +36,8 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     private val nextTimeSlotTitle by bindView<TextView>(R.id.next_time_slot_title)
     private val nextTimeSlotView by bindView<TextView>(R.id.next_time_slot)
     private val nextTimeSlotImageView by bindView<ImageView>(R.id.next_time_slot_image)
+    private val nextLadTimeSlotGroup by bindView<Group>(R.id.next_lad_time_slot_group)
+    private val nextLadTimeSlotText by bindView<TextView>(R.id.next_lad_time_slot)
 
     fun bindStore(store: Store,
                   onChangeStoreClickListener: () -> Unit,
@@ -81,10 +83,18 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         nextTimeSlotGroup.show(true)
     }
 
+    fun updateNextLadTimeSlot(nextTimeSlot: NextTimeSlot?) {
+        nextTimeSlot?.let {
+            nextLadTimeSlotText.wording = nextTimeSlot.timeSlot.formatSlotDate()
+            nextLadTimeSlotGroup.show(true)
+        } ?: nextLadTimeSlotGroup.go()
+    }
+
     fun hideNextTimeSlot() {
         nextTimeSlotGroup.go(true)
         nextTimeSlotView.wording = ""
         nextTimeSlotImageView.setImageResource(0)
+        nextLadTimeSlotGroup.go()
     }
 
     fun displayTimeSlotErrorValues() {
@@ -92,6 +102,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         nextTimeSlotView.wording = context.resources.getString(R.string.home_next_timeslot_error_message)
         nextTimeSlotImageView.setImageResource(0)
         nextTimeSlotGroup.show(true)
+        nextLadTimeSlotGroup.go()
     }
 }
 

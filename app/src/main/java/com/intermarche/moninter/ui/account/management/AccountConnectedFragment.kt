@@ -19,21 +19,28 @@ import androidx.browser.customtabs.CustomTabsClient
 import androidx.browser.customtabs.CustomTabsIntent.Builder
 import androidx.browser.customtabs.CustomTabsServiceConnection
 import androidx.constraintlayout.widget.Group
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.AccountConnectedFragmentBinding
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.widget.HighlightFeatureView
@@ -82,16 +89,21 @@ class AccountConnectedFragment : BaseFragment() {
 
     private val disposable = CompositeDisposable()
 
+    private lateinit var binding: AccountConnectedFragmentBinding
+
     @Inject lateinit var viewModel: AccountViewModel
     @Inject lateinit var authConfig: AppAuthConfiguration
     @Inject lateinit var shoppingCart: ShoppingCart
+
+    @Inject lateinit var viewModelFactory: AccountConnectedViewModelFactory
+    private val connectedViewModel by viewModels<AccountConnectedViewModel> { viewModelFactory }
 
     private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
     private var lastStoreStatus: StoreStatus? = null
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.account_connected_fragment, container, false)
+        binding = AccountConnectedFragmentBinding.inflate(inflater, container, false)
         val safeActivity = activity
         if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
             val intent =
@@ -102,7 +114,16 @@ class AccountConnectedFragment : BaseFragment() {
                     }
             startActivity(intent)
         }
-        return view
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        binding.model = connectedViewModel
+        binding.executePendingBindings()
+
+        connectedViewModel.nextActivity.observe(viewLifecycleOwner,
+                                                EventObserver { goToNextActivity(it) })
     }
 
 
@@ -232,17 +253,24 @@ class AccountConnectedFragment : BaseFragment() {
         signOutView.setOnClickListener { showSignOutDialog() }
     }
 
+    private fun goToNextActivity(type: AccountConnectedViewModel.NextActivityType) {
+        val intent = when(type) {
+            AccountConnectedViewModel.NextActivityType.STICKERS -> StickersActivity.createIntent(requireActivity())
+        }
+        startActivity(intent)
+    }
+
     private fun manageHighlights() {
         //We hide the previous one
         (activity as NavigableActivity).highlightBottomBar.go()
-        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_BOTTOM_BAR)
+        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
 
         highLightInnit.updateListener(object : HighlightFeatureListener {
             override fun onHighlightClicked() {
-                highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_ACCOUNT)
+                highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_ACCOUNT)
             }
         })
-        highlightUtils.displayFeatureHighlightIfAvailable(highLightInnit, HIGHLIGHT_FEATURE_ACCOUNT, true)
+        highlightUtils.displayFeatureHighlightIfAvailable(highLightInnit, Highlights.HIGHLIGHT_FEATURE_ACCOUNT, true)
     }
 
     private fun initCustomTabsForLogout() {

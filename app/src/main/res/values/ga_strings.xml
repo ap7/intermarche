@@ -104,5 +104,6 @@
     <string name="interaction_more_info_innit">interaction_more_info_innit</string>
     <string name="interaction_search_product_product_item">interaction_search_product_product_item</string>
     <string name="interaction_search_product_shelf_item">interaction_search_product_shelf_item</string>
-
+    <string name="interaction_stickers_enter_rubric">interaction_stickers_enter_rubric</string>
+    <string name="event_label_access">acceder</string>
 </resources>

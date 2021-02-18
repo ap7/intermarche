@@ -29,15 +29,9 @@ import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.cache.TTL
-import com.intermarche.moninter.data.cart.LocalShoppingCartDao
-import com.intermarche.moninter.data.cart.LocalShoppingCartRepository
-import com.intermarche.moninter.data.cart.NetworkShoppingCartSyncer
-import com.intermarche.moninter.data.cart.ProductToDatabaseEntityConverter
-import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
+import com.intermarche.moninter.data.cart.*
 import com.intermarche.moninter.data.featureflipping.FeatureFlippingRepositoryImp
-import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.data.local.MonInterDatabase
-import com.intermarche.moninter.data.local.UserCacheService
+import com.intermarche.moninter.data.local.*
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.product.ProductLocalSharedPreferences
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
@@ -67,7 +61,6 @@ import com.intermarche.moninter.data.network.checkout.OrderErrorMapper
 import com.intermarche.moninter.data.network.checkout.ValidationErrorMapper
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.newcheckout.DeliveriesRepositoryImpl
-import com.intermarche.moninter.data.network.checkout.newcheckout.OrderValidationRepositoryImpl
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
@@ -116,11 +109,7 @@ import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
 import com.intermarche.moninter.data.wording.WordingRepositoryImp
-import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.NetworkInfoStream
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.*
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
@@ -132,7 +121,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.DeliveryMethodsRepository
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
-import com.intermarche.moninter.domain.checkout.newcheckout.OrderValidationRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -144,6 +132,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
+import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -785,4 +774,8 @@ class DataModule {
     @Singleton
     @OrderErrorQualifier
     fun provideOrderErrorMapper(): ErrorMapper = OrderErrorMapper()
+
+    @Provides
+    @Singleton
+    fun provideOnboardingRepository(context: Context): OnboardingRepository = SharedPreferenceOnboardingRepository(context)
 }

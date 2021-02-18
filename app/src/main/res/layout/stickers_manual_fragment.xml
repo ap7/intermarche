@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+		<variable type="com.intermarche.moninter.ui.stickers.StickersManualViewModel" name="model" />
+	</data>
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:orientation="vertical"
+		>
+		<com.google.android.material.appbar.AppBarLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content">
+			<include layout="@layout/toolbar"/>
+		</com.google.android.material.appbar.AppBarLayout>
+		<TextView
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="@{model.headerTitle}"
+			style="@style/AppTheme.TextAppearance.Title.H2"
+			android:gravity="center"
+			android:paddingTop="24dp"
+			android:paddingBottom="24dp"
+			android:paddingLeft="48dp"
+			android:paddingRight="48dp"
+			tools:text="VOS VIGNETTES SERONT BIENTÔT DIGITALES."
+			/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            autobind="@{model.sections}"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="false"
+            />
+		<Button
+			style="@style/AppTheme.Button.Borderless"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="@string/stickers_manual_ok"
+			android:paddingLeft="@dimen/value_24dp"
+			android:paddingRight="@dimen/value_24dp"
+			android:paddingTop="@dimen/value_16dp"
+			android:paddingBottom="@dimen/value_16dp"
+			android:layout_gravity="right"
+			android:onClick="@{model::onClickOk}"
+			visible="@{model.isOnboarding}"
+			/>
+	</LinearLayout>
+</layout>

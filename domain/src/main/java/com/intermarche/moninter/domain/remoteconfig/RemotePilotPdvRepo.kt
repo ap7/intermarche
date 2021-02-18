@@ -10,4 +10,6 @@ interface RemotePilotPdvRepo {
 }
 
 @Parcelize
-data class PilotPdv(@SerializedName("cacom") val cacomPilotPdvList: List<String>) : Parcelable
+data class PilotPdv(
+    @SerializedName("cacom") val cacomPilotPdvList: List<String>,
+    @SerializedName("full_investi") val fullInvestiPilotPdvList: List<String>): Parcelable

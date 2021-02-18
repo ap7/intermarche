@@ -108,28 +108,3 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
         goTo(HomeActivity.createIntent(this))
     }
 }
-
-@Suppress("unused")
-enum class MobileLandingType(val layoutID: Int) {
-    TITLE(-1),
-    BANNER(R.layout.mobile_landing_banner_tile),
-    HEADERTITLE(R.layout.mobile_landing_header_title_tile),
-    HEADER(R.layout.mobile_landing_header_tile),
-    PARAGRAPH(R.layout.mobile_landing_paragraph_tile),
-    IMAGE(R.layout.mobile_landing_image_tile),
-    PRIMARYACTION(R.layout.mobile_landing_cta_tile),
-    SECONDARYACTION(R.layout.mobile_landing_link_tile),
-    MOREMENU(-1),
-    NONE(-1);
-
-    companion object {
-        fun getEnum(value: String): MobileLandingType {
-            return try {
-                valueOf(value.toUpperCase(Locale.getDefault()))
-            } catch (exception: java.lang.Exception) {
-                NONE
-            }
-        }
-    }
-}
-

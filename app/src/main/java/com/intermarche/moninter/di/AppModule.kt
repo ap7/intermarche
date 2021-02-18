@@ -71,6 +71,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.notification.NotificationRepository
+import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -87,6 +88,7 @@ import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -122,10 +124,6 @@ import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFacto
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountViewModel
-import com.intermarche.moninter.ui.account.management.ItmConnectProvider
-import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
@@ -152,6 +150,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewMode
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
+import com.intermarche.moninter.ui.account.management.*
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
@@ -172,6 +171,7 @@ import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFact
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ScanResultViewModelFactory
 import com.intermarche.moninter.ui.splash.SplashViewModel
+import com.intermarche.moninter.ui.stickers.StickersViewModelFactory
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
@@ -255,7 +255,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideHighlightUtils(context: Context, userSession: UserSession): HighlightUtils = HighlightUtils(context, userSession)
+    fun provideHighlightUtils(isHighlightShownUseCase: IsHighlightShownUseCase, context: Context): HighlightUtils = HighlightUtils(isHighlightShownUseCase, context)
 
     @Provides
     @Singleton
@@ -369,6 +369,11 @@ class AppModule(private val application: Application) {
     fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences, accountService: AccountService): AccountViewModel {
         return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences, accountService = accountService)
     }
+
+    @Provides
+    @Singleton
+    fun provideAccountConnectedViewModelFactory(userProfile: UserProfile, tagManager: TagManager)
+        = AccountConnectedViewModelFactory(userProfile, tagManager)
 
     @Provides
     @Singleton
@@ -960,4 +965,12 @@ class AppModule(private val application: Application) {
     fun provideTosViewModelFactory(termsOfServiceApi: TermsOfServiceApi, urlEnvConfig: UrlEnvConfig): TosViewModelFactory {
         return TosViewModelFactory(termsOfServiceApi, urlEnvConfig)
     }
+
+    @Provides
+    @Singleton
+    fun provideStickersViewModelFactory(
+        isHighlightShownUseCase: IsHighlightShownUseCase,
+        stickersUseCase: StickersUseCase
+    ) = StickersViewModelFactory(isHighlightShownUseCase, stickersUseCase)
 }
+

@@ -10,11 +10,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem
+import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem.Type.*
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.toColor
+import java.util.Locale
 
 class MobileLandingViewModelFactory(private val mobileLandingUseCase: MobileLandingUseCase) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
@@ -58,15 +61,15 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
             landingFullyLoaded.value = false
         } else {
             // We extract the child Title to display it
-            title.set(listMobileItems.firstOrNull { MobileLandingType.getEnum(it.type) == MobileLandingType.TITLE }?.value
+            title.set(listMobileItems.firstOrNull { it.type == TITLE }?.value
                     ?: "")
 
-            getStickyAction(MobileLandingType.PRIMARYACTION)?.let {
+            getStickyAction(PRIMARY_ACTION)?.let {
                 primaryActionText.set(it.value)
                 primaryActionTextColor.set(it.colorText?.toColor(Color.BLACK) ?: Color.BLACK)
                 primaryActionBackgroundColor.set(it.color?.toColor(Color.BLACK) ?: Color.BLACK)
             }
-            getStickyAction(MobileLandingType.SECONDARYACTION)?.let {
+            getStickyAction(SECONDARY_ACTION)?.let {
                 secondaryActionText.set(it.value)
                 secondaryActionTextColor.set(it.colorText?.toColor(Color.BLACK) ?: Color.BLACK)
                 secondaryActionBackgroundColor.set(it.color?.toColor(Color.BLACK) ?: Color.BLACK)
@@ -80,21 +83,31 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
         listItems.addAll(listMobileItems
                 .filter {
                     // We filter out those elements as they are not part of the display (title used for toolbar, moremenu used by overflow and sticky displayed outside of the recyclerview
-                    MobileLandingType.getEnum(it.type) != MobileLandingType.TITLE &&
-                            MobileLandingType.getEnum(it.type) != MobileLandingType.MOREMENU &&
-                            MobileLandingType.getEnum(it.type) != MobileLandingType.NONE &&
-                            it.isSticky != true
+                    it.type != TITLE && it.type != MORE_MENU && it.isSticky != true
                 }
                 .map {
-                    val type = MobileLandingType.getEnum(it.type)
-                    if (type == MobileLandingType.BANNER) {
-                        MobileLandingBannerViewHolder(it, layout = MobileLandingType.getEnum(it.type).layoutID)
+                    if (it.type == BANNER) {
+                        MobileLandingBannerViewHolder(it, layout = getLayoutId(it.type))
                     } else {
-                        MobileLandingItemViewHolder(it, ::onTileClicked, layout = MobileLandingType.getEnum(it.type).layoutID)
+                        MobileLandingItemViewHolder(it, ::onTileClicked, layout = getLayoutId(it.type))
                     }
                 })
         mobileLandingContent.addAll(listItems)
         landingFullyLoaded.value = true
+    }
+
+    private fun getLayoutId(type: MobileLandingItem.Type): Int {
+        return when(type) {
+            BANNER -> R.layout.mobile_landing_banner_tile
+            HEADER_TITLE -> R.layout.mobile_landing_header_title_tile
+            HEADER -> R.layout.mobile_landing_header_tile
+            PARAGRAPH -> R.layout.mobile_landing_paragraph_tile
+            IMAGE -> R.layout.mobile_landing_image_tile
+            PRIMARY_ACTION -> R.layout.mobile_landing_cta_tile
+            SECONDARY_ACTION -> R.layout.mobile_landing_link_tile
+            TITLE,
+            MORE_MENU -> -1
+        }
     }
 
     //region Databinding
@@ -107,27 +120,27 @@ class MobileLandingViewModel(private val mobileLandingUseCase: MobileLandingUseC
 
     //region Menu and Overflow
     fun getMenuItems(): List<MobileLandingItem> {
-        return listMobileItems.filter { MobileLandingType.getEnum(it.type) == MobileLandingType.MOREMENU }
+        return listMobileItems.filter { it.type == MORE_MENU }
     }
 
     fun getMenuItemFromName(value: String): MobileLandingItem? {
-        return listMobileItems.firstOrNull { MobileLandingType.getEnum(it.type) == MobileLandingType.MOREMENU && it.value.equals(value, true) }
+        return listMobileItems.firstOrNull { it.type == MORE_MENU && it.value.equals(value, true) }
     }
     //endregion
 
     //region Actions and CTA
-    private fun getStickyAction(type: MobileLandingType): MobileLandingItem? {
-        return listMobileItems.firstOrNull { it.isSticky == true && MobileLandingType.getEnum(it.type) == type }
+    private fun getStickyAction(type: MobileLandingItem.Type): MobileLandingItem? {
+        return listMobileItems.firstOrNull { it.isSticky == true && it.type == type }
     }
 
     fun onPrimaryActionClicked() {
-        getStickyAction(MobileLandingType.PRIMARYACTION)?.let {
+        getStickyAction(PRIMARY_ACTION)?.let {
             redirectLivedata.value = it.actionValue
         }
     }
 
     fun onSecondaryActionClicked() {
-        getStickyAction(MobileLandingType.SECONDARYACTION)?.let {
+        getStickyAction(SECONDARY_ACTION)?.let {
             redirectLivedata.value = it.actionValue
         }
     }

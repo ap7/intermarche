@@ -22,8 +22,14 @@ import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.card.MaterialCardView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.collapse
+import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.deepEnable
+import com.intermarche.moninter.utils.expand
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.inputMethodManager
+import com.intermarche.moninter.utils.show
 
 
 /**
@@ -147,11 +153,6 @@ private class BackgroundTarget(private val view: View) : SimpleTarget<Drawable>(
     }
 }
 
-@BindingAdapter("html_spanned_text")
-fun setHtmlSpannedText(textView: TextView, htmlSpannedText: String) {
-    textView.wording = htmlSpannedText.toHtmlSpanned()
-}
-
 @BindingAdapter("solid")
 fun setSolid(view: View, color: Int?) {
 
@@ -178,7 +179,7 @@ fun setMargin(view: View, margin: Int) {
 }
 
 @BindingAdapter("strokeWidth")
-fun setStrokeWidth(view: MaterialCardView,width:Int){
+fun setStrokeWidth(view: MaterialCardView, width: Int){
     view.strokeWidth= view.context.convertDpToPixel(width)
 }
 
@@ -260,4 +261,12 @@ fun setViewFocus(editText: EditText, isFocused: Boolean) {
     } else {
         editText.windowToken?.let { editText.context.inputMethodManager.hideSoftInputFromWindow(it, 0) }
     }
+}
+
+@BindingAdapter("widthDp", "heightDp", requireAll = false)
+fun setLayoutWidthHeight(view: View, width: Int?, height: Int?) {
+    val layoutParams = view.layoutParams
+    if (width != null) layoutParams.width = view.context.convertDpToPixel(width)
+    if (height != null) layoutParams.height = view.context.convertDpToPixel(height)
+    view.layoutParams = layoutParams
 }

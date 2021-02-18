@@ -13,6 +13,7 @@ import com.batch.android.Batch.Debug.startDebugActivity
 import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.environmentswitch.Environment
@@ -32,7 +33,7 @@ import javax.inject.Inject
 abstract class BuildTypeActivity : AppCompatActivity() {
 
     @Inject
-    lateinit var debugHighlightUtils: HighlightUtils
+    lateinit var onboardingRepository: OnboardingRepository
 
     var appFeatures: List<Feature> = emptyList()
 
@@ -76,7 +77,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         val resetHighlightButton = debugNavigationView.menu.findItem(R.id.reset_highlight)
         resetHighlightButton.apply {
             setOnMenuItemClickListener {
-                debugHighlightUtils.resetHighlight()
+                onboardingRepository.reset()
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")

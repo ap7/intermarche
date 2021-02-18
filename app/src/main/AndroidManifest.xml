@@ -489,6 +489,11 @@
 			android:theme="@style/AppTheme.SmartConso"
 			android:label="@string/recap_address_title"/>
 
+		<activity android:name=".ui.stickers.StickersActivity"
+			android:screenOrientation="portrait"
+			android:label="@string/stickers_title"
+			android:parentActivityName=".ui.account.management.AccountActivity"
+			android:theme="@style/AppTheme.NavigableActivity"/>
     </application>
 
 </manifest>

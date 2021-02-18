@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.stickers.StickersManualHeaderViewModel" />
+    </data>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@{model.text}"
+        style="@style/AppTheme.TextAppearance.Black.Bold"
+        android:paddingLeft="@dimen/value_24dp"
+        android:paddingRight="@dimen/value_24dp"
+        android:paddingBottom="@dimen/value_8dp"
+        />
+</layout>

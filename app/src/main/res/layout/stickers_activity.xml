@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+	<data>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.stickers.StickersViewModel" />
+	</data>
+<androidx.constraintlayout.widget.ConstraintLayout
+	android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+	>
+	<com.google.android.material.appbar.AppBarLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		app:layout_constraintTop_toTopOf="parent">
+		<include layout="@layout/toolbar"/>
+	</com.google.android.material.appbar.AppBarLayout>
+	<!-- No stickers at the moment placeholder -->
+	<ImageView
+		android:id="@+id/empty_img"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
+		app:layout_constraintHeight_default="percent"
+		app:layout_constraintHeight_percent="0.25"
+		app:layout_constraintDimensionRatio="1:1"
+		android:src="@drawable/img_stickers_fid"
+		app:layout_constraintVertical_chainStyle="packed"
+		app:layout_constraintVertical_bias="0.4"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintBottom_toTopOf="@+id/empty_title"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		android:layout_marginBottom="32dp"
+		visible="@{model.isNoCampaigns}"
+		/>
+
+	<TextView
+		android:id="@+id/empty_title"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		app:layout_constraintTop_toBottomOf="@+id/empty_img"
+		app:layout_constraintBottom_toTopOf="@+id/empty_desc"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		android:text="@string/stickers_nocampaign_title"
+		style="@style/AppTheme.TextAppearance.Title.H2"
+		android:layout_marginBottom="32dp"
+		android:layout_marginLeft="32dp"
+		android:layout_marginRight="32dp"
+		android:textAlignment="center"
+		visible="@{model.isNoCampaigns}"
+		/>
+
+	<TextView
+		android:id="@+id/empty_desc"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		app:layout_constraintTop_toBottomOf="@+id/empty_title"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintRight_toRightOf="parent"
+		android:text="@string/stickers_nocampaign_desc"
+		android:layout_marginLeft="32dp"
+		android:layout_marginRight="32dp"
+		android:textAlignment="center"
+		visible="@{model.isNoCampaigns}"
+		/>
+</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -28,6 +28,7 @@ import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
+import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
@@ -47,9 +48,6 @@ import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.ui.widget.HighlightFeatureView
-import com.intermarche.moninter.utils.HIGHLIGHT_FEATURE_DETAIL
-import com.intermarche.moninter.utils.HIGHLIGHT_PRODUCT_ADDITIVES
-import com.intermarche.moninter.utils.HIGHLIGHT_PRODUCT_DETAILS
 import com.intermarche.moninter.utils.getTopCoordinateOfChild
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
@@ -107,7 +105,7 @@ open class ProductDetailsFragment: BaseFragment() {
             binding.navBarSectionsProduct.show(true)
             if (highLightFeatureProductCanBeDisplayed) {
                 if (viewModel.liveDataNavigationTabs.value?.contains(ALTERNATE) == true) {
-                    highlightUtils.displayFeatureHighlightIfAvailable(highLightFeatureProduct, HIGHLIGHT_FEATURE_DETAIL)
+                    highlightUtils.displayFeatureHighlightIfAvailable(highLightFeatureProduct, Highlights.HIGHLIGHT_FEATURE_DETAIL)
                 }
             }
         } else {
@@ -123,7 +121,7 @@ open class ProductDetailsFragment: BaseFragment() {
                 indexTab = index
                 if (highLightFeatureProductCanBeDisplayed) {
                     if (navigationTabs == ALTERNATE) {
-                        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_DETAIL)
+                        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
                         highLightFeatureProduct.go()
                     }
                 }
@@ -365,9 +363,9 @@ open class ProductDetailsFragment: BaseFragment() {
 
 
     private fun highlightSequence() {
-        if (binding.root.findViewById<View>(R.id.score_container_top).visibility == View.VISIBLE && highlightUtils.canShowHighlight(HIGHLIGHT_PRODUCT_DETAILS)) {
+        if (binding.root.findViewById<View>(R.id.score_container_top).visibility == View.VISIBLE && highlightUtils.canShowHighlight(Highlights.HIGHLIGHT_PRODUCT_DETAILS)) {
             highLightInnitScore()
-        } else if (binding.root.findViewById<View>(R.id.text_additives_know_more).visibility == View.VISIBLE && highlightUtils.canShowHighlight(HIGHLIGHT_PRODUCT_ADDITIVES)) {
+        } else if (binding.root.findViewById<View>(R.id.text_additives_know_more).visibility == View.VISIBLE && highlightUtils.canShowHighlight(Highlights.HIGHLIGHT_PRODUCT_ADDITIVES)) {
             highLightAdditives()
         } else resetScreenStateAfterHighlightsDisplay()
     }
@@ -377,7 +375,7 @@ open class ProductDetailsFragment: BaseFragment() {
             scrollToViewDelayedAndTrigger(binding.detailsProductHeader) {
                 viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                     val viewHighlighted = if (it) binding.root.findViewById<View>(R.id.image_avoid_score) else binding.root.findViewById<View>(R.id.divider_score_container)
-                    highlightUtils.showHighlight(context, HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, string.score_highlight_product_title, string.score_highlight_product_desc, listener = object : Listener() {
+                    highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, string.score_highlight_product_title, string.score_highlight_product_desc, listener = object : Listener() {
                         override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
                             super.onTargetDismissed(view, userInitiated)
                             highlightSequence()
@@ -398,7 +396,7 @@ open class ProductDetailsFragment: BaseFragment() {
     private fun highLightAdditives() {
         (activity as? AppCompatActivity)?.let { context->
             scrollToViewDelayedAndTrigger(binding.root.findViewById<View>(R.id.text_additives_know_more)){
-                highlightUtils.showHighlight(context, HIGHLIGHT_PRODUCT_ADDITIVES, binding.root.findViewById<View>(R.id.text_additives_know_more), string.score_highlight_product_additives_title, string.score_highlight_product_additives_desc, listener = object : Listener() {
+                highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_ADDITIVES, binding.root.findViewById<View>(R.id.text_additives_know_more), string.score_highlight_product_additives_title, string.score_highlight_product_additives_desc, listener = object : Listener() {
                     override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
                         super.onTargetDismissed(view, userInitiated)
                         resetScreenStateAfterHighlightsDisplay()
@@ -410,7 +408,7 @@ open class ProductDetailsFragment: BaseFragment() {
 
     private fun resetScreenStateAfterHighlightsDisplay() {
         binding.scrollView.smoothScrollTo(0, 0)
-        highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(HIGHLIGHT_FEATURE_DETAIL)
+        highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
         blockTabBarDisplay = false
     }
 
@@ -476,11 +474,11 @@ open class ProductDetailsFragment: BaseFragment() {
             Handler().postDelayed({ highlightSequence() }, DELAY_TIME_SCROLL)
         })
         if (FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()) {
-            highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(HIGHLIGHT_FEATURE_DETAIL)
+            highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
             if (highLightFeatureProductCanBeDisplayed) {
                 highLightFeatureProduct.updateListener(object : HighlightFeatureListener {
                     override fun onHighlightClicked() {
-                        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_DETAIL)
+                        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
                     }
                 })
             }

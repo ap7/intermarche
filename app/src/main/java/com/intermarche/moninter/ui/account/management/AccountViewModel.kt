@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -42,7 +43,6 @@ class AccountViewModel(val userSession: UserSession,
 
     val isConnected: Boolean
         get() = userSession.isSignedIn()
-
 
     fun onResume() {
         compositeDisposable += syncAccountInteractor.doSync()
@@ -74,4 +74,3 @@ class AccountViewModel(val userSession: UserSession,
     }
 
 }
-

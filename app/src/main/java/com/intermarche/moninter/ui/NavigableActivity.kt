@@ -12,6 +12,7 @@ import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.domain.notification.NotificationRepository
+import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
@@ -53,7 +54,7 @@ abstract class NavigableActivity(private val layoutId: Int,
         initBottomBar()
         highlightBottomBar.updateListener(object : HighlightFeatureListener {
             override fun onHighlightClicked() {
-                highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_BOTTOM_BAR)
+                highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
             }
         })
     }
@@ -95,7 +96,7 @@ abstract class NavigableActivity(private val layoutId: Int,
         checkAvailableNotificaitons()
         notificationStatus()
         bottomNavigationTab.selectTabView(type)
-        highlightUtils.displayFeatureHighlightIfAvailable(highlightBottomBar, HIGHLIGHT_FEATURE_BOTTOM_BAR, true)
+        highlightUtils.displayFeatureHighlightIfAvailable(highlightBottomBar, Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR, true)
     }
 
     override fun onTabSelected(tab: Tab) {

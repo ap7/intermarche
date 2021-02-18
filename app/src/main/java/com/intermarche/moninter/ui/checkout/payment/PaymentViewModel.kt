@@ -383,7 +383,10 @@ class PaymentViewModel(
 
     private fun refreshData() {
         if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            compositeDisposable += totalCommandUseCase.totalPayable.subscribe {
+            compositeDisposable += totalCommandUseCase.totalPayable
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe {
                 paymentDetails.set(PaymentDetailsViewModel(
                         totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
                         paymentMethodUseCase.itmFees,
@@ -397,6 +400,8 @@ class PaymentViewModel(
 
         //initAddresses
         compositeDisposable += checkoutAddressesUseCase.getCheckoutAddresses()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ (billingAddress, shippingAddress, pickupAddress) ->
                                if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                                    addressesViewModel = OrderRecapAddressesViewHolder(
@@ -427,7 +432,7 @@ class PaymentViewModel(
 
         compositeDisposable += itmReductionsUseCase.getVouchersAvailableAmount()
                 .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                if (it != 0.0) {
                                    coupons = PaymentVouchersViewModel(it, resources, itmReductionsUseCase)

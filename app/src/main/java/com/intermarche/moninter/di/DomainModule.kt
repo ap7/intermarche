@@ -35,6 +35,8 @@ import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInterac
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
+import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
+import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -45,6 +47,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
+import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.*
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -310,4 +313,19 @@ class DomainModule {
     fun provideInvalidateCacheAfterOrderUseCase(onlinePreferences: OnlinePreferences,
                                                 userStoresManager: UserStoresManager,
                                                 productSearchRepository: ProductSearchRepository): InvalidateCacheAfterOrderUseCase = InvalidateCacheAfterOrderUseCase(onlinePreferences, userStoresManager, productSearchRepository)
+
+    @Provides
+    @Singleton
+    fun provideIsHighlightShownUseCase(
+            onboardingRepository: OnboardingRepository,
+            userSession: UserSession
+        ) = IsHighlightShownUseCase(onboardingRepository, userSession)
+
+    @Provides
+    @Singleton
+    fun provideStickersUseCase(
+        pdvPiloteRepo: RemotePilotPdvRepo,
+        onlinePreferences: OnlinePreferences,
+        mobileLandingRepository: MobileLandingRepository
+    ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository)
 }

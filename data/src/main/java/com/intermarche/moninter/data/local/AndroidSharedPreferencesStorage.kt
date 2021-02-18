@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 
-
 class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
 
     private val sharedPref: SharedPreferences = context.getSharedPreferences("intermarche_preferences", Context.MODE_PRIVATE)

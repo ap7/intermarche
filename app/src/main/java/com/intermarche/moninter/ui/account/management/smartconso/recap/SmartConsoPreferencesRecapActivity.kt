@@ -16,6 +16,7 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.SmartconsoPreferencesScoreRecapActivityBinding
+import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
@@ -98,8 +99,8 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
 
         //We hide the previous highlights
         highlightBottomBar.go()
-        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_BOTTOM_BAR)
-        highlightUtils.asSeenHighlight(HIGHLIGHT_FEATURE_ACCOUNT)
+        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
+        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_ACCOUNT)
     }
 
     fun onStartAnimationEnded() {

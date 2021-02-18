@@ -170,6 +170,11 @@ fun setPrice(view: TextView, price: Double?, specialMention: Boolean?) {
     view.wording = priceText
 }
 
+@BindingAdapter("html_spanned_text")
+fun setHtmlSpannedText(textView: TextView, htmlSpannedText: String) {
+    textView.wording = htmlSpannedText.toHtmlSpanned()
+}
+
 @BindingAdapter("textHtml")
 fun setTextHtml(textView: TextView, textHtml: String) {
     val spannable = textHtml.toHtmlSpanned() as Spannable

@@ -320,6 +320,11 @@
       "id": "tech_ML_alcool",
       "name": "ML Alcool",
       "isEnabled": true
+    },
+    {
+      "id": "tech_full_investi",
+      "name": "Full Investi",
+      "isEnabled": false
     }
   ]
 }

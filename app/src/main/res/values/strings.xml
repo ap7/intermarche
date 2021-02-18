@@ -60,6 +60,8 @@
     <string name="account_item_orders_title">Mes commandes</string>
     <string name="account_item_preferences_subtitle">Contact et notifications</string>
     <string name="account_item_preferences_title">Mes préférences</string>
+	<string name="account_item_stickers_subtitle">Gérer mes vignettes</string>
+	<string name="account_item_stickers_title">Mes vignettes</string>
     <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
     <string name="account_item_score_title">ConsoMieux</string>
     <string name="account_item_beta_test_title">Bêta test</string>
@@ -2011,5 +2013,17 @@
     <string name="scan_title_empty_state_quick_view">Produit non reconnu</string>
     <string name="scan_message_empty_state_quick_view">Mince, nous ne reconnaissons pas ce produit.</string>
     <string name="bar_code_format_empty_state">N° %s</string>
+
+	<!-- Vignettes (stickers) -->
+	<string name="stickers_title">Mes vignettes</string>
+	<string name="stickers_menu_entry_manual">En savoir plus</string>
+	<string name="stickers_menu_entry_onboarding">Comment ça marche</string>
+	<string name="stickers_nocampaign_title">Il n’y a pas d’opération vignette en ce moment.</string>
+
+	<string name="stickers_nocampaign_desc">Encore un peu de patience, nos opérations vignettes reviendront très bientôt avec des offres exceptionnelles !</string>
+
+    <string name="stickers_manual_title">Opération pilote</string>
+    <string name="stickers_manual_title2">En savoir plus</string>
+	<string name="stickers_manual_ok">J’ai compris</string>
 </resources>
 

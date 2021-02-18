@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
@@ -134,7 +135,7 @@ class FilledCartViewV2(private val view: RecyclerView,
 
                 // Substitution
                 data.uiShoppingCart.uiSubstitution?.let {
-                    if (it.containsAvailableItems) {
+                    if (it.containsAvailableItems && data.sellerId==ITM_SELLER_ID ) {
                         result.add(it)
                     }
                 }

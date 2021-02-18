@@ -226,7 +226,7 @@ fun Context.computeUnavailableHeaderLabel(count: Int) = getString(R.string.shopp
 fun generateGlobalBenefitsList(uiCartBenefits: UiCartBenefits, context: Context, onlyWallet: Boolean = false): List<BenefitItemView> {
     val benefitsList: MutableList<BenefitItemView> = mutableListOf()
 
-    if (!onlyWallet) {
+    if (!onlyWallet && uiCartBenefits.totalLoyaltyCardBenefit != null) {
         benefitsList.add(BenefitItemView(CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
                                          context.getString(string.shopping_cart_benefit_loyalty_text),
                                          drawable.ic_cart_loyalty,

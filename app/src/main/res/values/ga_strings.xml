@@ -35,6 +35,8 @@
     <string name="event_label_disable">desactiver</string>
     <string name="event_label_cancel">annuler</string>
     <string name="event_label_reset">reset</string>
+    <string name="event_label_innit">score innit</string>
+    <string name="event_label_sav">acceder au sav</string>
     <string name="interaction_cart_validate">interaction_cart_validate</string>
     <string name="interaction_home_show_shop_details">interaction_home_show_shop_details</string>
     <string name="interaction_cart_continue_without_replace">interaction_cart_continue_without_replace</string>
@@ -74,6 +76,13 @@
     <string name="interaction_my_score_questionnaire">interaction_my_score_questionnaire</string>
     <string name="interaction_my_score_optin">interaction_my_score_optin</string>
     <string name="interaction_my_score_optout">interaction_my_score_optout</string>
+	<string name="interaction_modification_preferences">interaction_modification_preferences</string>
+	<string name="interaction_ajouter_preferences">interaction_ajouter_preferences</string>
+	<string name="interaction_sav">interaction_sav</string>
+	<string name="interaction_optin_personnalisation_innit">interaction_my_score_switch</string>
+	<string name="interaction_completion_questionnaire">interaction_my_score_complete</string>
+	<string name="interaction_affichage_popin">interaction_affichage_popin</string>
+	<string name="interaction_personnaliser_score_innit">interaction_score_innit_perso_score</string>
     <string name="interaction_my_score_reset">interaction_my_score_reset</string>
     <string name="interaction_my_score_complete">interaction_my_score_complete</string>
     <string name="screen_sscard_has_card_choice">screen_sscard_hasCard_choice</string>
@@ -89,7 +98,9 @@
     <string name="interaction_consentement_email_partenaires">interaction_consentement_email_partenaires</string>
     <string name="interaction_consentement_sms_partenaires">interaction_consentement_sms_partenaires</string>
     <string name="screen_optout_ses">mon_score_innit_optout</string>
+    <string name="screen_reset_ses">mon_score_innit_reset</string>
     <string name="interaction_drive_move_for_planet_yes">interaction_drive_move_for_planet_yes</string>
     <string name="interaction_drive_move_for_planet_no">interaction_drive_move_for_planet_no</string>
+    <string name="interaction_more_info_innit">interaction_more_info_innit</string>
 
 </resources>

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.details
 
 import android.content.Intent
 import android.graphics.Rect
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.transition.TransitionManager
@@ -21,6 +22,7 @@ import com.getkeepsafe.taptargetview.TapTargetView
 import com.getkeepsafe.taptargetview.TapTargetView.Listener
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.R.string
@@ -318,17 +320,17 @@ open class ProductDetailsFragment: BaseFragment() {
 
         viewModel.scoreInnitExplanationClickedObservable.observe(viewLifecycleOwner, Observer {
             activity?.let {context->
+                tagManager.tagEvent(context, appellant = getString(R.string.interaction_affichage_popin), eventLabel = getString(R.string.event_label_innit))
                 ScoreInnitExplanationDialogFragment.newInstance(customScore = it).apply {
                     this.show(context.supportFragmentManager, "InnitExplanationDialogFragment")
                 }
             }
-
         })
         viewModel.goToSmartConsoPreferencesObservable.observe(viewLifecycleOwner, Observer { eventLabel ->
             (activity as? BaseActivity)?.let {
-                tagManager.tagEvent(it, appellant = getString(R.string.interaction_score_innit_perso_score), eventLabel = getString(eventLabel), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
+                tagManager.tagEvent(it, appellant = getString(R.string.interaction_more_info_innit), eventLabel = getString(eventLabel), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
                 if (viewModel.isUserSignedIn()) {
-                    goTo(SmartConsoPrefencesRecapActivity.createIntent(it))
+                    it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/landing/smartconso"))
                 } else {
                     it.requestAuthentication(SmartConsoPrefencesRecapActivity.createIntent(it))
                 }

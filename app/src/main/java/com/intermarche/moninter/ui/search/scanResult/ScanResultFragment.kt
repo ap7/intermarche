@@ -82,6 +82,9 @@ class ScanResultFragment : BottomSheetDialogFragment() {
             dismiss()
         }
         setHasOptionsMenu(true)
+        context?.let {
+            tagManager.tagScreenView(it, this.javaClass.simpleName)
+        }
     }
 
     var initialProductCellHeight: Int? = null

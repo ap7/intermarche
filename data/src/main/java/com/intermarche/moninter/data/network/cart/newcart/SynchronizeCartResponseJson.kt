@@ -34,7 +34,7 @@ class SynchronizeCartResponseJson {
                 @SerializedName("animations") val animations: List<AnimationJson>? = null,
                 @SerializedName("valuations") val valorization: ValorizationJson? = null,
                 @SerializedName("items") val products: List<ItemJson>,
-                @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean,
+                @SerializedName("acceptSubstitution") val acceptsSubstitution: Boolean,
                 @SerializedName("catalog") val cartType: CartType,
                 @SerializedName("amount") val amount: Double,
                 @SerializedName("itemsNumber") val numberItems: Int,
@@ -49,7 +49,7 @@ class SynchronizeCartResponseJson {
         )
 
         data class ItemJson(
-                @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean,
+                @SerializedName("acceptSubstitution") val acceptsSubstitution: Boolean,
                 @SerializedName("comment") val comment: String?,
                 @SerializedName("amount") val amount: Double?,
                 @SerializedName("item") val product: ProductJson,
@@ -80,8 +80,8 @@ class SynchronizeCartResponseJson {
                                        @SerializedName("label") val text: String?)
 
         data class ValorizationJson(
-                @SerializedName("discountAmount") val totalDiscount: Double,
-                @SerializedName("loyaltyAmount") val totalLoyaltyCardBenefit: Double,
+                @SerializedName("discountAmount") val totalDiscount: Double?,
+                @SerializedName("loyaltyAmount") val totalLoyaltyCardBenefit: Double?,
                 @SerializedName("discountStatus") val discountStatus: String?,
                 @SerializedName("loyaltyStatus") val loyaltyStatus: String?,
                 @SerializedName("collectors") val collectors: List<CollectorJson>?)

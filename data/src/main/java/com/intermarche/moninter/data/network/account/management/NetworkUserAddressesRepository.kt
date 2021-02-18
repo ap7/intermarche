@@ -1,11 +1,11 @@
 package com.intermarche.moninter.data.network.account.management
 
-import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.store.GetCitiesShippedByStoreRequestJson
 import com.intermarche.moninter.data.network.store.ShippedCityJson
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.CandidateUserAddress
@@ -25,6 +25,7 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
                                      private val countries: List<Country>,
                                      private val onlinePreferences: OnlinePreferences) : UserAddressesRepository {
 
+    private var storeShippableAddresses : Pair<String, List<ShippedCityJson>>? = null
 
     override fun getUserAddresses(): Single<UserAddresses> = onlinePreferences.getAuthProfile()
             ?.let {
@@ -84,13 +85,19 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
                         Single.just(emptyList())
                     } else {
                         val cities = shippingAddresses.map { ShippedCityJson(it.addressInfo.zipCode, it.addressInfo.cityName) }
-                        storeApi
-                                .getCitiesShippedByStore(storeId, GetCitiesShippedByStoreRequestJson(cities))
-                                .map {
-                                    shippingAddresses.toShippableAddresses(it)
-                                }
+                        getShippableAddresses(storeId, cities).map {
+                            storeShippableAddresses = storeId to it
+                            shippingAddresses.toShippableAddresses(it)
+                        }
                     }
                 }
+    }
+
+    private fun getShippableAddresses(storeId: String, cities: List<ShippedCityJson>): Single<List<ShippedCityJson>> {
+        return storeShippableAddresses?.let {
+            Single.just(it.second)
+        } ?: storeApi
+                .getCitiesShippedByStore(storeId, GetCitiesShippedByStoreRequestJson(cities))
     }
 
     override fun getBillingAddress(): BillingAddress? = onlinePreferences.getAccount()?.address

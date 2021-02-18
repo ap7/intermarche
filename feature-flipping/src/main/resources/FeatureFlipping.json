@@ -310,15 +310,16 @@
       "name": "récap-colis visible",
       "isEnabled": false
     },
+	{
+      "id": "scan_extended_v_2",
+      "name": "scan étendu v2",
+      "isEnabled": false
+
+    },
     {
       "id": "tech_ML_alcool",
       "name": "ML Alcool",
       "isEnabled": true
-    },
-    {
-      "id": "tech_scan_extended_v_2",
-      "name": "scan étendu v2",
-      "isEnabled": false
     }
   ]
 }

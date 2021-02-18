@@ -149,7 +149,6 @@ class RecapAddressViewModel(
         return recapUseCase.isAddressRestrictedToCurrentStore
     }
 
-
     override fun saveRecap() {
         recapUseCase.deliveryInstructions = deliveryInstructions.get()
         recapUseCase.isDeliveryInstructionsOn = isDeliveryInstructionsOn.get()

@@ -10,6 +10,7 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
@@ -1001,25 +1002,32 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendAddToCartECom(product: Product, context: Context, newQuantity: Int, oldQuantity: Int, form: ADD_TO_CART_FROM = CLASSIC, isInDetails: Boolean = false, productNutrition: ProductNutrition? = null) {
+    fun sendAddToCartECom(product: Product, context: Context, newQuantity: Int, oldQuantity: Int, form: ADD_TO_CART_FROM = CLASSIC, isInDetails: Boolean = false, productNutrition: ProductNutrition? = null, searchProductData: SearchProductData? = null) {
         if (newQuantity > oldQuantity) {
             val bundleArray = ArrayList<Bundle>()
-            bundleArray.add(product.toBundle(newQuantity - oldQuantity, context = context, isInDetails = isInDetails, productNutrition = productNutrition))
+            bundleArray.add(product.toBundle(newQuantity - oldQuantity, context = context, isInDetails = isInDetails, productNutrition = productNutrition, index = searchProductData?.position, keyword = searchProductData?.searchKeyword))
             updatePageProperties(context)
             tagEComEvent(context, extraBundle = bundleArray, appellant = when (form) {
                 CLASSIC -> "ecom_add_to_cart"
                 HISTORIC -> "ecom_add_to_cart_from_order"
                 POP_DISCOUNT -> "ecom_add_to_cart_from_promo_popin"
                 SHOPPING_LIST -> "ecom_add_to_cart_from_shopping_list"
-
+                AUTO_COMPLETE -> "ecom_add_to_cart_completion"
             }, singleElement = true)
             if (oldQuantity == 0) {
                 sendUsabillaScoreInnitEvent(product, context)
             }
         } else {
-            sendRemoveFromCartECom(product, context, quantityToRemove = oldQuantity - newQuantity)
+            sendRemoveFromCartECom(product, context, quantityToRemove = oldQuantity - newQuantity,
+                                   appellant = if (form == AUTO_COMPLETE) {
+                                       "ecom_add_to_cart_completion"
+                                   } else {
+                                       "ecom_remove_from_cart"
+                                   })
         }
     }
+
+    data class SearchProductData(val searchKeyword: String?, val position: Int?)
 
     private fun sendUsabillaScoreInnitEvent(product: Product, context: Context) {
         product.getScoreInnit()?.let {
@@ -1272,7 +1280,7 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     enum class ADD_TO_CART_FROM {
-        CLASSIC, HISTORIC, POP_DISCOUNT, SHOPPING_LIST
+        CLASSIC, HISTORIC, POP_DISCOUNT, SHOPPING_LIST, AUTO_COMPLETE
     }
 }
 

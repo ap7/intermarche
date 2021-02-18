@@ -15,6 +15,8 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
+import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.databinding.SearchActivityBinding
@@ -266,7 +268,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
                 addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                     viewModel.updateItemQuantity(model.product, quantity)
-                }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
+                }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)),
+                searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
             }
 
             override fun onShoppingCartQuantityClick(model: CellProductModel) {
@@ -279,6 +282,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
 
             override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
+                tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_product_item), product.idProduit)
                 val activityOptions = toolbar?.let { ProductDetailsActivity.makeTransitionAnimations(this@SearchActivity, productCellLayout, it) }
                 this@SearchActivity.window.applyDefaultTransitions()
                 startActivity(ProductDetailsActivity.createIntent(this@SearchActivity, product, FROM_FAVOURITE), activityOptions?.toBundle())
@@ -525,6 +529,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
              else -> null
         }?.let {
+            tagManager.tagEvent(this, getString(R.string.interaction_search_product_shelf_item), path.last().name)
             goTo(it)
 
             finish()
@@ -559,7 +564,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = product.marketPlace?.offerId)
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
-        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
+        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity, AUTO_COMPLETE, searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(product)))
 
     }
 
@@ -596,7 +601,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         updateMarketPlacePriceLocal(model.product)
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
-        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
+        }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)),
+        searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
         tagManager.sendAddToCartFromSearch(model.product)
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
 

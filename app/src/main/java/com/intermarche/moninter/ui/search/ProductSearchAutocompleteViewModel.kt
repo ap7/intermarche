@@ -48,8 +48,8 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
+import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.DividerViewHolder
@@ -86,6 +86,8 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     val suggestionConfig: MutableList<SuggestionConfig> = mutableListOf()
     var productCellListener: ProductRegularListener? = null
     var productItems: Collection<Item> = mutableListOf()
+
+    var productSuggestionList : List<Product>? = null
 
     var terms: String = ""
         set(value) {
@@ -261,6 +263,10 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
      * *********************************************/
     private val currentTermsBehavior = BehaviorSubject.createDefault<String>("")
 
+    fun getCurrentKeyword(): String? {
+        return currentTermsBehavior?.value
+    }
+
     private fun completeOnTermsChange() {
         compositeDisposable += currentTermsBehavior
                 .debounce(500, MILLISECONDS)
@@ -332,6 +338,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
         }
 
         return productSearchRepository.autocompleteV3(store.id, searchTerms).map {
+            productSuggestionList = it.products
             getViewModels(it, searchTerms, categories, suggestionConfig)
         }
 
@@ -414,6 +421,11 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
 
     private fun onChoosePath(path: List<ProductCategory>) {
         listener?.onPathChosen(path)
+    }
+
+    fun getProductPosition(product: Product): Int? {
+        val index = productSuggestionList?.indexOf(product)
+        return if (index == -1) null else index
     }
 }
 

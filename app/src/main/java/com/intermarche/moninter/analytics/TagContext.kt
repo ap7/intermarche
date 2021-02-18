@@ -27,6 +27,8 @@ import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_RECOMMEND
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SCORE_INNIT_TYPE_DIMENSION
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SEARCH_KEYWORD
+import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SEARCH_POSITION
 import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_SOCRE_INNIT_VALUE_DIMENSION
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
@@ -533,6 +535,8 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val PRODUCT_RECOMMENDATION_PROVIDER = "dimension119"
         const val PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION = "dimension120"
         const val PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION = "dimension121"
+        const val PRODUCT_SEARCH_KEYWORD = "dimension122"
+        const val PRODUCT_SEARCH_POSITION = "dimension123"
 
 
     }
@@ -543,7 +547,7 @@ interface UpdateUserPropertiesListener {
     fun onUpdateUserProperties()
 }
 
-fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null, acceptSubstitution: Boolean? = null, productNutrition: ProductNutrition?, isInDetails: Boolean): Bundle {
+fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null, acceptSubstitution: Boolean? = null, productNutrition: ProductNutrition?, isInDetails: Boolean, keyword: String? = null): Bundle {
     val bundle = Bundle()
     bundle.putString(FirebaseAnalytics.Param.ITEM_ID, idProduit)
     //bundle.putString(FirebaseAnalytics.Param.ITEM_NAME, label.toSlugify())
@@ -587,6 +591,13 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
         bundle.putInt(PRODUCT_IS_RECOMMENDED, if (this.isRecommended) 1 else 0)
         this.provider?.let {
             bundle.putString(PRODUCT_RECOMMENDATION_PROVIDER, it.toSlugify())
+        }
+    }
+
+    if (keyword != null) {
+        bundle.putString(PRODUCT_SEARCH_KEYWORD, keyword)
+        if (index != null) {
+            bundle.putInt(PRODUCT_SEARCH_POSITION, index)
         }
     }
 

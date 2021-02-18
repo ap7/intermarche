@@ -102,5 +102,7 @@
     <string name="interaction_drive_move_for_planet_yes">interaction_drive_move_for_planet_yes</string>
     <string name="interaction_drive_move_for_planet_no">interaction_drive_move_for_planet_no</string>
     <string name="interaction_more_info_innit">interaction_more_info_innit</string>
+    <string name="interaction_search_product_product_item">interaction_search_product_product_item</string>
+    <string name="interaction_search_product_shelf_item">interaction_search_product_shelf_item</string>
 
 </resources>

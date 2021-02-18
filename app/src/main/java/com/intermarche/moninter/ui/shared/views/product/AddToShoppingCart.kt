@@ -5,7 +5,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
+import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.Product
@@ -33,7 +36,8 @@ fun Context.addToShoppingCart(product: Product,
                               tagManager: TagManager,
                               isLimitationExceeded: Boolean = false,
                               isInDetails: Boolean = false,
-                              productNutrition: ProductNutrition? = null): AlertDialog? {
+                              productNutrition: ProductNutrition? = null,
+                              searchProductData: SearchProductData ?= null): AlertDialog? {
     return if (isLimitationExceeded) {
         showAddProductLimitationDialog(this)
     } else {
@@ -42,7 +46,7 @@ fun Context.addToShoppingCart(product: Product,
                 showBundleDiscountDialog(this, action, tagManager = tagManager, product = product,isInDetails = isInDetails,productNutrition = productNutrition)
             } else {
                 action(1)
-                tagManager.sendAddToCartECom(product, this@addToShoppingCart, 1, 0,isInDetails=isInDetails,productNutrition = productNutrition)
+                tagManager.sendAddToCartECom(product, this@addToShoppingCart, 1, 0, form = searchProductData?.let { AUTO_COMPLETE } ?: CLASSIC, isInDetails=isInDetails, productNutrition = productNutrition, searchProductData = searchProductData)
                 null
             }
         }

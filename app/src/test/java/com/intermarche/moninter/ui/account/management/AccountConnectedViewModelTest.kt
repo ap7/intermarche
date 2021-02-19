@@ -90,7 +90,7 @@ class AccountConnectedViewModelTest {
         viewModel.onClickStickers(view)
 
         // Then
-        assertEquals(NextActivityType.STICKERS, viewModel.nextActivity.value)
+        assertEquals(NextActivityType.STICKERS, viewModel.nextActivity.getEventValue())
     }
 
 
@@ -104,6 +104,6 @@ class AccountConnectedViewModelTest {
         viewModel.onClickStickers(view)
 
         // Then
-        verify(tagManager).tagEvent(eq(RuntimeEnvironment.application), eq("interaction_stickers_enter_rubric"), eq("acceder"))
+        verify(tagManager).tagEvent(eq(RuntimeEnvironment.application), eq("interaction_stickers_enter_rubric"), eq("acceder"), any())
     }
 }

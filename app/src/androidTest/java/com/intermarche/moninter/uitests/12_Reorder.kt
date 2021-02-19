@@ -2,7 +2,7 @@ package com.intermarche.moninter.uitests
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.uitests.utils.BaseTest

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.ordersListMarketPlace
+package com.intermarche.moninter.ui.account.ordersList
 
 
 import androidx.fragment.app.Fragment
@@ -14,7 +14,7 @@ class SectionsPagerAdapter(private val listTitles: Array<String>, fm: FragmentMa
     : BaseFragmentPagerAdapter(fm) {
 
     override fun getItem(position: Int): Fragment {
-        return if (position == 0) InterMarcheOrderListFragment() else PlaceholderMarketPlaceOrdersListFragment.newInstance()
+        return if (position == 0) InterMarcheOrderListFragment() else MarketPlaceOrdersListFragment.newInstance()
     }
 
     override fun getPageTitle(position: Int): CharSequence? {

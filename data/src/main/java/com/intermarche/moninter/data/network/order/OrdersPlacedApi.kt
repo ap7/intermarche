@@ -2,8 +2,10 @@ package com.intermarche.moninter.data.network.order
 
 import io.reactivex.Completable
 import io.reactivex.Single
+import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -22,5 +24,10 @@ interface OrdersPlacedApi {
     @DELETE("/commandes/v2/consommateurs/{idConsommateur}/commandes/{numeroCommande}")
     fun cancelOrder(@Path("idConsommateur") accountId: String,
                     @Path("numeroCommande") orderNumber: String): Completable
+
+
+    @POST("commandes/v1/customers/{customerId}/orders/fetch")
+    fun fetchPlacedOrderPage(@Path("customerId")accountId: String,
+                             @Body request :OrderPlacedPageRequest):Single<OrderPlacedPageResponseJson>
 
 }

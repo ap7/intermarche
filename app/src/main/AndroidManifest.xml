@@ -35,7 +35,7 @@
             android:theme="@style/AppTheme.ColorAccent">
         </activity>
         <activity
-            android:name=".ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity"
+            android:name=".ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity"
             android:label="@string/account_orders"
             android:parentActivityName=".ui.account.management.AccountActivity">
         </activity>

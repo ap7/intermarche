@@ -7,6 +7,7 @@ import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
 import androidx.annotation.DrawableRes
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.ETG
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.EXP
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.PDOM
@@ -350,13 +351,13 @@ fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
     return exceptionalDayOfWeekList
 }
 
-fun ShippingType.toImageResource(): Int{
-    return when(type){
+fun ShippingTypeEnum.toImageResource(): Int{
+    return when(this){
         RETPDV -> R.drawable.ic_drive
         EXP -> R.drawable.ic_shipping
         PDOM -> R.drawable.ic_shipping
         ETG -> R.drawable.ic_shipping
         STD -> R.drawable.ic_shipping
-        else -> -1
+        else -> 0
     }
 }

@@ -1,11 +1,11 @@
 package com.intermarche.moninter.app.data
 
+import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.StartAppWorker
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber

@@ -1,0 +1,18 @@
+package com.intermarche.moninter.domain.order
+
+import android.graphics.Color
+
+enum class ORDER_STATUS(val isPending:Boolean?,val color: Int){
+    PENDING(isPending = true, color = Color.parseColor("#1D1D1D")),
+    VALIDATED(isPending = true, color = Color.parseColor("#F48A3A")),
+    PREPARATION_IN_PROGRESS(isPending = true,color= Color.parseColor("#F48A3A")),
+    PREPARED(isPending = true,color = Color.parseColor("#F48A3A") ),
+    DELIVERY_IN_PROGRESS(isPending=true,color = Color.parseColor("#F48A3A")),
+    DELIVERED(isPending = false,color = Color.parseColor("#26845F")),
+    REFUSED(isPending = false,color = Color.parseColor("#E2001A")),
+    CANCELED(false,color= Color.parseColor("#999999")),
+    CLOSED(isPending = false,color= Color.parseColor("#26845F")),
+    REFUNDED(isPending = false,color= Color.parseColor("#26845F")),
+    INCIDENT_OPEN(isPending = true,color= Color.parseColor("#F48A3A")),
+    UNKNOWN(isPending = null,color = Color.parseColor("#1D1D1D"))
+}

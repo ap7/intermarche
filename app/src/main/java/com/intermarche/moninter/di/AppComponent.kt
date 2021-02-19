@@ -24,9 +24,9 @@ import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.S
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
-import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
-import com.intermarche.moninter.ui.account.ordersListMarketPlace.InterMarcheOrderListFragment
-import com.intermarche.moninter.ui.account.ordersListMarketPlace.PlaceholderMarketPlaceOrdersListFragment
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersList.InterMarcheOrderListFragment
+import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment
 import com.intermarche.moninter.ui.account.sav.*
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.v2.TwoShoppingCartActivity
@@ -34,7 +34,6 @@ import com.intermarche.moninter.ui.cart.view.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivityV2
-import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
@@ -188,7 +187,7 @@ interface AppComponent {
     fun inject(activity: SimpleBarCodeScannerActivity)
 
     fun inject(fragment: FilterStoreLocatorFragment)
-    fun inject(fragment: PlaceholderMarketPlaceOrdersListFragment)
+    fun inject(fragment: MarketPlaceOrdersListFragment)
     fun inject(fragment: InterMarcheOrderListFragment)
     fun inject(activity: AccountOrdersListWithMarketPlaceActivity)
     fun inject(activity: TwoShoppingCartActivity)

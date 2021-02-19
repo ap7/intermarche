@@ -1,11 +1,16 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.content.Context
+import android.graphics.Color
 import android.graphics.Rect
+import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import androidx.annotation.ColorRes
 import androidx.annotation.LayoutRes
+import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.InverseBindingAdapter
@@ -63,7 +68,7 @@ fun autobind(recycler: RecyclerView,
     if (!sameLayoutManger(new = layoutManager,old = recycler.layoutManager)||forceLayoutManager==true){
         recycler.layoutManager = layoutManager?:LinearLayoutManager(recycler.context, VERTICAL, false)
     }
-     (recycler.adapter as? AutobindedViewModelAdapter)?.apply {
+    (recycler.adapter as? AutobindedViewModelAdapter)?.apply {
         this.replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate)
     }
 
@@ -130,7 +135,19 @@ fun setItemDecoration(recycler: RecyclerView, oldItemsDecoration: Collection<Ite
     oldItemsDecoration?.forEach { recycler.removeItemDecoration(it) }
     itemsDecoration?.forEach { recycler.addItemDecoration(it) }
 }
+enum class ITEM_DIVIDER_ORIENTATION(val orientaion: Int){
+    HORIZONTAL(LinearLayout.HORIZONTAL),VERTICAL(LinearLayout.VERTICAL)
+}
+@BindingAdapter("itemDividerColor","itemDividerOrientation",requireAll = false)
+fun setDividerItemSeparator(recycler: RecyclerView, color:Int?, orientation: ITEM_DIVIDER_ORIENTATION){
+    val itemsDecoration =DividerItemDecoration(recycler.context,orientation.orientaion).apply {
+        color?.let {
+            setDrawable(ColorDrawable(color))
 
+        }
+     }
+    recycler.addItemDecoration(itemsDecoration)
+}
 
 @BindingAdapter("scrollToPosition")
 fun scrollToPosition(recycler: RecyclerView, position: Int?) {
@@ -270,7 +287,9 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
             }
             val diff = DiffUtil.calculateDiff(DiffUtilAutoBindedItemsCallback(initiaList, viewModels))
             diff.dispatchUpdatesTo(this)
-        } ?: notifyDataSetChanged()
+        }?:kotlin.run {
+            notifyDataSetChanged()
+        }
     }
 
     override fun getItemId(position: Int): Long {

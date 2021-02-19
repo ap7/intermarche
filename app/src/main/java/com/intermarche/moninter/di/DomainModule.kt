@@ -35,6 +35,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInterac
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
+import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -328,4 +329,11 @@ class DomainModule {
         onlinePreferences: OnlinePreferences,
         mobileLandingRepository: MobileLandingRepository
     ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository)
+
+    @Provides
+    @Singleton
+    fun provideOrderPlacedPageUseCase(userProfile: UserProfile,pagedOrderPlacedRepository: PagedOrderPlacedRepository):OrderPlacedPageUseCase{
+        return  OrderPlacedPageUseCase(pagedOrderPlacedRepository,userProfile)
+    }
 }
+

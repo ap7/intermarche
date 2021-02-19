@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.ordersListMarketPlace
+package com.intermarche.moninter.ui.account.ordersList
 
 import android.app.Activity
 import android.content.Context

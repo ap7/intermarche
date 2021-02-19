@@ -9,6 +9,7 @@ import androidx.databinding.ObservableInt
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.score.*
 import com.intermarche.moninter.domain.smartconso.*
@@ -18,7 +19,6 @@ import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaS
 import com.intermarche.moninter.ui.account.management.smartconso.questions.QuestionnaireEndCardButtonAction
 import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesEndQuestionsViewHolder
 import com.intermarche.moninter.ui.account.management.smartconso.questions.SmartConsoPreferencesQuestionEntryViewModel
-import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers

@@ -2,14 +2,10 @@ package com.intermarche.moninter.uitests
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
-import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
-import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
-import com.intermarche.moninter.ui.account.ordersListMarketPlace.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.uitests.utils.BaseTest
 import com.intermarche.moninter.uitests.utils.waitForViewHidden
 import com.intermarche.moninter.uitests.utils.waitUntilActivityVisible

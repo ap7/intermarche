@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.account.ordersList.OrderPlacedItemViewHolder" />
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
+        android:padding="@dimen/value_16dp"
+        android:layout_height="wrap_content">
+
+        <TextView android:fontFamily="@font/intermarche_bold"
+            android:id="@+id/commande_id"
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:textColor="@color/black"
+            android:textSize="15sp"
+            android:text="@{@string/order_recap_number(model.transactionId)}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" tools:text="N°123456789" />
+
+        <TextView android:fontFamily="@font/opensans_bold"
+            android:id="@+id/textView14"
+            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:textAlignment="textEnd"
+            android:textColor="@{model.statusColor}"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="@{model.status}"
+            app:layout_constraintStart_toEndOf="@+id/commande_id"
+            app:layout_constraintTop_toTopOf="@+id/commande_id" tools:text="En cours de préparation" />
+
+        <TextView android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:drawableStart="@drawable/ic_content_panier"
+            android:drawablePadding="8dp"
+            tools:text="17 produits"
+            isPlural="@{true}"
+            textArgs="@{model.itemsCount}"
+            textRes="@{model.productCountTextRes}"
+            android:id="@+id/total_products"
+            android:layout_marginTop="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/commande_id" />
+
+        <TextView
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:id="@+id/seller_section_title"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:text="@string/seller_order_title"
+            android:fontFamily="@font/opensans_bold"
+            android:textSize="@dimen/value_13sp"
+            app:layout_constraintStart_toStartOf="@+id/delivery_mode"
+            app:layout_constraintTop_toBottomOf="@+id/amount" />
+
+        <TextView android:id="@+id/cart_seller"
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:text="@{model.seller}"
+            android:textSize="@dimen/value_13sp"
+            android:fontFamily="@font/opensans"
+            app:layout_constraintStart_toStartOf="@+id/seller_section_title"
+            app:layout_constraintTop_toBottomOf="@+id/seller_section_title"
+            tools:text="The market store" />
+
+        <TextView android:fontFamily="@font/intermarche_bold"
+            android:id="@+id/amount"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:layout_width="@dimen/value_0dp"
+            android:text="@{model.amount}"
+            android:textAlignment="textEnd"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/total_products"
+            app:layout_constraintTop_toTopOf="@+id/total_products"
+            tools:text="100,47 €" />
+
+
+        <ImageView drawableRes="@{model.deliveryIcon}"
+            android:id="@+id/delivery_mode_icon"
+            android:layout_height="@dimen/value_16dp"
+            android:layout_width="@dimen/value_16dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            visible="@{model.shippingVisible}"
+            app:layout_constraintStart_toStartOf="@+id/total_products"
+            app:layout_constraintTop_toBottomOf="@+id/cart_seller"
+            tools:src="@drawable/ic_drive" />
+
+
+        <TextView android:fontFamily="@font/intermarche_bold"
+            android:id="@+id/delivery_mode"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            visible="@{model.shippingVisible}"
+            android:layout_width="wrap_content"
+            android:textColor="@color/black"
+            android:textSize="13sp"
+            android:text="@{model.orderShippingMode}"
+            app:layout_constraintStart_toEndOf="@+id/delivery_mode_icon"
+            app:layout_constraintTop_toTopOf="@+id/delivery_mode_icon"
+            tools:text="Retrait en magasin" />
+
+        <TextView android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:id="@+id/shipping_lead_time"
+            visible="@{model.shippingVisible}"
+            tools:text="À partir du lundi 08 octobre"
+            textHtml="@{@string/lead_time_to_delivery_packages(model.orderLeadTimeDate)}"
+            app:layout_constraintStart_toStartOf="@+id/delivery_mode"
+            app:layout_constraintTop_toBottomOf="@+id/delivery_mode" />
+        <TextView android:fontFamily="@font/intermarche_bold"
+            android:id="@+id/shipping_price"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:layout_width="@dimen/value_0dp"
+            android:text="@{model.isShippingFree ? @string/free_fee :model.shippingPrice}"
+            android:textColor="@{model.isShippingFree ? @color/package_price_free :@color/black}"
+            android:textAlignment="textEnd"
+            android:textSize="13sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/shipping_lead_time"
+            app:layout_constraintTop_toTopOf="@+id/shipping_lead_time"
+            tools:text="100,47 €" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

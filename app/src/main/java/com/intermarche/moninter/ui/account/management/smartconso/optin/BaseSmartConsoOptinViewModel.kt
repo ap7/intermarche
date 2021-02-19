@@ -6,6 +6,7 @@ import androidx.databinding.ObservableField
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.BuildConfig
+import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
@@ -14,7 +15,6 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.CGU
 import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoRedirection.URL
-import com.intermarche.moninter.ui.account.management.smartconso.recap.NoAccountFound
 import com.intermarche.moninter.ui.utils.databinding.TextViewLinkHandler
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers

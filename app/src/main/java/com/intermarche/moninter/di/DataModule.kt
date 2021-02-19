@@ -79,6 +79,7 @@ import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
+import com.intermarche.moninter.data.network.order.PagedOrderPlacedRepositoryImp
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
@@ -134,6 +135,7 @@ import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
 import com.intermarche.moninter.domain.payment.PaymentRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
@@ -394,6 +396,11 @@ class DataModule {
     @Singleton
     fun provideOrdersPlacedRepository(api: OrdersPlacedApi): OrdersPlacedRepository {
         return NetworkOrdersPlacedRepository(api)
+    }
+    @Provides
+    @Singleton
+    fun providePagedOrderPlacedRepository(api:OrdersPlacedApi): PagedOrderPlacedRepository {
+        return PagedOrderPlacedRepositoryImp(api)
     }
 
     @Provides

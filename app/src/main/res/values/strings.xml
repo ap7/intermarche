@@ -89,9 +89,10 @@
     <string name="account_orders_ongoing">Mes commandes en cours</string>
     <string name="account_orders_history">Mon historique de commandes</string>
     <string name="account_orders_no_history_main_text">Vous n\'avez pas encore passé de commande.</string>
+    <string name="account_mkp_orders_no_history_main_text">Vous n\'avez pas encore passé de commande auprès de partenaires.</string>
     <string name="account_orders_no_history_secondary_text">Ici, vous retrouverez l\'historique et l\'état d\'avancement de vos commandes,
         dès que vous aurez fait vos premiers achats en ligne.</string>
-
+    <string name="account_mkp_orders_no_history_secondary_text">Ici, vous retrouverez l\'historique et l\'état d\'avancement de vos commandes partenaires, dès que vous aurez fait vos achats en ligne.</string>
     <string name="account_preferences_request_cellphone_title">Pas si vite\u00a0!</string>
     <string name="account_preferences_request_cellphone_contents">Vous devez renseigner un numéro de mobile pour recevoir les promotions et actualités d\'intermarché</string>
     <string name="account_prefs_cellphone_hint">N° de mobile</string>
@@ -566,6 +567,19 @@
     <string name="order_status_denied">Refusée</string>
     <string name="order_status_canceled">Annulée</string>
     <string name="order_status_contact_store">Contactez votre magasin</string>
+
+    <!-- Order Status_2-->
+    <string name="order_status_pending_2">En attente de validation</string>
+    <string name="order_status_validated_2">Validée</string>
+    <string name="order_status_preparation_in_progress">En préparation</string>
+    <string name="order_status_prepared">En préparation</string>
+    <string name="order_status_delivery_in_progress">En chemin</string>
+    <string name="order_status_delivered_2">Livrée</string>
+    <string name="order_status_refused">Refusée</string>
+    <string name="order_status_canceled_2">Annulée</string>
+    <string name="order_status_closed">Terminée</string>
+    <string name="order_status_refunded">Remboursée</string>
+    <string name="order_status_incident_open">Contactez votre magasin</string>
 
 
     <!-- Payment -->
@@ -2025,5 +2039,7 @@
     <string name="stickers_manual_title">Opération pilote</string>
     <string name="stickers_manual_title2">En savoir plus</string>
 	<string name="stickers_manual_ok">J’ai compris</string>
+    <!--order mkp-->
+    <string name="seller_order_title">Vendu et expedié par</string>
 </resources>
 

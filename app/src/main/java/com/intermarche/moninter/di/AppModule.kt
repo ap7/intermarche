@@ -48,6 +48,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
+import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.SyncAccountService
@@ -150,6 +151,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewMode
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
+import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModelFactory
 import com.intermarche.moninter.ui.account.management.*
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -972,5 +974,11 @@ class AppModule(private val application: Application) {
         isHighlightShownUseCase: IsHighlightShownUseCase,
         stickersUseCase: StickersUseCase
     ) = StickersViewModelFactory(isHighlightShownUseCase, stickersUseCase)
+
+    @Provides
+    @Singleton
+    fun provideMarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase: OrderPlacedPageUseCase):MarketPlaceOrdersListFragmentViewModelFactory{
+        return MarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase)
+    }
 }
 

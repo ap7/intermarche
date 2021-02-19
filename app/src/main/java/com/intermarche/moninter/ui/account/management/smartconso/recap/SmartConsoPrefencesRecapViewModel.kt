@@ -16,6 +16,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -256,7 +257,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 }
 
 
-class NoAccountFound() : Throwable()
+
 
 enum class QUESTIONNAIRE_STATE(val screenName: String, val eventLabel: String, val ctaStringId: Int, val titleScreenId: Int, val showProgressBar: Boolean) {
     START_QUESTIONNAIRE(TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE, TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL, R.string.smart_conso_start_questionnaire, titleScreenId = R.string.questionnaire_start_title, showProgressBar = false),

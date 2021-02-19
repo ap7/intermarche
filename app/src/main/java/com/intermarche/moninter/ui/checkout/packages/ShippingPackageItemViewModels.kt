@@ -17,7 +17,7 @@ open class ShippingPackageItemViewModel(val packId: Int, val timeToShip: Int?, v
     val minDateDelivery: String? = formatDeliveryDatePackages(timeToShip, fullDate)
     val minDateDeliveryVisibility: ObservableBoolean = ObservableBoolean(timeToShip != null)
 
-    val iconResource: Int = shippingType.toImageResource()
+    val iconResource: Int = shippingType.type?.toImageResource()?:-1
 
     fun getTextColorRes(): Int {
         return if (isEnabled) {

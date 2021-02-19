@@ -2043,6 +2043,16 @@
     <string name="stickers_manual_title">Opération pilote</string>
     <string name="stickers_manual_title2">En savoir plus</string>
 	<string name="stickers_manual_ok">J’ai compris</string>
+
+    <string name="stickers_item_period">Du %1$s au %2$s</string>
+    <string name="stickers_item_counter_label">Vignettes digitales cumulées</string>
+    <string name="stickers_item_counter_label_one">Vignette digitale cumulée</string>
+    <string name="stickers_item_countdown_earn">Jours avant la fin de l’opération</string>
+    <string name="stickers_item_countdown_earn_one">Joure avant la fin de l’opération</string>
+    <string name="stickers_item_countdown_burn">Jours pour utiliser vos vignettes</string>
+    <string name="stickers_item_countdown_burn_one">Jour pour utiliser vos vignettes</string>
+    <string name="stickers_item_action_details">Détails de l’opération</string>
+
     <!--order mkp-->
     <string name="seller_order_title">Vendu et expedié par</string>
 </resources>

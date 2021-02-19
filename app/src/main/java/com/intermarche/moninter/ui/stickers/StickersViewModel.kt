@@ -4,20 +4,29 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProvider.Factory
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 import java.security.InvalidParameterException
 
 class StickersViewModel(
-    private val isHighlightShownUseCase: IsHighlightShownUseCase,
-    private val stickersUseCase: StickersUseCase
+        private val isHighlightShownUseCase: IsHighlightShownUseCase,
+        private val stickersUseCase: StickersUseCase
 ) : ViewModel() {
 
     val isShowManualOnStart get() = isHighlightShownUseCase.canShowHighlight(Highlights.STICKERS_MANUAL)
 
-    // TODO: stub.
-    val isNoCampaigns = true
+    val stickers = MutableLiveData<List<AutobindedViewModel>>(listOf(LoaderAutobindedViewModel()))
 
     val actionFinish = MutableLiveData<Boolean>()
 
@@ -38,12 +47,39 @@ class StickersViewModel(
             } as T
         }
     }
+
+    // Lifecycle
+    private val compositeDisposable = CompositeDisposable()
+
+    init {
+        compositeDisposable += stickersUseCase.getOperations()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ operations ->
+
+                    if (operations.isNotEmpty()) {
+                        stickers.value = operations.map { StickersItemViewModel(it) }
+                    } else {
+                       stickers.value = listOf(EmptyStateViewModel(
+                               titleRes = R.string.stickers_nocampaign_title,
+                               imageRes = drawable.img_stickers_fid,
+                               infoRes = R.string.stickers_nocampaign_desc,
+                               actions = emptyList()))
+                    }
+                }, {
+                    Timber.e(it)
+                    stickers.value = listOf(EmptyStateViewModel(
+                            titleRes = it.toCommonErrorStringRes(),
+                            imageRes = drawable.img_warning_connect,
+                            actions = emptyList()))
+                })
+    }
 }
 
 class StickersViewModelFactory(
-    private val isHighlightShownUseCase: IsHighlightShownUseCase,
-    private val stickersUseCase: StickersUseCase
-): Factory {
+        private val isHighlightShownUseCase: IsHighlightShownUseCase,
+        private val stickersUseCase: StickersUseCase
+) : Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return StickersViewModel(isHighlightShownUseCase, stickersUseCase) as T
     }

@@ -2,11 +2,21 @@ package com.intermarche.moninter.ui.stickers
 
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
+import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersUseCase
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
+import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Assert
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -33,15 +43,17 @@ class StickersViewModelTest {
 
     @Before
     fun setup() {
+        ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
 
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
     }
 
     @Test
     fun should_show_manual_when_first_start() {
         // Given
         given(isHighlightShownUseCase.canShowHighlight(STICKERS_MANUAL)).willReturn(true)
+        given(stickersUseCase.getOperations()).willReturn(Single.just(emptyList()))
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
 
         // When
         val res = viewModel.isShowManualOnStart
@@ -60,4 +72,64 @@ class StickersViewModelTest {
 
     }
 
+    @Test
+    fun should_show_loader_when_requesting() {
+        // Given
+        val operations = BehaviorSubject.create<List<StickersOperation>>()
+        given(stickersUseCase.getOperations()).willReturn(operations.firstOrError())
+
+        // When
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+
+        // Then
+        assertTrue(viewModel.stickers.value?.firstOrNull() is LoaderAutobindedViewModel)
+    }
+
+    @Test
+    fun should_show_operations() {
+        // Given
+        given(stickersUseCase.getOperations()).willReturn(Single.just(listOf(
+                Data.stickersOperation.copy(title = "OP1"),
+                Data.stickersOperation.copy(title = "OP2")
+        )))
+
+        // When
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+
+        // Then
+        val res = viewModel.stickers.value as List<StickersItemViewModel>
+        assertEquals("OP1", res[0].title)
+        assertEquals("OP2", res[1].title)
+    }
+
+    @Test
+    fun should_show_empty_state_when_no_operations() {
+        // Given
+        given(stickersUseCase.getOperations()).willReturn(Single.just(emptyList()))
+
+        // When
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+
+        // Then
+        val res = viewModel.stickers.value?.firstOrNull() as EmptyStateViewModel
+
+        assertEquals(R.string.stickers_nocampaign_title, res.titleRes)
+        assertEquals(drawable.img_stickers_fid, res.imageRes)
+        assertEquals(R.string.stickers_nocampaign_desc, res.infoRes)
+    }
+
+    @Test
+    fun should_show_error_state_when_request_error() {
+        // Given
+        given(stickersUseCase.getOperations()).willReturn(Single.error(Exception("test")))
+
+        // When
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+
+        // Then
+        val res = viewModel.stickers.value?.firstOrNull() as EmptyStateViewModel
+
+        assertEquals(R.string.error_unexpected, res.titleRes)
+        assertEquals(drawable.img_warning_connect, res.imageRes)
+    }
 }

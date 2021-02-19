@@ -48,6 +48,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
+import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.*
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
@@ -327,8 +328,9 @@ class DomainModule {
     fun provideStickersUseCase(
         pdvPiloteRepo: RemotePilotPdvRepo,
         onlinePreferences: OnlinePreferences,
-        mobileLandingRepository: MobileLandingRepository
-    ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository)
+        mobileLandingRepository: MobileLandingRepository,
+        stickersOperationsRepository: StickersOperationsRepository
+    ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository)
 
     @Provides
     @Singleton

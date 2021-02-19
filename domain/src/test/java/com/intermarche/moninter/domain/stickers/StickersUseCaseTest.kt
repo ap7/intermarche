@@ -24,12 +24,14 @@ class StickersUseCaseTest {
     @Mock lateinit var pdvPilotRepo: RemotePilotPdvRepo
     @Mock lateinit var onlinePreferences: OnlinePreferences
     @Mock lateinit var mobileLandingRepository: MobileLandingRepository
+    @Mock lateinit var stickersOperationsRepository: StickersOperationsRepository
+
 
     lateinit var useCase: StickersUseCase
     
     @Before
     fun setup() {
-        useCase = StickersUseCase(pdvPilotRepo, onlinePreferences, mobileLandingRepository)
+        useCase = StickersUseCase(pdvPilotRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository)
     }
 
     @Test
@@ -83,5 +85,18 @@ class StickersUseCaseTest {
         // Then
         res.assertValue(noPiloteManualContent)
 
+    }
+
+    @Test
+    fun should_get_operations() {
+        // Given
+        val operations = emptyList<StickersOperation>()
+        given(stickersOperationsRepository.getOperations()).willReturn(Single.just(operations))
+
+        // When
+        val res = useCase.getOperations().test()
+
+        // Then
+        res.assertValue(operations)
     }
 }

@@ -98,4 +98,9 @@
     <dimen name="alternative_product_height">360dp</dimen>
     <dimen name="alternative_product_width">250dp</dimen>
     <dimen name="smartconso_lettuce_height">146dp</dimen>
+
+    <!-- Stickers -->
+    <dimen name="stickers_item_width">325dp</dimen>
+    <dimen name="stickers_item_height">416dp</dimen>
+
 </resources>

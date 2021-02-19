@@ -17,6 +17,7 @@ import androidx.databinding.InverseBindingAdapter
 import androidx.databinding.InverseBindingListener
 import androidx.databinding.ViewDataBinding
 import androidx.recyclerview.widget.*
+import androidx.recyclerview.widget.RecyclerView.HORIZONTAL
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.RecyclerView.OnScrollListener
@@ -82,20 +83,25 @@ fun autobind(recycler: RecyclerView,
     )
 }
 
-@BindingAdapter("verticalSapceDp", "horizontalSpaceDp", requireAll = false)
+@BindingAdapter("verticalSpaceDp", "horizontalSpaceDp", requireAll = false)
 fun setBasicItemDecoration(recycler: RecyclerView, verticalSapceDp: Int?, horizontalSpaceDp: Int?) {
     if (verticalSapceDp != null || horizontalSpaceDp != null) {
-        val marginVertical = recycler.context.convertDpToPixel(verticalSapceDp?:0)
-        val marginHorizontal = recycler.context.convertDpToPixel(horizontalSpaceDp?:0)
         recycler.addItemDecoration(object : ItemDecoration() {
+            val marginVertical = recycler.context.convertDpToPixel(verticalSapceDp?:0)
+            val marginHorizontal = recycler.context.convertDpToPixel(horizontalSpaceDp?:0)
+            val isHorizontal = (recycler.layoutManager as LinearLayoutManager?)
+                                ?.orientation == HORIZONTAL
+
             override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: State) {
                 super.getItemOffsets(outRect, view, parent, state)
+                val position = parent.getChildAdapterPosition(view)
+                val isFirst = position == 0
+                val isLast = position == (parent.adapter?.itemCount?:0) - 1
                 with(outRect) {
-                    val position = parent.getChildAdapterPosition(view)
-                    left = marginHorizontal
-                    right = marginHorizontal
-                    top = if (position==0) marginVertical else marginVertical/2
-                    bottom = marginVertical
+                    left = if (!isHorizontal || isFirst) marginHorizontal else marginHorizontal / 2
+                    right = if (!isHorizontal || isLast) marginHorizontal else marginHorizontal / 2
+                    top = if (isHorizontal || isFirst) marginVertical else marginVertical / 2
+                    bottom = if (isHorizontal || isLast) marginVertical else marginVertical / 2
                 }
             }
         })

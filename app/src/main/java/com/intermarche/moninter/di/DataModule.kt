@@ -72,6 +72,7 @@ import com.intermarche.moninter.data.network.home.TGTGRepositoryImpl
 import com.intermarche.moninter.data.network.home.TGTGRepositoryImplLegacy
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
+import com.intermarche.moninter.data.network.loyalty.NetworkStickersOperationsRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
 import com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepository
 import com.intermarche.moninter.data.network.loyalty.voucher.UserVouchersStatus
@@ -154,6 +155,7 @@ import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
 import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
+import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
@@ -785,4 +787,8 @@ class DataModule {
     @Provides
     @Singleton
     fun provideOnboardingRepository(context: Context): OnboardingRepository = SharedPreferenceOnboardingRepository(context)
+
+    @Provides
+    @Singleton
+    fun provideStickersOperationsRepository(loyaltyApi: LoyaltyApi): StickersOperationsRepository = NetworkStickersOperationsRepository(loyaltyApi)
 }

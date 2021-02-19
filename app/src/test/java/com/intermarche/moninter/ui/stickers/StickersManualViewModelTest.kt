@@ -48,8 +48,6 @@ class StickersManualViewModelTest {
     @Mock private lateinit var isHighlightShownUseCase: IsHighlightShownUseCase
     @Mock private lateinit var stickersUseCase: StickersUseCase
 
-//    @Mock lateinit var sharedPreferences: SharedPreferences
-
     private lateinit var viewModel: StickersManualViewModel
 
     @Before

@@ -14,7 +14,8 @@ private const val MOBILE_LANDING_KEY_MANUAL_PDV_NON_PILOTE = "fullinvesti_instru
 class StickersUseCase(
         private val pdvPilotRepo: RemotePilotPdvRepo,
         private val onlinePreferences: OnlinePreferences,
-        private val mobileLandingRepository: MobileLandingRepository
+        private val mobileLandingRepository: MobileLandingRepository,
+        private val stickersOperationsRepository: StickersOperationsRepository
 ) {
 
     fun getManualContent(): Single<List<MobileLandingItem>> {
@@ -26,6 +27,10 @@ class StickersUseCase(
                             ?: throw Exception("No content")
                 }
             }
+    }
+
+    fun getOperations(): Single<List<StickersOperation>> {
+        return stickersOperationsRepository.getOperations()
     }
 
     private fun isPilotPdv(): Single<Boolean> {

@@ -460,7 +460,8 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }
 
         compositeDisposable += Completable.concat(toComplete)
-                .subscribeOn(ItmSchedulers.computation())
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                onChange.onNext(empty())
                                onSuccess?.invoke()

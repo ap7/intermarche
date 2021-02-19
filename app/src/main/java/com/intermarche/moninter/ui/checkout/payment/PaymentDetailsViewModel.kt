@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout.payment
 
 import android.content.Context
 import androidx.annotation.VisibleForTesting
+import androidx.core.content.ContextCompat
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
@@ -42,7 +43,23 @@ class PaymentDetailsViewModel(cartPrice: Double,
     val hasFees = fees.isNotEmpty()
 
     val hasPreparationFees = sortedFees[PREPARATION] != null
+    fun getPreparationTextColor(context: Context, isEnabled: Boolean) = sortedFees[PREPARATION]?.amount?.toTextColor(context, isEnabled)
     fun getPreparationFeeAmount(context: Context) = sortedFees[PREPARATION]?.amount?.run {
+        when {
+            isFree -> {
+                context.getString(R.string.free)
+            }
+            value == 0.0 -> {
+                // Sepcial case for Preparation Fee in mkpV2, displaying "OFFERT"
+                context.getString(R.string.given_fee)
+            }
+            else -> {
+                PriceFormatter.format(Locale.getDefault(), currency, this.value)
+            }
+        }
+    }
+
+    fun getPreparationFeeAmountForRecap(context: Context) = sortedFees[PREPARATION]?.amount?.run {
             if (isFree) {
                 context.getString(R.string.free)
             } else if (value == 0.0) {
@@ -58,9 +75,11 @@ class PaymentDetailsViewModel(cartPrice: Double,
 
     val hasLiquidFees = sortedFees[VOLUME] != null
     fun getLiquidFeeAmount(context: Context) = sortedFees[VOLUME]?.amount?.toLabel(context)
+    fun getLiquidFeeTextColor(context: Context, isEnabled: Boolean) = sortedFees[VOLUME]?.amount?.toTextColor(context, isEnabled)
 
     val hasFloorFees = sortedFees[LOCATION] != null
     fun getFloorFeeAmount(context: Context) = sortedFees[LOCATION]?.amount?.toLabel(context)
+    fun getFloorFeeTextColor(context: Context, isEnabled: Boolean) = sortedFees[LOCATION]?.amount?.toTextColor(context, isEnabled)
 
     @VisibleForTesting
     val totalPrice = cartPrice + fees.filterNot { it.amount.isFree }.sumByDouble { it.amount.value } - (cashbackValue + discountValue + couponValue)
@@ -92,10 +111,17 @@ class PaymentDetailsViewModel(cartPrice: Double,
 private fun Double.toPriceLabel(trim0s: Boolean = false): String = PriceFormatter.format(Locale.getDefault(), currency, this, round = trim0s)
 
 private fun Amount.toLabel(context: Context): String =
-        if (isFree) {
-            context.getString(R.string.free)
-        } else if (value == 0.0) {
-            context.getString(R.string.free_fee)
-        } else {
-            PriceFormatter.format(Locale.getDefault(), currency, this.value)
+        when {
+            isFree -> context.getString(R.string.free)
+            value == 0.0 -> context.getString(R.string.free_fee)
+            else -> PriceFormatter.format(Locale.getDefault(), currency, this.value)
         }
+
+private fun Amount.toTextColor(context: Context, isEnabled: Boolean = true): Int {
+    return if (isEnabled) {
+        when {
+            isFree || value == 0.0 -> ContextCompat.getColor(context, R.color.package_price_free)
+            else -> ContextCompat.getColor(context, R.color.black)
+        }
+    } else ContextCompat.getColor(context, R.color.grey_shade)
+}

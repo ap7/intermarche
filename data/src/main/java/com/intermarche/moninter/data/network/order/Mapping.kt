@@ -85,7 +85,7 @@ internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
                     ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone())
 }
 
-internal fun String?.toAccessMode(): AccessMode = when (this) {
+fun String?.toAccessMode(): AccessMode = when (this) {
     "DRIVE" -> AccessMode.DRIVE
     "DRIVESOLO" -> AccessMode.DRIVE
     "DRIVELIGHT" -> AccessMode.DRIVE

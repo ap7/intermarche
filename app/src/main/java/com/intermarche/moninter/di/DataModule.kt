@@ -458,7 +458,7 @@ class DataModule {
                 diskLruCache = DiskLruCache.open(
                         File("${application.cacheDir.path}/repositories/${LocalEnvironmentSwitch.selectedEnvironment()}/usual_products"),
                         BuildConfig.VERSION_CODE,
-                        2,
+                        3,
                         8 * 1024 * 1024 // 1Mo maximum (for all persisted data)
                 ),
                 defaultTtl = TTL.expiringTomorrow()

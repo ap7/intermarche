@@ -24,8 +24,8 @@
 
         <ImageView android:id="@+id/recap_access_mode_icon"
             drawableRes="@{model.deliveryIconResource}"
-            android:layout_width="@dimen/value_24dp"
-            android:layout_height="@dimen/value_24dp"
+            android:layout_width="@dimen/value_16dp"
+            android:layout_height="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_8dp"
             android:contentDescription="@null"
             android:tint="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
@@ -121,7 +121,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             visible="@{model.details != null}"
-            android:layout_marginTop="@dimen/value_24dp"
+            android:layout_marginTop="@dimen/value_4dp"
             app:layout_constraintTop_toBottomOf="@+id/shipping_type"
             app:layout_constraintStart_toStartOf="@+id/shipping_type"
             app:layout_constraintEnd_toEndOf="parent"
@@ -138,9 +138,10 @@
                     android:text="@string/payment_fees_preparation"/>
 
                 <TextView
-                    android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
+                    android:textColor="@{model.details.getPreparationTextColor(context, model.isEnabled)}"
                     android:gravity="end"
-                    android:text="@{model.details.getPreparationFeeAmount(context)}"
+                    android:textStyle="bold"
+                    android:text="@{model.details.getPreparationFeeAmountForRecap(context)}"
                     tools:text="189,90 €"/>
             </TableRow>
 
@@ -154,15 +155,16 @@
                     />
 
                 <TextView
-                    android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
+                    android:textColor="@{model.details.getLiquidFeeTextColor(context, model.isEnabled)}"
                     android:gravity="end"
+                    android:textStyle="bold"
                     android:text="@{model.details.getLiquidFeeAmount(context)}"
                     tools:text="12,90 €"
                     />
             </TableRow>
 
             <!-- Floor fees (if any) -->
-            <TableRow visible="@{model.details.hasFloorFees}" android:layout_marginBottom="@dimen/value_4dp">
+            <TableRow visible="@{model.details.hasFloorFees}">
 
                 <TextView
                     android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
@@ -171,8 +173,9 @@
                     />
 
                 <TextView
-                    android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
+                    android:textColor="@{model.details.getFloorFeeTextColor(context, model.isEnabled)}"
                     android:gravity="end"
+                    android:textStyle="bold"
                     android:text="@{model.details.getFloorFeeAmount(context)}"
                     tools:text="9,90 €"
                     />
@@ -184,9 +187,9 @@
             style="@style/AppTheme.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginTop="@dimen/value_12dp"
             android:text="@string/order_recap_reminder_add_event"
-            app:layout_constraintStart_toStartOf="@+id/partner_desc_button"
+            app:layout_constraintStart_toStartOf="@+id/delivery_recap_date"
             app:layout_constraintTop_toBottomOf="@+id/fees"
             android:enabled="@{model.isEnabled}"
             visible="@{model.isOrderRecap}"

@@ -12,7 +12,8 @@
         android:layout_height="wrap_content"
         android:background="@{viewModel.isGrayBackground ? @color/off_white : @color/white}"
         visible="@{viewModel.uiVisibility}"
-        android:paddingTop="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 

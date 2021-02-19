@@ -338,17 +338,20 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
 
-    fun delete(products: List<Item>,observer: CompletableObserver?=null) {
-        var index = products.size - 1
-        products.forEach {
+    fun delete(items: List<Item>, observer: CompletableObserver?=null) {
+        var index = items.size - 1
+        var endLoop = false
+        items.forEach {
             delete(it.product, false, it.offerId) {
                 index -= 1
-                if (index == 0) {
+                if (index <= 0 && !endLoop) {
                     syncCart(observer)
+                    endLoop = true
                 }
 
             }
         }
+
     }
 
     fun updateSubstitutionStatus(productsIdToSubstitutionStatus: List<Pair<String, Boolean>>) {

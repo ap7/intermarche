@@ -113,7 +113,7 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
             end = ZonedDateTime.of(date, LocalTime.parse(endSlot, timeFormatter), ZONE_ID_PARIS),
             id = id,
             fees = fees ?: 0.0,
-            minFees = feesMin ?: 0.0,
+            minFees = feesMin,
             serviceProviders = serviceProviderJson?.map { it.toServiceProvider() } ?: emptyList(),
             type = type.toSlotType(),
             status = slotStatus,

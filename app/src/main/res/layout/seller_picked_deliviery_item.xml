@@ -9,7 +9,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:paddingVertical="@dimen/value_4dp"
         xmlns:tools="http://schemas.android.com/tools">
         <ImageView
             app:layout_constraintStart_toStartOf="parent"
@@ -18,8 +17,8 @@
             gray="@{model.isEnabled}"
             android:id="@+id/delivery_mode_icon"
             tools:src="@drawable/ic_drive"
-            android:layout_width="@dimen/value_24dp"
-            android:layout_height="@dimen/value_24dp"/>
+            android:layout_width="@dimen/value_16dp"
+            android:layout_height="@dimen/value_16dp"/>
 
         <TextView android:id="@+id/delivery_title"
             android:layout_width="wrap_content"
@@ -27,7 +26,7 @@
             android:layout_marginStart="@dimen/value_8dp"
             android:textSize="13sp"
             android:layout_height="wrap_content"
-            android:text="@{@string/seller_package_header(model.packId)}"
+            android:text="@{model.shippingType.name}"
             android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
             app:layout_constraintStart_toEndOf="@+id/delivery_mode_icon"
             app:layout_constraintTop_toTopOf="@+id/delivery_mode_icon"
@@ -48,7 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_4dp"
             android:fontFamily="@font/opensans_regular"
-            android:text="@{model.shippingType.name}"
+            android:text="@{model.getFeeTitle(context)}"
             android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
             app:layout_constraintStart_toStartOf="@id/delivery_title"
             app:layout_constraintTop_toBottomOf="@+id/min_time_to_delivery" tools:text="Retrait en magasin" />

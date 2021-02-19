@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
@@ -64,7 +65,7 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
                 null
             }
             timeSlot.fees == .0 -> {
-                context.getString(R.string.free_fee)
+                if (isOrderRecap && accessMode != SHIPPING) null else context.getString(R.string.free_fee)
             }
             else -> {
                 PriceFormatter.format(price = timeSlot.fees)

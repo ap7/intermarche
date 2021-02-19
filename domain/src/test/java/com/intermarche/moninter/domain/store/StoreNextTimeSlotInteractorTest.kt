@@ -108,6 +108,7 @@ class StoreNextTimeSlotInteractorTest {
                                                             fees = 1.0,
                                                             type = NORMAL,
                                                             status = Status.AVAILABLE,
-                                                            freeShipping = false, rayonTimeSlots = emptyList()),
+                                                            freeShipping = false, rayonTimeSlots = emptyList(),
+                                                            minFees = null),
                                         accessMode = DRIVE)
 }

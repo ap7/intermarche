@@ -40,7 +40,8 @@ class ClosedRayonTest {
                                  freeShipping = true,
                                  status = mock(),
                                  type = mock(),
-                                 rayonTimeSlots = closedRayons)
+                                 rayonTimeSlots = closedRayons,
+                                 minFees = null)
         val timeSlot2 = TimeSlot(start = ZonedDateTime.from(now()),
                                  end = ZonedDateTime.from(now()),
                                  id = 2,
@@ -48,7 +49,8 @@ class ClosedRayonTest {
                                  freeShipping = true,
                                  status = mock(),
                                  type = mock(),
-                                 rayonTimeSlots = closedRayons)
+                                 rayonTimeSlots = closedRayons,
+                                 minFees = null)
         val timeSlot3 = TimeSlot(start = ZonedDateTime.from(now()),
                                  end = ZonedDateTime.from(now()),
                                  id = 2,
@@ -56,7 +58,8 @@ class ClosedRayonTest {
                                  freeShipping = true,
                                  status = mock(),
                                  type = mock(),
-                                 rayonTimeSlots = listOf(fishRayon))
+                                 rayonTimeSlots = listOf(fishRayon),
+                                 minFees = null)
         day = Day(date = LocalDate.now(), timeSlots = listOf(timeSlot1, timeSlot2, timeSlot3))
 
 

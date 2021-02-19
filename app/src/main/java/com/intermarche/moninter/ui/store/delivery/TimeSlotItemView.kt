@@ -3,14 +3,17 @@ package com.intermarche.moninter.ui.store.delivery
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.DeliverySlotListItemBinding
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagLinearLayout
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
+import java.util.Locale
 
 class TimeSlotItemView(override val view: View,
                        private val onTimeSlotSelected: ((UiTimeSlotItem) -> Unit)? = null) : ViewHolderDelegate<UiTimeSlotItem> {
@@ -18,38 +21,37 @@ class TimeSlotItemView(override val view: View,
     private val timeSlotView = view.findViewById<TextView>(R.id.delivery_slot_picker_time)
     private val timeSlotFeesView = view.findViewById<TextView>(R.id.delivery_slot_picker_fees)
     private val bindings = DeliverySlotListItemBinding.bind(view)
+
     init {
         bindings.selected = false
     }
 
     override fun bindItem(item: UiTimeSlotItem) {
-        if (view is GATagLinearLayout){
-            view.eventLabel=DateFormatter.formatSlotTag(item.slot.start)
+        if (view is GATagLinearLayout) {
+            view.eventLabel = DateFormatter.formatSlotTag(item.slot.start)
         }
 
         bindings.selected = item.selected
         timeSlotView.wording = item.label
 
-        if (FeatureFlippingConfig.isLadEnabled()) {
-            if (item.slot.minFees > 0 && !item.slot.freeShipping) {
-                item.multipleFees?.let {
+        if (item.slot.freeShipping) {
+            timeSlotFeesView.go()
+        } else {
+            if (FeatureFlippingConfig.isLadEnabled()) {
+                item.slot.minFees?.let {
                     timeSlotFeesView.show()
-                    timeSlotFeesView.wording = view.context.getString(R.string.delivery_shipping_slots_from_price, item.multipleFees)
+                    timeSlotFeesView.wording = view.context.getString(R.string.delivery_shipping_slots_from_price, PriceFormatter.format(Locale.FRANCE, currency, it))
                 } ?: run {
+                    if (item.slot.fees > 0) {
+                        timeSlotFeesView.show()
+                        timeSlotFeesView.wording = item.fees
+                    } else timeSlotFeesView.go()
+                }
+            } else {
+                if (item.slot.fees > 0) {
                     timeSlotFeesView.show()
                     timeSlotFeesView.wording = item.fees
-                }
-            } else {
-                timeSlotFeesView.go()
-            }
-        } else {
-            if (item.slot.fees > 0 && !item.slot.freeShipping) {
-                timeSlotFeesView.apply {
-                    wording = item.fees
-                    show()
-                }
-            } else {
-                timeSlotFeesView.go()
+                } else timeSlotFeesView.go()
             }
         }
         onTimeSlotSelected?.let {

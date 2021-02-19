@@ -547,11 +547,14 @@
     <string name="order_recap_status_desc_partial_fail">Il y eu un problème sur un ou plusieurs de vos paniers. Certaines commandes n\'ont malheureusement pas pu aboutir. Vous ne serez pas débité pour ces paniers. Mais bonne nouvelle, vos autres paniers ont bien été enregistrés. Vous recevrez un email de confirmation pour ceux-ci.</string>
     <string name="order_recap_status_desc_all_ko"> Il y a eu un souci sur votre panier, la commande n\'a malheureusement pas pu être validée. Vous ne serez pas débité pour ce panier. Nous vous invitons à renouveler votre commande.</string>
 
-    <string name="order_recap_status_success">Validée</string>
-    <string name="order_recap_status_fail">Non validée</string>
+    <string name="order_recap_status_success">VALIDÉE</string>
+    <string name="order_recap_status_fail">NON VALIDÉE</string>
 
     <string name="order_recap_page_title_success">Félicitations !</string>
     <string name="order_recap_page_title_fail">Désolé !</string>
+
+    <string name="recap_mkp_shipping_fee_title">Frais de livraison</string>
+    <string name="recap_mkp_drive_fee_title">Frais de retrait</string>
 
     <string name="order_recap_reminder_add_event">Ajouter à mon agenda</string>
     <!-- Order Recap content description -->

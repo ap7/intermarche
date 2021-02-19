@@ -86,7 +86,7 @@ data class DeliveryMethod(
                         val end: ZonedDateTime,
                         val id: Int,
                         val fees: Double,
-                        val minFees: Double = 0.0,
+                        val minFees: Double? = null,
                         val serviceProviders: List<ServiceProvider> = emptyList(),
                         val type: PeriodType,
                         val status: Status,

@@ -12,7 +12,6 @@
     <Button
         style="@style/AppTheme.Button"
         textRes="@{model.actionRes}"
-        textString="@{model.actionString}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:onClick="@{() -> model.onClick.invoke()}"

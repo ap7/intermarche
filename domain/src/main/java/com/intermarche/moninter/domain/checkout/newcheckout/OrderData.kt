@@ -8,7 +8,8 @@ import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.Order
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
-import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 
 data class OrderData(
         val amount: Double?,
@@ -25,13 +26,13 @@ fun OrderData.getItmOrder() = this.orders?.firstOrNull { it.seller.id == ITM_SEL
 
 fun OrderData.isShippingMode(): Boolean {
     return orders?.any {
-        it.deliveryType == Store.AccessMode.SHIPPING.value || it.selectedPackage?.pickedShippingType?.type != null && it.selectedPackage.pickedShippingType.type != ShippingTypeEnum.RETPDV
+        it.deliveryType == SHIPPING || it.selectedPackage?.pickedShippingType?.type != null && it.selectedPackage.pickedShippingType.type != ShippingTypeEnum.RETPDV
     } ?: false
 }
 
 fun OrderData.isDriveMode(): Boolean {
     return orders?.any {
-        it.deliveryType != null && it.deliveryType != Store.AccessMode.SHIPPING.value || it.selectedPackage?.pickedShippingType?.type == ShippingTypeEnum.RETPDV
+        it.deliveryType != null && it.deliveryType != SHIPPING || it.selectedPackage?.pickedShippingType?.type == ShippingTypeEnum.RETPDV
     } ?: false
 }
 

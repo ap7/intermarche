@@ -14,11 +14,10 @@
         visible="@{!model.phoneNumber.empty}">
 
         <TextView
+            style="@style/AppTheme.TextAppearance.Title.H4"
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/opensans_bold"
-            android:textSize="11sp"
             android:text="@string/order_recap_delivery_phone_bloc_title"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -26,10 +25,9 @@
 
         <TextView
             android:id="@+id/desc"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/opensans_regular"
-            android:textSize="11sp"
             android:text="@string/order_recap_delivery_phone_bloc_desc"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -38,8 +36,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/opensans_regular"
-            android:textSize="13sp"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:text="@{model.phoneNumber}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
+import com.intermarche.moninter.domain.store.Store.AccessMode
 
 data class OrderResponse(
         //--------> payment offline
@@ -34,7 +35,7 @@ data class OrderResponse(
             val amount: Double?,
             val backOfficeOrderId: String?,
             val catalog: CatalogType?,
-            val deliveryType: String?,
+            val deliveryType: AccessMode?,
             val discountCodeAmount: Double?,
             val id: String?,
             val itemsNumber: Int?,

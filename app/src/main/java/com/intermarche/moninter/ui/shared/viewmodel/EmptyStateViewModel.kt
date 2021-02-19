@@ -27,7 +27,7 @@ class EmptyStateViewModel(val titleRes: Int,
  * @param onClick the action to be done when the button is clicked
  * @param isPrimary set to `true` if the button is a primary button, `false` if it is a secondary button.
  */
-class ActionViewModel(val actionRes: Int? = null, val onClick: () -> Unit, isPrimary: Boolean = true, val actionDescriptionRes: Int? = null, val actionString: String? = null) : AutobindedViewModel {
+class ActionViewModel(val actionRes: Int? = null, val onClick: () -> Unit, isPrimary: Boolean = true, val actionDescriptionRes: Int? = null) : AutobindedViewModel {
 
     override val layout: Int = if (isPrimary) R.layout.commons_empty_state_primary_action else R.layout.commons_empty_state_secondary_action
     override val variable: Int = BR.model

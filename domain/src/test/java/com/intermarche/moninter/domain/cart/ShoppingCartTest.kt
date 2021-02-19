@@ -25,6 +25,7 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.toJavaArrayList
+import io.reactivex.CompletableObserver
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
@@ -107,6 +108,56 @@ class ShoppingCartTest {
             true
         })
         verify(syncer, once()).notifyChange()
+    }
+
+    @Test
+    fun should_send_multiple_event_negative_quantity_event_when_delete_list_and_notify_view() {
+        //Given
+        val product1 = defaultProduct.copy(idProduit = "ean1")
+        val product2 = defaultProduct.copy(idProduit = "ean2")
+        val item1 = Item(product1, price = product1.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = null, quantityIncrementCount = 2)
+        val item2 = Item(product2, price = product2.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = null, quantityIncrementCount = 2)
+        val item3 = Item(product2, price = product2.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = "09193", quantityIncrementCount = 2)
+        val observer = mock<CompletableObserver>()
+        given(syncer.forceSyncNow(eq(true))).willAnswer { Single.just((com.intermarche.moninter.domain.checkout.Data.filledSynchronizedItems)) }
+
+        //When
+        localShoppingCart.delete(listOf(item1, item2, item3),observer)
+
+        //Then
+        verify(cartRepository).delete(productId = eq(product1.idProduit), offerId = ArgumentMatchers.isNull(), onSuccess = ArgumentMatchers.argThat {
+            it?.invoke()
+            true
+        })
+        verify(cartRepository).delete(eq(product2.idProduit), ArgumentMatchers.isNull(), ArgumentMatchers.argThat {
+            it?.invoke()
+            true
+        })
+        verify(cartRepository).delete(eq(product2.idProduit), eq("09193"), ArgumentMatchers.argThat {
+            it?.invoke()
+            true
+        })
+        verify(syncer, once()).forceSyncNow(eq(true))
+        verify(observer, once()).onComplete()
+    }
+    @Test
+    fun should_send_one_event_negative_quantity_event_when_delete_list_and_notify_view() {
+        //Given
+        val product1 = defaultProduct.copy(idProduit = "ean1")
+        val observer = mock<CompletableObserver>()
+        val item1 = Item(product1, price = product1.price, acceptsSubstitution = true, isSynced = true, comment = "", offerId = null, quantityIncrementCount = 2)
+        //When
+        localShoppingCart.delete(listOf(item1), observer = observer)
+        given(syncer.forceSyncNow(eq(true))).willAnswer { Single.just(com.intermarche.moninter.domain.checkout.Data.filledSynchronizedItems) }
+
+        //Then
+        verify(cartRepository).delete(productId = eq(product1.idProduit), offerId = ArgumentMatchers.isNull(), onSuccess = ArgumentMatchers.argThat {
+            it?.invoke()
+            true
+        })
+
+        verify(syncer, once()).forceSyncNow(eq(true))
+        verify(observer, once()).onComplete()
     }
 
     @Test

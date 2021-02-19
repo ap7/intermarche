@@ -223,7 +223,7 @@ class PaymentViewModel(
                             id = orderId,
                             backOfficeOrderId = orderId,
                             catalog = CatalogType.PDV,
-                            deliveryType = chooseDeliveryUseCase.getSelectedMethod()?.deliveryType,
+                            deliveryType = chooseDeliveryUseCase.getChosenAccessMode(),
                             discountCodeAmount = discountAmount,
                             itemsNumber = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
                             selectedPackage = null, // PDV delivery.

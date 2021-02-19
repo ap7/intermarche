@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import java.util.Locale
 
 
 class OrderRecapAddressesViewHolder(firstName: String?, lastName: String?, val shippingAddress: UserAddress?, val pickUpAddress: Store?, val billingAddress: BillingAddress?, val isSectionHeaderVisible: Boolean = false) : AutobindedViewModel {
@@ -19,7 +20,7 @@ class OrderRecapAddressesViewHolder(firstName: String?, lastName: String?, val s
 
 
 fun UserAddress.toFormattedAddress() =
-        "${userInfo.lastName} ${userInfo.firstName}\n${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}"
+        "${userInfo.lastName} ${userInfo.firstName}\n${addressInfo.mainAddress}\n${addressInfo.zipCode} ${addressInfo.cityName}".toUpperCase(Locale.getDefault())
 
 fun Store.toFormattedAddress(): String {
     val title = "$modelLabel ${address.townLabel}"
@@ -28,13 +29,14 @@ fun Store.toFormattedAddress(): String {
                 (additionalAddress?.let { it + "\n" } ?: "") +
                 "${postCode ?: ""} ${townLabel ?: ""}"
     }
-    return "$title\n$addressString"
+    return "$title\n$addressString".toUpperCase(Locale.getDefault())
 }
 
 fun BillingAddress.toFormattedAddress(firstName: String?, lastName: String?): String {
-    return if (firstName != null && lastName != null) {
+    val address = if (firstName != null && lastName != null) {
         "$lastName $firstName\n$address\n$zipCode $city"
     } else {
         "$address\n$zipCode $city"
     }
+    return address.toUpperCase(Locale.getDefault())
 }

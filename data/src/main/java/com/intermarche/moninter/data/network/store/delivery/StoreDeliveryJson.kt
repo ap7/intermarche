@@ -54,7 +54,7 @@ data class DeliveryMethodJson(
         @SerializedName("paiementsDisponibles", alternate = ["availablePaymentTypes"]) val paymentsList: List<PaymentOptionJson>?,
         @SerializedName("parkingMobileActif") val hasMobileParking: Boolean?,
         @SerializedName("isMovingForThePlanet") val isMovingForThePlanet: Boolean?,
-        @SerializedName("carrierMetaData") val serviceProviderMetaDataJson: List<ServiceProvideMetaDataJson>? = null) {
+        @SerializedName("carrierMetaData", alternate = ["providerMetaData"]) val serviceProviderMetaDataJson: List<ServiceProvideMetaDataJson>? = null) {
 
 
     data class PaymentOptionJson(@SerializedName("moyenDePaiement", alternate = ["paymentMethod"]) val paymentMethod: String,
@@ -90,9 +90,9 @@ data class DeliveryMethodJson(
     data class ServiceProvideMetaDataJson(
             @SerializedName("id") val idServiceProvider: String,
             @SerializedName("logoUrl") val image: String?,
-            @SerializedName("libelleMobile") val label: String?,
-            @SerializedName("descriptionMobile") val description: String?,
-            @SerializedName("typePrestataire") val partnerType: PartnerType?
+            @SerializedName("libelleMobile", alternate = ["mobileLabel"]) val label: String?,
+            @SerializedName("descriptionMobile", alternate = ["mobileDescription"]) val description: String?,
+            @SerializedName("typePrestataire", alternate = ["providerType"]) val partnerType: PartnerType?
     )
 
     data class RayonJson(@SerializedName("id") val id: Int,

@@ -343,10 +343,10 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         if (newQuantity == 0) {
             cancellableRemoveFromShoppingCart(product, oldQuantity, offerId)
         } else {
-            footer_button?.setLoading(true)
+            shoppingCartView.startLoading()
             viewModel.updateItemQuantity(product = product, newQuantity = newQuantity, oldQuantity = oldQuantity, offerId = offerId, observer = object : CompletableObserver {
                 override fun onComplete() {
-                    footer_button?.setLoading(false)
+                    shoppingCartView.stopLoading()
                     showStockChangedDialog(viewModel.getStockChanged())
                 }
 
@@ -354,7 +354,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 }
 
                 override fun onError(e: Throwable) {
-                    footer_button?.setLoading(false)
+                    shoppingCartView.stopLoading()
                     Timber.e(e.toString())
                 }
 
@@ -487,10 +487,9 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     }
 
     internal fun onDeleteUnavailableItems() {
-        footer_button?.setLoading(true)
+        shoppingCartView.startLoading()
         viewModel.deleteUnavailableItems(onDeleted = {undoRemove ->
-            footer_button?.setLoading(false)
-
+            shoppingCartView.stopLoading()
             displaySnackbar(view = getSnackBarContainer(),
                             messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
                             actionResId = R.string.shopping_cart_cancel_deletion_action,
@@ -498,7 +497,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                 viewModel.addListOfProductToCart(undoRemove)
             }
         },onDeletedFail = {
-            footer_button?.setLoading(false)
+            shoppingCartView.stopLoading()
 
         })
     }

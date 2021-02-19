@@ -297,7 +297,7 @@ class OrderRecapViewModelFactory(val invalidateCacheAfterOrderUseCase: Invalidat
     }
 }
 
-class OrderRecapStatusViewHolder(val cartOrdersStatus: CartOrdersStatus, override val layout: Int = R.layout.order_recap_status_bloc_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class OrderRecapStatusViewHolder(private val cartOrdersStatus: CartOrdersStatus, override val layout: Int = R.layout.order_recap_status_bloc_layout, override val variable: Int = BR.model) : AutobindedViewModel {
 
     fun getTitle(context: Context): String {
         return when (cartOrdersStatus) {

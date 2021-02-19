@@ -419,7 +419,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                     imageRes = R.drawable.img_loyalty,
                     actions = listOf(
                             ActionViewModel(
-                                    actionString = WordingServiceImp.getStringByName(LOYALTY_CTA_CREATE_CARD),
+                                    actionRes = R.string.loyalty_cta_create_card,
                                     isPrimary = true,
                                     onClick = {
                                         if (userSession.isSignedIn()) {
@@ -432,7 +432,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                         }
                                     }),
                             ActionViewModel(
-                                    actionString = WordingServiceImp.getStringByName(LOYALTY_SETUP_LINKING_CTA),
+                                    actionRes = R.string.loyalty_setup_linking_cta,
                                     isPrimary = false,
                                     onClick = {
                                         if (userSession.isSignedIn()) {

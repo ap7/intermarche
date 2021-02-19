@@ -97,8 +97,8 @@ class LoyaltyViewModelTest {
         assertThat(emptyState).isNotNull()
         assertThat(viewModel.hasData.get()).isFalse()
         assertThat(emptyState?.actions?.size).isEqualTo(2)
-        assertThat(emptyState?.actions?.get(0)?.actionString).isEqualTo("Créer ma carte")
-        assertThat(emptyState?.actions?.get(1)?.actionString).isEqualTo("Activer ma carte")
+        assertThat(emptyState?.actions?.get(0)?.actionRes).isEqualTo(R.string.loyalty_cta_create_card)
+        assertThat(emptyState?.actions?.get(1)?.actionRes).isEqualTo(R.string.loyalty_setup_linking_cta)
     }
 
     @Test

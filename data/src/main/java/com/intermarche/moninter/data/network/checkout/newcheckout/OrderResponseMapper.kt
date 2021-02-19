@@ -20,6 +20,7 @@ import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJ
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.SENT_BO
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.SENT_BO_FAILED
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.VALIDATED
+import com.intermarche.moninter.data.network.order.toAccessMode
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
@@ -64,7 +65,9 @@ fun OrderJson.toOrder(): Order {
     return Order(amount,
                  backOfficeOrderId,
                  catalog,
-                 deliveryType,
+                 deliveryType?.let {
+                     it.toAccessMode()
+                 },
                  discountCodeAmount,
                  id,
                  itemsNumber,

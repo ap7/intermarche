@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.network.account.management.OPTIN_PHONE
 import com.intermarche.moninter.data.network.account.management.OPTIN_SHARE
 import com.intermarche.moninter.data.network.account.management.OPTIN_SMS
 import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseExtendedJson.Companion.STATUS_CARD_OPERATIONAL
+import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseExtendedJson.OperationBalance
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ClientIdentificationJson
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ClientIdentificationJsonLegacy
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.HeaderJsonLegacy
@@ -17,6 +18,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CHECK
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.DateTimeException
@@ -54,16 +56,19 @@ private val BIRTH_DATE_FORMATTER_LEGACY = DateTimeFormatter.ofPattern("yyyy-MM-d
 
 internal fun LoyaltyResponse.toLoyaltyState(featureLsCardEnabled: Boolean): LoyaltyState =
         when (this) {
-            is LoyaltyResponseExtendedJson -> LoyaltyState(infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
-                                                                                      visitsInProgress = visitsInProgress,
-                                                                                      minVisitsForBonus = 4, // Don't trust the service !
-                                                                                      balance = balance,
-                                                                                      storeId = storeId,
-                                                                                      dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                                                                                      bonusSentence = bonusSentence,
-                                                                                      balanceReset = getBalanceReset(),
-                                                                                      operational = if (featureLsCardEnabled) cardStatus == STATUS_CARD_OPERATIONAL else true),
-                                                           status = LoyaltyState.Status.OK)
+            is LoyaltyResponseExtendedJson -> LoyaltyState(
+                    infos = LoyaltyState.Infos(
+                            loyaltyNumber = loyaltyNumber,
+                            visitsInProgress = visitsInProgress,
+                            minVisitsForBonus = 4, // Don't trust the service !
+                            balance = balance,
+                            storeId = storeId,
+                            dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                            bonusSentence = bonusSentence,
+                            balanceReset = getBalanceReset(),
+                            operational = if (featureLsCardEnabled) cardStatus == STATUS_CARD_OPERATIONAL else true,
+                            stickersBalances = operationsBalances?.map { it.toDomain() }?: emptyList()),
+                    status = LoyaltyState.Status.OK)
             is LoyaltyResponseMinimumJson -> LoyaltyState(infos = LoyaltyState.Infos(
                     loyaltyNumber = loyaltyNumber,
                     storeId = storeId,
@@ -73,7 +78,8 @@ internal fun LoyaltyResponse.toLoyaltyState(featureLsCardEnabled: Boolean): Loya
                     balanceReset = null,
                     minVisitsForBonus = 4,
                     visitsInProgress = 0,
-                    bonusSentence = null
+                    bonusSentence = null,
+                    stickersBalances = emptyList()
             ), status = CHECK)
         }
 
@@ -125,3 +131,10 @@ internal fun LoyaltyTosData.toJson(): LoyaltyActivationRequest.TosDataJson {
     return LoyaltyActivationRequest.TosDataJson(code = code, dateAcceptation = dateOfAcceptation, version = version)
 }
 
+internal fun OperationBalance.toDomain() = StickersBalance(
+        code = code,
+        balance = balance,
+        dateTime = if (dateTime != null)
+                ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+            else null
+)

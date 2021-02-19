@@ -6,8 +6,8 @@ import io.reactivex.Single
 class VerifyLoyaltyCardUseCase(private val repository: LoyaltyRepository,
                                private val now: Now) {
 
-    fun execute(quadruplet: Quadruplet,verifyCardStatus: Boolean): Single<LoyaltyState> {
-        return repository.getLoyaltyInfos(loyaltyNumber = quadruplet.cardNumber, firstName = quadruplet.firstName, lastName = quadruplet.lastName, birthDate = quadruplet.birthDate, dateTime = now.zonedDateTime(), forceLoad = true,verifyCardStatus = verifyCardStatus)
+    fun execute(loyaltyIdentifiers: LoyaltyIdentifiers): Single<LoyaltyState> {
+        return repository.getLoyaltyInfos(loyaltyIdentifiers, dateTime = now.zonedDateTime(), forceLoad = true, verifyCardStatus = true)
     }
 }
 

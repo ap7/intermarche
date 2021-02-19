@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
+import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
@@ -177,12 +178,9 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                             !account.isPresent -> Observable.just(LoyaltyState(null, NOT_CONNECTED))
                             account.get().isPro -> Observable.just(LoyaltyState(null, INELIGIBLE))
                             account.get().loyaltyCard == null -> Observable.just(LoyaltyState(null, NO_LOYALTY))
-                            else -> account.get().let {
+                            else -> account.get().toLoyaltyIdentifiers().let {
                                 loyaltyRepository.getLoyaltyInfos(
-                                        loyaltyNumber = it.loyaltyCard!!.cardNumber,
-                                        firstName = it.firstName!!,
-                                        lastName = it.lastName!!,
-                                        birthDate = it.birthDate,
+                                        loyaltyIdentifiers = it!!,
                                         dateTime = ZonedDateTime.now(),
                                         forceLoad = force).toObservable()
                             }

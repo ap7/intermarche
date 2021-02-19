@@ -244,8 +244,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         } else null
     }
 
-    fun verifyLoyaltyCard(verifyCardStatus: Boolean = false): Single<LoyaltyState> {
-        return verifyLoyaltyCardUseCase.execute(formToQuadruplet(form), verifyCardStatus)
+    fun verifyLoyaltyCard(): Single<LoyaltyState> {
+        return verifyLoyaltyCardUseCase.execute(formToQuadruplet(form))
     }
 
     fun userHasCardNumber(): Boolean {
@@ -307,10 +307,10 @@ private infix fun <T> T?.orAccountValue(accountCurrentValue: T?): T? = when {
 }
 
 
-internal fun formToQuadruplet(form: FullFormModel) = Quadruplet(form.loyaltyCardNumber!!,
-                                                                form.firstName!!,
-                                                                form.lastName!!,
-                                                                form.birthDate!!)
+internal fun formToQuadruplet(form: FullFormModel) = LoyaltyIdentifiers(form.loyaltyCardNumber!!,
+                                                                        form.firstName!!,
+                                                                        form.lastName!!,
+                                                                        form.birthDate!!)
 
 
 class UserNotConnectedException : Throwable("User not connected.")

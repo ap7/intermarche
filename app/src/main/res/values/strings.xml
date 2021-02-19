@@ -2048,7 +2048,7 @@
     <string name="stickers_item_counter_label">Vignettes digitales cumulées</string>
     <string name="stickers_item_counter_label_one">Vignette digitale cumulée</string>
     <string name="stickers_item_countdown_earn">Jours avant la fin de l’opération</string>
-    <string name="stickers_item_countdown_earn_one">Joure avant la fin de l’opération</string>
+    <string name="stickers_item_countdown_earn_one">Jour avant la fin de l’opération</string>
     <string name="stickers_item_countdown_burn">Jours pour utiliser vos vignettes</string>
     <string name="stickers_item_countdown_burn_one">Jour pour utiliser vos vignettes</string>
     <string name="stickers_item_action_details">Détails de l’opération</string>

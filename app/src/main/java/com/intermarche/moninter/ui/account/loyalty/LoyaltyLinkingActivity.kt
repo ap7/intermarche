@@ -147,7 +147,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     private fun attemptIdentification() {
         if (formValidator.validateForm()) {
-            compositeDisposable += viewModel.verifyLoyaltyCard(verifyCardStatus = true)
+            compositeDisposable += viewModel.verifyLoyaltyCard()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { button.post { button.startAnimation() } }

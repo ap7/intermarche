@@ -82,7 +82,7 @@ object Data {
     )
 
     val loyaltyState = LoyaltyState(
-            infos = LoyaltyState.Infos("12345", 2, 4, 2, "storeId", now(), "Encore 2 visites !", BalanceReset(1, LocalDate.now(), LocalDate.now().plusDays(1)), true),
+            infos = LoyaltyState.Infos("12345", 2, 4, 2, "storeId", now(), "Encore 2 visites !", BalanceReset(1, LocalDate.now(), LocalDate.now().plusDays(1)), true, emptyList()),
             status = LoyaltyState.Status.OK
     )
 }

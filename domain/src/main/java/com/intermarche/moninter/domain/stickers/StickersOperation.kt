@@ -18,7 +18,8 @@ data class StickersOperation(
         val modalityUrl: String?,
         val landingUrl: String?,
         val bookingUrl: String?,
-        val associatedStoreId: String?) {
+        val associatedStoreId: String?,
+        var balance: Int = 0) {
 
     enum class Status { EARN, END_OF_EARN, BURN_ONLY; }
 }

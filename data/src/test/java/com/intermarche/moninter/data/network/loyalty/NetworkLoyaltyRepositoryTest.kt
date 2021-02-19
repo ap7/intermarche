@@ -10,8 +10,10 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
+import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -84,7 +86,12 @@ class NetworkLoyaltyRepositoryTest {
                             "nbVisitesPourBonus" : "4",
                             "statut" : "OPE",
                             "flagRAZ": "false",
-                            "nbVisitesPrecedent" : "3"
+                            "nbVisitesPrecedent" : "3",
+                            "operationsBalances": [{
+                                "code": "LET",
+                                "balance": 0,
+                                "dateTime": null
+                            }]
                     }"""
             )
         }
@@ -92,17 +99,20 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, cache, localPreferences)
 
         val observer = TestObserver<LoyaltyState>()
-        loyaltyRepository.getLoyaltyInfos("", "", "", any(), ZonedDateTime.now()).subscribe(observer)
+        loyaltyRepository.getLoyaltyInfos(LoyaltyIdentifiers("", "", "", any()), ZonedDateTime.now()).subscribe(observer)
 
         observer.assertValue(LoyaltyState(
                 status = LoyaltyState.Status.OK,
-                infos = LoyaltyState.Infos(loyaltyNumber = "1234567890123456789",
-                                           visitsInProgress = 2,
-                                           minVisitsForBonus = 4,
-                                           balance = 374,
-                                           storeId = "12345",
-                                           dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                                           operational = true)
+                infos = LoyaltyState.Infos(
+                        loyaltyNumber = "1234567890123456789",
+                        visitsInProgress = 2,
+                        minVisitsForBonus = 4,
+                        balance = 374,
+                        storeId = "12345",
+                        dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                        operational = true,
+                        stickersBalances = listOf(
+                            StickersBalance("LET", 0, null)))
         ))
         observer.assertComplete()
         observer.assertNoErrors()
@@ -123,7 +133,7 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, cache, localPreferences)
 
         val observer = TestObserver<LoyaltyState>()
-        loyaltyRepository.getLoyaltyInfos("", "", "", any(), ZonedDateTime.now()).subscribe(observer)
+        loyaltyRepository.getLoyaltyInfos(LoyaltyIdentifiers("", "", "", any()), ZonedDateTime.now()).subscribe(observer)
         observer.assertError { error -> error == LoyaltyException(LoyaltyException.Type.CANCELED) }
     }
 
@@ -137,7 +147,7 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, cache, localPreferences)
 
         val observer = TestObserver<LoyaltyState>()
-        loyaltyRepository.getLoyaltyInfos("", "", "", any(), ZonedDateTime.now()).subscribe(observer)
+        loyaltyRepository.getLoyaltyInfos(LoyaltyIdentifiers("", "", "", any()), ZonedDateTime.now()).subscribe(observer)
         observer.assertError { error -> error is ServiceUnavailableException }
     }
 
@@ -156,7 +166,7 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, cache, localPreferences)
 
         val observer = TestObserver<LoyaltyState>()
-        loyaltyRepository.getLoyaltyInfos("", "", "", any(), ZonedDateTime.now()).subscribe(observer)
+        loyaltyRepository.getLoyaltyInfos(LoyaltyIdentifiers("", "", "", any()), ZonedDateTime.now()).subscribe(observer)
         observer.assertError { error -> error == LoyaltyException(LoyaltyException.Type.BAD_MATCHING) }
     }
 
@@ -175,7 +185,7 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, cache, localPreferences)
 
         val observer = TestObserver<LoyaltyState>()
-        loyaltyRepository.getLoyaltyInfos("", "", "", any(), ZonedDateTime.now()).subscribe(observer)
+        loyaltyRepository.getLoyaltyInfos(LoyaltyIdentifiers("", "", "", any()), ZonedDateTime.now()).subscribe(observer)
         observer.assertError { error -> error == LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD) }
     }
 
@@ -206,12 +216,13 @@ class NetworkLoyaltyRepositoryTest {
                 resetBalanceMeasuredDate = "2018-01-05",
                 resetEndDate = "2018-01-07",
                 bonusSentence = "Bravo !",
-                cardStatus = null
+                cardStatus = null,
+                operationsBalances = emptyList()
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(Single.just(Response.success(response)))
 
         /* WHEN */
-        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname", any()).blockingGet()
+        val loyaltyInfos = repository.getLoyaltyInfos(LoyaltyIdentifiers("number", "firstname", "lastname", any())).blockingGet()
 
         /* THEN */
         assertThat(loyaltyInfos.infos, notNullValue())
@@ -252,13 +263,13 @@ class NetworkLoyaltyRepositoryTest {
                 resetBalance = null,
                 resetBalanceMeasuredDate = null,
                 resetEndDate = null,
-                cardStatus = null
-
+                cardStatus = null,
+                operationsBalances = emptyList()
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(Single.just(Response.success(response)))
 
         /* WHEN */
-        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname", any()).blockingGet()
+        val loyaltyInfos = repository.getLoyaltyInfos(LoyaltyIdentifiers("number", "firstname", "lastname", any())).blockingGet()
 
         /* THEN */
         assertThat(loyaltyInfos.infos, notNullValue())
@@ -294,13 +305,13 @@ class NetworkLoyaltyRepositoryTest {
                 resetBalanceMeasuredDate = "05/01/2018",
                 resetEndDate = "13/01/2018",
                 bonusSentence = "Bravo !",
-                cardStatus = null
-
+                cardStatus = null,
+                operationsBalances = emptyList()
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(Single.just(Response.success(response)))
 
         /* WHEN */
-        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname", any()).blockingGet()
+        val loyaltyInfos = repository.getLoyaltyInfos(LoyaltyIdentifiers("number", "firstname", "lastname", any())).blockingGet()
 
         /* THEN */
         assertThat(loyaltyInfos.infos, notNullValue())
@@ -336,12 +347,13 @@ class NetworkLoyaltyRepositoryTest {
                 resetBalanceMeasuredDate = "05/01/2018",// Unexpected format
                 resetEndDate = "05/01/2018",// Unexpected format
                 bonusSentence = "Bravo !",
-                cardStatus = null
+                cardStatus = null,
+                operationsBalances = emptyList()
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(Single.just(Response.success(response)))
 
         /* WHEN */
-        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname", any()).blockingGet()
+        val loyaltyInfos = repository.getLoyaltyInfos(LoyaltyIdentifiers("number", "firstname", "lastname", any())).blockingGet()
 
         /* THEN */
         assertThat(loyaltyInfos.infos, notNullValue())
@@ -372,7 +384,7 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, mock(), accountService, cache, localPreferences)
 
         // When
-        val test = loyaltyRepository.getLoyaltyInfos("1234567890123456789", "Firstname", "Lastname", any()).test()
+        val test = loyaltyRepository.getLoyaltyInfos(LoyaltyIdentifiers("1234567890123456789", "Firstname", "Lastname", any())).test()
 
         // Then
         test.assertValueCount(1)
@@ -399,14 +411,15 @@ class NetworkLoyaltyRepositoryTest {
                 resetBalanceMeasuredDate = "2018-01-05",
                 resetEndDate = "2018-01-05",
                 bonusSentence = "Bravo !",
-                cardStatus = null
+                cardStatus = null,
+                operationsBalances = emptyList()
         )
         given(loyaltyApi.getLoyaltyInfos(any(), any())).willReturn(Single.just(Response.success(response)))
 
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, mock(), accountService, cache, localPreferences)
 
         // When
-        val test = loyaltyRepository.getLoyaltyInfos("1234567890123456789", "Firstname", "Lastname", LocalDate.of(2020, 1, 1), forceLoad = true, verifyCardStatus = false).test()
+        val test = loyaltyRepository.getLoyaltyInfos(LoyaltyIdentifiers("1234567890123456789", "Firstname", "Lastname", LocalDate.of(2020, 1, 1)), forceLoad = true, verifyCardStatus = false).test()
 
         // Then
         test.assertValueCount(1)

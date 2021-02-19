@@ -29,15 +29,20 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
         private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "loyalty_card/infos"
     }
 
-    override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime, forceLoad: Boolean, verifyCardStatus: Boolean, withCacheFallBack: Boolean): Single<LoyaltyState> {
-        val cacheKey = buildCacheKey(firstName, lastName, cardNumber = loyaltyNumber)
+    override fun getLoyaltyInfos(loyaltyIdentifiers: LoyaltyIdentifiers, dateTime: ZonedDateTime, forceLoad: Boolean, verifyCardStatus: Boolean, withCacheFallBack: Boolean): Single<LoyaltyState> {
+        val cacheKey = buildCacheKey(loyaltyIdentifiers.firstName, loyaltyIdentifiers.lastName, cardNumber = loyaltyIdentifiers.cardNumber)
         if (!forceLoad && !verifyCardStatus) {
             cache.get(cacheKey)?.let {
                 return Single.just(it)
             }
         }
 
-        return Single.fromCallable { createLoyaltyQuery(FeatureFlippingConfig.isLsCardEnabled(), loyaltyNumber, firstName, lastName, birthDate, dateTime) }
+        return Single.fromCallable { createLoyaltyQuery(FeatureFlippingConfig.isLsCardEnabled(),
+                                                        loyaltyIdentifiers.cardNumber,
+                                                        loyaltyIdentifiers.firstName,
+                                                        loyaltyIdentifiers.lastName,
+                                                        loyaltyIdentifiers.birthDate, dateTime)
+            }
                 .flatMap { request ->
                     if (FeatureFlippingConfig.isLsCardEnabled()) if (verifyCardStatus) loyaltyApi.checkCardStatus(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request) else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
                     else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_LEGACY, request)

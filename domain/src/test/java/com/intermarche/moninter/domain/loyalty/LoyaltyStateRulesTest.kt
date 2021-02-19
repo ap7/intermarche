@@ -14,7 +14,8 @@ class LoyaltyStateRulesTest {
                                         balanceReset = null,
                                         minVisitsForBonus = 4,
                                         visitsInProgress = 0,
-                                        operational = true)
+                                        operational = true,
+                                        stickersBalances = emptyList())
 
     @Test
     fun should_get_5percent_bonus_when_loyalty_info_has_0_visits_in_progress() {

@@ -22,10 +22,8 @@ class StickersItemViewModel(model: StickersOperation): AutobindedViewModel {
     val periodEnd: String = model.burnEndDate
     val logoUrl = model.logoUrl
 
-    // Stub values until stickers balance is fetched.
-    private val countValue: Int = 634
-    val count: String = countValue.toString()
-    val countLabelRes = if (countValue <= 1) R.string.stickers_item_counter_label_one
+    val count: String = model.balance.toString()
+    val countLabelRes = if (model.balance <= 1) R.string.stickers_item_counter_label_one
                         else R.string.stickers_item_counter_label
 
     val countDownIconRes = when (model.status) {

@@ -363,7 +363,7 @@ class HomeViewModelTest {
         // Given
         given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount.copy(loyaltyCard = LoyaltyCard("123", "012345")))))
 
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
 
         // When
         viewModel.observeLoyalty()
@@ -417,7 +417,7 @@ class HomeViewModelTest {
     fun should_retry_loyalty_status() {
         // Given
         given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount)))
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
 
         // When
         val testObserver = viewModel.observeLoyalty().test()

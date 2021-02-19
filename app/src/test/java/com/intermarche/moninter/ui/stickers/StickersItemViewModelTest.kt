@@ -75,4 +75,30 @@ class StickersItemViewModelTest {
         assertEquals(R.string.stickers_item_countdown_burn_one, viewModel.countDownLabelRes)
         assertEquals("1", viewModel.countDownDays)
     }
+
+    @Test
+    fun should_display_balance() {
+        // Given
+        val operation = Data.stickersOperation.copy(balance = 1)
+
+        // When
+        viewModel = StickersItemViewModel(operation)
+
+        // Then
+        assertEquals(R.string.stickers_item_counter_label_one, viewModel.countLabelRes)
+        assertEquals("1", viewModel.count)
+    }
+
+    @Test
+    fun should_display_balance_plural() {
+        // Given
+        val operation = Data.stickersOperation.copy(balance = 3)
+
+        // When
+        viewModel = StickersItemViewModel(operation)
+
+        // Then
+        assertEquals(R.string.stickers_item_counter_label, viewModel.countLabelRes)
+        assertEquals("3", viewModel.count)
+    }
 }

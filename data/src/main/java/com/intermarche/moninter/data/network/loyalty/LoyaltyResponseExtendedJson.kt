@@ -28,10 +28,17 @@ data class LoyaltyResponseExtendedJson(@SerializedName(value = "num", alternate 
                                         * Sentence that announces what's up with the current bonus
                                         */
                                        @SerializedName("wordingAvtSocle") val bonusSentence: String?,
-                                       @SerializedName("statut") val cardStatus: String?
+                                       @SerializedName("statut") val cardStatus: String?,
+                                       @SerializedName("operationsBalances") val operationsBalances : List<OperationBalance>?
 ) : LoyaltyResponse() {
     data class ErrorJsonLegacy(@SerializedName("code") val code: Int,
                                @SerializedName("msg") val message: String)
+
+    data class OperationBalance (
+            @SerializedName("code") val code : String,
+            @SerializedName("balance") val balance : Int,
+            @SerializedName("dateTime") val dateTime : String?
+    )
 
 
     companion object {

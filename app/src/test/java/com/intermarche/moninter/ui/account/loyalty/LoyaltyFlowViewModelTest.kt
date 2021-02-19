@@ -188,7 +188,7 @@ class LoyaltyFlowViewModelTest {
 
     fun should_verify_loyalty_card() {
         // Given
-        given(verifyLoyaltyCardUseCase.execute(any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
+        given(verifyLoyaltyCardUseCase.execute(any())).willReturn(Single.just(LoyaltyState(null, OK)))
         form.configure()
         // Then
         viewModel.verifyLoyaltyCard()

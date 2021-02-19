@@ -326,7 +326,7 @@ class UseItmReductionsUseCaseTest {
         given(userProfile.getAccount()).willReturn(
             com.intermarche.moninter.domain.account.Data.partAccount.copy(
                 loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy()))
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any(), any(), any(), any()))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any()))
                 .willReturn(Single.just(
             Data.loyaltyState.copy(infos = Data.loyaltyState.infos!!.copy(balance = 900))
         ))

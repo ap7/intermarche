@@ -329,13 +329,15 @@ class DomainModule {
         pdvPiloteRepo: RemotePilotPdvRepo,
         onlinePreferences: OnlinePreferences,
         mobileLandingRepository: MobileLandingRepository,
-        stickersOperationsRepository: StickersOperationsRepository
-    ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository)
+        stickersOperationsRepository: StickersOperationsRepository,
+        loyaltyRepository: LoyaltyRepository
+    ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository)
 
     @Provides
     @Singleton
     fun provideOrderPlacedPageUseCase(userProfile: UserProfile,pagedOrderPlacedRepository: PagedOrderPlacedRepository):OrderPlacedPageUseCase{
         return  OrderPlacedPageUseCase(pagedOrderPlacedRepository,userProfile)
     }
+
 }
 

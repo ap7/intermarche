@@ -14,7 +14,8 @@ data class LoyaltyState(val infos: Infos?,
                      val dateTime: ZonedDateTime,
                      val bonusSentence: String? = null,
                      val balanceReset: BalanceReset? = null,
-                     val operational: Boolean)
+                     val operational: Boolean,
+                     val stickersBalances: List<StickersBalance>)
 
     /**
      * Information about balance reset. A balance reset is when the fidelized user loses what he had gained.
@@ -25,6 +26,11 @@ data class LoyaltyState(val infos: Infos?,
             val lastUpdateDate: LocalDate,
             val endDate: LocalDate
     )
+
+    data class StickersBalance(
+            val code: String,
+            val balance: Int,
+            val dateTime: ZonedDateTime?)
 
     enum class Status {
         OK, CANCELED, NO_LOYALTY, NOT_CONNECTED, INELIGIBLE,CHECK

@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
+import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -221,7 +222,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                            }
                                        }
                                    }
-                                   else -> manageLoyalty(account, loyaltyCard, force)
+                                   else -> manageLoyalty(account, force)
                                }
                                listener?.sendLoyaltyScreenTag()
                            },
@@ -253,15 +254,14 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * *********************************************/
 
 
-    private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard, force: Boolean) {
+    private fun manageLoyalty(account: Account, force: Boolean) {
         localAccount = account
         loadVouchers(force)
         isWaitingForActivation = false
+
+        val loyaltyIdentifier = account.toLoyaltyIdentifiers()!!
         compositeDisposable += loyaltyRepository.getLoyaltyInfos(
-                loyaltyNumber = loyaltyCard.cardNumber,
-                firstName = account.firstName!!,
-                lastName = account.lastName!!,
-                birthDate = account.birthDate,
+                loyaltyIdentifiers = loyaltyIdentifier,
                 dateTime = ZonedDateTime.now(),
                 forceLoad = force
         )

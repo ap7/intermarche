@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -158,13 +159,15 @@ class UseItmReductionsUseCase(
     }
 
     private fun getLoyaltyCardInfo(loyaltyCard: Account.LoyaltyCard): Single<LoyaltyState> {
-        return loyaltyRepository.getLoyaltyInfos(
-                loyaltyNumber = loyaltyCard.cardNumber,
-                firstName = requireAccount().firstName?: "",
-                lastName = requireAccount().lastName?: "",
-                birthDate = requireAccount().birthDate,
-                forceLoad = true,
-                withCacheFallBack = false)
+        val loyaltyIdentifiers = userProfile.getAccount()?.toLoyaltyIdentifiers()
+        return if (loyaltyIdentifiers != null) {
+            loyaltyRepository.getLoyaltyInfos(
+                    loyaltyIdentifiers = loyaltyIdentifiers,
+                    forceLoad = true,
+                    withCacheFallBack = false)
+        } else {
+            Single.error(IllegalStateException("Loyalty identifiers should be valid at this point !"))
+        }
     }
 
     private fun requireAccount(): Account {

@@ -69,6 +69,7 @@ private fun ProductEntity.asDomain(isCurrentBenefitEnabled: Boolean = false) = P
         libelleGrammage = libelleGrammage,
         weightUnit = weightUnit,
         itemId = itemId,
+        category = category,
         itemParentId = itemParentId
 )
 
@@ -107,6 +108,7 @@ private fun Product.asEntity() = ProductEntity(
         libelleGrammage = libelleGrammage,
         weightUnit = weightUnit,
         itemId = itemId,
+        category = category,
         itemParentId = itemParentId
 )
 
@@ -305,7 +307,8 @@ data class ProductEntity(
         @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
         @SerializedName("poidsUnite") val weightUnit: Int? = null,
         @SerializedName("itemId") val itemId: String? = null,
-        @SerializedName("itemParentId") val itemParentId: String? = null)
+        @SerializedName("itemParentId") val itemParentId: String? = null,
+        @SerializedName("categorie")val category: String?=null)
 
 data class CollectorEntity(
         @SerializedName("collectorLabel") val collectorLabel: String,

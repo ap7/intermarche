@@ -25,7 +25,6 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.QuantityFormatter
-import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
@@ -208,7 +207,7 @@ class CheckoutConflictViewHolder(inflater: LayoutInflater, parent: ViewGroup) :
         }
         productOriginView?.apply {
             item.productOrigin?.let {
-                wording = it.toOriginFormat(this.context)
+                wording = it
                 show()
             } ?: go()
         }

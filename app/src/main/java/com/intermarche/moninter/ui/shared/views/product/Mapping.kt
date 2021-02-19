@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.shared.views.product
 
+import android.annotation.SuppressLint
+import com.google.zxing.common.StringUtils
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decorateLabel
@@ -78,7 +80,7 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
                 WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION).format(PriceFormatter.format(locale, currency, unitAmount),
                                                                                                              DateFormatter.format(it))
             } ?: WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION_WITHOUT_END_DATE)
-                            .format(PriceFormatter.format(locale, currency, unitAmount))
+                    .format(PriceFormatter.format(locale, currency, unitAmount))
             BenefitType.AMOUNT -> expirationDate?.let {
                 WordingServiceImp.getStringByName(BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION)
                         .format(DateFormatter.format(it))
@@ -125,7 +127,6 @@ fun Benefit.toDescription(locale: Locale): String = when (this) {
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
 }
 
-//TODO test
 fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resources: AndroidResources, lotListProducts: List<LotProductItem>? = null): CellProductModel {
     return CellProductModel(this,
                             quantity = item?.quantityIncrementCount ?: lotListProducts?.firstOrNull{it.productId == this.idProduit}?.quantity ?: 0,
@@ -138,10 +139,22 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                             benefitDescription = benefit?.toDescription(locale),
                             pictogramsToQuickView = pictosToQuickView(),
                             importantPictoViewModel = chooseImportantPictoAsViewModel(),
-                            productOrigin = productOrigin,
+                            productOrigin = productOrigin.formatOrigin(),
                             marketPlaceSeller = marketPlace?.seller?.name,
                             offerId = marketPlace?.offerId,
                             marketPlaceDelivery = getDeliveryLabel(resources))
+}
+@SuppressLint("DefaultLocale")
+fun String?.formatOrigin():String{
+    return this?.let {
+        if (this=="-"){
+            ""
+        }else {
+            it.split(" ").map {
+                it.toLowerCase().capitalize()
+            }.joinToString(" ")
+        }
+    }?:""
 }
 
 fun lotProductToCellModel(product: Product, locale: Locale, resources: AndroidResources): CellProductModel {
@@ -156,7 +169,7 @@ fun lotProductToCellModel(product: Product, locale: Locale, resources: AndroidRe
                             benefitDescription = product.benefit?.toDescription(locale),
                             pictogramsToQuickView = product.pictosToQuickView(),
                             importantPictoViewModel = product.chooseImportantPictoAsViewModel(),
-                            productOrigin = product.productOrigin,
+                            productOrigin = product.productOrigin.formatOrigin(),
                             marketPlaceSeller = null,
                             offerId = null,
                             marketPlaceDelivery = null,

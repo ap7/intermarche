@@ -54,7 +54,8 @@ data class Product(
         val libelleGrammage: String? = null,
         val weightUnit: Int? = null,
         @Transient val provider: String? = null,
-        @Transient val isRecommended: Boolean = false) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
+        @Transient val isRecommended: Boolean = false,
+        val category: String?=null) : Parcelable, BaseScoreInnitObject(customProductScoreInnit = customProductScoreInnit, standardProductScoreInnit = standardProductScoreInnit) {
 
     enum class LotType {
         PICNIC,

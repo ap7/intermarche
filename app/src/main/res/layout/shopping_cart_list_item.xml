@@ -44,6 +44,16 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@drawable/ic_product_no_visual" />
 
+    <TextView style="@style/AppTheme.TextAppearence.ProductCell.ProductCategory"
+         android:id="@+id/cart_product_category"
+        android:layout_height="wrap_content"
+        android:layout_width="@dimen/value_0dp"
+         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/cart_item_image"
+        app:layout_constraintStart_toStartOf="@+id/cart_item_image"
+        app:layout_constraintTop_toBottomOf="@+id/cart_item_image"
+        tools:text="Cat. 2" />
+
     <Space android:id="@+id/space"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -54,29 +64,24 @@
         app:layout_constraintTop_toTopOf="@+id/cart_item_image" />
 
     <!-- Product origin -->
-    <TextView android:id="@+id/cart_item_product_origin"
-        style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+    <TextView style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
         android:background="@color/white_eighty"
-        android:ellipsize="end"
-        android:maxLines="2"
-        android:paddingTop="@dimen/value_4dp"
-        app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
-        app:layout_constraintEnd_toEndOf="@id/cart_item_image"
-        app:layout_constraintStart_toStartOf="@id/cart_item_image"
-        app:layout_constraintTop_toBottomOf="@id/space"
-        tools:text="Origine : UNION EUROPEENNE" />
-
-
-
-    <TextView android:id="@+id/cart_item_volume"
-        style="@style/AppTheme.TextAppearence.ProductCell.Volume"
-        android:layout_width="wrap_content"
+        android:id="@+id/cart_item_product_origin"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/value_4dp"
+        android:layout_width="0dp"
+        android:paddingTop="@dimen/value_4dp"
+        app:layout_constraintEnd_toEndOf="@+id/cart_item_conditioning"
+        app:layout_constraintStart_toStartOf="@+id/cart_item_conditioning"
+        app:layout_constraintTop_toBottomOf="@+id/cart_item_conditioning"
+        tools:text="UNION EUROPEENNE" />
+
+
+    <TextView style="@style/AppTheme.TextAppearence.ProductCell.Volume"
         android:background="@drawable/volume_textview_shape"
-        app:layout_constraintBottom_toTopOf="@id/cart_item_product_origin"
+        android:id="@+id/cart_item_volume"
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
         app:layout_constraintStart_toStartOf="@id/cart_item_image"
         tools:text="6x50cl" />
 
@@ -140,7 +145,7 @@
         app:layout_constraintEnd_toEndOf="@id/cart_item_description"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="@id/cart_item_description"
-        app:layout_constraintTop_toBottomOf="@id/cart_item_conditioning"
+        app:layout_constraintTop_toBottomOf="@id/cart_item_product_origin"
         tools:text="Robert"
         tools:visibility="visible" />
 
@@ -206,7 +211,7 @@
         app:layout_constraintEnd_toEndOf="@id/cart_item_total_price"
         tools:text="5,45 €" />
 
-    <com.intermarche.moninter.ui.widget.PriceOutlineTextView
+    <TextView
 		android:id="@+id/cart_item_total_price"
         style="@style/AppTheme.TextAppearence.ProductCell.Price"
         android:layout_width="wrap_content"

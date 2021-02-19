@@ -1360,6 +1360,7 @@
     <string name="account_address_edit_check_zipcode_info">Avant de compléter votre adresse nous allons vérifier que celle-ci est desservie.</string>
     <string name="delivery_shipping_address_zipcode_not_served">Cette ville n\'est pas desservie par le magasin</string>
     <string name="product_cell_origine">Origine :%1$s%2$s</string>
+    <string name="product_cell_category">CAT. %1$s</string>
 
     <string name="product_details_section_infos">Informations</string>
     <string name="product_details_section_nutrition">Nutrition</string>

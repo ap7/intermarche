@@ -41,8 +41,10 @@ import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
+import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
@@ -258,6 +260,8 @@ class SubstitutableProductViewModel(private val cartItem: Item,
 
     private val product = cartItem.product
 
+    val origin = product.productOrigin.formatOrigin()
+
     //================================================
     // Exposed data
     //================================================
@@ -268,6 +272,7 @@ class SubstitutableProductViewModel(private val cartItem: Item,
     val priceOrigin: CharSequence? = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale,
                                                                                                       currency,
                                                                                                       1) else null
+
     val pricePerUnit: CharSequence? = product.toPricePerUnitLabel(locale)
     val benefit: UiBenefit? = product.benefit?.toUiBenefit(resources, locale, currency)
     val hasBenefit: Boolean = product.benefit != null
@@ -278,6 +283,12 @@ class SubstitutableProductViewModel(private val cartItem: Item,
     val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
     var isChecked: ObservableBoolean = ObservableBoolean(cartItem.acceptsSubstitution)
+
+    val isCategoryVisible = product.category!=null
+
+    fun getProductCategory(context: Context):String{
+        return product.category?.toCategoryFormat(context)?:""
+    }
 
     fun onProductClick() {
         if (!isSubstitutable) return

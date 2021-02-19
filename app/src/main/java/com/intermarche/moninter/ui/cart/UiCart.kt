@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
+import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
@@ -60,7 +61,8 @@ data class UiCartItem(val cartItem: Item,
                       val importantPicto: ImportantPictoViewModel?,
                       val isAvailable: Boolean,
                       val marketPlaceSeller: String?,
-                      val marketPlaceDelivery: String?) : MixedDelegate.Item {
+                      val marketPlaceDelivery: String?,
+                      val productCategory: String?=null) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
 
@@ -182,11 +184,11 @@ fun Collection<Item>.toUiCart(locale: Locale,
 }
 
 fun Collection<Item>.toUiCartV2(sellerName: String, locale: Locale,
-                              currency: Currency,
-                              resources: AndroidResources,
+                                currency: Currency,
+                                resources: AndroidResources,
                                 economies : Double,
-                              totalPrice: Double,
-                              isUserSignedIn: Boolean): UiCartV2 {
+                                totalPrice: Double,
+                                isUserSignedIn: Boolean): UiCartV2 {
     val hasASubstitutableItem = this.substitutables.count() > 0
     val numberOfChosenItems = this.substitutables.count { it.acceptsSubstitution }
     val containsAvailableItems = this.any { it.product.isAvailable }
@@ -228,10 +230,11 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                totalPrice = decoratePrice(resources, locale, currency),
                                                                                totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),
                                                                                volume = product.toVolumeLabel(locale),
-                                                                               productOrigin = product.productOrigin,
+                                                                               productOrigin = product.productOrigin?.formatOrigin()?:"",
                                                                                benefit = getBenefit()?.toUiBenefit(resources, locale, currency),
                                                                                isAvailable = isAvailable, //don't have Stock
                                                                                importantPicto = product.chooseImportantPictoAsViewModel(),
+                                                                               productCategory = product.category,
                                                                                marketPlaceSeller = if (product.isMarketPlace) {
                                                                                    product.marketPlace?.offers?.firstOrNull { it.offerId == offerId }?.seller?.name
                                                                                            ?: kotlin.run {
@@ -265,7 +268,7 @@ fun Item.toUiConflictCartItem(type: ConflictItemType,
                                                                                                productPrice = product.toPricePerUnitLabel(locale),
                                                                                                totalPrice = decoratePrice(resources, locale, currency),
                                                                                                volume = product.toVolumeLabel(locale),
-                                                                                               productOrigin = product.productOrigin,
+                                                                                               productOrigin = product.productOrigin.formatOrigin(),
                                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                                isAvailable = isAvailable, //don't have Stock
                                                                                                typeConflict = type,

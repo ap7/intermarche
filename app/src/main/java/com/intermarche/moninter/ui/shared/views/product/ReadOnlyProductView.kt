@@ -12,7 +12,6 @@ import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
@@ -63,9 +62,13 @@ class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = fa
             }
 
             productOriginView.apply {
-                product?.productOrigin?.let {
-                    wording = it.toOriginFormat(this.context)
-                    show()
+                product?.productOrigin?.formatOrigin()?.let {
+                    if (it.isNotBlank()){
+                        wording = it
+                        show()
+                    }else{
+                        go()
+                    }
                 } ?: go()
             }
 

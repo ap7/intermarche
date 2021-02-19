@@ -107,44 +107,59 @@
             tools:visibility="visible" />
 
 
-        <ImageView android:id="@+id/search_result_cell_image"
-            gray="@{!model.isAvailable}"
+        <ImageView gray="@{!model.isAvailable}"
             imageUrl="@{model.imageUrl}"
             onError="@{@drawable/ic_product_error}"
             placeholder="@{@drawable/bg_product_placeholder}"
-            android:layout_width="100dp"
+            android:contentDescription="@null"
+            android:id="@+id/search_result_cell_image"
             android:layout_height="100dp"
             android:layout_marginStart="@dimen/value_8dp"
             android:layout_marginTop="@dimen/value_8dp"
-            android:contentDescription="@null"
-            bind:layout_constraintStart_toEndOf="@id/check_deleteFromList"
+            android:layout_width="100dp"
+            app:layout_constraintVertical_bias="0"
+             bind:layout_constraintStart_toEndOf="@id/check_deleteFromList"
             bind:layout_constraintTop_toBottomOf="@+id/score_container"
             tools:src="@drawable/ic_product_error" />
 
-        <TextView android:id="@+id/search_result_product_origin"
-            style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
-            visible="@{model.origin != null}"
+        <Space visible="@{!model.isCategoryVisible}"
+            android:layout_height="4dp"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_4dp"
-            android:layout_marginBottom="@dimen/value_8dp"
-            android:background="@color/white_eighty"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:paddingTop="@dimen/value_4dp"
-            android:text="@{model.getProductOrigin(context)}"
-            bind:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
-            bind:layout_constraintStart_toStartOf="@id/search_result_cell_image"
-            bind:layout_constraintTop_toBottomOf="@id/search_result_cell_image"
-            tools:text="Origine : UNION EUROPEENNE" />
+            android:id="@+id/margin_image"
+            app:layout_constraintEnd_toEndOf="@+id/search_result_cell_image"
+            app:layout_constraintStart_toStartOf="@+id/search_result_cell_image"
+            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_image" />
 
-        <View android:layout_width="0dp"
+        <TextView style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
+            visible="@{model.origin !=null}"
+            android:id="@+id/search_result_product_origin"
+            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:text="@{model.origin}"
+            app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
+            tools:text="FRANCE" />
+
+        <TextView style="@style/AppTheme.TextAppearence.ProductCell.ProductCategory"
+            visible="@{model.isCategoryVisible}"
+            android:id="@+id/search_result_product_category"
+            android:layout_height="wrap_content"
+            android:layout_width="@dimen/value_0dp"
+            android:text="@{model.getProductCategory(context)}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
+            app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
+            app:layout_constraintTop_toBottomOf="@+id/margin_image"
+            tools:text="Cat. 2" />
+
+        <View android:id="@+id/view"
             android:layout_height="8dp"
+            android:layout_width="0dp"
             bind:layout_constraintBottom_toBottomOf="parent"
             bind:layout_constraintEnd_toEndOf="@id/search_result_cell_image"
             bind:layout_constraintStart_toStartOf="@id/search_result_cell_image"
-            bind:layout_constraintTop_toBottomOf="@+id/search_result_product_origin"
-            bind:layout_constraintVertical_bias="0" />
+            bind:layout_constraintTop_toBottomOf="@+id/search_result_product_origin" bind:layout_constraintVertical_bias="0" />
 
         <!-- Packaging -->
         <TextView android:id="@+id/search_result_cell_volume"
@@ -208,7 +223,7 @@
 
         <Space android:id="@+id/origin_price_space"
             android:layout_width="60dp"
-            android:layout_height="7dp"
+            android:layout_height="2dp"
             bind:layout_constraintStart_toStartOf="@id/search_result_cell_price"
             bind:layout_constraintTop_toTopOf="@id/search_result_cell_price" />
 
@@ -249,7 +264,7 @@
             android:visibility="gone"
             bind:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
             bind:layout_constraintStart_toStartOf="@id/search_result_cell_description"
-            bind:layout_constraintTop_toBottomOf="@id/search_result_cell_conditioning"
+            bind:layout_constraintTop_toBottomOf="@id/search_result_product_origin"
             tools:visibility="gone" />
 
 
@@ -266,15 +281,16 @@
             tools:visibility="gone" />
 
 
-        <TextView android:id="@+id/search_result_cell_origin_price"
-            style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
-            android:layout_width="wrap_content"
+        <TextView style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
+            android:id="@+id/search_result_cell_origin_price"
             android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
             android:text="@{model.priceOrigin}"
+            app:layout_constraintVertical_bias="1"
+            app:layout_constraintTop_toBottomOf="@+id/pictos"
             bind:layout_constraintBottom_toBottomOf="@+id/origin_price_space"
             bind:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
-            tools:text="5,45 €"
-            tools:visibility="visible" />
+            tools:text="5,45 €" tools:visibility="visible" />
 
         <TextView android:id="@+id/search_result_cell_price"
             style="@style/AppTheme.TextAppearence.ProductCell.Price"
@@ -310,7 +326,7 @@
             bind:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
             bind:layout_constraintTop_toBottomOf="@+id/pictos"
             bind:layout_constraintVertical_bias="1"
-            tools:visibility="visible"
+            tools:visibility="gone"
             android:alpha="@{model.productInfoUnavailableType.alpha}"
             visible="@{model.productInfoUnavailableType!=null}"
             style="@style/AppTheme.ProductCell.UnavailableProduct">

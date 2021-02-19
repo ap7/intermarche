@@ -21,8 +21,8 @@ import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.GATagButtonView
+import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.android.toOriginFormat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
@@ -57,10 +57,17 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
     private val marketPlaceSellerView = view.findViewById<TextView>(R.id.market_place_seller)
     private val marketPlaceDeliveryView = view.findViewById<TextView>(R.id.market_place_delivery)
     private val unitsPerWeightView = view.findViewById<TextView>(R.id.cart_item_units_per_weight)
+    private val productCategoryTextView = view.findViewById<TextView>(R.id.cart_product_category)
 
     override fun bindItem(item: UiCartItem) {
 
         item.apply {
+           if (this.productCategory?.isNotBlank() == true){
+                productCategoryTextView.show()
+                productCategoryTextView.text = this.productCategory.toCategoryFormat(view.context)
+            }else{
+                productCategoryTextView.go()
+            }
             view.setOnClickListener {
                 if (this.cartItem.product.isAvailable) {
                     callbacks.onProductClick(item = this.cartItem)
@@ -92,7 +99,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             }
             productOriginView.apply {
                 productOrigin?.let {
-                    wording = it.toOriginFormat(this.context)
+                    wording = it
                     show()
                 } ?: go()
             }

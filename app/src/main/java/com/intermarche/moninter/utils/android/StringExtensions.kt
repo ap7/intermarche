@@ -30,10 +30,8 @@ fun String.toHtmlSpanned(): Spanned {
 
 fun String.withAppearance(context: Context, @StyleRes appearance: Int) = toSpannable().withSpan(TextAppearanceSpan(context, appearance))
 
-fun String.toOriginFormat(context: Context): String = if (this.split(' ').size == 1) {
-    context.resources.getString(R.string.product_cell_origine, "\n", this.toUpperCase())
-} else {
-    context.resources.getString(R.string.product_cell_origine, " ", this.toUpperCase())
+fun String.toCategoryFormat(context: Context): String {
+    return context.resources.getString(R.string.product_cell_category,this)
 }
 
 fun String.containsHtml(): Boolean {

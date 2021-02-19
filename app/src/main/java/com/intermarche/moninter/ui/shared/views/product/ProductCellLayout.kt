@@ -11,6 +11,7 @@ import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.Space
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -34,8 +35,8 @@ import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import com.intermarche.moninter.utils.android.toOriginFormat
 import kotlinx.android.synthetic.main.product_list_item.view.*
 import kotlin.properties.Delegates
 
@@ -85,10 +86,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val addToShoppingListButton by bindView<ImageView>(R.id.add_product_to_list_button)
     val imageAvoid by bindView<ImageView>(R.id.image_avoid)
     val flashSaleContainer by bindView<ConstraintLayout>(R.id.flash_sale_container)
+    val spaceImage by bindView<Space>(R.id.margin_image)
     private val scoreText by bindView<TextView>(R.id.score_text)
     private val scoreContainer by bindView<View>(R.id.score_container)
     private val scoreBorder by bindView<View>(R.id.score_border)
     private val innitBorder by bindView<ImageView>(R.id.innit_border_color)
+    private val categoryTextView by bindView<TextView>(R.id.search_result_product_category)
 
     private var listener: ProductClickListener? = null
     var hasImportantPicto: Boolean = false
@@ -133,6 +136,16 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             scoreBorder.go()
             innitBorder.go()
         }
+        categoryTextView.apply {
+            if (model.product.category?.isNotBlank() == true){
+                spaceImage.go()
+                show()
+            } else{
+                spaceImage.show()
+                go()
+            }
+            text = model.product.category?.toCategoryFormat(context)?:""
+        }
 
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
         model.apply {
@@ -170,11 +183,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     show()
                 }
             } ?: volumeTextView.go()
-            productOriginTextView.apply {
-                productOrigin?.let {
-                    wording = it.toOriginFormat(this.context)
-                    show()
-                } ?: go()
+            productOriginTextView.apply { productOrigin.let {
+                    if (it.isBlank()){
+                        go()
+                    }else{
+                        wording = it
+                        show()
+                    }
+                }
             }
             pictogramView.apply {
                 model.product.pictograms.firstOrNull { it.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.let {
@@ -367,7 +383,7 @@ data class CellProductModel(val product: Product,
                             val benefitDescription: String?,
                             val importantPictoViewModel: ImportantPictoViewModel?,
                             val pictogramsToQuickView: List<Product.Pictogram>,
-                            val productOrigin: String?,
+                            val productOrigin: String,
                             val marketPlaceSeller: String?,
                             val offerId: String? = null,
                             val marketPlaceDelivery: String?) : ItemListModels() {

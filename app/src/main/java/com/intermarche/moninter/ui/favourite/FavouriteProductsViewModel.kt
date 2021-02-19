@@ -75,7 +75,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.android.toOriginFormat
+import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.countNumberOfPages
 import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.Observable
@@ -787,6 +787,7 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
     private var countDownTimerFlashSale: CountDownTimer? = null
     val scoreInnitFormatted: String = cellModel.product.getScoreInnit()?.formattedScore() ?: ""
     val productScoreInnit = cellModel.product.getScoreInnit()
+    val isCategoryVisible = cellModel.product.category?.isNotBlank()?:false
 
 
     init {
@@ -801,8 +802,8 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
 
     }
 
-    fun getProductOrigin(context: Context): String? {
-        return cellModel.productOrigin?.toOriginFormat(context)
+    fun getProductCategory(context: Context):String{
+        return cellModel.product.category?.toCategoryFormat(context)?:""
     }
 
     var isAddToListVisible = listener != null
@@ -831,11 +832,6 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
 
     fun isAvoidableScore() = productScoreInnit?.isAvoidableScore() ?: false
 
-    fun getScoreInnitColor(): Int? {
-        return productScoreInnit?.getScoreColor()
-    }
-
-    fun getOrigin(context: Context): String = cellModel.productOrigin?.toOriginFormat(context) ?: ""
 
     @get:Bindable
     val isExpanded: Boolean

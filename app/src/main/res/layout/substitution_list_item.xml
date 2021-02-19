@@ -59,6 +59,18 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:src="@drawable/ic_product_error" />
 
+            <TextView style="@style/AppTheme.TextAppearence.ProductCell.ProductCategory"
+                visible="@{model.isCategoryVisible}"
+                android:id="@+id/search_result_product_category"
+                android:layout_height="wrap_content"
+                android:layout_width="@dimen/value_0dp"
+                android:text="@{model.getProductCategory(context)}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/cart_item_image"
+                app:layout_constraintStart_toStartOf="@id/cart_item_image"
+                app:layout_constraintTop_toBottomOf="@id/cart_item_image"
+                tools:text="Cat. 2" />
+
             <TextView android:id="@+id/cart_item_volume"
                 style="@style/AppTheme.TextAppearence.ProductCell.Volume"
                 visible="@{model.hasVolume}"
@@ -83,6 +95,17 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette" />
 
+            <TextView style="@style/AppTheme.TextAppearence.ProductCell.ProductOrigin"
+                visible="@{model.origin != null}"
+                android:id="@+id/search_result_product_origin"
+                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:text="@{model.origin}"
+                app:layout_constraintEnd_toEndOf="@+id/cart_item_description"
+                app:layout_constraintStart_toStartOf="@+id/cart_item_description"
+                app:layout_constraintTop_toBottomOf="@+id/cart_item_conditioning"
+                tools:text="FRANCE" />
+
 
             <TextView android:id="@+id/cart_item_conditioning"
                 style="@style/AppTheme.TextAppearence.Cart.Item.Conditioning"
@@ -96,14 +119,13 @@
 
             <!-- Important Picto -->
 
-            <include android:id="@+id/cart_item_important_picto"
-                layout="@layout/product_important_picto_view"
-                android:layout_width="wrap_content"
+            <include layout="@layout/product_important_picto_view"
+                android:id="@+id/cart_item_important_picto"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_8dp"
-                android:visibility="gone"
+                android:layout_width="wrap_content" android:visibility="gone"
                 app:layout_constraintStart_toStartOf="@id/cart_item_description"
-                app:layout_constraintTop_toBottomOf="@id/cart_item_conditioning"
+                app:layout_constraintTop_toBottomOf="@+id/search_result_product_origin"
                 bind:model="@{model.importantPictoViewModel}"
                 tools:visibility="visible" />
 
@@ -144,16 +166,14 @@
                 tools:text="3,60 €" />
 
             <!-- Price / Unit -->
-            <TextView android:id="@+id/cart_item_product_price"
-                style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
+            <TextView style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
                 visible="@{model.pricePerUnit!=null}"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/value_8dp"
-                android:layout_marginEnd="@dimen/value_8dp"
                 android:gravity="end"
+                android:id="@+id/cart_item_product_price"
+                android:layout_height="wrap_content" android:layout_marginEnd="@dimen/value_8dp"
+                android:layout_width="wrap_content"
                 android:text="@{model.pricePerUnit}"
-                app:layout_constraintBottom_toBottomOf="@id/cart_item_image"
+                app:layout_constraintBottom_toBottomOf="@+id/cart_item_benefit"
                 app:layout_constraintEnd_toEndOf="parent"
                 tools:text="36,00 €/Kg" />
         </androidx.constraintlayout.widget.ConstraintLayout>

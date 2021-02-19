@@ -185,7 +185,7 @@ class UiOrderDetailsProductTest {
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
         //then
         val styleSpan = decoratePrice.getSpans(0, decimalSeparatorIndex - 1, RelativeSizeSpan::class.java)
-        Truth.assertThat((styleSpan[0].sizeChange)).isEqualTo(1.55f)
+        Truth.assertThat((styleSpan[0].sizeChange)).isEqualTo(1f)
     }
 
     @Test

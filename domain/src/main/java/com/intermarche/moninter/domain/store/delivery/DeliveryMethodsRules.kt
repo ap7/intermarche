@@ -105,11 +105,11 @@ private fun DeliveryMethod.getFees(timeSlot: TimeSlot) = mutableListOf<Fee>().ap
 fun Store.AccessMode.toFeeType() = if (this == Store.AccessMode.SHIPPING) DELIVERY else PREPARATION
 
 
-fun formatDeliveryDatePackages(leadTimeToShip:Int?, fullDate:Boolean):String?{
+fun formatDeliveryDatePackages(leadTimeToShip:Int?, fullDate:Boolean,date:Calendar?=null):String?{
     return leadTimeToShip?.let {
-        val now = Calendar.getInstance()
-        now.add(Calendar.DATE, it)
-        (if (fullDate) fullDatePackgesFormatter else datePackgesFormatter ).format(now.time) ?:"$leadTimeToShip jour(s)"
+        val baseDate:Calendar = date?: Calendar.getInstance()
+        baseDate.add(Calendar.DATE, it)
+        (if (fullDate) fullDatePackgesFormatter else datePackgesFormatter ).format(baseDate.time) ?:"$leadTimeToShip jour(s)"
     }
 
 }

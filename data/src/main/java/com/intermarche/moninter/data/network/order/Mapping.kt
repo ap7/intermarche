@@ -18,10 +18,10 @@ import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedSlot
 import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.ShippingDetails
-import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -123,26 +123,28 @@ internal fun String?.toStatus(): Status = when (this) {
     else -> throw IllegalArgumentException("status not known $this")
 }
 
-val orderPlacedSlotDateTimeFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mmZ")
-fun ShippingDetailsJson.toDomain() =ShippingDetails(label = selectedShippingTypeName,price = selectedShippingTypePrice,shippingTypeEnum = selectedShippingTypeId,leadTimeToShipDate = formatDeliveryDatePackages(leadTimeToShip,true)!!)
+fun ShippingDetailsJson.toDomain(createdDate:ZonedDateTime) =ShippingDetails(label = selectedShippingTypeName,price = selectedShippingTypePrice,shippingTypeEnum = selectedShippingTypeId,leadTimeToShipDate = formatDeliveryDatePackages(leadTimeToShip,true,createdDate.toCalendar())!!)
 fun OrderPlacedPageResponseJson.toDomain() =OrderPlacedPageResult(total=total,customerId = customerId,size = size,page = page,ordersPlaced = subOrders.map { it.toDomain() })
-fun OrderPlacedV2Json.toDomain()=OrderPlacedV2(id=id,
-                                               seller = CartSeller(id=seller.id,name = seller.name),
-                                               items = items.map { it.toDomain() },
-                                               amount = amount,
-                                               shippingAddress = shippingAddress.toString(),
-                                               billingAddress = billingAddress.toString(),
-                                               slot = slot.toDomain(),
-                                               catalog = catalog,
-                                               createdDate = createdDate.toZonedDateTime(),
-                                               statusDate = statusDate.toZonedDateTime(),
-                                               storeId = storeId,
-                                               status = try {
-                                                   enumValueOf<ORDER_STATUS>(status)
-                                               }catch (e:IllegalArgumentException){
-                                                   ORDER_STATUS.UNKNOWN
-                                               },
-                                               shippingDetails = shippingDetailsJson?.toDomain())
+fun OrderPlacedV2Json.toDomain(): OrderPlacedV2 {
+    val createdDateFormatted = createdDate.toZonedDateTime()
+    return  OrderPlacedV2(id=id,
+                          seller = CartSeller(id=seller.id,name = seller.name),
+                          items = items.map { it.toDomain() },
+                          amount = amount,
+                          shippingAddress = shippingAddress.toString(),
+                          billingAddress = billingAddress.toString(),
+                          slot = slot.toDomain(),
+                          catalog = catalog,
+                          createdDate = createdDateFormatted,
+                          statusDate = statusDate.toZonedDateTime(),
+                          storeId = storeId,
+                          status = try {
+                              enumValueOf<ORDER_STATUS>(status)
+                          }catch (e:IllegalArgumentException){
+                              ORDER_STATUS.UNKNOWN
+                          },
+                          shippingDetails = shippingDetailsJson?.toDomain(createdDateFormatted))
+}
 fun OrderPlacedSlotJson.toDomain()=OrderPlacedSlot(beginDate = beginDate.toZonedDateTime(),endDate = endDate.toZonedDateTime())
 
 fun OrderPlacedItemJson.toDomain()= OrderPlacedItem(id=id,itemParentId = itemParentId,label = label,price = price,picture = picture,quantity = quantity)

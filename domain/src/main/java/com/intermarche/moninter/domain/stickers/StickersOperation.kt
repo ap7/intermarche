@@ -16,7 +16,7 @@ data class StickersOperation(
         val color: String?,
         val description: String?,
         val modalityUrl: String?,
-        val landingUrl: String?,
+        val landingUrl: String,
         val bookingUrl: String?,
         val associatedStoreId: String?,
         var balance: Int = 0) {

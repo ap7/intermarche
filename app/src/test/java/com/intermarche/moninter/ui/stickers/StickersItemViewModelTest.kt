@@ -1,22 +1,40 @@
 package com.intermarche.moninter.ui.stickers
 
 import android.os.Build
+import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.BURN_ONLY
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.EARN
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.END_OF_EARN
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import junit.framework.Assert.assertEquals
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.BDDMockito
+import org.mockito.Mock
+import org.mockito.Mockito
+import org.mockito.Mockito.verify
+import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class StickersItemViewModelTest {
 
+    @Mock private lateinit var parentViewModel: StickersViewModel
+
     lateinit var viewModel: StickersItemViewModel
+
+    @Before
+    fun setup() {
+        MockitoAnnotations.initMocks(this)
+    }
 
     @Test
     fun should_expose_model_data() {
@@ -24,7 +42,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation
 
         // When
-        viewModel = StickersItemViewModel(operation)
+        viewModel = StickersItemViewModel(operation, parentViewModel)
 
         // Then
         assertEquals(operation.title, viewModel.title)
@@ -40,7 +58,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(status = EARN, earnCountDown = 3)
 
         // When
-        viewModel = StickersItemViewModel(operation)
+        viewModel = StickersItemViewModel(operation, parentViewModel)
 
         // Then
         assertEquals(R.drawable.ic_time_remaining_ok, viewModel.countDownIconRes)
@@ -54,7 +72,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(status = END_OF_EARN, earnCountDown = 1)
 
         // When
-        viewModel = StickersItemViewModel(operation)
+        viewModel = StickersItemViewModel(operation, parentViewModel)
 
         // Then
         assertEquals(R.drawable.ic_time_remaining_warning, viewModel.countDownIconRes)
@@ -68,7 +86,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(status = BURN_ONLY, burnCountDown = 1)
 
         // When
-        viewModel = StickersItemViewModel(operation)
+        viewModel = StickersItemViewModel(operation, parentViewModel)
 
         // Then
         assertEquals(R.drawable.ic_time_remaining_error, viewModel.countDownIconRes)
@@ -82,7 +100,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(balance = 1)
 
         // When
-        viewModel = StickersItemViewModel(operation)
+        viewModel = StickersItemViewModel(operation, parentViewModel)
 
         // Then
         assertEquals(R.string.stickers_item_counter_label_one, viewModel.countLabelRes)
@@ -95,10 +113,58 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(balance = 3)
 
         // When
-        viewModel = StickersItemViewModel(operation)
+        viewModel = StickersItemViewModel(operation, parentViewModel)
 
         // Then
         assertEquals(R.string.stickers_item_counter_label, viewModel.countLabelRes)
         assertEquals("3", viewModel.count)
+    }
+
+    @Test
+    fun should_go_to_url_when_click_details() {
+        // Given
+        val operation = Data.stickersOperation.copy(
+                shortName = "PYREX",
+                landingUrl = "http://landingpyrex")
+
+        viewModel = StickersItemViewModel(operation, parentViewModel)
+        // When
+
+        viewModel.onClickDetails(null)
+
+        // Then
+        verify(parentViewModel).openUrl(eq("http://landingpyrex"))
+    }
+
+    @Test
+    fun should_go_to_url_when_click_modalities() {
+        // Given
+        val operation = Data.stickersOperation.copy(
+                shortName = "PYREX",
+                modalityUrl = "http://modalitiespyrex")
+
+        viewModel = StickersItemViewModel(operation, parentViewModel)
+        // When
+
+        viewModel.onClickModalities(null)
+
+        // Then
+        verify(parentViewModel).openUrl(eq("http://modalitiespyrex"))
+    }
+
+    @Test
+    fun should_go_to_shop_when_click_shop() {
+        // Given
+        val operation = Data.stickersOperation.copy(
+                shortName = "PYREX",
+                associatedStoreId = "1234")
+
+        viewModel = StickersItemViewModel(operation, parentViewModel)
+        // When
+
+        viewModel.onClickShop(null)
+
+        // Then
+        verify(parentViewModel).goToShop(eq("1234"))
     }
 }

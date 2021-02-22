@@ -6,10 +6,13 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.event.Event
+import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -21,14 +24,15 @@ import java.security.InvalidParameterException
 
 class StickersViewModel(
         private val isHighlightShownUseCase: IsHighlightShownUseCase,
-        private val stickersUseCase: StickersUseCase
-) : ViewModel() {
+        private val stickersUseCase: StickersUseCase) : ViewModel() {
 
     val isShowManualOnStart get() = isHighlightShownUseCase.canShowHighlight(Highlights.STICKERS_MANUAL)
 
     val stickers = MutableLiveData<List<AutobindedViewModel>>(listOf(LoaderAutobindedViewModel()))
 
     val actionFinish = MutableLiveData<Boolean>()
+    val actionOpenUrl = LiveEvent<String>()
+    val actionGoToShop = LiveEvent<String>()
 
     fun onClickBack() {
         actionFinish.value = true
@@ -48,6 +52,14 @@ class StickersViewModel(
         }
     }
 
+    fun openUrl(url: String) {
+        actionOpenUrl.pushEvent(url)
+    }
+
+    fun goToShop(shopId: String) {
+        actionGoToShop.pushEvent(shopId)
+    }
+
     // Lifecycle
     private val compositeDisposable = CompositeDisposable()
 
@@ -58,7 +70,9 @@ class StickersViewModel(
                 .subscribe({ operations ->
 
                     if (operations.isNotEmpty()) {
-                        stickers.value = operations.map { StickersItemViewModel(it) }
+                        stickers.value = operations.map {
+                            StickersItemViewModel(it, this)
+                        }
                     } else {
                        stickers.value = listOf(EmptyStateViewModel(
                                titleRes = R.string.stickers_nocampaign_title,

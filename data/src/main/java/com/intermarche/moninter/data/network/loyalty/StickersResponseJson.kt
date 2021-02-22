@@ -47,7 +47,7 @@ data class PromoStickersResponseJson(
                 color = color,
                 description = description,
                 modalityUrl = links.find { it.type == "modality" }?.url,
-                landingUrl = links.find { it.type == "landing" }?.url,
+                landingUrl = links.find { it.type == "landing" }!!.url,
                 bookingUrl = links.find { it.type == "booking" }?.url,
                 associatedStoreId = associatedStoreId
         )

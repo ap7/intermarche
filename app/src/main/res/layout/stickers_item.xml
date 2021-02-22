@@ -17,7 +17,7 @@
             android:background="@color/grey_header"
             android:orientation="vertical">
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="@dimen/stickers_item_width"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/white"
                 android:clipToPadding="false"
@@ -150,8 +150,9 @@ au prix du carton."
                     android:gravity="center"
                     />
 
-                <Button
+                <com.intermarche.moninter.ui.widget.GATagButtonView
                     android:id="@+id/buttonDetails"
+                    style="@style/AppTheme.Button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/stickers_item_action_details"
@@ -160,49 +161,57 @@ au prix du carton."
                     app:layout_constraintBottom_toBottomOf="parent"
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingEnd="@dimen/value_16dp"
-                    android:visibility="gone"
+                    android:onClick="@{model::onClickDetails}"
+                    app:eventName="@string/interaction_stickers_open_details"
+                    app:eventLabel="@{model.shortName}"
                     />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <TextView
-                android:id="@+id/button_products"
+            <com.intermarche.moninter.ui.widget.GATagTextView
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/value_48dp"
+                android:layout_height="@dimen/stickers_link_height"
                 style="@style/AppTheme.TextAppearance.Bold"
                 android:paddingLeft="@dimen/value_16dp"
                 android:paddingRight="@dimen/value_16dp"
                 android:gravity="center_vertical"
-                tools:text="Produits partenaires"
-                android:drawableLeft="@drawable/ic_service_cadis"
+                android:text="@string/stickers_item_action_shop"
+                android:drawableStart="@drawable/ic_cadi_16dp"
                 android:drawablePadding="@dimen/value_16dp"
                 android:background="?attr/selectableItemBackground"
+                android:onClick="@{model::onClickShop}"
+                app:eventName="@string/interaction_stickers_open_shop"
+                app:eventLabel="@{model.shortName}"
+                />
+            <com.intermarche.moninter.ui.widget.GATagTextView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/stickers_link_height"
+                style="@style/AppTheme.TextAppearance.Bold"
+                android:paddingLeft="@dimen/value_16dp"
+                android:paddingRight="@dimen/value_16dp"
+                android:gravity="center_vertical"
+                android:text="@string/stickers_item_action_share"
+                android:drawableStart="@drawable/ic_gift_16dp"
+                android:drawablePadding="@dimen/value_16dp"
+                android:background="?attr/selectableItemBackground"
+                android:onClick="@{model::onClickShare}"
+                app:eventName="@string/interaction_stickers_open_share"
+                app:eventLabel="@{model.shortName}"
                 android:visibility="gone"
                 />
-            <TextView
+            <com.intermarche.moninter.ui.widget.GATagTextView
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/value_48dp"
+                android:layout_height="@dimen/stickers_link_height"
                 style="@style/AppTheme.TextAppearance.Bold"
                 android:paddingLeft="@dimen/value_16dp"
                 android:paddingRight="@dimen/value_16dp"
                 android:gravity="center_vertical"
-                tools:text="Produits partenaires"
-                android:drawableLeft="@drawable/ic_service_cadis"
+                android:text="@string/stickers_item_action_modalities"
+                android:drawableStart="@drawable/ic_external_link"
                 android:drawablePadding="@dimen/value_16dp"
                 android:background="?attr/selectableItemBackground"
-                android:visibility="gone"
-                />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/value_48dp"
-                style="@style/AppTheme.TextAppearance.Bold"
-                android:paddingLeft="@dimen/value_16dp"
-                android:paddingRight="@dimen/value_16dp"
-                android:gravity="center_vertical"
-                tools:text="Produits partenaires"
-                android:drawableLeft="@drawable/ic_service_cadis"
-                android:drawablePadding="@dimen/value_16dp"
-                android:background="?attr/selectableItemBackground"
-                android:visibility="gone"
+                visible="@{model.isModalityVisible}"
+                android:onClick="@{model::onClickModalities}"
+                app:eventName="@string/interaction_stickers_open_modalities"
+                app:eventLabel="@{model.shortName}"
                 />
 
         </LinearLayout>

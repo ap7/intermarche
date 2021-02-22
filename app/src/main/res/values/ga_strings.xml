@@ -106,4 +106,10 @@
     <string name="interaction_search_product_shelf_item">interaction_search_product_shelf_item</string>
     <string name="interaction_stickers_enter_rubric">interaction_stickers_enter_rubric</string>
     <string name="event_label_access">acceder</string>
+
+    <string name="interaction_stickers_open_details">interaction_stickers_open_details</string>
+    <string name="interaction_stickers_open_shop">interaction_stickers_open_shop</string>
+    <string name="interaction_stickers_open_share">interaction_stickers_open_share</string>
+    <string name="interaction_stickers_open_modalities">interaction_stickers_open_modalities</string>
+
 </resources>

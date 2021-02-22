@@ -23,13 +23,12 @@
         android:id="@+id/carousel"
         android:layout_width="wrap_content"
         android:minWidth="@dimen/stickers_item_width"
-        android:layout_height="@dimen/stickers_item_width"
         verticalSpaceDp="@{16}"
         horizontalSpaceDp="@{16}"
+        android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/app_bar"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/page_indicator"
         />
 
     <com.google.android.material.tabs.TabLayout

@@ -2051,7 +2051,11 @@
     <string name="stickers_item_countdown_earn_one">Jour avant la fin de l’opération</string>
     <string name="stickers_item_countdown_burn">Jours pour utiliser vos vignettes</string>
     <string name="stickers_item_countdown_burn_one">Jour pour utiliser vos vignettes</string>
-    <string name="stickers_item_action_details">Détails de l’opération</string>
+    <string name="stickers_item_action_details">En savoir plus sur l’opération</string>
+    <string name="stickers_item_action_shop">Voir les produits partenaires</string>
+    <string name="stickers_item_action_share">Offrir mes vignettes</string>
+    <string name="stickers_item_action_modalities">Voir les modalités de l’opération</string>
+
 
     <!--order mkp-->
     <string name="seller_order_title">Vendu et expedié par</string>

@@ -1,15 +1,22 @@
 package com.intermarche.moninter.ui.stickers
 
+import android.view.View
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.BURN_ONLY
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.EARN
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.END_OF_EARN
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.goTo
 
-class StickersItemViewModel(model: StickersOperation): AutobindedViewModel {
+class StickersItemViewModel(
+        private val model: StickersOperation,
+        private val parentViewModel: StickersViewModel
+        ): AutobindedViewModel {
 
     ///////////////////////////////////////////////////////
     // Exposed fields
@@ -18,6 +25,7 @@ class StickersItemViewModel(model: StickersOperation): AutobindedViewModel {
     override val variable: Int = BR.model
 
     val title = model.title
+    val shortName = model.shortName
     val periodStart: String = model.startDate
     val periodEnd: String = model.burnEndDate
     val logoUrl = model.logoUrl
@@ -46,6 +54,26 @@ class StickersItemViewModel(model: StickersOperation): AutobindedViewModel {
         BURN_ONLY -> if (countDownDaysValue <= 1)
             R.string.stickers_item_countdown_burn_one
         else R.string.stickers_item_countdown_burn
+    }
+
+    val isModalityVisible = model.modalityUrl != null
+    val isShopVisible = model.associatedStoreId != null
+
+    fun onClickDetails(view: View?) {
+        parentViewModel.openUrl(model.landingUrl)
+    }
+
+    fun onClickShop(view: View?) {
+        model.associatedStoreId?.let { parentViewModel.goToShop(it) }
+    }
+
+
+    fun onClickShare(view: View?) {
+        // to be done with share funcitonnality.
+    }
+
+    fun onClickModalities(view: View?) {
+        model.modalityUrl?.let { parentViewModel.openUrl(it) }
     }
 
 }

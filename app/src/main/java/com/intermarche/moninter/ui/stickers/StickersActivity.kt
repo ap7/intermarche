@@ -15,8 +15,12 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SnapHelper
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.StickersActivityBinding
+import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -52,6 +56,10 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
         }
 
         viewModel.actionFinish.observe(this, Observer { if (it) finish() })
+        viewModel.actionOpenUrl.observe(this, EventObserver { openCustomTab(it) })
+        viewModel.actionGoToShop.observe(this, EventObserver {
+            goTo(ShopActivity.createIntent(this, it))
+        })
 
         if (viewModel.isShowManualOnStart) {
             showManual()

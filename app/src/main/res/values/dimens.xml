@@ -101,6 +101,6 @@
 
     <!-- Stickers -->
     <dimen name="stickers_item_width">325dp</dimen>
-    <dimen name="stickers_item_height">416dp</dimen>
-
+    <dimen name="stickers_item_maxheight">450dp</dimen>
+    <dimen name="stickers_link_height">44dp</dimen>
 </resources>

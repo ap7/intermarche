@@ -90,6 +90,8 @@ class DeliveryMethodsMainViewModel(
 
     val deliveryMethodsViewModel = MutableLiveData<DeliveryMethodsViewModel>()
 
+    var onCumbersomeDeletionEvent = MutableLiveData<Boolean>()
+
     init {
         resetData()
     }
@@ -110,6 +112,7 @@ class DeliveryMethodsMainViewModel(
 
     fun deleteCumbersomeProducts() {
         removeItemsForDeliveryUseCase.removeCumbersomeItems()
+        onCumbersomeDeletionEvent.value = true
     }
 
     fun updateNeedBag(needBag: Boolean) {

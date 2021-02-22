@@ -112,4 +112,7 @@
     <string name="interaction_stickers_open_share">interaction_stickers_open_share</string>
     <string name="interaction_stickers_open_modalities">interaction_stickers_open_modalities</string>
 
+    <string name="interaction_unavailable_product">interaction_unavailable_product</string>
+    <string name="interaction_find_product">interaction_find_product</string>
+    <string name="interaction_ask_product">interaction_ask_product</string>
 </resources>

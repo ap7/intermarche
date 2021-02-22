@@ -42,11 +42,15 @@ import javax.inject.Inject
 class ScanResultFragment : BottomSheetDialogFragment() {
     lateinit var binding: ScanResultLayoutBinding
 
-    @Inject lateinit var scanResultViewModelFactory: ScanResultViewModelFactory
+    @Inject
+    lateinit var scanResultViewModelFactory: ScanResultViewModelFactory
 
-    @Inject lateinit var tagManager: TagManager
-    @Inject lateinit var tagContext: TagContext
-    @Inject lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
+    @Inject
+    lateinit var tagManager: TagManager
+    @Inject
+    lateinit var tagContext: TagContext
+    @Inject
+    lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
     var toolbarExpanded = false
     var previousState = STATE_COLLAPSED
 
@@ -72,7 +76,7 @@ class ScanResultFragment : BottomSheetDialogFragment() {
                 scanResultViewModelFactory.supply(it)
             }
             shoppingCartToolbarViewModel = shoppingCartToolbarViewModelFactory.create(ShoppingCartToolbarViewModel::class.java)
-            shoppingCartToolbarViewModel.searchClicked.observe(this, Observer {searchType ->
+            shoppingCartToolbarViewModel.searchClicked.observe(this, Observer { searchType ->
                 // When the user clicks on the search icon (while in the ScanResultFragment) we dismiss the BottomSheet to allow the scan back
                 dismiss()
             })
@@ -200,7 +204,7 @@ class ScanResultFragment : BottomSheetDialogFragment() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return if (item.itemId == android.R.id.home) {
+        return if (previousState == STATE_EXPANDED && item.itemId == android.R.id.home) {
             dismiss()
             true
         } else super.onOptionsItemSelected(item)

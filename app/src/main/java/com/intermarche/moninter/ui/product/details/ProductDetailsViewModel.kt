@@ -101,8 +101,10 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                    private val dynamicPositionsRepository: DynamicPositionsRepository) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
 
     private val searchTextVisibility : ObservableBoolean = ObservableBoolean(false)
+    val productUnavailable = ((productDetails?.product) ?: product).productInfoUnavailableType == PRODUCT_NOT_SOLD_IN_PDV
     val productInfoUnavailableType = ((productDetails?.product) ?: product).productInfoUnavailableType
     val isScanExtendedEnabled = FeatureFlippingConfig.isScanExtendedEnabled()
+    val isScanExtendedCTAEnabled = FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()
     val onLabelClicked  :MutableLiveData<Pair<Int,Int>> = MutableLiveData()
     val onSimilarOfferUpdated : MutableLiveData<String> = MutableLiveData()
     val onExpendLabels :MutableLiveData<Boolean> = MutableLiveData()
@@ -112,6 +114,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val onOpenQuantityPicker : MutableLiveData<QuantityUpdateParams> = MutableLiveData()
     val onDetailSellerClick:MutableLiveData<String> = MutableLiveData()
     val onEcoTaxClick : MutableLiveData<Unit> = MutableLiveData()
+    val onProductUnavailableClicked : MutableLiveData<Int> = MutableLiveData()
     val onAddToCart:MutableLiveData<AddToCartParams> = MutableLiveData()
     val onAddToShoppingListClick : MutableLiveData<AddToShoppingList> = MutableLiveData()
     val onLotProductCompositionClick : MutableLiveData<Product> = MutableLiveData()
@@ -356,6 +359,18 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         onEcoTaxClick.value = Unit
     }
 
+    fun unavailableClick() {
+        onProductUnavailableClicked.value = R.string.interaction_unavailable_product
+    }
+
+    fun unavailableFindClick() {
+        onProductUnavailableClicked.value = R.string.interaction_find_product
+    }
+
+    fun unavailableAskClick() {
+        onProductUnavailableClicked.value = R.string.interaction_ask_product
+    }
+
     fun onInnitTopClicked() {
         innitTopClickedObservable.value = true
     }
@@ -515,6 +530,10 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     fun sendAlternativeProductInteraction() {
         if (productAlternatives.get()?.showIncentiveBlock == true) tagManager.sendAlternativeProductsInteraction()
+    }
+
+    fun getProductCategory(): String {
+        return productDetails?.idTypeStockage ?: ""
     }
 
     private fun onFinishedFlashSaleCountDown() {
@@ -908,7 +927,8 @@ val Product.productInfoUnavailableType: ProductInfoUnavailableType?
         }
 
 enum class ProductInfoUnavailableType(val specialLabel: Int, val alpha: Float = 1.0F, val picto: Int?,val enableFavoriteList:Boolean) {
-    PRODUCT_NOT_SOLD_IN_PDV(specialLabel = R.string.product_not_availble, alpha = 0.5F, enableFavoriteList=false, picto = if (FeatureFlippingConfig.isScanExtendedEnabled()) R.drawable.ic_unavailble_catalogue else null), PRODUCT_STOCK_ZERO(specialLabel = R.string.product_soon_availble, enableFavoriteList = true, picto= if (FeatureFlippingConfig.isScanExtendedEnabled()) R.drawable.ic_unavailable_zero_stock else null)
+    PRODUCT_NOT_SOLD_IN_PDV(specialLabel = R.string.product_not_availble, alpha = 0.5F, enableFavoriteList=false, picto = if (FeatureFlippingConfig.isScanExtendedEnabled()) R.drawable.ic_unavailble_catalogue else null),
+    PRODUCT_STOCK_ZERO(specialLabel = R.string.product_soon_availble, enableFavoriteList = true, picto= if (FeatureFlippingConfig.isScanExtendedEnabled()) R.drawable.ic_unavailable_zero_stock else null)
 }
 
 data class AddToShoppingList(val product: Product,val productNutrition: ProductNutrition?)

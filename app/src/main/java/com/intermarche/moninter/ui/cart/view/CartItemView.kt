@@ -8,7 +8,6 @@ import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.getUnitsPerWeight
 import com.intermarche.moninter.domain.cart.CartType
-import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getQuantity
@@ -73,12 +72,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                     callbacks.onProductClick(item = this.cartItem)
                 }
             }
-            if (typeCart == ITM) {
-                moreMenuCartPictoIcon.show()
-            } else {
-                moreMenuCartPictoIcon.go()
-            }
-
 
             descriptionView.apply {
                 wording = description
@@ -152,9 +145,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                     productPriceView.go()
                 }
                 availableView.show()
-                if (typeCart == ITM) {
-                    moreMenuCartPictoIcon.show()
-                }
                 unavailableView.hide()
                 benefitView.show()
 
@@ -171,9 +161,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                     setOnClickListener { callbacks.onQuantityClick(cartItem) }
                 }
             } else {
-                if (typeCart == ITM) {
-                    moreMenuCartPictoIcon.go()
-                }
                 quantityReadOnlyView.wording = quantity
                 availableView.hide()
                 benefitView.go()
@@ -202,14 +189,23 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
                 }
                 setOnClickListener { callbacks.onReplaceClick(cartItem) }
             }
-            moreMenuCartPictoIcon.setOnClickListener { view ->
-                view.showPopupMenu(R.menu.cart_item_menu) {
-                    when (it.itemId) {
-                        R.id.cart_item_add_comment -> callbacks.onAddCommentClick(cartItem)
-                        R.id.remove_cart_item -> callbacks.onDeleteClick(cartItem)
+
+            if (this.cartItem.product.isMarketPlace) {
+                moreMenuCartPictoIcon.go()
+            } else {
+                if (isAvailable) {
+                    moreMenuCartPictoIcon.show()
+                    moreMenuCartPictoIcon.setOnClickListener { view ->
+                        view.showPopupMenu(R.menu.cart_item_menu) {
+                            when (it.itemId) {
+                                R.id.cart_item_add_comment -> callbacks.onAddCommentClick(cartItem)
+                                R.id.remove_cart_item -> callbacks.onDeleteClick(cartItem)
+                            }
+                        }
                     }
-                }
+                } else moreMenuCartPictoIcon.go()
             }
+
             if (cartItem.comment.isNullOrEmpty()) {
                 productCommentPictoIcon.go(true)
             } else {

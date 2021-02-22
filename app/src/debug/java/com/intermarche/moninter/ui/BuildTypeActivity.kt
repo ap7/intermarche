@@ -27,6 +27,7 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.utils.*
+import com.usabilla.sdk.ubform.Usabilla
 import javax.inject.Inject
 
 

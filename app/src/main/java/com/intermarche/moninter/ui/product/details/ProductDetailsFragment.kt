@@ -9,6 +9,7 @@ import android.transition.TransitionManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.NestedScrollView
@@ -20,16 +21,18 @@ import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
 import com.getkeepsafe.taptargetview.TapTargetView
 import com.getkeepsafe.taptargetview.TapTargetView.Listener
+import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.layout
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
 import com.intermarche.moninter.domain.onboarding.Highlights
+import com.intermarche.moninter.domain.onboarding.Highlights.USABILLA_EVENT_UNAVAILABLE_SCROLL
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.system.USABILLA_EVENT_SCROLL_UNAVAILABLE
+import com.intermarche.moninter.system.USABILLA_FORM_CLICK_UNAVAILABLE
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
@@ -39,13 +42,13 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
-import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.Companion
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.NavigationTabs
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.NavigationTabs.ALTERNATE
 import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.databinding.isPartiallyVisible
 import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.ui.widget.HighlightFeatureView
 import com.intermarche.moninter.utils.getTopCoordinateOfChild
@@ -53,30 +56,43 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
-import kotlinx.android.synthetic.main.order_recap_activity.*
+import com.intermarche.moninter.utils.*
+import com.usabilla.sdk.ubform.Usabilla
+import com.usabilla.sdk.ubform.UsabillaFormCallback
+import com.usabilla.sdk.ubform.sdk.form.FormClient
+import kotlinx.android.synthetic.main.product_details_fragment.*
+import kotlinx.android.synthetic.main.product_details_unavailable.*
+
 import timber.log.Timber
 
-open class ProductDetailsFragment: BaseFragment() {
-    companion object{
+open class ProductDetailsFragment : BaseFragment() {
+    companion object {
         private const val DELAY_TIME_SCROLL: Long = 300
 
     }
-    open val viewModel : ProductDetailsViewModel by activityViewModels<ProductDetailsViewModel>()
+
+    open val viewModel: ProductDetailsViewModel by activityViewModels<ProductDetailsViewModel>()
 
     private val highLightFeatureProduct by lazy<HighlightFeatureView> {
         binding.root.findViewById(R.id.highLightFeatureProduct)
     }
     private var isScrollToNutritionTableEnabled = false
+    private var hasSeenUnavailable = false
+
     //Since the highlight display is tied to the scroll in the activity, we use a boolean as an intermediate value, to avoid hundreds of call to the sharedPrefs (hide detection & co)
     private var highLightFeatureProductCanBeDisplayed = false
+    private var canInspectScrollForUsabilla = false
+
     //Used while showing highlights to block the tabbar display
     private var blockTabBarDisplay = false
-    private var lastTabList : List<NavigationTabs> = emptyList()
+    private var lastTabList: List<NavigationTabs> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
+        canInspectScrollForUsabilla = highlightUtils.canShowHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
         super.onCreate(savedInstanceState)
     }
+
     private val listenerTabsNavigation = object : OnTabSelectedListener {
         override fun onTabSelected(tab: Tab?) {
             scrollToTab(tab)
@@ -101,7 +117,7 @@ open class ProductDetailsFragment: BaseFragment() {
     }
 
     private fun updateScrollTabValue(scrollY: Int) {
-        if (scrollY  > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true && !blockTabBarDisplay) {
+        if (scrollY > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true && !blockTabBarDisplay) {
             binding.navBarSectionsProduct.show(true)
             if (highLightFeatureProductCanBeDisplayed) {
                 if (viewModel.liveDataNavigationTabs.value?.contains(ALTERNATE) == true) {
@@ -146,33 +162,34 @@ open class ProductDetailsFragment: BaseFragment() {
         }
 
     }
+
     lateinit var binding: ProductDetailsFragmentBinding
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding  = DataBindingUtil.inflate<ProductDetailsFragmentBinding>(inflater, layout.product_details_fragment, container, false)
-        binding.model=viewModel
-        if (this is ScanProductDetailsFragment){
+        binding = DataBindingUtil.inflate<ProductDetailsFragmentBinding>(inflater, R.layout.product_details_fragment, container, false)
+        binding.model = viewModel
+        if (this is ScanProductDetailsFragment) {
             viewModel.initViewModel()
         }
         viewModel.onSimilarOfferUpdated.observe(viewLifecycleOwner, Observer {
             binding.scrollView.smoothScrollTo(0, 0)
-            activity?.let {context->
+            activity?.let { context ->
                 it?.let {
-                    tagManager.tagEvent(context = context, appellant = getString(string.interaction_seller_other_offre_product), eventLabel = it)
+                    tagManager.tagEvent(context = context, appellant = getString(R.string.interaction_seller_other_offre_product), eventLabel = it)
                 }
             }
         })
         viewModel.onLabelClicked.observe(viewLifecycleOwner, Observer {
-            onLabelClicked(it.first,it.second)
+            onLabelClicked(it.first, it.second)
         })
         viewModel.innitTopClickedObservable.observe(viewLifecycleOwner, Observer {
             scrollToView(binding.root.findViewById(R.id.score_container), true)
         })
-        viewModel.onExpendLabels.observe(viewLifecycleOwner, Observer {expanded->
+        viewModel.onExpendLabels.observe(viewLifecycleOwner, Observer { expanded ->
             if (expanded) {
                 Handler().postDelayed({
-                                          scrollToView(binding.root.findViewById(R.id.product_qualification_details), false)
-                                      }, DELAY_TIME_SCROLL)
+                    scrollToView(binding.root.findViewById(R.id.product_qualification_details), false)
+                }, DELAY_TIME_SCROLL)
             }
         })
 
@@ -191,12 +208,12 @@ open class ProductDetailsFragment: BaseFragment() {
 
                 if (isScrollToNutritionTableEnabled) {
                     Handler().postDelayed({
-                                              activity?.let {
-                                                  if (!it.isFinishing)scrollToView(binding.nutritionTable, true)
-                                              }
+                        activity?.let {
+                            if (!it.isFinishing) scrollToView(binding.nutritionTable, true)
+                        }
 
 
-                                          }, DELAY_TIME_SCROLL)
+                    }, DELAY_TIME_SCROLL)
 
                 } else {
                     isScrollToNutritionTableEnabled = true
@@ -208,12 +225,12 @@ open class ProductDetailsFragment: BaseFragment() {
         })
         viewModel.scrollToAlternativesObservable.observe(viewLifecycleOwner, Observer {
             Handler().postDelayed({
-                                      scrollToView(binding.productAlternativesContainer, true)
+                scrollToView(binding.productAlternativesContainer, true)
 
-                                  }, DELAY_TIME_SCROLL)
+            }, DELAY_TIME_SCROLL)
         })
         binding.nutritionTabs.getTabAt(1)?.apply {
-            this.customView = layoutInflater.inflate(layout.innit_tab_layout, container, false)
+            this.customView = layoutInflater.inflate(R.layout.innit_tab_layout, container, false)
             this.select()
         }
 
@@ -229,7 +246,7 @@ open class ProductDetailsFragment: BaseFragment() {
             }
         })
 
-        viewModel.onAddToCart.observe(viewLifecycleOwner, Observer{ addToCartParams->
+        viewModel.onAddToCart.observe(viewLifecycleOwner, Observer { addToCartParams ->
             addToShoppingCart(addToCartParams.product, tagManager = tagManager, isInDetails = true, productNutrition = addToCartParams.productNutrition, action = { quantity ->
                 viewModel.updateItemQuantity(addToCartParams.product, quantity, offerId = addToCartParams.offerId)
             }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(addToCartParams.product)))
@@ -245,16 +262,16 @@ open class ProductDetailsFragment: BaseFragment() {
                 goTo(ShoppingCartActivity.createIntent(it))
             }
         })
-        viewModel.onOpenQuantityPicker.observe(viewLifecycleOwner, Observer {quantityUpdateParams->
-            activity?.let {context->
-                quantityUpdateParams?.let {paramas->
-                    QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull {paramas.product.idProduit == it.productId }?.quantity
+        viewModel.onOpenQuantityPicker.observe(viewLifecycleOwner, Observer { quantityUpdateParams ->
+            activity?.let { context ->
+                quantityUpdateParams?.let { paramas ->
+                    QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
                             ?: paramas.quantityIncrementCount, offerId = paramas.offerId)
                 }
             }
         })
 
-        viewModel.onDetailSellerClick.observe(viewLifecycleOwner, Observer {url->
+        viewModel.onDetailSellerClick.observe(viewLifecycleOwner, Observer { url ->
             activity?.let {
                 try {
                     if (url != null) {
@@ -277,6 +294,15 @@ open class ProductDetailsFragment: BaseFragment() {
             }
         })
 
+        viewModel.onProductUnavailableClicked.observe(viewLifecycleOwner, Observer { technicalName ->
+            (activity as? BaseActivity)?.let {
+                openFormInFragment(USABILLA_FORM_CLICK_UNAVAILABLE, R.id.container_usabilla_fp)
+                tagManager.tagEvent(it, appellant = getString(technicalName), eventLabel = viewModel.getProductCategory(), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
+                highlightUtils.asSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
+                canInspectScrollForUsabilla = false
+            }
+        })
+
         viewModel.onShowStatePopup.observe(viewLifecycleOwner, Observer {
             activity?.let {
                 val alertDialogBuilder = AlertDialog.Builder(it)
@@ -291,16 +317,16 @@ open class ProductDetailsFragment: BaseFragment() {
 
         })
 
-        viewModel.onLotProductCompositionClick.observe(viewLifecycleOwner, Observer {productLocal->
-            activity?.let {context->
+        viewModel.onLotProductCompositionClick.observe(viewLifecycleOwner, Observer { productLocal ->
+            activity?.let { context ->
                 productLocal?.let {
                     goTo(ProductDetailsActivity.createIntent(context, product = productLocal, from = null))
                 }
             }
         })
 
-        viewModel.onAddToShoppingListClick.observe(viewLifecycleOwner, Observer {params->
-            activity?.let {context->
+        viewModel.onAddToShoppingListClick.observe(viewLifecycleOwner, Observer { params ->
+            activity?.let { context ->
                 params?.let {
                     tagManager.sendAddToCartECom(it.product, context, 1, 0, form = SHOPPING_LIST, isInDetails = true, productNutrition = it.productNutrition)
                     tagManager.sendAddToSHoppingListInteractionEvent(context, it.product.idProduit)
@@ -308,8 +334,8 @@ open class ProductDetailsFragment: BaseFragment() {
                 }
             }
         })
-        viewModel.onShowDetails.observe(viewLifecycleOwner, Observer {productLocal->
-            activity?.let {context->
+        viewModel.onShowDetails.observe(viewLifecycleOwner, Observer { productLocal ->
+            activity?.let { context ->
                 productLocal?.let {
                     goTo(ProductDetailsActivity.createIntent(context, productLocal, null))
                 }
@@ -337,13 +363,13 @@ open class ProductDetailsFragment: BaseFragment() {
         })
 
         viewModel.goToAdditivesExplanationObservable.observe(viewLifecycleOwner, Observer {
-            activity?.let {context->
+            activity?.let { context ->
                 goTo(ProductAdditivesExplanationActivity.createIntent(context, it))
 
             }
         })
         viewModel.scoreInnitNutritionExplanationClickedObservable.observe(viewLifecycleOwner, Observer {
-            activity?.let {context->
+            activity?.let { context ->
                 ScoreInnitExplanationDialogFragment.newInstance(nutritionMode = true).apply {
                     this.show(context.supportFragmentManager, "InnitNutritionExplanationDialogFragment")
                 }
@@ -371,11 +397,11 @@ open class ProductDetailsFragment: BaseFragment() {
     }
 
     private fun highLightInnitScore() {
-        (activity as? AppCompatActivity)?.let { context->
+        (activity as? AppCompatActivity)?.let { context ->
             scrollToViewDelayedAndTrigger(binding.detailsProductHeader) {
                 viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                     val viewHighlighted = if (it) binding.root.findViewById<View>(R.id.image_avoid_score) else binding.root.findViewById<View>(R.id.divider_score_container)
-                    highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, string.score_highlight_product_title, string.score_highlight_product_desc, listener = object : Listener() {
+                    highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc, listener = object : Listener() {
                         override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
                             super.onTargetDismissed(view, userInitiated)
                             highlightSequence()
@@ -394,9 +420,9 @@ open class ProductDetailsFragment: BaseFragment() {
 
 
     private fun highLightAdditives() {
-        (activity as? AppCompatActivity)?.let { context->
-            scrollToViewDelayedAndTrigger(binding.root.findViewById<View>(R.id.text_additives_know_more)){
-                highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_ADDITIVES, binding.root.findViewById<View>(R.id.text_additives_know_more), string.score_highlight_product_additives_title, string.score_highlight_product_additives_desc, listener = object : Listener() {
+        (activity as? AppCompatActivity)?.let { context ->
+            scrollToViewDelayedAndTrigger(binding.root.findViewById<View>(R.id.text_additives_know_more)) {
+                highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_ADDITIVES, binding.root.findViewById<View>(R.id.text_additives_know_more), R.string.score_highlight_product_additives_title, R.string.score_highlight_product_additives_desc, listener = object : Listener() {
                     override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
                         super.onTargetDismissed(view, userInitiated)
                         resetScreenStateAfterHighlightsDisplay()
@@ -412,21 +438,21 @@ open class ProductDetailsFragment: BaseFragment() {
         blockTabBarDisplay = false
     }
 
-    private fun scrollToViewDelayedAndTrigger(view: View, funct: () -> Unit = {  }) {
+    private fun scrollToViewDelayedAndTrigger(view: View, funct: () -> Unit = { }) {
         Handler().postDelayed({
-                                  binding.scrollView.smoothScrollBy(0, binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - binding.navBarSectionsProduct.height - (binding.scrollView.height / 2))
-                                  Handler().postDelayed({ funct.invoke() }, DELAY_TIME_SCROLL)
-                              }, DELAY_TIME_SCROLL)
+            binding.scrollView.smoothScrollBy(0, binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - binding.navBarSectionsProduct.height - (binding.scrollView.height / 2))
+            Handler().postDelayed({ funct.invoke() }, DELAY_TIME_SCROLL)
+        }, DELAY_TIME_SCROLL)
     }
     //endregion
 
     //region Tabs
     private fun createTabsFromSections(list: List<NavigationTabs>) {
         // We construct the title and the anchor view for each enum needed
-        if (list==lastTabList) return
+        if (list == lastTabList) return
         binding.root.let {
             binding.navBarSectionsProduct.removeAllTabs()
-            list.forEach {navigationTabs->
+            list.forEach { navigationTabs ->
                 navigationTabs.fetchValues(it)
             }
 
@@ -438,15 +464,16 @@ open class ProductDetailsFragment: BaseFragment() {
 
                 binding.navBarSectionsProduct.addOnTabSelectedListener(listenerTabsNavigation)
                 binding.scrollView.setOnScrollChangeListener { _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
+                    detectUnavailableProductHelp()
                     updateScrollTabValue(scrollY)
                 }
-                lastTabList=list
+                lastTabList = list
             }
         }
 
     }
 
-    private fun onLabelClicked(position: Int, oldPosition: Int){
+    private fun onLabelClicked(position: Int, oldPosition: Int) {
         activity?.let {
             val layoutManager = binding.root.findViewById<View>(R.id.pictos).layoutParams
             val smoothScroller = object : LinearSmoothScroller(it) {
@@ -459,8 +486,8 @@ open class ProductDetailsFragment: BaseFragment() {
                 it.startSmoothScroll(smoothScroller)
             }
             Handler().postDelayed({
-                                      scrollToView(binding.root.findViewById<View>(R.id.description_label_innit), true)
-                                  }, DELAY_TIME_SCROLL)
+                scrollToView(binding.root.findViewById<View>(R.id.description_label_innit), true)
+            }, DELAY_TIME_SCROLL)
         }
 
     }
@@ -484,4 +511,24 @@ open class ProductDetailsFragment: BaseFragment() {
             }
         }
     }
+
+    private fun detectUnavailableProductHelp() {
+        if (canInspectScrollForUsabilla && viewModel.productUnavailable && FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()) {
+            if (unavailable_actions.isPartiallyVisible()) {
+                hasSeenUnavailable = true
+            }
+            if (hasSeenUnavailable && !unavailable_actions.isPartiallyVisible()) {
+                canInspectScrollForUsabilla = false
+                highlightUtils.asSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
+                (activity as? BaseActivity)?.let { activity ->
+                    activity.displaySnackbar(R.string.scan_scroll_snack_message, R.string.scan_scroll_snack_cta, Snackbar.LENGTH_INDEFINITE,
+                            SnackbarType.NORMAL, coordinator) {
+                        openFormInFragment(USABILLA_EVENT_SCROLL_UNAVAILABLE, R.id.container_usabilla_fp)
+                    }
+                }
+            }
+        }
+    }
+
+
 }

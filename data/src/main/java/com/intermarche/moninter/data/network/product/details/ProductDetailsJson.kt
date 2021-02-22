@@ -89,6 +89,7 @@ data class ProductIngredientsJson(@SerializedName("fabricant") val producer: Str
 data class ProductGlobalJson(@SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double?,
                              @SerializedName("imageMarque") val imageMarque: String?,
                              @SerializedName("libelleEquivalentGrammage") val libelleGrammage: String? = null,
+                             @SerializedName("idTypeStockage") val idTypeStockage: String? = null,
                              @SerializedName("poidsUnite") val weightUnit: Int? = null)
 
 data class ProductDetailsExtensionJson(@SerializedName("informations") val informations: ProductInformationsJson?,

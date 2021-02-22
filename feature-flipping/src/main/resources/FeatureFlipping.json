@@ -310,7 +310,7 @@
       "name": "récap-colis visible",
       "isEnabled": false
     },
-	{
+    {
       "id": "scan_extended_v_2",
       "name": "scan étendu v2",
       "isEnabled": false
@@ -324,6 +324,11 @@
       "id": "tech_full_investi",
       "name": "Full Investi",
       "isEnabled": false
+    },
+    {
+      "id": "scan_extended_unavailable_cta",
+      "name": "scan étendu CTA",
+      "isEnabled": true
     }
   ]
 }

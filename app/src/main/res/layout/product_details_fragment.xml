@@ -13,6 +13,10 @@
         <variable name="alpha" type="Float" />
         <variable name="visible" type="Boolean" />
     </data>
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
+		android:layout_width="match_parent"
+		android:id="@+id/coordinator"
+		android:layout_height="wrap_content">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -39,7 +43,10 @@
 
                 <include layout="@layout/product_details_price_and_add"  bind:model="@{model}" />
                 <include layout="@layout/product_details_unavailable"
-                    bind:featureFlipping="@{model.isScanExtendedEnabled}"
+                    bind:productUnavailable="@{model.productUnavailable}"
+                    bind:model="@{model}"
+                    bind:featureFlippingScan="@{model.isScanExtendedEnabled}"
+                    bind:featureFlippingCta="@{model.isScanExtendedCTAEnabled}"
                     bind:typeInfo="@{model.productInfoUnavailableType}"/>
 
                 <View style="@style/separatorHorizontal" />
@@ -353,7 +360,17 @@
             app:orientationArrowFeature="top_right"
             tools:visibility="visible" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+		<FrameLayout
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintLeft_toLeftOf="parent"
+			android:id="@+id/container_usabilla_fp"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
 
+	</androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 </layout>

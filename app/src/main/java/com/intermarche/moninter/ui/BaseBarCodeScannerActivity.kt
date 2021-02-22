@@ -192,6 +192,7 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
                 && grantResults.isNotEmpty()
                 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             cameraSource.start(camera.holder)
+            actionDetector.invoke()
         }
     }
 

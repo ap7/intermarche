@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_CURRENT_CHOSEN_ADDRESS
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity.Companion.EXTRA_REQUEST_UPDATE
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -124,8 +125,12 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     }
 
     private fun updateShippingAddress(data: Intent?) {
-        data?.getParcelableExtra<UserAddress>(EXTRA_CURRENT_CHOSEN_ADDRESS)?.let {
-            recapAddressViewModel.setupShippingAddress(it)
+        if (data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false) == true) {
+            recapAddressViewModel.initAddresses(true)
+        } else {
+            data?.getParcelableExtra<UserAddress>(EXTRA_CURRENT_CHOSEN_ADDRESS)?.let {
+                recapAddressViewModel.setupShippingAddress(it)
+            }
         }
     }
 }

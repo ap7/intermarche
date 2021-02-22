@@ -355,8 +355,11 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     open fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
         usabillaButton?.go()
         usabillaFragment?.let {
-            supportFragmentManager.beginTransaction().remove(it).commit()
+            usabillaFragmentManager.beginTransaction().remove(it).commit()
             usabillaFragment = null
+            resetBaseUsabillaConfig()
+            onUsabillaFragmentDismissed?.invoke()
+            onUsabillaFragmentDismissed = null
         }
     }
 
@@ -448,6 +451,9 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     lateinit var rootView: FrameLayout
     var usabillaButton: TextView? = null
+    var containerUsabillaID: Int = R.id.usabilla_frame
+    var usabillaFragmentManager = supportFragmentManager
+    var onUsabillaFragmentDismissed: (() -> Unit)? = {}
 
     override fun setContentView(layoutResID: Int) {
         prepareView(layoutResID)
@@ -511,6 +517,10 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
+    fun resetBaseUsabillaConfig() {
+        Usabilla.updateFragmentManager(supportFragmentManager)
+        containerUsabillaID = R.id.usabilla_frame
+    }
 
     fun loadUsabilla(formId: String, buttonTitle: String) {
 
@@ -526,7 +536,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
                         usabillaButton?.setOnClickListener {
                             if (!isFinishing) {
-                                supportFragmentManager.beginTransaction().replace(R.id.usabilla_frame, formClient.fragment, USABILLA_FRAME_TAG).commit()
+                                usabillaFragmentManager.beginTransaction().replace(containerUsabillaID, formClient.fragment, USABILLA_FRAME_TAG).commit()
                             }
                         }
                     }
@@ -550,15 +560,15 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         Usabilla.sendEvent(this, event)
     }
 
-    fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {},screenShot:Bitmap?=null) {
+    fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {}, screenShot: Bitmap? = null, onFragmentDismissed: () -> Unit = {}) {
         if (FeatureFlippingConfig.isUsabillaIdEnabled() && (application as MonInterApplication).isUsabillaInitialized) {
             tagManager.tagUsabillaAcccount()
-
-            Usabilla.loadFeedbackForm(formId,screenShot, null, object : UsabillaFormCallback {
+            onUsabillaFragmentDismissed = onFragmentDismissed
+            Usabilla.loadFeedbackForm(formId, screenShot, null, object : UsabillaFormCallback {
                 override fun formLoadSuccess(formClient: FormClient) {
                     if (!isFinishing) {
                         usabillaFragment = formClient.fragment
-                        supportFragmentManager.beginTransaction().replace(R.id.usabilla_frame, formClient.fragment, USABILLA_FRAME_TAG).commit()
+                        usabillaFragmentManager.beginTransaction().replace(containerUsabillaID, formClient.fragment, USABILLA_FRAME_TAG).commit()
                     }
                 }
 

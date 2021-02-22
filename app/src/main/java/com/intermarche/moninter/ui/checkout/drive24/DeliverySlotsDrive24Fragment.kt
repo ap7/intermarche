@@ -8,7 +8,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsFragment
-import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.requiredArguments
@@ -16,12 +15,6 @@ import com.intermarche.moninter.utils.PagerAware
 import org.threeten.bp.ZonedDateTime
 
 class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
-
-    interface Callbacks : DeliverySlotsFragment.Callbacks {
-        fun onCumbersomeDeletionClicked()
-    }
-
-    private var callbacks: Callbacks? = null
 
     private var alertDialog: AlertDialog? = null
 
@@ -37,11 +30,6 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
             }
             return DeliverySlotsDrive24Fragment().apply { arguments = bundle }
         }
-    }
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        if (context is Callbacks) callbacks = context
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -75,7 +63,7 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
             setMessage(R.string.delivery_drive24_cumbersome_recap_delete_dialog_msg)
             setCancelable(false)
             setPositiveButton(R.string.delete) { dialog, _ ->
-                callbacks?.onCumbersomeDeletionClicked()
+                activityViewModel.deleteCumbersomeProducts()
                 dialog.dismiss()
 
             }

@@ -85,6 +85,7 @@ class Data {
                 origin = null,
                 ecoparticipationDeee = 3.9,
                 productBrandImage = "brandImageUrl",
+                idTypeStockage = "3",
                 customProductScoreInnit = null,
                 standardProductScoreInnit = null,
                 productHeterogeneous = emptyList()

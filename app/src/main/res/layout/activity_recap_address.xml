@@ -155,7 +155,7 @@
                             <Button style="@style/AppTheme.Button.Borderless"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:onClick="@{() -> model.initAddresses()}"
+                                android:onClick="@{() -> model.initAddresses(true)}"
                                 android:text="@string/retry" />
 
                         </LinearLayout>

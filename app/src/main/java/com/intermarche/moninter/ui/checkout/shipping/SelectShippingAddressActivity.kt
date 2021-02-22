@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -15,7 +16,6 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
-import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModel.Callbacks
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -25,10 +25,11 @@ import javax.inject.Inject
 /**
  * Activity that lets user select a shipping address
  */
-class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_addresses_activity), Callbacks {
+class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_addresses_activity) {
 
     companion object {
         const val EXTRA_CURRENT_CHOSEN_ADDRESS = "EXTRA_CURRENT_CHOSEN_ADDRESS"
+        const val EXTRA_REQUEST_UPDATE = "extra-request-update"
         const val REQUEST_CODE_CREATE = 1
         const val EXTRA_RESTRICTED_TO_CURRENT_STORE = "extra-restricted-to-current-store"
 
@@ -50,7 +51,7 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
-        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         val recyclerView: RecyclerView = findViewById(R.id.delivery_shipping_addresses_recycler)
         recyclerView.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
@@ -65,7 +66,7 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         }
 
         bindings.viewModel = viewModel
-        viewModel.callback = this
+        viewModel.onAddressSelected.observe(this, Observer { finishActivity() })
 
         tagManager.sendShippingAddressSelectionView()
     }
@@ -75,7 +76,7 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         if (resultCode != Activity.RESULT_OK) return
 
         when (requestCode) {
-            REQUEST_CODE_CREATE -> finishActivity()
+            REQUEST_CODE_CREATE -> finishActivity(true)
         }
     }
 
@@ -95,15 +96,14 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
 
     override fun onSupportNavigateUp(): Boolean = finish().let { return true }
 
-    private fun finishActivity() {
+    private fun finishActivity(requestUpdate: Boolean = false) {
         setResult(Activity.RESULT_OK, Intent().apply {
             putExtra(EXTRA_CURRENT_CHOSEN_ADDRESS, viewModel.selectedAddress)
+            if (requestUpdate){
+                putExtra(EXTRA_REQUEST_UPDATE, true)
+            }
         })
         finish()
-    }
-
-    override fun onAddressSelected() {
-        finishActivity()
     }
 
 }

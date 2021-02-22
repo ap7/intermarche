@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.shipping
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
@@ -41,7 +42,7 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
             field = value
             syncSelectedAddress()
         }
-
+    var onAddressSelected = MutableLiveData<Boolean?>()
     /**
      * Retry fetching addresses.
      */
@@ -92,9 +93,10 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
                     true
                 }
                 .doFinally { isLoading.set(false) }
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                selectedAddress = userAddress.copy(isMainAddress = true)
-                               callback?.onAddressSelected()
+                               onAddressSelected.value = true
                            }, {
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.upsertShippingAddressInteractor.execute()")
@@ -114,11 +116,5 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
-    }
-
-    var callback: Callbacks? = null
-
-    interface Callbacks {
-        fun onAddressSelected()
     }
 }

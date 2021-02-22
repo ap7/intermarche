@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_LIST
 import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_PRODUCT_ADDITIVES
 import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_PRODUCT_DETAILS
 import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
+import com.intermarche.moninter.domain.onboarding.Highlights.USABILLA_EVENT_UNAVAILABLE_SCROLL
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 class IsHighlightShownUseCase(
@@ -32,6 +33,7 @@ class IsHighlightShownUseCase(
                 FeatureFlippingConfig.isFeatureDiscoverySmartConsoEnabled()
                         || FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()
             STICKERS_MANUAL -> true
+            USABILLA_EVENT_UNAVAILABLE_SCROLL -> FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()
         }
 
         val userConnectedCondition = !needUserConnected || userSession.isSignedIn()
@@ -53,6 +55,6 @@ enum class Highlights {
     HIGHLIGHT_FEATURE_BOTTOM_BAR,
     HIGHLIGHT_FEATURE_ACCOUNT,
     HIGHLIGHT_FEATURE_DETAIL,
-
+    USABILLA_EVENT_UNAVAILABLE_SCROLL,
     STICKERS_MANUAL;
 }

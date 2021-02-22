@@ -88,7 +88,9 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(),OnDialogIntera
                     allowScanning
                 }
                 .flatMapSingle { barCode ->
-                    notifyDetection()
+                    runOnUiThread {
+                        notifyDetection()
+                    }
                     tagManager.tagEvent(this, eventLabel = barCode, appellant = getString(R.string.interaction_search_scan_product))
                     barCodeviewModel.getProductByEan(barCode)
                             .map {

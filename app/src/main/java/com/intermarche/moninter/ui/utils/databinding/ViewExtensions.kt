@@ -237,6 +237,11 @@ fun setCardLayoutHeight(view: View, height: Int, verticalScrolling: Boolean) {
     }
 }
 
+fun View.isPartiallyVisible(): Boolean {
+    val scrollBounds = Rect()
+    getHitRect(scrollBounds)
+    return getLocalVisibleRect(scrollBounds)
+}
 
 fun View.isFullyVisible(): Boolean {
     val rect = Rect()

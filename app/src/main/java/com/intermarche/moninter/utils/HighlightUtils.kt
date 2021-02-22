@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.ui.utils.databinding.isFullyVisible
 
+
 class HighlightUtils(private val isHighlightShownUseCase: IsHighlightShownUseCase, val context: Context) {
 
     fun canShowHighlight(key: Highlights): Boolean = isHighlightShownUseCase.canShowHighlight(key)

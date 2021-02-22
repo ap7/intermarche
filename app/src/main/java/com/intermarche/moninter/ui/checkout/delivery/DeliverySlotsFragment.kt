@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -16,7 +15,6 @@ import com.intermarche.moninter.ui.checkout.isAvailable
 import com.intermarche.moninter.ui.checkout.minAmountLabel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
-import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
@@ -26,10 +24,6 @@ import javax.inject.Inject
 
 open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
-    interface Callbacks {
-        fun onTimeSlotPicked(item: UiTimeSlotItem, accessMode: AccessMode)
-        fun onNeedBagUpdate(newValue: Boolean)
-    }
 
     @Inject
     lateinit var viewModelFactory: DeliveryMethodsMainViewModelFactory
@@ -38,8 +32,6 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
     protected lateinit var viewManager: DeliverySlotsViewManager
     protected lateinit var deliveryMethod: DeliveryMethod
-
-    private var callbacks: Callbacks? = null
 
     protected var isInEmptyState: Boolean = false
 
@@ -64,11 +56,6 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                 putSerializable(BENEFIT_EXPIRATION_DATE_ARG, benefitExpirationDate)
             }
         }
-    }
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        if (context is Callbacks) callbacks = context
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -98,13 +85,13 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                                                 days = deliveryMethod.daysList,
                                                                                 benefitExpirationDate = benefitExpirationDate,
                                                                                 onDeliverySlotSelected = { timeSlot ->
-                                                                                    callbacks?.onTimeSlotPicked(timeSlot, accessMode = deliveryMethod.accessMode)
+                                                                                    activityViewModel.selectTimeSlot(deliveryMethod.accessMode, timeSlot.slot)
                                                                                 },
                                                                                 isInSingleMode = isInSingleMode,
                                                                                 shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
                                                                                 price = activityViewModel?.getCartPrice()?: 0.0,
                                                                                 onNeedBagUpdate = { newValue ->
-                                                                                    callbacks?.onNeedBagUpdate(newValue)
+                                                                                    activityViewModel.updateNeedBag(newValue)
                                                                                 },
                                                                                 isMovingForThePlanet = deliveryMethod.isMovingForThePlanet,
                                                                                 tagManager = tagManager),
@@ -138,11 +125,6 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                     context.getString(R.string.interaction_checkout_shipping_tab),
                     deliveryMethod.toTitle(context))
         }
-    }
-
-    override fun onDetach() {
-        callbacks = null
-        super.onDetach()
     }
 
     override fun inject() {

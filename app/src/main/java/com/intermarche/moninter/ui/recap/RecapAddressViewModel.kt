@@ -47,7 +47,10 @@ class RecapAddressViewModel(
         initAddresses()
     }
 
-    fun initAddresses() {
+    fun initAddresses(reset: Boolean = false) {
+        if (reset){
+            checkoutAddressesUseCase.pickedShippingAddress = null
+        }
         resetFlags()
         updateBillingData()
         if (selectionHasShippingMode()) {

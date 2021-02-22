@@ -186,8 +186,6 @@
             android:paddingBottom="@dimen/value_16dp"
             android:onClick="@{() -> model.onAddToShoppingListCLick()}"
             visible="@{model.isAddToShoppingListVisible}"
-            android:enabled="@{model.productInfoUnavailableType == null ? true : model.productInfoUnavailableType.enableFavoriteList}"
-            android:alpha="@{model.productInfoUnavailableType == null ? 1.0f : model.productInfoUnavailableType.alpha}"
             android:src="@drawable/ic_add_to_list"
             bind:layout_constraintEnd_toEndOf="parent"
             bind:layout_constraintTop_toTopOf="@+id/search_result_cell_description" />
@@ -308,6 +306,7 @@
         <TextView android:id="@+id/search_result_cell_volume_price"
             style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
             visible="@{model.pricePerUnit!=null &amp;&amp; model.isAvailable}"
+            whenNotVisible='@{"invisible"}'
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="end"

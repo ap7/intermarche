@@ -2031,6 +2031,8 @@
     <string name="scan_title_empty_state_quick_view">Produit non reconnu</string>
     <string name="scan_message_empty_state_quick_view">Mince, nous ne reconnaissons pas ce produit.</string>
     <string name="bar_code_format_empty_state">N° %s</string>
+    <string name="scan_scroll_snack_message">Merci de votre interêt pour ce service !\nNous sommes en cours de développement de ces services et nous avons quelques questions à ce sujet ?</string>
+    <string name="scan_scroll_snack_cta">OK !</string>
 
 	<!-- Vignettes (stickers) -->
 	<string name="stickers_title">Mes vignettes</string>

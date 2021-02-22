@@ -175,7 +175,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             if (pricePerUnit != null && isProductAvailable) {
                 volumePriceTextView.wording = pricePerUnit
             } else {
-                volumePriceTextView.go()
+                volumePriceTextView.hide()
             }
             product.toVolumeLabel()?.let {
                 volumeTextView.apply {

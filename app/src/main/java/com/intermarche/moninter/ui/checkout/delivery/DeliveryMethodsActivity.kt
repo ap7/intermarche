@@ -29,17 +29,13 @@ import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment.Companion.SHOULD_LAUNCH_STEP_ONE_REQUEST_CODE
 import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
-import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity),
-        DeliverySlotsDrive24Fragment.Callbacks,
-        DeliverySlotsFragment.Callbacks {
+class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity) {
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(SCREEN_EVENT_CHECKOUT_DRIVE_STEP, SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP, SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP)
 
@@ -103,6 +99,9 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
         binding.viewModel = mainViewModel
         mainViewModel.deliveryMethodsViewModel.observe(this, Observer { updateViews(it) })
+        mainViewModel.onCumbersomeDeletionEvent.observe(this, Observer {
+            leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
+        })
     }
 
     private fun updateViews(deliveryMethodsViewModel: DeliveryMethodsViewModel) {
@@ -187,19 +186,6 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
             PopupType.CLOSED_SHELFS -> ClosedRayonDialogAlert.newInstance()
         }
         fragment.show(supportFragmentManager, "alert")
-    }
-
-    override fun onCumbersomeDeletionClicked() {
-        mainViewModel.deleteCumbersomeProducts()
-        leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
-    }
-
-    override fun onTimeSlotPicked(item: UiTimeSlotItem, accessMode: AccessMode) {
-        mainViewModel.selectTimeSlot(accessMode, item.slot)
-    }
-
-    override fun onNeedBagUpdate(newValue: Boolean) {
-        mainViewModel.updateNeedBag(newValue)
     }
 }
 

@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.local
 import android.content.Context
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.onboarding.Highlights
+import com.intermarche.moninter.domain.onboarding.Highlights.USABILLA_EVENT_UNAVAILABLE_SCROLL
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 
 
@@ -34,6 +35,7 @@ class SharedPreferenceOnboardingRepository(context: Context): OnboardingReposito
             Highlights.HIGHLIGHT_FEATURE_ACCOUNT -> "highlight_feature_account"
             Highlights.HIGHLIGHT_FEATURE_DETAIL -> "highlight_detail_product"
             Highlights.STICKERS_MANUAL -> "stickers_manual"
+            USABILLA_EVENT_UNAVAILABLE_SCROLL -> "unavailable_product_scroll"
         }
     }
 }

@@ -42,6 +42,7 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
                 origin = extension?.origin?.firstOrNull()?.toDomain(),
                 product = toProductJson().toProduct(scoreLevels),
                 ecoparticipationDeee = categories?.global?.ecoparticipationDeee,
+                idTypeStockage = categories?.global?.idTypeStockage,
                 productBrandImage = categories?.global?.imageMarque.nullIfEmpty(),
                 productInfo = ProductInfo(
                         ingredients = categories?.ingredients?.ingredients,

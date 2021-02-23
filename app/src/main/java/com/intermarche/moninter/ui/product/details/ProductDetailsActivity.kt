@@ -11,19 +11,15 @@ import android.view.View.VISIBLE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
-import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -32,9 +28,7 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
-import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -64,8 +58,8 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
         private const val EXTRA_UNIVERSE_NAME = "universe_name"
         private const val EXTRA_SHELF_NAME = "shelf_name"
         private const val EXTRA_FAMILY_NAME = "family_name"
-
-        fun createIntent(context: Context, product: Product, from: OpenedFrom?, universeName: String? = null, shelfName: String? = null, familyName: String? = null): Intent =
+        private const val QUANTITY_IN_CART_NAME ="quantity_in_cart_name"
+        fun createIntent(context: Context, product: Product, from: OpenedFrom?, universeName: String? = null, shelfName: String? = null, familyName: String? = null, quantityTextInitial:String=""): Intent =
                 context.intentFor<ProductDetailsActivity>()
                         .apply {
                             putExtra(EXTRA_PRODUCT, product)
@@ -73,6 +67,7 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
                             if (universeName != null) putExtra(EXTRA_UNIVERSE_NAME, universeName)
                             if (shelfName != null) putExtra(EXTRA_SHELF_NAME, shelfName)
                             if (familyName != null) putExtra(EXTRA_FAMILY_NAME, familyName)
+                            putExtra(QUANTITY_IN_CART_NAME,quantityTextInitial)
                         }
 
 
@@ -147,9 +142,9 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
                 ?: if (product.isMarketPlace) MKP_PRODUCT_DETAILS_SCREEN_NAME else ITM_PRODUCT_DETAILS_SCREEN_NAME
         tagContext.updatePageBrand(product.brand)
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
-
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext) }
         val transition = window.sharedElementEnterTransition
+
+        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext,intent.getStringExtra(QUANTITY_IN_CART_NAME)?:"") }
         if (openedFrom?.hasTransition != true) {
             viewModel.initViewModel()
         } else {
@@ -160,10 +155,10 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
             FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
             FROM_PRODUCT_FAMILY -> {
                 viewModel.storeId.subscribe({
-                                                tagManager.sendProductDetailsFromProductsListOfStore(it)
-                                            }, {
-                                                Timber.e(it.toString())
-                                            })
+                    tagManager.sendProductDetailsFromProductsListOfStore(it)
+                }, {
+                    Timber.e(it.toString())
+                })
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }

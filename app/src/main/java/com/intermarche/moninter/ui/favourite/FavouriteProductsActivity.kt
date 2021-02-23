@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.criteo.storetailsdk.view.models.StoFormat
@@ -142,7 +143,7 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
 
         override fun onDeleteProductsError() {
             displaySnackbar(R.string.ws_error_delete_usual_product,
-                            R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
+                    R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
         }
 
         override fun sendScreenStatus(status: ScreenStatus) {
@@ -204,7 +205,7 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
             tagManager.sendOpenProductCriteo(product,stoFormat = null)
             val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout, toolbar!!)
             this@FavouriteProductsActivity.window.applyDefaultTransitions()
-            startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity, product, FROM_FAVOURITE), activityOptions.toBundle())
+            startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity, product, FROM_FAVOURITE,quantityTextInitial = if (productCellLayout.quantityTextView.visibility== View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
         }
 
         override fun onStoreStatus(storeStatus: StoreStatus) {

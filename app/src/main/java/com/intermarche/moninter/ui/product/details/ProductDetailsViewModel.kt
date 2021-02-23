@@ -77,14 +77,14 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val productDetailsInteractor: GetProductDetailsInteractor,
                                      private val scoreLevelsRepository: ScoreLevelsRepository,
                                      private val dynamicPositionsRepository: DynamicPositionsRepository) {
-    fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext): ProductDetailsViewModel {
+    fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext, cartInitialQuantityLabel:String=""): ProductDetailsViewModel {
 
         if (!FeatureFlippingConfig.isMarketplaceEnabled()) {
             product.marketPlace = null
             product.isMarketPlace = false
         }
 
-        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository)
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository,cartInitialQuantityLabel=cartInitialQuantityLabel)
     }
 }
 
@@ -98,7 +98,8 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                    private val productDetails: ProductDetails?,
                                    tagContext: TagContext,
                                    private val scoreLevelsRepository: ScoreLevelsRepository,
-                                   private val dynamicPositionsRepository: DynamicPositionsRepository) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
+                                   private val dynamicPositionsRepository: DynamicPositionsRepository,
+                                   private val cartInitialQuantityLabel: String="") : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
 
     private val searchTextVisibility : ObservableBoolean = ObservableBoolean(false)
     val productUnavailable = ((productDetails?.product) ?: product).productInfoUnavailableType == PRODUCT_NOT_SOLD_IN_PDV
@@ -119,6 +120,17 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val onAddToShoppingListClick : MutableLiveData<AddToShoppingList> = MutableLiveData()
     val onLotProductCompositionClick : MutableLiveData<Product> = MutableLiveData()
     val onShowDetails : MutableLiveData<Product> = MutableLiveData()
+
+
+    /* ****************************************
+    * Exposed dynamic vals
+   * ****************************************/
+
+    val isInCart = ObservableBoolean(cartInitialQuantityLabel.isNotBlank())
+    val currentQuantity = ObservableField<CharSequence>(cartInitialQuantityLabel)
+    val storeId = productDetailsInteractor.getStoreId()
+    val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
+
 
     override fun onTransitionEnd(transition: android.transition.Transition?) {
         initViewModel()
@@ -259,14 +271,6 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     private fun getBenefitConditions() = benefits.map { ProductBenefitDescriptionViewModel(it.toDescription(Locale.getDefault())) }
 
 
-    /* ****************************************
-     * Exposed dynamic vals
-    * ****************************************/
-
-    val isInCart = ObservableBoolean(false)
-    val currentQuantity = ObservableField<CharSequence>()
-    val storeId = productDetailsInteractor.getStoreId()
-    val importantPictoViewModel: ImportantPictoViewModel? = product.chooseImportantPictoAsViewModel()
 
     /* ****************************************
      * Exposed events (user interactions)

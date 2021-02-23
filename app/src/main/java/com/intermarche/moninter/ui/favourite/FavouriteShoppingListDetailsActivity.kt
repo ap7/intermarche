@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
 import androidx.appcompat.app.AlertDialog
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
@@ -130,7 +131,7 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
         tagManager.sendOpenProductCriteo(product, null)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!)
         this.window.applyDefaultTransitions()
-        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE,quantityTextInitial = if (productCellLayout.quantityTextView.visibility== View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
     }
 
     override fun onSearch() {

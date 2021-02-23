@@ -306,7 +306,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
         val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP
-        startActivity(ProductDetailsActivity.createIntent(this, product, openFrom), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, product, openFrom,quantityTextInitial = if (view.quantityTextView.visibility==View.VISIBLE) view.quantityTextView.text.toString() else ""), activityOptions.toBundle())
     }
 
     override fun onSearch() {

@@ -217,7 +217,7 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
         this.window.applyDefaultTransitions()
         tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.getIdProduct(product.marketPlace?.offerId), product.marketPlace?.offerId)?.quantityIncrementCount
                 ?: 0)
-        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY, universeName = universe.name, shelfName = shelf.name, familyName = viewManager.getCurrentFamilyName()), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY, universeName = universe.name, shelfName = shelf.name, familyName = viewManager.getCurrentFamilyName(),quantityTextInitial = if (view.quantityTextView.visibility==View.VISIBLE) view.quantityTextView.text.toString() else ""), activityOptions.toBundle())
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

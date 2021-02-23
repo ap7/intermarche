@@ -46,7 +46,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
 
     private val compositeDisposable = CompositeDisposable()
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         bindings = DataBindingUtil.inflate(inflater, R.layout.delivery_slots_shipping_fragment, container, false)
         return bindings.root
     }
@@ -55,14 +55,6 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
         super.onStart()
         bindings.viewModel = viewModel
         viewModel.addListener(this)
-        compositeDisposable += viewModel.observeAddress()
-                .subscribe({
-                               checkoutViewModel.updateLocalShippingAddress(it.value)
-                           }, {
-                               Timber.e(it)
-                               CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.observeAddress()")
-
-                           })
     }
 
     override fun onResume() {
@@ -90,8 +82,8 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener, PagerAw
         if (resultCode != Activity.RESULT_OK) return
 
         when (requestCode) {
-            REQUEST_CODE_CHOOSE_ADDRESS -> viewModel.onMainAddressUpdated()
-            REQUEST_CODE_CREATE_ADDRESS -> viewModel.refreshData()
+            REQUEST_CODE_CHOOSE_ADDRESS -> activityViewModel.refreshItmDeliveries()
+            REQUEST_CODE_CREATE_ADDRESS -> activityViewModel.refreshItmDeliveries()
         }
     }
 

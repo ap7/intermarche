@@ -30,6 +30,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
+import java.security.InvalidParameterException
 
 /**
  * This viewModel follow the lifecycle of the activity, and stay alive after a retryStepOne
@@ -203,6 +204,16 @@ class DeliveryMethodsMainViewModel(
         }
     }
 
+    fun refreshItmDeliveries() {
+        compositeDisposable += chooseDeliveryUseCase.refreshItmDeliveries()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    resetData()
+                }, {
+                    finishWithResult.value = Pair(Activity.RESULT_CANCELED, null)
+                })
+    }
 
     private fun goToNextScreen() {
         val servicesProviders = chooseDeliveryUseCase.getDeliveryServiceProviders()

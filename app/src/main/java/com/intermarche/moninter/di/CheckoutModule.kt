@@ -307,9 +307,13 @@ class CheckoutModule {
     @CheckoutScope
     fun provideChooseDeliveryUseCase(
             checkoutInfosRepository: CheckoutInfosRepository,
-            shoppingCart: ShoppingCart) = ChooseDeliveryUseCase(
+            shoppingCart: ShoppingCart,
+            storeRepository: StoreRepository,
+            storesManager: UserStoresManager) = ChooseDeliveryUseCase(
             checkoutInfosRepository = checkoutInfosRepository,
-            shoppingCart = shoppingCart)
+            shoppingCart = shoppingCart,
+            storeRepository = storeRepository,
+            storesManager = storesManager)
 
 
     @Provides

@@ -2,10 +2,14 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.capture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.eq
+import io.reactivex.Single
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -22,13 +26,15 @@ import org.threeten.bp.LocalDate
 class ChooseDeliveryUseCaseTest {
     @Mock lateinit var checkoutInfosRepository: CheckoutInfosRepository
     @Mock lateinit var shoppingCart: ShoppingCart
+    @Mock lateinit var storeRepository: StoreRepository
+    @Mock lateinit var storesManager: UserStoresManager
 
     lateinit var useCase: ChooseDeliveryUseCase
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        useCase = ChooseDeliveryUseCase(checkoutInfosRepository, shoppingCart)
+        useCase = ChooseDeliveryUseCase(checkoutInfosRepository, shoppingCart, storeRepository, storesManager)
     }
 
     @Test
@@ -71,5 +77,25 @@ class ChooseDeliveryUseCaseTest {
         assertEquals(accessMode, arg.value.chosenAccessMode)
         assertEquals(slotId, arg.value.chosenSlotId)
         assertEquals(deliveryProviderId, arg.value.chosenDeliveryProviderId)
+    }
+
+    @Test
+    fun should_refresh_data_when_timeslot_fetched() {
+        // Given
+        val storeId = "12345"
+        val newItemdeliveries = Data.deliveryMethods.copy()
+        val newDeliveries = Data.checkoutData.copy(deliveries =
+        Data.deliveries.copy(itmDeliveryMethods = newItemdeliveries))
+
+        given(storesManager.getStoreOrError()).willReturn(Single.just(
+                com.intermarche.moninter.domain.store.Data.store.copy(id = storeId)))
+        given(storeRepository.storeTimeSlots(storeId)).willReturn(Single.just(newItemdeliveries))
+
+        // When
+        val res = useCase.refreshItmDeliveries().test()
+
+        // Then
+        res.assertComplete()
+        verify(checkoutInfosRepository).updateData(eq(newDeliveries))
     }
 }

@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.home.v2
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -47,17 +46,14 @@ import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
-import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
@@ -85,11 +81,8 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.VisibilityInHomeListener
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
-import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.ui.search.view.SearchActivity.Companion.ARG_START_SCAN
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -697,7 +690,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                         { nextTimeSlot ->
                             if (nextTimeSlot.isNotEmpty()) {
                                 tagContext.updateNextSlot(nextTimeSlot = nextTimeSlot.first())
-                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot.first())
+                                homeStoreLayout.updateNextDriveTimeSlot(nextTimeSlot.firstOrNull { it.accessMode != SHIPPING })
                                 homeStoreLayout.updateNextLadTimeSlot(nextTimeSlot.firstOrNull { it.accessMode ==  SHIPPING})
                             } else {
                                 homeStoreLayout.displayTimeSlotErrorValues()

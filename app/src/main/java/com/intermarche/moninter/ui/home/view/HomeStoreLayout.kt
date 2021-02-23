@@ -77,10 +77,12 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         }
     }
 
-    fun updateNextTimeSlot(nextTimeSlot: NextTimeSlot) {
-        nextTimeSlotView.wording = nextTimeSlot.timeSlot.formatSlotDate()
-        nextTimeSlotImageView.setImageResource(nextTimeSlot.accessMode.toImageRes())
-        nextTimeSlotGroup.show(true)
+    fun updateNextDriveTimeSlot(nextTimeSlot: NextTimeSlot?) {
+        nextTimeSlot?.let {
+            nextTimeSlotView.wording = it.timeSlot.formatSlotDate()
+            nextTimeSlotImageView.setImageResource(it.accessMode.toImageRes())
+            nextTimeSlotGroup.show(true)
+        } ?: hideNextDriveTimeSlot()
     }
 
     fun updateNextLadTimeSlot(nextTimeSlot: NextTimeSlot?) {
@@ -91,10 +93,14 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     }
 
     fun hideNextTimeSlot() {
+        hideNextDriveTimeSlot()
+        nextLadTimeSlotGroup.go()
+    }
+
+    private fun hideNextDriveTimeSlot() {
         nextTimeSlotGroup.go(true)
         nextTimeSlotView.wording = ""
         nextTimeSlotImageView.setImageResource(0)
-        nextLadTimeSlotGroup.go()
     }
 
     fun displayTimeSlotErrorValues() {

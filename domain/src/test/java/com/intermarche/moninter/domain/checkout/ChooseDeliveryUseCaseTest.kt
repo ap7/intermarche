@@ -82,6 +82,8 @@ class ChooseDeliveryUseCaseTest {
     @Test
     fun should_refresh_data_when_timeslot_fetched() {
         // Given
+        given(checkoutInfosRepository.checkoutData).willReturn(Data.checkoutData)
+
         val storeId = "12345"
         val newItemdeliveries = Data.deliveryMethods.copy()
         val newDeliveries = Data.checkoutData.copy(deliveries =

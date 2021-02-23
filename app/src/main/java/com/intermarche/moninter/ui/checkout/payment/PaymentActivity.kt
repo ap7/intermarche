@@ -25,12 +25,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
-import com.intermarche.moninter.domain.order.LoyaltyBalanceExceededException
-import com.intermarche.moninter.domain.order.MaxVolumeExceededException
-import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
-import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
-import com.intermarche.moninter.domain.order.UnavailableProductException
-import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
+import com.intermarche.moninter.domain.order.*
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.system.PaymentValidationActivity
@@ -280,6 +275,12 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
             is MaxVolumeExceededException -> {
                 handleMaxVolumeExceededException(throwable.maxVolume)
             }
+            is MaxAmountExceededException -> {
+                handleMaxAmountExceededException(throwable.maxAmount)
+            }
+            is MinAmountNotReachedException->{
+                handleMinAmountReachedException(throwable.minAmount)
+            }
             is OrderErrorNeedReturnToCart ->{
                 if (throwable.needToBeTracked){
                     CrashlyticsExceptionReporter.reportNotFatalException(throwable.throwable, PaymentActivity::class.simpleName.toString())
@@ -356,7 +357,27 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
             }
         }
     }
+    private fun handleMaxAmountExceededException(maxAmount: Double) {
+        dialog = showAlertDialog {
+            setTitle(R.string.information)
+            setMessage(getString(R.string.payment_max_amount_dialog_error_msg, PriceFormatter.format(price=maxAmount)))
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                dialog.dismiss()
+                leaveFlow(LEAVE_FLOW_RESULT_CODE)
+            }
+        }
+    }
 
+    private fun handleMinAmountReachedException(minAmount: Double) {
+        dialog = showAlertDialog {
+            setTitle(R.string.information)
+            setMessage(getString(R.string.payment_min_amount_dialog_error_msg, PriceFormatter.format(price=minAmount)))
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                dialog.dismiss()
+                leaveFlow(LEAVE_FLOW_RESULT_CODE)
+            }
+        }
+    }
 
     private fun displayPaymentErrorDialog(status: CBPaymentStatus) {
         dialog = AlertDialogHelper(this)

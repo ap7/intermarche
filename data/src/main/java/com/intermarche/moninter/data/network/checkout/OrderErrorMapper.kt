@@ -3,14 +3,17 @@ package com.intermarche.moninter.data.network.checkout
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.order.BillingAddressNotFoundException
 import com.intermarche.moninter.domain.order.EmptyCartException
 import com.intermarche.moninter.domain.order.LoyaltyBalanceExceededException
 import com.intermarche.moninter.domain.order.MaxAmountExceededException
+import com.intermarche.moninter.domain.order.MaxAmountExceededException.Companion.MAX_AMOUNT_TEXT_KEY
 import com.intermarche.moninter.domain.order.MaxVolumeExceededException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException
+import com.intermarche.moninter.domain.order.MinAmountNotReachedException.Companion.MIN_AMOUNT_NOT_REACHED_KEY
 import com.intermarche.moninter.domain.order.MissingRequestParameterException
 import com.intermarche.moninter.domain.order.MkpSellerNotFoundException
 import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
@@ -46,6 +49,10 @@ class OrderErrorMapper : ErrorMapper {
                 }
             }
 
+            is CommonConflictFoundException -> {
+                UnavailableProductException(throwable)
+            }
+
             is BadRequestException -> {
                 val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
 
@@ -78,6 +85,18 @@ class OrderErrorMapper : ErrorMapper {
                     OrderErrorNeedReturnToCart(throwable)
                 }
             }
+            "MAX_AMOUNT_EXCEEDED" -> {
+                val errorTextValues = errorMessage?.let {getErrorTextValues(it)}
+                errorTextValues?.get(MAX_AMOUNT_TEXT_KEY)?.toDoubleOrNull()?.let {
+                    MaxAmountExceededException(throwable=throwable,maxAmount = it)
+                }?:OrderErrorNeedReturnToCart(throwable)
+            }
+            "MIN_AMOUNT_NOT_REACHED"->{
+                val errorTextValues = errorMessage?.let {getErrorTextValues(it)}
+                errorTextValues?.get(MIN_AMOUNT_NOT_REACHED_KEY)?.toDoubleOrNull()?.let {
+                    MinAmountNotReachedException(throwable=throwable,minAmount = it)
+                }?:OrderErrorNeedReturnToCart(throwable)
+            }
             "MISSING_REQUEST_PARAMETER" -> MissingRequestParameterException(throwable)
             "EMPTY_CART" -> EmptyCartException(throwable)
             "UNKNOWN_CUSTOMER" -> UnknownCustomerException(throwable)
@@ -85,8 +104,6 @@ class OrderErrorMapper : ErrorMapper {
             "UNKNOWN_SALE_POINT" -> UnknownSalePointException(throwable)
             "UNKNOWN_ORDER_RANK" -> UnknownOrderRankException(throwable)
             "BILLING_ADDRESS_NOT_FOUND" -> BillingAddressNotFoundException(throwable)
-            "MAX_AMOUNT_EXCEEDED" -> MaxAmountExceededException(throwable)
-            "MIN_AMOUNT_NOT_REACHED" -> MinAmountNotReachedException(throwable)
             "UNSUPPORTED_PAYMENT_TYPE" -> UnsupportedPaymentTypeException(throwable)
             "UNSUPPORTED_PAYMENT_PROVIDER" -> UnsupportedPaymentProviderException(throwable)
             "MKP_SELLER_NOT_FOUND" -> MkpSellerNotFoundException(throwable)

@@ -194,7 +194,7 @@ class ProductDetailsViewModelTest {
 
         // Then
         assertThat(viewModel.isInCart.get()).isFalse()
-        assertThat(viewModel.currentQuantity.get()).isNull()
+        assertThat(viewModel.currentQuantity.get().toString().isBlank()).isTrue()
 
     }
 

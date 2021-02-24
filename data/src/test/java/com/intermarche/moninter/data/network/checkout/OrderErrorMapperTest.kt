@@ -58,8 +58,8 @@ class OrderErrorMapperTest {
         testBadRequest("UNKNOWN_SALE_POINT")
         testBadRequest("UNKNOWN_ORDER_RANK")
         testBadRequest("BILLING_ADDRESS_NOT_FOUND")
-        testBadRequest("MAX_AMOUNT_EXCEEDED")
-        testBadRequest("MIN_AMOUNT_NOT_REACHED")
+        testBadRequest("MAX_AMOUNT_EXCEEDED",getMaxAmountErrorMsg())
+        testBadRequest("MIN_AMOUNT_NOT_REACHED",getMinAmountErrorMsg())
         testBadRequest("UNSUPPORTED_PAYMENT_TYPE")
         testBadRequest("UNSUPPORTED_PAYMENT_PROVIDER")
     }
@@ -73,6 +73,8 @@ class OrderErrorMapperTest {
     }
 
     private fun getMaxVolumeErrorMsg() = "The maximum volume {{maxVolume=60L}}L is exceeded {{orderVolume=62,000L}}L"
+    private fun getMaxAmountErrorMsg() = "The maximum order amount {{maxAmount=100}}€ is exceeded {{orderAmount=30}}€"
+    private fun getMinAmountErrorMsg() = "The order amount {{requestedAmount=30}}€ is less than the minimum amount"
 
     private fun testBadRequest(errorCode: String?, errorMessage: String? = null) {
         val throwable = orderErrorRepository.getBadRequestException(errorCode, errorMessage, Exception())
@@ -87,8 +89,8 @@ class OrderErrorMapperTest {
             "UNKNOWN_SALE_POINT" -> Assert.assertTrue(throwable is UnknownSalePointException)
             "UNKNOWN_ORDER_RANK" -> Assert.assertTrue(throwable is UnknownOrderRankException)
             "BILLING_ADDRESS_NOT_FOUND" -> Assert.assertTrue(throwable is BillingAddressNotFoundException)
-            "MAX_AMOUNT_EXCEEDED" -> Assert.assertTrue(throwable is MaxAmountExceededException)
-            "MIN_AMOUNT_NOT_REACHED" -> Assert.assertTrue(throwable is MinAmountNotReachedException)
+            "MAX_AMOUNT_EXCEEDED" -> Assert.assertTrue(throwable is MaxAmountExceededException && throwable.maxAmount==100.0)
+            "MIN_AMOUNT_NOT_REACHED" -> Assert.assertTrue(throwable is MinAmountNotReachedException && throwable.minAmount==30.0)
             "UNSUPPORTED_PAYMENT_TYPE" -> Assert.assertTrue(throwable is UnsupportedPaymentTypeException)
             "UNSUPPORTED_PAYMENT_PROVIDER" -> Assert.assertTrue(throwable is UnsupportedPaymentProviderException)
             else -> {

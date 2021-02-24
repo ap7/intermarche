@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.product.details
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.Rect
 import android.net.Uri
 import android.os.Bundle
@@ -9,7 +10,6 @@ import android.transition.TransitionManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.NestedScrollView
@@ -57,9 +57,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.*
-import com.usabilla.sdk.ubform.Usabilla
-import com.usabilla.sdk.ubform.UsabillaFormCallback
-import com.usabilla.sdk.ubform.sdk.form.FormClient
 import kotlinx.android.synthetic.main.product_details_fragment.*
 import kotlinx.android.synthetic.main.product_details_unavailable.*
 
@@ -86,6 +83,8 @@ open class ProductDetailsFragment : BaseFragment() {
     //Used while showing highlights to block the tabbar display
     private var blockTabBarDisplay = false
     private var lastTabList: List<NavigationTabs> = emptyList()
+
+    private var screenshotUsabilla: Bitmap? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
@@ -297,7 +296,7 @@ open class ProductDetailsFragment : BaseFragment() {
         viewModel.onProductUnavailableClicked.observe(viewLifecycleOwner, Observer { technicalName ->
             if (FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled() && viewModel.productUnavailable) {
                 (activity as? BaseActivity)?.let {
-                    openFormInFragment(USABILLA_FORM_CLICK_UNAVAILABLE, R.id.container_usabilla_fp)
+                    openFormInFragment(USABILLA_FORM_CLICK_UNAVAILABLE, R.id.container_usabilla_fp, screenshotUsabilla)
                     tagManager.tagEvent(it, appellant = getString(technicalName), eventLabel = viewModel.getProductCategory(), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
                     highlightUtils.asSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
                     canInspectScrollForUsabilla = false
@@ -382,6 +381,13 @@ open class ProductDetailsFragment : BaseFragment() {
             (binding.root as? ViewGroup)?.let {
                 TransitionManager.beginDelayedTransition(it)
             }
+        })
+        viewModel.detailsLoadedObservable.observe(viewLifecycleOwner, Observer {
+           if (viewModel.productUnavailable) {
+               (activity as? BaseActivity)?.apply {
+                   screenshotUsabilla = getScreenshotBitmapFromView(view)
+               }
+           }
         })
         initHighlights()
 
@@ -525,7 +531,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 (activity as? BaseActivity)?.let { activity ->
                     activity.displaySnackbar(R.string.scan_scroll_snack_message, R.string.scan_scroll_snack_cta, Snackbar.LENGTH_INDEFINITE,
                             SnackbarType.NORMAL, coordinator) {
-                        openFormInFragment(USABILLA_EVENT_SCROLL_UNAVAILABLE, R.id.container_usabilla_fp)
+                        openFormInFragment(USABILLA_EVENT_SCROLL_UNAVAILABLE, R.id.container_usabilla_fp, screenshotUsabilla)
                     }
                 }
             }

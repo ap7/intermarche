@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui
 
+import android.graphics.Bitmap
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -23,9 +24,8 @@ abstract class BaseFragment : Fragment() {
         Timber.e("called tagScreenView ${this.javaClass.simpleName}")
     }
 
-    fun openFormInFragment(formID: String, containerID: Int) {
+    fun openFormInFragment(formID: String, containerID: Int, screenShot: Bitmap? = null) {
         (activity as? BaseActivity)?.let { activity ->
-            val screenShot = activity.getScreenshotBitmapFromView(view)
             // Since the bottom sheet messes with EVERYTHING by being on top of EVERYTHING
             // We need to change the Usabilla fragment transaction by using the childFragmentManager and by using a different FrameLayout
             // (The usual one being under the BottomSheet, and hidden by the BS)

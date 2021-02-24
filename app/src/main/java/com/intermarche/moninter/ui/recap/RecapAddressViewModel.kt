@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.recap
 
 import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -41,14 +40,23 @@ class RecapAddressViewModel(
     //Tracking delivery data
     val deliveryInstructions = ObservableString(recapUseCase.deliveryInstructions ?: "")
     val isDeliveryInstructionsOn = ObservableBoolean(recapUseCase.isDeliveryInstructionsOn)
-    val isPrepareConfirmationOn = ObservableBoolean(recapUseCase.isDeliveryConfirmationOn)
+    val isPrepareConfirmationOn = ObservableBoolean(getDefaultPrepareOptinValue())
+
+    private fun getDefaultPrepareOptinValue(): Boolean {
+        return if (!recapUseCase.phoneNumber.isNullOrBlank()) {
+            recapUseCase.isDeliveryConfirmationOn = true
+            true
+        } else {
+            false
+        }
+    }
 
     init {
         initAddresses()
     }
 
     fun initAddresses(reset: Boolean = false) {
-        if (reset){
+        if (reset) {
             checkoutAddressesUseCase.pickedShippingAddress = null
         }
         resetFlags()

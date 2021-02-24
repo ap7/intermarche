@@ -332,7 +332,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             originPriceTextView.go()
             unavailableProductContainer.show()
             unavailableProductContainer.visibility = VISIBLE
-            unavailableProductTextView.wording = if (FeatureFlippingConfig.isScanExtendedEnabled()||FeatureFlippingConfig.isScanExtendedV2Enabled()) context.getString(R.string.search_product_unavailable) else {
+            unavailableProductTextView.wording = if (FeatureFlippingConfig.isScanExtendedEnabled()||FeatureFlippingConfig.isScanExtendedV2Enabled()) {
+                model.product.productInfoUnavailableType?.let {
+                    unavailableProductTextView.setDrawableLeft(it.picto)
+                    context.getString(R.string.search_product_unavailable)
+                }?:""
+            } else {
                 model.product.productInfoUnavailableType?.let {
                     unavailableProductContainer.alpha=it.alpha
                     unavailableProductTextView.setDrawableRight(it.picto)

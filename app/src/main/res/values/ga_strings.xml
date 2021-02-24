@@ -9,6 +9,7 @@
     <string name="interaction_score_innit_perso_score">interaction_score_innit_perso_score</string>
     <string name="interaction_score_innit_perso_score_product_detail">product_detail</string>
     <string name="interaction_score_innit_perso_score_product_detail_suggestion">product_detail_suggestion</string>
+    <string name="interaction_score_innit_perso_score_mobile">mobile_landing</string>
     <string name="interaction_score_innit_perso_score_home">home</string>
     <string name="interaction_home_prospectus">interaction_home_prospectus</string>
     <string name="interaction_cart_delete_all_unavailable_products">interaction_cart_delete_all_unavailable_products</string>
@@ -82,7 +83,6 @@
 	<string name="interaction_optin_personnalisation_innit">interaction_my_score_switch</string>
 	<string name="interaction_completion_questionnaire">interaction_my_score_complete</string>
 	<string name="interaction_affichage_popin">interaction_affichage_popin</string>
-	<string name="interaction_personnaliser_score_innit">interaction_score_innit_perso_score</string>
     <string name="interaction_my_score_reset">interaction_my_score_reset</string>
     <string name="interaction_my_score_complete">interaction_my_score_complete</string>
     <string name="screen_sscard_has_card_choice">screen_sscard_hasCard_choice</string>

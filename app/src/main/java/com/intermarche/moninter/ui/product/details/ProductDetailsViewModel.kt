@@ -102,7 +102,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                    private val cartInitialQuantityLabel: String="") : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
 
     private val searchTextVisibility : ObservableBoolean = ObservableBoolean(false)
-    val productUnavailable = ((productDetails?.product) ?: product).productInfoUnavailableType == PRODUCT_NOT_SOLD_IN_PDV
+    val productUnavailable = ((((productDetails?.product) ?: product).productInfoUnavailableType == PRODUCT_NOT_SOLD_IN_PDV) || (((productDetails?.product) ?: product).productInfoUnavailableType == PRODUCT_STOCK_ZERO))
     val productInfoUnavailableType = ((productDetails?.product) ?: product).productInfoUnavailableType
     val isScanExtendedEnabled = FeatureFlippingConfig.isScanExtendedEnabled()
     val isScanExtendedCTAEnabled = FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()

@@ -142,6 +142,10 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[THEMATIQUE_NAME_KEY] = faqTitle.toSlugify()
     }
 
+    fun updateMobileLandingKey(mobileLandingKey: String) {
+        screensVariables[MOBILE_LANDING_KEY] = mobileLandingKey.toSlugify()
+    }
+
     fun updateProductProperties(product: Product, position: Int) {
         screensVariables[PRODUCT_AVAIBILITY_KEY] = if (product.isAvailable) 1 else 0
         screensVariables[PRODUCT_PRICE_KEY] = product.price.round()
@@ -516,6 +520,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val PAGE_SORT_KEY = "page_sort"
         const val USER_SES_OPTIN = "user_ses_optin"
         const val THEMATIQUE_NAME_KEY = "thematique_name"
+        const val MOBILE_LANDING_KEY = "mobile_landing_key"
 
         //Dimension Variables
         const val PRODUCT_DIMENSION_57 = "dimension57"

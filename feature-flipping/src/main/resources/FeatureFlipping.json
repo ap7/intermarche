@@ -248,7 +248,7 @@
     {
       "id": "payline",
       "name": "PAYLINE",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "cacom",
@@ -318,7 +318,7 @@
     {
       "id": "tech_ML_alcool",
       "name": "ML Alcool",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "tech_full_investi",

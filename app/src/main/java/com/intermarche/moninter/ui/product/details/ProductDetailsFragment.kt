@@ -295,11 +295,13 @@ open class ProductDetailsFragment : BaseFragment() {
         })
 
         viewModel.onProductUnavailableClicked.observe(viewLifecycleOwner, Observer { technicalName ->
-            (activity as? BaseActivity)?.let {
-                openFormInFragment(USABILLA_FORM_CLICK_UNAVAILABLE, R.id.container_usabilla_fp)
-                tagManager.tagEvent(it, appellant = getString(technicalName), eventLabel = viewModel.getProductCategory(), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
-                highlightUtils.asSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
-                canInspectScrollForUsabilla = false
+            if (FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled() && viewModel.productUnavailable) {
+                (activity as? BaseActivity)?.let {
+                    openFormInFragment(USABILLA_FORM_CLICK_UNAVAILABLE, R.id.container_usabilla_fp)
+                    tagManager.tagEvent(it, appellant = getString(technicalName), eventLabel = viewModel.getProductCategory(), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
+                    highlightUtils.asSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
+                    canInspectScrollForUsabilla = false
+                }
             }
         })
 

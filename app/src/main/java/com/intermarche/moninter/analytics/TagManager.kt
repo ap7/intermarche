@@ -785,8 +785,8 @@ class TagManager(private val tagLooper: TagLooper,
             if (tagContext.screensVariables.containsKey(it) && tagContext.screensVariables[it] == null) return
         }
         val screenTAG = getScreenTAG(appellant)
-        tagContext.updatePageName(pageName = screenTAG?.name ?: appellant)
-        tagContext.updateEventScreen(screenTAG?.name ?: appellant)
+        tagContext.updatePageName(pageName = getPageNameValue(screenTAG, appellant))
+        tagContext.updateEventScreen(getPageNameValue(screenTAG, appellant))
         tagContext.screensVariables[PAGE_NAME_KEY].toString().apply {
             screenTAG?.name = this
             screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value = this
@@ -805,6 +805,16 @@ class TagManager(private val tagLooper: TagLooper,
                 fireBaseTagManager.sendScreenTag(tag)
             }
         }
+    }
+
+    private fun getPageNameValue(screenTag: ScreenTAG?, appellant: String): String {
+        // We stop using the screen.name value as a page_name since it is now only the business name (column B of the PDM)
+        // We fetch the value.params.page_name value as it is now the only correct source (column AA)
+        val pageName = screenTag?.value?.params?.firstOrNull {
+            it.key == PAGE_NAME_KEY
+        }?.value
+
+        return pageName?.toString() ?: appellant
     }
 
     override fun onUpdateUserProperties() {

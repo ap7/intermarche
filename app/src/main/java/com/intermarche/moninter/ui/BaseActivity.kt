@@ -582,7 +582,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
-    protected fun getScreenshotBitmapFromView(view: View?): Bitmap? {
+    fun getScreenshotBitmapFromView(view: View?): Bitmap? {
         view?.let {
             if (view.width<0||view.height<0) return null
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)

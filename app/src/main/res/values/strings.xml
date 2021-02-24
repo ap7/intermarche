@@ -1820,7 +1820,7 @@
     <string name="shortcut_basket_label_short">Panier</string>
     <string name="shortcut_basket_label_long">Ouvrir mon panier</string>
     <!--init_score-->
-	<string name="personalize_smartconso_preferences">Compléter mes préférences​</string>
+	<string name="personalize_smartconso_preferences">En savoir plus</string>
 	<string name="score_indication_bold">%s points sur 100</string>
 
 	<string name="score_innit_know_more_title">En savoir plus sur le score</string>

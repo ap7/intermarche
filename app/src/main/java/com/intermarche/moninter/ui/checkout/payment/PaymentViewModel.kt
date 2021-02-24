@@ -5,6 +5,7 @@ import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -109,12 +110,19 @@ class PaymentViewModel(
 
     val isOldFooter = !FeatureFlippingConfig.isMarketplacev2Enabled()
     val isLoading = MutableLiveData<Boolean>(false)
+
+    private val isValid = MediatorLiveData<Boolean>()
+    init {
+        isValid.addSource(termsOfService.isTosChecked) { updateIsValid() }
+        isValid.addSource(paymentMethodViewModel.isValid) { updateIsValid() }
+    }
+
     var footerViewModel = CartFooterViewModel(
             price = totalCommandUseCase.totalPayable.toLiveData(),
             count = MutableLiveData(totalCommandUseCase.count),
             savings = MutableLiveData(totalCommandUseCase.savings),
             nextTextId = R.string.payment_cta,
-            isValid = termsOfService.isTosChecked,
+            isValid = isValid,
             isLoading = isLoading,
             clickAction = ::order)
 
@@ -138,7 +146,7 @@ class PaymentViewModel(
         if (!(termsOfService.validateTos()
                         && formValidator.validateForm()
                         && cashback.isValid()
-                        && paymentMethodViewModel.isValid()
+                        && paymentMethodViewModel.validate()
                         && paymentDetails.get().let { it == null || it.isValid }
                         )) {
             return false
@@ -269,6 +277,11 @@ class PaymentViewModel(
      * Internal
      * *********************************************/
     private val compositeDisposable = CompositeDisposable()
+
+    private fun updateIsValid() {
+        isValid.value = termsOfService.isTosChecked.value == true
+        && paymentMethodViewModel.isValid.value == true
+    }
 
     private fun refreshItems() {
         var list = ArrayList<AutobindedViewModel>()

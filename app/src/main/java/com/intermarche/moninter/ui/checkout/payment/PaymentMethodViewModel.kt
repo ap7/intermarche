@@ -4,6 +4,7 @@ import android.view.View
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import androidx.databinding.library.baseAdapters.BR
+import androidx.lifecycle.MutableLiveData
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
@@ -27,6 +28,7 @@ class PaymentMethodViewModel(
     override val layout: Int = R.layout.payment_cards
     override val variable: Int = BR.viewModel
 
+    val isValid = MutableLiveData<Boolean>(false)
     val formValidator: FormValidator = FormValidator()
 
     val paymentOptions = paymentMethodUseCase.paymentTypes.map {
@@ -66,15 +68,13 @@ class PaymentMethodViewModel(
         isSeeMoreSecurityVisible.set(!isSeeMoreSecurityVisible.get())
     }
 
-    fun isValid(): Boolean {
+    fun validate(): Boolean {
         if (!formValidator.validateForm() ||selectedPaymentType == null) return false
 
-        if (selectedPaymentType == ONLINE
-            && !FeatureFlippingConfig.isPaylineEnabled() && selectedPaymentCardId.get() < 0) {
+        if (isCardSelectionError()) {
             cardErrorVisible.set(true)
             parentViewModel.scrollTo(this)
             return false
-
         } else {
             return true
         }
@@ -90,6 +90,7 @@ class PaymentMethodViewModel(
 
         updatePaymentCardsVisibility()
         updatePaymentInfoDescription()
+        updateIsValid()
 
         // Scroll to the next step
         if (selectedPaymentType == ONLINE && !FeatureFlippingConfig.isPaylineEnabled()) {
@@ -108,6 +109,7 @@ class PaymentMethodViewModel(
         if (paymentCardViewModel != null) {
             parentViewModel.scrollToBottom()
         }
+        updateIsValid()
     }
 
     private fun updatePaymentCardsVisibility() {
@@ -139,6 +141,17 @@ class PaymentMethodViewModel(
             CHECK in selectedPaymentMethods -> R.string.payment_method_desc_check
             else -> R.string.empty
         })
+    }
+
+    private fun isCardSelectionError(): Boolean {
+        return selectedPaymentType == null ||
+            selectedPaymentType == ONLINE
+            && !FeatureFlippingConfig.isPaylineEnabled()
+            && selectedPaymentCardId.get() < 0
+    }
+
+    private fun updateIsValid() {
+        isValid.value = selectedPaymentType != null && !isCardSelectionError()
     }
 }
 

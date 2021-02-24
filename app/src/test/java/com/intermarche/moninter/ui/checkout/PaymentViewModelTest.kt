@@ -2,6 +2,9 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.SharedPreferences
 import android.os.Build
+import android.widget.CompoundButton
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import com.apptentive.android.sdk.debug.Assert.assertFalse
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
@@ -11,11 +14,13 @@ import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
+import com.intermarche.moninter.ui.checkout.payment.PaymentMethodViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.billingAddress
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
@@ -24,7 +29,9 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
+import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -36,6 +43,11 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class PaymentViewModelTest {
+
+    @Rule
+    @JvmField
+    var instantTaskExecutorRule = InstantTaskExecutorRule()
+
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var paymentMethodUseCase: PaymentMethodUseCase
     @Mock private lateinit var itmReductionsUseCase: UseItmReductionsUseCase
@@ -140,5 +152,32 @@ class PaymentViewModelTest {
 
         // Then
         assertThat(result).isFalse()
+    }
+
+    @Test
+    fun should_cta_activated_when_tos_and_payment_valid() {
+        // Given
+        val viewMock = mock<CompoundButton>()
+        viewModel.footerViewModel.isValid.observeForever { }
+
+        // Then
+        // cta not activated by default
+        assertFalse(viewModel.footerViewModel.isValid.value == true)
+
+        val paymentMethodViewModel = viewModel.items.first { it is PaymentMethodViewModel } as PaymentMethodViewModel
+
+        // When
+        paymentMethodViewModel.selectedPaymentType = DELIVERY
+
+        // Then
+        assertFalse(viewModel.footerViewModel.isValid.value == true)
+
+        // When
+        viewModel.termsOfService.onCheckedChanged(viewMock, true)
+
+        // Then
+        assertTrue(viewModel.termsOfService.isTosChecked.value == true)
+        assertTrue(paymentMethodViewModel.isValid.value == true)
+        assertTrue(viewModel.footerViewModel.isValid.value == true)
     }
 }

@@ -80,24 +80,19 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
         val storeId = onlinePreferences.getAccount()?.storeId
                 ?: return Single.error(IllegalStateException("A store id should be set at that point"))
         return getUserAddresses()
-                .flatMap { (_, shippingAddresses) ->
-                    if (shippingAddresses.isEmpty()) {
-                        Single.just(emptyList())
-                    } else {
-                        val cities = shippingAddresses.map { ShippedCityJson(it.addressInfo.zipCode, it.addressInfo.cityName) }
-                        getShippableAddresses(storeId, cities).map {
-                            storeShippableAddresses = storeId to it
-                            shippingAddresses.toShippableAddresses(it)
-                        }
+            .flatMap { (_, shippingAddresses) ->
+                if (shippingAddresses.isEmpty()) {
+                    Single.just(emptyList())
+                } else {
+                    storeApi.getCitiesShippedByStore(storeId,
+                         GetCitiesShippedByStoreRequestJson(shippingAddresses.map {
+                             ShippedCityJson(it.addressInfo.zipCode, it.addressInfo.cityName)
+                         }))
+                    .map {
+                        shippingAddresses.toShippableAddresses(it)
                     }
                 }
-    }
-
-    private fun getShippableAddresses(storeId: String, cities: List<ShippedCityJson>): Single<List<ShippedCityJson>> {
-        return storeShippableAddresses?.let {
-            Single.just(it.second)
-        } ?: storeApi
-                .getCitiesShippedByStore(storeId, GetCitiesShippedByStoreRequestJson(cities))
+            }
     }
 
     override fun getBillingAddress(): BillingAddress? = onlinePreferences.getAccount()?.address

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
@@ -37,9 +38,25 @@ class CheckoutAddressesUseCase(
         }
     }
 
-
     fun getStore(): Store? {
         return userLocalStoreRepository.getLocalStore()
+    }
+
+    fun getCandidatesShippingAddresses(): Single<Pair<List<CandidateUserAddress>, BillingAddress?>> {
+        return userAddressesRepository.getShippableAddressesForCurrentStore()
+                .flatMap { addresses ->
+                    if (addresses.isNotEmpty()) {
+                        Single.just(addresses to null)
+                    } else {
+                        val billingAddress = userAddressesRepository.getBillingAddress()
+                                ?: return@flatMap Single.just(addresses to null)
+                        userAddressesRepository.isAvailableForCurrentStore(
+                                billingAddress.city, billingAddress.zipCode)
+                        .map { available ->
+                            addresses to if (available) billingAddress else null
+                        }
+                    }
+                }
     }
 
     fun loadShippingAddress(): Single<UserAddress?> {

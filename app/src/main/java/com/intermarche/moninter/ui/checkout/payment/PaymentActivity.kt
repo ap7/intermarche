@@ -98,13 +98,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
         bindings.viewModel = paymentViewModel
         bindings.lifecycleOwner = this
 
-
-        // TODO: remove checkoutViewModel dependency !
-        viewModel.form.pickedSlot?.let { (method, timeSlot) ->
-            tagManager.sendPaymentView(method, timeSlot, viewModel.form.orderPhoneOptin)
+        paymentViewModel.sendPaymentViewTagBundle?.let {
+            tagManager.sendPaymentView(it.first, it.second, it.third)
         }
-
-
 
         paymentViewModel.actionOpenActivity.observe(this, Observer {
             when(it) {

@@ -126,8 +126,8 @@ class CheckoutModule {
 
     @Provides
     @CheckoutScope
-    fun provideShippingAddressViewModel(userAddressesRepository: UserAddressesRepository): CheckoutShippingAddressViewModel {
-        return CheckoutShippingAddressViewModel(userAddressesRepository)
+    fun provideShippingAddressViewModel(checkoutAddressesUseCase: CheckoutAddressesUseCase): CheckoutShippingAddressViewModel {
+        return CheckoutShippingAddressViewModel(checkoutAddressesUseCase)
     }
 
     @Provides

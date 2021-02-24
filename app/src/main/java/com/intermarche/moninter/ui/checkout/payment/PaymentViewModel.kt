@@ -33,7 +33,9 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -134,6 +136,18 @@ class PaymentViewModel(
         private set(value) {
             if (!value) paymentRedirectionUrl = null
         }
+
+    // Expose these three data for tag sendPaymentView
+    val sendPaymentViewTagBundle: Triple<AccessMode, TimeSlot, Boolean>? get() {
+        val accessMode = chooseDeliveryUseCase.getChosenAccessMode()
+        val timeSlot = chooseDeliveryUseCase.getSelectedSlot()
+        val orderPhoneOptin = recapUseCase.isDeliveryConfirmationOn
+        return if (accessMode != null && timeSlot != null) {
+            Triple(accessMode, timeSlot, orderPhoneOptin)
+        } else {
+            null
+        }
+    }
 
     fun isOnlinePayment(): Boolean {
         return paymentMethodViewModel.selectedPaymentType == DeliveryMethod.PaymentOption.Type.ONLINE

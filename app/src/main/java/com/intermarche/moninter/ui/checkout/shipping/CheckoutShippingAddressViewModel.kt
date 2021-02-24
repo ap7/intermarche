@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.UserInfo
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -25,14 +26,18 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
-class DeliveryShippingViewModelFactory(private val userAddressesRepository: UserAddressesRepository) {
-    fun supply() = CheckoutShippingAddressViewModel(userAddressesRepository)
+class DeliveryShippingViewModelFactory(
+        private val checkoutAddressesUseCase: CheckoutAddressesUseCase
+        ) {
+    fun supply() = CheckoutShippingAddressViewModel(checkoutAddressesUseCase)
 }
 
 /**
  * View Model of the shipping step inside the checkout workflow.
  */
-class CheckoutShippingAddressViewModel(private val userAddressesRepository: UserAddressesRepository) : ViewModel() {
+class CheckoutShippingAddressViewModel(
+        private val checkoutAddressesUseCase: CheckoutAddressesUseCase
+        ) : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -113,6 +118,7 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
 
                                                                                              })
 
+            checkoutAddressesUseCase.pickedShippingAddress = it
             deliveryAddress.set(userAddressViewModel)
 
         } ?: deliveryAddress.set(null)
@@ -138,18 +144,7 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
         }
         emptyState.set(null)
         isLoading.set(true)
-        compositeDisposable += userAddressesRepository.getShippableAddressesForCurrentStore()
-                .flatMap { addresses ->
-                    if (addresses.isNotEmpty()) {
-                        Single.just(addresses to null)
-                    } else {
-                        val billingAddress = userAddressesRepository.getBillingAddress()
-                                ?: return@flatMap Single.just(addresses to null)
-                        userAddressesRepository.isAvailableForCurrentStore(billingAddress.city, billingAddress.zipCode).map { available ->
-                            addresses to if (available) billingAddress else null
-                        }
-                    }
-                }
+        compositeDisposable += checkoutAddressesUseCase.getCandidatesShippingAddresses()
                 .subscribeOn(ItmSchedulers.io())
                 .doFinally { isLoading.set(false) }
                 .subscribe(

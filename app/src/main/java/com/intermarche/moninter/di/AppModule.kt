@@ -59,6 +59,7 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
@@ -304,8 +305,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideDeliveryShippingViewModelFactory(userAddressesRepository: UserAddressesRepository): DeliveryShippingViewModelFactory {
-        return DeliveryShippingViewModelFactory(userAddressesRepository)
+    fun provideDeliveryShippingViewModelFactory(checkoutAddressesUseCase: CheckoutAddressesUseCase): DeliveryShippingViewModelFactory {
+        return DeliveryShippingViewModelFactory(checkoutAddressesUseCase)
     }
 
     @Provides

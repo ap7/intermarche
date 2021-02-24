@@ -2,8 +2,10 @@ package com.intermarche.moninter.ui.checkout.shipping
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
@@ -23,7 +25,7 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class CheckoutShippingAddressViewModelTest {
 
-    @Mock private lateinit var userAddressesRepository: UserAddressesRepository
+    @Mock private lateinit var checkoutAddressesUseCase: CheckoutAddressesUseCase
 
     private lateinit var viewModel: CheckoutShippingAddressViewModel
 
@@ -31,17 +33,17 @@ class CheckoutShippingAddressViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(emptyList()))
-        viewModel = CheckoutShippingAddressViewModel(userAddressesRepository)
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(Single.just(emptyList<CandidateUserAddress>() to null))
+        viewModel = CheckoutShippingAddressViewModel(checkoutAddressesUseCase)
     }
 
 
     @Test
     fun should_set_shipping_address_when_it_exists() {
         // Given
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(listOf(
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(Single.just(listOf(
                 CandidateUserAddress(address, true)
-        )))
+        ) to null))
 
         // When
         viewModel.refreshData()
@@ -56,10 +58,7 @@ class CheckoutShippingAddressViewModelTest {
     @Test
     fun should_get_empty_state_when_no_address_exist_on_server_side() {
         // Given
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(emptyList()))
-        given(userAddressesRepository.getBillingAddress()).willReturn(billingAddress)
-        given(userAddressesRepository.isAvailableForCurrentStore(eq(billingAddress.city), eq(billingAddress.zipCode)))
-                .willReturn(Single.just(false))
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(Single.just(emptyList<CandidateUserAddress>() to null))
 
         // When
         viewModel.refreshData()
@@ -78,10 +77,7 @@ class CheckoutShippingAddressViewModelTest {
     @Test
     fun should_check_billing_address_and_suggest_convert_it_when_no_other_address_is_served_and_billing_is_served() {
         // Given
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(emptyList()))
-        given(userAddressesRepository.getBillingAddress()).willReturn(billingAddress)
-        given(userAddressesRepository.isAvailableForCurrentStore(eq(billingAddress.city), eq(billingAddress.zipCode)))
-                .willReturn(Single.just(true))
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(Single.just(emptyList<CandidateUserAddress>() to billingAddress))
 
         // When
         viewModel.refreshData()
@@ -101,8 +97,8 @@ class CheckoutShippingAddressViewModelTest {
     @Test
     fun should_be_loading_when_result_not_set_already() {
         // Given
-        val returnNothing = Single.create<List<CandidateUserAddress>> { _ -> /* Do nothing */ }
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(returnNothing)
+        val returnNothing = Single.create<Pair<List<CandidateUserAddress>, BillingAddress?>> { _ -> /* Do nothing */ }
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(returnNothing)
 
         // When
         viewModel.refreshData()
@@ -115,7 +111,7 @@ class CheckoutShippingAddressViewModelTest {
     @Test
     fun should_not_be_loading_and_result_be_null_when_error_occurred() {
         // Given
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.error<List<CandidateUserAddress>>(RuntimeException("Test error")))
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(Single.error<Pair<List<CandidateUserAddress>, BillingAddress?>>(RuntimeException("Test error")))
 
         // When
         viewModel.refreshData()
@@ -134,9 +130,9 @@ class CheckoutShippingAddressViewModelTest {
         // Given
         val listener = mock<Listener>()
         viewModel.addListener(listener)
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(listOf(
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(Single.just(listOf(
                 CandidateUserAddress(address, true)
-        )))
+        ) to null))
         viewModel.onMainAddressUpdated()
 
         // When
@@ -162,9 +158,9 @@ class CheckoutShippingAddressViewModelTest {
     @Test
     fun should_get_empty_state_when_no_address_is_delivered() {
         // Given
-        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(listOf(
+        given(checkoutAddressesUseCase.getCandidatesShippingAddresses()).willReturn(Single.just(listOf(
                 CandidateUserAddress(address, false)
-        )))
+        ) to null))
 
         // When
         viewModel.refreshData()

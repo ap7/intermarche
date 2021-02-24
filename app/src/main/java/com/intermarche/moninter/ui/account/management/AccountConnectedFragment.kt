@@ -317,7 +317,6 @@ class AccountConnectedFragment : BaseFragment() {
                            { error ->
                                Timber.w(error)
                            })
-        tagManager.tagLogout()
     }
 }
 

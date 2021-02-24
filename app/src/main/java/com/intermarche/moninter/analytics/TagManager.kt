@@ -1101,11 +1101,6 @@ class TagManager(private val tagLooper: TagLooper,
         tagEvent(context, eventLabel = productId, appellant = context.getString(R.string.produt_add_to_list))
     }
 
-
-    fun tagLogout() {
-        withBatch { logout() }
-    }
-
     fun setBatchDoNotDisturbMode(isActivated: Boolean) {
         batchTagManager.setBatchDoNotDisturbMode(isActivated)
     }

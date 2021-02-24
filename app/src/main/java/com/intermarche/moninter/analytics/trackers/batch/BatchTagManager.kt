@@ -139,10 +139,6 @@ class BatchTagManager(private val sender: BatchTagSender) {
     fun userChoseAStore() {
     }
 
-    fun logout() {
-        Batch.User.editor().setIdentifier(null).save()
-    }
-
     fun setBatchDoNotDisturbMode(isActivated: Boolean) {
         Batch.Messaging.setDoNotDisturbEnabled(isActivated)
     }

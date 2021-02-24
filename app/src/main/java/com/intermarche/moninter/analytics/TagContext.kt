@@ -37,6 +37,8 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_ACTION_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_CATEGORY_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_LABEL_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.PREFIX_GA
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
+import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.util.toSlugify
@@ -132,6 +134,9 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                updateProperties(it)
+                               it.rucId?.let { rcuId ->
+                                   BatchTagSender.saveAttribute(BatchTagSender.BATCH_RCU_ID, rcuId)
+                               }
 
                            }, {
                                Timber.e("getDataLayer $it")

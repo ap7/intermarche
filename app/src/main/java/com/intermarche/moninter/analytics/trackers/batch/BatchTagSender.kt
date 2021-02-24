@@ -15,6 +15,7 @@ class BatchTagSender(private val locationSource: LocationSource, val isNotificat
         const val BATCH_PUSH_OPTIN = "is_optin_push"
         const val BATCH_ECOM_ATTRIBUTE_NAME = "magasin_ecommerce"
         const val BATCH_SMART_CONSO_IN = "consentement_smartconso"
+        const val BATCH_RCU_ID = "rcu_id"
         fun saveAttribute(attributeId: String,
                           value: Any) {
 

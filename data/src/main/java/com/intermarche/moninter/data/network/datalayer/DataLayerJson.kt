@@ -43,5 +43,7 @@ data class DataLayerJson(
     @SerializedName("user_newsletter_subscription")
     val userNewsletterSubscription: String?,
     @SerializedName("user_seg_rfm")
-    val userSegRfm: Int?
+    val userSegRfm: Int?,
+    @SerializedName("rcu_id")
+    val rcuId: String?
 )

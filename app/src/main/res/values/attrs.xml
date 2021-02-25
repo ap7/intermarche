@@ -14,6 +14,11 @@
         <attr name="hasStarSuffix" />
     </declare-styleable>
 
+    <declare-styleable name="FormTextCounterLayout">
+        <attr name="isRequired" />
+        <attr name="hasStarSuffix" />
+    </declare-styleable>
+
 	<declare-styleable name="FormPasswordLayout">
 		<attr name="isRequiredPwd" format="boolean" />
 		<attr name="hasStarSuffixPwd" format="boolean" />

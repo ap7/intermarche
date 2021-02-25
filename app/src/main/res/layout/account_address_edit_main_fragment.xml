@@ -125,7 +125,7 @@
                 />
 
             <!-- Digicode -->
-            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            <com.intermarche.moninter.ui.shared.views.form.FormTextCounterLayout
                 android:id="@+id/account_address_edit_digicode"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -140,11 +140,12 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 "
                     android:hint="@string/account_address_edit_digicode"
                     android:inputType="textVisiblePassword"
                     android:text="@={model.digicode}"
                     />
-            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+            </com.intermarche.moninter.ui.shared.views.form.FormTextCounterLayout>
 
         </LinearLayout>
 

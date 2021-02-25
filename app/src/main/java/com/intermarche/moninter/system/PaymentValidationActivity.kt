@@ -7,8 +7,16 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_ACTION_DROP
+import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_ACTION_PAYMENT_REFUSED
+import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_INVALID_SNAPSHOT
+import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_MEAN_OF_PAYMENT
+import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_SESSION_EXPIRED
+import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_TIMEOUT
+import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ORDER_SUCCESS
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -21,7 +29,6 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
 
     companion object {
         const val EXTRA_TOKEN = "extra-token"
-        const val ACTION_PAYMENT_RETRY = "action-payment-retry"
         fun createIntent(context: Context, token: String?) = Intent(context, PaymentValidationActivity::class.java).apply {
             putExtra(EXTRA_TOKEN, token)
         }
@@ -31,9 +38,9 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
     override fun onCreate(savedInstanceState: Bundle?) {
         try {
             injector.checkoutComponent().inject(this)
-        } catch(e: Exception) {
+        } catch (e: Exception) {
             // abort if checkout component not ready.
-            handleRedirection(PaymentValidationViewModel.ERROR_ACTION_DROP)
+            handleRedirection(ERROR_ACTION_DROP)
         }
 
         super.onCreate(savedInstanceState)
@@ -42,13 +49,13 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
             viewModelFactory.supply()
         }
 
-        if (!(application as MonInterApplication).isActivityOpen(PaymentActivity::class.java.name)){
-            handleRedirection(PaymentValidationViewModel.ERROR_ACTION_DROP)
+        if (!(application as MonInterApplication).isActivityOpen(PaymentActivity::class.java.name)) {
+            handleRedirection(ERROR_ACTION_DROP)
             return
         }
 
-        viewModel.resultObserver.observe(this, Observer { commandId ->
-            handleRedirection(commandId)
+        viewModel.resultObserver.observe(this, Observer { redirectionKey ->
+            handleRedirection(redirectionKey)
         })
 
         intent.getStringExtra(EXTRA_TOKEN)?.let { token ->
@@ -56,21 +63,34 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
         } ?: finish()
     }
 
-    private fun handleRedirection(commandId: String?) {
-        when (commandId) {
-            PaymentValidationViewModel.ERROR_ACTION_RETRY -> goTo(PaymentActivity.createIntent(this).apply {
-                action = ACTION_PAYMENT_RETRY
+    private fun handleRedirection(redirectionKey: String) {
+        when (redirectionKey) {
+            ORDER_SUCCESS -> goTo(PaymentActivity.createIntent(this).apply {
+                action = PaymentActivity.PAYLINE_ORDER_SUCCESS_ACTION
             })
 
-            PaymentValidationViewModel.ERROR_ACTION_DROP -> goTo(ShoppingCartActivity.createIntent(this, R.string.payment_validation_error_drop))
-
-            PaymentValidationViewModel.ERROR_ACTION_PAYMENT_REFUSED -> goTo(ShoppingCartActivity.createIntent(this, R.string.error_validation_payment_refused))
-
-            else -> goTo(PaymentActivity.createIntent(this).apply {
-                putExtra(PaymentActivity.PAYLINE_PAYMENT_COMMAND_ID, commandId)
+            ERROR_TIMEOUT -> goTo(HomeActivity.createIntent(this).apply {
+                action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP
             })
+
+            ERROR_INVALID_SNAPSHOT -> goTo(PaymentActivity.createIntent(this).apply {
+                action = PaymentActivity.PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION
+            })
+
+            ERROR_MEAN_OF_PAYMENT -> goTo(PaymentActivity.createIntent(this).apply {
+                action = PaymentActivity.PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION
+            })
+
+            ERROR_SESSION_EXPIRED -> goTo(PaymentActivity.createIntent(this).apply {
+                action = PaymentActivity.PAYLINE_ERROR_SESSION_EXPIRED_ACTION
+            })
+
+            //Legacy
+            ERROR_ACTION_PAYMENT_REFUSED -> goTo(ShoppingCartActivity.createIntent(this, R.string.error_validation_payment_refused))
+
+            ERROR_ACTION_DROP -> goTo(ShoppingCartActivity.createIntent(this, R.string.payment_validation_error_drop))
         }
-        
+
         finish()
     }
 }

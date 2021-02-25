@@ -36,8 +36,8 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.domain.remoteconfig.FROM_GRAVITY_REMOTE
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.remoteconfig.FROM_GRAVITY_REMOTE
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
@@ -95,7 +95,6 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.*
-import com.intermarche.moninter.utils.getViewModel
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
@@ -132,6 +131,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
         private const val Home_SCREEN_NAME_TAG_ECOM = "home_magasin_ecommerce"
         private const val REQUEST_CODE_LOCATOR = 3
         private const val SHOW_POP_UP_LOGOUT_EXTRA = "show_pop_up_extra"
+        const val SHOW_CHECK_ORDER_STATUS_POPUP = "SHOW_CHECK_ORDER_STATUS_POPUP"
         fun createIntent(source: Context, showLogoutPopup: Boolean = false) = source.intentFor<HomeActivity>().apply {
             if (showLogoutPopup) {
                 putExtra(SHOW_POP_UP_LOGOUT_EXTRA, showLogoutPopup)
@@ -290,16 +290,27 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             if (it.getBooleanExtra(SHOW_POP_UP_LOGOUT_EXTRA, false)) {
                 showLogoutPopup()
                 intent.removeExtra(SHOW_POP_UP_LOGOUT_EXTRA)
+            } else if (it.action == SHOW_CHECK_ORDER_STATUS_POPUP) {
+                showCheckOrderPopup()
             }
         }
+    }
 
+    private fun showCheckOrderPopup() {
+        showAlertDialog {
+            setTitle(string.home_check_order_popup_title)
+            setMessage(string.home_check_order_popup_message)
+            setPositiveButton(string.ok) { dialogInterface, _ ->
+                dialogInterface.dismiss()
+            }
+        }
     }
 
     private fun showLogoutPopup() {
         showAlertDialog {
-            setTitle(R.string.home_logout_popup_title)
-            setMessage(R.string.home_logout_popup_message)
-            setPositiveButton(R.string.home_logout_popup_positve_action) { dialogInterface, _ ->
+            setTitle(string.home_logout_popup_title)
+            setMessage(string.home_logout_popup_message)
+            setPositiveButton(string.home_logout_popup_positve_action) { dialogInterface, _ ->
                 dialogInterface.dismiss()
                 launchSignInFragment()
             }

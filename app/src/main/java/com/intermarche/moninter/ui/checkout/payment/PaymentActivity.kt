@@ -28,7 +28,6 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.order.*
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
-import com.intermarche.moninter.system.PaymentValidationActivity
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -56,14 +55,13 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
     companion object {
         fun createIntent(source: Context) = source.intentFor<PaymentActivity>()
 
-        fun createIntent(source: Context, commandId: String) = source.intentFor<PaymentActivity>().apply {
-            putExtra(PAYLINE_PAYMENT_COMMAND_ID, commandId)
-        }
-
         private const val EDIT_ADDRESS_REQUEST_CODE = 1
         private const val ONLINE_PAYMENT_REQUEST_CODE = 2
 
-        const val PAYLINE_PAYMENT_COMMAND_ID = "payline-payment-command-id"
+        const val PAYLINE_ORDER_SUCCESS_ACTION = "PAYLINE_ORDER_SUCCESS_ACTION"
+        const val PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION = "PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION"
+        const val PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION = "PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION"
+        const val PAYLINE_ERROR_SESSION_EXPIRED_ACTION = "PAYLINE_ERROR_SESSION_EXPIRED_ACTION"
         const val PAYLINE_TOKEN_PARAMETER_NAME = "token"
     }
 
@@ -168,16 +166,42 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         intent?.let {
-            it.getStringExtra(PAYLINE_PAYMENT_COMMAND_ID)?.let {
-                if (paymentViewModel.isOnlinePaymentRequested) {
-                    paymentViewModel.onlinePaymentDone()
-                } else {
-                    displaySnackbar(string.payment_validation_error_drop)
-                }
-            }
 
-            if (it.action == PaymentValidationActivity.ACTION_PAYMENT_RETRY) {
-                displaySnackbar(string.payment_validation_error_retry, Snackbar.LENGTH_LONG)
+            when (it.action) {
+                PAYLINE_ORDER_SUCCESS_ACTION -> {
+                    if (paymentViewModel.isOnlinePaymentRequested) {
+                        paymentViewModel.onlinePaymentDone()
+                    } else {
+                        displaySnackbar(string.payment_validation_error_drop)
+                    }
+                }
+
+                PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION -> {
+                    showErrorDialog(titleRes = string.payment_validation_error_invalid_snapshot_tilte,
+                                    bodyRes = string.payment_validation_error_invalid_snapshot_desc)
+                }
+
+                PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION -> {
+                    showErrorDialog(titleRes = string.payment_validation_error_mean_of_payment_tilte,
+                                    bodyRes = string.payment_validation_error_mean_of_payment_desc)
+                }
+
+                PAYLINE_ERROR_SESSION_EXPIRED_ACTION -> {
+                    showErrorDialog(titleRes = string.payment_validation_error_session_expired_tilte,
+                                    bodyRes = string.payment_validation_error_session_expired_desc)
+                }
+
+                else -> displaySnackbar(string.payment_validation_error_drop)
+            }
+        }
+    }
+
+    private fun showErrorDialog(titleRes : Int, bodyRes: Int) {
+        showAlertDialog {
+            setTitle(titleRes)
+            setMessage(bodyRes)
+            setPositiveButton(string.ok) { dialogInterface, _ ->
+                dialogInterface.dismiss()
             }
         }
     }

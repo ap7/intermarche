@@ -674,6 +674,13 @@
     <string name="payment_max_amount_dialog_error_msg">Le montant de votre panier dépasse le maximum autorisé de %s, merci de retirer certains produits de votre panier pour passer commande.</string>
     <string name="payment_min_amount_dialog_error_msg">Le montant de votre panier n\'atteint pas le minimum autorisé de %s, merci de compléter votre commande</string>
 
+    <!-- payment validation error dialogs -->
+    <string name="payment_validation_error_invalid_snapshot_tilte">Une erreur s\'est produite</string>
+    <string name="payment_validation_error_invalid_snapshot_desc">Nous ne pouvons finaliser votre commande pour l\'instant.\nVeuillez réessayer.</string>
+    <string name="payment_validation_error_mean_of_payment_tilte">Paiement refusé</string>
+    <string name="payment_validation_error_mean_of_payment_desc">Votre demande de paiement a été refusée, votre commande n\'a pas pu aboutir. Nous vous invitons à changer de moyen de paiement.</string>
+    <string name="payment_validation_error_session_expired_tilte">Une erreur s\'est produite.</string>
+    <string name="payment_validation_error_session_expired_desc"> Votre session de paiement a expiré. Nous vous invitions à réessayer.</string>
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
@@ -1686,6 +1693,10 @@
     <string name="home_logout_popup_message">Reconnectez-vous afin de profiter pleinement de votre application.</string>
     <string name="home_logout_popup_positve_action">Me reconnecter</string>
     <string name="home_logout_popup_negative_action">Annuler</string>
+
+    <!--home order status popup-->
+    <string name="home_check_order_popup_title">Erreur technique</string>
+    <string name="home_check_order_popup_message">Une erreur s\'est produite, nous vous prions de nous excuser. Nous vous invitons à vérifier que votre commande a bien été enregistrée.</string>
 
     <!--Choose between shopping lists-->
     <string name="add_product_to_shopping_list_text">Ajouter ce produit à une liste</string>

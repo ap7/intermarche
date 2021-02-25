@@ -2,7 +2,12 @@ package com.intermarche.moninter.system
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.intermarche.moninter.data.network.checkout.InvalidOrderSnapshotException
+import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
 import com.intermarche.moninter.data.network.checkout.PaylineTransactionRefusedException
+import com.intermarche.moninter.data.network.checkout.RefusedPaymentCardException
+import com.intermarche.moninter.data.network.checkout.RefusedPaymentException
+import com.intermarche.moninter.data.network.checkout.SessionExpiredException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.GetOrderValidationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -12,9 +17,13 @@ import io.reactivex.rxkotlin.plusAssign
 class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrderValidationUseCase) : ViewModel() {
 
     companion object {
-        const val ERROR_ACTION_PAYMENT_REFUSED = "error-action-payment-refuesed"
+        const val ERROR_ACTION_PAYMENT_REFUSED = "error-action-payment-refused"
         const val ERROR_ACTION_DROP = "error-action-drop"
-        const val ERROR_ACTION_RETRY = "error-action-retry"
+        const val ERROR_TIMEOUT = "ERROR_TIMEOUT"
+        const val ERROR_INVALID_SNAPSHOT = "ERROR_INVALID_SNAPSHOT"
+        const val ERROR_MEAN_OF_PAYMENT = "ERROR_MEAN_OF_PAYMENT"
+        const val ERROR_SESSION_EXPIRED = "ERROR_SESSION_EXPIRED"
+        const val ORDER_SUCCESS = "ORDER_SUCCESS"
     }
 
     val disposable = CompositeDisposable()
@@ -27,17 +36,28 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    // TODO: 20210205 - refact this result observer, as no data are send
-                    //  in result anymore.
-                    resultObserver.postValue("")
+                               resultObserver.postValue(ORDER_SUCCESS)
                            }, {
-
                                when (it) {
+
                                    is UnavailableServiceException -> {
-                                       resultObserver.postValue(ERROR_ACTION_RETRY)
+                                       resultObserver.postValue(ERROR_TIMEOUT)
                                    }
+
                                    is PaylineTransactionRefusedException -> {
                                        resultObserver.postValue(ERROR_ACTION_PAYMENT_REFUSED)
+                                   }
+
+                                   is InvalidOrderSnapshotException, is RefusedPaymentException -> {
+                                       resultObserver.postValue(ERROR_INVALID_SNAPSHOT)
+                                   }
+
+                                   is OnlinePaymentNotSupportedException, is RefusedPaymentCardException -> {
+                                       resultObserver.postValue(ERROR_MEAN_OF_PAYMENT)
+                                   }
+
+                                   is SessionExpiredException -> {
+                                       resultObserver.postValue(ERROR_SESSION_EXPIRED)
                                    }
 
                                    else -> {

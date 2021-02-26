@@ -81,7 +81,7 @@ import javax.inject.Inject
 import kotlin.math.abs
 
 
-abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Boolean = true) : NetworkBaseActivity() {
+abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Boolean = true,val remoteConfigFetchEnabled:Boolean = false) : NetworkBaseActivity() {
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
@@ -409,6 +409,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     private fun observeOnRemoteConfig() {
+        if (!remoteConfigFetchEnabled) return
         remoteConfigContract.fetchRemoteConfigData(onSuccess = {
             syncWithRemoteConfig()
         }, onFailed = {

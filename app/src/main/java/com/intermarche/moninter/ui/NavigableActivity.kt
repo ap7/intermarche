@@ -27,7 +27,8 @@ import javax.inject.Inject
 abstract class NavigableActivity(private val layoutId: Int,
                                  private var type: Type,
                                  private val isRootActivity: Boolean = false,
-                                 private val useNavigableCoordinatorLayout: Boolean = true) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
+                                 private val useNavigableCoordinatorLayout: Boolean = true,
+                                 remoteConfigFetchEnabled:Boolean=false ) : BaseActivity(R.layout.navigable_activity,remoteConfigFetchEnabled= remoteConfigFetchEnabled), OnTabSelectedListener {
 
     val highlightBottomBar by bindView<HighlightFeatureView>(R.id.highLightNewFeature)
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)

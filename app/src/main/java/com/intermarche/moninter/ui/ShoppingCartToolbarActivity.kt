@@ -39,9 +39,10 @@ abstract class BaseShoppingCartToolbarActivity(layoutId: Int):BaseActivity(layou
     }
 }
 abstract class NavigableShoppingCartToolbarActivity(layoutId: Int,
-                                           type: Type,
-                                           isRootActivity: Boolean = false,
-                                           useNavigableCoordinatorLayout: Boolean = true) : NavigableActivity(layoutId, type, isRootActivity, useNavigableCoordinatorLayout) {
+                                                    type: Type,
+                                                    isRootActivity: Boolean = false,
+                                                    useNavigableCoordinatorLayout: Boolean = true,
+                                                    remoteConfigFetchEnabled:Boolean= false) : NavigableActivity(layoutId, type, isRootActivity, useNavigableCoordinatorLayout,remoteConfigFetchEnabled) {
 
     @Inject lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
     private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> { shoppingCartToolbarViewModelFactory }

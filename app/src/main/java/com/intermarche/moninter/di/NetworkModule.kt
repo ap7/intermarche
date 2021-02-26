@@ -6,6 +6,7 @@ import co.datadome.sdk.DataDomeInterceptor
 import co.datadome.sdk.DataDomeSDK
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
 import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
@@ -52,8 +53,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
-import com.intermarche.moninter.featureflipping.DEBUG_DEFAULT_VALUES
-import com.intermarche.moninter.featureflipping.RELEASE_DEFAULT_VALUES
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
@@ -409,7 +408,7 @@ class NetworkModule {
     @Singleton
     fun provideRemoteConfigContract(): RemoteConfigContract {
         val isDebugMode = BuildConfig.DEBUG
-        return RemoteConfigApi(if (isDebugMode) 60 else (60 * 15).toLong(), if (BuildConfig.DEBUG) DEBUG_DEFAULT_VALUES else RELEASE_DEFAULT_VALUES) // 1 minute for debug and for users the refresh will be every 15 minutes.
+        return RemoteConfigApi(if (isDebugMode) 60 else (60 * 15).toLong(), R.xml.remote_config_defaults) // 1 minute for debug and for users the refresh will be every 15 minutes.
     }
 
     @Provides

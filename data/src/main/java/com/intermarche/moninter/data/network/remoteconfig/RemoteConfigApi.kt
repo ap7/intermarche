@@ -5,7 +5,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import io.reactivex.Observable
 
-class RemoteConfigApi(private val refreshIntervalSec: Long, private val defaultValue: Map<String, String>) : RemoteConfigContract {
+class RemoteConfigApi(private val refreshIntervalSec: Long, private val defaultValue: Int) : RemoteConfigContract {
 
 
     private val remoteConfig: FirebaseRemoteConfig = FirebaseRemoteConfig.getInstance().apply {

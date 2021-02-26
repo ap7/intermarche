@@ -26,7 +26,7 @@ import com.intermarche.moninter.utils.monInterApplication
 import timber.log.Timber
 import javax.inject.Inject
 
-abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
+abstract class BaseAppLauncherActivity(layoutId: Int,remoteConfigFetchEnabled:Boolean=false) : BaseActivity(layoutId,remoteConfigFetchEnabled= remoteConfigFetchEnabled) {
     @Inject lateinit var viewModel: SplashViewModel
     @Inject lateinit var userStoresManager: UserStoresManager
     @Inject lateinit var shopRepository: ShopRepository

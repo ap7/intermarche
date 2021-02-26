@@ -14,7 +14,7 @@ import kotlinx.android.synthetic.main.splash_fid_layout.*
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import kotlinx.android.synthetic.main.splash_screen_layout.view.*
 
-abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActivity(layoutId) {
+abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActivity(layoutId,remoteConfigFetchEnabled= true) {
 
     abstract val onFidClosed: (() -> Unit)?
 

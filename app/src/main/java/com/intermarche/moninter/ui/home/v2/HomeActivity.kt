@@ -105,7 +105,7 @@ import java.util.Calendar
 import javax.inject.Inject
 
 
-class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity, Type.STORE, true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener, QuantityPickerDialog.OnDialogInteractionListener, FlagShipBannerClickListener {
+class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity, Type.STORE, true,remoteConfigFetchEnabled = true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener, QuantityPickerDialog.OnDialogInteractionListener, FlagShipBannerClickListener {
     override fun onFlagShipBannerClick(optionValue: String, stoFormatOptionType: StoFormatOptionType) {
         openRedirectCriteo(optionValue, stoFormatOptionType)
     }

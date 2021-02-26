@@ -69,7 +69,7 @@ data class OrderPlacedItemJson(
         @SerializedName("id") val id: Int,
         @SerializedName("itemParentId") val itemParentId: String,
         @SerializedName("quantity") val quantity: Int,
-        @SerializedName("price") val price: Int,
+        @SerializedName("price") val price: Double,
         @SerializedName("label") val label: String,
         @SerializedName("picture") val picture: String
 )

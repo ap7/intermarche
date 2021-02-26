@@ -67,6 +67,8 @@ class DeliveryMethodsMainViewModel(
     val isValid = MutableLiveData<Boolean>(false)
     val isLoading = MutableLiveData<Boolean>(false)
 
+    var accessMode: Store.AccessMode? = null
+
     /** AccessMode, TimeSlotId */
     val selectedTimeSlot = MutableLiveData<Pair<Store.AccessMode, Int>>()
 
@@ -98,10 +100,16 @@ class DeliveryMethodsMainViewModel(
     }
 
     private fun resetData() {
+        val deliveryMethodsList = chooseDeliveryUseCase.sortedDeliveryMethods
+        if (!deliveryMethodsList.any { it.accessMode == accessMode }) {
+            accessMode = deliveryMethodsList.firstOrNull()?.accessMode
+        }
+
         deliveryMethodsViewModel.value = DeliveryMethodsViewModel(
                 chooseDeliveryUseCase,
                 removeItemsForDeliveryUseCase,
-                totalCommandUseCase)
+                totalCommandUseCase,
+                this)
 
         count.value = totalCommandUseCase.count
         savings.value = totalCommandUseCase.savings
@@ -249,14 +257,13 @@ class DeliveryMethodsMainViewModel(
 class DeliveryMethodsViewModel(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
         private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
-        totalCommandUseCase: TotalCommandUseCase) {
+        totalCommandUseCase: TotalCommandUseCase,
+        private val parentViewModel: DeliveryMethodsMainViewModel) {
 
     private val deliveryMethodsList = chooseDeliveryUseCase.sortedDeliveryMethods
 
     val tabsCount = deliveryMethodsList.size
     val isManyTabs = tabsCount > 1
-
-    var accessMode: Store.AccessMode? = deliveryMethodsList.firstOrNull()?.accessMode
 
     val cartHeaderViewModel: CartHeaderViewModel = CartHeaderViewModel(
             sellerId = ITM_SELLER_ID,
@@ -272,11 +279,11 @@ class DeliveryMethodsViewModel(
     fun getBenefitExpirationDate(): ZonedDateTime? = removeItemsForDeliveryUseCase.getBenefitExpirationDate()
 
     fun onPageSelected(position: Int) {
-        accessMode = getDeliveryMethod(position).accessMode
+        parentViewModel.accessMode = getDeliveryMethod(position).accessMode
     }
 
     fun getSelectedPageIndex(): Int {
-        return deliveryMethodsList.indexOfFirst { it.accessMode == accessMode }
+        return deliveryMethodsList.indexOfFirst { it.accessMode == parentViewModel.accessMode }
     }
 
     fun getDeliveryMethod(position: Int): DeliveryMethod {

@@ -45,7 +45,7 @@ data class OrderPlacedItem(
         val id : Int,
         val itemParentId : String,
         val quantity : Int,
-        val price : Int,
+        val price : Double,
         val label : String,
         val picture : String
 )

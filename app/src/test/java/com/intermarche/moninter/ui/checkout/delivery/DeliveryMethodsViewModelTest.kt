@@ -34,6 +34,8 @@ class DeliveryMethodsViewModelTest {
     @Mock
     private lateinit var totalCommandUseCase: TotalCommandUseCase
 
+    @Mock private lateinit var parentViewModel: DeliveryMethodsMainViewModel
+
     @Mock
     private lateinit var mockPrefs: SharedPreferences
 
@@ -83,7 +85,7 @@ class DeliveryMethodsViewModelTest {
             buildDeliveryMethod(Store.AccessMode.DRIVE),
             buildDeliveryMethod(Store.AccessMode.SHIPPING)
         ))
-        viewModel = DeliveryMethodsViewModel(chooseDeliveryUseCase, removeItemsForDeliveryUseCase, totalCommandUseCase)
+        viewModel = DeliveryMethodsViewModel(chooseDeliveryUseCase, removeItemsForDeliveryUseCase, totalCommandUseCase, parentViewModel)
 
         //when
         // then
@@ -95,19 +97,18 @@ class DeliveryMethodsViewModelTest {
 
 
     @Test
-    fun should_update_selected_access_mode() {
+    fun should_select_stored_access_mode() {
         // given
+        given(parentViewModel.accessMode).willReturn(Store.AccessMode.SHIPPING)
         given(chooseDeliveryUseCase.sortedDeliveryMethods).willReturn(listOf(
                 buildDeliveryMethod(Store.AccessMode.DRIVE),
                 buildDeliveryMethod(Store.AccessMode.SHIPPING)
         ))
-        viewModel = DeliveryMethodsViewModel(chooseDeliveryUseCase, removeItemsForDeliveryUseCase, totalCommandUseCase)
 
         // when
-        viewModel.onPageSelected(1)
+        viewModel = DeliveryMethodsViewModel(chooseDeliveryUseCase, removeItemsForDeliveryUseCase, totalCommandUseCase, parentViewModel)
 
         // then
-        assertEquals(Store.AccessMode.SHIPPING, viewModel.accessMode)
         assertEquals(1, viewModel.getSelectedPageIndex())
     }
 }

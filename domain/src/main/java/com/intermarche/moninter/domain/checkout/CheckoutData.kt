@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 
 data class CheckoutData(
@@ -47,6 +48,10 @@ data class CheckoutData(
         return getMethod(am)
                 ?.daysList?.flatMap { it.timeSlots }
                 ?.find { it.id == id }
+    }
+
+    fun getChosenProvider(): ServiceProvider? {
+        return getSlot()?.serviceProviders?.firstOrNull { it.id == chosenDeliveryProviderId }
     }
 
     fun getSellerPackages(sellerId: String?): List<SynchronizedItems.Delivery.Package>? {

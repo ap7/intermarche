@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRespons
 import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartResponseJson.ShoppingCartJsonV2.ItemJson
 import com.intermarche.moninter.data.network.checkout.OrderRequestJson.SmsInfosJson
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson
+import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson.HomeDeliveryDetails
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson.ItemJson.ItemInfoJson
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson.ItmDeliveryJson
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutRequestV2Json.CartJson.MkpDeliveryJson
@@ -103,7 +104,7 @@ data class CheckoutRequestV2Json(
                 @SerializedName("timeSlotBookingId") val timeSlotBookingId: String? = null,
                 @SerializedName("timeSlotId") val timeSlotId: Int?,
                 //delivery provider id
-                @SerializedName("homeDeliveryDetails") val homeDeliveryDetails: String? = null,
+                @SerializedName("homeDeliveryDetails") val homeDeliveryDetails: HomeDeliveryDetails? = null,
                 //Bond d'achat
                 @SerializedName("userCreditNote") val userCreditNote: Boolean? = null
         ) : RequestDeliveryJson()
@@ -123,6 +124,9 @@ data class CheckoutRequestV2Json(
                     @SerializedName("selectedShippingType") val selectedShippingType: ShippingTypeEnum?
             )
         }
+        //provider id and slot's private data.
+        data class HomeDeliveryDetails(@SerializedName("deliveryProviderId") val deliveryProviderId: String?,
+                                       @SerializedName("deliveryProviderSlots") val deliveryProviderSlots: String?)
 
         abstract class RequestDeliveryJson()
     }
@@ -240,7 +244,8 @@ private fun createItmDeliveryModel(checkoutData: CheckoutData): ItmDeliveryJson?
                            smsInfos = SmsInfosJson(checkoutData.isDeliveryConfirmationOn
                                                            ?: false, checkoutData.phoneNumber),
                            timeSlotId = checkoutData.getSlot()?.id,
-                           homeDeliveryDetails = checkoutData.chosenDeliveryProviderId,
+                           homeDeliveryDetails = HomeDeliveryDetails(checkoutData.chosenDeliveryProviderId,
+                                                                     checkoutData.getChosenProvider()?.privateData),
                            userCreditNote = checkoutData.useVouchers
     )
 }

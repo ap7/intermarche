@@ -1,34 +1,11 @@
 package com.intermarche.moninter.data.network.product.details
 
-import android.util.Log
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
-import com.intermarche.moninter.domain.product.details.Additive
-import com.intermarche.moninter.domain.product.details.INNIT_ADDITIVE_RATING
-import com.intermarche.moninter.domain.product.details.INNIT_BIO_KEY
-import com.intermarche.moninter.domain.product.details.INNIT_NUTRITION_RATING
-import com.intermarche.moninter.domain.product.details.NutritionFacts
-import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.domain.product.details.ProductInfo
-import com.intermarche.moninter.domain.product.details.ProductInfoSection
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_ALCOOL
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORAMTIONS_AVANTAGES
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_INGREDIENTS
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_LEGALES
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATIONS_PRATIQUES
-import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.INFORMATION_FABRICANT
-import com.intermarche.moninter.domain.product.details.ProductInformations
-import com.intermarche.moninter.domain.product.details.ProductInnitQualification
-import com.intermarche.moninter.domain.product.details.ProductNutriscore
-import com.intermarche.moninter.domain.product.details.ProductNutriscoreDetails
-import com.intermarche.moninter.domain.product.details.ProductNutrition
-import com.intermarche.moninter.domain.product.details.ProductNutritionSection
-import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
-import com.intermarche.moninter.domain.product.details.ProductOrigin
-import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.domain.product.details.*
+import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.*
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 
@@ -77,7 +54,7 @@ private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
 )
 
 private fun AlternativeProductJson.toDomain(scoreLevels: List<ScoreLevel>):Product{
-   return productJson.toProduct(scoreLevels,provider,isRecommended = true)
+    return productJson.toProduct(scoreLevels,provider,isRecommended = true)
 
 
 }
@@ -100,11 +77,30 @@ private fun ProductInformationsJson?.toDomain() = ProductInformations(label = th
                                                                       }
 )
 
-private fun ProductOriginJson.toDomain() = ProductOrigin(origin = origin?.checkOriginEmptyVal(),
-                                                         raisedAt = raisedAt?.checkOriginEmptyVal(),
-                                                         killedAt = killedAt?.checkOriginEmptyVal(),
-                                                         specie = specie?.checkOriginEmptyVal())
 
+
+private fun String?.toOriginInfo(key: ORIGIN_INFO_KEY): OriginInfo?{
+    return this?.let {
+        if (it.isNotBlank()){
+            OriginInfo(key,it)
+        }else null
+    }
+}
+private fun ProductOriginJson.toDomain(): OriginInfosProductType?{
+    return if (this.fishingZone!=null){
+        OriginInfosProductType(listOfNotNull(this.fishingZone.toOriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE),fishingSubZone?.toOriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE)))
+    }else {
+        if (this.origin!=null){
+            OriginInfosProductType(listOfNotNull(this.origin.toOriginInfo(ORIGIN_INFO_KEY.ORIGIN),category?.toOriginInfo(ORIGIN_INFO_KEY.CATEGORY),variety?.toOriginInfo(ORIGIN_INFO_KEY.VARIETY),treatment?.toOriginInfo(ORIGIN_INFO_KEY.TREATMENT),calibre?.toOriginInfo(ORIGIN_INFO_KEY.CALIBRE) ))
+        }else{
+            if(this.raisedAt!=null||this.killedAt!=null||this.bornAt!=null){
+                OriginInfosProductType(listOfNotNull(killedAt?.toOriginInfo(ORIGIN_INFO_KEY.KILLED_AT),bornAt?.toOriginInfo(ORIGIN_INFO_KEY.BORN_AT), specie?.toOriginInfo(ORIGIN_INFO_KEY.SPECIE), raisedAt?.toOriginInfo(ORIGIN_INFO_KEY.RAISED_AT)))
+            }else{
+                null
+            }
+        }
+    }
+}
 
 private fun String.checkOriginEmptyVal() = if (this.trim() == "-") {
     null

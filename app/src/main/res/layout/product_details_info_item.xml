@@ -13,6 +13,7 @@
             tools:text="@string/product_details_advantages" />
 
         <TextView android:layout_width="match_parent"
+			android:textSize="@dimen/value_13sp"
             android:layout_height="wrap_content"
             android:text="@{model.value}"
             tools:text="Matin léger est un lait facile à digérer...\netc..." />

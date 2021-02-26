@@ -1,16 +1,7 @@
 package com.intermarche.moninter.ui.shared.views.product
 
-import android.annotation.SuppressLint
-import com.google.zxing.common.StringUtils
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.core.decorateLabel
-import com.intermarche.moninter.core.decoratePrice
-import com.intermarche.moninter.core.decoratePriceBeforeDiscount
-import com.intermarche.moninter.core.getQuantityLabel
-import com.intermarche.moninter.core.pictosToQuickView
-import com.intermarche.moninter.core.quantityLabel
-import com.intermarche.moninter.core.toPricePerUnitLabel
+import com.intermarche.moninter.core.*
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
@@ -29,26 +20,18 @@ import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_AMOUNT_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_PERCENTAGE_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_BUNDLE_DISCOUNT_UNIT_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_AMOUNT_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_IMMEDIATE_REDUCTION_PERCENTAGE_DESCRIPTION_WITHOUT_END_DATE
-import com.intermarche.moninter.ui.BENEFIT_LOYALTY_CARD_DESCRIPTION
-import com.intermarche.moninter.ui.BENEFIT_PROSPECTUS_DESCRIPTION
-import com.intermarche.moninter.ui.CURRENTLY_BENEFIT_DESCRIPTION
-import com.intermarche.moninter.ui.GOOD_DEAL_BENEFIT_DESCRIPTION
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.FiftyYearsViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.capitalized
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
-import java.util.Locale
+import java.util.*
 
 const val STORE_MKP_CODE_PDV_DELIVERY_MODE = "RETPDV"
 fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale, resources: AndroidResources): Observable<List<CellProductModel>> {
@@ -144,18 +127,16 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                             offerId = marketPlace?.offerId,
                             marketPlaceDelivery = getDeliveryLabel(resources))
 }
-@SuppressLint("DefaultLocale")
 fun String?.formatOrigin():String{
     return this?.let {
         if (this=="-"){
             ""
         }else {
-            it.split(" ").map {
-                it.toLowerCase().capitalize()
-            }.joinToString(" ")
+            it.capitalized()
         }
     }?:""
 }
+
 
 fun lotProductToCellModel(product: Product, locale: Locale, resources: AndroidResources): CellProductModel {
     return CellProductModel(product,

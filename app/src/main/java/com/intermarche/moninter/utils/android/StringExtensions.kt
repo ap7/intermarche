@@ -1,5 +1,6 @@
 package com.intermarche.moninter.utils.android
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Build
 import android.text.Html
@@ -38,6 +39,12 @@ fun String.containsHtml(): Boolean {
     return Pattern.compile("(<([^>]+)>)").matcher(this).find()
 }
 
+@SuppressLint("DefaultLocale")
+fun String.capitalized():String {
+    return this.split(" ").joinToString(" ") {
+        it.toLowerCase().capitalize()
+    }
+}
 /**
  * returns map of error values. Map<error key, error value>
  */

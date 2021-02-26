@@ -129,10 +129,18 @@ data class ProductNutritionSectionsValuesJson(@SerializedName("label") val label
                                               @SerializedName("value") val value: String?,
                                               @SerializedName("rating") val rating: String? = null)
 
-data class ProductOriginJson(@SerializedName("eleveEn") val raisedAt: String?,
-                             @SerializedName("abattuEn") val killedAt: String?,
-                             @SerializedName("variete") val specie: String?,
-                             @SerializedName("origine") val origin: String?)
+data class ProductOriginJson(@SerializedName("paysElevage") val raisedAt: String? = null,
+                             @SerializedName("paysNaissance") val bornAt: String? = null,
+                             @SerializedName("paysAbattage") val killedAt: String? = null,
+                             @SerializedName("paysTransform") val transformedAt: String? = null,
+                             @SerializedName("variete") val variety: String? = null,
+                             @SerializedName("espece") val specie: String? = null,
+                             @SerializedName("calibre") val calibre:String? = null,
+                             @SerializedName("categorie") val category: String? = null,
+                             @SerializedName("traitementChimique") val treatment:String? = null,
+                             @SerializedName("zonePeche") val fishingZone:String? = null,
+                             @SerializedName("sousZonePeche") val fishingSubZone:String? = null,
+                             @SerializedName("origine") val origin: String? = null)
 
 
 @Parcelize

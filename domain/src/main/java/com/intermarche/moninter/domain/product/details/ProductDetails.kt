@@ -35,7 +35,7 @@ data class ProductDetails(val productInfo: ProductInfo?,
                           val informations: ProductInformations?,
                           val nutrition: ProductNutrition?,
                           val nutriscore: ProductNutriscore?,
-                          val origin: ProductOrigin?,
+                          val origin: OriginInfosProductType?,
                           val product: Product,
                           val ecoparticipationDeee: Double?,
                           val productBrandImage: String?,
@@ -58,7 +58,7 @@ data class ProductNutriscoreDetails(val referenceUnit: String,
 
 @Parcelize
 data class ProductInfo(val ingredients: String?,
-                       val origin: ProductOrigin?,
+                       val origin: OriginInfosProductType?,
                        val packaging: String?,
                        val advantages: String?,
                        val notice: String?,
@@ -105,10 +105,24 @@ data class ProductNutritionSectionValue(val label: String,
                                         val InnitRating: INNIT_NUTRITION_RATING? = null) : Parcelable
 
 @Parcelize
-data class ProductOrigin(val raisedAt: String?,
-                         val killedAt: String?,
-                         val specie: String?,
-                         val origin: String?) : Parcelable
+data class OriginInfo(val originInfoKeys : ORIGIN_INFO_KEY,val value:String):Parcelable
+@Parcelize
+class OriginInfosProductType(val infos: List<OriginInfo>):Parcelable
+
+enum class ORIGIN_INFO_KEY(val isHighlighted:Boolean){
+    FISHING_ZONE(isHighlighted = true),
+    FISHING_SUB_ZONE(isHighlighted = false),
+    ORIGIN(isHighlighted = true),
+    CATEGORY(isHighlighted = false),
+    CALIBRE(isHighlighted = false),
+    TREATMENT(isHighlighted = false),
+    VARIETY(isHighlighted = false),
+    KILLED_AT(isHighlighted = true),
+    BORN_AT(isHighlighted = false),
+    SPECIE(isHighlighted = false),
+    RAISED_AT(isHighlighted = false)
+
+}
 
 @Parcelize
 data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(), val isBio: Boolean = false, val avoidables: List<ProductInnitQualification>? = null, val productInnitQualifications: List<ProductInnitQualification>?=null) : Parcelable {

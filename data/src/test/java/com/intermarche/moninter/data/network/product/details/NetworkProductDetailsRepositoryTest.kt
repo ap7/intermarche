@@ -1,14 +1,13 @@
 package com.intermarche.moninter.data.network.product.details
 
-import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
-import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.INFORMATIONS
-import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.NUTRISCORE
-import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.NUTRITION
-import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.ORIGINE
-import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.PRIX
+import android.content.SharedPreferences
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.*
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
+import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
+import com.intermarche.moninter.domain.product.details.OriginInfo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -24,12 +23,14 @@ import org.mockito.junit.MockitoJUnitRunner
 class NetworkProductDetailsRepositoryTest {
 
     @Mock private lateinit var api: ProductSearchApi
+    @Mock private lateinit var mockPreferences: SharedPreferences
     private lateinit var repository: NetworkProductDetailsRepository
 
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        FeatureFlippingLocal.init(mockPreferences)
         repository = NetworkProductDetailsRepository(api)
     }
 
@@ -62,10 +63,7 @@ class NetworkProductDetailsRepositoryTest {
                             it.get().nutriscore!!.details!!.label == detailsJson.extension!!.nutriscore!!.details!!.label &&
                             it.get().nutriscore!!.details!!.percentage == detailsJson.extension!!.nutriscore!!.details!!.percentage &&
                             //origin values assert
-                            it.get().origin!!.origin == detailsJson.extension!!.origin!!.first().origin &&
-                            it.get().origin!!.raisedAt == null &&
-                            it.get().origin!!.killedAt == null &&
-                            it.get().origin!!.specie == detailsJson.extension!!.origin!!.first().specie &&
+                            it.get().origin!!.infos == listOf(OriginInfo(ORIGIN_INFO_KEY.KILLED_AT,"Fleury Merogis"), OriginInfo(ORIGIN_INFO_KEY.BORN_AT,"France"), OriginInfo(ORIGIN_INFO_KEY.SPECIE,"Sauvage"), OriginInfo(ORIGIN_INFO_KEY.RAISED_AT,"Melun"))
                             //nutrition values assert
                             it.get().nutrition!!.label == detailsJson.extension!!.nutrition!!.label &&
                             it.get().nutrition!!.pictoUrl == detailsJson.extension!!.nutrition!!.pictoUrl &&
@@ -76,6 +74,30 @@ class NetworkProductDetailsRepositoryTest {
                             it.get().informations!!.sections == detailsJson.extension!!.informations!!.sections
                 }
 
+    }
+    @Test
+    fun should_drop_extra_info_in_fish_orgin(){
+        // Given
+        val productCategoriesJsonCopy = Data.productCategoriesJson.copy(origin = ProductOriginJson(fishingSubZone = "-",fishingZone = "Mer",origin = "France"))
+        val productExtensionJsonCopy = Data.productExtensionJson.copy(origin = listOf(ProductOriginJson(fishingSubZone = "-",fishingZone = "Mer",origin = "France")))
+        val detailsJson = Data.productDetailsJson.copy(categories = productCategoriesJsonCopy,extension = productExtensionJsonCopy)
+        given(api.productDetails(eq("storeId"), eq("productId"), eq(listOf(CATEGORISATION.toString(),
+                INFORMATIONS.toString(),
+                NUTRISCORE.toString(),
+                NUTRITION.toString(),
+                PRIX.toString(),
+                ORIGINE.toString())), ArgumentMatchers.isNull()))
+                .willReturn(Single.just(detailsJson))
+
+        // When
+        val test = repository.getProductDetails("storeId", "productId").test()
+        //Then
+        test.assertNoErrors()
+                .assertComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it.get().origin?.infos== listOf<OriginInfo>(OriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE,"Mer"), OriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE,"-"))
+                }
     }
 
     @Test

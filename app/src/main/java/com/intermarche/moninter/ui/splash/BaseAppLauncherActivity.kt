@@ -51,6 +51,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int) : BaseActivity(layoutId) {
         if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
             return
         }
+        isLaunchActivityEnded = true
         monInterApplication.initApp()
         shouldShowDidomi = true
         viewModel.deepLink?.let {

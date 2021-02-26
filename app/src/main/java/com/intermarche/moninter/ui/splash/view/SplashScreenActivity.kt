@@ -50,7 +50,6 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
 
     override fun onDestroy() {
         disposables.clear()
-        if (!FeatureFlippingConfig.isQueueitEnabled()) tagManager.setBatchDoNotDisturbMode(false)
         super.onDestroy()
     }
 

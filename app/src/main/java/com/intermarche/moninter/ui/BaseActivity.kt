@@ -27,6 +27,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
@@ -56,7 +57,6 @@ import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.ui.search.view.SearchActivity.Companion
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
@@ -109,6 +109,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         private const val REQUEST_SIGN_OUT = 3
         const val USABILLA_FRAME_TAG = "usabilla_frame_tag"
         var shouldShowDidomi: Boolean = false
+        var isLaunchActivityEnded: Boolean = false
         private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
         private var wasBlockedStatusDialogDisplayed: Boolean = false
     }
@@ -127,10 +128,10 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     //When a mandatory update is requested but not displayed
     //because the activity was not visible, this object will be set to the value of the dialog.
     //otherwise it will be null
-    var requestedMandatoryUpdate : MandatoryUpdateDialog? = null
+    var requestedMandatoryUpdate: MandatoryUpdateDialog? = null
 
 
-    var lastShakeTimeStamp :Long? = null
+    var lastShakeTimeStamp: Long? = null
     lateinit var sensorManager: SensorManager
     var accel = 10F
     var currentAccel = SensorManager.GRAVITY_EARTH
@@ -148,21 +149,21 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 Timber.d("shake! $accel $delta")
                 val eventTimeStamp = System.currentTimeMillis()
                 val lastEventTimeStamp = lastShakeTimeStamp
-                lastEventTimeStamp?.let{
-                    if (eventTimeStamp-it>500){
+                lastEventTimeStamp?.let {
+                    if (eventTimeStamp - it > 500) {
                         onUserShakePhone()
-                        lastShakeTimeStamp=lastEventTimeStamp
+                        lastShakeTimeStamp = lastEventTimeStamp
                     }
-                }?:kotlin.run {
+                } ?: kotlin.run {
                     onUserShakePhone()
-                    lastShakeTimeStamp=lastEventTimeStamp
+                    lastShakeTimeStamp = lastEventTimeStamp
                 }
             }
         }
     }
 
     open fun onUserShakePhone() {
-        if (dialog?.isShowing == true||usabillaFragment!=null||!::rootView.isInitialized) return
+        if (dialog?.isShowing == true || usabillaFragment != null || !::rootView.isInitialized) return
         rootView.post {
             val screenShot = getScreenshotBitmapFromView(rootView)
             dialog = showAlertDialog {
@@ -171,7 +172,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 setMessage(R.string.smart_conso_review_dialog_message)
                 setPositiveButton(R.string.smart_conso_review_positive_button) { dialog, _ ->
                     dialog.dismiss()
-                    forceLoadUsabilla(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY,screenShot= screenShot)
+                    forceLoadUsabilla(USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY, screenShot = screenShot)
                 }
                 setNegativeButton(R.string.cancel) { dialog, _ ->
                     dialog.dismiss()
@@ -278,12 +279,12 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
-    fun goToCookies(){
+    fun goToCookies() {
         openCustomTab(Uri.parse(BuildConfig.PERSONAL_DATA_URL))
 
     }
 
-    fun goToCGU(){
+    fun goToCGU() {
         openCustomTab(BuildConfig.LEGAL_MENTIONS_URL)
     }
 
@@ -373,7 +374,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         sensorManager.registerListener(sensorListener, sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER), SensorManager.SENSOR_DELAY_NORMAL)
         super.onResume()
         sendScreenTag()
-        tagManager.setBatchDoNotDisturbMode(false)
+        manageBatchInApp()
         LocalBroadcastManager.getInstance(this).registerReceiver(ratingBroadcastReceiver, IntentFilter(MonInterApplication.SHOW_RATING_POPUP))
         if (!RxErrorHandlerManager.isHandlerInitialized) {
             RxErrorHandlerManager.setHandler()
@@ -384,6 +385,16 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         requestedMandatoryUpdate?.show(supportFragmentManager, "MandatoryUpdateDialog")
         requestedMandatoryUpdate = null
 
+    }
+
+    private fun manageBatchInApp() {
+        if (isLaunchActivityEnded) {
+            tagManager.setBatchDoNotDisturbMode(false)
+            val message = Batch.Messaging.popPendingMessage()
+            message?.let {
+                Batch.Messaging.show(this, it)
+            }
+        }
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
@@ -584,7 +595,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     fun getScreenshotBitmapFromView(view: View?): Bitmap? {
         view?.let {
-            if (view.width<0||view.height<0) return null
+            if (view.width < 0 || view.height < 0) return null
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             bitmap.eraseColor(Color.WHITE)
             val canvas = Canvas(bitmap)
@@ -754,10 +765,11 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     override fun onBackPressed() {
-        if (!dismissUsabileFragmentsIfNeeded()){
+        if (!dismissUsabileFragmentsIfNeeded()) {
             super.onBackPressed()
         }
     }
+
     fun logoutSessionEnded() {
         goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
 
@@ -798,9 +810,9 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     fun dismissUsabileFragmentsIfNeeded(): Boolean {
         return usabillaFragment?.let {
-            if (!it.isAdded){
+            if (!it.isAdded) {
                 false
-            }else{
+            } else {
                 Usabilla.dismiss(this)
                 true
             }
@@ -824,7 +836,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
-    fun showCustomTabSignOut(){
+    fun showCustomTabSignOut() {
         CustomTabsLogoutHelper(this,
                                signOutViewModel.endSessionUrl,
                                {
@@ -836,13 +848,15 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                                BrowserSelector.select(this, signOutViewModel.authConfig.browserMatcher)?.packageName,
                                true)
     }
-   open fun onSignOut(){
+
+    open fun onSignOut() {
 
     }
-    fun goToScanActivity(){
-        if (FeatureFlippingConfig.isScanExtendedEnabled()){
+
+    fun goToScanActivity() {
+        if (FeatureFlippingConfig.isScanExtendedEnabled()) {
             goTo(SearchBarCodeScannerActivity.createIntent(this, true))
-        }else{
+        } else {
             goTo(Intent(this, SearchActivity::class.java).apply {
                 putExtra(SearchActivity.ARG_START_SCAN, true)
             })
@@ -910,7 +924,6 @@ class MandatoryUpdateDialog : DialogFragment() {
         fun onUpdate(url: String)
         fun onCancel()
     }
-
 
 
 }

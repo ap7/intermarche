@@ -280,7 +280,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             this@HomeActivity.lifecycle.addObserver(this)
         }
         bindings.productUniversesViewModel = productUniversesViewModel
-        tagManager.setBatchDoNotDisturbMode(false)
     }
 
     override fun onNewIntent(intent: Intent?) {

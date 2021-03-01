@@ -47,7 +47,7 @@ class StickersItemViewModelTest {
         // Then
         assertEquals(operation.title, viewModel.title)
         assertEquals(operation.startDate, viewModel.periodStart)
-        assertEquals(operation.burnEndDate, viewModel.periodEnd)
+        assertEquals(operation.earnEndDate, viewModel.periodEnd)
         assertEquals(operation.logoUrl, viewModel.logoUrl)
         assertEquals(operation.title, viewModel.title)
     }

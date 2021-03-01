@@ -27,7 +27,7 @@ class StickersItemViewModel(
     val title = model.title
     val shortName = model.shortName
     val periodStart: String = model.startDate
-    val periodEnd: String = model.burnEndDate
+    val periodEnd: String = model.earnEndDate
     val logoUrl = model.logoUrl
 
     val count: String = model.balance.toString()

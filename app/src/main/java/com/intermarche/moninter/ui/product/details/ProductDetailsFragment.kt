@@ -354,13 +354,8 @@ open class ProductDetailsFragment : BaseFragment() {
         viewModel.goToSmartConsoPreferencesObservable.observe(viewLifecycleOwner, Observer { eventLabel ->
             (activity as? BaseActivity)?.let {
                 tagManager.tagEvent(it, appellant = getString(R.string.interaction_more_info_innit), eventLabel = getString(eventLabel), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
-                if (viewModel.isUserSignedIn()) {
-                    it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/landing/smartconso"))
-                } else {
-                    it.requestAuthentication(SmartConsoPrefencesRecapActivity.createIntent(it))
-                }
+                it.redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/landing/smartconso"))
             }
-
         })
 
         viewModel.goToAdditivesExplanationObservable.observe(viewLifecycleOwner, Observer {

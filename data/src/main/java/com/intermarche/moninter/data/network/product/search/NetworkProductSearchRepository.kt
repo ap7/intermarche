@@ -139,16 +139,21 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
     }
 
     override fun autocompleteV3(storeId: String, keyword: String): Single<SearchSuggestions> {
-        return productSearchApi.autocompleteV3(storeId, keyword).map { response ->
-            SearchSuggestions(
-                    response.families?.map {
-                        Family(it.id, it.name)
-                    },
-                    response.products?.map {
-                        it.toProduct()
-                    },
-                    response.propositions
-            )
-        }
+        return scoreLevelsRepository.getScoreLevels()
+                .onErrorReturn { emptyList() }
+                .flatMap { scoreLevels ->
+                    productSearchApi.autocompleteV3(storeId, keyword).map { response ->
+                        SearchSuggestions(
+                                response.families?.map {
+                                    Family(it.id, it.name)
+                                },
+                                response.products?.map {
+                                    it.toProduct(scoreLevels)
+                                },
+                                response.propositions
+                        )
+                    }
+                }
+                .subscribeOn(Schedulers.io())
     }
 }

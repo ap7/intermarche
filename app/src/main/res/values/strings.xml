@@ -71,6 +71,8 @@
 
     <string name="account_menu_delete">Supprimer mon compte</string>
     <string name="account_menu_general_sales_conditions">CGV</string>
+    <string name="account_menu_general_sales_conditions_itm">CGV Intermarché</string>
+    <string name="account_menu_general_sales_conditions_mkp">CG Marketplace</string>
     <string name="account_menu_personal_data">Données personnelles</string>
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">Conditions générales d\'utilisation</string>
@@ -604,6 +606,9 @@
     <string name="payment_method_desc">Sélectionner une modalité de paiement</string>
     <string name="payment_title">Paiement</string>
     <string name="payment_tos"><![CDATA[J’ai lu les <b><font color="#EF1033">conditions générales d’utilisation et de vente</font></b> et les accepte sans réserve.*]]></string>
+    <string name="payment_tos_mixed">J’ai lu les conditions générales et les accepte sans réserve (voir les conditions).</string>
+    <string name="payment_tos_itm">J’ai lu les conditions générales de vente Intermarché et les accepte sans réserve.</string>
+    <string name="payment_tos_mkp">J’ai lu les conditions générales de la Marketplace et les accepte sans réserve.</string>
     <string name="payment_total_cart">Total panier</string>
     <string name="payment_total_payable">Total à payer</string>
     <string name="payment_type_terminal">Paiement à la borne</string>
@@ -2089,5 +2094,9 @@
     <string name="interaction_success">success</string>
     <string name="interaction_timeout">timeout</string>
     <string name="interaction_error">erreur</string>
+
+    <string name="menu_cgv_itm">Conditions générales de vente Intermarché</string>
+    <string name="menu_cgv_mkp">Conditions générales de vente ITM Shopping</string>
+
 </resources>
 

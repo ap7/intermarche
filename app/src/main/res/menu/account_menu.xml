@@ -9,6 +9,20 @@
           android:visible="false"
           app:showAsAction="never"/>
 
+    <item android:id="@+id/account_menu_cgv_itm"
+          android:icon="@null"
+          android:orderInCategory="10"
+          android:title="@string/account_menu_general_sales_conditions_itm"
+          android:visible="false"
+          app:showAsAction="never"/>
+
+    <item android:id="@+id/account_menu_cgv_mkp"
+          android:icon="@null"
+          android:orderInCategory="10"
+          android:title="@string/account_menu_general_sales_conditions_mkp"
+          android:visible="false"
+          app:showAsAction="never"/>
+
     <item android:id="@+id/account_menu_legal_notice"
           android:orderInCategory="20"
           android:title="@string/account_menu_terms_of_service"

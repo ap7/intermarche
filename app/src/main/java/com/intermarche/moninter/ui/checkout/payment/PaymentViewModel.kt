@@ -97,7 +97,7 @@ class PaymentViewModel(
 
     val discount = DiscountViewModel(itmReductionsUseCase, resources)
 
-    val termsOfService = TermsOfServiceViewModel(userProfile) { url -> actionOpenUrl.postValue(url) }
+    val termsOfService = TermsOfServiceViewModel(userProfile, chooseDeliveryUseCase.hasItmDeliveries, chooseDeliveryUseCase.hasMkpDeliveries) { url -> actionOpenUrl.postValue(url) }
 
     val paymentDetails = ObservableField<PaymentDetailsViewModel>()
 

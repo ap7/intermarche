@@ -1,30 +1,87 @@
 package com.intermarche.moninter.ui.checkout.payment
 
+import android.content.Context
+import android.view.View
 import android.widget.CompoundButton
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.id
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.utils.databinding.showMoreMenu
 
 class TermsOfServiceViewModel(
         private val userProfile: UserProfile,
+        val hasItmCart: Boolean,
+        val hasMkpCart: Boolean,
         private val urlOpener: (url: String) -> Unit) {
     val hasTosError = ObservableBoolean(false)
     val isTosChecked = MutableLiveData(false)
 
     fun validateTos(): Boolean {
-        hasTosError.set(!(isTosChecked.value?: false))
-        return isTosChecked.value?: false
+        hasTosError.set(!(isTosChecked.value ?: false))
+        return isTosChecked.value ?: false
     }
 
     fun showTermsOfSale() {
+        if (isMultipleCartsPresent()) {
+            return
+        }
         //TODO à modifier quand on pourra enregistrer dans le storeId en prod
-        val storeId = userProfile.getAccount()?.storeId ?: return
-        urlOpener("${BuildConfig.TOS_BASE_URL}/$storeId")
+        if (hasItmCart) {
+            openItmCgv()
+        } else {
+            openMkpCgv()
+        }
     }
 
     fun onCheckedChanged(view: CompoundButton, isChecked: Boolean) {
         isTosChecked.value = isChecked // onCheckChanged appelé avant la mise à jour du champ
         validateTos()
+    }
+
+    fun isMultipleCartsPresent() = hasItmCart && hasMkpCart
+
+    fun getCgvText(context: Context): String {
+        val textRes = when {
+            !FeatureFlippingConfig.isMarketplacev2Enabled() -> R.string.payment_tos
+
+            isMultipleCartsPresent() -> R.string.payment_tos_mixed
+
+            hasItmCart -> R.string.payment_tos_itm
+
+            else -> R.string.payment_tos_mkp
+        }
+
+        return context.getString(textRes)
+    }
+
+    private fun openItmCgv() {
+        val storeId = userProfile.getAccount()?.storeId ?: return
+        urlOpener("${BuildConfig.TOS_BASE_URL}/$storeId")
+    }
+
+    private fun openMkpCgv() {
+        urlOpener(BuildConfig.TOS_MKP_URL)
+    }
+
+    fun onMoreMenuClicked(view: View) {
+        view.showMoreMenu(R.menu.cgv_more_menu) { itemId ->
+            when (itemId) {
+                id.cgv_itm -> {
+
+                    openItmCgv()
+                    true
+                }
+                id.cgv_mkp -> {
+
+                    openMkpCgv()
+                    true
+                }
+                else -> false
+            }
+        }
     }
 }

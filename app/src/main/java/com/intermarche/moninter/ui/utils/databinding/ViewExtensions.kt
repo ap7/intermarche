@@ -9,9 +9,10 @@ import android.view.View.OnLayoutChangeListener
 import android.view.ViewGroup.MarginLayoutParams
 import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.TextView
+import android.widget.PopupMenu
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.annotation.MenuRes
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.res.ResourcesCompat
@@ -22,7 +23,6 @@ import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.card.MaterialCardView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.collapse
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.deepEnable
@@ -274,4 +274,13 @@ fun setLayoutWidthHeight(view: View, width: Int?, height: Int?) {
     if (width != null) layoutParams.width = view.context.convertDpToPixel(width)
     if (height != null) layoutParams.height = view.context.convertDpToPixel(height)
     view.layoutParams = layoutParams
+}
+
+fun View.showMoreMenu(@MenuRes moreMenuId: Int, onItemSelected: (itemId: Int) -> Boolean) {
+    PopupMenu(context, this).apply {
+        setOnMenuItemClickListener { menuItem ->
+            onItemSelected(menuItem.itemId)
+        }
+        inflate(moreMenuId)
+    }.show()
 }

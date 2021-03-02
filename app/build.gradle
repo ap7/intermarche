@@ -103,6 +103,7 @@ android {
         buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
 
         buildConfigField "String", "TOS_BASE_URL", "\"https://wsmcommerce.intermarche.com/Cgv/Pdv\""
+        buildConfigField "String", "TOS_MKP_URL", "\"https://www.intermarche.com/informations-legales/conditions-generales-marketplace\""
 
         buildConfigField "String", "LOYALTY_TOS_URL", "\"https://www.intermarche.com/home/conditions-generales.html\""
 

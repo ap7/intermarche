@@ -51,7 +51,6 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(),OnDialogIntera
         }
     }
 
-    var storeNoEcommerce  :Boolean = false
     override fun injectViewModel() {
         injector.appComponent().inject(this)
     }
@@ -104,6 +103,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(),OnDialogIntera
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe({
                                val productDetails = it.second.value
+                                hideAndStoreHighlight()
                                if (productDetails != null) {
                                    if (FeatureFlippingConfig.isScanExtendedV2Enabled()){
                                        showScanResult(ScanResultFragment.newInstance(productDetails))

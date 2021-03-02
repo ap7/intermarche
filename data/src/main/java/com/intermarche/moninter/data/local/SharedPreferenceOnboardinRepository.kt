@@ -34,6 +34,8 @@ class SharedPreferenceOnboardingRepository(context: Context): OnboardingReposito
             Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR -> "highlight_feature_bottombar"
             Highlights.HIGHLIGHT_FEATURE_ACCOUNT -> "highlight_feature_account"
             Highlights.HIGHLIGHT_FEATURE_DETAIL -> "highlight_detail_product"
+            Highlights.HIGHLIGHT_SCAN_HOME -> "highlight_scan_home"
+            Highlights.HIGHLIGHT_SCAN_DETAIL -> "highlight_scan_details"
             Highlights.STICKERS_MANUAL -> "stickers_manual"
             USABILLA_EVENT_UNAVAILABLE_SCROLL -> "unavailable_product_scroll"
         }

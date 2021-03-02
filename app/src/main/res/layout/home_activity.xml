@@ -160,7 +160,7 @@
                                 app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintTop_toTopOf="parent" />
 
-                            <androidx.cardview.widget.CardView android:id="@+id/search_container"
+							<androidx.cardview.widget.CardView android:id="@+id/search_container"
                                 style="@style/card_view_search_app_bar_home"
                                 visible="@{model.searchTextMode}"
                                 android:layout_marginTop="24dp"
@@ -257,7 +257,33 @@
 
                             </androidx.cardview.widget.CardView>
 
-                        </androidx.constraintlayout.widget.ConstraintLayout>
+							<com.intermarche.moninter.ui.widget.HighlightFeatureView
+								android:id="@+id/highLightScanEcommerce"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:layout_marginRight="@dimen/value_16dp"
+								android:layout_marginBottom="@dimen/value_24dp"
+								visible="@{!model.scanOnly&amp;&amp;model.isScanHighlighAvailable}"
+								app:layout_constraintBottom_toBottomOf="@id/search_container"
+								app:layout_constraintRight_toRightOf="@id/search_container"
+								app:nameFeature="@string/highlight_scan_home_ecommerce"
+								app:orientationArrowFeature="bottom_right"
+								tools:visibility="visible" />
+
+							<com.intermarche.moninter.ui.widget.HighlightFeatureView
+								android:id="@+id/highLightScanOnly"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								visible="@{model.scanOnly&amp;&amp;model.isScanHighlighAvailable}"
+								android:layout_marginLeft="@dimen/value_16dp"
+								android:layout_marginBottom="@dimen/value_24dp"
+								app:layout_constraintBottom_toBottomOf="@id/scan_only_container"
+								app:layout_constraintLeft_toLeftOf="@id/scan_only_container"
+								app:nameFeature="@string/highlight_scan_home_not_ecommerce"
+								app:orientationArrowFeature="bottom_left"
+								tools:visibility="visible" />
+
+						</androidx.constraintlayout.widget.ConstraintLayout>
                     </com.intermarche.moninter.ui.home.v2.customView.HeadCollapsing>
 
                 </com.google.android.material.appbar.CollapsingToolbarLayout>

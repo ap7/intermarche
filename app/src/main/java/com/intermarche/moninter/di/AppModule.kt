@@ -806,14 +806,15 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor,shoppingCart: ShoppingCart,userSession: UserSession,tagContext: TagContext): BarCodeViewModeSearchFactory {
-        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor,shoppingCart,userSession,tagContext)
+    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor,shoppingCart: ShoppingCart,userSession: UserSession,tagContext: TagContext,isHighlightShownUseCase: IsHighlightShownUseCase): BarCodeViewModeSearchFactory {
+        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor,shoppingCart,userSession,tagContext, isHighlightShownUseCase)
     }
 
     @Provides
     fun provideHomeViewModel(shoppingCart: ShoppingCart,
                              userProfile: UserProfile,
                              storesManager: UserStoresManager,
+                             isHighlightShownUseCase: IsHighlightShownUseCase,
                              prospectusProviderUseCase: ProspectusProviderUseCase,
                              shopAnimations: ShopAnimationsRepository,
                              ordersPlacedRepository: OrdersPlacedRepository,
@@ -832,25 +833,26 @@ class AppModule(private val application: Application) {
                              remoteAssetsRepo: RemoteAssetsRepo,
                              onlinePreferences: OnlinePreferences): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
-                             userProfile = userProfile,
-                             storesManager = storesManager,
-                             prospectusProviderUseCase = prospectusProviderUseCase,
-                             shopAnimationsRepository = shopAnimations,
-                             orderPlacedRepository = ordersPlacedRepository,
-                             loyaltyRepository = loyaltyRepository,
-                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
-                             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
-                             userSession = userSession,
-                             getUserVoucherInteractor = getUserVouchersInteractor,
-                             syncAccountInteractor = syncAccountInteractor,
-                             androidResources = androidResources,
-                             userLocalStoreRepository = userLocalStoreRepo,
-                             tgtgRepository = TGTGRepository,
-                             adsFactory = adsFactory,
-                             tagContext = tagContext,
-                             remoteHomeRowRepo = remoteHomeRowRepo,
-                             remoteAssetsRepo = remoteAssetsRepo,
-                             onlinePreferences = onlinePreferences)
+                userProfile = userProfile,
+                storesManager = storesManager,
+                isHighlightShownUseCase = isHighlightShownUseCase,
+                prospectusProviderUseCase = prospectusProviderUseCase,
+                shopAnimationsRepository = shopAnimations,
+                orderPlacedRepository = ordersPlacedRepository,
+                loyaltyRepository = loyaltyRepository,
+                storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
+                getHomeGalleriesInteractor = getHomeGalleriesInteractor,
+                userSession = userSession,
+                getUserVoucherInteractor = getUserVouchersInteractor,
+                syncAccountInteractor = syncAccountInteractor,
+                androidResources = androidResources,
+                userLocalStoreRepository = userLocalStoreRepo,
+                tgtgRepository = TGTGRepository,
+                adsFactory = adsFactory,
+                tagContext = tagContext,
+                remoteHomeRowRepo = remoteHomeRowRepo,
+                remoteAssetsRepo = remoteAssetsRepo,
+                onlinePreferences = onlinePreferences)
     }
 
     @Provides

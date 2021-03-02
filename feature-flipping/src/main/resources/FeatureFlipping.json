@@ -329,6 +329,11 @@
       "id": "scan_extended_unavailable_cta",
       "name": "scan étendu CTA",
       "isEnabled": true
+    },
+    {
+      "id": "tech_highlight_scan",
+      "name": "Highlight Scan",
+      "isEnabled": true
     }
   ]
 }

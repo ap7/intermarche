@@ -1,15 +1,7 @@
 package com.intermarche.moninter.domain.onboarding
 
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_CUSTOM_LIST
-import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_FEATURE_ACCOUNT
-import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR
-import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_FEATURE_DETAIL
-import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_LIST
-import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_PRODUCT_ADDITIVES
-import com.intermarche.moninter.domain.onboarding.Highlights.HIGHLIGHT_PRODUCT_DETAILS
-import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
-import com.intermarche.moninter.domain.onboarding.Highlights.USABILLA_EVENT_UNAVAILABLE_SCROLL
+import com.intermarche.moninter.domain.onboarding.Highlights.*
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 class IsHighlightShownUseCase(
@@ -25,7 +17,9 @@ class IsHighlightShownUseCase(
             HIGHLIGHT_PRODUCT_DETAILS,
             HIGHLIGHT_PRODUCT_ADDITIVES ->
                 FeatureFlippingConfig.isFeatureDiscoverySmartConsoEnabled()
-
+            HIGHLIGHT_SCAN_HOME,
+            HIGHLIGHT_SCAN_DETAIL ->
+                FeatureFlippingConfig.isHighlightScanEnabled()
             HIGHLIGHT_FEATURE_BOTTOM_BAR,
             HIGHLIGHT_FEATURE_ACCOUNT ->
                 FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()
@@ -56,5 +50,7 @@ enum class Highlights {
     HIGHLIGHT_FEATURE_ACCOUNT,
     HIGHLIGHT_FEATURE_DETAIL,
     USABILLA_EVENT_UNAVAILABLE_SCROLL,
+    HIGHLIGHT_SCAN_HOME,
+    HIGHLIGHT_SCAN_DETAIL,
     STICKERS_MANUAL;
 }

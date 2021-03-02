@@ -49,6 +49,10 @@ class HighlightFeatureView @JvmOverloads constructor(context: Context, attrs: At
         textHighlight.text = value
     }
 
+    fun updateText(resId: Int) {
+        updateText(context.getString(resId))
+    }
+
     private fun updateOrientationArrow(orientation: OrientationArrowFeature) {
         findViewById<ImageView>(orientation.refId)?.visibility = View.VISIBLE
     }
@@ -65,5 +69,7 @@ enum class OrientationArrowFeature(val refId: Int) {
     LEFT(R.id.arrow_left),
     RIGHT(R.id.arrow_right),
     BOTTOM_LEFT(R.id.arrow_bottom_left),
-    BOTTOM_RIGHT(R.id.arrow_bottom_right)
+    BOTTOM_RIGHT(R.id.arrow_bottom_right),
+    TOP_CENTER(R.id.arrow_top_center),
+    BOTTOM_CENTER(R.id.arrow_bottom_center)
 }

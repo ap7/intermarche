@@ -103,6 +103,8 @@
 			<enum name="right" value="3" />
 			<enum name="bottom_left" value="4" />
 			<enum name="bottom_right" value="5" />
+			<enum name="top_center" value="6" />
+			<enum name="bottom_center" value="7" />
 		</attr>
 	</declare-styleable>
 </resources>

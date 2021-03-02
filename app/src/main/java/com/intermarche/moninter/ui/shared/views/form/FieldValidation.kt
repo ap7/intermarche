@@ -13,6 +13,7 @@ sealed class Field<T> {
 
     companion object {
         private const val allowedChars = "[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' \u00a0-]"
+        private const val emailValidatorPattern = "(?:[a-z0-9!#\$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#\$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])"
     }
 
     abstract fun validate(value: T?, required: Boolean): Either<Boolean, Int>
@@ -57,7 +58,7 @@ sealed class Field<T> {
             return validateRequired(value, required) {
                 when {
                     it.length > 64 -> Either(false, R.string.signup_error_email_too_long)
-                    !Patterns.EMAIL_ADDRESS.matcher(it).matches() or it.contains(".@") -> Either(false, R.string.signup_error_invalid_email)
+                    !Pattern.compile(emailValidatorPattern).matcher(it).matches() -> Either(false, R.string.signup_error_invalid_email)
                     else -> Either.OK
                 }
             }

@@ -221,7 +221,7 @@
 
         <Space android:id="@+id/origin_price_space"
             android:layout_width="60dp"
-            android:layout_height="2dp"
+            android:layout_height="@dimen/origin_price_space"
             bind:layout_constraintStart_toStartOf="@id/search_result_cell_price"
             bind:layout_constraintTop_toTopOf="@id/search_result_cell_price" />
 

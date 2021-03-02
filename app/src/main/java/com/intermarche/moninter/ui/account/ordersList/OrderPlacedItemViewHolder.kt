@@ -11,7 +11,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 
 class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2, override val layout: Int= R.layout.order_placed_layout, override val variable: Int= BR.model) : AutobindedViewModel {
     val deliveryIcon = orderPlaced.shippingDetails?.shippingTypeEnum?.toImageResource()?:0
-    val itemsCount = arrayOf(orderPlaced.items.size)
+    val itemsCount = arrayOf(orderPlaced.itemCount)
     val isShippingFree = orderPlaced.shippingDetails?.price==0.0
     val shippingPrice = PriceFormatter.format(price = orderPlaced.shippingDetails?.price?.toDouble()
             ?: 0.0)

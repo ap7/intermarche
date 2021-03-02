@@ -17,7 +17,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/intermarche_bold"
-            android:text="@{model.getTitle(context)}"
+            android:text="@string/recap_delivery_access_mode_shipping"
             visible="@{!model.isOrderRecap}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

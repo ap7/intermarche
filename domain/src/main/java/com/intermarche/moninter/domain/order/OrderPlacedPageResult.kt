@@ -23,17 +23,11 @@ data class ShippingDetails(
 data class OrderPlacedV2(
         val id : String,
         val status : ORDER_STATUS,
-        val statusDate : ZonedDateTime,
         val amount : Double,
-        val catalog : CatalogType,
-        val storeId : Int,
         val createdDate : ZonedDateTime,
-        val slot : OrderPlacedSlot,
         val seller : CartSeller,
         val shippingDetails: ShippingDetails?,
-        val billingAddress : String,
-        val shippingAddress : String,
-        val items : List<OrderPlacedItem>
+        val itemCount : Int
 )
 
 data class OrderPlacedSlot(

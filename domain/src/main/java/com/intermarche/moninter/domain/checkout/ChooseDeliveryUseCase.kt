@@ -130,4 +130,8 @@ class ChooseDeliveryUseCase(
         data.deliveries = newDeliveries
         checkoutInfosRepository.updateData(data)
     }
+
+    fun clearData() {
+        checkoutInfosRepository.reset()
+    }
 }

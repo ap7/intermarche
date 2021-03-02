@@ -30,7 +30,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
-import java.security.InvalidParameterException
 
 /**
  * This viewModel follow the lifecycle of the activity, and stay alive after a retryStepOne
@@ -135,8 +134,8 @@ class DeliveryMethodsMainViewModel(
     }
 
     fun deselectTimeSlot() {
-        isValid.postValue(false)
-        selectedTimeSlot.postValue(null)
+        isValid.value = false
+        selectedTimeSlot.value = null
     }
 
     fun retryStepOne(
@@ -246,6 +245,10 @@ class DeliveryMethodsMainViewModel(
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
+    }
+
+    fun clearData() {
+        chooseDeliveryUseCase.clearData()
     }
 }
 

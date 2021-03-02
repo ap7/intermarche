@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network.checkout
 
 import android.content.SharedPreferences
+import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.order.BillingAddressNotFoundException
 import com.intermarche.moninter.domain.order.EmptyCartException
 import com.intermarche.moninter.domain.order.LoyaltyBalanceExceededException
@@ -68,11 +70,26 @@ class OrderErrorMapperTest {
     fun shouldGetAllErrorValues() {
         val values = orderErrorRepository.getErrorTextValues(getMaxVolumeErrorMsg())
 
-        Assert.assertEquals("60L", values["maxVolume"])
-        Assert.assertEquals("62,000L", values["orderVolume"])
+        Assert.assertEquals("60", values["maxVolume"])
+        Assert.assertEquals("62,000", values["orderVolume"])
+    }
+    @Test
+    fun should_put_L_for_MaxVolumeExceded(){
+        //GIVIN
+        val badRequestException = BadRequestException(errorBody = "{\n" +
+                "  \"errors\": [{\n" +
+                "    \"code\": \"MAX_VOLUME_EXCEEDED\",\n" +
+                "    \"message\": \"The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=60}}L\"\n" +
+                "  }]\n" +
+                "}",throwable = Throwable())
+        //WHEN
+        val maxVolumeExceededException=orderErrorRepository.getErrorFromException(badRequestException)
+        //THEN
+        Truth.assertThat(maxVolumeExceededException is MaxVolumeExceededException && maxVolumeExceededException.maxVolume=="60 L").isTrue()
+
     }
 
-    private fun getMaxVolumeErrorMsg() = "The maximum volume {{maxVolume=60L}}L is exceeded {{orderVolume=62,000L}}L"
+    private fun getMaxVolumeErrorMsg() = "The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=62,000}}L"
     private fun getMaxAmountErrorMsg() = "The maximum order amount {{maxAmount=100}}€ is exceeded {{orderAmount=30}}€"
     private fun getMinAmountErrorMsg() = "The order amount {{requestedAmount=30}}€ is less than the minimum amount"
 

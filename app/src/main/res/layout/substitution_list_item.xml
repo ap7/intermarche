@@ -43,7 +43,7 @@
             <!-- Used to position initial price -->
             <Space android:id="@+id/origin_price_space"
                 android:layout_width="@dimen/value_24dp"
-                android:layout_height="7dp"
+                android:layout_height="@dimen/origin_price_space"
                 app:layout_constraintStart_toStartOf="@id/cart_item_total_price"
                 app:layout_constraintTop_toTopOf="@id/cart_item_total_price" />
 

@@ -16,17 +16,17 @@ data class OrderPlacedPageResponseJson(
 
 data class OrderPlacedV2Json(
         @SerializedName("id") val id: String,
-        @SerializedName("status") val status: String,
-        @SerializedName("statusDate") val statusDate: String,
-        @SerializedName("amount") val amount: Double,
-        @SerializedName("catalog") val catalog: CatalogType,
-        @SerializedName("storeId") val storeId: Int,
-        @SerializedName("createdDate") val createdDate: String,
-        @SerializedName("slot") val slot: OrderPlacedSlotJson,
-        @SerializedName("seller") val seller: CartSellerJson,
-        @SerializedName("billingAddress") val billingAddress: OrderPlacedAddressJson,
-        @SerializedName("shippingAddress") val shippingAddress: OrderPlacedAddressJson,
-        @SerializedName("items") val items: List<OrderPlacedItemJson>,
+        @SerializedName("status") val status: String?,
+        @SerializedName("statusDate") val statusDate: String?,
+        @SerializedName("amount") val amount: Double?,
+        @SerializedName("catalog") val catalog: CatalogType?,
+        @SerializedName("storeId") val storeId: Int?,
+        @SerializedName("createdDate") val createdDate: String?,
+        @SerializedName("slot") val slot: OrderPlacedSlotJson?,
+        @SerializedName("seller") val seller: CartSellerJson?,
+        @SerializedName("billingAddress") val billingAddress: OrderPlacedAddressJson?,
+        @SerializedName("shippingAddress") val shippingAddress: OrderPlacedAddressJson?,
+        @SerializedName("items") val items: List<OrderPlacedItemJson>?,
         @SerializedName("shippingDetails") val shippingDetailsJson: ShippingDetailsJson?
 )
 
@@ -75,9 +75,9 @@ data class OrderPlacedItemJson(
 )
 
 data class ShippingDetailsJson(
-        @SerializedName("selectedShippingTypeId") val selectedShippingTypeId : ShippingTypeEnum,
-        @SerializedName("selectedShippingTypeName") val selectedShippingTypeName : String,
-        @SerializedName("selectedShippingTypePrice") val selectedShippingTypePrice : Double,
-        @SerializedName("leadTimeToShip") val leadTimeToShip : Int
+        @SerializedName("selectedShippingTypeId") val selectedShippingTypeId : ShippingTypeEnum?,
+        @SerializedName("selectedShippingTypeName") val selectedShippingTypeName : String?,
+        @SerializedName("selectedShippingTypePrice") val selectedShippingTypePrice : Double?,
+        @SerializedName("leadTimeToShip") val leadTimeToShip : Int?
 )
 

@@ -82,7 +82,7 @@ internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
 internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return TimeSlot(ZonedDateTime.of(date, LocalTime.parse(start, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone(),
-                    ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone())
+            ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone())
 }
 
 fun String?.toAccessMode(): AccessMode = when (this) {
@@ -123,28 +123,43 @@ internal fun String?.toStatus(): Status = when (this) {
     else -> throw IllegalArgumentException("status not known $this")
 }
 
-fun ShippingDetailsJson.toDomain(createdDate:ZonedDateTime) =ShippingDetails(label = selectedShippingTypeName,price = selectedShippingTypePrice,shippingTypeEnum = selectedShippingTypeId,leadTimeToShipDate = formatDeliveryDatePackages(leadTimeToShip,true,createdDate.toCalendar())!!)
-fun OrderPlacedPageResponseJson.toDomain() =OrderPlacedPageResult(total=total,customerId = customerId,size = size,page = page,ordersPlaced = subOrders.map { it.toDomain() })
-fun OrderPlacedV2Json.toDomain(): OrderPlacedV2 {
-    val createdDateFormatted = createdDate.toZonedDateTime()
-    return  OrderPlacedV2(id=id,
-                          seller = CartSeller(id=seller.id,name = seller.name),
-                          items = items.map { it.toDomain() },
-                          amount = amount,
-                          shippingAddress = shippingAddress.toString(),
-                          billingAddress = billingAddress.toString(),
-                          slot = slot.toDomain(),
-                          catalog = catalog,
-                          createdDate = createdDateFormatted,
-                          statusDate = statusDate.toZonedDateTime(),
-                          storeId = storeId,
-                          status = try {
-                              enumValueOf<ORDER_STATUS>(status)
-                          }catch (e:IllegalArgumentException){
-                              ORDER_STATUS.UNKNOWN
-                          },
-                          shippingDetails = shippingDetailsJson?.toDomain(createdDateFormatted))
+fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime): ShippingDetails? {
+    return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && leadTimeToShip != null && selectedShippingTypeName != null) {
+        formatDeliveryDatePackages(leadTimeToShip, true, createdDate.toCalendar())?.let {
+            ShippingDetails(label = selectedShippingTypeName,
+                    price = selectedShippingTypePrice,
+                    shippingTypeEnum = selectedShippingTypeId,
+                    leadTimeToShipDate = it)
+        }
+    } else {
+        null
+    }
 }
-fun OrderPlacedSlotJson.toDomain()=OrderPlacedSlot(beginDate = beginDate.toZonedDateTime(),endDate = endDate.toZonedDateTime())
 
-fun OrderPlacedItemJson.toDomain()= OrderPlacedItem(id=id,itemParentId = itemParentId,label = label,price = price,picture = picture,quantity = quantity)
+fun OrderPlacedPageResponseJson.toDomain() = OrderPlacedPageResult(total = total, customerId = customerId, size = size, page = page, ordersPlaced = subOrders.mapNotNull { it.toDomain() })
+fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
+    return if (createdDate != null && seller != null && items != null && status != null && amount != null) {
+        val createdDateFormatted = createdDate.toZonedDateTime()
+        val shippingDetails = this.shippingDetailsJson?.toDomain(createdDateFormatted)
+        if (shippingDetails != null) {
+            OrderPlacedV2(id = id,
+                    seller = CartSeller(id = seller.id, name = seller.name),
+                    itemCount = items.size,
+                    amount = amount,
+                    createdDate = createdDateFormatted,
+                    status = try {
+                        enumValueOf<ORDER_STATUS>(status)
+                    } catch (e: IllegalArgumentException) {
+                        ORDER_STATUS.UNKNOWN
+                    },
+                    shippingDetails = shippingDetails)
+        } else {
+            null
+        }
+    } else {
+        null
+    }
+}
+
+fun OrderPlacedSlotJson.toDomain() = OrderPlacedSlot(beginDate = beginDate.toZonedDateTime(), endDate = endDate.toZonedDateTime())
+

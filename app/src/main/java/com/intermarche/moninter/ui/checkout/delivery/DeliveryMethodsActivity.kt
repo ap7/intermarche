@@ -124,6 +124,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                 override fun onPageSelected(position: Int) {
 
                     deliveryMethodsViewModel.onPageSelected(position)
+                    mainViewModel.deselectTimeSlot()
+                    mainViewModel.clearData()
                 }
             })
     }

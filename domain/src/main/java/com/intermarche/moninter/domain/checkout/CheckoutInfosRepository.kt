@@ -11,4 +11,6 @@ interface CheckoutInfosRepository {
     fun updateData(data: CheckoutData)
 
     fun setOrderRecap(orderData: OrderData?, orderId: String? = null)
+
+    fun reset()
 }

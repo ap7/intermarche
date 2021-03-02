@@ -303,7 +303,7 @@
     {
       "id": "scan_extended",
       "name": "scan étendu",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "show_recap_packages",
@@ -313,7 +313,7 @@
     {
       "id": "scan_extended_v_2",
       "name": "scan étendu v2",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "ML_alcool",

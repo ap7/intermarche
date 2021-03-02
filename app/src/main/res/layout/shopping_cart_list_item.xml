@@ -30,7 +30,7 @@
     <!-- Used to position initial price -->
     <Space android:id="@+id/origin_price_space"
         android:layout_width="60dp"
-        android:layout_height="7dp"
+        android:layout_height="@dimen/origin_price_space"
         app:layout_constraintStart_toStartOf="@id/cart_item_total_price"
         app:layout_constraintTop_toTopOf="@id/cart_item_total_price" />
 
@@ -203,13 +203,15 @@
         app:layout_goneMarginTop="@dimen/value_16dp" />
 
     <!-- Price -->
-    <TextView android:id="@+id/cart_item_total_initial_price"
-        style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="@id/origin_price_space"
-        app:layout_constraintEnd_toEndOf="@id/cart_item_total_price"
-        tools:text="5,45 €" />
+	<TextView
+		android:id="@+id/cart_item_total_initial_price"
+		style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		app:layout_constraintBottom_toTopOf="@id/origin_price_space"
+		app:layout_constraintEnd_toEndOf="@id/cart_item_total_price"
+		app:layout_constraintTop_toTopOf="@+id/cart_item_quantity"
+		tools:text="5,45 €" />
 
     <TextView
 		android:id="@+id/cart_item_total_price"

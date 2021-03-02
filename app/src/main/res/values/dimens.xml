@@ -33,8 +33,10 @@
     <dimen name="toolbar_shop_image">@dimen/value_200dp</dimen>
     <dimen name="toolbar_shopping_cart_summary_height">@dimen/value_56dp</dimen>
     <dimen name="toolbar_shopping_cart_summary_width">76dp</dimen>
+	<dimen name="origin_price_space">2dp</dimen>
 
-    <!-- Important Picto -->
+
+	<!-- Important Picto -->
     <dimen name="product_important_picto_height">20dp</dimen>
     <dimen name="product_important_picto_width">108dp</dimen>
     <dimen name="product_important_picto_image_height">24dp</dimen>

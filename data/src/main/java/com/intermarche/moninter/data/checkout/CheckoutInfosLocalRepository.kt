@@ -23,4 +23,8 @@ class CheckoutInfosLocalRepository(deliveries: GetDeliveriesUseCase.Deliveries
         checkoutData.orderId = orderId
         updateData(checkoutData)
     }
+
+    override fun reset() {
+        data.onNext(CheckoutData(data.value.deliveries))
+    }
 }

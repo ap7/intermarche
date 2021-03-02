@@ -50,6 +50,7 @@ class ClosedRayonDialogAlert : DialogFragment() {
                 R.layout.delivery_benefit_warning_dialog,
                 container,
                 false)
+        isCancelable = false
         binding.viewModel = viewModel
         return binding.root
     }

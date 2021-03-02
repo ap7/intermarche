@@ -349,6 +349,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
         dialog = showAlertDialog {
             setTitle(R.string.payment_slot_error_dialog_title)
             setMessage(resources.getString(R.string.payment_slot_error_dialog_msg))
+            setCancelable(false)
             setPositiveButton(R.string.payment_slot_error_dialog_positive) { dialog, _ ->
                 dialog.dismiss()
                 goTo(Intent(this@PaymentActivity, DeliveryMethodsActivity::class.java).apply {
@@ -356,9 +357,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
                     addFlags(FLAG_ACTIVITY_SINGLE_TOP)
                     action = DeliveryMethodsActivity.ACTION_REFRESH_STEP_ONE
                 })
-            }.setNegativeButton(R.string.payment_slot_error_dialog_negative) { dialog, _ ->
-                dialog.dismiss()
-                leaveFlow(LEAVE_FLOW_RESULT_CODE)
             }
         }
     }

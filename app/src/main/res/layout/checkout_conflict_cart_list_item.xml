@@ -43,7 +43,7 @@
         <Space
             android:id="@+id/origin_price_space"
             android:layout_width="@dimen/width_space_beetwen_product_prices_conflict"
-            android:layout_height="@dimen/height_space_beetwen_product_prices_conflict"
+            android:layout_height="@dimen/origin_price_space"
             app:layout_constraintStart_toStartOf="@id/cart_item_total_price"
             app:layout_constraintTop_toTopOf="@id/cart_item_total_price"/>
 

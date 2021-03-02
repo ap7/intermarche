@@ -42,7 +42,7 @@ class OrderErrorMapper : ErrorMapper {
                 } ?:kotlin.run {
                     throwable.synchronizedItems.conflict?.let {
                         if (it.stockChanged.isNotEmpty()){
-                          return StockChangedProductsCheckout(it.stockChanged)
+                            return StockChangedProductsCheckout(it.stockChanged)
                         }
                     }
                     UnavailableProductException(throwable)
@@ -79,7 +79,7 @@ class OrderErrorMapper : ErrorMapper {
                 if (FeatureFlippingConfig.is60lErrorManagementEnabled()) {
                     val errorTextValues = errorMessage?.let {getErrorTextValues(it)}
                     errorTextValues?.get(MaxVolumeExceededException.MAX_VOLUME_TEXT_KEY)?.let {
-                        MaxVolumeExceededException(throwable = throwable, maxVolume = it)
+                        MaxVolumeExceededException(throwable = throwable, maxVolume = if (it.contains("L"))it else "$it L")
                     } ?: OrderErrorNeedReturnToCart(throwable)
                 } else {
                     OrderErrorNeedReturnToCart(throwable)

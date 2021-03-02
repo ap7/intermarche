@@ -48,14 +48,6 @@ class TotalCommandUseCase(
         }
     }
 
-    fun getOrderItemsCount(): Int {
-        return if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            shoppingCart.countUniqueItm
-        } else {
-            shoppingCart.getTotalItemsCount()
-        }
-    }
-
     private fun computeTotalPayable(data: CheckoutData): Double {
         var total = if (FeatureFlippingConfig.isMarketplacev2Enabled())
             shoppingCart.getTotalCartsPrice()

@@ -18,14 +18,18 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
+import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.databinding.PaymentActivityBinding
+import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.order.*
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.tools.databinding.bind
@@ -87,7 +91,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
         injector.checkoutComponent().inject(this)
         if (paymentViewModel.isOldFooter) {
             initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
-                    isDisplayingCartSummary = false) { paymentViewModel.order() }
+                               isDisplayingCartSummary = false) { paymentViewModel.order() }
             paymentViewModel.isLoading.observe(this, Observer {
                 if (it) footerView?.startLoading() else footerView?.stopLoading()
             })
@@ -101,14 +105,15 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
         }
 
         paymentViewModel.actionOpenActivity.observe(this, Observer {
-            when(it) {
+            when (it) {
                 PaymentViewModel.ActivityType.EDIT_BILLING_ADDRESS ->
                     paymentViewModel.billingAddressViewModel?.rawAddress?.let {
                         goTo(AccountEditBillingAddressActivity.createIntent(this, it), EDIT_ADDRESS_REQUEST_CODE)
                     }
-                PaymentViewModel.ActivityType. ORDER_RECAP -> {
-                    if(!FeatureFlippingConfig.isMarketplacev2Enabled()) {
-                        tagManager.sendOrderConfirmation(orderId = paymentViewModel.orderRecapUseCase.getItmOrderId() ?: "",
+                PaymentViewModel.ActivityType.ORDER_RECAP -> {
+                    if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                        tagManager.sendOrderConfirmation(orderId = paymentViewModel.orderRecapUseCase.getItmOrderId()
+                                ?: "",
                                                          totalPrice = paymentViewModel.totalCommandUseCase.totalPayableValue)
                     }
                     goTo(OrderRecapActivity.createIntent(this))
@@ -120,11 +125,12 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
 
                 PaymentViewModel.ActivityType.PAYMENT_WEBVIEW -> paymentViewModel.paymentRedirectionUrl?.let {
                     goTo(PaymentWebViewActivity.createIntent(this,
-                            it, paymentViewModel.isCashbackUsed()),
-                            ONLINE_PAYMENT_REQUEST_CODE)
+                                                             it, paymentViewModel.isCashbackUsed()),
+                         ONLINE_PAYMENT_REQUEST_CODE)
                 }
 
-                null -> {}
+                null -> {
+                }
             }
             paymentViewModel.actionOpenActivity.postValue(null)
         })
@@ -161,6 +167,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
             }
 
         })
+
+        manageTags()
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -196,7 +204,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
         }
     }
 
-    private fun showErrorDialog(titleRes : Int, bodyRes: Int) {
+    private fun showErrorDialog(titleRes: Int, bodyRes: Int) {
         showAlertDialog {
             setTitle(titleRes)
             setMessage(bodyRes)
@@ -278,7 +286,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
                     leaveFlow(LEAVE_FLOW_RESULT_CODE)
                 }
             }
-            is StockChangedProductsCheckout ->{
+            is StockChangedProductsCheckout -> {
                 ShoppingCartStockChangedDialogFragment.newInstance(paymentViewModel.getCheckoutStockChangedProducts(throwable.productsId))
                         .show(supportFragmentManager, this::class.java.simpleName)
 
@@ -298,17 +306,17 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
             is MaxAmountExceededException -> {
                 handleMaxAmountExceededException(throwable.maxAmount)
             }
-            is MinAmountNotReachedException->{
+            is MinAmountNotReachedException -> {
                 handleMinAmountReachedException(throwable.minAmount)
             }
-            is OrderErrorNeedReturnToCart ->{
-                if (throwable.needToBeTracked){
+            is OrderErrorNeedReturnToCart -> {
+                if (throwable.needToBeTracked) {
                     CrashlyticsExceptionReporter.reportNotFatalException(throwable.throwable, PaymentActivity::class.simpleName.toString())
                 }
                 displaySnackbar(view = rootView.findViewById(R.id.recycler_view),
                                 actionResId = string.error_checkout_common_cta,
                                 snackbarType = SnackbarType.ERROR,
-                                action={
+                                action = {
                                     leaveFlow(LEAVE_FLOW_RESULT_CODE)
                                 },
                                 message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
@@ -377,10 +385,11 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
             }
         }
     }
+
     private fun handleMaxAmountExceededException(maxAmount: Double) {
         dialog = showAlertDialog {
             setTitle(R.string.information)
-            setMessage(getString(R.string.payment_max_amount_dialog_error_msg, PriceFormatter.format(price=maxAmount)))
+            setMessage(getString(R.string.payment_max_amount_dialog_error_msg, PriceFormatter.format(price = maxAmount)))
             setPositiveButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()
                 leaveFlow(LEAVE_FLOW_RESULT_CODE)
@@ -391,7 +400,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
     private fun handleMinAmountReachedException(minAmount: Double) {
         dialog = showAlertDialog {
             setTitle(R.string.information)
-            setMessage(getString(R.string.payment_min_amount_dialog_error_msg, PriceFormatter.format(price=minAmount)))
+            setMessage(getString(R.string.payment_min_amount_dialog_error_msg, PriceFormatter.format(price = minAmount)))
             setPositiveButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()
                 leaveFlow(LEAVE_FLOW_RESULT_CODE)
@@ -430,5 +439,24 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
     override fun onDismiss(dialog: DialogInterface?) {
         //in case of stock partiel
         leaveFlow(LEAVE_FLOW_RESULT_CODE)
+    }
+
+    /***************
+     *   Tags
+     ***************/
+    private fun manageTags() {
+
+        paymentViewModel.orderSuccess.observe(this, Observer {
+            it.orders?.filter { it.seller.id != ITM_SELLER_ID }?.map { order ->
+                val isSuccess = order.status == SENT_BO
+                tagManager.tagEvent(this, getString(string.interaction_mkp_payment_state), (if (isSuccess) getString(string.interaction_success) else getString(string.interaction_error)) + "::${order.seller.name?.toSlugify()}")
+            }
+        })
+
+        paymentViewModel.orderFailed.observe(this, Observer {
+            if (it is UnavailableServiceException) {
+                tagManager.tagEvent(this, getString(string.interaction_mkp_payment_state), getString(string.interaction_timeout))
+            }
+        })
     }
 }

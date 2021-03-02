@@ -133,15 +133,15 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
 
-    fun getBatchDebugger() : TagDebug<out Any>{
+    fun getBatchDebugger(): TagDebug<out Any> {
         return batchTagManager.getDebugger()
     }
 
-    fun getAdjustDebugger() : TagDebug<out Any>{
+    fun getAdjustDebugger(): TagDebug<out Any> {
         return adjustTagManager.getDebugger()
     }
 
-    fun getContentSquareDebugger() : TagDebug<out Any>{
+    fun getContentSquareDebugger(): TagDebug<out Any> {
         return contentSquareTagManager.getDebugger()
     }
 
@@ -155,7 +155,7 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
-    fun getDynatraceDebugger() : TagDebug<out Any>{
+    fun getDynatraceDebugger(): TagDebug<out Any> {
         return dynatraceTagManager.getDebugger()
     }
 
@@ -1118,24 +1118,39 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
 
-    fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag) {
+    fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag, isMkpOrder: Boolean = false) {
         val orderBundle = orderPurchaseTag.toBundlePurchase()
-        val purchaseTag = purchaseTagList.firstOrNull()
+        val purchaseTag = eComTagList.firstOrNull { it.technicalName == if (isMkpOrder) "ecommerce_mkp_confirmation_commande" else "purchase" }
+        val bundleToSend = Bundle()
+        val productsBundle = java.util.ArrayList<Bundle>()
+        orderPurchaseTag.shoppingCartItems.forEach {
+            productsBundle.add(it.product.toBundle(it.quantityIncrementCount, acceptSubstitution = it.acceptsSubstitution, isInDetails = false, productNutrition = null))
+        }
+        bundleToSend.putParcelableArrayList("items", productsBundle)
         if (purchaseTag != null) {
             purchaseTag.value.params.forEach {
-                if (it.key.toUpperCase(Locale.FRANCE) == EVENT_LABEL_KEY.toUpperCase(Locale.FRANCE)) {
-                    orderBundle.putString(it.key, orderPurchaseTag.orderId ?: UNDEFINED)
-                } else {
-                    if (it.key !in orderBundle.keySet()) {
-                        if (it.value.toString().startsWith(PREFIX_GA)) {
-                            orderBundle.putString(it.key, UNDEFINED)
+                if (it.key == ECOM_BUNDLE_KEY) {
+                    it.values?.forEach {
+                        if (it.value.startsWith(PREFIX_GA)) {
+                            bundleToSend.putString(it.key, defineValue(it.value, orderBundle))
                         } else {
-                            orderBundle.putString(it.key, it.value.toString())
+                            bundleToSend.putString(it.key, it.value)
                         }
                     }
                 }
             }
-            fireBaseTagManager.sendPurchaseTag(name = purchaseTag.value.name, orderBundle = orderBundle)
+            fireBaseTagManager.sendPurchaseTag(name = purchaseTag.value.name, orderBundle = bundleToSend)
+        }
+    }
+
+    private fun defineValue(value: String, bundle: Bundle): String {
+        return if (value.startsWith(PREFIX_GA) && value.endsWith(PREFIX_GA)) {
+            val keyLocal = value.replace("%", "")
+            tagContext.getScreenVariable(keyLocal)?.toString()?.toSlugify()
+                    ?: bundle[keyLocal]?.toString() ?: UNDEFINED
+
+        } else {
+            value
         }
     }
 
@@ -1148,15 +1163,14 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendOrderRecapECom(orderTag: OrderTag) {
         val orderBundle = orderTag.toBundle(tagContext.screensVariables[PAGE_NAME_KEY].toString())
-        eComTagList.filter {
+        eComTagList.firstOrNull {
             it.technicalName == "ecom_checkout_complete"
-        }.firstOrNull()?.let { eventTag ->
+        }?.let { eventTag ->
             val name = eventTag.value.name
             withFireBaseAnalytics {
                 fireBaseTagManager.sendEcomTag(EComTag(name = name, eComBundle = orderBundle))
             }
         }
-
     }
 
     fun trackScreenCriteo(stoPageType: StoPageType, availableProducts: Int = 0, univers: String? = null, shelf: String? = null, family: String? = null, product: Product? = null) {
@@ -1276,7 +1290,7 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_QUESTIONNAIRE_50 = "mon_score_innit_mi_parcours"
         const val SCREEN_QUESTIONNAIRE_100 = "mon_score_innit_fin_parcours"
         const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT = "questionnaire_completed"
-        const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT="interact_alternative_section"
+        const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT = "interact_alternative_section"
 
     }
 

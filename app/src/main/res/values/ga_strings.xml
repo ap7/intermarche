@@ -115,4 +115,7 @@
     <string name="interaction_unavailable_product">interaction_unavailable_product</string>
     <string name="interaction_find_product">interaction_find_product</string>
     <string name="interaction_ask_product">interaction_ask_product</string>
+
+    <string name="interaction_add_to_agenda">interaction_add_to_agenda</string>
+    <string name="interaction_mkp_payment_state">interaction_mkp_payment_state</string>
 </resources>

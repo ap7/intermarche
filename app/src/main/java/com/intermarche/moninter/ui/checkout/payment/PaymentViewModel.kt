@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
@@ -73,7 +74,8 @@ class PaymentViewModel(
         private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
         private val shoppingCartSummary: ShoppingCartSummary,
         private val recapUseCase: RecapUseCase,
-        val orderRecapUseCase: OrderRecapUseCase) : ViewModel(), LifecycleObserver {
+        val orderRecapUseCase: OrderRecapUseCase,
+        private val shoppingCart: ShoppingCart) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed values
@@ -83,6 +85,10 @@ class PaymentViewModel(
     val actionShowExceptionDialog = MutableLiveData<String>()
     val actionHandleOrderError = MutableLiveData<Throwable>()
     val eventPlaceOrder = MutableLiveData<Boolean>()
+
+    //tags
+    val orderSuccess = MutableLiveData<OrderData>()
+    val orderFailed = MutableLiveData<Throwable>()
 
     var billingAddressViewModel: BillingUserAddressViewModel? = null
     var addressesViewModel: OrderRecapAddressesViewHolder? = null
@@ -114,6 +120,7 @@ class PaymentViewModel(
     val isLoading = MutableLiveData<Boolean>(false)
 
     private val isValid = MediatorLiveData<Boolean>()
+
     init {
         isValid.addSource(termsOfService.isTosChecked) { updateIsValid() }
         isValid.addSource(paymentMethodViewModel.isValid) { updateIsValid() }
@@ -138,16 +145,17 @@ class PaymentViewModel(
         }
 
     // Expose these three data for tag sendPaymentView
-    val sendPaymentViewTagBundle: Triple<AccessMode, TimeSlot, Boolean>? get() {
-        val accessMode = chooseDeliveryUseCase.getChosenAccessMode()
-        val timeSlot = chooseDeliveryUseCase.getSelectedSlot()
-        val orderPhoneOptin = recapUseCase.isDeliveryConfirmationOn
-        return if (accessMode != null && timeSlot != null) {
-            Triple(accessMode, timeSlot, orderPhoneOptin)
-        } else {
-            null
+    val sendPaymentViewTagBundle: Triple<AccessMode, TimeSlot, Boolean>?
+        get() {
+            val accessMode = chooseDeliveryUseCase.getChosenAccessMode()
+            val timeSlot = chooseDeliveryUseCase.getSelectedSlot()
+            val orderPhoneOptin = recapUseCase.isDeliveryConfirmationOn
+            return if (accessMode != null && timeSlot != null) {
+                Triple(accessMode, timeSlot, orderPhoneOptin)
+            } else {
+                null
+            }
         }
-    }
 
     fun isOnlinePayment(): Boolean {
         return paymentMethodViewModel.selectedPaymentType == DeliveryMethod.PaymentOption.Type.ONLINE
@@ -223,8 +231,15 @@ class PaymentViewModel(
                                } else {
                                    actionOpenActivity.value = ActivityType.ORDER_RECAP
                                }
+                               //Tags
+                               if (!isOnlinePayment()) {
+                                   tagOrderSuccess()
+                               }
                            }, {
                                actionHandleOrderError.value = it
+                               if (!isOnlinePayment()) {
+                                   tagOrderFailure(it)
+                               }
                            })
     }
 
@@ -275,11 +290,13 @@ class PaymentViewModel(
                                isOnlinePaymentRequested = false
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.orderWasPaid()")
+                               tagOrderFailure(it)
                            })
     }
 
     fun onlinePaymentDone() {
         isOnlinePaymentRequested = false
+        tagOrderSuccess()
         actionOpenActivity.value = ActivityType.ORDER_RECAP
     }
 
@@ -294,7 +311,7 @@ class PaymentViewModel(
 
     private fun updateIsValid() {
         isValid.value = termsOfService.isTosChecked.value == true
-        && paymentMethodViewModel.isValid.value == true
+                && paymentMethodViewModel.isValid.value == true
     }
 
     private fun refreshItems() {
@@ -405,6 +422,7 @@ class PaymentViewModel(
      * Lifecycle
      * *********************************************/
     init {
+        orderRecapUseCase.cartItems = shoppingCart.getItems(ALL).toList()
         refreshData()
     }
 
@@ -414,15 +432,15 @@ class PaymentViewModel(
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe {
-                paymentDetails.set(PaymentDetailsViewModel(
-                        totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
-                        paymentMethodUseCase.itmFees,
-                        itmReductionsUseCase.cashbackAmount,
-                        itmReductionsUseCase.discountAmount,
-                        itmReductionsUseCase.vouchersAmount))
+                        paymentDetails.set(PaymentDetailsViewModel(
+                                totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
+                                paymentMethodUseCase.itmFees,
+                                itmReductionsUseCase.cashbackAmount,
+                                itmReductionsUseCase.discountAmount,
+                                itmReductionsUseCase.vouchersAmount))
 
-                refreshItems()
-            }
+                        refreshItems()
+                    }
         }
 
         //initAddresses
@@ -480,6 +498,21 @@ class PaymentViewModel(
         PAYLINE_WEBVIEW,
         PAYMENT_WEBVIEW;
     }
+
+    /***************
+     *   Tags
+     ***************/
+    private fun tagOrderFailure(throwable: Throwable) {
+        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            orderFailed.postValue(throwable)
+        }
+    }
+
+    private fun tagOrderSuccess() {
+        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            orderSuccess.postValue(orderRecapUseCase.orderRecap)
+        }
+    }
 }
 
 class PaymentViewModelFactory(private val userProfile: UserProfile,
@@ -494,7 +527,8 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
                               private val shoppingCartSummary: ShoppingCartSummary,
                               private val recapUseCase: RecapUseCase,
                               private val orderRecapUseCase: OrderRecapUseCase,
-                              private val resources: AndroidResources
+                              private val resources: AndroidResources,
+                              private val shoppingCart: ShoppingCart
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>) = PaymentViewModel(userProfile,
                                                                                   itmReductionsUseCase,
@@ -508,5 +542,6 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
                                                                                   chooseDeliveryUseCase = chooseDeliveryUseCase,
                                                                                   shoppingCartSummary = shoppingCartSummary,
                                                                                   recapUseCase = recapUseCase,
-                                                                                  orderRecapUseCase = orderRecapUseCase) as T
+                                                                                  orderRecapUseCase = orderRecapUseCase,
+                                                                                  shoppingCart = shoppingCart) as T
 }

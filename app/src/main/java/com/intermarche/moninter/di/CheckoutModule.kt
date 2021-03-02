@@ -226,9 +226,10 @@ class CheckoutModule {
             shoppingCartSummary: ShoppingCartSummary,
             recapUseCase: RecapUseCase,
             orderRecapUseCase: OrderRecapUseCase,
-            resources: AndroidResources
+            resources: AndroidResources,
+            shoppingCart: ShoppingCart
     ) = PaymentViewModelFactory(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, chooseDeliveryUseCase, shoppingCartSummary, recapUseCase, orderRecapUseCase, resources)
+                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, chooseDeliveryUseCase, shoppingCartSummary, recapUseCase, orderRecapUseCase, resources, shoppingCart)
 
     @Provides
     @CheckoutScope

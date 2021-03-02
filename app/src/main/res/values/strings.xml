@@ -2080,5 +2080,10 @@
 
     <!--order mkp-->
     <string name="seller_order_title">Vendu et expedié par</string>
+
+    <!--GA interaction state-->
+    <string name="interaction_success">success</string>
+    <string name="interaction_timeout">timeout</string>
+    <string name="interaction_error">erreur</string>
 </resources>
 

@@ -7,11 +7,11 @@ import androidx.activity.viewModels
 import androidx.fragment.app.commit
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.MKP_PACKAGE_CHOICE
 import com.intermarche.moninter.databinding.ActivityPackagesBinding
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.utils.goTo
@@ -25,6 +25,7 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
 
     @Inject
     override lateinit var viewModel: CheckoutViewModel
+
     @Inject
     lateinit var viewModelFactory: PackagesSellerMainViewModelFactory
     private val mainViewModel by viewModels<PackagesSellerMainViewModel>() { viewModelFactory }
@@ -53,11 +54,17 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
 
     }
 
+    override fun onResume() {
+        tagContext.updateCheckoutStep(MKP_PACKAGE_CHOICE)
+        super.onResume()
+    }
+
     override fun onBackPressed() {
         super.onBackPressed()
         mainViewModel.onBack()
 
     }
+
     override fun onSupportNavigateUp(): Boolean {
         onBackPressed()
         return true
@@ -67,7 +74,7 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
         supportFragmentManager.commit {
             if (isFirst) add(R.id.root_packages, PackagesSellerFragment.newInstance(cartSeller = cartSeller)) else replace(R.id.root_packages, PackagesSellerFragment.newInstance(cartSeller = cartSeller))
             setReorderingAllowed(true)
-           if (!isFirst) addToBackStack(cartSeller.id)
+            if (!isFirst) addToBackStack(cartSeller.id)
         }
     }
 

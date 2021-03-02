@@ -183,7 +183,7 @@
 
         </TableLayout>
 
-        <Button
+        <com.intermarche.moninter.ui.widget.GATagButtonView
             style="@style/AppTheme.Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -194,6 +194,8 @@
             android:enabled="@{model.isEnabled}"
             visible="@{model.isOrderRecap}"
             android:onClick="@{() -> model.onAddReminderClick(context)}"
+            app:eventName="@string/interaction_add_to_agenda"
+            app:eventLabel="@string/interaction_success"
             tools:visibility="visible"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

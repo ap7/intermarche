@@ -45,6 +45,7 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.product.BundleDiscount
@@ -183,7 +184,6 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     }
 
     fun updateCheckoutStep(step: CHECKOUT_STEP) {
-        screensVariables[CHECKOUT_STEP_KEY] = step.step
         screensVariables[FirebaseAnalytics.Param.CHECKOUT_STEP] = step.step
     }
 
@@ -687,7 +687,7 @@ fun OrderPurchaseTag.toBundlePurchase(): Bundle = Bundle().apply {
 
 
 data class OrderTag(var orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
-data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderDiscountCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int, val pickedDeliveryPartner: String? = null)
+data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderDiscountCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int, val pickedDeliveryPartner: String? = null, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
 
 fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
     val bundle = Bundle()

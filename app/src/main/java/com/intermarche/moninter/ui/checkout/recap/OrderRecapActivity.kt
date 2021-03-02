@@ -25,8 +25,9 @@ import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.databinding.OrderRecapActivityLegacyBinding
-import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
+import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -38,7 +39,6 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.FAIL
-import com.intermarche.moninter.ui.checkout.startTime
 import com.intermarche.moninter.ui.checkout.toItemCountLabel
 import com.intermarche.moninter.ui.checkout.toLabel
 import com.intermarche.moninter.ui.checkout.toUiPaymentOption
@@ -151,8 +151,8 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
                                    luckyCartContainer.go()
                                    Timber.e(it)
                                })
-            tagOrderRecap()
         }
+        tagOrderRecap()
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -269,15 +269,24 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
 
     /* TAG */
     private fun tagOrderRecap() {
+        tagItmOrder()
+        tagMkpOrders()
+    }
+
+    private fun tagItmOrder() {
         val itmOrderId = recapViewModel.orderRecapUseCase.getItmOrderId() ?: ""
-        val totalOrder = recapViewModel.orderTotalCommandUseCase.totalPayableValue
+        val itmOrderRecapV2 = recapViewModel.orderRecap?.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }
+        if (FeatureFlippingConfig.isMarketplacev2Enabled() && itmOrderRecapV2 == null) {
+            return
+        }
+        val totalOrderItm = if (FeatureFlippingConfig.isMarketplacev2Enabled()) itmOrderRecapV2?.amount else recapViewModel.orderTotalCommandUseCase.totalPayableValue
         recapViewModel.chooseDeliveryUseCase.getSelectedSlot()?.let { timeSlot ->
             recapViewModel.chooseDeliveryUseCase.getChosenAccessMode()?.let { accessMode ->
                 tagManager.logOrderRecap(timeSlot = timeSlot,
                                          method = accessMode,
                                          orderId = itmOrderId,
-                                         totalPrice = totalOrder,
-                                         cartTotalQuantity = recapViewModel.orderTotalCommandUseCase.getOrderItemsCount(),
+                                         totalPrice = totalOrderItm ?: 0.0,
+                                         cartTotalQuantity = recapViewModel.orderTotalCommandUseCase.getProductCount(ITM_SELLER_ID),
                                          cashbackWasUsed = recapViewModel.itmReductionsUseCase.cashbackAmount != 0.0,
                                          benefitCodeWasUsed = recapViewModel.itmReductionsUseCase.discountAmount != 0.0,
                                          couponWasUsed = recapViewModel.itmReductionsUseCase.vouchersAmount != 0.0,
@@ -286,16 +295,18 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
         }
 
         tagManager.sendOrderRecapECom(OrderTag(orderId = itmOrderId,
-                                               orderTotal = totalOrder,
-                                               orderShipping = recapViewModel.paymentDetailsViewModel?.getItmShippingFees() ?: 0.0,
+                                               orderTotal = totalOrderItm,
+                                               orderShipping = recapViewModel.paymentDetailsViewModel?.getItmShippingFees()
+                                                       ?: 0.0,
                                                orderCoupon = PriceFormatter.format(Locale.getDefault(), currency, recapViewModel.itmReductionsUseCase.vouchersAmount),
-                                               shoppingCartItems = recapViewModel.shoppingCart.getItems(ITM).toList()))
+                                               shoppingCartItems = recapViewModel.orderRecapUseCase.getItmSellerItems()))
 
         tagManager.sendOrderPurchaseTag(OrderPurchaseTag(orderId = itmOrderId,
-                                                         orderTotalValue = totalOrder,
+                                                         orderTotalValue = totalOrderItm,
                                                          orderPreparationFee = recapViewModel.paymentDetailsViewModel?.getItmPreparationFee(),
                                                          orderDeliveryValue = recapViewModel.paymentDetailsViewModel?.getItmDeliveryFee(),
-                                                         orderDeliveryExtraCost = recapViewModel.paymentDetailsViewModel?.getDeliveryExtraCost() ?: 0.0,
+                                                         orderDeliveryExtraCost = recapViewModel.paymentDetailsViewModel?.getDeliveryExtraCost()
+                                                                 ?: 0.0,
                                                          orderDiscountCodeValue = recapViewModel.itmReductionsUseCase.discountAmount,
                                                          orderCouponValue = recapViewModel.itmReductionsUseCase.vouchersAmount,
                                                          orderRefundValue = recapViewModel.itmReductionsUseCase.cashbackAmount,
@@ -304,11 +315,41 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
                                                              DateFormatter.formatSlotTag(it)
                                                          },
                                                          orderServiceType = recapViewModel.chooseDeliveryUseCase.getSelectedMethod()?.accessMode?.value,
-                                                         orderProductQuantity = recapViewModel.shoppingCart.getItems(ITM).size,
-                                                         orderItemQuantity = recapViewModel.shoppingCart.getItems(ITM).sumBy { it.quantityIncrementCount },
-                                                         pickedDeliveryPartner = recapViewModel.chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas()?.label
-
+                                                         orderProductQuantity = recapViewModel.orderRecapUseCase.getItmSellerItems().size,
+                                                         orderItemQuantity = recapViewModel.orderRecapUseCase.getItmSellerItems().sumBy { it.quantityIncrementCount },
+                                                         pickedDeliveryPartner = recapViewModel.chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas()?.label,
+                                                         shoppingCartItems = recapViewModel.orderRecapUseCase.getItmSellerItems()
         ))
+    }
 
+    private fun tagMkpOrders() {
+        val orderRecap = recapViewModel.orderRecap
+        val mkpOrders = orderRecap?.orders?.filter { it.seller.id != ITM_SELLER_ID }
+        if (!FeatureFlippingConfig.isMarketplacev2Enabled() || mkpOrders.isNullOrEmpty()) {
+            return
+        }
+
+        mkpOrders.map { order ->
+            tagManager.sendOrderPurchaseTag(OrderPurchaseTag(orderId = order.id,
+                                                             orderTotalValue = order.amount,
+                                                             orderPreparationFee = 0.0,
+                                                             orderDeliveryValue = order.selectedPackage?.pickedShippingType?.price
+                                                                     ?: 0.0,
+                                                             orderDeliveryExtraCost = 0.0,
+                                                             orderDiscountCodeValue = 0.0,
+                                                             orderCouponValue = 0.0,
+                                                             orderRefundValue = 0.0,
+                                                             orderPaymentOption = if (recapViewModel.paymentMethodUseCase.getSelectedPaymentOption()?.type == ONLINE) "CB" else "borne",
+                                                             orderSlotTime = order.selectedPackage?.leadTimeToShip?.let {
+                                                                 formatDeliveryDatePackages(it, true)
+                                                             },
+                                                             orderServiceType = order.selectedPackage?.pickedShippingType?.name,
+                                                             orderProductQuantity = order.itemsNumber
+                                                                     ?: 0,
+                                                             orderItemQuantity = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id).sumBy { it.quantityIncrementCount },
+                                                             pickedDeliveryPartner = "",
+                                                             shoppingCartItems = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id)
+            ), true)
+        }
     }
 }

@@ -6,6 +6,8 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_ACTION_DROP
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_ACTION_PAYMENT_REFUSED
@@ -24,6 +26,7 @@ import javax.inject.Inject
 
 class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layout) {
     @Inject lateinit var viewModelFactory: PaymentValidationViewModelFactory
+    @Inject lateinit var tagManager: TagManager
 
     lateinit var viewModel: PaymentValidationViewModel
 
@@ -69,9 +72,12 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
                 action = PaymentActivity.PAYLINE_ORDER_SUCCESS_ACTION
             })
 
-            ERROR_TIMEOUT -> goTo(HomeActivity.createIntent(this).apply {
-                action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP
-            })
+            ERROR_TIMEOUT -> {
+                tagManager.tagEvent(this, getString(string.interaction_mkp_payment_state), getString(string.interaction_timeout))
+                goTo(HomeActivity.createIntent(this).apply {
+                    action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP
+                })
+            }
 
             ERROR_INVALID_SNAPSHOT -> goTo(PaymentActivity.createIntent(this).apply {
                 action = PaymentActivity.PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION

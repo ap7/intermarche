@@ -1,11 +1,13 @@
 package com.intermarche.moninter.ui.stickers
 
 import android.app.Activity
+import android.content.Intent
 import android.graphics.Rect
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.Observer
@@ -18,11 +20,13 @@ import com.intermarche.moninter.databinding.StickersActivityBinding
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.stickers.ShareStickersActivity.Companion.ARG_RESULT_MESSAGE
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.toast
 import javax.inject.Inject
 
 class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOUNT, false, false) {
@@ -30,6 +34,7 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
         fun createIntent(source: Activity) = source.intentFor<StickersActivity>()
 
         private const val TAG_FRAGMENT_MANUAL = "TAG_FRAGMENT_MANUAL"
+        private const val REQUEST_CODE_SHARE_STICKERS = 1000
     }
 
 
@@ -55,10 +60,16 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
             setNavigationOnClickListener { viewModel.onClickBack() }
         }
 
+        viewModel.toast.observe(this, EventObserver {
+            Toast.makeText(this, it, Toast.LENGTH_LONG).show()
+        })
         viewModel.actionFinish.observe(this, Observer { if (it) finish() })
         viewModel.actionOpenUrl.observe(this, EventObserver { openCustomTab(it) })
         viewModel.actionGoToShop.observe(this, EventObserver {
             goTo(ShopActivity.createIntent(this, it))
+        })
+        viewModel.actionGoToShare.observe(this, EventObserver {
+            goTo(ShareStickersActivity.createIntent(this, it), REQUEST_CODE_SHARE_STICKERS)
         })
 
         if (viewModel.isShowManualOnStart) {
@@ -89,19 +100,23 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
             setupPageIndicator(it.size)
             adapter.replaceData(it, false)
         })
-
     }
 
-    private fun setupPageIndicator(itemsCount: Int) {
-        binding.pageIndicator.removeAllTabs()
-        if (itemsCount > 1) {
-            for (i in itemsCount downTo 1) {
-                binding.pageIndicator.addTab(binding.pageIndicator.newTab())
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        when(requestCode) {
+            REQUEST_CODE_SHARE_STICKERS -> {
+                data?.getStringExtra(ARG_RESULT_MESSAGE)?.let { message ->
+                    when (resultCode) {
+                        RESULT_OK,
+                        RESULT_CANCELED -> {
+                            viewModel.refreshBalances()
+                            toast(message)
+                        }
+                    }
+                }
             }
         }
-        // Disable click on page indicators
-        binding.pageIndicator.touchables.forEach { it.isClickable = false }
-
     }
 
     override fun onBackPressed() {
@@ -120,7 +135,12 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when(item.itemId) {
-            R.id.manual -> showManual()
+            R.id.manual -> {
+                tagManager.tagEvent(this,
+                                    getString(R.string.interaction_stickers_open_manual),
+                                    getString(R.string.event_label_access))
+                showManual()
+            }
             R.id.highlight -> {}
         }
         return true
@@ -132,6 +152,26 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
     //================================================
 
     private fun showManual() {
+        tagManager.tagEvent(this,
+                            getString(R.string.interaction_stickers_show_manual),
+                            getString(R.string.event_label_stickers_manual))
         StickersManualFragment().show(supportFragmentManager, TAG_FRAGMENT_MANUAL)
+    }
+
+    private fun showOnboarding() {
+        tagManager.tagEvent(this,
+                            getString(R.string.interaction_stickers_show_onboarding),
+                            getString(R.string.event_label_stickers_onboarding))
+    }
+
+    private fun setupPageIndicator(itemsCount: Int) {
+        binding.pageIndicator.removeAllTabs()
+        if (itemsCount > 1) {
+            for (i in itemsCount downTo 1) {
+                binding.pageIndicator.addTab(binding.pageIndicator.newTab())
+            }
+        }
+        // Disable click on page indicators
+        binding.pageIndicator.touchables.forEach { it.isClickable = false }
     }
 }

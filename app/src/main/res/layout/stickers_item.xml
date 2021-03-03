@@ -195,8 +195,11 @@ au prix du carton."
                 android:onClick="@{model::onClickShare}"
                 app:eventName="@string/interaction_stickers_open_share"
                 app:eventLabel="@{model.shortName}"
-                android:visibility="gone"
-                />
+
+                android:textColor="@{model.isShareActive ? @color/black : @color/text_light_shade}"
+
+            />
+
             <com.intermarche.moninter.ui.widget.GATagTextView
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/stickers_link_height"

@@ -1,7 +1,9 @@
 package com.intermarche.moninter.domain.stickers
 
-import org.threeten.bp.LocalDate
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class StickersOperation(
         val code: String,
         val shortName: String?,
@@ -19,7 +21,7 @@ data class StickersOperation(
         val landingUrl: String,
         val bookingUrl: String?,
         val associatedStoreId: String?,
-        var balance: Int = 0) {
+        var balance: Int = 0): Parcelable {
 
     enum class Status { EARN, END_OF_EARN, BURN_ONLY; }
 }

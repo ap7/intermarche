@@ -59,6 +59,8 @@ class StickersItemViewModel(
     val isModalityVisible = model.modalityUrl != null
     val isShopVisible = model.associatedStoreId != null
 
+    val isShareActive = model.balance > 0
+
     fun onClickDetails(view: View?) {
         parentViewModel.openUrl(model.landingUrl)
     }
@@ -69,7 +71,11 @@ class StickersItemViewModel(
 
 
     fun onClickShare(view: View?) {
-        // to be done with share funcitonnality.
+        if (isShareActive) {
+            parentViewModel.goToShare(model)
+        } else {
+            parentViewModel.toast.pushEvent(R.string.stickers_item_share_no_stickers)
+        }
     }
 
     fun onClickModalities(view: View?) {

@@ -57,9 +57,10 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
             is HttpException -> {
                 val traceId = t.response()?.headers()?.get(ItmInterceptor.TRACE_ID)
                 val errorBody = t.response()?.errorBody()?.string()
+                val errorCode = getErrorCode(errorBody)
                 when (t.code()) {
                     500 -> BusinessException(formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
-                    400 -> BadRequestException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                    400 -> BadRequestException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId), errorCode)
                     401, 403 -> UnauthorizedException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                     404 -> ServiceNotFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                     409 -> {

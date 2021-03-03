@@ -37,5 +37,6 @@ object Data {
         logoUrl = "https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png",
         modalityUrl = "https://pyrex.intermarche.com/#ancre_modalite",
         landingUrl = "https://pyrex.intermarche.com",
-        bookingUrl = null)
+        bookingUrl = null,
+        balance = 5)
 }

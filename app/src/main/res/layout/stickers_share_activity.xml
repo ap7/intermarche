@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    >
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.stickers.ShareStickersViewModel" />
+        <import type="android.view.View" />
+    </data>
+<LinearLayout
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <include layout="@layout/toolbar"/>
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="@dimen/value_20">
+
+        <ImageView
+            android:id="@+id/logo"
+            android:layout_width="@dimen/value_56dp"
+            android:layout_height="@dimen/value_56dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            imageUrl="@{model.logoUrl}"
+            tools:src="@drawable/bg_button_primary"
+            />
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintLeft_toRightOf="@+id/logo"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/logo"
+
+            style="@style/AppTheme.TextAppearance.Title.H3.Bold"
+            android:layout_marginLeft="@dimen/value_16dp"
+            android:textAllCaps="true"
+            android:text="@{model.title}"
+            tools:text="La porcelaine
+au prix du carton."
+            />
+
+        <TextView
+            android:id="@+id/period"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintLeft_toLeftOf="@+id/title"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintBottom_toBottomOf="@+id/logo"
+            style="@style/AppTheme.TextAppearance.Legend"
+            android:textAllCaps="true"
+            android:text="@{@string/stickers_item_period(model.periodStart, model.periodEnd)}"
+            tools:text="Du 08/09/2020 au 31/12/2020"
+            />
+
+        <TextView
+            android:id="@+id/counter_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/AppTheme.TextAppearance.Title"
+            android:textSize="40sp"
+            android:text='@{ model.count}'
+            tools:text="634"
+            android:paddingRight="@dimen/value_8dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:layout_marginBottom="@dimen/value_16dp"
+            app:layout_constraintTop_toBottomOf="@+id/logo"
+            app:layout_constraintBottom_toTopOf="@+id/share_intro"
+            app:layout_constraintRight_toLeftOf="@+id/counter_label"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintVertical_chainStyle="packed"
+            />
+        <TextView
+            android:id="@+id/counter_label"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            style="@style/AppTheme.TextAppearance.opensans_small"
+            android:text="@{model.countLabelRes}"
+            tools:text="@string/stickers_item_counter_label"
+            android:paddingBottom="@dimen/value_4dp"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintLeft_toRightOf="@+id/counter_value"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintBottom_toBottomOf="@+id/counter_value"
+            />
+
+        <TextView
+            android:id="@+id/share_intro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text='@string/stickers_share_intro'
+            app:layout_constraintTop_toBottomOf="@+id/counter_value"
+            app:layout_constraintBottom_toTopOf="@+id/recipient_fid"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:layout_marginBottom="@dimen/value_16dp"
+            />
+
+
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            android:id="@+id/recipient_fid"
+            style="@style/ItmInputLayoutStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/share_intro"
+            app:layout_constraintBottom_toTopOf="@+id/stickers_quantity"
+            android:paddingEnd="@dimen/form_horizontal_margin"
+            android:paddingStart="@dimen/form_horizontal_margin"
+            android:layout_marginBottom="@dimen/value_16dp"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="true"
+            app:errorRes="@{model.recipientCardError}"
+            >
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/recipient_fid_edittext"
+                style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableEnd="@drawable/ic_barcode"
+                android:hint="@string/stickers_share_fid_hint"
+                android:inputType="number"
+                android:lineSpacingMultiplier="1.31"
+                android:maxLines="1"
+                android:text="@={model.recipientCardNumber}"
+                />
+
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            android:id="@+id/stickers_quantity"
+            style="@style/ItmInputLayoutStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/recipient_fid"
+            app:layout_constraintBottom_toTopOf="@+id/consent_label"
+            android:paddingEnd="@dimen/form_horizontal_margin"
+            android:paddingStart="@dimen/form_horizontal_margin"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            android:layout_marginBottom="@dimen/value_16dp"
+            app:isRequired="true"
+            app:errorRes="@{model.stickersQuantityError}">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/stickers_quantity_edittext"
+                style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/stickers_share_quantity_hint"
+                android:inputType="number"
+                android:lineSpacingMultiplier="1.31"
+                android:maxLines="1"
+                android:text="@={model.stickersQuantity}"
+                />
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+        <CheckBox
+            android:id="@+id/consent_checkbox"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="@+id/consent_label"
+            app:layout_constraintTop_toTopOf="@+id/consent_label"
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:checked="@={model.consent}"
+            />
+
+<!--        android:onCheckedChanged="@{(view, checked) -> model.onCheckedChanged(view, checked)}"-->
+
+        <TextView
+            android:id="@+id/consent_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/stickers_quantity"
+            app:layout_constraintBottom_toTopOf="@+id/give_button"
+
+            android:foreground="?selectableItemBackground"
+            android:paddingStart="@dimen/value_16dp"
+            android:layout_marginBottom="@dimen/value_16dp"
+            android:text="@string/stickers_share_consent_label"
+            app:isRequired="true"
+            app:layout_constraintLeft_toRightOf="@+id/consent_checkbox"
+            app:layout_constraintRight_toRightOf="parent"/>
+
+<!--        <View-->
+<!--            android:id="@+id/tos_error_separator"-->
+<!--            style="@style/separatorHorizontal"-->
+<!--            android:layout_margin="@dimen/value_16dp"-->
+<!--            android:background="@color/intermarche_red"-->
+<!--            app:layout_constraintTop_toBottomOf="@+id/payment_tos_text"/>-->
+
+        <TextView
+            android:id="@+id/tos_error_text"
+            style="@style/AppTheme.TextAppearance.Error"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/value_16dp"
+            android:text="@string/shopping_cart_error_field_required"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/consent_label"
+            android:visibility="gone"/>
+
+        <com.intermarche.moninter.ui.widget.GATagButtonView
+            android:id="@+id/give_button"
+            style="@style/AppTheme.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/stickers_share_cta"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:paddingStart="@dimen/value_16dp"
+            android:paddingEnd="@dimen/value_16dp"
+            android:onClick="@{model::onClickGiveStickers}"
+            app:eventName="@string/interaction_stickers_share"
+            app:eventLabel='@{model.shortName + "::" + model.stickersQuantity}'
+            android:textColor="@{model.isCTAActive ? @color/white : @color/cart_footer_disabled}"
+            />
+
+
+        <include layout="@layout/commons_loader"
+            android:visibility="@{model.isLoaderVisible ? View.VISIBLE : View.GONE}"
+            tools:visibility="gone"
+            android:layout_height="0dp"
+            android:layout_width="match_parent"
+            app:layout_constraintTop_toTopOf="@+id/logo"
+            app:layout_constraintBottom_toBottomOf="@+id/give_button"
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
+</layout>

@@ -790,5 +790,10 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideStickersOperationsRepository(loyaltyApi: LoyaltyApi): StickersOperationsRepository = NetworkStickersOperationsRepository(loyaltyApi)
+    fun provideStickersOperationsRepository(loyaltyApi: LoyaltyApi): StickersOperationsRepository {
+        return NetworkStickersOperationsRepository(
+                loyaltyApi = loyaltyApi,
+                cache = InMemoryCache(TTL.expiringOnNextHour())
+        )
+    }
 }

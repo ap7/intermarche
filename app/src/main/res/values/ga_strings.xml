@@ -111,6 +111,15 @@
     <string name="interaction_stickers_open_shop">interaction_stickers_open_shop</string>
     <string name="interaction_stickers_open_share">interaction_stickers_open_share</string>
     <string name="interaction_stickers_open_modalities">interaction_stickers_open_modalities</string>
+    <string name="interaction_stickers_share">interaction_stickers_share</string>
+    <string name="interaction_stickers_share_done">interaction_stickers_share_done</string>
+    <string name="interaction_stickers_show_manual">interaction_stickers_show_manual</string>
+    <string name="interaction_stickers_show_onboarding">interaction_stickers_show_onboarding</string>
+    <string name="interaction_stickers_open_manual">interaction_stickers_open_manual</string>
+
+
+    <string name="event_label_stickers_manual">mes vignettes operation pilote</string>
+    <string name="event_label_stickers_onboarding">mes vignettes comment ca marche</string>
 
     <string name="interaction_unavailable_product">interaction_unavailable_product</string>
     <string name="interaction_find_product">interaction_find_product</string>

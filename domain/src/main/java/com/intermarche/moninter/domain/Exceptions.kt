@@ -40,7 +40,7 @@ class ServiceUnavailableException : Exception {
 
 class UnavailableServiceException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
-class BadRequestException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+class BadRequestException(errorBody: String?, throwable: Throwable, message: String = "", val code: String? = "") : ApiException(errorBody, throwable, message)
 
 class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 

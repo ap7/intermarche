@@ -19,6 +19,8 @@ import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.Data
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -77,7 +79,7 @@ class ShoppingCartToolbarViewModelTest {
     @Test
     fun should_observe_TEXT_SCAN_when_store_is_non_ecommerce_ff_scan_extend_on() {
         // Given
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getScanExtendedId(), true)).willAnswer { true }
+        given(mockPrefs.getBoolean(eq(FeatureFlippingConfig.getScanExtendedId()), any())).willAnswer { true }
         val store = storeData.domain.store
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         // when

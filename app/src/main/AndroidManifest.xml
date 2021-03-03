@@ -494,6 +494,13 @@
 			android:label="@string/stickers_title"
 			android:parentActivityName=".ui.account.management.AccountActivity"
 			android:theme="@style/AppTheme.NavigableActivity"/>
+
+        <activity android:name=".ui.stickers.ShareStickersActivity"
+            android:screenOrientation="portrait"
+            android:label="@string/stickers_share_title"
+            android:parentActivityName=".ui.stickers.StickersActivity"
+            android:windowSoftInputMode="adjustResize"
+            />
     </application>
 
 </manifest>

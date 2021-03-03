@@ -9,6 +9,7 @@ import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
+import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.Event
@@ -33,6 +34,8 @@ class StickersViewModel(
     val actionFinish = MutableLiveData<Boolean>()
     val actionOpenUrl = LiveEvent<String>()
     val actionGoToShop = LiveEvent<String>()
+    val actionGoToShare = LiveEvent<StickersOperation>()
+    val toast = LiveEvent<Int>()
 
     fun onClickBack() {
         actionFinish.value = true
@@ -60,33 +63,47 @@ class StickersViewModel(
         actionGoToShop.pushEvent(shopId)
     }
 
+    fun goToShare(operation: StickersOperation) {
+        actionGoToShare.pushEvent(operation)
+    }
+
+    fun refreshBalances() {
+        compositeDisposable += stickersUseCase.refreshBalances()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(::displayOperations, ::displayError)
+    }
+
     // Lifecycle
     private val compositeDisposable = CompositeDisposable()
+
+    private fun displayOperations(operations: List<StickersOperation>) {
+        if (operations.isNotEmpty()) {
+            stickers.value = operations.map {
+                StickersItemViewModel(it, this)
+            }
+        } else {
+            stickers.value = listOf(EmptyStateViewModel(
+                    titleRes = R.string.stickers_nocampaign_title,
+                    imageRes = drawable.img_stickers_fid,
+                    infoRes = R.string.stickers_nocampaign_desc,
+                    actions = emptyList()))
+        }
+    }
+
+    private fun displayError(throwable: Throwable) {
+        Timber.e(throwable)
+        stickers.value = listOf(EmptyStateViewModel(
+                titleRes = throwable.toCommonErrorStringRes(),
+                imageRes = drawable.img_warning_connect,
+                actions = emptyList()))
+    }
 
     init {
         compositeDisposable += stickersUseCase.getOperations()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ operations ->
-
-                    if (operations.isNotEmpty()) {
-                        stickers.value = operations.map {
-                            StickersItemViewModel(it, this)
-                        }
-                    } else {
-                       stickers.value = listOf(EmptyStateViewModel(
-                               titleRes = R.string.stickers_nocampaign_title,
-                               imageRes = drawable.img_stickers_fid,
-                               infoRes = R.string.stickers_nocampaign_desc,
-                               actions = emptyList()))
-                    }
-                }, {
-                    Timber.e(it)
-                    stickers.value = listOf(EmptyStateViewModel(
-                            titleRes = it.toCommonErrorStringRes(),
-                            imageRes = drawable.img_warning_connect,
-                            actions = emptyList()))
-                })
+                .subscribe(::displayOperations, ::displayError)
     }
 }
 

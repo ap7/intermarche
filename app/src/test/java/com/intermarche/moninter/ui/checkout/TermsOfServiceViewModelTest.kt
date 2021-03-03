@@ -25,7 +25,7 @@ class TermsOfServiceViewModelTest {
     @Before
     fun setUp() {
         MockitoAnnotations.initMocks(this)
-        viewModel = TermsOfServiceViewModel(userProfile, {})
+        viewModel = TermsOfServiceViewModel(userProfile, true, true, {})
     }
 
     @Test

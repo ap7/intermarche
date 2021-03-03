@@ -73,6 +73,7 @@ import com.intermarche.moninter.ui.shared.views.GaCheckbox
 import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
+import com.intermarche.moninter.ui.stickers.ShareStickersActivity
 import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -234,4 +235,6 @@ interface AppComponent {
     fun inject(productDetailsFragment: ScanProductDetailsFragment)
     fun inject(scanEmptyFragment: ScanEmptyFragment)
     fun inject(activity: StickersActivity)
+    fun inject(activity: ShareStickersActivity)
+
 }

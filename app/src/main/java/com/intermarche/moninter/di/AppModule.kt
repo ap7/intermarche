@@ -174,6 +174,7 @@ import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFact
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ScanResultViewModelFactory
 import com.intermarche.moninter.ui.splash.SplashViewModel
+import com.intermarche.moninter.ui.stickers.ShareStickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.stickers.StickersViewModelFactory
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
@@ -978,6 +979,12 @@ class AppModule(private val application: Application) {
         stickersUseCase: StickersUseCase
     ) = StickersViewModelFactory(isHighlightShownUseCase, stickersUseCase)
 
+    @Provides
+    @Singleton
+    fun provideShareStickersViewModelFactory(
+            stickersUseCase: StickersUseCase
+    ) = ShareStickersViewModelFactoryBuilder(stickersUseCase)
+    
     @Provides
     @Singleton
     fun provideMarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase: OrderPlacedPageUseCase):MarketPlaceOrdersListFragmentViewModelFactory{

@@ -141,7 +141,8 @@ class HomeViewModelTest {
                                   tagContext = tagContext,
                                   remoteHomeRowRepo = remoteHomeRowRepo,
                                   remoteAssetsRepo = remoteAssetsRepo,
-                                  onlinePreferences = mock())
+                                  onlinePreferences = mock(),
+                                  isHighlightShownUseCase = mock())
     }
 
     @Test

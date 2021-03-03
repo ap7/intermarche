@@ -1,16 +1,16 @@
 package com.intermarche.moninter.domain.stickers
 
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
-import java.lang.Exception
 
 private const val MOBILE_LANDING_KEY_MANUAL_PDV_PILOTE = "fullinvesti_instructions_pilote"
 
@@ -35,26 +35,64 @@ class StickersUseCase(
             }
     }
 
-    fun getOperations(): Single<List<StickersOperation>> {
+    fun getOperations(): Single<List<StickersOperation>> = getOperations(false)
+
+    fun refreshBalances(): Single<List<StickersOperation>> = getOperations(true)
+
+    fun shareStickers(operation: StickersOperation,
+                      recipientCardNumber: String,
+                      stickersQty: Int,
+                      recipientOptIn: Boolean): Completable {
+        val senderCardNumber = onlinePreferences.getAccount()?.loyaltyCard?.cardNumber
+            ?: return Completable.error(IllegalStateException(
+                "Loyalty identifiers should be present at this point !"))
+
+        return stickersOperationsRepository.shareStickers(
+                operation.code,
+                senderCardNumber,
+                recipientCardNumber,
+                stickersQty,
+                recipientOptIn)
+                .onErrorResumeNext {
+                    Completable.error(
+                    if (it is BadRequestException) {
+                        when (it.code) {
+                            "RECIPIENT_CARD_UNKNOWN" -> RecipientCardUnknownException(recipientCardNumber)
+                            "RECIPIENT_CARD_INVALID" -> RecipientCardInvalidException(recipientCardNumber)
+                            "STICKER_QTY_EXCEEDED" -> StickerQuantityExceededException()
+                            else -> it
+                        }
+                    } else {
+                        it
+                    })
+        }
+    }
+
+    class RecipientCardUnknownException(val recipientCardNumber: String): Exception()
+    class RecipientCardInvalidException(val recipientCardNumber: String): Exception()
+    class StickerQuantityExceededException: Exception()
+
+    private fun isPilotPdv(): Single<Boolean> {
+        return pdvPilotRepo.getPilotPdvList().map {
+            onlinePreferences.getAccount()?.storeId in it.fullInvestiPilotPdvList
+        }
+    }
+
+    private fun getOperations(forceLoad: Boolean): Single<List<StickersOperation>> {
         val loyaltyIdentifiers = onlinePreferences.getAccount()?.toLoyaltyIdentifiers()
                 ?: return Single.error(IllegalStateException(
                         "Loyalty identifiers should be present at this point !"))
 
-        return loyaltyRepository.getLoyaltyInfos(loyaltyIdentifiers = loyaltyIdentifiers)
+        return loyaltyRepository.getLoyaltyInfos(
+                loyaltyIdentifiers = loyaltyIdentifiers, forceLoad = forceLoad)
             .zipWith(stickersOperationsRepository.getOperations(),
-                 BiFunction<LoyaltyState, List<StickersOperation>, List<StickersOperation>> {
-                     loyaltyState, operations ->
+                     BiFunction<LoyaltyState, List<StickersOperation>, List<StickersOperation>> {
+                         loyaltyState, operations ->
                          operations.forEach { operation ->
                              operation.balance = loyaltyState.infos?.stickersBalances
                                      ?.find { it.code == operation.code }?.balance ?: 0
                          }
                          operations
                      })
-    }
-
-    private fun isPilotPdv(): Single<Boolean> {
-        return pdvPilotRepo.getPilotPdvList().map {
-            onlinePreferences.getAccount()?.storeId in it.fullInvestiPilotPdvList
-        }
     }
 }

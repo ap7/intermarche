@@ -2085,8 +2085,8 @@
     <string name="stickers_item_action_shop">Voir les produits partenaires</string>
     <string name="stickers_item_action_share">Offrir mes vignettes</string>
     <string name="stickers_item_action_modalities">Voir les modalités de l’opération</string>
-    <string name="stickers_item_share_no_stickers">Vous n’avez pas de vignettes ? Vous pouvez cumuler des vignettes grâce à vos achats !</string>
 
+    <string name="stickers_item_share_no_stickers">Vous n’avez pas de vignettes ? Vous pouvez cumuler des vignettes grâce à vos achats !</string>
     <string name="stickers_share_title">Offrir mes vignettes</string>
     <string name="stickers_share_intro">Renseignez le numéro de carte de fidélité du bénéficiaire, puis indiquez le nombre de vignettes que vous souhaitez lui envoyer (dans la limite de votre solde).</string>
     <string name="stickers_share_fid_hint">Numéro de carte de fidélité</string>
@@ -2104,6 +2104,14 @@
     <string name="stickers_share_error_quantity_format">Le montant doit être un entier et ne pas dépasser 999.</string>
     <string name="stickers_share_error_quantity_zero">Veuillez mettre un nombre de vignettes supérieur à 0.</string>
     <string name="stickers_share_error_quantity_exceeded">Le nombre de vignettes que vous souhaitez partager est supérieur à celui de votre solde.</string>
+
+    <string name="stickers_highlights_balance">Profitez-en ! Vous pouvez utiliser vos vignettes digitales dans votre magasin pour retirer votre produit à collectionner.</string>
+    <string name="stickers_highlights_balance_nopilot">Où pouvez-vous en profiter ? Vous pouvez utiliser votre solde de vignettes uniquement dans un magasin qui propose les vignettes digitales. Le magasin auquel vous êtes actuellement rattaché ne propose pas encore ce service. Mais patience, c’est pour très bientôt.</string>
+    <string name="stickers_highlight_countdown_title">POUR CUMULER VOS VIGNETTES SUIVEZ BIEN LES COULEURS DE L’HORLOGE.
+</string>
+    <string name="stickers_highlight_countdown_green">L’opération est toujours en cours, vous pouvez cumuler des vignettes grâce à vos achats !</string>
+    <string name="stickers_highlight_countdown_orange">L’opération touche bientôt à sa fin, il ne vous reste plus que quelques jours pour cumuler des vignettes grâce à vos achats !</string>
+    <string name="stickers_highlight_countdown_red">La distribution des vignettes est terminée, vous ne pouvez plus cumuler de vignettes. Toutefois, il est encore possible d’obtenir des produits à collectionner contre vos vignettes, dans les magasins participants.</string>
 
     <!--order mkp-->
     <string name="seller_order_title">Vendu et expedié par</string>

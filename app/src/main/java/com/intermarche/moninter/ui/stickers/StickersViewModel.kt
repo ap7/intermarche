@@ -6,13 +6,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.system.event.Event
+import com.intermarche.moninter.system.event.EmptyLiveEvent
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
@@ -27,7 +26,15 @@ class StickersViewModel(
         private val isHighlightShownUseCase: IsHighlightShownUseCase,
         private val stickersUseCase: StickersUseCase) : ViewModel() {
 
+    val actionShowOnboarding = EmptyLiveEvent()
+
     val isShowManualOnStart get() = isHighlightShownUseCase.canShowHighlight(Highlights.STICKERS_MANUAL)
+
+    fun hasSeenOnboarding() {
+        isHighlightShownUseCase.hasSeenHighlight(Highlights.STICKERS_HIGHLIGHT_ONBOARDING)
+    }
+
+    var highlightBalanceDesc = R.string.stickers_highlights_balance_nopilot
 
     val stickers = MutableLiveData<List<AutobindedViewModel>>(listOf(LoaderAutobindedViewModel()))
 
@@ -74,6 +81,14 @@ class StickersViewModel(
                 .subscribe(::displayOperations, ::displayError)
     }
 
+    fun hasSeenManual() {
+        isHighlightShownUseCase.hasSeenHighlight(Highlights.STICKERS_MANUAL)
+        if (isHighlightShownUseCase.canShowHighlight(
+                        Highlights.STICKERS_HIGHLIGHT_ONBOARDING)) {
+            actionShowOnboarding.pushEvent()
+        }
+    }
+
     // Lifecycle
     private val compositeDisposable = CompositeDisposable()
 
@@ -100,6 +115,15 @@ class StickersViewModel(
     }
 
     init {
+        compositeDisposable += stickersUseCase.isPilotPdv()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ isPilotPdv ->
+                    highlightBalanceDesc = if (isPilotPdv)
+                            R.string.stickers_highlights_balance
+                        else R.string.stickers_highlights_balance_nopilot
+                 },{ Timber.e(it) })
+
         compositeDisposable += stickersUseCase.getOperations()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -114,5 +138,4 @@ class StickersViewModelFactory(
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return StickersViewModel(isHighlightShownUseCase, stickersUseCase) as T
     }
-
 }

@@ -39,6 +39,44 @@ class StickersUseCaseTest {
     }
 
     @Test
+    fun should_have_pilotpdv_flag() {
+        // Given
+        val storeId = "012345"
+        val pilotList = listOf("012345", "112345", "212345")
+
+        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
+                cacomPilotPdvList = emptyList(),
+                fullInvestiPilotPdvList = pilotList)))
+        given(onlinePreferences.getAccount()).willReturn(
+                com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+
+        // When
+        val res = useCase.isPilotPdv().test()
+
+        // Then
+        res.assertValue(true)
+    }
+
+    @Test
+    fun should_nothave_pilotpdv_flag() {
+        // Given
+        val storeId = "012345"
+        val pilotList = listOf("112345", "212345")
+
+        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
+                cacomPilotPdvList = emptyList(),
+                fullInvestiPilotPdvList = pilotList)))
+        given(onlinePreferences.getAccount()).willReturn(
+                com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+
+        // When
+        val res = useCase.isPilotPdv().test()
+
+        // Then
+        res.assertValue(false)
+    }
+
+    @Test
     fun should_get_pilote_landing_on_pilote_pdv() {
         // Given
         val storeId = "012345"

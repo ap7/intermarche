@@ -72,11 +72,6 @@ class StickersUseCase(
     class RecipientCardInvalidException(val recipientCardNumber: String): Exception()
     class StickerQuantityExceededException: Exception()
 
-    private fun isPilotPdv(): Single<Boolean> {
-        return pdvPilotRepo.getPilotPdvList().map {
-            onlinePreferences.getAccount()?.storeId in it.fullInvestiPilotPdvList
-        }
-    }
 
     private fun getOperations(forceLoad: Boolean): Single<List<StickersOperation>> {
         val loyaltyIdentifiers = onlinePreferences.getAccount()?.toLoyaltyIdentifiers()
@@ -94,5 +89,11 @@ class StickersUseCase(
                          }
                          operations
                      })
+    }
+
+    fun isPilotPdv(): Single<Boolean> {
+        return pdvPilotRepo.getPilotPdvList().map {
+            onlinePreferences.getAccount()?.storeId in it.fullInvestiPilotPdvList
+        }
     }
 }

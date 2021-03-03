@@ -26,7 +26,8 @@ class IsHighlightShownUseCase(
             HIGHLIGHT_FEATURE_DETAIL ->
                 FeatureFlippingConfig.isFeatureDiscoverySmartConsoEnabled()
                         || FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()
-            STICKERS_MANUAL -> true
+            STICKERS_MANUAL,
+            STICKERS_HIGHLIGHT_ONBOARDING -> true
             USABILLA_EVENT_UNAVAILABLE_SCROLL -> FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()
         }
 
@@ -52,5 +53,6 @@ enum class Highlights {
     USABILLA_EVENT_UNAVAILABLE_SCROLL,
     HIGHLIGHT_SCAN_HOME,
     HIGHLIGHT_SCAN_DETAIL,
-    STICKERS_MANUAL;
+    STICKERS_MANUAL,
+    STICKERS_HIGHLIGHT_ONBOARDING;
 }

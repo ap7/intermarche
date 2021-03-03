@@ -19,9 +19,7 @@ import androidx.browser.customtabs.CustomTabsClient
 import androidx.browser.customtabs.CustomTabsIntent.Builder
 import androidx.browser.customtabs.CustomTabsServiceConnection
 import androidx.constraintlayout.widget.Group
-import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountConnectedFragmentBinding
@@ -263,11 +261,11 @@ class AccountConnectedFragment : BaseFragment() {
     private fun manageHighlights() {
         //We hide the previous one
         (activity as NavigableActivity).highlightBottomBar.go()
-        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
+        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
 
         highLightInnit.updateListener(object : HighlightFeatureListener {
             override fun onHighlightClicked() {
-                highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_ACCOUNT)
+                highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_ACCOUNT)
             }
         })
         highlightUtils.displayFeatureHighlightIfAvailable(highLightInnit, Highlights.HIGHLIGHT_FEATURE_ACCOUNT, true)

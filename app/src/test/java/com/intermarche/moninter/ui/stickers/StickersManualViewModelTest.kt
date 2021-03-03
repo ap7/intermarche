@@ -95,10 +95,7 @@ class StickersManualViewModelTest {
         viewModel.onClickOk(null)
 
         // Then
-        val arg: ArgumentCaptor<Highlights> = ArgumentCaptor.forClass(Highlights::class.java)
-
-        Mockito.verify(isHighlightShownUseCase).hasSeenHighlight(capture(arg))
-        assertEquals(STICKERS_MANUAL, arg.value)
+        Mockito.verify(parentViewModel).hasSeenManual()
     }
 
     @Test

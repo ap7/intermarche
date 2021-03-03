@@ -6,6 +6,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_HIGHLIGHT_ONBOARDING
 import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.stickers.StickersOperation
@@ -19,6 +20,7 @@ import io.reactivex.subjects.BehaviorSubject
 import org.junit.Assert
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -46,6 +48,7 @@ class StickersViewModelTest {
     fun setup() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
+        given(stickersUseCase.isPilotPdv()).willReturn(Single.just(false))
     }
 
     @Test
@@ -69,7 +72,22 @@ class StickersViewModelTest {
         val res2 = viewModel.isShowManualOnStart
         // Then
         assertFalse(res2)
+    }
+    
+    @Test
+    fun should_show_onboarding_when_first_start() {
+        // Given
+        given(isHighlightShownUseCase.canShowHighlight(STICKERS_HIGHLIGHT_ONBOARDING)).willReturn(true)
+        given(stickersUseCase.isPilotPdv()).willReturn(Single.just(true))
+        given(stickersUseCase.getOperations()).willReturn(Single.just(listOf(Data.stickersOperation)))
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
 
+        // When
+        viewModel.hasSeenManual()
+        val res = viewModel.actionShowOnboarding
+
+        // Then
+        assertNotNull(res.value)
     }
 
     @Test

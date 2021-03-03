@@ -55,7 +55,7 @@ abstract class NavigableActivity(private val layoutId: Int,
         initBottomBar()
         highlightBottomBar.updateListener(object : HighlightFeatureListener {
             override fun onHighlightClicked() {
-                highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
+                highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
             }
         })
     }

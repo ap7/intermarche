@@ -11,7 +11,6 @@ import android.view.MenuItem
 import android.view.animation.DecelerateInterpolator
 import androidx.appcompat.widget.SwitchCompat
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.app.NavUtils
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -99,8 +98,8 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
 
         //We hide the previous highlights
         highlightBottomBar.go()
-        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
-        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_ACCOUNT)
+        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
+        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_ACCOUNT)
     }
 
     fun onStartAnimationEnded() {

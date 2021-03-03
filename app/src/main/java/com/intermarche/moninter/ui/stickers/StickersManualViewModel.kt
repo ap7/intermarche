@@ -46,7 +46,7 @@ class StickersManualViewModel(
     }
 
     fun onClickOk(view: View?) {
-        isHighlightShownUseCase.hasSeenHighlight(Highlights.STICKERS_MANUAL)
+        parentViewModel.hasSeenManual()
         actionDismiss.value = true
     }
 

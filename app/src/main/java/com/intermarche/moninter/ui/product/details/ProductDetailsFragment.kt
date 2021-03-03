@@ -36,7 +36,6 @@ import com.intermarche.moninter.system.USABILLA_FORM_CLICK_UNAVAILABLE
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.openCustomTab
@@ -136,7 +135,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 indexTab = index
                 if (highLightFeatureProductCanBeDisplayed) {
                     if (navigationTabs == ALTERNATE) {
-                        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
+                        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
                         highLightFeatureProduct.go()
                     }
                 }
@@ -298,7 +297,7 @@ open class ProductDetailsFragment : BaseFragment() {
                 (activity as? BaseActivity)?.let {
                     openFormInFragment(USABILLA_FORM_CLICK_UNAVAILABLE, R.id.container_usabilla_fp, screenshotUsabilla)
                     tagManager.tagEvent(it, appellant = getString(technicalName), eventLabel = viewModel.getProductCategory(), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
-                    highlightUtils.asSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
+                    highlightUtils.hasSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
                     canInspectScrollForUsabilla = false
                 }
             }
@@ -404,11 +403,9 @@ open class ProductDetailsFragment : BaseFragment() {
             scrollToViewDelayedAndTrigger(binding.detailsProductHeader) {
                 viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                     val viewHighlighted = if (it) binding.root.findViewById<View>(R.id.image_avoid_score) else binding.root.findViewById<View>(R.id.divider_score_container)
-                    highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc, listener = object : Listener() {
-                        override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
-                            super.onTargetDismissed(view, userInitiated)
+                    highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc,
+                     onTargetDismissed = { view: TapTargetView?, userInitiated: Boolean ->
                             highlightSequence()
-                        }
                     })
                 }
             }
@@ -425,12 +422,10 @@ open class ProductDetailsFragment : BaseFragment() {
     private fun highLightAdditives() {
         (activity as? AppCompatActivity)?.let { context ->
             scrollToViewDelayedAndTrigger(binding.root.findViewById<View>(R.id.text_additives_know_more)) {
-                highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_ADDITIVES, binding.root.findViewById<View>(R.id.text_additives_know_more), R.string.score_highlight_product_additives_title, R.string.score_highlight_product_additives_desc, listener = object : Listener() {
-                    override fun onTargetDismissed(view: TapTargetView?, userInitiated: Boolean) {
-                        super.onTargetDismissed(view, userInitiated)
+                highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_ADDITIVES, binding.root.findViewById<View>(R.id.text_additives_know_more), R.string.score_highlight_product_additives_title, R.string.score_highlight_product_additives_desc,
+                 onTargetDismissed = { view: TapTargetView?, userInitiated: Boolean ->
                         resetScreenStateAfterHighlightsDisplay()
-                    }
-                })
+                    })
             }
         }
     }
@@ -508,7 +503,7 @@ open class ProductDetailsFragment : BaseFragment() {
             if (highLightFeatureProductCanBeDisplayed) {
                 highLightFeatureProduct.updateListener(object : HighlightFeatureListener {
                     override fun onHighlightClicked() {
-                        highlightUtils.asSeenHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
+                        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
                     }
                 })
             }
@@ -522,7 +517,7 @@ open class ProductDetailsFragment : BaseFragment() {
             }
             if (hasSeenUnavailable && !unavailable_actions.isPartiallyVisible()) {
                 canInspectScrollForUsabilla = false
-                highlightUtils.asSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
+                highlightUtils.hasSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
                 (activity as? BaseActivity)?.let { activity ->
                     activity.displaySnackbar(R.string.scan_scroll_snack_message, R.string.scan_scroll_snack_cta, Snackbar.LENGTH_INDEFINITE,
                             SnackbarType.NORMAL, coordinator) {

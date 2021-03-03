@@ -4,10 +4,14 @@ import android.app.Activity
 import android.content.Intent
 import android.graphics.Rect
 import android.os.Bundle
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.ImageSpan
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
+import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.widget.Toolbar
 import androidx.lifecycle.Observer
@@ -15,14 +19,17 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SnapHelper
+import com.getkeepsafe.taptargetview.TapTargetView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.StickersActivityBinding
+import com.intermarche.moninter.system.event.EmptyEventObserver
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.ShareStickersActivity.Companion.ARG_RESULT_MESSAGE
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
+import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -99,6 +106,12 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
         viewModel.stickers.observe(this, Observer {
             setupPageIndicator(it.size)
             adapter.replaceData(it, false)
+
+            // Highlight are shown on stickers item.
+            viewModel.actionShowOnboarding.removeObservers(this)
+            if (it.firstOrNull() is StickersItemViewModel) {
+                viewModel.actionShowOnboarding.observe(this, EmptyEventObserver { showOnboarding() })
+            }
         })
     }
 
@@ -130,7 +143,6 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.stickers_menu, menu)
         return super.onCreateOptionsMenu(menu)
-
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -141,7 +153,7 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
                                     getString(R.string.event_label_access))
                 showManual()
             }
-            R.id.highlight -> {}
+            R.id.highlight -> showOnboarding()
         }
         return true
     }
@@ -160,8 +172,50 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
 
     private fun showOnboarding() {
         tagManager.tagEvent(this,
-                            getString(R.string.interaction_stickers_show_onboarding),
-                            getString(R.string.event_label_stickers_onboarding))
+            getString(R.string.interaction_stickers_show_onboarding),
+            getString(R.string.event_label_stickers_onboarding))
+        showOnboardingCountDown()
+    }
+
+    private fun showOnboardingCountDown() {
+        val appendDrawable = { builder: SpannableStringBuilder, drawableRes: Int ->
+            val startLine = builder.length
+            builder.append("   ")
+            getDrawable(drawableRes)?.let { drawable ->
+                drawable.setBounds(0, 0, convertDpToPixel(16), convertDpToPixel(16))
+                builder.setSpan(ImageSpan(drawable),
+                                startLine, startLine + 1, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            }
+        }
+
+        val builder = SpannableStringBuilder()
+        appendDrawable(builder, R.drawable.ic_time_remaining_ok)
+        builder.append(getString(R.string.stickers_highlight_countdown_green))
+        builder.append("\n\n")
+
+        appendDrawable(builder, R.drawable.ic_time_remaining_warning)
+        builder.append(getString(R.string.stickers_highlight_countdown_orange))
+        builder.append("\n\n")
+
+        appendDrawable(builder, R.drawable.ic_time_remaining_error)
+        builder.append(getString(R.string.stickers_highlight_countdown_red))
+
+        binding.carousel.getChildAt(0)?.findViewById<TextView>(R.id.remaining_value)?.let { viewbounds ->
+            highlightUtils.showHighlightView(
+                    this, viewbounds,
+                    getString(R.string.stickers_highlight_countdown_title),
+                    builder,
+                    { view: TapTargetView?, userInitiated: Boolean ->
+                        showOnboardingCounter()
+                    })
+        }
+    }
+
+    private fun showOnboardingCounter() {
+        binding.carousel.getChildAt(0)?.findViewById<TextView>(R.id.counter_value)?.let { view ->
+            highlightUtils.showHighlightView(this, view, null, viewModel.highlightBalanceDesc)
+        }
+        viewModel.hasSeenOnboarding()
     }
 
     private fun setupPageIndicator(itemsCount: Int) {

@@ -130,7 +130,8 @@ class UriToIntentMapper(private val activity: BaseActivity,
 
         if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
             observeDestinationIntent(uri)
-                    .subscribeOn(ItmSchedulers.computation())
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
                     .subscribe(::reachActivity, ::handleError)
         } else if ((HTTPS_SCHEME == scheme || HTTP_SCHEME == scheme)
                 && (BuildConfig.APP_HOST == host)) {

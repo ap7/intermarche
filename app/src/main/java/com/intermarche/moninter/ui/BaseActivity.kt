@@ -650,8 +650,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                                 .subscribeOn(ItmSchedulers.io())
                     }
                     .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                    .observeOn(ItmSchedulers.mainThread())
                     .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
                             { appVersionInfo ->
                                 isCheckVersionServiceEmitting = false
@@ -681,8 +681,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                         appVersionStatusManager.checkAppVersionStatus()
                     }
                     .doOnSubscribe { isCheckVersionServiceEmitting = true }
-                    .observeOn(ItmSchedulers.mainThread())
                     .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
                             { configuration ->
                                 isCheckVersionServiceEmitting = false

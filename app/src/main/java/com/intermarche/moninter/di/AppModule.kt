@@ -64,6 +64,7 @@ import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
+import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
@@ -168,7 +169,8 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactor
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
-import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
+import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModelFactory
@@ -396,10 +398,17 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideUniversesViewModel(usecase: GetUniversesUseCase,
-                                  storesManager: UserStoresManager,
-                                  shoppingCart: ShoppingCart): ProductUniversesViewModel {
-        return ProductUniversesViewModel(usecase, storesManager, shoppingCart)
+    @Singleton
+    fun provideUniversesViewModelFactory(usecase: GetUniversesUseCase,
+                                         getDynamicUiUseCase: GetDynamicUiUseCase): ProductUniversesViewModelFactory {
+        return ProductUniversesViewModelFactory(usecase, getDynamicUiUseCase)
+    }
+
+    @Provides
+    fun provideHomeUniversesViewModelFactory(usecase: GetUniversesUseCase,
+                                         storesManager: UserStoresManager,
+                                         getDynamicUiUseCase: GetDynamicUiUseCase): HomeUniversesViewModel {
+        return HomeUniversesViewModel(usecase, getDynamicUiUseCase)
     }
 
     @Provides

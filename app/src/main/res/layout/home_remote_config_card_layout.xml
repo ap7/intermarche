@@ -109,7 +109,7 @@
 					android:maxLines="3"
 					android:layout_marginTop="32dp"
 					android:ellipsize="end"
-					isMessageBold="@{model.remoteRowModel.isMessageBold}"
+					bold="@{model.remoteRowModel.isMessageBold}"
  					android:text="@{model.remoteRowModel.message}"
 					android:textAlignment="center"
 					android:textColor="@{model.textColor}"

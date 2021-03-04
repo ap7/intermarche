@@ -4,26 +4,29 @@
         xmlns:bind="http://schemas.android.com/tools"
         xmlns:tools="http://schemas.android.com/tools">
 
-    <data>
+	<data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.store.shop.ShopViewModel"/>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.store.shop.ShopViewModel" />
 
-        <variable
-            name="emptyStateViewModel"
-            type="com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel"/>
+		<variable
+			name="emptyStateViewModel"
+			type="com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel" />
 
-        <variable
-            name="isGlobalLoading"
-            type="Boolean"/>
-
-        <variable
-            name="isEcommerceAvailable"
-            type="Boolean"/>
-        <variable name="shoppingCartToolbarViewModel"
-            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
+		<variable
+			name="isGlobalLoading"
+			type="Boolean" />
 
 
-    </data>
+		<variable
+			name="shoppingCartToolbarViewModel"
+			type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
+
+		<variable
+			name="noEcommerceViewHolder"
+			type="com.intermarche.moninter.ui.NoEcommerceViewHolder" />
+	</data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/product_shop_activity"
@@ -97,7 +100,7 @@
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/families_tabs"
                 style="@style/AppTheme.TabLayout"
-                visible="@{emptyStateViewModel == null &amp;&amp; isEcommerceAvailable}"
+                visible="@{emptyStateViewModel == null &amp;&amp; noEcommerceViewHolder.visible}"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/min_touch"
                 android:layout_gravity="bottom"
@@ -137,7 +140,7 @@
         <include
             android:id="@+id/not_ecommerce_view"
             layout="@layout/not_ecommerce_layout"
-            visible="@{!isEcommerceAvailable}"
+			app:model="@{noEcommerceViewHolder}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="invisible"

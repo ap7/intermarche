@@ -26,6 +26,8 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
+import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
+import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -338,6 +340,9 @@ class DomainModule {
     fun provideOrderPlacedPageUseCase(userProfile: UserProfile,pagedOrderPlacedRepository: PagedOrderPlacedRepository):OrderPlacedPageUseCase{
         return  OrderPlacedPageUseCase(pagedOrderPlacedRepository,userProfile)
     }
+    @Provides
+    @Singleton
+    fun provideGetDynamicUiUseCase(dynamicUiRepository: DynamicUiRepository)=GetDynamicUiUseCase(dynamicUiRepository)
 
 }
 

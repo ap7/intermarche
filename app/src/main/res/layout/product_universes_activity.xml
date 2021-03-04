@@ -1,102 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:bind="http://schemas.android.com/tools">
-    <data>
-        <variable name="shoppingCartToolbarViewModel"
-            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
 
-    </data>
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:id="@+id/root_unvierses"
-        tools:context=".ui.product.universes.view.ProductUniversesActivity">
-        <!-- TOOLBAR -->
-        <androidx.appcompat.widget.Toolbar
-            android:id="@id/toolbar"
-            app:layout_constraintTop_toTopOf="parent"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
-            android:paddingStart="@dimen/value_16dp"
-            app:navigationIcon="@drawable/ic_logo_intermarche">
+	<data>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+		<variable
+			name="shoppingCartToolbarViewModel"
+			type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
 
-                <!-- View (fake one to fill space and push search and shopping cart to right) -->
-                <androidx.legacy.widget.Space
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1.0"/>
-                <!-- Search View -->
-                <include layout="@layout/toolbar_search"
-                    bind:model="@{shoppingCartToolbarViewModel}"/>
-                <!-- Shopping Cart -->
-                <include layout="@layout/toolbar_shopping_cart_summary"
-                    bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"/>
-            </LinearLayout>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel" />
 
-        </androidx.appcompat.widget.Toolbar>
+	</data>
 
-        <!-- LIST VIEW -->
-        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-            android:id="@+id/swipe_refresh_universes"
-            android:layout_width="wrap_content"
-            android:layout_height="0dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toolbar">
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:id="@+id/root_unvierses"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		tools:context=".ui.product.universes.view.ProductUniversesActivity">
+		<!-- TOOLBAR -->
+		<androidx.appcompat.widget.Toolbar
+			android:id="@id/toolbar"
+			android:layout_width="match_parent"
+			android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
+			android:paddingStart="@dimen/value_16dp"
+			app:layout_constraintTop_toTopOf="parent"
+			app:navigationIcon="@drawable/ic_logo_intermarche">
 
-            <com.intermarche.moninter.ui.widget.EmptyRecyclerView
-                android:id="@+id/universe_list"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:paddingBottom="@dimen/value_8dp"
-                android:paddingEnd="@dimen/value_8dp"
-                android:paddingStart="@dimen/value_8dp"
-                android:paddingTop="@dimen/value_8dp"
-                />
-        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:gravity="center_vertical"
+				android:orientation="horizontal">
 
-        <!-- Empty View -->
-        <TextView
-            android:id="@+id/universe_empty_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/universes_empty"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            android:visibility="invisible"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toolbar"
-            tools:visibility="visible"/>
+				<!-- View (fake one to fill space and push search and shopping cart to right) -->
+				<androidx.legacy.widget.Space
+					android:layout_width="0dp"
+					android:layout_height="0dp"
+					android:layout_weight="1.0" />
+				<!-- Search View -->
+				<include
+					layout="@layout/toolbar_search"
+					tools:model="@{shoppingCartToolbarViewModel}" />
+				<!-- Shopping Cart -->
+				<include
+					layout="@layout/toolbar_shopping_cart_summary"
+					tools:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
+			</LinearLayout>
 
-        <!-- Not ECommerce view -->
-        <ViewStub
-            android:id="@+id/universe_not_ecommerce_stub"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout="@layout/not_ecommerce_layout"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toolbar"
-            tools:visibility="visible"/>
+		</androidx.appcompat.widget.Toolbar>
 
-        <!-- Loading View -->
-        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-            android:id="@+id/universe_loading"
-            style="@style/AppTheme.Progress.Horizontal"
-            android:indeterminate="true"
-            android:visibility="invisible"
-            app:layout_constraintTop_toBottomOf="@id/toolbar"
-            tools:visibility="visible"/>
+		<!-- LIST VIEW -->
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+		<!-- Empty View -->
+		<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+			android:id="@+id/swipe_refresh_universes"
+			visible="@{!model.noEcommerceViewHolder.visible}"
+			android:layout_width="wrap_content"
+			android:layout_height="0dp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintHorizontal_bias="0.0"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/toolbar"
+			app:layout_constraintVertical_bias="0.0"
+			app:onRefreshListener="@{() -> model.reloadUniverses()}"
+			app:refreshing="@{model.isLoading}">
+
+			<androidx.recyclerview.widget.RecyclerView
+				android:id="@+id/universe_list"
+				autobind="@{model.models}"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:paddingStart="@dimen/value_8dp"
+				android:paddingTop="@dimen/value_8dp"
+				android:paddingEnd="@dimen/value_8dp"
+				android:paddingBottom="@dimen/value_8dp"
+				app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+		</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+		<TextView
+			android:id="@+id/universe_empty_view"
+			visible="@{!model.isLoading &amp;&amp; model.empty &amp;&amp; !model.noEcommerceViewHolder.visible}"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="@string/universes_empty"
+			android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+			android:visibility="invisible"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/toolbar"
+			tools:visibility="visible" />
+
+		<!-- Not ECommerce view -->
+		<include
+			layout="@layout/not_ecommerce_layout"
+			android:id="@+id/universe_not_ecommerce_stub"
+			android:layout_width="match_parent"
+			android:layout_height="0dp"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintLeft_toLeftOf="parent"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/toolbar"
+			app:model="@{model.noEcommerceViewHolder}"
+			tools:visibility="visible" />
+
+		<!-- Loading View -->
+		<me.zhanghai.android.materialprogressbar.MaterialProgressBar
+			android:id="@+id/universe_loading"
+			style="@style/AppTheme.Progress.Horizontal"
+			visible="@{model.isLoading}"
+			android:indeterminate="true"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/toolbar" />
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

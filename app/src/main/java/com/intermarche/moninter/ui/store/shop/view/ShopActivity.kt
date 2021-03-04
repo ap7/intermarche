@@ -6,6 +6,7 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
+import androidx.databinding.ObservableBoolean
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
@@ -16,15 +17,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.asError
-import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
-import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SHOP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -129,7 +125,9 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
         shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
         viewModel.listener = this
         bindings.model = viewModel
-        bindings.isEcommerceAvailable = isEcomAvailable
+        bindings.notEcommerceView.model = NoEcommerceViewHolder {
+            goTo(StoreLocatorActivity.createIntent(this@ShopActivity))
+        }
         when {
             isPromotionsById(shopId) -> {
                 shopImageView.setImageResource(R.drawable.bg_shop_promotion)
@@ -160,7 +158,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
         disposables += viewModel.isEcommerceAvailable()
                 .subscribe({
                                if (isEcomAvailable == false && it) {
-                                   bindings.isEcommerceAvailable = true
+                                   bindings.noEcommerceViewHolder?.visible?.set(true)
                                    isEcomAvailable = it
                                    observeShop()
                                } else {
@@ -217,7 +215,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
                                        val error = state.asError()
                                        shopImageView.go()
                                        if (!isEcomAvailable) {
-                                           bindings.isEcommerceAvailable = false
+                                           bindings.noEcommerceViewHolder?.visible?.set(false)
                                        } else {
                                            val emptyStateViewModel =
                                                    if (error.throwable is ServiceNotFoundException) {
@@ -240,7 +238,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
                                    }
                                    else -> {
                                        if (!isEcomAvailable) {
-                                           bindings.isEcommerceAvailable = false
+                                           bindings.noEcommerceViewHolder?.visible?.set(false)
                                        } else {
                                            bindings.emptyStateViewModel = null
                                            bindings.isGlobalLoading = true

@@ -15,3 +15,11 @@ inline fun <T> Optional<T>.ifPresent(action: (T) -> Unit) {
 }
 
 inline fun <T, U> Optional<T>.map(action: (T) -> U) = Optional(value?.let { action(it) })
+
+fun <T> Optional<T>.safeGet():T?{
+   return if (isPresent) try {
+       this.get()
+   }catch (e:NoSuchElementException){
+       null
+   }else null
+}

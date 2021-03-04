@@ -21,7 +21,7 @@
             type="com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel" />
 
         <variable name="productUniversesViewModel"
-            type="com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel" />
+            type="com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel" />
 
         <variable name="flagshipViewModel"
             type="com.intermarche.moninter.ui.criteo.FlagshipViewModel" />

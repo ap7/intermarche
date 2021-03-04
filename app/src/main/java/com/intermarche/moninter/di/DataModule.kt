@@ -39,6 +39,7 @@ import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
+import com.intermarche.moninter.data.network.DynamicPositionsRepositoryImp
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
 import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
@@ -65,6 +66,7 @@ import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.datalayer.ImpDataLayerRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
+import com.intermarche.moninter.data.network.dynamicui.DynamicUiRepositoryImp
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
 import com.intermarche.moninter.data.network.home.RemoteHomeRowRepoImpl
@@ -125,6 +127,7 @@ import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.home.TGTGRepository
@@ -795,5 +798,11 @@ class DataModule {
                 loyaltyApi = loyaltyApi,
                 cache = InMemoryCache(TTL.expiringOnNextHour())
         )
+    }
+
+    @Provides
+    @Singleton
+    fun provideDynamicUiRepository(remoteConfigContract: RemoteConfigContract): DynamicUiRepository {
+        return DynamicUiRepositoryImp(remoteConfigContract)
     }
 }

@@ -1,16 +1,21 @@
 package com.intermarche.moninter.ui.product.universes
 
 import android.os.Build
+import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
+import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -22,6 +27,7 @@ import org.junit.runner.RunWith
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import kotlin.concurrent.thread
 import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
 
@@ -30,11 +36,10 @@ import com.intermarche.moninter.ui.store.Data as storeData
 class ProductUniversesViewModelTest {
 
     private lateinit var useCase: GetUniversesUseCase
-    private lateinit var storesManager: UserStoresManager
-    private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: ProductUniversesViewModel
     private lateinit var productData: productData
     private lateinit var storeData: storeData
+    private lateinit var dynamicUiUseCase: GetDynamicUiUseCase
 
     @Before
     fun before() {
@@ -43,47 +48,65 @@ class ProductUniversesViewModelTest {
         productData = productData()
         storeData = storeData()
         useCase = mock()
-        storesManager = mock()
-        shoppingCart = mock()
-        viewModel = ProductUniversesViewModel(useCase, storesManager, shoppingCart)
+        dynamicUiUseCase= mock()
+        viewModel = ProductUniversesViewModel(useCase,dynamicUiUseCase)
     }
 
     @Test
     fun should_observe_universes() {
         // Given
-        val observable = PublishSubject.create<Triple<Gallery?, List<ProductCategory>, Boolean>>()
-        given(useCase.execute(any(), any(), any())).willReturn(observable)
-        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store.copy(eCommerceServices = listOf(mock()))))
-        val observer = viewModel.observeCategories().test()
-        // When
-        observable.onNext(Triple(null, listOf(category), false))
+        val single:Single<Triple<Gallery?, List<ProductCategory>, Boolean>> = Single.just(Triple(null, listOf(category), false))
+        given(useCase.execute(any(), any(), any())).willReturn(single)
+        given(dynamicUiUseCase.getCategoryDynamicUi("2",DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
+        viewModel.observeCategories()
+        // Then
+        Truth.assertThat(viewModel.models).hasSize(1)
+        Truth.assertThat(viewModel.models[0].name).isEqualTo("name")
+
+    }
+    @Test
+    fun should_remove_empty_view(){
+        // Given
+        val single:Single<Triple<Gallery?, List<ProductCategory>, Boolean>> = Single.just(Triple(null, listOf(category), false))
+        given(useCase.execute(any(), any(), any())).willReturn(single)
+        given(dynamicUiUseCase.getCategoryDynamicUi("2",DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
+        viewModel.empty.set(true)
+        viewModel.observeCategories()
 
         // Then
-        observer.assertNoErrors()
-                .assertNotComplete()
-                .assertValueCount(1)
+        Truth.assertThat(viewModel.models).hasSize(1)
+        Truth.assertThat(viewModel.models[0].name).isEqualTo("name")
+        Truth.assertThat(viewModel.empty.get()).isFalse()
     }
 
     @Test
-    fun should_observe_true_when_store_is_ecommerce() {
+    fun should_refesh_after_changeStore(){
         // Given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store.copy(eCommerceServices = listOf(mock())))))
-        // When
-        val observer = viewModel.observeSearchAvailability().test()
+        val single:Single<Triple<Gallery?, List<ProductCategory>, Boolean>> = Single.just(Triple(null, listOf(category), false))
+        given(useCase.execute(any(), any(), any())).willReturn(single)
+        given(dynamicUiUseCase.getCategoryDynamicUi("2",DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
+        viewModel.noEcommerceViewHolder.onChangeStoreClicked()
+        Truth.assertThat(viewModel.forceRefresh).isTrue()
+        viewModel.observeCategories()
+
         // Then
-        observer.assertValueCount(1)
-                .assertValue(true)
+        Truth.assertThat(viewModel.models).hasSize(1)
+        Truth.assertThat(viewModel.models[0].name).isEqualTo("name")
+        Truth.assertThat(viewModel.empty.get()).isFalse()
     }
+
 
     @Test
     fun should_observe_false_when_store_is_not_ecommerce() {
         // Given
-        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store.copy(eCommerceServices = emptyList()))))
+        given(dynamicUiUseCase.getCategoryDynamicUi("2",DYNAMIC_UI_TYPE.RAYON)).willReturn(Single.just(empty()))
+        given(useCase.execute(any(), any(), any())).willReturn(Single.error(NotECommerceStoreException))
         // When
-        val observer = viewModel.observeSearchAvailability().test()
+        viewModel.observeCategories()
+
         // Then
-        observer.assertValueCount(1)
-                .assertValue(false)
+        Truth.assertThat(viewModel.noEcommerceViewHolder.visible.get()).isTrue()
+
     }
 }
 

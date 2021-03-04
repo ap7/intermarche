@@ -16,7 +16,7 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                           private val shopRepository: ShopRepository,
                           private val storesManager: UserStoresManager) {
 
-    fun execute(forceLoad: Boolean = false, onSuccessHomeGalleries: ((HomeGalleries) -> Unit)? = null, onFailureHomeGalleries: ((Throwable) -> Unit)? = null): Observable<Triple<Gallery?, List<ProductCategory>, Boolean>> {
+    fun execute(forceLoad: Boolean = false, onSuccessHomeGalleries: ((HomeGalleries) -> Unit)? = null, onFailureHomeGalleries: ((Throwable) -> Unit)? = null): Single<Triple<Gallery?, List<ProductCategory>, Boolean>> {
         var storeIdLocal = ""
         return storesManager.observeStoreStatus()
                 .map { storeStatus ->
@@ -74,5 +74,7 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                                 Triple(promotionShop, it, refreshFail)
                             }
                 }
+                .first(Triple(null, emptyList(), false))
+
     }
 }

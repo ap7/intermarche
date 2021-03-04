@@ -3,7 +3,9 @@ package com.intermarche.moninter.ui.product.universes.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
+import androidx.activity.viewModels
 import androidx.databinding.ViewDataBinding
+import androidx.lifecycle.Observer
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.criteo.storetailsdk.view.managing.StoPageType.StoCategoryPage
 import com.google.android.material.snackbar.Snackbar
@@ -20,6 +22,7 @@ import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -42,13 +45,10 @@ class ProductUniversesActivity : NavigableShoppingCartToolbarActivity(R.layout.p
         fun createIntent(source: Activity) = source.intentFor<ProductUniversesActivity>()
     }
 
-    @Inject lateinit var viewModel: ProductUniversesViewModel
-    private lateinit var viewManager: ProductUniversesViewManager
-    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
-    private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_universes)
+    @Inject
+    lateinit var productUniversesViewModelFactory: ProductUniversesViewModelFactory
 
-
-    private val disposables = CompositeDisposable()
+    val viewModel: ProductUniversesViewModel by viewModels<ProductUniversesViewModel> { productUniversesViewModelFactory }
     override val bindings by bind<ProductUniversesActivityBinding>(R.id.root_unvierses)
 
     /* ***************** */
@@ -58,67 +58,36 @@ class ProductUniversesActivity : NavigableShoppingCartToolbarActivity(R.layout.p
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        viewManager = ProductUniversesViewManager(view = rootView,
-                                                  onCategoryClick = { uiCategory ->
-                                                      tagContext.updatePageCategory(uiCategory.category)
-                                                      tagManager.trackScreenCriteo(StoCategoryPage, univers = uiCategory.category.name)
-                                                      tagManager.tagEvent(this, appellant = getString(R.string.interaction_show_rayon), eventLabel = uiCategory.category.name)
-                                                      goTo(ProductShelvesActivity.createIntent(this, uiCategory.category))
-                                                  },
-                                                  onPromotionsClick = { uiShop ->
-                                                      goTo(GalleriesActivity.createIntent(this, isFromUniverses = true))
-                                                  },
-                                                  onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })
+        bindings.model=viewModel
+        viewModel.onGalleryClick.observe(this, Observer {
+            goTo(GalleriesActivity.createIntent(this, isFromUniverses = true))
+        })
+        viewModel.onFaildToRefresh.observe(this, Observer {
+            displaySnackbar(messageResId = R.string.refresh_data_failed)
+        })
+        viewModel.onProductCategoryClick.observe(this, Observer { event ->
+            event?.getValue()?.let {
+                tagContext.updatePageCategory(it)
+                tagManager.trackScreenCriteo(StoCategoryPage, univers = it.name)
+                tagManager.tagEvent(this, appellant = getString(R.string.interaction_show_rayon), eventLabel = it.name)
+                goTo(ProductShelvesActivity.createIntent(this, it))
+            }
 
-        swipeRefresh.setOnRefreshListener(::refreshData)
+        })
+        viewModel.handelStoreStatus.observe(this, Observer {event->
+            event?.getValue()?.let {
+                handleStoreStatus(it.storeStatus)
+            }
+        })
+        viewModel.changeStore.observe(this, Observer {
+            goTo(StoreLocatorActivity.createIntent(this))
+        })
     }
 
     override fun onResume() {
         super.onResume()
-        disposables += viewModel.observeCategories()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { viewManager.setLoading(true) }
-                .doFinally { viewManager.setLoading(false) }
-                .subscribe(
-                        { (categories, failedToRefresh) ->
-                            if (failedToRefresh) displayFailedToRefresh()
-                            viewManager.setData(categories)
-                        },
-                        { error ->
-                            when (error) {
-                                is NotECommerceStoreException -> viewManager.setNotECommerce()
-                                is StoreStatusException -> {
-                                    viewManager.setNotECommerce()
-                                    handleStoreStatus(error.storeStatus)
-                                }
-                                else -> displaySnackbar(R.string.error_unexpected, Snackbar.LENGTH_LONG).also { Timber.e(error) }
-                            }
-                        }
-                )
-
-        disposables += viewModel.observeShoppingCart()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
-                           { error -> Timber.w(error) })
-
+        viewModel.observeCategories()
         tagManager.sendStartDisplayProductsByCategory()
-    }
-
-
-    private fun displayFailedToRefresh() {
-        displaySnackbar(messageResId = R.string.refresh_data_failed)
-    }
-
-    override fun onPause() {
-        disposables.clear()
-        super.onPause()
-    }
-
-    private fun refreshData() {
-        viewModel.reloadUniverses()
-        swipeRefresh.isRefreshing = false
     }
 
     override fun onBackPressed() {

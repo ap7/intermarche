@@ -78,9 +78,6 @@ import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
-import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
-import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.HomeCategoryClickListener
-import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel.VisibilityInHomeListener
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -180,7 +177,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     lateinit var viewModel: HomeViewModel
 
     @Inject
-    lateinit var productUniversesViewModel: ProductUniversesViewModel
+    lateinit var productUniversesViewModel: HomeUniversesViewModel
 
     @Inject
     lateinit var exceptionReporter: ExceptionReporter
@@ -232,7 +229,17 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             null
         }
 
-        productUniversesViewModel.listener = object : HomeCategoryClickListener {
+        viewModel.observeStore()
+                .distinctUntilChanged()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    bindStore(it)
+                }, {
+                    Timber.e(it)
+                })
+
+        productUniversesViewModel.listener = object : HomeUniversesViewModel.HomeCategoryClickListener {
             override fun onPromoGalleryClicked(gallery: Gallery) {
                 goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
             }
@@ -243,7 +250,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             }
 
         }
-        productUniversesViewModel.visibilityInHomeListener = object : VisibilityInHomeListener {
+        productUniversesViewModel.visibilityInHomeListener = object : HomeUniversesViewModel.VisibilityInHomeListener {
             override fun show() {
                 products_categories.show(true)
             }
@@ -369,6 +376,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
 
 
+
         disposables += viewModel.observeSearchType()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -392,15 +400,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                            },
                            { error -> Timber.w(error) })
 
-        disposables += viewModel.observeStore()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               bindStore(it)
-
-                           }, {
-                               Timber.e(it)
-                           })
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())
@@ -417,14 +416,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                                exceptionReporter.reportException(error)
                            })
 
-        productUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
-            viewModel.homeGalleries.onSuccess(it)
-            it.homeGallery?.shops?.let { homeShopsList ->
-                tagManager.sendGalleriesECom(this, homeShop = homeShopsList, from = HOME)
-            }
-        }, onFailureHomeGalleries = {
-            viewModel.homeGalleries.onError(it)
-        })
+
 
         disposables += viewModel.observeHomeShopAnimations()
                 .subscribeOn(ItmSchedulers.io())
@@ -627,6 +619,16 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                                           onTimeSlotsClickListener = {
                                               goTo(TimeSlotsActivity.createIntent(this))
                                           })
+
+                productUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
+                    viewModel.homeGalleries.onSuccess(it)
+                    it.homeGallery?.shops?.let { homeShopsList ->
+                        tagManager.sendGalleriesECom(this, homeShop = homeShopsList, from = HOME)
+                    }
+                }, onFailureHomeGalleries = {
+                    viewModel.homeGalleries.onError(it)
+                })
+
                 bindStoreMessage(storeStatus.store)
                 val isStoreEcom = storeStatus.store.eCommerceIsAvailable()
                 if (isStoreEcom) {
@@ -640,6 +642,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                 tagManager.tagScreenView(this, screenName, contentSquareScreenName)
                 loadBanner(storeStatus)
                 checkTgt(storeStatus.store.id)
+
             }
             else -> bindStoreMessage(null)
         }

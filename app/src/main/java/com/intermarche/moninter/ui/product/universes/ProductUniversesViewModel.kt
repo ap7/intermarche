@@ -1,99 +1,131 @@
 package com.intermarche.moninter.ui.product.universes
 
-import android.annotation.SuppressLint
 import androidx.databinding.ObservableArrayList
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import androidx.databinding.ObservableBoolean
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_PROMO_ID
+import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
+import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.domain.store.shop.Gallery
-import com.intermarche.moninter.domain.store.shop.HomeGalleries
+import com.intermarche.moninter.domain.store.NotECommerceStoreException
+import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.home.view.HomePromoGalleryItemViewModel
-import com.intermarche.moninter.ui.home.view.HomeUniverseItemViewModel
-import com.intermarche.moninter.ui.product.universes.view.UiCategory
+import com.intermarche.moninter.system.event.EmptyLiveEvent
+import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.ui.NoEcommerceViewHolder
+import com.intermarche.moninter.ui.product.universes.view.UniverseItemViewHolder
+import com.intermarche.moninter.ui.product.universes.view.localImageResId
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
-import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
-import com.intermarche.moninter.ui.shared.widget.MixedDelegate
-import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.subjects.BehaviorSubject
+import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-open class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCase,
-                                     private val storesManager: UserStoresManager,
-                                     private val shoppingCart: ShoppingCart) {
-    val compositeSubscription = CompositeDisposable()
-    val universesReload = BehaviorSubject.create<Boolean>()
-    var listener: HomeCategoryClickListener? = null
-    var visibilityInHomeListener: VisibilityInHomeListener? = null
 
-    fun observeCategories(): Observable<Pair<List<MixedDelegate.Item>, Boolean>> {
-        return universesReload.switchMap { forceLoad ->
-            getUniverses.execute(forceLoad = forceLoad)
-                    .subscribeOn(ItmSchedulers.io())
-                    .map { (shop, categories, failedToRefresh) ->
-                        Pair(mutableListOf<MixedDelegate.Item>().apply {
-                            shop?.toUiShop()?.let { add(it) }
-                            addAll(categories.map { UiCategory(it) })
-                        }.toList(), failedToRefresh)
+class ProductUniversesViewModelFactory(private val getUniverses: GetUniversesUseCase,
+                                       private val getDynamicUiUseCase: GetDynamicUiUseCase) : ViewModelProvider.Factory {
+    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+        return ProductUniversesViewModel(getUniverses, getDynamicUiUseCase) as T
+    }
+
+}
+
+class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCase,
+                                private val getDynamicUiUseCase: GetDynamicUiUseCase) : ViewModel() {
+
+    var forceRefresh = false
+    private val compositeSubscription = CompositeDisposable()
+    val isLoading: ObservableBoolean = ObservableBoolean(false)
+    val changeStore: EmptyLiveEvent = EmptyLiveEvent()
+    val onGalleryClick: EmptyLiveEvent = EmptyLiveEvent()
+    val onProductCategoryClick: LiveEvent<ProductCategory> = LiveEvent()
+    val onFaildToRefresh: EmptyLiveEvent = EmptyLiveEvent()
+    val handelStoreStatus: LiveEvent<StoreStatusException> = LiveEvent()
+    val noEcommerceViewHolder = NoEcommerceViewHolder(onChangeStoreClicked = {
+        forceRefresh = true
+        changeStore.pushEvent()
+    })
+    val models: ObservableArrayList<UniverseItemViewHolder> = ObservableArrayList()
+    val empty: ObservableBoolean = ObservableBoolean(false)
+
+
+    fun observeCategories(forceLoad: Boolean = false) {
+        isLoading.set(true)
+        compositeSubscription += getUniverses.execute(forceLoad = forceLoad || forceRefresh)
+                .map { (shop, categories, failedToRefresh) ->
+                    val mutableList = mutableListOf<UniverseItemViewHolder>()
+                    if (shop != null) {
+                        mutableList.add(UniverseItemViewHolder(name = shop.title, productCategory = null, imagePlaceHolder = R.drawable.bg_universe_promotions, imageUrl = "", dynamicUiId = DYNAMIC_UI_PROMO_ID, onClick = {
+                            onGalleryClick.pushEvent()
+                        }))
                     }
-        }.doOnSubscribe { universesReload.onNext(false) }
-    }
+                    mutableList.addAll(categories.map { productCategory ->
+                        UniverseItemViewHolder(name = productCategory.name, imageUrl = productCategory.imageUrl, imagePlaceHolder = productCategory.localImageResId, productCategory = productCategory, dynamicUiId = productCategory.id.toString(), onClick = {
+                            onProductCategoryClick.pushEvent(productCategory)
+                        })
+                    })
+                    Pair(mutableList.toList(), failedToRefresh)
+                }
 
-    interface HomeCategoryClickListener {
-        fun onCategoryClicked(productCategory: ProductCategory)
-        fun onPromoGalleryClicked(gallery: Gallery)
-    }
-
-    interface VisibilityInHomeListener {
-        fun show()
-        fun hide()
-    }
-
-    @SuppressLint("CheckResult")
-    fun setHomeUniverse(onSuccessHomeGalleries: ((HomeGalleries) -> Unit)? = null, onFailureHomeGalleries: ((Throwable) -> Unit)? = null) {
-        getUniverses.execute(forceLoad = true, onSuccessHomeGalleries = onSuccessHomeGalleries, onFailureHomeGalleries = onFailureHomeGalleries)
+                .flatMap { result ->
+                    Observable.fromIterable(result.first)
+                            .concatMap { universeItemViewHolder ->
+                                getDynamicUiUseCase.getCategoryDynamicUi(universeItemViewHolder.dynamicUiId, DYNAMIC_UI_TYPE.RAYON)
+                                        .map { optional ->
+                                            universeItemViewHolder.dynamicUiItem = optional.safeGet()
+                                            universeItemViewHolder
+                                        }.toObservable()
+                            }.toList()
+                            .map {
+                                Pair(it.toList().filterNotNull(), result.second)
+                            }
+                            .subscribeOn(ItmSchedulers.io())
+                            .observeOn(ItmSchedulers.mainThread())
+                }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .first(Triple(null, emptyList(), false))
-                .subscribe({ triple ->
-                               homeUniverseItemViewModels.clear()
-                               triple.first?.let { gallery ->
-                                   homeUniverseItemViewModels.add(HomePromoGalleryItemViewModel(gallery = gallery, listener = listener))
-                               }
-                               homeUniverseItemViewModels.addAll(triple.second.map {
-                                   HomeUniverseItemViewModel(productCategory = it, listener = listener)
-                               })
-                               if (homeUniverseItemViewModels.isNotEmpty()) {
-                                   visibilityInHomeListener?.show()
-                               } else {
-                                   visibilityInHomeListener?.hide()
-                               }
+                .subscribe(
+                        {
+                            isLoading.set(false)
+                            empty.set(it.first.isEmpty())
+                            if (noEcommerceViewHolder.visible.get()) {
+                                noEcommerceViewHolder.visible.set(false)
+                            }
+                            models.clear()
+                            models.addAll(it.first)
+                            if (it.second) {
+                                onFaildToRefresh.pushEvent()
+                            }
+                            forceRefresh = false
+                        },
+                        {
+                            isLoading.set(false)
+                            when (it) {
+                                is NotECommerceStoreException -> noEcommerceViewHolder.visible.set(true)
+                                is StoreStatusException -> {
+                                    noEcommerceViewHolder.visible.set(false)
+                                    handelStoreStatus.pushEvent(it)
+                                }
+                                else -> onFaildToRefresh.pushEvent()
+                            }
+                        })
 
-                           }, {
-                               homeUniverseItemViewModels.clear()
-                               Timber.e(it.toString())
-                               visibilityInHomeListener?.hide()
-
-                           }
-
-                )
     }
 
-    fun reloadUniverses(): Unit = universesReload.onNext(true)
+    fun reloadUniverses() {
+        observeCategories(true)
+    }
 
-    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchTextAvailability(storesManager)
-
-    val homeUniverseItemViewModels = ObservableArrayList<AutobindedViewModel>()
-
-    fun dropHomeUniverseSubscription() {
+    override fun onCleared() {
         compositeSubscription.clear()
+        super.onCleared()
     }
-
 }
 
 

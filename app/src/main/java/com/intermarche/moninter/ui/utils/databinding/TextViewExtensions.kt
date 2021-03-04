@@ -12,6 +12,7 @@ import android.text.TextUtils
 import android.text.method.LinkMovementMethod
 import android.text.style.ImageSpan
 import android.text.style.URLSpan
+import android.util.TypedValue
 import android.view.MotionEvent
 import android.widget.TextView
 import androidx.annotation.ColorInt
@@ -28,6 +29,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.setTextUrlSpan
+import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.containsHtml
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -175,6 +177,22 @@ fun setHtmlSpannedText(textView: TextView, htmlSpannedText: String) {
     textView.wording = htmlSpannedText.toHtmlSpanned()
 }
 
+@BindingAdapter("textAlignment")
+fun setTextAlignment(textView: TextView, textAlignment: String?) {
+    when (textAlignment) {
+        "center" -> textView.textAlignment = TextView.TEXT_ALIGNMENT_CENTER
+        "start" -> textView.textAlignment = TextView.TEXT_ALIGNMENT_TEXT_START
+        "end" -> textView.textAlignment = TextView.TEXT_ALIGNMENT_TEXT_END
+        else -> textView.textAlignment = TextView.TEXT_ALIGNMENT_CENTER
+    }
+}
+
+@BindingAdapter("textSize","defaultTextSize",requireAll = false)
+fun setTextSize(textView: TextView,textSize:Int?,defaultTextSize:Int?){
+    (textSize?:defaultTextSize)?.let {
+        textView.setTextSize(TypedValue.COMPLEX_UNIT_SP,it.toFloat())
+    }
+}
 @BindingAdapter("textHtml")
 fun setTextHtml(textView: TextView, textHtml: String) {
     val spannable = textHtml.toHtmlSpanned() as Spannable
@@ -242,5 +260,3 @@ var TextView.wording: CharSequence?
             this.text = value
         }
     }
-
-

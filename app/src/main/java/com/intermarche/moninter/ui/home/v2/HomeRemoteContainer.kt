@@ -4,6 +4,7 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.util.TypedValue.COMPLEX_UNIT_SP
 import android.view.View
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -82,14 +83,6 @@ class HomeRemoteCardViewModel(val remoteRowModel: HomeRemoteRowModel, val remote
 
 }
 
-@BindingAdapter("isMessageBold")
-fun updateMessageStyle(textView: TextView,isBold:Boolean){
-    textView.context?.let {
-        textView.typeface= FontProvider.getFont(textView.context,FontProvider.FontType.INTER, if (isBold) Typeface.BOLD else Typeface.NORMAL)
-    }
-}
-
-
 
 @BindingAdapter("alignTextButton")
 fun setAlignTextButton(view: View, alignTextButton: Boolean) {
@@ -126,15 +119,6 @@ fun hasStroke(cardView: MaterialCardView, hasStroke: Boolean) {
         cardView.strokeWidth = cardView.context.convertPixelToDp(1)
     } else {
         cardView.strokeWidth = 0
-    }
-}
-
-@BindingAdapter("textAlignment")
-fun setTextAlignment(textView: TextView, textAlignment: String?) {
-    when (textAlignment) {
-        "center" -> textView.textAlignment = TextView.TEXT_ALIGNMENT_CENTER
-        "start" -> textView.textAlignment = TextView.TEXT_ALIGNMENT_TEXT_START
-        "end" -> textView.textAlignment = TextView.TEXT_ALIGNMENT_TEXT_END
     }
 }
 

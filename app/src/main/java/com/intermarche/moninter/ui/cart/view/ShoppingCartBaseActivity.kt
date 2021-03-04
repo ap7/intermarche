@@ -289,11 +289,11 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         }
     }
 
-    internal fun showClearCartConfirmDialog(sellerId: String) {
+    internal fun showClearCartConfirmDialog(sellerId: String, sellerName: String) {
         tagManager.tagScreenView(this, CLEAR_CART_DIALOG_SCREEN_TAG)
         dialog = showAlertDialog {
             setIcon(R.drawable.img_delete)
-            setTitle(R.string.shopping_cart_dialog_empty_title)
+            setTitle(getString(R.string.clear_cart_dialog_title, sellerName))
             setMessage(R.string.op_shopping_cart_dialog_empty_message)
             setPositiveButton(R.string.shopping_cart_dialog_empty_action_delete) { dialog, _ ->
                 viewModel.clearShoppingCart(sellerId)

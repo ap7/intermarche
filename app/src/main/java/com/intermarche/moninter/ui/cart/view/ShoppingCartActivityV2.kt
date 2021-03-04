@@ -52,8 +52,8 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
                                                 onProductClicked = {
                                                     goTo(ProductDetailsActivity.createIntent(this, product = it, from = FROM_CART))
                                                 },
-                                                onClearCart = { sellerId ->
-                                                    showClearCartConfirmDialog(sellerId)
+                                                onClearCart = { sellerId, sellerName ->
+                                                    showClearCartConfirmDialog(sellerId, sellerName)
                                                 }),
                                EmptyCartView(viewModel.isUserSignedIn, rootView) { manageEmtyCartButtonClick() },
                                NoEcommerceCartView(rootView) { goTo(StoreLocatorActivity.createIntent(this)) },

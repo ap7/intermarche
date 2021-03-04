@@ -992,6 +992,7 @@
     <string name="shopping_cart_list_unavailable_replace">@string/replace</string>
     <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
     <string name="shopping_cart_menu_empty">Vider mon panier</string>
+    <string name="clear_cart_dialog_title">Vider mon panier %s</string>
     <string name="shopping_cart_summary_empty">Panier</string>
     <string name="shopping_cart_title">Panier</string>
     <string name="two_shopping_cart_title">Paniers</string>

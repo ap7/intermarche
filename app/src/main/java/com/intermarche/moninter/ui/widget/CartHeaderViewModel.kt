@@ -17,7 +17,7 @@ data class CartHeaderViewModel(
         val cartsCount: Int,
         val productCount: Int,
         val price: Double,
-        private val clearCart: ((String) -> Unit)?
+        private val clearCart: ((String, String) -> Unit)?
 ): AutobindedViewModel {
     override val layout = R.layout.cart_header
     override val variable = BR.viewModel
@@ -42,7 +42,7 @@ data class CartHeaderViewModel(
             setOnMenuItemClickListener { menuItem ->
                 when (menuItem?.itemId) {
                     id.empty_shop_cart -> {
-                        clearCart?.invoke(sellerId)
+                        clearCart?.invoke(sellerId, sellerName)
                         true
                     }
                     else -> false

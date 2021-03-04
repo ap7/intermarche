@@ -39,9 +39,9 @@ class OrderErrorMapper : ErrorMapper {
             is ShoppingCartConflictFoundException -> {
                 return throwable.synchronizedItems.conflict?.maxVolumeExceeded?.let {
                     MaxVolumeExceededException(throwable, it.toString())
-                } ?:kotlin.run {
+                } ?: kotlin.run {
                     throwable.synchronizedItems.conflict?.let {
-                        if (it.stockChanged.isNotEmpty()){
+                        if (it.stockChanged.isNotEmpty()) {
                             return StockChangedProductsCheckout(it.stockChanged)
                         }
                     }
@@ -67,7 +67,7 @@ class OrderErrorMapper : ErrorMapper {
 
     fun getBadRequestException(errorCode: String?, errorMessage: String?, throwable: Throwable): Throwable {
         return when (errorCode) {
-            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND","UNAVAILABLE_DELIVERY_SLOT" -> {
+            "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND", "UNAVAILABLE_DELIVERY_SLOT" -> {
                 if (FeatureFlippingConfig.isUnavailableSlotsEnabled()) {
                     UnavailableTimeSlotException(errorCode, throwable)
                 } else {
@@ -77,25 +77,25 @@ class OrderErrorMapper : ErrorMapper {
             "LOYALTY_BALANCE_EXCEEDED" -> LoyaltyBalanceExceededException(throwable)
             "MAX_VOLUME_EXCEEDED" -> {
                 if (FeatureFlippingConfig.is60lErrorManagementEnabled()) {
-                    val errorTextValues = errorMessage?.let {getErrorTextValues(it)}
+                    val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
                     errorTextValues?.get(MaxVolumeExceededException.MAX_VOLUME_TEXT_KEY)?.let {
-                        MaxVolumeExceededException(throwable = throwable, maxVolume = if (it.contains("L"))it else "$it L")
+                        MaxVolumeExceededException(throwable = throwable, maxVolume = it)
                     } ?: OrderErrorNeedReturnToCart(throwable)
                 } else {
                     OrderErrorNeedReturnToCart(throwable)
                 }
             }
             "MAX_AMOUNT_EXCEEDED" -> {
-                val errorTextValues = errorMessage?.let {getErrorTextValues(it)}
+                val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
                 errorTextValues?.get(MAX_AMOUNT_TEXT_KEY)?.toDoubleOrNull()?.let {
-                    MaxAmountExceededException(throwable=throwable,maxAmount = it)
-                }?:OrderErrorNeedReturnToCart(throwable)
+                    MaxAmountExceededException(throwable = throwable, maxAmount = it)
+                } ?: OrderErrorNeedReturnToCart(throwable)
             }
-            "MIN_AMOUNT_NOT_REACHED"->{
-                val errorTextValues = errorMessage?.let {getErrorTextValues(it)}
+            "MIN_AMOUNT_NOT_REACHED" -> {
+                val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
                 errorTextValues?.get(MIN_AMOUNT_NOT_REACHED_KEY)?.toDoubleOrNull()?.let {
-                    MinAmountNotReachedException(throwable=throwable,minAmount = it)
-                }?:OrderErrorNeedReturnToCart(throwable)
+                    MinAmountNotReachedException(throwable = throwable, minAmount = it)
+                } ?: OrderErrorNeedReturnToCart(throwable)
             }
             "MISSING_REQUEST_PARAMETER" -> MissingRequestParameterException(throwable)
             "EMPTY_CART" -> EmptyCartException(throwable)

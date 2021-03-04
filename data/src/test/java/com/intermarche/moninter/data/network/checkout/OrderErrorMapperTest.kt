@@ -60,8 +60,8 @@ class OrderErrorMapperTest {
         testBadRequest("UNKNOWN_SALE_POINT")
         testBadRequest("UNKNOWN_ORDER_RANK")
         testBadRequest("BILLING_ADDRESS_NOT_FOUND")
-        testBadRequest("MAX_AMOUNT_EXCEEDED",getMaxAmountErrorMsg())
-        testBadRequest("MIN_AMOUNT_NOT_REACHED",getMinAmountErrorMsg())
+        testBadRequest("MAX_AMOUNT_EXCEEDED", getMaxAmountErrorMsg())
+        testBadRequest("MIN_AMOUNT_NOT_REACHED", getMinAmountErrorMsg())
         testBadRequest("UNSUPPORTED_PAYMENT_TYPE")
         testBadRequest("UNSUPPORTED_PAYMENT_PROVIDER")
     }
@@ -73,19 +73,20 @@ class OrderErrorMapperTest {
         Assert.assertEquals("60", values["maxVolume"])
         Assert.assertEquals("62,000", values["orderVolume"])
     }
+
     @Test
-    fun should_put_L_for_MaxVolumeExceded(){
+    fun should_put_L_for_MaxVolumeExceded() {
         //GIVIN
         val badRequestException = BadRequestException(errorBody = "{\n" +
                 "  \"errors\": [{\n" +
                 "    \"code\": \"MAX_VOLUME_EXCEEDED\",\n" +
                 "    \"message\": \"The maximum volume {{maxVolume=60}}L is exceeded {{orderVolume=60}}L\"\n" +
                 "  }]\n" +
-                "}",throwable = Throwable())
+                "}", throwable = Throwable())
         //WHEN
-        val maxVolumeExceededException=orderErrorRepository.getErrorFromException(badRequestException)
+        val maxVolumeExceededException = orderErrorRepository.getErrorFromException(badRequestException)
         //THEN
-        Truth.assertThat(maxVolumeExceededException is MaxVolumeExceededException && maxVolumeExceededException.maxVolume=="60 L").isTrue()
+        Truth.assertThat(maxVolumeExceededException is MaxVolumeExceededException && maxVolumeExceededException.formatMaxVolume() == "60 L").isTrue()
 
     }
 
@@ -106,8 +107,8 @@ class OrderErrorMapperTest {
             "UNKNOWN_SALE_POINT" -> Assert.assertTrue(throwable is UnknownSalePointException)
             "UNKNOWN_ORDER_RANK" -> Assert.assertTrue(throwable is UnknownOrderRankException)
             "BILLING_ADDRESS_NOT_FOUND" -> Assert.assertTrue(throwable is BillingAddressNotFoundException)
-            "MAX_AMOUNT_EXCEEDED" -> Assert.assertTrue(throwable is MaxAmountExceededException && throwable.maxAmount==100.0)
-            "MIN_AMOUNT_NOT_REACHED" -> Assert.assertTrue(throwable is MinAmountNotReachedException && throwable.minAmount==30.0)
+            "MAX_AMOUNT_EXCEEDED" -> Assert.assertTrue(throwable is MaxAmountExceededException && throwable.maxAmount == 100.0)
+            "MIN_AMOUNT_NOT_REACHED" -> Assert.assertTrue(throwable is MinAmountNotReachedException && throwable.minAmount == 30.0)
             "UNSUPPORTED_PAYMENT_TYPE" -> Assert.assertTrue(throwable is UnsupportedPaymentTypeException)
             "UNSUPPORTED_PAYMENT_PROVIDER" -> Assert.assertTrue(throwable is UnsupportedPaymentProviderException)
             else -> {

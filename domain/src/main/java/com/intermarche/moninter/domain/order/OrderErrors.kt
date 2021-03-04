@@ -15,7 +15,8 @@ class UnavailableProductException(throwable: Throwable) : Exception(VALUE, throw
         const val VALUE = "UNAVAILABLE_PRODUCTS"
     }
 }
-class StockChangedProductsCheckout(val productsId:List<String>):Exception()
+
+class StockChangedProductsCheckout(val productsId: List<String>) : Exception()
 
 class OrderException(throwable: Throwable) : Exception(VALUE, throwable) {
     companion object {
@@ -29,28 +30,35 @@ class LoyaltyBalanceExceededException(throwable: Throwable) : Exception(VALUE, t
     }
 }
 
-class MaxVolumeExceededException(throwable: Throwable, val maxVolume: String) : Exception(VALUE, throwable) {
+class MaxVolumeExceededException(throwable: Throwable, private val maxVolume: String) : Exception(VALUE, throwable) {
     companion object {
         const val MAX_VOLUME_TEXT_KEY = "maxVolume"
         const val VALUE = "MAX_VOLUME_EXCEEDED"
     }
+
+    fun formatMaxVolume(): String {
+        return if (maxVolume.contains("L")) maxVolume else "$maxVolume L"
+    }
+
 }
 
-open class OrderErrorNeedReturnToCart(val throwable: Throwable,val needToBeTracked:Boolean=false): NetworkBaseException(throwable)
-class UnsupportedCartsTypeException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable,true)
-class MkpSellerNotFoundException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable,true)
-class UnsupportedPaymentProviderException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable,true)
-class UnsupportedPaymentTypeException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable,true)
-class MinAmountNotReachedException(throwable: Throwable,val minAmount:Double) : NetworkBaseException(throwable){
-    companion object{
-        const val MIN_AMOUNT_NOT_REACHED_KEY ="requestedAmount"
+open class OrderErrorNeedReturnToCart(val throwable: Throwable, val needToBeTracked: Boolean = false) : NetworkBaseException(throwable)
+class UnsupportedCartsTypeException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable, true)
+class MkpSellerNotFoundException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable, true)
+class UnsupportedPaymentProviderException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable, true)
+class UnsupportedPaymentTypeException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable, true)
+class MinAmountNotReachedException(throwable: Throwable, val minAmount: Double) : NetworkBaseException(throwable) {
+    companion object {
+        const val MIN_AMOUNT_NOT_REACHED_KEY = "requestedAmount"
     }
 }
-class MaxAmountExceededException(throwable: Throwable,val maxAmount:Double) : NetworkBaseException(throwable){
-    companion object{
-        const val MAX_AMOUNT_TEXT_KEY ="maxAmount"
+
+class MaxAmountExceededException(throwable: Throwable, val maxAmount: Double) : NetworkBaseException(throwable) {
+    companion object {
+        const val MAX_AMOUNT_TEXT_KEY = "maxAmount"
     }
 }
+
 class BillingAddressNotFoundException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable)
 class UnknownOrderRankException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable)
 class UnknownSalePointException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable)

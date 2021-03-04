@@ -301,7 +301,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
             }
 
             is MaxVolumeExceededException -> {
-                handleMaxVolumeExceededException(throwable.maxVolume)
+                handleMaxVolumeExceededException(throwable.formatMaxVolume())
             }
             is MaxAmountExceededException -> {
                 handleMaxAmountExceededException(throwable.maxAmount)

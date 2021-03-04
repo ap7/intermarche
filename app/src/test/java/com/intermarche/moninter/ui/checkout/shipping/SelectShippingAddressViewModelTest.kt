@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
@@ -14,14 +15,17 @@ import com.intermarche.moninter.utils.given
 import io.reactivex.Completable
 import io.reactivex.Single
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
+
 @RunWith(MockitoJUnitRunner::class)
 class SelectShippingAddressViewModelTest {
+    @JvmField @Rule var instantTaskExecutorRule = InstantTaskExecutorRule()
 
     @Mock lateinit var userAddressesRepository: UserAddressesRepository
     @Mock lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor

@@ -64,7 +64,8 @@ class CheckoutAddressesUseCase(
             Single.just(pickedShippingAddress)
         } else {
             userAddressesRepository.getShippableAddressesForCurrentStore()
-                    .subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
                     .map {
                         if (it.isEmpty()) {
                             throw EmptyAddressesException()

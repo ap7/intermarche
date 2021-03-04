@@ -26,6 +26,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 
 class AccountAddressesViewModelFactory(private val addressesRepository: UserAddressesRepository,
                                        private val onlinePreferences: OnlinePreferences) {
@@ -143,7 +144,12 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
                 .subscribeOn(ItmSchedulers.io())
                 .map { it.shippingAddresses }
                 .mapState()
-                .subscribe(::onState)
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               onState(it)
+                           }, {
+                               Timber.e(it.toString())
+                           })
     }
 
     override fun onCleared() {

@@ -61,6 +61,7 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
         error.set(null)
         compositeDisposable += userAddressesRepository.getShippableAddressesForCurrentStore()
                 .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .doOnEvent { _, _ -> isLoading.set(false) }
                 .subscribe(
                         { setAddresses(it) },

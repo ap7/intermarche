@@ -53,7 +53,6 @@ class GetUniversesUseCaseTest {
         observable.onNext(listOf(category))
         // Then
         observer.assertNoErrors()
-                .assertNotComplete()
                 .assertValueCount(1)
         then(categoryRepository).should(never()).refresh(any(), any())
     }
@@ -87,7 +86,6 @@ class GetUniversesUseCaseTest {
         observable.onNext(listOf(category))
         // Then
         observer.assertNoErrors()
-                .assertNotComplete()
                 .assertValueCount(1)
                 .assertValue { it.second.size == 1 }
         then(categoryRepository).should(once()).refresh(any(), any())
@@ -106,7 +104,6 @@ class GetUniversesUseCaseTest {
         observable.onNext(listOf())
         // Then
         observer.assertNoErrors()
-                .assertNotComplete()
                 .assertValueCount(1)
                 .assertValue { it.second == emptyList<ProductCategory>() }
         then(categoryRepository).should(once()).refresh(any(), any())

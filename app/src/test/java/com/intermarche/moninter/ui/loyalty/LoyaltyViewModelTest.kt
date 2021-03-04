@@ -182,7 +182,8 @@ class LoyaltyViewModelTest {
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount)
         given(userSession.isSignedIn()).willReturn(true)
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(false), eq(false), any())).willReturn(Single.just(loyaltyState))
+
+        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(true), eq(false), any())).willReturn(Single.just(loyaltyState))
 
         /* WHEN */
         viewModel.refresh()

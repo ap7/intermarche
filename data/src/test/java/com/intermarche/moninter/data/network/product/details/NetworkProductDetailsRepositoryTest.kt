@@ -125,6 +125,29 @@ class NetworkProductDetailsRepositoryTest {
     }
 
     @Test
+    fun should_set_place_holder_value_in_orgin_when_it_is_null() {
+        val productCategoriesJsonCopy = Data.productCategoriesJson.copy(origin = ProductOriginJson(fishingSubZone = null, fishingZone = "Mer", origin = "France"))
+        val productExtensionJsonCopy = Data.productExtensionJson.copy(origin = null)
+        val detailsJson = Data.productDetailsJson.copy(categories = productCategoriesJsonCopy, extension = productExtensionJsonCopy)
+        given(api.productDetails(eq("storeId"), eq("productId"), eq(listOf(CATEGORISATION.toString(),
+                                                                           INFORMATIONS.toString(),
+                                                                           NUTRISCORE.toString(),
+                                                                           NUTRITION.toString(),
+                                                                           PRIX.toString(),
+                                                                           ORIGINE.toString())), ArgumentMatchers.isNull()))
+                .willReturn(Single.just(detailsJson))
+        val test = repository.getProductDetails("storeId", "productId").test()
+        test.assertNoErrors()
+                .assertComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it.get().origin != null
+                    it.get().origin?.infos == listOf<OriginInfo>(OriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE, "Mer"), OriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE, "-"))
+                }
+
+    }
+
+    @Test
     fun should_transfer_error_response_when_error_on_WS() {
         // Given
         given(api.productDetails(any(), any(), any(), any())).willReturn(Single.error(RuntimeException("Test error.")))

@@ -78,24 +78,19 @@ private fun ProductInformationsJson?.toDomain() = ProductInformations(label = th
 )
 
 
-
-private fun String?.toOriginInfo(key: ORIGIN_INFO_KEY): OriginInfo?{
-    return this?.let {
-        if (it.isNotBlank()){
-            OriginInfo(key,it)
-        }else null
-    }
+private fun toOriginInfo(key: ORIGIN_INFO_KEY, value: String?): OriginInfo? {
+    return OriginInfo(key, (value ?: "-").let { if (it.isBlank()) "-" else it })
 }
-private fun ProductOriginJson.toDomain(): OriginInfosProductType?{
-    return if (this.fishingZone!=null){
-        OriginInfosProductType(listOfNotNull(this.fishingZone.toOriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE),fishingSubZone?.toOriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE)))
-    }else {
-        if (this.origin!=null){
-            OriginInfosProductType(listOfNotNull(this.origin.toOriginInfo(ORIGIN_INFO_KEY.ORIGIN),category?.toOriginInfo(ORIGIN_INFO_KEY.CATEGORY),variety?.toOriginInfo(ORIGIN_INFO_KEY.VARIETY),treatment?.toOriginInfo(ORIGIN_INFO_KEY.TREATMENT),calibre?.toOriginInfo(ORIGIN_INFO_KEY.CALIBRE) ))
-        }else{
-            if(this.raisedAt!=null||this.killedAt!=null||this.bornAt!=null){
-                OriginInfosProductType(listOfNotNull(killedAt?.toOriginInfo(ORIGIN_INFO_KEY.KILLED_AT),bornAt?.toOriginInfo(ORIGIN_INFO_KEY.BORN_AT), specie?.toOriginInfo(ORIGIN_INFO_KEY.SPECIE), raisedAt?.toOriginInfo(ORIGIN_INFO_KEY.RAISED_AT)))
-            }else{
+private fun ProductOriginJson.toDomain(): OriginInfosProductType? {
+    return if (this.fishingZone != null) {
+        OriginInfosProductType(listOfNotNull(toOriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE,this.fishingZone), toOriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE,fishingSubZone)))
+    } else {
+        if (this.origin != null) {
+            OriginInfosProductType(listOfNotNull(toOriginInfo(ORIGIN_INFO_KEY.ORIGIN,this.origin), toOriginInfo(ORIGIN_INFO_KEY.CATEGORY,category), toOriginInfo(ORIGIN_INFO_KEY.VARIETY,variety), toOriginInfo(ORIGIN_INFO_KEY.TREATMENT,treatment), toOriginInfo(ORIGIN_INFO_KEY.CALIBRE,calibre)))
+        } else {
+            if (this.raisedAt != null || this.killedAt != null || this.bornAt != null) {
+                OriginInfosProductType(listOfNotNull(toOriginInfo(ORIGIN_INFO_KEY.KILLED_AT,killedAt), toOriginInfo(ORIGIN_INFO_KEY.BORN_AT,bornAt), toOriginInfo(ORIGIN_INFO_KEY.SPECIE,specie), toOriginInfo(ORIGIN_INFO_KEY.RAISED_AT,raisedAt)))
+            } else {
                 null
             }
         }

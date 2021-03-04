@@ -24,8 +24,20 @@ class ProductRulesTest {
     fun should_not_be_available_when_stock_is_zero_and_managed() {
         // Given
         val product = mock<Product>()
+        given(product.isAvailableInStore).willAnswer { true }
         given(product.stock).willAnswer { 0 }
-        given(product.stockFlag).willAnswer { true }
+         // When
+        val isAvailable = product.isAvailable
+        // Then
+        Truth.assertThat(isAvailable).isFalse()
+    }
+
+    @Test
+    fun should_not_be_available_when_product_is_not_in_pdv_catalog() {
+        // Given
+        val product = mock<Product>()
+        given(product.isAvailableInStore).willAnswer { false }
+        given(product.stock).willAnswer { 10 }
         // When
         val isAvailable = product.isAvailable
         // Then
@@ -35,38 +47,20 @@ class ProductRulesTest {
     @Test
     fun should_be_available_when_stock_is_positive_and_managed() {
         // Given
-        val product = mock<Product>()
-        given(product.stock).willAnswer { 2 }
-        given(product.stockFlag).willAnswer { true }
-        given(product.isAvailableInStore).willAnswer { true }
+        val product = data.puProduct.copy(stock = 2,isAvailableInStore = true)
         // When
         val isAvailable = product.isAvailable
         // Then
         Truth.assertThat(isAvailable).isTrue()
     }
-
     @Test
-    fun should_be_available_when_stock_is_zero_and_not_managed() {
+    fun should_not_be_available_when_product_have_not_price(){
         // Given
-        val product = mock<Product>()
-        given(product.stock).willAnswer { 0 }
-        given(product.stockFlag).willAnswer { false }
+        val product = data.puProduct.copy(stock = 2,isAvailableInStore = true,initialPrice = 0.0,benefits = emptyList())
         // When
         val isAvailable = product.isAvailable
         // Then
-        Truth.assertThat(isAvailable).isTrue()
-    }
-
-    @Test
-    fun should_available_when_stock_is_positive_and_not_managed() {
-        // Given
-        val product = mock<Product>()
-        given(product.stock).willAnswer { 2 }
-        given(product.stockFlag).willAnswer { false }
-        // When
-        val isAvailable = product.isAvailable
-        // Then
-        Truth.assertThat(isAvailable).isTrue()
+        Truth.assertThat(isAvailable).isFalse()
     }
 
     @Test

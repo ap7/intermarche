@@ -62,10 +62,6 @@ data class Product(
         VIRTUEL
     }
 
-    @IgnoredOnParcel
-    @Transient
-    val stockFlag: Boolean = true
-
     enum class ProductType {
         /**Product sold by piece*/
         PU,

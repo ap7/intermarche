@@ -5,7 +5,7 @@
 
 		<variable
 			name="typeInfo"
-			type="com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType" />
+			type="com.intermarche.moninter.ui.product.ProductInfoUnavailableType" />
 
 		<variable
 			name="model"

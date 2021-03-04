@@ -18,18 +18,40 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.core.*
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.decoratePrice
+import com.intermarche.moninter.core.decoratePriceBeforeDiscount
+import com.intermarche.moninter.core.decoratePriceMkp
+import com.intermarche.moninter.core.formatQuantity
+import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.core.toPricePerUnitLabel
+import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.product.*
+import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.domain.product.Delivery
+import com.intermarche.moninter.domain.product.Mode
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
-import com.intermarche.moninter.domain.product.details.*
+import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.Vendeur
+import com.intermarche.moninter.domain.product.benefitList
+import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.ProductNutrition
+import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
+import com.intermarche.moninter.domain.product.getBenefitList
+import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.domain.product.hasUnitDiscount
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -41,9 +63,10 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ProductItemViewHolder
 import com.intermarche.moninter.ui.product.FlashSaleViewModel
+import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
+import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel
-import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_NOT_SOLD_IN_PDV
-import com.intermarche.moninter.ui.product.details.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
+import com.intermarche.moninter.ui.product.productInfoUnavailableType
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
@@ -53,8 +76,14 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.UnavailableCart
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
-import com.intermarche.moninter.ui.shared.views.product.*
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.Companion.bindFlashSale
+import com.intermarche.moninter.ui.shared.views.product.STORE_MKP_CODE_PDV_DELIVERY_MODE
+import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
+import com.intermarche.moninter.ui.shared.views.product.getLabel
+import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
+import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.Optional
@@ -66,9 +95,11 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
-import java.util.*
-import java.util.concurrent.TimeUnit.*
-import kotlin.collections.ArrayList
+import java.util.Locale
+import java.util.concurrent.TimeUnit.DAYS
+import java.util.concurrent.TimeUnit.HOURS
+import java.util.concurrent.TimeUnit.MINUTES
+import java.util.concurrent.TimeUnit.SECONDS
 
 class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
@@ -910,29 +941,6 @@ fun Benefit?.getCountDownTimerFlashSale(flashSaleViewModel: FlashSaleViewModel, 
 
                       })
     }
-}
-
-val Product.productInfoUnavailableType: ProductInfoUnavailableType?
-    get() =
-        if (isMarketPlace) {
-            if (isAvailable) {
-                null
-            } else {
-                PRODUCT_NOT_SOLD_IN_PDV
-            }
-        } else {
-            val isInPdvCatalog = isAvailableInStore?:false
-            if (isInPdvCatalog){
-                if (stock > 0) null else PRODUCT_STOCK_ZERO
-            }else{
-                PRODUCT_NOT_SOLD_IN_PDV
-            }
-
-        }
-
-enum class ProductInfoUnavailableType(val specialLabel: Int, val alpha: Float = 1.0F, val picto: Int?,val enableFavoriteList:Boolean) {
-    PRODUCT_NOT_SOLD_IN_PDV(specialLabel = R.string.product_not_availble, alpha = 0.5F, enableFavoriteList=false, picto = if (FeatureFlippingConfig.isScanExtendedEnabled()) R.drawable.ic_unavailble_catalogue else null),
-    PRODUCT_STOCK_ZERO(specialLabel = R.string.product_soon_availble, enableFavoriteList = true, picto= if (FeatureFlippingConfig.isScanExtendedEnabled()) R.drawable.ic_unavailable_zero_stock else null)
 }
 
 data class AddToShoppingList(val product: Product,val productNutrition: ProductNutrition?)

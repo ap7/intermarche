@@ -27,7 +27,6 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.product.*
-import com.intermarche.moninter.ui.product.details.productInfoUnavailableType
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView

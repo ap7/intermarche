@@ -9,9 +9,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 val Product.isAvailable: Boolean
-    get() = if (isMarketPlace) marketPlace?.offerId != null else {
-        !stockFlag || (stock > 0 && isAvailableInStore ?: false)
-    }
+    get() = isAvailableInStore ?: false && stock > 0 && price > 0F
 
 fun Product.computePrice(quantity: Int): Double = (computeRawPrice(quantity) - computeDiscount(quantity)).round()
 fun Product.computeInitialPrice(quantity: Int, inCart: Boolean = false): Double = if (benefit is BundleDiscount) 0.0 else computeRawPrice(quantity, inCart).round()

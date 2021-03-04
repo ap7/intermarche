@@ -10,7 +10,6 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.store.Store
@@ -204,7 +203,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                 true
             }
             R.id.loyalty_menu_conditions -> {
-                openCustomTab(BuildConfig.LOYALTY_TOS_URL)
+                goTo(LoyaltyTosActivity.createIntent(this, true))
                 true
             }
             R.id.loyalty_activate_new_card -> {

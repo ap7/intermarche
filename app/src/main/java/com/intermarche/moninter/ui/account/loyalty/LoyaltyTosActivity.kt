@@ -20,11 +20,12 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
-import com.intermarche.moninter.ui.tos.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.tos.BaseTosFragment
+import com.intermarche.moninter.ui.tos.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -44,9 +45,12 @@ class LoyaltyTosFragment : BaseTosFragment<LoyaltyFlowViewModel>() {
 class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), OnScrollListener {
 
     companion object {
+        private const val READ_ONLY_KEY = "READ_ONLY_KEY"
         private const val CARD_CREATION_SCREEN_NAME = "creation_carte_fid_cgu_carte_fid"
         private const val CARD_LINKING_SCREEN_NAME = "rattachement_carte_fid_cgu_carte_fid"
-        fun createIntent(source: Context) = source.intentFor<LoyaltyTosActivity>()
+        fun createIntent(source: Context, readOnly: Boolean = false) = source.intentFor<LoyaltyTosActivity>().apply {
+            putExtra(READ_ONLY_KEY, readOnly)
+        }
     }
 
     //================================================
@@ -57,11 +61,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
     private val button by bindView<LoadingButton>(R.id.loyalty_tos_accept_button)
-     private var alertDialog: AlertDialog? = null
+    private var alertDialog: AlertDialog? = null
     private var isLinkingOperation = false
     private var cardConflict = false
     private var isCardOperational = false
-    private val compositeDisposable  = CompositeDisposable()
+    private val compositeDisposable = CompositeDisposable()
 
     //================================================
     // Lifecycle
@@ -69,14 +73,18 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
+        val isReadOnly = intent.getBooleanExtra(READ_ONLY_KEY, false)
+        if (isReadOnly) {
+            viewModel.shouldResetLoyaltyFlow = false
+        }
         super.onCreate(savedInstanceState)
         isLinkingOperation = viewModel.flowType !is CREATION
         isCardOperational = viewModel.flowType is LINKING
         cardConflict = viewModel.userHasCardNumber()
         supportFragmentManager.commit {
-            add(R.id.tos_container,LoyaltyTosFragment())
+            add(R.id.tos_container, LoyaltyTosFragment())
         }
-        initViews()
+        initViews(isReadOnly)
     }
 
     override fun onPause() {
@@ -116,7 +124,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     // Private
     //================================================
 
-    private fun initViews() {
+    private fun initViews(isReadOnly: Boolean) {
+        if (isReadOnly) {
+            button.go()
+            return
+        }
         button.setOnClickListener {
             if (viewModel.userHasCardNumber()) {
                 showConflictLoyatyDialog()
@@ -142,7 +154,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
             }
         }
-
     }
 
     private fun initScreenTagName() {
@@ -224,7 +235,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                             .observeOn(ItmSchedulers.mainThread())
                             .andThen(viewModel.activateLsCard(true))
                             .subscribe({
-                                           tagManager.tagEvent(this@LoyaltyTosActivity, getString(R.string.interaction_loyalty_new_card), if (isCardOperational) getString(R.string.op_card) else getString(R.string.ls_card),eventPageName = getString(R.string.screen_sscard_has_card_choice))
+                                           tagManager.tagEvent(this@LoyaltyTosActivity, getString(R.string.interaction_loyalty_new_card), if (isCardOperational) getString(R.string.op_card) else getString(R.string.ls_card), eventPageName = getString(R.string.screen_sscard_has_card_choice))
                                            onActivateCard(true)
                                        }, {
                                            onErrorLinkingCard(it)
@@ -260,7 +271,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             finish()
         }
     }
-
 
 
 }

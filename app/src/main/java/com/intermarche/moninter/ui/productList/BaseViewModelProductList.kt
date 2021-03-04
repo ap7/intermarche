@@ -63,6 +63,9 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     protected var lastProductList = ProductList.EMPTY_PRODUCT_LIST
     private val retry = PublishRelay.create<Unit>()
 
+    /** True if this is a product list in a shop, false if it is in a regular category */
+    protected var isShop = false
+
     open fun onProductListUpdated(productList: ProductList):ProductList{
        return lastProductList.addPage(productList, exceptionReporter)
     }
@@ -100,6 +103,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
 
     fun setCategory(shop: Shop,
                     categoryId: String) {
+        isShop = true
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams){
             currentQueryParams= QueryParamsShop(shop=shop,categoryId = categoryId)
@@ -114,6 +118,7 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     }
 
     fun setCategory(categoryId: Int){
+        isShop = false
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams){
             currentQueryParams = QueryParamsProducts(categoryId=categoryId)
@@ -173,7 +178,8 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
 
     fun loadLuckyCartBanner(pdvId: String): Single<Banner> = adsFactory?.loadBanner(LUCKY_CART, Bundle().apply {
         putString(AdsFactory.KEY_PDV_ID, pdvId)
-        putString(AdsFactory.KEY_PAGE, AdsEmplacements.PAGE_PROMOTIONS)
+        putString(AdsFactory.KEY_PAGE,
+          if (isShop) AdsEmplacements.PAGE_PROMOTIONS else AdsEmplacements.PAGE_CATEGORIES)
     })?.subscribeOn(ItmSchedulers.io())?.observeOn(ItmSchedulers.mainThread())
             ?:Single.error(Throwable("Lucky not need here"))
 }

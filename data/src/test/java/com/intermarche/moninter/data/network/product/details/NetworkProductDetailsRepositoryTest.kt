@@ -4,7 +4,9 @@ import android.content.SharedPreferences
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.*
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY
+import com.intermarche.moninter.domain.product.details.ORIGIN_INFO_KEY.FISHING_ZONE
 import com.intermarche.moninter.domain.product.details.OriginInfo
+import com.intermarche.moninter.domain.product.details.OriginInfosProductType
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -63,7 +65,7 @@ class NetworkProductDetailsRepositoryTest {
                             it.get().nutriscore!!.details!!.label == detailsJson.extension!!.nutriscore!!.details!!.label &&
                             it.get().nutriscore!!.details!!.percentage == detailsJson.extension!!.nutriscore!!.details!!.percentage &&
                             //origin values assert
-                            it.get().origin!!.infos == listOf(OriginInfo(ORIGIN_INFO_KEY.KILLED_AT,"Fleury Merogis"), OriginInfo(ORIGIN_INFO_KEY.BORN_AT,"France"), OriginInfo(ORIGIN_INFO_KEY.SPECIE,"Sauvage"), OriginInfo(ORIGIN_INFO_KEY.RAISED_AT,"Melun"))
+                            it.get().origin!!.infos == listOf(OriginInfo(ORIGIN_INFO_KEY.KILLED_AT, "Fleury Merogis"), OriginInfo(ORIGIN_INFO_KEY.BORN_AT, "France"), OriginInfo(ORIGIN_INFO_KEY.SPECIE, "Sauvage"), OriginInfo(ORIGIN_INFO_KEY.RAISED_AT, "Melun"))
                             //nutrition values assert
                             it.get().nutrition!!.label == detailsJson.extension!!.nutrition!!.label &&
                             it.get().nutrition!!.pictoUrl == detailsJson.extension!!.nutrition!!.pictoUrl &&
@@ -75,20 +77,19 @@ class NetworkProductDetailsRepositoryTest {
                 }
 
     }
-    @Test
-    fun should_drop_extra_info_in_fish_orgin(){
-        // Given
-        val productCategoriesJsonCopy = Data.productCategoriesJson.copy(origin = ProductOriginJson(fishingSubZone = "-",fishingZone = "Mer",origin = "France"))
-        val productExtensionJsonCopy = Data.productExtensionJson.copy(origin = listOf(ProductOriginJson(fishingSubZone = "-",fishingZone = "Mer",origin = "France")))
-        val detailsJson = Data.productDetailsJson.copy(categories = productCategoriesJsonCopy,extension = productExtensionJsonCopy)
-        given(api.productDetails(eq("storeId"), eq("productId"), eq(listOf(CATEGORISATION.toString(),
-                INFORMATIONS.toString(),
-                NUTRISCORE.toString(),
-                NUTRITION.toString(),
-                PRIX.toString(),
-                ORIGINE.toString())), ArgumentMatchers.isNull()))
-                .willReturn(Single.just(detailsJson))
 
+    @Test
+    fun should_drop_extra_info_in_fish_orgin() {
+        // Given
+        val productCategoriesJsonCopy = Data.productCategoriesJson.copy(origin = ProductOriginJson(fishingSubZone = "-", fishingZone = "Mer", origin = "France"))
+        val productExtensionJsonCopy = Data.productExtensionJson.copy(origin = listOf(ProductOriginJson(fishingSubZone = "-", fishingZone = "Mer", origin = "France")))
+        val detailsJson = Data.productDetailsJson.copy(categories = productCategoriesJsonCopy)
+        given(api.productDetails(eq("storeId"), eq("productId"), eq(listOf(CATEGORISATION.toString(),
+                                                                           INFORMATIONS.toString(),
+                                                                           NUTRISCORE.toString(),
+                                                                           NUTRITION.toString(),
+                                                                           PRIX.toString(),
+                                                                           ORIGINE.toString())), ArgumentMatchers.isNull())).willReturn(Single.just(detailsJson))
         // When
         val test = repository.getProductDetails("storeId", "productId").test()
         //Then
@@ -96,8 +97,31 @@ class NetworkProductDetailsRepositoryTest {
                 .assertComplete()
                 .assertValueCount(1)
                 .assertValueAt(0) {
-                    it.get().origin?.infos== listOf<OriginInfo>(OriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE,"Mer"), OriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE,"-"))
+                    it.get().origin?.infos == listOf<OriginInfo>(OriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE, "Mer"), OriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE, "-"))
                 }
+    }
+
+    @Test
+    fun should_parse_origin_in_categories_not_in_extension() {
+        val productCategoriesJsonCopy = Data.productCategoriesJson.copy(origin = ProductOriginJson(fishingSubZone = "-", fishingZone = "Mer", origin = "France"))
+        val productExtensionJsonCopy = Data.productExtensionJson.copy(origin = null)
+        val detailsJson = Data.productDetailsJson.copy(categories = productCategoriesJsonCopy, extension = productExtensionJsonCopy)
+        given(api.productDetails(eq("storeId"), eq("productId"), eq(listOf(CATEGORISATION.toString(),
+                                                                           INFORMATIONS.toString(),
+                                                                           NUTRISCORE.toString(),
+                                                                           NUTRITION.toString(),
+                                                                           PRIX.toString(),
+                                                                           ORIGINE.toString())), ArgumentMatchers.isNull()))
+                .willReturn(Single.just(detailsJson))
+        val test = repository.getProductDetails("storeId", "productId").test()
+        test.assertNoErrors()
+                .assertComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) {
+                    it.get().origin != null
+                    it.get().origin?.infos == listOf<OriginInfo>(OriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE, "Mer"), OriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE, "-"))
+                }
+
     }
 
     @Test

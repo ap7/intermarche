@@ -22,7 +22,7 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
 
         if (item.accessMode == Store.AccessMode.SHIPPING && FeatureFlippingConfig.isLadEnabled()) {
             item.price?.let {
-                view.delivery_slot_desc_content.wording = view.context.getString(item.descRes, PriceFormatter.format(
+                view.delivery_slot_desc_content.wording = view.context.getString(item.getShippingNewDescRes(true), PriceFormatter.format(
                         locale = Locale.getDefault(),
                         currency = currency,
                         price = item.price ?: 0.0))

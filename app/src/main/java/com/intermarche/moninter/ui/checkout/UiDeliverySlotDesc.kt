@@ -17,7 +17,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 
-class UiDeliverySlotDesc(val accessMode: AccessMode, isInSingleMode: Boolean = false,val  resources: AndroidResources, val price: Double?, private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,isInStoreView:Boolean=false) : MixedDelegate.Item {
+class UiDeliverySlotDesc(val accessMode: AccessMode, isInSingleMode: Boolean = false,val  resources: AndroidResources, val price: Double?, private val shippingExtraCostViewModel: ShippingExtraCostViewModel?) : MixedDelegate.Item {
     override val viewType: Int
         get() = R.id.type_delivery_slot_desc
 
@@ -33,9 +33,12 @@ class UiDeliverySlotDesc(val accessMode: AccessMode, isInSingleMode: Boolean = f
         PICKUP -> R.string.delivery_pickup_fragment_desc
         DRIVE -> R.string.delivery_drive_fragment_desc
         DRIVE24 -> R.string.delivery_drive24_fragment_desc
-        SHIPPING -> if (FeatureFlippingConfig.isLadEnabled() && !isInStoreView) {
-            R.string.delivery_shipping_fragment_desc
-        } else R.string.delivery_shipping_fragment_desc_legacy
+        SHIPPING -> R.string.delivery_shipping_fragment_desc_legacy
+    }
+
+    fun getShippingNewDescRes(hasPrice: Boolean): Int {
+        return if (hasPrice) R.string.delivery_shipping_fragment_desc
+        else R.string.delivery_shipping_fragment_desc_legacy
     }
 
     @DrawableRes val imgRes = accessMode.toImageRes()

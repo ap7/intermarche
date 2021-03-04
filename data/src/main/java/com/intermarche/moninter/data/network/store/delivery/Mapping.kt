@@ -40,37 +40,45 @@ fun StoreDeliveryJson.toCheckoutMethods(): DeliveryMethods {
     )
 }
 
-internal fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode) = DeliveryMethod(
-        accessMode = accessMode,
-        deliveryType = deliveryType,
-        serviceStatus = serviceStatus.toServiceStatus(),
-        volumeFees = volumeFees ?: 0.0,
-        locationFees = locationFees ?: 0.0,
-        minAmount = minAmount,
-        firstDeliveryMsg = firstDeliveryMsg,
-        smallCartThreshold = smallCartThreshold ?: 0,
-        bigCartThreshold = bigCartThreshold ?: 0,
-        smallCartNormalPricing = smallCartNormalPricing ?: 0.0,
-        normalCartNormalPricing = normalCartNormalPricing ?: 0.0,
-        bigCartNormalPricing = bigCartNormalPricing ?: 0.0,
-        smallCartIncreasedPricing = smallCartIncreasedPricing ?: 0.0,
-        normalCartIncreasedPricing = normalCartIncreasedPricing ?: 0.0,
-        bigCartIncreasedPricing = bigCartIncreasedPricing ?: 0.0,
-        smallCartPromoPricing = smallCartPromoPricing ?: 0.0,
-        normalCartPromoPricing = normalCartPromoPricing ?: 0.0,
-        bigCartPromoPricing = bigCartPromoPricing ?: 0.0,
-        hasLocationExtraCost = hasLocationExtraCost ?: false,
-        locationExtraCostAmount = locationExtraCostAmount ?: 0.0,
-        floorType = floorType ?: 0,
-        hasVolumeExtraCost = hasVolumeExtraCost ?: false,
-        volumeExtraCostAmount = volumeExtraCostAmount ?: 0.0,
-        volumeExtraCost = volumeExtraCost ?: 1,
-        daysList = daysList?.map { it.toDay() } ?: listOf(),
-        paymentsList = paymentsList?.map { it.toPaymentOption() } ?: listOf(),
-        hasMobileParking = hasMobileParking ?: false,
-        isMovingForThePlanet = isMovingForThePlanet ?: false,
-        serviceProvidersMetaData = serviceProviderMetaDataJson?.map { ServiceProviderMetaData(idServiceProvider = it.idServiceProvider, description = it.description, image = it.image, label = it.label, partnerType = it.partnerType) }
-)
+internal fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode): DeliveryMethod {
+    val locationExtraCostAmount = locationExtraCostAmount ?: 0.0
+    val hasPositiveLocationExtraCost = hasLocationExtraCost ?: false && locationExtraCostAmount > 0.0
+
+    val volumeExtraCostAmount = volumeExtraCostAmount ?: 0.0
+    val hasPositiveVolumeExtraCost = hasVolumeExtraCost ?: false && volumeExtraCostAmount > 0.0
+
+    return DeliveryMethod(
+            accessMode = accessMode,
+            deliveryType = deliveryType,
+            serviceStatus = serviceStatus.toServiceStatus(),
+            volumeFees = volumeFees ?: 0.0,
+            locationFees = locationFees ?: 0.0,
+            minAmount = minAmount,
+            firstDeliveryMsg = firstDeliveryMsg,
+            smallCartThreshold = smallCartThreshold ?: 0,
+            bigCartThreshold = bigCartThreshold ?: 0,
+            smallCartNormalPricing = smallCartNormalPricing ?: 0.0,
+            normalCartNormalPricing = normalCartNormalPricing ?: 0.0,
+            bigCartNormalPricing = bigCartNormalPricing ?: 0.0,
+            smallCartIncreasedPricing = smallCartIncreasedPricing ?: 0.0,
+            normalCartIncreasedPricing = normalCartIncreasedPricing ?: 0.0,
+            bigCartIncreasedPricing = bigCartIncreasedPricing ?: 0.0,
+            smallCartPromoPricing = smallCartPromoPricing ?: 0.0,
+            normalCartPromoPricing = normalCartPromoPricing ?: 0.0,
+            bigCartPromoPricing = bigCartPromoPricing ?: 0.0,
+            hasLocationExtraCost = hasPositiveLocationExtraCost,
+            locationExtraCostAmount = locationExtraCostAmount,
+            floorType = floorType ?: 0,
+            hasVolumeExtraCost = hasPositiveVolumeExtraCost,
+            volumeExtraCostAmount = volumeExtraCostAmount,
+            volumeExtraCost = volumeExtraCost ?: 1,
+            daysList = daysList?.map { it.toDay() } ?: listOf(),
+            paymentsList = paymentsList?.map { it.toPaymentOption() } ?: listOf(),
+            hasMobileParking = hasMobileParking ?: false,
+            isMovingForThePlanet = isMovingForThePlanet ?: false,
+            serviceProvidersMetaData = serviceProviderMetaDataJson?.map { ServiceProviderMetaData(idServiceProvider = it.idServiceProvider, description = it.description, image = it.image, label = it.label, partnerType = it.partnerType) }
+    )
+}
 
 
 internal fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {

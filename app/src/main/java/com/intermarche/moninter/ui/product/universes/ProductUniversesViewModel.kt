@@ -77,8 +77,7 @@ class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCase,
                             .concatMap { universeItemViewHolder ->
                                 getDynamicUiUseCase.getCategoryDynamicUi(universeItemViewHolder.dynamicUiId, DYNAMIC_UI_TYPE.RAYON)
                                         .map { optional ->
-                                            universeItemViewHolder.dynamicUiItem = optional.safeGet()
-                                            universeItemViewHolder
+                                            UniverseItemViewHolder(name = universeItemViewHolder.name, dynamicUiItem = optional.safeGet(), imagePlaceHolder = universeItemViewHolder.imagePlaceHolder, productCategory = universeItemViewHolder.productCategory, onClick = universeItemViewHolder.onClick, imageUrl = universeItemViewHolder.imageUrl, dynamicUiId = universeItemViewHolder.dynamicUiId)
                                         }.toObservable()
                             }.toList()
                             .map {

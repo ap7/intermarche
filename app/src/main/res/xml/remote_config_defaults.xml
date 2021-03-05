@@ -15,17 +15,10 @@
 			"rayons": [
 			{
 			"id": "PROMO",
-			"textColor": "555555",
+			"textColor": "000000",
 			"isBold": false,
 			"textAlignment": "center",
 			"fontSize": 16
-			},
-			{
-			"id": "3516",
-			"textColor": "555555",
-			"isBold": true,
-			"textAlignment": "center",
-			"fontSize": 20
 			}
 			]
 			}

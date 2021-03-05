@@ -597,7 +597,7 @@
     <string name="payment_fees_liquid">Frais de liquide</string>
     <string name="payment_fees_floor">Frais d\'étages</string>
     <string name="payment_fees_preparation">Frais de préparation</string>
-	<string name="payment_fees_shipping_mkp">Dont frais de livraison</string>
+	<string name="payment_fees_shipping_mkp">Frais de livraison</string>
     <string name="payment_cashback_alert_title">Information</string>
     <string name="payment_cashback_alert_message">Le montant que vous voyez ici est une réserve. Il ne comprend pas la réduction après utilisation de votre solde fidélité.
         \nCependant, le montant qui vous sera réellement débité apparaîtra sur l\'email de récapitulatif, envoyé dès la fin de la préparation de votre commande.</string>

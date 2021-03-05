@@ -7,6 +7,7 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PARTNER_CHOICE
 import com.intermarche.moninter.databinding.ActivityDeliverySevicesProvidersActivtiyBinding
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity
@@ -14,6 +15,7 @@ import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
+import com.intermarche.moninter.ui.recap.RecapDeliveryDetailsActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -76,7 +78,11 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
             DeliveryServicesProvidersViewModel.NextActivityType.MKP_PACKAGES_SELLER ->
                 PackagesSellerActivity.createIntent(this)
             DeliveryServicesProvidersViewModel.NextActivityType.CHECKOUT_RECAP_ACTIVITY ->
-                CheckoutRecapActivity.createIntent(this, false)
+                if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                    RecapDeliveryDetailsActivity.createIntent(this)
+                } else {
+                    CheckoutRecapActivity.createIntent(this, false)
+                }
         }
         goTo(intent, DeliveryMethodsActivity.INSTRUCTIONS_REQUEST_CODE)
     }

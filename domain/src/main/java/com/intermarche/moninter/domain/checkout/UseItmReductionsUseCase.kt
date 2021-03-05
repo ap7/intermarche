@@ -74,8 +74,8 @@ class UseItmReductionsUseCase(
                 .subscribeOn(ItmSchedulers.io())
                 .flatMapSingle {
                     discountCodeRepository.validateDiscountCode(accountId = it.accountId,
-                            discountCode = discountCode,
-                            deliveryType = checkoutInfosRepository.checkoutData.chosenAccessMode?.value)
+                                                                discountCode = discountCode,
+                                                                deliveryType = checkoutInfosRepository.checkoutData.getMethod()?.deliveryType)
                 }
     }
 

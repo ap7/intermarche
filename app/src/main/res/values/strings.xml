@@ -783,7 +783,7 @@
     <string name="signup_error_email_too_long">Moins de 65 caractères</string>
     <string name="signup_error_field_required">Ce champ est obligatoire</string>
     <string name="signup_error_firstname">16 caractères maximum</string>
-    <string name="signup_error_invalid_email">L\'adresse saisie ne correspond pas au format attendu. Seuls les lettres, chiffres et (signes _ $ - et .) sont autorisés.</string>
+    <string name="signup_error_invalid_email">L\'adresse saisie ne correspond pas au format attendu. Seuls les lettres, chiffres et signes ( _ - et .) sont autorisés.</string>
     <string name="signup_error_invalid_password">Il ne doit contenir que des chiffres et des lettres</string>
     <string name="signup_error_invalid_phone_france">Entrez un numéro de téléphone valide</string>
     <string name="signup_error_invalid_phone_international">Entrez un numéro de téléphone valide</string>

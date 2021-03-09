@@ -33,7 +33,7 @@ open class SignOutViewModel(private val itmConnectProvider: ItmConnectProvider, 
         return Completable.fromCallable { userSession.signOut() }.doFinally {
             syncAccountInteractor.reinitCache()
             Batch.User.editor().setIdentifier(null).save()
-            Batch.User.editor().removeAttribute(BatchTagSender.BATCH_RCU_ID)
+            Batch.User.editor().removeAttribute(BatchTagSender.BATCH_RCU_ID).save()
             adsFactory.clear(AdPartner.LUCKY_CART)
             localPreferences.removeLsUpdateRequest()
         }

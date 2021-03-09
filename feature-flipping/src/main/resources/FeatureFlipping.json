@@ -248,7 +248,7 @@
     {
       "id": "payline",
       "name": "PAYLINE",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "cacom",
@@ -263,7 +263,7 @@
     {
       "id": "marketPlaceV2",
       "name": "MarketPlace V2",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "additives_explanations",
@@ -328,12 +328,12 @@
     {
       "id": "scan_extended_unavailable_cta",
       "name": "scan étendu CTA",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "tech_highlight_scan",
       "name": "Highlight Scan",
-      "isEnabled": true
+      "isEnabled": false
     }
   ]
 }

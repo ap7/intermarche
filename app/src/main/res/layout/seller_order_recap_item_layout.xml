@@ -28,7 +28,8 @@
             android:textSize="@dimen/value_16sp"
             android:textStyle="bold"
             tools:drawableStart="@drawable/semi_circle_red"
-            tools:text="Ma livraison Intermarché" />
+            tools:text="Ma livraison Intermarché"
+            app:layout_constraintTop_toTopOf="parent"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/seller_order_recap_container"
@@ -112,6 +113,7 @@
                 tools:text="56,45 €" />
 
             <TableLayout
+                android:id="@+id/reductions"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:background="@color/white"
@@ -121,7 +123,8 @@
                 visible="@{model.paymentDetailsViewModel != null}"
                 app:layout_constraintStart_toStartOf="@+id/order_number"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/products_count">
+                app:layout_constraintTop_toBottomOf="@+id/products_count"
+                tools:visibility="gone">
 
 
                 <TableRow
@@ -177,7 +180,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginTop="@dimen/value_8dp"
-                app:layout_constraintTop_toBottomOf="@+id/products_count"
+                app:layout_constraintTop_toBottomOf="@+id/reductions"
                 app:layout_constraintStart_toStartOf="@+id/ic_order_number"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:orientation="vertical"/>

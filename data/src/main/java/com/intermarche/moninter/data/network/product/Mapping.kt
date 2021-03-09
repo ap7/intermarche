@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.isFree
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.utils.buildGson
@@ -108,7 +109,9 @@ fun List<ProductJson>.toProducts(withFilter: Boolean = false, scoreLevels: List<
                 .map { it.toProduct(scoreLevels) }
                 .filterNot { !it.isAvailable && it.hasBenefit }.toList()
     } else asSequence()
-            .map { it.toProduct(scoreLevels) }.toList()
+            .map { it.toProduct(scoreLevels) }
+            .filterNot { it.isFree }
+            .toList()
 }
 
 

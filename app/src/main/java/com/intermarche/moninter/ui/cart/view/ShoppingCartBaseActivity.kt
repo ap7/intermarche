@@ -44,6 +44,8 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity.Companion.ERROR_RES_UNAVAILABLE
+import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
+import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity.Companion
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
@@ -331,6 +333,17 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         goTo(ProductShelvesActivity.createIntent(this, productCategory))
 
     }
+
+    private fun showMaxVolumeExceeded(maxVolumeValue: Int) {
+        dialog = showAlertDialog {
+            setTitle(R.string.information)
+            setMessage(getString(R.string.payment_max_volume_dialog_error_msg, "$maxVolumeValue L"))
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                dialog.dismiss()
+            }
+        }
+    }
+
 /* ******************* */
 /*   Quantity Picker   */
 /* ******************* */
@@ -559,7 +572,9 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     private fun manageConflicts(throwable: ShoppingCartConflictFoundException) {
         val conflicts = throwable.synchronizedItems.conflict
         conflicts?.let {
-            if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() && it.unsynchronizedItems.isEmpty()) {
+            if (it.maxVolumeExceeded != null) {
+                it.maxVolumeExceeded?.let { maxVolume -> showMaxVolumeExceeded(maxVolume) }
+            } else if (it.invalidAdvantagesProducts.isEmpty() && it.unavailableProducts.isEmpty() && it.noStockProducts.isEmpty() && it.stockChanged.isEmpty() && it.unsynchronizedItems.isEmpty()) {
                 val itmDeliveries = throwable.synchronizedItems.getTimeSlots()
                 val mkpDeliveries = throwable.synchronizedItems.getMkpPackages()
                 if (itmDeliveries != null || mkpDeliveries.keys.isEmpty()) {

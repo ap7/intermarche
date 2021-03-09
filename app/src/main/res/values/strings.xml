@@ -2045,7 +2045,7 @@
     <string name="recap_pdv_address">POINT DE RETRAIT</string>
     <string name="free_fee">GRATUIT</string>
 	<string name="given_fee">OFFERT</string>
-    <string name="recap_date_from">à partir du %s</string>
+    <string name="recap_date_from">À partir du %s</string>
 
     <!-- MKP packges-->
     <string name="seller_package_header">Colis %s</string>

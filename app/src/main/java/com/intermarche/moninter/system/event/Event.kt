@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 /**
  * An event class that has a flag indicating if the event has been consumed
  */
-class Event<out T>(private val data: T?) {
+class Event<out T>(private val data: T) {
     private var _isEventConsumed: AtomicBoolean = AtomicBoolean(false)
     val isEventConsumed: Boolean
         get() {
@@ -15,7 +15,7 @@ class Event<out T>(private val data: T?) {
     /**
      * This method will return the event data and sets the event status to "consumed"
      */
-    fun getValue(): T? {
+    fun getValue(): T {
         _isEventConsumed.set(true)
         return data
     }

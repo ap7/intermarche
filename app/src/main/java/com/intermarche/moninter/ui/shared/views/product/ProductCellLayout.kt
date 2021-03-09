@@ -128,7 +128,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             innitBorder.show()
 
             // We delay the listener call to allow the view some time to be displayed on screen
-            Handler().postDelayed({ onInnitDisplayedListener?.invoke(scoreText)}, 500)
+            Handler().postDelayed({ onInnitDisplayedListener?.invoke(scoreText) }, 500)
 
         } ?: kotlin.run {
             scoreContainer.go()
@@ -136,14 +136,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             innitBorder.go()
         }
         categoryTextView.apply {
-            if (model.product.category?.isNotBlank() == true){
+            if (model.product.category?.isNotBlank() == true) {
                 spaceImage.go()
                 show()
-            } else{
+            } else {
                 spaceImage.show()
                 go()
             }
-            text = model.product.category?.toCategoryFormat(context)?:""
+            text = model.product.category?.toCategoryFormat(context) ?: ""
         }
 
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
@@ -182,10 +182,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     show()
                 }
             } ?: volumeTextView.go()
-            productOriginTextView.apply { productOrigin.let {
-                    if (it.isBlank()){
+            productOriginTextView.apply {
+                productOrigin.let {
+                    if (it.isBlank()) {
                         go()
-                    }else{
+                    } else {
                         wording = it
                         show()
                     }
@@ -200,12 +201,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             hasImportantPicto = setImportantPicto(model)
 
             originPriceTextView.apply {
-                if (isProductAvailable){
+                if (isProductAvailable) {
                     priceOrigin?.let {
                         wording = it
                         show()
-                    } ?: go()}
-                else{
+                    } ?: go()
+                } else {
                     go()
                 }
             }
@@ -331,18 +332,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             originPriceTextView.go()
             unavailableProductContainer.show()
             unavailableProductContainer.visibility = VISIBLE
-            unavailableProductTextView.wording = if (FeatureFlippingConfig.isScanExtendedEnabled()||FeatureFlippingConfig.isScanExtendedV2Enabled()) {
-                model.product.productInfoUnavailableType?.let {
-                    unavailableProductTextView.setDrawableLeft(it.picto)
-                    context.getString(R.string.search_product_unavailable)
-                }?:""
-            } else {
-                model.product.productInfoUnavailableType?.let {
-                    unavailableProductContainer.alpha=it.alpha
-                    unavailableProductTextView.setDrawableRight(it.picto)
-                    context.getString(it.specialLabel)
-                }?:""
-            }
+            unavailableProductTextView.wording =
+                    model.product.productInfoUnavailableType?.let {
+                        unavailableProductTextView.setDrawableLeft(it.picto)
+                        context.getString(it.specialLabel)
+                    }
             this@ProductCellLayout.isEnabled = false
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_light))
             conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))

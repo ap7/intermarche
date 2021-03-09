@@ -11,6 +11,9 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 val Product.isAvailable: Boolean
     get() = isAvailableInStore ?: false && stock > 0 && price > 0F
 
+val Product.isFree: Boolean
+    get() = price == 0.0
+
 fun Product.computePrice(quantity: Int): Double = (computeRawPrice(quantity) - computeDiscount(quantity)).round()
 fun Product.computeInitialPrice(quantity: Int, inCart: Boolean = false): Double = if (benefit is BundleDiscount) 0.0 else computeRawPrice(quantity, inCart).round()
 

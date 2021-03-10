@@ -69,7 +69,7 @@ class UrlEnvConfig private constructor(
                              appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/mobileversions/develop/",
                              appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                              appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
-                             itmConnectDiscoveryUrl = "https://int2-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
+                             itmConnectDiscoveryUrl = "https://int-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
                              itmConnectDiscoveryUrlLegacy = "https://int2-itmconnect.mousquetaires.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
                              loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                              termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",

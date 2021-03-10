@@ -51,7 +51,6 @@ abstract class BaseAppLauncherActivity(layoutId: Int,remoteConfigFetchEnabled:Bo
         if (!couldLaunchNextActivity || isCheckVersionServiceEmitting) {
             return
         }
-        isLaunchActivityEnded = true
         monInterApplication.initApp()
         shouldShowDidomi = true
         viewModel.deepLink?.let {
@@ -94,12 +93,10 @@ abstract class BaseAppLauncherActivity(layoutId: Int,remoteConfigFetchEnabled:Bo
 
     override fun onResume() {
         super.onResume()
-
         if (!batchSharedPefs.getBoolean(batchAlreadyResetPrefKey, false)) {
             Batch.User.editor().clearAttributes().clearTags().save()
             batchSharedPefs.edit().putBoolean(batchAlreadyResetPrefKey, true).apply()
         }
-        tagManager.setBatchDoNotDisturbMode(true)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {

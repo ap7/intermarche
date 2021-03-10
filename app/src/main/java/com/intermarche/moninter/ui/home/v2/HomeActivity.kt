@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.batch.android.Batch
 import com.bumptech.glide.Glide
 import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.StoFormatOptionType
@@ -195,6 +196,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        manageInAppBatch()
         ShortcutFactory().createShortcuts(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
@@ -311,6 +313,14 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             } else if (it.action == SHOW_CHECK_ORDER_STATUS_POPUP) {
                 showCheckOrderPopup()
             }
+        }
+    }
+
+    private fun manageInAppBatch() {
+        tagManager.setBatchDoNotDisturbMode(false)
+        val message = Batch.Messaging.popPendingMessage()
+        message?.let {
+            Batch.Messaging.show(this, it)
         }
     }
 

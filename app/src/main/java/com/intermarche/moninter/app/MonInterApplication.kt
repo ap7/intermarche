@@ -170,6 +170,7 @@ class MonInterApplication : BuildTypeApplication() {
 
     private fun initBatch() {
         Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
+        Messaging.setDoNotDisturbEnabled(true)
         Messaging.setLifecycleListener(object : LifecycleListener2 {
             override fun onBatchMessageShown(p0: String?) {
             }

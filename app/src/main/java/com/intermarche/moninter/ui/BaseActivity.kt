@@ -109,7 +109,6 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         private const val REQUEST_SIGN_OUT = 3
         const val USABILLA_FRAME_TAG = "usabilla_frame_tag"
         var shouldShowDidomi: Boolean = false
-        var isLaunchActivityEnded: Boolean = false
         private val INTER_MARCHE_MESSENGER = Uri.parse("https://m.me/366230539391")
         private var wasBlockedStatusDialogDisplayed: Boolean = false
     }
@@ -374,7 +373,6 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         sensorManager.registerListener(sensorListener, sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER), SensorManager.SENSOR_DELAY_NORMAL)
         super.onResume()
         sendScreenTag()
-        manageBatchInApp()
         LocalBroadcastManager.getInstance(this).registerReceiver(ratingBroadcastReceiver, IntentFilter(MonInterApplication.SHOW_RATING_POPUP))
         if (!RxErrorHandlerManager.isHandlerInitialized) {
             RxErrorHandlerManager.setHandler()
@@ -385,16 +383,6 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         requestedMandatoryUpdate?.show(supportFragmentManager, "MandatoryUpdateDialog")
         requestedMandatoryUpdate = null
 
-    }
-
-    private fun manageBatchInApp() {
-        if (isLaunchActivityEnded) {
-            tagManager.setBatchDoNotDisturbMode(false)
-            val message = Batch.Messaging.popPendingMessage()
-            message?.let {
-                Batch.Messaging.show(this, it)
-            }
-        }
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {

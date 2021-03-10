@@ -6,17 +6,17 @@ import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.BadRequestException
-import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
-import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.Single
 import timber.log.Timber
@@ -68,7 +68,13 @@ class NetworkAccountService(private val accountApi: AccountApi,
                     }
                     // Have to do that because the structure of error is different depending error....... -_-"""
                     gson.fromJson(errorBody, AccountErrorWrapperJson::class.java)?.errors?.let {
-                        if (!it.isNullOrEmpty() && !it[0].message.isNullOrEmpty()) return Completable.error(UpdateAccountException(it[0].message!!, throwable))
+                        return it.firstOrNull()?.let {errorJson ->
+                            if (errorJson.code == InvalidEmailException.ERROR_CODE) {
+                                Completable.error(InvalidEmailException())
+                            } else errorJson.message?.let { message ->
+                                Completable.error(UpdateAccountException(message, throwable))
+                            }
+                        } ?: Completable.error(throwable)
                     }
                 } catch (e: Exception) {
                     Timber.w(e)

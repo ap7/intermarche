@@ -6,12 +6,13 @@ import com.intermarche.moninter.data.network.account.management.NetworkAccountSe
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.isMobilePhone
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isConsentManagementEnabled
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isConsentManagementEnabled
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import io.reactivex.Completable
 import io.reactivex.Maybe
@@ -69,7 +70,7 @@ class SignUpViewModel(private val accountService: AccountService,
     val liveLinkClick = MutableLiveData<String>()
 
 
-    override fun onPartnersLinkClicked(){
+    override fun onPartnersLinkClicked() {
         liveLinkClick.value = WordingServiceImp.getStringByName("optin_account_creation_form_partners_link")
     }
 
@@ -151,6 +152,9 @@ class SignUpViewModel(private val accountService: AccountService,
                 when {
                     t.errors.find { it.code == "erreur.email.unique" } != null -> {
                         Completable.error(EmailAlreadyExistException())
+                    }
+                    t.errors.find { it.code == InvalidEmailException.ERROR_CODE } != null -> {
+                        Completable.error(InvalidEmailException())
                     }
                     t.errors.find { it.code == "erreur.compte.inactif" } != null -> {
                         Completable.error(InactiveAccountException())

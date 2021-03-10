@@ -17,3 +17,9 @@ interface AccountService {
 data class MeansOfPaymentResponse(@SerializedName("redirectURL") val redirectURL: String)
 
 class UpdateAccountException(val apiErrorMessage: String, cause: Throwable) : Exception(cause)
+
+class InvalidEmailException : Exception() {
+    companion object {
+        const val ERROR_CODE = "erreur.email.valide"
+    }
+}

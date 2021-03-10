@@ -13,6 +13,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountCredentialsActivityBinding
+import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -216,16 +217,24 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
                     .subscribe(
                             { goTo(AccountCredentialsSuccessActivity.createIntent(this, viewModel.newEmail!!)) },
                             { throwable ->
-                                if (throwable is UpdateAccountException) {
-                                    displaySnackbar(message = throwable.apiErrorMessage,
-                                            duration = Snackbar.LENGTH_LONG,
-                                            snackbarType = SnackbarType.ERROR)
-                                } else {
-                                    displaySnackbar(messageResId = R.string.account_credentials_error_message,
-                                            actionResId = R.string.account_credentials_error_retry,
-                                            duration = Snackbar.LENGTH_LONG,
-                                            snackbarType = SnackbarType.ERROR,
-                                            action = { submitEmailChange() })
+                                when (throwable) {
+                                    is UpdateAccountException -> {
+                                        displaySnackbar(message = throwable.apiErrorMessage,
+                                                        duration = Snackbar.LENGTH_LONG,
+                                                        snackbarType = SnackbarType.ERROR)
+                                    }
+                                    is InvalidEmailException -> {
+                                        displaySnackbar(message = getString(R.string.signup_error_invalid_email),
+                                                        duration = Snackbar.LENGTH_LONG,
+                                                        snackbarType = SnackbarType.ERROR)
+                                    }
+                                    else -> {
+                                        displaySnackbar(messageResId = R.string.account_credentials_error_message,
+                                                        actionResId = R.string.account_credentials_error_retry,
+                                                        duration = Snackbar.LENGTH_LONG,
+                                                        snackbarType = SnackbarType.ERROR,
+                                                        action = { submitEmailChange() })
+                                    }
                                 }
                             }
                     )

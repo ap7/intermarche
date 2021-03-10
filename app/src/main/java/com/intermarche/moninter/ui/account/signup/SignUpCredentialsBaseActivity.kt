@@ -17,6 +17,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupEmailActivityBinding
+import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -105,9 +106,9 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         formValidator.setFormRootView(formContainer)
 
         val textWatcher = object : TextWatcher {
-            override fun afterTextChanged(s: Editable) { }
+            override fun afterTextChanged(s: Editable) {}
 
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) { }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 viewModel.isProgressButtonEnabledWithStyle.set(false)
@@ -256,10 +257,10 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                     .doOnSubscribe { progressButton.startAnimation() }
                     .doFinally { progressButton.revertAnimation() }
                     .subscribe({
-                        tagManager.apply { if (isFirstStartup) sendFirstValidSignUpCredentialsViewTag() else sendValidSignUpCredentialsViewTag() }
-                        onValidationCallback()
-                    },
-                            { error -> handleError(error) })
+                                   tagManager.apply { if (isFirstStartup) sendFirstValidSignUpCredentialsViewTag() else sendValidSignUpCredentialsViewTag() }
+                                   onValidationCallback()
+                               },
+                               { error -> handleError(error) })
         }
     }
 
@@ -286,6 +287,13 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                     setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }
                 if (isFirstStartup) tagManager.sendExistingSignUpCredentialsViewTag()
+            }
+            is InvalidEmailException -> {
+                alertDialog = showAlertDialog {
+                    setTitle(R.string.signup_error_invalid_email_title)
+                    setMessage(R.string.signup_error_invalid_email)
+                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                }
             }
             is InactiveAccountException -> {
                 alertDialog = showAlertDialog {

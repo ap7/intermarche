@@ -238,7 +238,7 @@
                                         android:layout_height="wrap_content"
                                         android:src="@drawable/ic_scan_search"
                                         app:layout_constraintBottom_toBottomOf="parent"
-                                        app:layout_constraintStart_toStartOf="parent"
+										app:layout_constraintEnd_toEndOf="parent"
                                         app:layout_constraintTop_toTopOf="parent" />
 
                                     <TextView android:id="@+id/place_holder_scan"
@@ -247,9 +247,10 @@
                                         android:gravity="center_vertical"
                                         android:text="@string/label_search_scan_only_product"
                                         app:layout_constraintBottom_toBottomOf="parent"
-                                        android:layout_marginStart="@dimen/value_16dp"
+                                        android:layout_marginStart="@dimen/value_4dp"
                                         app:layout_constraintEnd_toEndOf="parent"
-                                        app:layout_constraintStart_toEndOf="@+id/scan_only_icon"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintEnd_toStartOf="@+id/scan_only_icon"
                                         app:layout_constraintTop_toTopOf="parent" />
 
                                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -275,12 +276,12 @@
 								android:layout_width="wrap_content"
 								android:layout_height="wrap_content"
 								visible="@{model.scanOnly&amp;&amp;model.isScanHighlighAvailable}"
-								android:layout_marginLeft="@dimen/value_16dp"
+								android:layout_marginEnd="@dimen/value_16dp"
 								android:layout_marginBottom="@dimen/value_24dp"
 								app:layout_constraintBottom_toBottomOf="@id/scan_only_container"
-								app:layout_constraintLeft_toLeftOf="@id/scan_only_container"
+								app:layout_constraintEnd_toEndOf="@id/scan_only_container"
 								app:nameFeature="@string/highlight_scan_home_not_ecommerce"
-								app:orientationArrowFeature="bottom_left"
+								app:orientationArrowFeature="bottom_right"
 								tools:visibility="visible" />
 
 						</androidx.constraintlayout.widget.ConstraintLayout>

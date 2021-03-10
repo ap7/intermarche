@@ -129,6 +129,7 @@ au prix du carton."
                 android:inputType="number"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
+                android:maxLength="19"
                 android:text="@={model.recipientCardNumber}"
                 />
 
@@ -158,6 +159,7 @@ au prix du carton."
                 android:inputType="number"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
+                android:maxLength="3"
                 android:text="@={model.stickersQuantity}"
                 />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>

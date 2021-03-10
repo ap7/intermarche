@@ -180,6 +180,7 @@ au prix du carton."
                 android:onClick="@{model::onClickShop}"
                 app:eventName="@string/interaction_stickers_open_shop"
                 app:eventLabel="@{model.shortName}"
+                visible="@{model.isShopVisible}"
                 />
             <com.intermarche.moninter.ui.widget.GATagTextView
                 android:layout_width="match_parent"

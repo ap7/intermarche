@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.stickers.StickersOperation.Status.END_OF_
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import junit.framework.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -137,6 +138,20 @@ class StickersItemViewModelTest {
     }
 
     @Test
+    fun should_hide_modalities_when_not_set() {
+        // Given
+        val operation = Data.stickersOperation.copy(
+                shortName = "PYREX",
+                modalityUrl = null)
+
+        // When
+        viewModel = StickersItemViewModel(operation, parentViewModel)
+
+        // Then
+        assertFalse(viewModel.isModalityVisible)
+    }
+
+    @Test
     fun should_go_to_url_when_click_modalities() {
         // Given
         val operation = Data.stickersOperation.copy(
@@ -145,7 +160,6 @@ class StickersItemViewModelTest {
 
         viewModel = StickersItemViewModel(operation, parentViewModel)
         // When
-
         viewModel.onClickModalities(null)
 
         // Then
@@ -166,5 +180,20 @@ class StickersItemViewModelTest {
 
         // Then
         verify(parentViewModel).goToShop(eq("1234"))
+    }
+
+
+    @Test
+    fun should_hide_shop_when_not_set() {
+        // Given
+        val operation = Data.stickersOperation.copy(
+                shortName = "PYREX",
+                associatedStoreId = null)
+
+        // When
+        viewModel = StickersItemViewModel(operation, parentViewModel)
+
+        // Then
+        assertFalse(viewModel.isShopVisible)
     }
 }

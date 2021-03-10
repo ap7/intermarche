@@ -22,6 +22,7 @@ import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.local.SharedPreferencesUnavailableRepository
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.account.activation.EmailActivationService
@@ -699,8 +700,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession, scoreLevelsRepository: ScoreLevelsRepository, dynamicPositionsRepository: DynamicPositionsRepository): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository)
+    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor, androidResources: AndroidResources, userSession: UserSession, scoreLevelsRepository: ScoreLevelsRepository, dynamicPositionsRepository: DynamicPositionsRepository, unavailableRepository: SharedPreferencesUnavailableRepository): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart, resources = androidResources, productDetailsInteractor = productDetailsInteractor, userSession = userSession, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository, unavailableRepository = unavailableRepository)
     }
 
     @Provides
@@ -993,7 +994,7 @@ class AppModule(private val application: Application) {
     fun provideShareStickersViewModelFactory(
             stickersUseCase: StickersUseCase
     ) = ShareStickersViewModelFactoryBuilder(stickersUseCase)
-    
+
     @Provides
     @Singleton
     fun provideMarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase: OrderPlacedPageUseCase):MarketPlaceOrdersListFragmentViewModelFactory{

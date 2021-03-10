@@ -1725,7 +1725,7 @@
 
     <!-- Navigation Drawer -->
     <string name="drawer_reset_all_button_text">Reset all features</string>
-    <string name="drawer_reset_highlight_button_text">Reset highlights</string>
+    <string name="drawer_reset_highlight_button_text">Reset highlights and bottom views</string>
     <string name="drawer_batch_debugger">Batch debugger</string>
     <string name="drawer_analytics_button_text">Analytics</string>
 
@@ -2061,8 +2061,9 @@
     <string name="scan_title_empty_state_quick_view">Produit non reconnu</string>
     <string name="scan_message_empty_state_quick_view">Mince, nous ne reconnaissons pas ce produit.</string>
     <string name="bar_code_format_empty_state">N° %s</string>
-    <string name="scan_scroll_snack_message">Merci de votre interêt pour ce service !\nNous sommes en cours de développement de ces services et nous avons quelques questions à ce sujet ?</string>
-    <string name="scan_scroll_snack_cta">OK !</string>
+    <string name="scan_scroll_snack_title">Ça vous plairait ? Dites-le-nous !</string>
+    <string name="scan_scroll_snack_message">On aimerait votre avis sur des améliorations potentielles.</string>
+    <string name="scan_scroll_snack_cta">Donner mon avis</string>
 
 	<!-- Vignettes (stickers) -->
 	<string name="stickers_title">Mes vignettes</string>

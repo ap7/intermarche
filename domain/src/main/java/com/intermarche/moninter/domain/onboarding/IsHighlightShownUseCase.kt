@@ -28,7 +28,6 @@ class IsHighlightShownUseCase(
                         || FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()
             STICKERS_MANUAL,
             STICKERS_HIGHLIGHT_ONBOARDING -> true
-            USABILLA_EVENT_UNAVAILABLE_SCROLL -> FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()
         }
 
         val userConnectedCondition = !needUserConnected || userSession.isSignedIn()
@@ -50,7 +49,6 @@ enum class Highlights {
     HIGHLIGHT_FEATURE_BOTTOM_BAR,
     HIGHLIGHT_FEATURE_ACCOUNT,
     HIGHLIGHT_FEATURE_DETAIL,
-    USABILLA_EVENT_UNAVAILABLE_SCROLL,
     HIGHLIGHT_SCAN_HOME,
     HIGHLIGHT_SCAN_DETAIL,
     STICKERS_MANUAL,

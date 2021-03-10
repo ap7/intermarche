@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<variable
+			name="viewModel"
+			type="com.intermarche.moninter.ui.utils.BottomViewUnavailableModel" />
+	</data>
+
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:id="@+id/container_bottom_view"
+		animatedVisible="@{viewModel.viewVisible}"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="@color/white"
+		android:elevation="@dimen/value_8dp"
+		android:onClick="@{() -> viewModel.onViewClicked()}"
+		android:padding="@dimen/value_8dp"
+		tools:visibility="visible">
+
+		<ImageView
+			android:id="@+id/image"
+			android:layout_width="@dimen/value_104dp"
+			android:layout_height="@dimen/value_104dp"
+			android:layout_marginTop="@dimen/value_8dp"
+			android:src="@drawable/ic_scan_empty_state"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent"
+			tools:src="@drawable/ic_scan_empty_state" />
+
+		<TextView
+			android:id="@+id/title"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/value_8dp"
+			android:layout_marginTop="@dimen/value_8dp"
+			android:fontFamily="@font/opensans_bold"
+			android:text="@string/scan_scroll_snack_title"
+			android:textColor="@color/black"
+			android:textSize="@dimen/value_14sp"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toEndOf="@+id/image"
+			app:layout_constraintTop_toTopOf="parent"
+			tools:text="@string/scan_scroll_snack_title" />
+
+		<TextView
+			android:id="@+id/message"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/value_8dp"
+			android:layout_marginTop="@dimen/value_8dp"
+			android:fontFamily="@font/opensans"
+			android:text="@string/scan_scroll_snack_message"
+			android:textColor="@color/black"
+			android:textSize="@dimen/value_13sp"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toEndOf="@+id/image"
+			app:layout_constraintTop_toBottomOf="@id/title"
+			tools:text="@string/scan_scroll_snack_message" />
+
+		<Button
+			android:id="@+id/cta"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginHorizontal="@dimen/value_8dp"
+			android:layout_marginTop="@dimen/value_8dp"
+			android:onClick="@{() -> viewModel.onCTAClicked()}"
+			android:padding="@dimen/value_4dp"
+			android:text="@string/scan_scroll_snack_cta"
+			app:layout_constraintLeft_toRightOf="@id/image"
+			app:layout_constraintRight_toRightOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/message"
+			tools:text="@string/scan_scroll_snack_cta" />
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

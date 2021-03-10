@@ -20,19 +20,15 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
 import com.getkeepsafe.taptargetview.TapTargetView
-import com.getkeepsafe.taptargetview.TapTargetView.Listener
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
+import com.intermarche.moninter.databinding.BottomViewUnavailableBinding
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
 import com.intermarche.moninter.domain.onboarding.Highlights
-import com.intermarche.moninter.domain.onboarding.Highlights.USABILLA_EVENT_UNAVAILABLE_SCROLL
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.USABILLA_EVENT_SCROLL_UNAVAILABLE
-import com.intermarche.moninter.system.USABILLA_FORM_CLICK_UNAVAILABLE
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
@@ -47,18 +43,9 @@ import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.databinding.isPartiallyVisible
 import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.ui.widget.HighlightFeatureView
-import com.intermarche.moninter.utils.getTopCoordinateOfChild
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.*
-import kotlinx.android.synthetic.main.product_details_fragment.*
-import kotlinx.android.synthetic.main.product_details_unavailable.*
-
 import timber.log.Timber
 
 open class ProductDetailsFragment : BaseFragment() {
@@ -73,11 +60,9 @@ open class ProductDetailsFragment : BaseFragment() {
         binding.root.findViewById(R.id.highLightFeatureProduct)
     }
     private var isScrollToNutritionTableEnabled = false
-    private var hasSeenUnavailable = false
 
     //Since the highlight display is tied to the scroll in the activity, we use a boolean as an intermediate value, to avoid hundreds of call to the sharedPrefs (hide detection & co)
     private var highLightFeatureProductCanBeDisplayed = false
-    private var canInspectScrollForUsabilla = false
 
     //Used while showing highlights to block the tabbar display
     private var blockTabBarDisplay = false
@@ -87,7 +72,6 @@ open class ProductDetailsFragment : BaseFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
-        canInspectScrollForUsabilla = highlightUtils.canShowHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
         super.onCreate(savedInstanceState)
     }
 
@@ -162,9 +146,11 @@ open class ProductDetailsFragment : BaseFragment() {
     }
 
     lateinit var binding: ProductDetailsFragmentBinding
+    lateinit var bottomViewBinding: BottomViewUnavailableBinding
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         binding = DataBindingUtil.inflate<ProductDetailsFragmentBinding>(inflater, R.layout.product_details_fragment, container, false)
+        bottomViewBinding = DataBindingUtil.inflate(inflater, R.layout.bottom_view_unavailable, container, false)
         binding.model = viewModel
         if (this is ScanProductDetailsFragment) {
             viewModel.initViewModel()
@@ -292,15 +278,17 @@ open class ProductDetailsFragment : BaseFragment() {
             }
         })
 
-        viewModel.onProductUnavailableClicked.observe(viewLifecycleOwner, Observer { technicalName ->
+        viewModel.onProductUnavailableClicked.observe(viewLifecycleOwner, Observer { trackingInfos ->
             if (FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled() && viewModel.productUnavailable) {
-                (activity as? BaseActivity)?.let {
-                    openFormInFragment(USABILLA_FORM_CLICK_UNAVAILABLE, R.id.container_usabilla_fp, screenshotUsabilla)
-                    tagManager.tagEvent(it, appellant = getString(technicalName), eventLabel = viewModel.getProductCategory(), eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
-                    highlightUtils.hasSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
-                    canInspectScrollForUsabilla = false
+                viewModel.unavailableBottomViewModel.viewVisible.set(true)
+                (activity as? BaseActivity)?.let { safeActivity ->
+                    tagManager.tagEvent(safeActivity, appellant = getString(trackingInfos.first), eventLabel = trackingInfos.second, eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
                 }
             }
+        })
+
+        viewModel.unavailableBottomViewModel.ctaClicked.observe(viewLifecycleOwner, Observer {
+            openFormInFragment(viewModel.getUsabillaUnavailableKey(), R.id.container_usabilla_fp, screenshotUsabilla)
         })
 
         viewModel.onShowStatePopup.observe(viewLifecycleOwner, Observer {
@@ -511,22 +499,8 @@ open class ProductDetailsFragment : BaseFragment() {
     }
 
     private fun detectUnavailableProductHelp() {
-        if (canInspectScrollForUsabilla && viewModel.productUnavailable && FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()) {
-            if (unavailable_actions.isPartiallyVisible()) {
-                hasSeenUnavailable = true
-            }
-            if (hasSeenUnavailable && !unavailable_actions.isPartiallyVisible()) {
-                canInspectScrollForUsabilla = false
-                highlightUtils.hasSeenHighlight(USABILLA_EVENT_UNAVAILABLE_SCROLL)
-                (activity as? BaseActivity)?.let { activity ->
-                    activity.displaySnackbar(R.string.scan_scroll_snack_message, R.string.scan_scroll_snack_cta, Snackbar.LENGTH_INDEFINITE,
-                            SnackbarType.NORMAL, coordinator) {
-                        openFormInFragment(USABILLA_EVENT_SCROLL_UNAVAILABLE, R.id.container_usabilla_fp, screenshotUsabilla)
-                    }
-                }
-            }
+        if (viewModel.productUnavailable && viewModel.unavailableBottomViewModel.viewVisible.get() && FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()) {
+            viewModel.unavailableBottomViewModel.viewVisible.set(false)
         }
     }
-
-
 }

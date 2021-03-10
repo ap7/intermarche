@@ -37,7 +37,6 @@ class SharedPreferenceOnboardingRepository(context: Context): OnboardingReposito
             Highlights.HIGHLIGHT_SCAN_DETAIL -> "highlight_scan_details"
             Highlights.STICKERS_MANUAL -> "stickers_manual"
             Highlights.STICKERS_HIGHLIGHT_ONBOARDING -> "stickers_highlight_onboarding"
-            Highlights.USABILLA_EVENT_UNAVAILABLE_SCROLL -> "unavailable_product_scroll"
         }
     }
 }

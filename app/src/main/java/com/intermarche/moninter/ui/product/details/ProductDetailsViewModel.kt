@@ -26,6 +26,7 @@ import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.data.local.SharedPreferencesUnavailableRepository
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -41,11 +42,7 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefitList
-import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
-import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
-import com.intermarche.moninter.domain.product.details.ProductDetails
-import com.intermarche.moninter.domain.product.details.ProductNutrition
-import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.domain.product.details.*
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.getBenefitList
@@ -56,7 +53,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.system.*
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -84,6 +81,7 @@ import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsVi
 import com.intermarche.moninter.ui.shared.views.product.getLabel
 import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
 import com.intermarche.moninter.ui.shared.views.product.toDescription
+import com.intermarche.moninter.ui.utils.BottomViewUnavailableModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.Optional
@@ -107,7 +105,8 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val resources: AndroidResources,
                                      private val productDetailsInteractor: GetProductDetailsInteractor,
                                      private val scoreLevelsRepository: ScoreLevelsRepository,
-                                     private val dynamicPositionsRepository: DynamicPositionsRepository) {
+                                     private val dynamicPositionsRepository: DynamicPositionsRepository,
+                                     private val unavailableRepository: SharedPreferencesUnavailableRepository) {
     fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext, cartInitialQuantityLabel:String=""): ProductDetailsViewModel {
 
         if (!FeatureFlippingConfig.isMarketplaceEnabled()) {
@@ -115,7 +114,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
             product.isMarketPlace = false
         }
 
-        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository,cartInitialQuantityLabel=cartInitialQuantityLabel)
+        return ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product = product, resources = resources, productDetails = productDetails, tagManager = tagManager, userSession = userSession, tagContext = tagContext, scoreLevelsRepository = scoreLevelsRepository, dynamicPositionsRepository = dynamicPositionsRepository,cartInitialQuantityLabel=cartInitialQuantityLabel, unavailableRepository = unavailableRepository)
     }
 }
 
@@ -130,7 +129,8 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                    tagContext: TagContext,
                                    private val scoreLevelsRepository: ScoreLevelsRepository,
                                    private val dynamicPositionsRepository: DynamicPositionsRepository,
-                                   private val cartInitialQuantityLabel: String="") : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
+                                   private val cartInitialQuantityLabel: String="",
+                                   private val unavailableRepository: SharedPreferencesUnavailableRepository) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver, TransitionListener {
 
     private val searchTextVisibility : ObservableBoolean = ObservableBoolean(false)
     val productUnavailable = ((((productDetails?.product) ?: product).productInfoUnavailableType == PRODUCT_NOT_SOLD_IN_PDV) || (((productDetails?.product) ?: product).productInfoUnavailableType == PRODUCT_STOCK_ZERO))
@@ -146,12 +146,13 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val onOpenQuantityPicker : MutableLiveData<QuantityUpdateParams> = MutableLiveData()
     val onDetailSellerClick:MutableLiveData<String> = MutableLiveData()
     val onEcoTaxClick : MutableLiveData<Unit> = MutableLiveData()
-    val onProductUnavailableClicked : MutableLiveData<Int> = MutableLiveData()
+    val onProductUnavailableClicked : MutableLiveData<Pair<Int, String>> = MutableLiveData()
     val onAddToCart:MutableLiveData<AddToCartParams> = MutableLiveData()
     val onAddToShoppingListClick : MutableLiveData<AddToShoppingList> = MutableLiveData()
     val onLotProductCompositionClick : MutableLiveData<Product> = MutableLiveData()
     val onShowDetails : MutableLiveData<Product> = MutableLiveData()
 
+    val unavailableBottomViewModel = BottomViewUnavailableModel(productUnavailable, unavailableRepository)
 
     /* ****************************************
     * Exposed dynamic vals
@@ -395,15 +396,15 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     }
 
     fun unavailableClick() {
-        onProductUnavailableClicked.value = R.string.interaction_unavailable_product
+        onProductUnavailableClicked.value = Pair(R.string.interaction_unavailable_product, productDetails?.product?.idProduit ?: "")
     }
 
     fun unavailableFindClick() {
-        onProductUnavailableClicked.value = R.string.interaction_find_product
+        onProductUnavailableClicked.value = Pair(R.string.interaction_find_product, getProductCategory())
     }
 
     fun unavailableAskClick() {
-        onProductUnavailableClicked.value = R.string.interaction_ask_product
+        onProductUnavailableClicked.value = Pair(R.string.interaction_ask_product, getProductCategory())
     }
 
     fun onInnitTopClicked() {
@@ -569,6 +570,15 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     fun getProductCategory(): String {
         return productDetails?.idTypeStockage ?: ""
+    }
+
+    fun getUsabillaUnavailableKey(): String {
+        return when(((productDetails?.product)
+                ?: product).productInfoUnavailableType) { PRODUCT_NOT_SOLD_IN_PDV ->
+            USABILLA_FORM_CLICK_PRODUCT_UNAVAILABLE
+            PRODUCT_STOCK_ZERO -> USABILLA_FORM_CLICK_PRODUCT_NO_STOCK
+            null -> ""
+        }
     }
 
     private fun onFinishedFlashSaleCountDown() {

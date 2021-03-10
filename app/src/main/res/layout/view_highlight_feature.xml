@@ -32,6 +32,7 @@
 		android:layout_width="30dp"
 		android:layout_height="30dp"
 		android:src="@drawable/shape_arrow"
+		android:visibility="gone"
 		app:layout_constraintLeft_toLeftOf="@id/textHighlight"
 		app:layout_constraintRight_toRightOf="@id/textHighlight"
 		app:layout_constraintTop_toTopOf="parent" />

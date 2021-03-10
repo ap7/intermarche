@@ -13,6 +13,7 @@ import com.batch.android.Batch.Debug.startDebugActivity
 import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.local.SharedPreferencesUnavailableRepository
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -35,6 +36,9 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
     @Inject
     lateinit var onboardingRepository: OnboardingRepository
+
+    @Inject
+    lateinit var unavailableRepository: SharedPreferencesUnavailableRepository
 
     var appFeatures: List<Feature> = emptyList()
 
@@ -79,6 +83,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
         resetHighlightButton.apply {
             setOnMenuItemClickListener {
                 onboardingRepository.reset()
+                unavailableRepository.reset()
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")

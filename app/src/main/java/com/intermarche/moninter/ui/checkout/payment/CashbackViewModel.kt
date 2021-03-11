@@ -98,6 +98,8 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase):
      */
     val error = ObservableInt()
 
+    var isStartHintFilled = false
+
     fun isValid(): Boolean = !isShown || !isCashbackActive.get() || amountError.get() == 0
 
     val amountField = DelegatedField<String> { strValue ->
@@ -158,6 +160,7 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase):
         compositeDisposable.clear()
         usedAmount.set("")
         error.set(0)
+        isStartHintFilled = false
         if (isShown) {
             isLoading.set(true)
             compositeDisposable += reductionsUseCase.getAvailableBalance()
@@ -178,8 +181,9 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase):
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    if (usedAmount.get() == "" ||(usedAmount.get()?.toDouble() ?: 0.0) > it) {
+                    if (!isStartHintFilled  ||(usedAmount.get()?.toDouble() ?: 0.0) > it) {
                         usedAmount.set(Math.min(maxCashbackAmount.get(), it).round().toString())
+                        isStartHintFilled = true
                     }
                 }, { Timber.e(it) })
     }

@@ -192,12 +192,20 @@ class PaymentViewModel(
     }
 
     fun order() {
+        if (isLoading.value == true) {
+            return
+        }
+        isLoading.value = true
         try {
-            if (!validate()) return
+            if (!validate()) {
+                isLoading.value = false
+                return
+            }
         } catch (e: PaymentMethodUseCase.OnlineMaxOrderAmountReachedException) {
             actionShowExceptionDialog.value = resources.getString(
                     R.string.shopping_cart_validation_warning_max_dialog_msg,
                     PriceFormatter.format(price = e.maxOrderAmount))
+            isLoading.value = false
             return
         }
 
@@ -206,7 +214,6 @@ class PaymentViewModel(
     }
 
     private fun doOrderRequest() {
-        isLoading.value = true
         val observable = if (isOnlinePayment()) {
             paymentUseCase.placeOrderOnline() // -> val paymentType: String, val url: String)
         } else {

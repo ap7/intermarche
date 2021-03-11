@@ -49,7 +49,8 @@ internal fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode): Delive
 
     return DeliveryMethod(
             accessMode = accessMode,
-            deliveryType = deliveryType,
+            // deliveryType should be null only when serviceStatus is unavailable.
+            deliveryType = deliveryType ?: accessMode.value,
             serviceStatus = serviceStatus.toServiceStatus(),
             volumeFees = volumeFees ?: 0.0,
             locationFees = locationFees ?: 0.0,

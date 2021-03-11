@@ -55,7 +55,9 @@
 				android:onTextChanged="@{(text, start, before, count) -> model.onDiscountCodeChanged(count)}"
 				android:text="@={model.benefitCodeValue}"
                 android:textAppearance="@style/AppTheme.TextAppearance.Black"
-                tools:text="12345678"/>
+                tools:text="12345678"
+                android:imeOptions="actionDone"
+                />
 
 
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>

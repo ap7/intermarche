@@ -27,7 +27,7 @@ data class StoreDeliveryStatusDataJson(
 )
 
 data class DeliveryMethodJson(
-        @SerializedName("typeLivraison", alternate = ["deliveryType"]) val deliveryType: String,
+        @SerializedName("typeLivraison", alternate = ["deliveryType"]) val deliveryType: String?,
         @SerializedName("etatService", alternate = ["serviceStatus"]) val serviceStatus: String?,
         @SerializedName("fraisVolume", alternate = ["volumeCosts"]) val volumeFees: Double?,
         @SerializedName("fraisHabitation", alternate = ["housingCosts"]) val locationFees: Double?,

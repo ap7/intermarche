@@ -125,7 +125,8 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
     }
 
     private fun updateShippingAddress(data: Intent?) {
-        if (data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false) == true) {
+        if (data?.getBooleanExtra(EXTRA_REQUEST_UPDATE, false) == true
+            ||data == null) {
             recapAddressViewModel.initAddresses(true)
         } else {
             data?.getParcelableExtra<UserAddress>(EXTRA_CURRENT_CHOSEN_ADDRESS)?.let {

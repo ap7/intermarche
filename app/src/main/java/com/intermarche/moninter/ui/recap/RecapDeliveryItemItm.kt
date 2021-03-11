@@ -60,17 +60,29 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
     }
 
     fun getDeliveryPrice(context: Context): String? {
+        val partnerDeliveryCost = getPartnerDeliveryCost()
         return when {
-            timeSlot == null -> {
+            timeSlot == null || (timeSlot.fees == .0 && isOrderRecap && accessMode != SHIPPING) -> {
                 null
             }
-            timeSlot.fees == .0 -> {
-                if (isOrderRecap && accessMode != SHIPPING) null else context.getString(R.string.free_fee)
+            timeSlot.fees == .0 && getPartnerDeliveryCost() == null -> {
+                context.getString(R.string.free_fee)
+            }
+            partnerDeliveryCost != null -> {
+                PriceFormatter.format(price = partnerDeliveryCost)
             }
             else -> {
                 PriceFormatter.format(price = timeSlot.fees)
             }
         }
+    }
+
+    private fun getPartnerDeliveryCost() : Double? {
+        return timeSlot
+                ?.serviceProviders
+                ?.firstOrNull { it.id == pickedPartner?.idServiceProvider }
+                ?.deliveryCost
+                ?.totalCost
     }
 
     fun getDeliveryColor(): Int {

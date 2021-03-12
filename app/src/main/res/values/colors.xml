@@ -119,6 +119,11 @@
     <color name="smart_conso_usabilla">#63098b</color>
     <color name="additive_level_name_text_color">#4B4B4B</color>
     <color name="none_additives_text_color">#4b4b4b</color>
+    <!--scan-->
+	<color name="scan_green">#7EAC29</color>
+	<color name="scan_red">#EF1033</color>
+	<color name="scan_orange">#E68F18</color>
+
     <!--smart_conso-->
 
     <color name="stroke_score_color">#D8D8D8</color>

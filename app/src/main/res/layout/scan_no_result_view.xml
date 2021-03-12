@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.search.scanResult.ScanNoResultViewModel" />
+	</data>
+
+
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:paddingHorizontal="@dimen/value_8dp"
+		android:paddingVertical="@dimen/value_16dp">
+
+		<androidx.constraintlayout.widget.Group
+			android:id="@+id/group_unknown"
+			visible="@{!model.isTechnicalError}"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			app:constraint_referenced_ids="barcode, barcode_text, arrow_top_left, arrow_top_right, arrow_bot_left, arrow_bot_right"
+			tools:visibility="visible" />
+
+		<androidx.constraintlayout.widget.Group
+			android:id="@+id/group_error"
+			visible="@{model.isTechnicalError}"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			app:constraint_referenced_ids="imageview_error, retry"
+			tools:visibility="gone" />
+
+		<androidx.constraintlayout.widget.Guideline
+			android:id="@+id/guideline"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			app:layout_constraintGuide_percent="0.4"
+			tools:layout_constraintGuide_percent="0.4" />
+
+		<com.intermarche.moninter.ui.shared.views.BarcodeView
+			android:id="@+id/barcode"
+			android:layout_width="0dp"
+			android:layout_height="@dimen/value_64dp"
+			android:layout_marginHorizontal="@dimen/value_8dp"
+			android:layout_marginTop="@dimen/value_8dp"
+			android:contentDescription="@string/loyalty_barcode_content_desc"
+			android:importantForAccessibility="yes"
+			android:maxHeight="@dimen/value_64dp"
+			app:code="@{model.ean}"
+			app:layout_constraintEnd_toEndOf="@id/guideline"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/arrow_top_left" />
+
+		<ImageView
+			android:id="@+id/arrow_top_left"
+			android:layout_width="20dp"
+			android:layout_height="20dp"
+			android:rotationY="180"
+			android:src="@drawable/ic_rect_camera_red"
+			android:tint="@color/black"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
+
+		<ImageView
+			android:id="@+id/arrow_bot_left"
+			android:layout_width="20dp"
+			android:layout_height="20dp"
+			android:rotationX="180"
+			android:rotationY="180"
+			android:src="@drawable/ic_rect_camera_red"
+			android:tint="@color/black"
+			app:layout_constraintTop_toBottomOf="@id/barcode_text"
+			app:layout_constraintStart_toStartOf="parent" />
+
+		<ImageView
+			android:id="@+id/arrow_top_right"
+			android:layout_width="20dp"
+			android:layout_height="20dp"
+			android:src="@drawable/ic_rect_camera_red"
+			android:tint="@color/black"
+			app:layout_constraintEnd_toStartOf="@id/guideline"
+			app:layout_constraintTop_toTopOf="parent" />
+
+		<ImageView
+			android:id="@+id/arrow_bot_right"
+			android:layout_width="20dp"
+			android:layout_height="20dp"
+			android:rotationX="180"
+			android:src="@drawable/ic_rect_camera_red"
+			android:tint="@color/black"
+			app:layout_constraintTop_toBottomOf="@id/barcode_text"
+			app:layout_constraintEnd_toStartOf="@id/guideline" />
+
+		<TextView
+			android:id="@+id/barcode_text"
+			style="@style/AppTheme.TextAppearance.Title.H4.Regular.intermarche"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:gravity="center"
+			android:maxLines="1"
+			android:text="@{model.ean}"
+			app:layout_constraintEnd_toEndOf="@+id/barcode"
+			app:layout_constraintStart_toStartOf="@+id/barcode"
+			app:layout_constraintTop_toBottomOf="@+id/barcode"
+			tools:text="1234567890" />
+
+		<TextView
+			android:id="@+id/title_unknown"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/value_8dp"
+			android:fontFamily="@font/opensans_bold"
+			android:text="@{model.textTitle}"
+			android:textColor="@color/black"
+			android:textSize="@dimen/value_13sp"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toEndOf="@id/guideline"
+			app:layout_constraintTop_toTopOf="@+id/barcode"
+			tools:text="@string/scan_title_unknown" />
+
+		<TextView
+			android:id="@+id/message_unknown"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/value_8dp"
+			android:layout_marginTop="@dimen/value_4dp"
+			android:fontFamily="@font/opensans"
+			android:text="@{model.textMessage}"
+			android:textColor="@color/black"
+			android:textSize="@dimen/value_13sp"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toEndOf="@id/guideline"
+			app:layout_constraintTop_toBottomOf="@id/title_unknown"
+			tools:text="@string/scan_message_unknown" />
+
+		<ImageView
+			android:id="@+id/imageview_error"
+			android:layout_width="@dimen/value_104dp"
+			android:layout_height="@dimen/value_104dp"
+			android:layout_marginTop="@dimen/value_8dp"
+			android:src="@drawable/ic_scan_error"
+			android:visibility="gone"
+			app:layout_constraintEnd_toStartOf="@id/guideline"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent"
+			tools:visibility="gone" />
+
+		<Button
+			android:id="@+id/retry"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="@dimen/value_8dp"
+			android:layout_marginTop="@dimen/value_4dp"
+			android:backgroundTint="@color/red"
+			android:fontFamily="@font/opensans"
+			android:onClick="@{() -> model.clickRetry()}"
+			android:text="@string/retry"
+			android:textAllCaps="false"
+			android:textColor="@color/white"
+			android:textSize="@dimen/value_13sp"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toEndOf="@id/guideline"
+			app:layout_constraintTop_toBottomOf="@id/message_unknown" />
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

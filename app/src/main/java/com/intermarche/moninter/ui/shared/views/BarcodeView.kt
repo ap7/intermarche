@@ -18,8 +18,12 @@ class BarcodeView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     var code: String? = null
         set(value) {
             field = value
-            booleanArrayRepresentation = value?.loadBarcode()
-            invalidate()
+            value?.let {
+                if (it.isNotEmpty()) {
+                    booleanArrayRepresentation = it.loadBarcode()
+                    invalidate()
+                }
+            }
         }
 
     init {

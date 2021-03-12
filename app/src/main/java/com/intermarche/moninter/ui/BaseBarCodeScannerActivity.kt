@@ -4,6 +4,7 @@ import android.Manifest.permission
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.media.AudioManager
 import android.media.ToneGenerator
@@ -19,6 +20,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.widget.ImageViewCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.google.android.gms.vision.barcode.Barcode
@@ -154,28 +156,17 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
         if (isScanWithLightAndBellEnabled()) {
             requestABeep()
 
-            changeCornersColor(true)
+            updateCornersColor(CornerStatus.GREEN)
 
         }
     }
 
-    private fun changeCornersColor(barCodeDetected:Boolean) {
-        if(barCodeDetected){
-            cornerBottomLeft.setImageResource(drawable.ic_rect_camera_green)
-            cornerBottomRight.setImageResource(drawable.ic_rect_camera_green)
-            cornerTopLeft.setImageResource(drawable.ic_rect_camera_green)
-            cornerTopRight.setImageResource(drawable.ic_rect_camera_green)
-            detectFrameSet=true
-        }else{
-            if (detectFrameSet){
-                cornerBottomLeft.setImageResource(drawable.ic_rect_camera_red)
-                cornerBottomRight.setImageResource(drawable.ic_rect_camera_red)
-                cornerTopLeft.setImageResource(drawable.ic_rect_camera_red)
-                cornerTopRight.setImageResource(drawable.ic_rect_camera_red)
-                detectFrameSet=false
-            }
-        }
-
+    fun updateCornersColor(status: CornerStatus) {
+        val color = ColorStateList.valueOf(ContextCompat.getColor(this, status.color))
+        ImageViewCompat.setImageTintList(cornerBottomLeft, color)
+        ImageViewCompat.setImageTintList(cornerBottomRight, color)
+        ImageViewCompat.setImageTintList(cornerTopLeft, color)
+        ImageViewCompat.setImageTintList(cornerTopRight, color)
     }
 
     //Phone reaction to a barcode detection : beep + vibration OR vibration OR nothing
@@ -202,7 +193,7 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
     override fun onResume() {
         super.onResume()
-        changeCornersColor(false)
+        updateCornersColor(CornerStatus.RED)
     }
 
 
@@ -278,4 +269,8 @@ class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val get
         return getProductDetailsInteractor.getProductById(ean,fromScan = true)
                 .subscribeOn(ItmSchedulers.io())
     }
+}
+
+enum class CornerStatus(val color: Int) {
+    RED(R.color.scan_red), ORANGE(R.color.scan_orange), GREEN(R.color.scan_green)
 }

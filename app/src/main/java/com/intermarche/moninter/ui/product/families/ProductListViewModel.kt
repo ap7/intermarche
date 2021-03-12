@@ -29,7 +29,7 @@ class ProductListViewModel(val productSearchRepository: ProductSearchRepository,
 
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
-        tagContext.updateSearchResult(productList.lastPageIndex, productList.totalCount)
+        tagContext.updateSearchResult(productList.totalPageCount, productList.totalCount)
         return super.onProductListUpdated(productList)
     }
 }

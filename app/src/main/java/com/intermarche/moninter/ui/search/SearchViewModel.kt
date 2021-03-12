@@ -65,8 +65,8 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
-      return  if (productList.lastPageIndex <= productList.totalPageCount) {
-            tagContext.updateSearchResult(totalPageNumber = productList.lastPageIndex, totalResult = productList.totalCount)
+        tagContext.updateSearchResult(totalPageNumber = productList.totalPageCount, totalResult = productList.totalCount)
+        return  if (productList.lastPageIndex <= productList.totalPageCount) {
             lastProductList.addPage(productList, exceptionReporter)
         } else {
             ProductList.EMPTY_PRODUCT_LIST

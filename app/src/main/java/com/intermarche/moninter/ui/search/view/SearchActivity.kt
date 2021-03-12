@@ -370,16 +370,17 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                                      items = productList.products,
                                                                      recalculatedTotalItemCount = productList.recalculatedTotalItemCount)
                                            tagManager.sendFinishDisplayProductsBySearch()
-
+                                           tagManager.tagScreenView(this, screenName)
                                        }
-                                       state.error -> handleError(state.asError())
+                                       state.error -> {
+                                           tagContext.updateSearchResult(0, 0)
+                                           tagManager.tagScreenView(this, screenName)
+                                           handleError(state.asError())
+                                       }
                                        state.loading -> searchViewManager.onLoading()
                                    }
                                    tagManager.trackScreenCriteo(StoSearchPage)
-                                   tagManager.tagScreenView(this, screenName)
                                }, {
-                                   tagContext.updateSearchResult(null, null)
-                                   tagManager.tagScreenView(this, screenName)
                                    Timber.e(it)
                                    CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")
                                })

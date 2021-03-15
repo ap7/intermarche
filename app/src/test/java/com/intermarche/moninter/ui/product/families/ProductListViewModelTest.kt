@@ -104,7 +104,7 @@ class ProductListViewModelTest {
     @Test
     fun should_not_observe_error_on_searchProductObservable_but_on_error_relay_when_inconsistent_result() {
         // Given
-        given(repository.getProductByQuery(any(), any(), any())).willReturn(Single.just(ProductList(totalCount = 1, filters = emptyList(), totalPageCount = 1, lastPageIndex = 2, products = listOf(product))))
+        given(repository.getProductByQuery(any(), any(), any())).willReturn(Single.just(ProductList(totalCount = 1, filters = emptyList(), totalPageCount = 1, lastPageIndex = 2, products = listOf(product), containsAlcohol = false)))
         val observer = viewModel.productList.test()
         // When
         viewModel.setCategory(category)
@@ -192,9 +192,9 @@ class ProductListViewModelTest {
         val product1 = product
         val product2 = product.copy(idProduit = "anotherOne")
         val product3 = product.copy(idProduit = "yetAnotherOne")
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 }, any())).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 3 }, any())).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 }, any())).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList(), containsAlcohol = false)))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList(), containsAlcohol = false)))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 3 }, any())).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList(), containsAlcohol = false)))
 
         val observer = viewModel.productList.test()
         viewModel.setCategory(category)
@@ -220,9 +220,9 @@ class ProductListViewModelTest {
         val product2 = product.copy(idProduit = "anotherOne")
         val filteredProduct1 = product.copy(idProduit = "filteredOne")
 
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList(), containsAlcohol = false)))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList(), containsAlcohol = false)))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList(), containsAlcohol = false)))
 
         val observer = viewModel.productList.test()
         viewModel.setCategory(category)
@@ -248,9 +248,9 @@ class ProductListViewModelTest {
         val product2 = product.copy(idProduit = "anotherOne")
         val filteredProduct1 = product.copy(idProduit = "filteredOne")
 
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList(), containsAlcohol = false)))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList(), containsAlcohol = false)))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() }, any())).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList(), containsAlcohol = false)))
 
         val observer1 = viewModel.productList.test()
         viewModel.setCategory(category)
@@ -279,8 +279,8 @@ class ProductListViewModelTest {
         val product1 = product
         val product2 = product.copy(idProduit = "anotherOne")
 
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
-        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList(), containsAlcohol = false)))
+        given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any())).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList(), containsAlcohol = false)))
         val observer1 = viewModel.productList.test()
 
         // When
@@ -309,10 +309,10 @@ class ProductListViewModelTest {
         val product2 = product.copy(idProduit = "anotherOne")
 
         given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() }, any()))
-                .willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
+                .willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList(), containsAlcohol = false)))
         given(repository.getProductByQuery(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() }, any()))
                 .willReturn(Single.error<ProductList>(NetworkUnavailableException("For testing")))
-                .willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+                .willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList(), containsAlcohol = false)))
         given(repository.getProductByQuery(any(), argThat { it.pageIndex > 2 }, any()))
                 .willThrow(IllegalStateException("Should never ask for page > 2 in this test"))
         val observer = viewModel.productList.test(false)
@@ -351,7 +351,8 @@ class ProductListViewModelTest {
                                               lastPageIndex = 1,
                                               totalPageCount = 1,
                                               products = listOf(),
-                                              filters = filterData.domain.all))
+                                              filters = filterData.domain.all,
+                                              containsAlcohol = false))
             }
         }
         val observer = viewModel.productList.test()
@@ -401,6 +402,6 @@ private val store = Store(id = "50302",
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product
 
-private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList())
+private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList(), containsAlcohol = false)
 
 private fun timeSlot(start: String, end: String) = Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))

@@ -56,6 +56,7 @@ internal fun ProductsSearchResponseJson.toProductList(scoreLevelList: List<Score
                                                                       metadata.totalPages,
                                                                       products.toProducts(scoreLevels = scoreLevelList),
                                                                       filters.map { it.toFilter() },
-                                                                      metadata.resultsPerPage)
+                                                                      metadata.resultsPerPage,
+                                                                      isPresentAlcoholProduct)
 
 internal fun ProductSearchFilterJson.toFilter() = Query.Filter(id, type.toFilterType(), name, productCount)

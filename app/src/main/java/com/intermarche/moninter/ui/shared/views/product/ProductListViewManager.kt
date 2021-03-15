@@ -1,8 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product
 
-import android.graphics.Rect
 import android.os.Bundle
-import android.os.Handler
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
@@ -25,7 +23,14 @@ import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.removeOnClickListener
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.toCalendar
+import com.intermarche.moninter.utils.unsafeLazy
 
 class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val emptyView: View,
@@ -83,7 +88,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
                 items: List<CellProductModel>,
-                recalculatedTotalItemCount: Int = totalItemCount) {
+                recalculatedTotalItemCount: Int = totalItemCount,
+                containsAlcoholBanner: Boolean) {
         progressBar.hide()
         val filteredItems = items.toMutableList()
                 .filterNot {
@@ -94,7 +100,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                     } ?: false
                 }
         val attachCriteo = selectedFilters.isEmpty()
-        productsAdapter.updateData(filteredItems, attachCriteo)
+        productsAdapter.updateData(filteredItems, attachCriteo, containsAlcoholBanner)
         if (shouldResetRecyclerPosition.get()) {
             recyclerView.scrollToPosition(0)
             shouldResetRecyclerPosition.set(false)

@@ -368,7 +368,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                                      filterCount = productList.filters.size,
                                                                      selectedFilters = selectedFilters,
                                                                      items = productList.products,
-                                                                     recalculatedTotalItemCount = productList.recalculatedTotalItemCount)
+                                                                     recalculatedTotalItemCount = productList.recalculatedTotalItemCount,
+//                                                                     When we add it to search, uncomment this line
+//                                                                     containsAlcoholBanner = productList.containsAlcohol ?: false)
+                                                                     containsAlcoholBanner = false)
                                            tagManager.sendFinishDisplayProductsBySearch()
                                            tagManager.tagScreenView(this, screenName)
                                        }

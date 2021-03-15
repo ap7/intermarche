@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -26,6 +27,7 @@ class NetworkProductSearchRepositoryTest {
         scoreLevelsRepository= mock()
         repository = NetworkProductSearchRepository(api, mock(), mock(), scoreLevelsRepository)
         data = Data()
+        FeatureFlippingLocal.init(mock())
     }
 
     @Test

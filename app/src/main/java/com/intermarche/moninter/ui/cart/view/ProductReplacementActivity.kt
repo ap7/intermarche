@@ -31,7 +31,11 @@ import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewM
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.openRedirectCriteo
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.synthetic.main.product_replacement_activity.*
@@ -117,7 +121,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                        productListViewManager.setData(totalItemCount = productList.totalProductCount,
                                                                       filterCount = productList.filters.size,
                                                                       selectedFilters = selectedFilters,
-                                                                      items = productList.products)
+                                                                      items = productList.products,
+//                                                                        Add alcohol banner to replacement screen
+//                                                                      containsAlcoholBanner = productList.containsAlcohol ?: false)
+                                                                      containsAlcoholBanner = false)
                                    }
                                    state.error -> state.asError().throwable.let { error -> productListViewManager.onError(error.toCommonErrorString(resources)) }
                                }

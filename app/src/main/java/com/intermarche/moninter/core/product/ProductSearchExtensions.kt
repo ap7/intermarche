@@ -45,7 +45,8 @@ data class ProductListResult(val products: List<CellProductModel>,
                              val filters: List<UiFilterGroup>,
                              val totalProductCount: Int,
                              val lastPageIndex: Int,
-                             val recalculatedTotalItemCount: Int = totalProductCount)
+                             val recalculatedTotalItemCount: Int = totalProductCount,
+                             val containsAlcohol: Boolean)
 
 fun ProductList.addPage(newPage: ProductList,
                         exceptionReporter: ExceptionReporter?): ProductList {

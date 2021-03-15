@@ -102,7 +102,8 @@ class SearchViewModelTest {
                                               lastPageIndex = 1,
                                               totalPageCount = 1,
                                               products = listOf(),
-                                              filters = listOf()))
+                                              filters = listOf(),
+                                              containsAlcohol = false))
             }
         }
         val observer = searchViewModel.productListSubject.test()
@@ -133,7 +134,8 @@ class SearchViewModelTest {
                                                   totalPageCount = 1,
                                                   products = defaultList1,
                                                   filters = listOf(),
-                                                  itemsByPage = 20))
+                                                  itemsByPage = 20,
+                                                  containsAlcohol = false))
                 }
         )
         given(productSearchRepository.getProductByQuery(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING }, any())).willReturn(
@@ -143,7 +145,8 @@ class SearchViewModelTest {
                                                   totalPageCount = 1,
                                                   products = priceAscList2,
                                                   filters = listOf(),
-                                                  itemsByPage = 20))
+                                                  itemsByPage = 20,
+                                                  containsAlcohol = false))
                 }
         )
         given(productSearchRepository.getProductByQuery(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING }, any())).willReturn(
@@ -153,7 +156,8 @@ class SearchViewModelTest {
                                                   totalPageCount = 1,
                                                   products = capDescList3,
                                                   filters = listOf(),
-                                                  itemsByPage = 20))
+                                                  itemsByPage = 20,
+                                                  containsAlcohol = false))
                 }
         )
         val observer = searchViewModel.productListSubject.test()
@@ -190,7 +194,8 @@ class SearchViewModelTest {
                                               lastPageIndex = 1,
                                               totalPageCount = 1,
                                               products = listOf(),
-                                              filters = filters))
+                                              filters = filters,
+                                              containsAlcohol = false))
             }
         }
         val observer = searchViewModel.productListSubject.test()
@@ -231,7 +236,8 @@ class SearchViewModelTest {
                                               totalPageCount = 1,
                                               products = listOf(product),
                                               filters = listOf(),
-                                              itemsByPage = 20))
+                                              itemsByPage = 20,
+                                              containsAlcohol = false))
             }
         }
 
@@ -332,11 +338,11 @@ class SearchViewModelTest {
         val product2 = product.copy(idProduit = "secondProduct")
         val product3 = product.copy(idProduit = "thirdProduct")
         given(productSearchRepository.getProductByQuery(any(), argThat { it.pageIndex == 1 }, any()))
-                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 1, filters = emptyList(), totalPageCount = 3, products = listOf(product1), itemsByPage = 20)))
+                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 1, filters = emptyList(), totalPageCount = 3, products = listOf(product1), itemsByPage = 20, containsAlcohol = false)))
         given(productSearchRepository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any()))
-                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 2, filters = emptyList(), totalPageCount = 3, products = listOf(product2), itemsByPage = 20)))
+                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 2, filters = emptyList(), totalPageCount = 3, products = listOf(product2), itemsByPage = 20, containsAlcohol = false)))
         given(productSearchRepository.getProductByQuery(any(), argThat { it.pageIndex == 3 }, any()))
-                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 3, filters = emptyList(), totalPageCount = 3, products = listOf(product3), itemsByPage = 20)))
+                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 3, filters = emptyList(), totalPageCount = 3, products = listOf(product3), itemsByPage = 20, containsAlcohol = false)))
 
         val observer = searchViewModel.productListSubject.test()
         // When
@@ -366,7 +372,8 @@ class SearchViewModelTest {
                         totalPageCount = 2,
                         products = listOf(product),
                         filters = emptyList(),
-                        itemsByPage = 20
+                        itemsByPage = 20,
+                        containsAlcohol = false
                 ))
         )
         given(productSearchRepository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(
@@ -376,7 +383,8 @@ class SearchViewModelTest {
                         totalPageCount = 2,
                         products = listOf(product),
                         filters = emptyList(),
-                        itemsByPage = 20
+                        itemsByPage = 20,
+                        containsAlcohol = false
                 ))
         )
         val observer = searchViewModel.productListSubject.test()
@@ -420,7 +428,8 @@ class SearchViewModelTest {
                                               lastPageIndex = 1,
                                               totalPageCount = 1,
                                               products = listOf(),
-                                              filters = filterData.domain.all))
+                                              filters = filterData.domain.all,
+                                              containsAlcohol = false))
             }
         }
         val observer = searchViewModel.productListSubject.test()
@@ -450,7 +459,8 @@ class SearchViewModelTest {
                                               lastPageIndex = 1,
                                               totalPageCount = 1,
                                               products = listOf(),
-                                              filters = listOf(filterData.domain.filter11)))
+                                              filters = listOf(filterData.domain.filter11),
+                                              containsAlcohol = false))
             }
         }
         //When

@@ -188,9 +188,9 @@ class ShopProductListViewModelTest {
         val product1 = product
         val product2 = product.copy(idProduit = "anotherOne")
         val product3 = product.copy(idProduit = "yetAnotherOne")
-        given(shopRepository.getProductByQuery(any<String>(), argThat { it.pageIndex == 1 }, any())).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
-        given(shopRepository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
-        given(shopRepository.getProductByQuery(any(),argThat { it.pageIndex == 3 }, any())).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
+        given(shopRepository.getProductByQuery(any<String>(), argThat { it.pageIndex == 1 }, any())).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList(), containsAlcohol = false)))
+        given(shopRepository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList(), containsAlcohol = false)))
+        given(shopRepository.getProductByQuery(any(),argThat { it.pageIndex == 3 }, any())).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList(), containsAlcohol = false)))
         val observer = viewModel.productList.test()
         viewModel.setCategory(shop, "12")
         // When
@@ -225,7 +225,8 @@ class ShopProductListViewModelTest {
                                               lastPageIndex = 1,
                                               totalPageCount = 1,
                                               products = listOf(),
-                                              filters = filterData.domain.all))
+                                              filters = filterData.domain.all,
+                                              containsAlcohol = false))
             }
         }
         val observer = viewModel.productList.test()
@@ -264,7 +265,7 @@ private val category = ProductCategory(id = 12,
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product
 
-private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList())
+private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList(), containsAlcohol = false)
 
 val store = Store(
         id = "storeId",

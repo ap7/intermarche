@@ -13,7 +13,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -135,17 +134,19 @@ class SearchViewManager(rootView: View,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
                 items: List<CellProductModel>,
-                recalculatedTotalItemCount: Int) {
+                recalculatedTotalItemCount: Int,
+                containsAlcoholBanner : Boolean) {
         productListViewManager.setData(totalItemCount = totalItemCount,
                                        filterCount = filterCount,
                                        selectedFilters = selectedFilters,
                                        items = items,
-                                       recalculatedTotalItemCount = recalculatedTotalItemCount)
+                                       recalculatedTotalItemCount = recalculatedTotalItemCount,
+                                       containsAlcoholBanner = containsAlcoholBanner)
     }
 
     fun showEmptyStateScan(barCodeText: String) {
         updateResultMode(barCodeText)
-        setData(0, 0, emptyList(), emptyList(), 0)
+        setData(0, 0, emptyList(), emptyList(), 0, false)
     }
 
     fun onLoading() = productListViewManager.onLoading()

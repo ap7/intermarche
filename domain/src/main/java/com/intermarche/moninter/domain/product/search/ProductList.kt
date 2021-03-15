@@ -7,7 +7,8 @@ data class ProductList(val totalCount: Int,
                        val totalPageCount: Int,
                        val products: List<Product>,
                        val filters: List<Query.Filter>,
-                       val itemsByPage: Int = 0) : Iterable<Product> by products {
+                       val itemsByPage: Int = 0,
+                       val containsAlcohol: Boolean) : Iterable<Product> by products {
     val size = products.size
 
     companion object {
@@ -17,7 +18,8 @@ data class ProductList(val totalCount: Int,
                 totalPageCount = 0,
                 products = emptyList(),
                 filters = emptyList(),
-                itemsByPage = 0
+                itemsByPage = 0,
+                containsAlcohol = false
         )
     }
 }

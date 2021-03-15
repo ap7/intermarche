@@ -43,7 +43,8 @@ fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int = 0, currentPa
                     totalPageCount = metadata?.totalPages ?: 1,
                     products = products?.toProducts(withFilter, scoreLevels = scoreLevels)
                             ?: emptyList(),
-                    filters = filters?.map { it.toFilter() } ?: emptyList())
+                    filters = filters?.map { it.toFilter() } ?: emptyList(),
+                    containsAlcohol = false)
 
 
 

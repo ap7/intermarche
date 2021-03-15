@@ -17,8 +17,13 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.*
+import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.asError
+import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -27,8 +32,8 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
-import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.openRedirectCriteo
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -154,7 +159,9 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
         productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
                                        filterCount = productListResult.filters.size,
                                        selectedFilters = productListResult.filters.toSelectedFilters(),
-                                       items = productListResult.products)
+                                       items = productListResult.products,
+                                       containsAlcoholBanner = productListResult.containsAlcohol
+                                               ?: false)
     }
 
 

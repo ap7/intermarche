@@ -21,6 +21,7 @@ import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoButterfly
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
+import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -368,6 +369,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 }
 
 sealed class ItemListModels
+object AlcoholBannerModel : ItemListModels()
+object LuckyCartBannerModel : ItemListModels()
+
 data class ButterFlyModel(val stoButterfly: StoButterfly, val buttonsButterfly: List<StoButtonContentModel>) : ItemListModels()
 
 data class CellProductModel(val product: Product,

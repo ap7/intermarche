@@ -194,7 +194,8 @@ class Data {
                                       1,
                                       1,
                                       listOf(product),
-                                      listOf(Filter(id = 10, type = BRAND, name = "Marque Repère", productCount = 1)))
+                                      listOf(Filter(id = 10, type = BRAND, name = "Marque Repère", productCount = 1)),
+                                      containsAlcohol = false)
 
         val gallery = Gallery(id = "HOME", title = "title", text = "text", imageUrl = "imageURL",
                               shops = listOf(benefits, newProducts))

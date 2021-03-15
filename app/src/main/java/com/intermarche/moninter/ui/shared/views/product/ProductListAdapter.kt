@@ -10,7 +10,6 @@ import android.widget.FrameLayout
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.constraintlayout.widget.Guideline
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
@@ -29,6 +28,10 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
+import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.ALCOHOL_BANNER
+import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.BUTTERFLY
+import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.LUCKY_CART
+import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter.ViewType.PRODUCT
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.convertDpToPixel
 import com.intermarche.moninter.utils.go
@@ -40,7 +43,6 @@ import com.intermarche.moninter.utils.toJavaArrayList
 import kotlinx.android.synthetic.main.binded_flash_sale.view.*
 import kotlinx.android.synthetic.main.butterfly_layout.view.*
 import org.threeten.bp.ZonedDateTime
-import timber.log.Timber
 import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -56,7 +58,7 @@ class ProductListAdapter(private val context: Context,
                          private val tagManager: TagManager) : RecyclerView.Adapter<ViewHolder>() {
 
     private enum class ViewType {
-        PRODUCT, LUCKY_CART, BUTTERFLY
+        PRODUCT, LUCKY_CART, BUTTERFLY, ALCOHOL_BANNER
     }
 
     private var models: ArrayList<ItemListModels> = ArrayList()
@@ -75,9 +77,35 @@ class ProductListAdapter(private val context: Context,
 
     fun setLuckyCartBanner(banner: Banner, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position
-        bannerRepeatAfterPosition = repeatAfter + 1
+        bannerRepeatAfterPosition = repeatAfter
         luckyCartBanner = banner
-        notifyDataSetChanged()
+
+        if (models.none { it is LuckyCartBannerModel }) {
+            val luckyCartPositions = getLuckyCartPositions(models.size, bannerPosition, bannerRepeatAfterPosition)
+            addBannersToModules(luckyCartPositions, models) { LuckyCartBannerModel }
+            notifyDataSetChanged()
+        }
+    }
+
+    inline fun <T> addBannersToModules(positions: List<Int>, originalItems: ArrayList<T>, itemCreator: () -> T) : ArrayList<T>{
+        positions.forEachIndexed { indexInPositions, valueOfPostion ->
+            //When we add a banner it shifts the indexes of the products
+            //We need to take it in count when we add multiple banners
+            originalItems.add(valueOfPostion + indexInPositions, itemCreator.invoke())
+        }
+        return originalItems
+    }
+
+    fun getLuckyCartPositions(size: Int, startPosition: Int, repeatCycle: Int): List<Int> {
+        return mutableListOf<Int>().apply {
+            var index = 0
+            while (index < size) {
+                if (index % repeatCycle == startPosition) {
+                    add(index)
+                }
+                index++
+            }
+        }
     }
 
     fun setButterFly(butterFlyModel: ButterFlyModel?) {
@@ -121,7 +149,7 @@ class ProductListAdapter(private val context: Context,
                                                                           flashSaleContainer.flash_sale_number.wording = ""
                                                                       },
                                                                       onFinished = {
-                                                                          models.removeAt(getItemPosition(position))
+                                                                          models.removeAt(position)
                                                                           notifyDataSetChanged()
                                                                           itemCallBacks?.onFlashSaleFinished(model.product.getIdProduct())
 
@@ -156,12 +184,15 @@ class ProductListAdapter(private val context: Context,
                         } ?: kotlin.run {
                             flashSaleContainer.go()
                         }
-                        setOnProductClickListener(addOnProductClickListener(itemClickListener = itemCallBacks, productCellLayout = holder.view, position = getItemPosition(position), stoFormat = null, tagManager = tagManager))
+                        setOnProductClickListener(addOnProductClickListener(itemClickListener = itemCallBacks, productCellLayout = holder.view, position = position, stoFormat = null, tagManager = tagManager))
                     }
                 }
             }
             is ButterFlyViewHolder -> {
                 holder.bind(butterFlyModel)
+            }
+            is AlcoholBannerViewHolder -> {
+                //Noting to bind
             }
 
         }
@@ -172,18 +203,10 @@ class ProductListAdapter(private val context: Context,
     fun getItems() = models.toList()
 
     override fun getItemCount(): Int {
-        // if the list contains ads then item count should be products count + number of ads in list
-        // ads are only available after the first selected ad position
-        if (luckyCartBanner != null && models.size >= bannerPosition) {
-            //ads could be repeated periodically, for example 2 .. 32 .. 62
-            //in that case 2 is the desired position, and 30 is the period
-            return models.size + 1 + (models.size - bannerPosition) / bannerRepeatAfterPosition
-        }
         return models.size
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-
 
         return when (viewType) {
             ViewType.LUCKY_CART.ordinal -> {
@@ -196,6 +219,9 @@ class ProductListAdapter(private val context: Context,
             ViewType.PRODUCT.ordinal -> {
                 ProductCellViewHolder(context.inflate(R.layout.product_list_item, parent, false) as ProductCellLayout)
             }
+            ViewType.ALCOHOL_BANNER.ordinal -> {
+                AlcoholBannerViewHolder(context.inflate(R.layout.alcohol_banner_layout, parent, false))
+            }
             else -> ErrorViewHolder(context.inflate(R.layout.empty_item_layout, parent, false))
         }
 
@@ -203,35 +229,42 @@ class ProductListAdapter(private val context: Context,
     }
 
     override fun getItemViewType(position: Int): Int {
-        // the ad position can be determined by it's period and the selected position: position % period = ad position
-        // for example 62 % 30 = 2 <- that's the position
-        return if (luckyCartBanner != null && position % bannerRepeatAfterPosition == bannerPosition) {
-            ViewType.LUCKY_CART.ordinal
-        } else {
-            return if (getItem(position) is CellProductModel) ViewType.PRODUCT.ordinal else ViewType.BUTTERFLY.ordinal
+        return when(getItem(position)){
+            is CellProductModel -> PRODUCT.ordinal
+            is ButterFlyModel -> BUTTERFLY.ordinal
+            is LuckyCartBannerModel -> LUCKY_CART.ordinal
+            is AlcoholBannerModel -> ALCOHOL_BANNER.ordinal
         }
     }
 
     private fun getItem(position: Int): ItemListModels {
-        return models[getItemPosition(position)]
+        return models[position]
 
     }
 
-    private fun getItemPosition(position: Int): Int {
-        return if (position > bannerPosition && luckyCartBanner != null) {
-            position - 1 - (position - bannerPosition) / bannerRepeatAfterPosition
-        } else {
-            position
-        }
-
-    }
-
-    fun updateData(models: List<CellProductModel>, attachButterFly: Boolean = true) {
+    fun updateData(models: List<CellProductModel>, attachButterFly: Boolean = true, containsAlcohol: Boolean = false) {
         this.models = models.toJavaArrayList()
         if (attachButterFly) {
             attachButterFly()
         }
+
+
+        luckyCartBanner?.let {
+            setLuckyCartBanner(it, bannerPosition, bannerRepeatAfterPosition)
+        }
+
+
+        if (containsAlcohol) {
+            addBannersToModules(getAlcoholBannerPositions(this.models.size), this.models) { AlcoholBannerModel }
+        }
+
         notifyDataSetChanged()
+    }
+
+    fun getAlcoholBannerPositions(size: Int): List<Int> {
+        return if (size > 0) {
+            return listOf(if (size > 6) 6 else size)
+        } else listOf()
     }
 
     fun clear() {
@@ -270,6 +303,9 @@ class ProductListAdapter(private val context: Context,
     class ProductCellViewHolder(val view: ProductCellLayout) : ViewHolder(view) {
         var countDownTimer: CountDownTimer? = null
     }
+
+
+    class AlcoholBannerViewHolder(val view: View) : ViewHolder(view)
 
     inner class ButterFlyViewHolder(val view: View, val isUserConnected: Boolean, private val itemClickListener: ItemCallBacks?) : ViewHolder(view) {
         private val productCellLayout: ProductCellLayout = view.product_list_item as ProductCellLayout

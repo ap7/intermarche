@@ -28,7 +28,7 @@ import javax.inject.Inject
 class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_address) {
 
     override var id: Int? = null
-    override var screenNamesList: List<String>? = null
+    override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
 
     //No need for this model
     @Inject

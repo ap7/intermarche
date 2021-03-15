@@ -87,26 +87,7 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
                         cache.put(FAVOURITE_SHOPPING_LISTS_CACHE_KEY, it.toTypedArray())
                     }
                     return@flatMapCompletable Completable.complete()
-                }.onErrorResumeNext {
-                    handleError(it)
                 }
-    }
-
-    private fun handleError(throwable: Throwable): Completable {
-        if (throwable is CommonConflictFoundException) {
-            throwable.errorBody?.let { errorBody ->
-                try {
-                    gson.fromJson(errorBody, ErrorJson::class.java).message.let { apiMessage ->
-                        apiMessage?.let {
-                            return Completable.error(CommonConflictFoundException(message = it, throwable = throwable, errorBody = errorBody))
-                        }
-                    }
-                } catch (e: Exception) {
-                    Timber.e(e)
-                }
-            }
-        }
-        return Completable.error(throwable)
     }
 
     override fun updateNameFavouriteShoppingList(name: String, listId: Int): Completable {
@@ -115,7 +96,6 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
         return favouriteListsApi.updateShoppingListName(rcId = rcId,
                                                         listId = listId.toString(),
                                                         request = NameShoppingListRequest(name).toJson())
-                .onErrorResumeNext { handleError(throwable = it) }
                 .doOnComplete {
                     val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
                     favouriteLists?.let { cacheList ->
@@ -137,7 +117,6 @@ class NetworkFavouriteListsRepository(private val favouriteListsApi: FavouriteLi
 
         return favouriteListsApi.deleteShoppingList(rcId = rcId,
                                                     listId = listId.toString())
-                .onErrorResumeNext { handleError(throwable = it) }
                 .doOnComplete {
                     val favouriteLists = cache.get(FAVOURITE_SHOPPING_LISTS_CACHE_KEY)?.toMutableList()
                     favouriteLists?.let { cacheList ->

@@ -13,7 +13,7 @@ class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2, override
     val deliveryIcon = orderPlaced.shippingDetails?.shippingTypeEnum?.toImageResource()?:0
     val itemsCount = arrayOf(orderPlaced.itemCount)
     val isShippingFree = orderPlaced.shippingDetails?.price==0.0
-    val shippingPrice = PriceFormatter.format(price = orderPlaced.shippingDetails?.price?.toDouble()
+    val shippingPrice = PriceFormatter.format(price = orderPlaced.shippingDetails?.price
             ?: 0.0)
     val transactionId = orderPlaced.id
     val amount = PriceFormatter.format(price = orderPlaced.amount)

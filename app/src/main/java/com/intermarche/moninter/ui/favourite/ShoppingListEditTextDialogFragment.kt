@@ -12,25 +12,28 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.CREATE_LIST
-import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.RENAME_LIST
-import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogViewModel.ShoppingListCreationCallback
+import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.PopupContext.CREATE_LIST
+import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.PopupContext.RENAME_LIST
+import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogViewModel.ShoppingListCreationCallback
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class GeneralEditTextDialogFragment : DialogFragment(), ShoppingListCreationCallback {
+class ShoppingListEditTextDialogFragment : DialogFragment(), ShoppingListCreationCallback {
 
-    @Inject lateinit var favouriteListCreationDialogViewModelFactory: FavouriteListCreationDialogViewModelFactory
-    @Inject lateinit var favouriteListRenamingDialogViewModelFactory: FavouriteListRenamingDialogViewModelFactory
+    @Inject
+    lateinit var favouriteListCreationDialogViewModelFactory: FavouriteListCreationDialogViewModelFactory
+
+    @Inject
+    lateinit var favouriteListRenamingDialogViewModelFactory: FavouriteListRenamingDialogViewModelFactory
     lateinit var bindings: com.intermarche.moninter.databinding.GeneralLayoutDialogFragmentBinding
     lateinit var popupContext: PopupContext
-    lateinit var viewModel: GeneralEditTextDialogViewModel
+    lateinit var viewModel: ShoppingListEditTextDialogViewModel
     var product: Product? = null
     var listId: Int = 0
 
     companion object {
-        fun newInstance(fragmentManager: FragmentManager, popupContext: PopupContext, product: Product? = null, listId: Int = 0) = GeneralEditTextDialogFragment().apply {
+        fun newInstance(fragmentManager: FragmentManager, popupContext: PopupContext, product: Product? = null, listId: Int = 0) = ShoppingListEditTextDialogFragment().apply {
             this.popupContext = popupContext
             this.product = product
             this.listId = listId
@@ -87,8 +90,8 @@ class GeneralEditTextDialogFragment : DialogFragment(), ShoppingListCreationCall
 
     override fun launchChooseBetweenShoppingListsDialog() {
         product?.let { prod ->
-            fragmentManager?.let { manager ->
-                ChooseBetweenShoppingListsDialogFragment.newInstance(product = prod, fragmentManager = manager)
+            if (isAdded) {
+                ChooseBetweenShoppingListsDialogFragment.newInstance(product = prod, fragmentManager = parentFragmentManager)
             }
         } ?: listener?.onSuccessfulListOperation(popupContext)
     }

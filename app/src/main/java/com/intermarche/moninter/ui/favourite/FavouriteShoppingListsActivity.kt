@@ -13,10 +13,10 @@ import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModel.FavouriteListsViewModelCallback
-import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.GeneralFormDialogFragmentListener
-import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext
-import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.CREATE_LIST
-import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.RENAME_LIST
+import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.GeneralFormDialogFragmentListener
+import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.PopupContext
+import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.PopupContext.CREATE_LIST
+import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.PopupContext.RENAME_LIST
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
@@ -96,7 +96,7 @@ class FavouriteShoppingListsActivity : NavigableShoppingCartToolbarActivity(R.la
 
     override fun onCreateListClick() {
         notifyAdapter()
-        GeneralEditTextDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = PopupContext.CREATE_LIST)
+        ShoppingListEditTextDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = PopupContext.CREATE_LIST)
     }
 
     override fun onSuccessfulListOperation(popupContext: PopupContext) {
@@ -108,7 +108,7 @@ class FavouriteShoppingListsActivity : NavigableShoppingCartToolbarActivity(R.la
     }
 
     private fun renameShoppingList(adapterPosition: Int) {
-        GeneralEditTextDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = RENAME_LIST, listId = (favouriteListsViewModel.shoppingList[adapterPosition] as FavouriteListItemViewModel).item.listId)
+        ShoppingListEditTextDialogFragment.newInstance(fragmentManager = supportFragmentManager, popupContext = RENAME_LIST, listId = (favouriteListsViewModel.shoppingList[adapterPosition] as FavouriteListItemViewModel).item.listId)
     }
 
     private fun deleteShoppingList(adapterPosition: Int) {

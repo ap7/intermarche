@@ -13,7 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogViewModel.ShoppingListChooserPopupListener
-import com.intermarche.moninter.ui.favourite.GeneralEditTextDialogFragment.PopupContext.CREATE_LIST
+import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.PopupContext.CREATE_LIST
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -33,6 +33,7 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
     }
 
     @Inject lateinit var tagManager: TagManager
+
     @Inject
     lateinit var factory: ChooseBetweenShoppingListsDialogViewModelFactory
     lateinit var viewModel: ChooseBetweenShoppingListsDialogViewModel
@@ -94,8 +95,8 @@ class ChooseBetweenShoppingListsDialogFragment : DialogFragment(), ShoppingListC
     }
 
     override fun displayListCreationPopup() {
-        fragmentManager?.let {
-            GeneralEditTextDialogFragment.newInstance(fragmentManager = it, popupContext = CREATE_LIST, product = product)
+        if (isAdded) {
+            ShoppingListEditTextDialogFragment.newInstance(fragmentManager = parentFragmentManager, popupContext = CREATE_LIST, product = product)
         }
     }
 

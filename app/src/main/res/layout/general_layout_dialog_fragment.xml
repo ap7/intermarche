@@ -4,7 +4,7 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.favourite.GeneralEditTextDialogViewModel"/>
+        <variable name="model" type="com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogViewModel"/>
     </data>
 
 
@@ -41,6 +41,7 @@
             android:id="@+id/error"
             style="@style/AppTheme.TextAppearance.Warning"
             textRes="@{model.errorRes}"
+            textArgs="@{model.errorArgs}"
             visible="@{model.showError}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

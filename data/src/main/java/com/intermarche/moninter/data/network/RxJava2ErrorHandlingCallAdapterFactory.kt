@@ -64,24 +64,33 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                     401, 403 -> UnauthorizedException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                     404 -> ServiceNotFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                     409 -> {
-                        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-                            try {
-                                //New Cart 409 management
-                                val error = buildGson().fromJson(errorBody, ShoppingCartJsonV2::class.java)
-                                ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
-                            } catch (e: Exception) {
-                                CommonConflictFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                        try {
+                            val error = buildGson().fromJson<ErrorJson>(errorBody, ErrorJson::class.java)
+                            error?.errors?.firstOrNull { it.code == "CONFLICT_SHOPPING_LIST_NAME" }?.let {
+
+                                ConflictNameSoppingListException(it.message?.getErrorTextValues()?.get(ConflictNameSoppingListException.NAME_SHOPPING_LIST_KEY))
                             }
-                        } else {
-                            try {
-                                val error = buildGson().fromJson(errorBody, ShoppingCartJson::class.java)
-                                ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
-                            } catch (e: Exception) {
+                                    ?: CommonConflictFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                        } catch (e: Exception) {
+                            if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                                 try {
-                                    val error = buildGson().fromJson(errorBody, StoreDeliveryJson::class.java)
-                                    ValidationShoppingCartConflictFoundException(error.toCheckoutMethods(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                                    //New Cart 409 management
+                                    val error = buildGson().fromJson(errorBody, ShoppingCartJsonV2::class.java)
+                                    ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
                                 } catch (e: Exception) {
                                     CommonConflictFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                                }
+                            } else {
+                                try {
+                                    val error = buildGson().fromJson(errorBody, ShoppingCartJson::class.java)
+                                    ShoppingCartConflictFoundException(error.toSynchronizedItems(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                                } catch (e: Exception) {
+                                    try {
+                                        val error = buildGson().fromJson(errorBody, StoreDeliveryJson::class.java)
+                                        ValidationShoppingCartConflictFoundException(error.toCheckoutMethods(), errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                                    } catch (e: Exception) {
+                                        CommonConflictFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                                    }
                                 }
                             }
                         }

@@ -128,7 +128,7 @@ interface AppComponent {
     fun inject(activity: FavouriteShoppingListDetailsActivity)
     fun inject(activity: FavouriteActivity)
     fun inject(fragment: ChooseBetweenShoppingListsDialogFragment)
-    fun inject(fragment: GeneralEditTextDialogFragment)
+    fun inject(fragment: ShoppingListEditTextDialogFragment)
     fun inject(fragment: SmartConsoMilestoneActivity)
     fun inject(activity: AuthenticationActivity)
     fun inject(activity: CheckoutSignUpSuccessActivity)

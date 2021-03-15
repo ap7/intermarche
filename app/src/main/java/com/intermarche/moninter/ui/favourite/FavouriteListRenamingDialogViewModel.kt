@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.favourite
 import android.content.Context
 import android.text.Editable
 import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
-import androidx.databinding.ObservableInt
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -17,7 +15,7 @@ class FavouriteListRenamingDialogViewModelFactory(val favouriteListsRepository: 
     fun supply(listId: Int) = FavouriteListRenamingDialogViewModel(favouriteListsRepository = favouriteListsRepository, listId = listId)
 }
 
-class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: FavouriteListsRepository, val listId: Int) : GeneralEditTextDialogViewModel() {
+class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: FavouriteListsRepository, val listId: Int) : ShoppingListEditTextDialogViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -35,11 +33,9 @@ class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: Favouri
         return context.resources.getString(R.string.rename_shopping_list_popup_title)
     }
 
-    override var errorRes = ObservableInt()
     override var showError = ObservableBoolean(false)
     override var isButtonLoading = ObservableBoolean(false)
     override var isSubmitButtonEnabled = ObservableBoolean(false)
-    override var errorText = ObservableField<String>()
 
     override fun afterTextChanged(text: Editable?) {
         text?.toString()?.let {
@@ -68,9 +64,7 @@ class FavouriteListRenamingDialogViewModel(val favouriteListsRepository: Favouri
                                callback?.showSuccessfulRenamingSnackbar()
                            }, { throwable ->
                                showError.set(true)
-                               if (throwable is CommonConflictFoundException) {
-                                   errorText.set(throwable.message)
-                               } else errorRes.set(throwable.toCommonErrorStringRes())
+                               handelError(throwable, newListName)
                            })
     }
 

@@ -2,7 +2,6 @@ apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'kotlin-android-extensions'
-apply from: "$rootDir/gradle/jacoco.gradle"
 
 def app_scheme = "monintermarche"
 def app_host = "intermarche.com"

@@ -3,10 +3,8 @@ package com.intermarche.moninter.ui.favourite
 import android.content.Context
 import android.text.Editable
 import androidx.databinding.ObservableBoolean
-import androidx.databinding.ObservableField
-import androidx.databinding.ObservableInt
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.CommonConflictFoundException
+import com.intermarche.moninter.domain.ConflictNameSoppingListException
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -17,7 +15,7 @@ class FavouriteListCreationDialogViewModelFactory(val favouriteListsRepository: 
     fun supply() = FavouriteListCreationDialogViewModel(favouriteListsRepository = favouriteListsRepository)
 }
 
-class FavouriteListCreationDialogViewModel(val favouriteListsRepository: FavouriteListsRepository) : GeneralEditTextDialogViewModel() {
+class FavouriteListCreationDialogViewModel(val favouriteListsRepository: FavouriteListsRepository) : ShoppingListEditTextDialogViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -35,11 +33,10 @@ class FavouriteListCreationDialogViewModel(val favouriteListsRepository: Favouri
         return context.resources.getString(R.string.add_shopping_list_popup_title)
     }
 
-    override var errorRes = ObservableInt()
     override var showError = ObservableBoolean(false)
     override var isButtonLoading = ObservableBoolean(false)
     override var isSubmitButtonEnabled = ObservableBoolean(false)
-    override var errorText = ObservableField<String>()
+
 
     override fun afterTextChanged(text: Editable?) {
         text?.toString()?.let {
@@ -68,9 +65,7 @@ class FavouriteListCreationDialogViewModel(val favouriteListsRepository: Favouri
                                callback?.launchChooseBetweenShoppingListsDialog()
                            }, { throwable ->
                                showError.set(true)
-                               if (throwable is CommonConflictFoundException) {
-                                   errorText.set(throwable.message)
-                               } else errorRes.set(throwable.toCommonErrorStringRes())
+                               handelError(throwable = throwable, editTextValue = newListName)
                            })
     }
 

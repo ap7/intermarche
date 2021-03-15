@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import java.util.regex.Pattern
 
 open class NetworkBaseException : Exception {
     constructor()
@@ -49,6 +50,13 @@ class ValidationShoppingCartConflictFoundException(val deliveryMethods: Delivery
 
 open class CommonConflictFoundException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
 
+class ConflictNameSoppingListException(val name: String?) : Exception() {
+    companion object {
+        const val NAME_SHOPPING_LIST_KEY = "CONFLICT_SHOPPING_LIST_NAME"
+    }
+
+}
+
 class NotModifiedException : Exception()
 
 class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String = "") : NetworkBaseException(message, throwable)
@@ -56,3 +64,6 @@ class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, mess
 class ShoppingCartNotSynced : BusinessException("Shopping cart never synced")
 
 class PaylineNotConfiguredException(errorBody: String?, throwable: Throwable, message: String = "") : ApiException(errorBody, throwable, message)
+
+
+

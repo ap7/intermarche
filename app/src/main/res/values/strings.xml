@@ -344,6 +344,7 @@
     <string name="favourite_shopping_update_list_snackbar_message">Produit ajouté</string>
     <string name="favourite_shopping_update_list_snackbar_action">Voir ma liste</string>
     <string name="add_shopping_list_popup_title">Créer une liste de courses​</string>
+    <string name="error_name_used_list_popup">La liste de course %s existe déjà.</string>
     <string name="add_shopping_list_popup_hint">Ex : Mes courses de la semaine…​</string>
     <string name="add_shopping_list_popup_submit_button_name">Créer ma liste​​</string>
     <string name="rename_shopping_list_popup_title">Changer le nom de ma liste​</string>

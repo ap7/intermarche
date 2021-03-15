@@ -64,10 +64,13 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
     companion object {
         private const val ARG_SHOP_ID = "x-shop_id"
         private const val ARG_SHOP_IMAGE_URL = "x-image_url"
+        private const val ARG_CONTEXT_TYPE = "x-context-type"
 
-        fun createIntent(source: Activity, shopId: String, imageUrl: String? = null) = source.intentFor<ShopActivity>().apply {
+        fun createIntent(source: Activity, shopId: String, imageUrl: String? = null, contextType: Type = Type.SHELVES) = source.intentFor<ShopActivity>().apply {
             putExtra(ARG_SHOP_ID, shopId)
+            putExtra(ARG_CONTEXT_TYPE, contextType)
             imageUrl?.let { putExtra(ARG_SHOP_IMAGE_URL, it) }
+
         }
     }
 
@@ -119,6 +122,8 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
     /* ***************** */
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Set nav bar type before super.onCreate, which will actually select the right tab.
+        (intent.getSerializableExtra(ARG_CONTEXT_TYPE) as? Type)?.let { type = it }
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""

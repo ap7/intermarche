@@ -73,7 +73,7 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOU
         viewModel.actionFinish.observe(this, Observer { if (it) finish() })
         viewModel.actionOpenUrl.observe(this, EventObserver { openCustomTab(it) })
         viewModel.actionGoToShop.observe(this, EventObserver {
-            goTo(ShopActivity.createIntent(this, it))
+            goTo(ShopActivity.createIntent(this, it, contextType = type))
         })
         viewModel.actionGoToShare.observe(this, EventObserver {
             goTo(ShareStickersActivity.createIntent(this, it), REQUEST_CODE_SHARE_STICKERS)

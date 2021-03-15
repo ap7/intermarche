@@ -66,6 +66,9 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
                 openMessenger()
             }
             form.setOnClickListener {
+                onlinePreferences.getAuthProfile()?.accountId?.let { rcId ->
+                    tagManager.tagEvent(this, getString(R.string.interaction_open_help_contact), eventLabel = rcId)
+                }
                 goTo(AccountContactFormThemesActivity.createIntent(this))
             }
             post.setOnClickListener {

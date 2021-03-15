@@ -127,4 +127,8 @@
 
     <string name="interaction_add_to_agenda">interaction_add_to_agenda</string>
     <string name="interaction_mkp_payment_state">interaction_mkp_payment_state</string>
+
+    <!-- SAV -->
+    <string name="interaction_open_help_contact">interaction_open_help_contact</string>
+    <string name="interaction_help_select_theme">interaction_help_select_theme</string>
 </resources>

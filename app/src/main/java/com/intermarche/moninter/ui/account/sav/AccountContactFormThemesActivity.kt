@@ -2,19 +2,19 @@ package com.intermarche.moninter.ui.account.sav
 
 import android.content.Context
 import android.os.Bundle
-import android.widget.Toast
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountSavContactFormThemesLayoutBinding
-import com.intermarche.moninter.databinding.AccountSavThemesActivityBinding
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.toJavaArrayList
 import java.util.ArrayList
 import javax.inject.Inject
-import kotlin.collections.isNullOrEmpty
 
 class AccountContactFormThemesActivity : NavigableActivity(R.layout.account_sav_contact_form_themes_layout, Type.ACCOUNT) {
     companion object {
@@ -43,6 +43,7 @@ class AccountContactFormThemesActivity : NavigableActivity(R.layout.account_sav_
         underThemesListExtra = this.intent.getParcelableArrayListExtra(UNDER_CONTACT_FORM_THEMES_EXTRAS_KEY)
         viewModel = getViewModel {
             factory.supply(underThemesList = underThemesListExtra, onSavContactFormThemeClick = {
+                tagManager.tagEvent(this, getString(R.string.interaction_help_select_theme), it.name)
                 it.url?.let { url ->
                     openCustomTab(url)
                 } ?: kotlin.run {

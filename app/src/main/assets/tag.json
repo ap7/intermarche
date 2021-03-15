@@ -10615,6 +10615,54 @@
       }
     },
     {
+      "technicalName": "interaction_open_help_contact",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "accèder formulaire "
+          },
+          {
+            "key": "event_label",
+            "value": "user_id"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_help_select_theme",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "nous ecrire"
+          },
+          {
+            "key": "event_label",
+            "value": "%thematique_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_mkp_payment_state",
       "value": {
         "type": "generic",

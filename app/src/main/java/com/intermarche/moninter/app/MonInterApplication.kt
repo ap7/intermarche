@@ -35,6 +35,7 @@ import com.intermarche.moninter.app.Vendors.Content_Square
 import com.intermarche.moninter.app.Vendors.Criteo
 import com.intermarche.moninter.app.Vendors.FaceBook
 import com.intermarche.moninter.app.Vendors.Google
+import com.intermarche.moninter.app.Vendors.GoogleAnalytics
 import com.intermarche.moninter.app.Vendors.Lucky_cart
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
@@ -232,7 +233,7 @@ class MonInterApplication : BuildTypeApplication() {
                     }
 
                 }
-                Google -> {
+                GoogleAnalytics -> {
                     checkVendorAndInit(it.idDidomi) {
                         DidomiFeatureFlipping.googleAnalyticsEnabled = true
                     }
@@ -483,8 +484,9 @@ enum class Vendors(val idDidomi: String) {
     Criteo("91"),
     Lucky_cart("c:luckycart-LJbPFrSj"),
     Google("google"),
+    GoogleAnalytics("c:googleana-rJxzcc63"),
     FaceBook("facebook"),
-    Content_Square("c:contentsq-wUbifMCP"),
+    Content_Square("c:contentsquare"),
     Capital_Data("c:capitalda-pHwaTZQJ"),
     AB_Tasty("c:abtasty-iGwQfEXM"),
     Adjust("c:adjustad4-B7mnaLDj")

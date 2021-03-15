@@ -66,7 +66,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                     409 -> {
                         try {
                             val error = buildGson().fromJson<ErrorJson>(errorBody, ErrorJson::class.java)
-                            error?.errors?.firstOrNull { it.code == "CONFLICT_SHOPPING_LIST_NAME" }?.let {
+                            error?.errors?.firstOrNull { it.code == ConflictNameSoppingListException.CODE }?.let {
 
                                 ConflictNameSoppingListException(it.message?.getErrorTextValues()?.get(ConflictNameSoppingListException.NAME_SHOPPING_LIST_KEY))
                             }

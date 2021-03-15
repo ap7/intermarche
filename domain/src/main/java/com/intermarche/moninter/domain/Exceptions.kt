@@ -52,7 +52,8 @@ open class CommonConflictFoundException(errorBody: String?, throwable: Throwable
 
 class ConflictNameSoppingListException(val name: String?) : Exception() {
     companion object {
-        const val NAME_SHOPPING_LIST_KEY = "CONFLICT_SHOPPING_LIST_NAME"
+        const val CODE = "CONFLICT_SHOPPING_LIST_NAME"
+        const val NAME_SHOPPING_LIST_KEY = "name"
     }
 
 }

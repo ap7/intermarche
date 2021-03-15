@@ -17,29 +17,4 @@ class StringExtensions {
         assertFalse(non_html_string.containsHtml())
     }
 
-    @Test
-    fun shouldGetAllErrorValues() {
-        // Given
-        val errorText = "The maximum volume {{maxVolume=60L}}L is exceeded {{orderVolume=62,000L}}L"
-
-        // When
-        val values = errorText.getErrorTextValues()
-
-        // Then
-        Assert.assertEquals("60L", values["maxVolume"])
-        Assert.assertEquals("62,000L", values["orderVolume"])
-    }
-
-    @Test
-    fun shouldGetEmptyListValues() {
-        // Given
-        val errorText = "The maximum volume."
-
-        // When
-        val values = errorText.getErrorTextValues()
-
-        // Then
-        Assert.assertEquals(0, values.size)
-
-    }
 }

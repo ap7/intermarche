@@ -60,7 +60,7 @@ class ProductUniversesViewModel(private val getUniverses: GetUniversesUseCase,
                 .map { (shop, categories, failedToRefresh) ->
                     val mutableList = mutableListOf<UniverseItemViewHolder>()
                     if (shop != null) {
-                        mutableList.add(UniverseItemViewHolder(name = shop.title, productCategory = null, imagePlaceHolder = R.drawable.bg_universe_promotions, imageUrl = "", dynamicUiId = DYNAMIC_UI_PROMO_ID, onClick = {
+                        mutableList.add(UniverseItemViewHolder(name = shop.title, productCategory = null, imagePlaceHolder = R.drawable.bg_universe_promotions, imageUrl = shop.imageUrl, dynamicUiId = DYNAMIC_UI_PROMO_ID, onClick = {
                             onGalleryClick.pushEvent()
                         }))
                     }

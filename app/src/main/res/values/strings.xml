@@ -2022,8 +2022,8 @@
 	<string name="highlight_new">Nouveau !</string>
 	<string name="highlight_scan_home_ecommerce">Y a du nouveau</string>
 	<string name="highlight_scan_home_not_ecommerce">Du nouveau !</string>
-	<string name="highlight_scan_details_ecommerce">Encore plus pratique à utiliser et encore  plus de produits à scanner !</string>
-	<string name="highlight_scan_details_not_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.</string>
+	<string name="highlight_scan_details_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.​</string>
+	<string name="highlight_scan_details_not_ecommerce">Encore plus pratique à utiliser et encore  plus de produits à scanner !​</string>
 
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
     <string name="recap_delivery_title">Récapitulatif</string>

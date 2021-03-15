@@ -355,7 +355,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
         }
         bindings.scanOnlyContainer.setOnClickListener{
             bindings.highLightScanOnly.go()
-            goToScanActivity()
+            goToScanActivity(false)
         }
 
     }

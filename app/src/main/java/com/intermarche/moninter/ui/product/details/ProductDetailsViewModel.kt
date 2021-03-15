@@ -152,7 +152,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val onLotProductCompositionClick : MutableLiveData<Product> = MutableLiveData()
     val onShowDetails : MutableLiveData<Product> = MutableLiveData()
 
-    val unavailableBottomViewModel = BottomViewUnavailableModel(productUnavailable, unavailableRepository)
+    val unavailableBottomViewModel = BottomViewUnavailableModel(productUnavailable, productInfoUnavailableType, unavailableRepository)
 
     /* ****************************************
     * Exposed dynamic vals

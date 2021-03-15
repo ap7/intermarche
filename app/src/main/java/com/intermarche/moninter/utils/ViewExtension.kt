@@ -104,8 +104,8 @@ fun View.show(animated: Boolean = false) {
         fadeIn()
     } else {
         visibility = View.VISIBLE
+        alpha = 1.0f
     }
-    alpha = 1.0f
 }
 
 fun View.hide(animated: Boolean = false) {

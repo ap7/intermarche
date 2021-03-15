@@ -35,10 +35,10 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
     companion object {
         const val BOTTOM_SHEET_TAG = "quck_view_scan"
         const val RESULT_PRODUCT_NOT_FOUND = 4
-        const val STORE_NO_ECOMMERCE_KEY = "store_no_ecommerce"
+        const val STORE_ECOMMERCE_KEY = "store_ecommerce"
         fun createIntent(source: Context): Intent = source.intentFor<SearchBarCodeScannerActivity>()
-        fun createIntent(source: Context, storeNoEcommerce: Boolean): Intent = source.intentFor<SearchBarCodeScannerActivity>().apply {
-            this.putExtra(STORE_NO_ECOMMERCE_KEY, storeNoEcommerce)
+        fun createIntent(source: Context, storeEcommerce: Boolean): Intent = source.intentFor<SearchBarCodeScannerActivity>().apply {
+            this.putExtra(STORE_ECOMMERCE_KEY, storeEcommerce)
         }
     }
 
@@ -47,8 +47,8 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        storeEcommerce = intent.getBooleanExtra(STORE_ECOMMERCE_KEY, true)
         super.onCreate(savedInstanceState)
-        storeNoEcommerce = intent.getBooleanExtra(STORE_NO_ECOMMERCE_KEY, false)
         initToolbar()
         displayUpAsBack(true)
         showTitle(true)
@@ -166,7 +166,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
     }
 
     private fun gotoEmptyState(barCodeText: String) {
-        if (storeNoEcommerce) {
+        if (storeEcommerce) {
             goTo(ScanStoreNoEcommerceEmptyStateActivity.createIntent(this, barCodeText))
         } else {
             val dataIntent = Intent()

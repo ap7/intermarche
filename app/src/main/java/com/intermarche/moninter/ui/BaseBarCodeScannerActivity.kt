@@ -84,7 +84,7 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
     abstract val actionDetector: () -> Unit
 
-    var storeNoEcommerce  :Boolean = false
+    var storeEcommerce  :Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injectViewModel()
@@ -112,7 +112,7 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
         initButtons()
         barCodeviewModel.storeScanHighlightSeen(Highlights.HIGHLIGHT_SCAN_HOME)
-        highlightView.updateText(barCodeviewModel.getHighlightMessageFromStoreStatus(storeNoEcommerce))
+        highlightView.updateText(barCodeviewModel.getHighlightMessageFromStoreStatus(storeEcommerce))
         highlightView.visibility = if (barCodeviewModel.canShowScanDetailHighlight()) View.VISIBLE else View.GONE
         highlightView.updateListener(object : HighlightFeatureListener {
             override fun onHighlightClicked() {

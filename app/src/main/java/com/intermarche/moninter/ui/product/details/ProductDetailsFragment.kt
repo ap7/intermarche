@@ -280,7 +280,7 @@ open class ProductDetailsFragment : BaseFragment() {
 
         viewModel.onProductUnavailableClicked.observe(viewLifecycleOwner, Observer { trackingInfos ->
             if (FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled() && viewModel.productUnavailable) {
-                viewModel.unavailableBottomViewModel.viewVisible.set(true)
+                viewModel.unavailableBottomViewModel.animatedViewVisibility.set(true)
                 (activity as? BaseActivity)?.let { safeActivity ->
                     tagManager.tagEvent(safeActivity, appellant = getString(trackingInfos.first), eventLabel = trackingInfos.second, eventPageName = ProductDetailsActivity.ITM_PRODUCT_DETAILS_SCREEN_NAME)
                 }
@@ -450,7 +450,7 @@ open class ProductDetailsFragment : BaseFragment() {
 
                 binding.navBarSectionsProduct.addOnTabSelectedListener(listenerTabsNavigation)
                 binding.scrollView.setOnScrollChangeListener { _: NestedScrollView?, _: Int, scrollY: Int, _: Int, _: Int ->
-                    detectUnavailableProductHelp()
+                    dismissUnavaibleBottomViewIfPossible()
                     updateScrollTabValue(scrollY)
                 }
                 lastTabList = list
@@ -498,9 +498,9 @@ open class ProductDetailsFragment : BaseFragment() {
         }
     }
 
-    private fun detectUnavailableProductHelp() {
-        if (viewModel.productUnavailable && viewModel.unavailableBottomViewModel.viewVisible.get() && FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()) {
-            viewModel.unavailableBottomViewModel.viewVisible.set(false)
+    private fun dismissUnavaibleBottomViewIfPossible() {
+        if (viewModel.productUnavailable && viewModel.unavailableBottomViewModel.animatedViewVisibility.get() && FeatureFlippingConfig.isScanExtendedUnavailableCtaEnabled()) {
+            viewModel.unavailableBottomViewModel.animatedViewVisibility.set(false)
         }
     }
 }

@@ -14,6 +14,7 @@
 		android:fontFamily="@font/opensans_bold"
 		android:padding="@dimen/value_8dp"
 		android:textColor="@color/white"
+		android:gravity="center"
 		app:layout_constraintLeft_toRightOf="@id/arrow_left"
 		app:layout_constraintTop_toBottomOf="@id/barrier_top"
 		tools:text="Texte feature Texte feature Texte feature " />

@@ -12,7 +12,8 @@
 
 	<androidx.constraintlayout.widget.ConstraintLayout
 		android:id="@+id/container_bottom_view"
-		animatedVisible="@{viewModel.viewVisible}"
+		animatedVisible="@{viewModel.animatedViewVisibility}"
+		visible="@{viewModel.initialViewVisibility}"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:background="@color/white"
@@ -26,7 +27,7 @@
 			android:layout_width="@dimen/value_104dp"
 			android:layout_height="@dimen/value_104dp"
 			android:layout_marginTop="@dimen/value_8dp"
-			android:src="@drawable/ic_scan_empty_state"
+			android:src="@{viewModel.notSoldInPdv?@drawable/ic_unavailable_not_sold:@drawable/ic_unavailable_soon}"
 			app:layout_constraintBottom_toBottomOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toTopOf="parent"

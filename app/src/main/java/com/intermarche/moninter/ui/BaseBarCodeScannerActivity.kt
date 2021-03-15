@@ -269,6 +269,7 @@ class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val get
         return getProductDetailsInteractor.getProductById(ean,fromScan = true)
                 .subscribeOn(ItmSchedulers.io())
     }
+
 }
 
 enum class CornerStatus(val color: Int) {

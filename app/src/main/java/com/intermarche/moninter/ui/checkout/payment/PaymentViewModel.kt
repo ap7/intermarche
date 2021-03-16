@@ -46,6 +46,7 @@ import com.intermarche.moninter.ui.account.management.address.BillingUserAddress
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.recap.OrderRecapAddressesViewHolder
+import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
@@ -361,7 +362,7 @@ class PaymentViewModel(
                 price = totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
                 clearCart = null))
 
-        list.add(PaymentDeliveryFeesViewModel(paymentMethodUseCase.itmFees, true))
+        list.add(PaymentDeliveryFeesViewModel(chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(), chooseDeliveryUseCase.getSelectedMethod()?.let { ShippingExtraCostViewModel(it) }, paymentMethodUseCase.itmFees))
     }
 
     private fun buildTogglesItems(list: MutableList<AutobindedViewModel>) {
@@ -391,7 +392,7 @@ class PaymentViewModel(
                     productCount = totalCommandUseCase.getProductCount(seller.id),
                     clearCart = null))
 
-            list.add(PaymentDeliveryFeesViewModel(pkgs))
+            list.add(PaymentDeliveryFeesViewModel(pkgs, chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(), chooseDeliveryUseCase.getSelectedMethod()?.let { ShippingExtraCostViewModel(it) }))
         }
     }
 

@@ -134,5 +134,5 @@ data class Amount(val value: Double, val isFree: Boolean = false)
 
 
 enum class PartnerType {
-    INTERNE, COLLABORATIF, PROFESSIONEL
+    INTERNE, COLLABORATIF, PROFESSIONNEL
 }

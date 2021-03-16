@@ -205,6 +205,7 @@
     <string name="checkout_recap_slots_title">Mode de retrait</string>
     <string name="checkout_recap_slots_partner_desc">s\'occupera de votre livraison.</string>
     <string name="checkout_recap_slots_partner_desc_button_text">En savoir plus sur mon livreur</string>
+    <string name="checkout_recap_fees_prefix">-\u0020</string>
     <string name="partner_description_dialog_title">Livraison effectuée par : </string>
     <string name="checkout_recap_store_title">Point de vente</string>
     <string name="checkout_recap_tel_hint">Numéro de téléphone portable</string>

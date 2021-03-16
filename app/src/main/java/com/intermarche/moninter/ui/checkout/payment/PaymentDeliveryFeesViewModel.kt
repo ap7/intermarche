@@ -1,13 +1,20 @@
 package com.intermarche.moninter.ui.checkout.payment
 
 import android.content.Context
+import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.library.baseAdapters.BR
-import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.Fee
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.*
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
+import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryPartnerDescriptionDialogFragment
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 
 class PaymentDeliveryFeesViewModel: AutobindedViewModel {
@@ -16,13 +23,16 @@ class PaymentDeliveryFeesViewModel: AutobindedViewModel {
 
     val lines: List<AutobindedViewModel>
 
-    constructor(pkgs: List<SynchronizedItems.Delivery.Package>) {
+    constructor(pkgs: List<SynchronizedItems.Delivery.Package>, pickedPartner: ServiceProviderMetaData?,
+                shippingExtraCostViewModel: ShippingExtraCostViewModel?) {
         lines = listOf(PaymentDeliveryFeesLineViewModel(
                 null,
-                pkgs.sumByDouble { it.pickedShippingType?.price?: 0.0 }))
+                pkgs.sumByDouble { it.pickedShippingType?.price ?: 0.0 }, pickedPartner, shippingExtraCostViewModel))
     }
 
-    constructor(fees: List<Fee>, isItm: Boolean) {
+    constructor(pickedPartner: ServiceProviderMetaData?,
+                shippingExtraCostViewModel: ShippingExtraCostViewModel?,
+                fees: List<Fee>) {
         val lines = ArrayList<AutobindedViewModel>()
 
         listOf(PREPARATION, DELIVERY, VOLUME, LOCATION).forEach {type ->
@@ -30,10 +40,10 @@ class PaymentDeliveryFeesViewModel: AutobindedViewModel {
             if (fee != null) {
                 when (type) {
                     PREPARATION,
-                    DELIVERY -> lines.add(PaymentDeliveryFeesLineViewModel(type, fee.amount.value))
+                    DELIVERY -> lines.add(PaymentDeliveryFeesLineViewModel(type, fee.amount.value, pickedPartner, shippingExtraCostViewModel))
                     VOLUME,
                     LOCATION -> if (fee.amount.value > 0)
-                        lines.add(PaymentDeliveryFeesLineViewModel(type, fee.amount.value))
+                        lines.add(PaymentDeliveryFeesLineViewModel(type, fee.amount.value, pickedPartner, shippingExtraCostViewModel))
                 }
             }
         }
@@ -42,9 +52,34 @@ class PaymentDeliveryFeesViewModel: AutobindedViewModel {
     }
 }
 
-class PaymentDeliveryFeesLineViewModel(type: Fee.Type?, price: Double?): AutobindedViewModel {
+class PaymentDeliveryFeesLineViewModel(type: Fee.Type?, price: Double?,
+                                       private val pickedPartner: ServiceProviderMetaData?,
+                                       private val shippingExtraCostViewModel: ShippingExtraCostViewModel?): AutobindedViewModel {
     override val layout: Int = R.layout.payment_delivery_fees_line
     override val variable: Int = BR.model
+
+    fun getPartnerImageUrl(): String? {
+        return pickedPartner?.image
+    }
+
+    fun isPartnerVisible(): Boolean {
+        return pickedPartner?.partnerType?.let {
+            it != INTERNE
+        } ?: false
+    }
+
+    fun onDeliveryPartnerClicked(context: Context) {
+        if (context is AppCompatActivity) {
+            pickedPartner?.let {
+                shippingExtraCostViewModel?.let {
+                    context.supportFragmentManager.let { manager ->
+                        DeliveryPartnerDescriptionDialogFragment.newInstance(pickedPartner = pickedPartner, deliveryRule = shippingExtraCostViewModel.getLabel(context.resources))
+                                .show(manager, DeliveryPartnerDescriptionDialogFragment.TAG_DELIVERY_PARTNER_DESC_DIALOG)
+                    }
+                }
+            }
+        }
+    }
 
     val label = when (type) {
         PREPARATION -> R.string.payment_fees_preparation

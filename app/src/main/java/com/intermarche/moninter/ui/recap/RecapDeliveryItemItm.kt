@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
-import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
 import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.system.AndroidResources
@@ -38,9 +37,7 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
     }
 
     fun isPartnerVisible(): Boolean {
-        return pickedPartner?.partnerType?.let {
-            it != INTERNE
-        } ?: false
+        return pickedPartner?.partnerType != null
     }
 
     fun getPartnerImageUrl(): String? {
@@ -87,7 +84,9 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
 
     fun getDeliveryColor(): Int {
         return if (isEnabled) {
-            if (timeSlot?.fees == null || timeSlot.fees == .0) {
+            val fees = timeSlot?.fees ?: .0
+            val partnerFees = getPartnerDeliveryCost() ?: .0
+            if (fees == .0 && partnerFees == .0) {
                 R.color.package_price_free
             } else {
                 R.color.red

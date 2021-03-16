@@ -15,9 +15,9 @@ enum class ProductInfoUnavailableType(val specialLabel: Int, val alpha: Float = 
 
 val Product.productInfoUnavailableType: ProductInfoUnavailableType?
     get() {
-        return if (this.isAvailable){
-             null
-        }else{
+        return if (this.isAvailable) {
+            null
+        } else {
             val isInPdvCatalog = isAvailableInStore ?: false
             if (isInPdvCatalog) {
                 if (stock > 0) null else PRODUCT_STOCK_ZERO

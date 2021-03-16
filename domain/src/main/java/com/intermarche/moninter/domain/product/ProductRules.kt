@@ -14,9 +14,6 @@ val Product.isAvailable: Boolean
 val Product.isFree: Boolean
     get() = price == 0.0
 
-val Product.filterOut: Boolean
-    get() = isAvailableInStore ?: false && stock > 0 && isFree
-
 fun Product.computePrice(quantity: Int): Double = (computeRawPrice(quantity) - computeDiscount(quantity)).round()
 fun Product.computeInitialPrice(quantity: Int, inCart: Boolean = false): Double = if (benefit is BundleDiscount) 0.0 else computeRawPrice(quantity, inCart).round()
 

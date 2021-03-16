@@ -24,10 +24,9 @@ import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.SimilarOffer
-import com.intermarche.moninter.domain.product.filterOut
+import com.intermarche.moninter.domain.product.isFree
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
-import com.intermarche.moninter.domain.product.isFree
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
@@ -111,10 +110,9 @@ fun List<ProductJson>.toProducts(withFilter: Boolean = false, scoreLevels: List<
                 .filterNot { !it.isAvailable && it.hasBenefit }.toList()
     } else asSequence()
             .map { it.toProduct(scoreLevels) }
-            .filterNot { it.filterOut }
+            .filterNot { it.isFree }
             .toList()
 }
-
 
 
 private fun Double?.nullIfZero(): Double? = when (this) {

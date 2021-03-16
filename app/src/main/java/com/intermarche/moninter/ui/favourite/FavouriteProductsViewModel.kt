@@ -395,7 +395,7 @@ class FavouriteProductsViewModel(
         }
         allShoppingListProducts.addAll(it)
         availableShoppingListProducts.addAll(it.filter {
-            it.isAvailable
+            it.isAvailable && (it.isAvailableInStore ?: false)
         })
         totalItemsText.set(resources.getString(if (it.size > 1) R.string.favourite_shopping_list_details_total_products_number_plural else R.string.favourite_shopping_list_details_total_products_number, allShoppingListProducts.size))
     }

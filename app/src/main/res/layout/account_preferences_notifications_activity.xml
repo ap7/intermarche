@@ -156,7 +156,7 @@
                                 style="@style/AppTheme.BooleanRadioGroup.Subgroup"
                                 enabled="@{model.form.optinEmail == true}"
                                 visible='@{model.form.optinFidTitle != ""}'
-                                android:checked="@{model.form.optinFid}"
+                                android:checked="@={model.form.optinFid}"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/value_16dp"
                                 android:layout_width="match_parent"

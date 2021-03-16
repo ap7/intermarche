@@ -93,6 +93,7 @@ import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
 import com.intermarche.moninter.data.network.remoteconfig.RemoteAssetsRepoImpl
+import com.intermarche.moninter.data.network.remoteconfig.RemoteBannersRepositoryImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemotePilotPdvRepoImpl
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository
@@ -147,6 +148,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
+import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
@@ -811,4 +813,11 @@ class DataModule {
     fun provideDynamicUiRepository(remoteConfigContract: RemoteConfigContract): DynamicUiRepository {
         return DynamicUiRepositoryImp(remoteConfigContract)
     }
+
+    @Provides
+    @Singleton
+    fun provideRemoteBannersRepository(remoteConfigContract: RemoteConfigContract): RemoteBannersRepository {
+        return RemoteBannersRepositoryImpl(remoteConfigContract)
+    }
+
 }

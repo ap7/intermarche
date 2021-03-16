@@ -1,13 +1,18 @@
 package com.intermarche.moninter.domain.stickers
 
 import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
+import com.intermarche.moninter.domain.remoteconfig.Banner
+import com.intermarche.moninter.domain.remoteconfig.Banner.Type.FID_STICKERS
+import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
@@ -21,7 +26,8 @@ class StickersUseCase(
         private val onlinePreferences: OnlinePreferences,
         private val mobileLandingRepository: MobileLandingRepository,
         private val stickersOperationsRepository: StickersOperationsRepository,
-        private val loyaltyRepository: LoyaltyRepository
+        private val loyaltyRepository: LoyaltyRepository,
+        private val remoteBannersRepository: RemoteBannersRepository
         ) {
 
     fun getManualContent(): Single<List<MobileLandingItem>> {
@@ -72,7 +78,6 @@ class StickersUseCase(
     class RecipientCardInvalidException(val recipientCardNumber: String): Exception()
     class StickerQuantityExceededException: Exception()
 
-
     private fun getOperations(forceLoad: Boolean): Single<List<StickersOperation>> {
         val loyaltyIdentifiers = onlinePreferences.getAccount()?.toLoyaltyIdentifiers()
                 ?: return Single.error(IllegalStateException(
@@ -92,8 +97,27 @@ class StickersUseCase(
     }
 
     fun isPilotPdv(): Single<Boolean> {
+        if (!FeatureFlippingConfig.isFullInvestiEnabled()) {
+            return Single.just(false)
+        }
+
         return pdvPilotRepo.getPilotPdvList().map {
-            onlinePreferences.getAccount()?.storeId in it.fullInvestiPilotPdvList
+            it.fullInvestiPilotPdvList.isEmpty()
+            || onlinePreferences.getAccount()?.storeId in it.fullInvestiPilotPdvList
+        }
+    }
+
+    fun getOperationBanner(): Single<Banner> {
+        if (!FeatureFlippingConfig.isFullInvestiEnabled()) {
+            return Single.error(NoDataAvailableException())
+        }
+
+        return isPilotPdv().flatMap {
+            if (it) {
+                remoteBannersRepository.getBannerById(FID_STICKERS)
+            } else {
+                throw NoDataAvailableException()
+            }
         }
     }
 }

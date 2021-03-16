@@ -179,7 +179,7 @@ import com.intermarche.moninter.ui.search.scanResult.ScanNoResultViewModelFactor
 import com.intermarche.moninter.ui.search.scanResult.ScanResultViewModelFactory
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.stickers.ShareStickersViewModelFactoryBuilder
-import com.intermarche.moninter.ui.stickers.StickersViewModelFactory
+import com.intermarche.moninter.ui.stickers.StickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
@@ -678,8 +678,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession)
+    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession, stickersUseCase: StickersUseCase): LoyaltyViewModelFactory {
+        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase)
     }
 
 
@@ -994,7 +994,7 @@ class AppModule(private val application: Application) {
     fun provideStickersViewModelFactory(
         isHighlightShownUseCase: IsHighlightShownUseCase,
         stickersUseCase: StickersUseCase
-    ) = StickersViewModelFactory(isHighlightShownUseCase, stickersUseCase)
+    ) = StickersViewModelFactoryBuilder(isHighlightShownUseCase, stickersUseCase)
 
     @Provides
     @Singleton

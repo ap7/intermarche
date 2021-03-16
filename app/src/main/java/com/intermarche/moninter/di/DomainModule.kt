@@ -44,6 +44,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
@@ -330,8 +331,9 @@ class DomainModule {
         onlinePreferences: OnlinePreferences,
         mobileLandingRepository: MobileLandingRepository,
         stickersOperationsRepository: StickersOperationsRepository,
-        loyaltyRepository: LoyaltyRepository
-    ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository)
+        loyaltyRepository: LoyaltyRepository,
+        remoteBannersRepository: RemoteBannersRepository
+    ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository, remoteBannersRepository)
 
     @Provides
     @Singleton

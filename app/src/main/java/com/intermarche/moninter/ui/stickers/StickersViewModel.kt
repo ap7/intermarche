@@ -24,7 +24,8 @@ import java.security.InvalidParameterException
 
 class StickersViewModel(
         private val isHighlightShownUseCase: IsHighlightShownUseCase,
-        private val stickersUseCase: StickersUseCase) : ViewModel() {
+        private val stickersUseCase: StickersUseCase,
+        private val filterOperationCode: String?) : ViewModel() {
 
     val actionShowOnboarding = EmptyLiveEvent()
 
@@ -93,8 +94,12 @@ class StickersViewModel(
     private val compositeDisposable = CompositeDisposable()
 
     private fun displayOperations(operations: List<StickersOperation>) {
-        if (operations.isNotEmpty()) {
-            stickers.value = operations.map {
+        val operationsToDisplay = if (filterOperationCode != null) {
+            operations.filter { it.code == filterOperationCode }
+        } else operations
+
+        if (operationsToDisplay.isNotEmpty()) {
+            stickers.value = operationsToDisplay.map {
                 StickersItemViewModel(it, this)
             }
         } else {
@@ -131,11 +136,16 @@ class StickersViewModel(
     }
 }
 
-class StickersViewModelFactory(
+
+class StickersViewModelFactoryBuilder(
         private val isHighlightShownUseCase: IsHighlightShownUseCase,
         private val stickersUseCase: StickersUseCase
-) : Factory {
-    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return StickersViewModel(isHighlightShownUseCase, stickersUseCase) as T
+) {
+    fun build(operationCode: String?): Factory {
+        return object: Factory {
+            override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+                return StickersViewModel(isHighlightShownUseCase, stickersUseCase, operationCode) as T
+            }
+        }
     }
 }

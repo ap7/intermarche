@@ -73,16 +73,6 @@
                         app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_section"
                         bind:model="@{model}" />
 
-                    <include android:id="@+id/loyalty_visits_section"
-                        layout="@layout/loyalty_visits"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/loyalty_warning_section"
-                        bind:model="@{model}"
-                        tools:visibility="visible" />
-
                     <!-- Vouchers -->
                     <ImageView android:id="@+id/vouchers_image"
                         android:layout_width="match_parent"
@@ -95,6 +85,16 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/loyalty_visits_section" />
 
+                    <include layout="@layout/loyalty_visits"
+                        android:id="@+id/loyalty_visits_section"
+                        android:layout_height="0dp"
+                        android:layout_width="match_parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_warning_section"
+                        bind:model="@{model}" tools:visibility="visible" />
+
                     <include android:id="@+id/loyalty_downloadable_vouchers_section"
                         layout="@layout/loyalty_downloadable_vouchers"
                         android:layout_width="match_parent"
@@ -104,6 +104,22 @@
                         app:layout_constraintTop_toBottomOf="@+id/vouchers_image"
                         bind:model="@{model.downloadableVouchers}" />
 
+                    <!-- Stickers -->
+                    <ImageView android:id="@+id/stickers_banner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:adjustViewBounds="true"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        tools:src="@drawable/img_loyalty_friez_separator"
+                        imageUrl="@{model.stickersBanner}"
+                        visible="@{model.stickersBanner != null}"
+                        android:onClick="@{model.onClickStickersBanner}"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/loyalty_downloadable_vouchers_section" />
+
                     <!-- Store -->
                     <View android:id="@+id/first_separator"
                         style="@style/separatorHorizontal"
@@ -111,7 +127,7 @@
                         android:layout_height="0dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/loyalty_downloadable_vouchers_section" />
+                        app:layout_constraintTop_toBottomOf="@+id/stickers_banner" />
 
                     <View android:id="@+id/space"
                         android:layout_width="match_parent"

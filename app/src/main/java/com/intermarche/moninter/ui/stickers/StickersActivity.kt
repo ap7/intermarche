@@ -2,14 +2,12 @@ package com.intermarche.moninter.ui.stickers
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Rect
 import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
 import android.widget.Toast
 import android.widget.TextView
 import androidx.activity.viewModels
@@ -36,25 +34,40 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.toast
 import javax.inject.Inject
 
-class StickersActivity: NavigableActivity(R.layout.stickers_activity, Type.ACCOUNT, false, false) {
+class StickersActivity: NavigableActivity(R.layout.stickers_activity,
+                                          Type.ACCOUNT, false, false) {
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<StickersActivity>()
+        fun createIntent(source: Activity,
+                         filterOperationCode: String? = null,
+                         navTabType: Type = Type.ACCOUNT) = source.intentFor<StickersActivity>()
+                .apply {
+                    putExtra(PARAM_FILTER_OPERATION_CODE, filterOperationCode)
+                    putExtra(PARAM_NAVTAB_TYPE, navTabType)
+                }
 
         private const val TAG_FRAGMENT_MANUAL = "TAG_FRAGMENT_MANUAL"
         private const val REQUEST_CODE_SHARE_STICKERS = 1000
+
+        private const val PARAM_FILTER_OPERATION_CODE = "operation_code"
+        private const val PARAM_NAVTAB_TYPE = "navtab_type"
     }
 
 
     private lateinit var binding: StickersActivityBinding
-    @Inject lateinit var viewModelFactory: StickersViewModelFactory
-    private val viewModel by viewModels<StickersViewModel> { viewModelFactory }
+    @Inject lateinit var viewModelFactory: StickersViewModelFactoryBuilder
+    private val viewModel by viewModels<StickersViewModel> {
+        viewModelFactory.build(intent.getStringExtra(PARAM_FILTER_OPERATION_CODE))
+    }
 
     //================================================
     // Lifecycle
     //================================================
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Set nav bar type before super.onCreate, which will actually select the right tab.
+        type = intent.getSerializableExtra(PARAM_NAVTAB_TYPE) as Type
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+
 
         binding = StickersActivityBinding.bind(findViewById(R.id.root))
         binding.lifecycleOwner = this

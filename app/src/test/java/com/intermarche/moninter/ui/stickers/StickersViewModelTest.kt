@@ -56,7 +56,7 @@ class StickersViewModelTest {
         // Given
         given(isHighlightShownUseCase.canShowHighlight(STICKERS_MANUAL)).willReturn(true)
         given(stickersUseCase.getOperations()).willReturn(Single.just(emptyList()))
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
 
         // When
         val res = viewModel.isShowManualOnStart
@@ -80,7 +80,7 @@ class StickersViewModelTest {
         given(isHighlightShownUseCase.canShowHighlight(STICKERS_HIGHLIGHT_ONBOARDING)).willReturn(true)
         given(stickersUseCase.isPilotPdv()).willReturn(Single.just(true))
         given(stickersUseCase.getOperations()).willReturn(Single.just(listOf(Data.stickersOperation)))
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
 
         // When
         viewModel.hasSeenManual()
@@ -97,7 +97,7 @@ class StickersViewModelTest {
         given(stickersUseCase.getOperations()).willReturn(operations.firstOrError())
 
         // When
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
 
         // Then
         assertTrue(viewModel.stickers.value?.firstOrNull() is LoaderAutobindedViewModel)
@@ -112,7 +112,7 @@ class StickersViewModelTest {
         )))
 
         // When
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
 
         // Then
         val res = viewModel.stickers.value as List<StickersItemViewModel>
@@ -126,7 +126,7 @@ class StickersViewModelTest {
         given(stickersUseCase.getOperations()).willReturn(Single.just(emptyList()))
 
         // When
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
 
         // Then
         val res = viewModel.stickers.value?.firstOrNull() as EmptyStateViewModel
@@ -142,12 +142,31 @@ class StickersViewModelTest {
         given(stickersUseCase.getOperations()).willReturn(Single.error(Exception("test")))
 
         // When
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase)
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
 
         // Then
         val res = viewModel.stickers.value?.firstOrNull() as EmptyStateViewModel
 
         assertEquals(R.string.error_unexpected, res.titleRes)
         assertEquals(drawable.img_warning_connect, res.imageRes)
+    }
+
+    @Test
+    fun should_filter_operation_when_specified() {
+        // Given
+        val operationCode = "OP2"
+
+        given(stickersUseCase.getOperations()).willReturn(Single.just(listOf(
+                Data.stickersOperation.copy(code = "OP1", title = "OP1"),
+                Data.stickersOperation.copy(code = "OP2", title = "OP2")
+        )))
+
+        // When
+        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, operationCode)
+
+        // Then
+        val res = viewModel.stickers.value as List<StickersItemViewModel>
+        assertEquals(1, res.size)
+        assertEquals("OP2", res[0].title)
     }
 }

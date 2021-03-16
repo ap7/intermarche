@@ -1,5 +1,6 @@
 package com.intermarche.moninter.system.event
 
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 
 /**
@@ -12,5 +13,9 @@ class EmptyLiveEvent : MutableLiveData<EmptyEvent>() {
 
     fun pushEvent() {
         value = EmptyEvent()
+    }
+
+    fun observe(lifecycleOwner: LifecycleOwner, observer: () -> Unit) {
+        observe(lifecycleOwner, EmptyEventObserver(observer))
     }
 }

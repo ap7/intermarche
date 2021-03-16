@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.Context
 import android.os.Bundle
+import android.view.View
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
@@ -9,6 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.LocalPreferences
@@ -17,6 +19,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.cart.SynchronizedItems.Empty
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CANCELED
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -25,6 +28,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
+import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
@@ -32,10 +36,9 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNomadismEnabled
+import com.intermarche.moninter.system.event.EmptyLiveEvent
+import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.ui.LOYALTY_CTA_CREATE_CARD
-import com.intermarche.moninter.ui.LOYALTY_SETUP_LINKING_CTA
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.observe
@@ -58,8 +61,9 @@ class LoyaltyViewModelFactory(private val loyaltyRepository: LoyaltyRepository,
                               private val storeRepository: StoreRepository,
                               private val getUserVouchersInteractor: GetUserVouchersInteractor,
                               private val localPreferences: LocalPreferences,
-                              private val userSession: UserSession) {
-    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession)
+                              private val userSession: UserSession,
+                              private val stickersUseCase: StickersUseCase) {
+    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase)
 }
 
 
@@ -69,12 +73,25 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                        private val storeRepository: StoreRepository,
                        getUserVouchersInteractor: GetUserVouchersInteractor,
                        private val localPreferences: LocalPreferences,
-                       private val userSession: UserSession) : ViewModel(), LifecycleObserver {
+                       private val userSession: UserSession,
+                       private val stickersUseCase: StickersUseCase) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
      * *********************************************/
-    var listener: Listener? = null
+    val actionGoToStickersActivity = LiveEvent<String>()
+    val actionShowAdvantages = EmptyLiveEvent()
+    val actionGoToLinkLoyalty = EmptyLiveEvent()
+    val actionGoToCreateLoyalty = EmptyLiveEvent()
+    val actionGotoStoreSummary = LiveEvent<Store>()
+    val actionShowFullScreenCard = EmptyLiveEvent()
+    val actionDataChanged = LiveEvent<Boolean>()
+    //(showLoadedVouchers: Boolean, isPressOnZone: Boolean)
+    val actionGotoVouchers = LiveEvent<Pair<Boolean, Boolean>>()
+    val actionShowAuthenticateOrSigintUp = EmptyLiveEvent()
+    val actionShowCreationLoyaltyFlow = EmptyLiveEvent()
+    val actionSendLoyaltyScreenTag = EmptyLiveEvent()
+
 
     val isLoading = ObservableBoolean(false)
     val hasData = ObservableBoolean(false)
@@ -94,6 +111,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     val updateDate = ObservableField<String>()
     val updateTime = ObservableField<String>()
     var isWaitingForActivation = false
+    val stickersBanner = ObservableField<String>()
 
     val reset = ObservableField<ResetViewModel>()
 
@@ -111,14 +129,18 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     var cardAssociationRequestNotAuth: Boolean? = null
     var cardCreationRequestNotAuth: Boolean? = null
     var autoRefresh = true
-    fun onShowAdvantages() {
-        listener?.onShowAdvantages()
+    fun onShowAdvantages()  {
+        actionShowAdvantages.pushEvent()
     }
 
     fun onClickMiniatureCard() {
-        listener?.onShowFullScreenCard()?.also {
-            fullScreenWasShown = true
-        }
+        actionShowFullScreenCard.pushEvent()
+        fullScreenWasShown = true
+    }
+
+    private var stickersBannerOperationCode: String? = null
+    fun onClickStickersBanner(view: View?) {
+        stickersBannerOperationCode?.let { actionGoToStickersActivity.pushEvent(it) }
     }
 
     fun getAdvantagesTitle(context: Context): String {
@@ -127,19 +149,6 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     }
 
     data class ResetViewModel(val balance: String, val ceilingDate: String, val updateDate: String)
-
-    interface Listener {
-        fun onShowAdvantages()
-        fun onLinkLoyalty(flowAccountCreation: Boolean = false, credentialsBundle: Bundle? = null)
-        fun onCreateLoyalty(credentialsBundle: Bundle? = null, flowAccountCreation: Boolean = false)
-        fun onGotoStoreSummary(store: Store)
-        fun onShowFullScreenCard()
-        fun onDataChanged(hasData: Boolean)
-        fun onGotoVouchers(showLoadedVouchers: Boolean, isPressOnZone: Boolean)
-        fun showAuthenticateOrSigintUp()
-        fun showCreationLoyaltyFlow()
-        fun sendLoyaltyScreenTag()
-    }
 
     fun isUserSignIn(): Boolean {
         return userSession.isSignedIn()
@@ -177,7 +186,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
         if (!userSession.isSignedIn() && FeatureFlippingConfig.isLsCardEnabled()) {
             manageNoLoyalty()
-            listener?.sendLoyaltyScreenTag()
+            actionSendLoyaltyScreenTag.pushEvent()
             return
         }
 
@@ -190,7 +199,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         }
         if (localPreferences.isLSUpdateRequested()) {
             setWaitingActivation()
-            listener?.sendLoyaltyScreenTag()
+            actionSendLoyaltyScreenTag.pushEvent()
         }
 
         val getAccount = if (localAccount.isLoyaltyPending) {
@@ -211,11 +220,11 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                        if (!isWaitingForActivation) {
                                            when {
                                                cardCreationRequestNotAuth == true -> {
-                                                   listener?.onCreateLoyalty()
+                                                   actionGoToCreateLoyalty.pushEvent()
                                                    cardCreationRequestNotAuth = null
                                                }
                                                cardAssociationRequestNotAuth == true -> {
-                                                   listener?.onLinkLoyalty()
+                                                   actionGoToLinkLoyalty.pushEvent()
                                                    cardAssociationRequestNotAuth = null
                                                }
                                                else -> manageNoLoyalty()
@@ -224,20 +233,31 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                    }
                                    else -> manageLoyalty(account, force)
                                }
-                               listener?.sendLoyaltyScreenTag()
+                               actionSendLoyaltyScreenTag.pushEvent()
                            },
                            { t ->
-                               listener?.sendLoyaltyScreenTag()
+                               actionSendLoyaltyScreenTag.pushEvent()
                                if (!isWaitingForActivation) {
                                    onError(t)
                                }
+                           })
+
+        compositeDisposable += stickersUseCase.getOperationBanner()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               stickersBanner.set("${BuildConfig.CDN_URL}${it.url}")
+                               stickersBannerOperationCode = it.target
+                           }, {
+                               Timber.e(it)
+                               stickersBanner.set(null)
                            })
     }
 
     init {
         compositeDisposable += hasData.observe()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ listener?.onDataChanged(it) }, {
+                .subscribe({ actionDataChanged.pushEvent(it) }, {
                     Timber.e(it)
                     CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.hasData.observe()")
                 })
@@ -313,7 +333,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                 .doOnError(Timber::w)
                 .onErrorComplete()
                 .subscribe({ store ->
-                               storeSummary.set(LoyaltyStoreSummaryViewModel(store) { listener?.onGotoStoreSummary(store) })
+                               storeSummary.set(LoyaltyStoreSummaryViewModel(store) { actionGotoStoreSummary.pushEvent(store) })
                            }, {
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.getLoyaltyStore()")
@@ -400,7 +420,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     private fun loadVouchers(force: Boolean) {
         downloadableVouchers.listener = object : LoyaltyDownloadableVouchersViewModel.Listener {
             override fun onShowMore(isMaximumReached: Boolean, isPressOnZone: Boolean) {
-                listener?.onGotoVouchers(showLoadedVouchers = isMaximumReached, isPressOnZone = isPressOnZone)
+                actionGotoVouchers.pushEvent(isMaximumReached to isPressOnZone)
             }
         }
         downloadableVouchers.load(force)
@@ -423,11 +443,11 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                     isPrimary = true,
                                     onClick = {
                                         if (userSession.isSignedIn()) {
-                                            listener?.onCreateLoyalty()
+                                            actionGoToCreateLoyalty.pushEvent()
                                         } else {
                                             cardCreationRequestNotAuth = true
                                             cardAssociationRequestNotAuth = false
-                                            listener?.showAuthenticateOrSigintUp()
+                                            actionShowAuthenticateOrSigintUp.pushEvent()
                                             autoRefresh = false
                                         }
                                     }),
@@ -436,11 +456,11 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                     isPrimary = false,
                                     onClick = {
                                         if (userSession.isSignedIn()) {
-                                            listener?.onLinkLoyalty()
+                                            actionGoToLinkLoyalty.pushEvent()
                                         } else {
                                             cardAssociationRequestNotAuth = true
                                             cardCreationRequestNotAuth = false
-                                            listener?.showAuthenticateOrSigintUp()
+                                            actionShowAuthenticateOrSigintUp.pushEvent()
                                             autoRefresh = false
 
                                         }
@@ -457,12 +477,12 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                             ActionViewModel(
                                     actionRes = R.string.loyalty_setup_linking_cta,
                                     isPrimary = true,
-                                    onClick = { listener?.onLinkLoyalty() }),
+                                    onClick = { actionGoToLinkLoyalty.pushEvent() }),
                             ActionViewModel(
                                     actionRes = R.string.loyalty_cta_create_card_legacy,
                                     isPrimary = false,
                                     actionDescriptionRes = R.string.loyalty_no_card_question,
-                                    onClick = { listener?.onCreateLoyalty() }
+                                    onClick = { actionGoToCreateLoyalty.pushEvent() }
                             )
                     )
             ))

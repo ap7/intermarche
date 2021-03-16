@@ -12,15 +12,14 @@ import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity.Companion.USER_SINGIN_SUCCESS_CODE
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.utils.getViewModel
@@ -30,7 +29,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isLandscape
 import javax.inject.Inject
 
-class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true), Listener {
+class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true) {
     //================================================
     // Companion object
     //================================================
@@ -74,7 +73,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                         data?.let {
                             if (it.extras != null) {
                                 if (viewModel.cardCreationRequestNotAuth == true) {
-                                    onCreateLoyalty(data.extras, true)
+                                    onCreateLoyalty(true, data.extras)
                                     return
                                 }
                                 if (viewModel.cardAssociationRequestNotAuth == true) {
@@ -126,6 +125,52 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (viewModel.emptyState.get()?.titleRes == R.string.loyalty_pro_not_available) {
             tagManager.sendLoyaltyHomeScreenWhenUserIsPro()
         }
+
+        viewModel.actionGoToStickersActivity.observe(this) {
+            goTo(StickersActivity.createIntent(this, filterOperationCode = it, navTabType = type))
+        }
+        viewModel.actionShowAdvantages.observe(this) {
+            openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
+        }
+        viewModel.actionGoToLinkLoyalty.observe(this) {
+            onLinkLoyalty(false, null)
+        }
+        viewModel.actionGoToCreateLoyalty.observe(this) {
+            tagManager.tagEvent(this, getString(R.string.interaction_loyalty_has_card_association), null)
+            onCreateLoyalty(false, null)
+        }
+        viewModel.actionGotoStoreSummary.observe(this) {
+            goTo(StoreDetailActivity.createIntent(this, it, LOYALTY))
+        }
+        viewModel.actionShowFullScreenCard.observe(this, ::showFullScreen)
+
+        viewModel.actionDataChanged.observe(this) { invalidateOptionsMenu() }
+
+        viewModel.actionGotoVouchers.observe(this) { (showLoadedVouchers: Boolean, isPressOnZone: Boolean) ->
+            if (isPressOnZone) {
+                tagManager.sendLoyaltyVouchersZonePressed()
+            }
+            goTo(DownloadableVouchersActivity.createIntent(this, showLoadedVouchers))
+        }
+
+        viewModel.actionShowAuthenticateOrSigintUp.observe(this) {
+                goTo(LoyaltyAuthenticationActivity.createIntent(
+                        this,
+                        viewModel.cardCreationRequestNotAuth ?: false), REQUEST_SIGN_IN)
+            }
+
+        viewModel.actionShowCreationLoyaltyFlow.observe(this) {
+            goTo(LoyaltyFormActivity.createIntent(this))
+        }
+        viewModel.actionSendLoyaltyScreenTag.observe(this) {
+            screenName = viewModel.emptyState.get()?.let {
+                return@let when (it.titleRes) {
+                    R.string.loyalty_state_waiting_association_title, R.string.loyalty_pending_title -> LOYALTY_PENDING_SCREEN_NAME
+                    else -> LOYALTY_EMPTY_SCREEN_NAME
+                }
+            } ?: LOYALTY_DETAILS_SCREEN_NAME
+            tagManager.tagScreenView(this, screenName)
+        }
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -136,7 +181,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onStart() {
         super.onStart()
-        viewModel.listener = this
         loyaltyReceiver = viewModel.loyaltyActivationReceiverRegistration {
             viewModel.refreshData(true)
         }?.also {
@@ -145,14 +189,12 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
     override fun onStop() {
-
         loyaltyReceiver?.let {
             unregisterReceiver(it)
             loyaltyReceiver = null
         }
 
         super.onStop()
-        viewModel.listener = null
     }
 
     override fun onPause() {
@@ -168,16 +210,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
         }
-    }
-
-    override fun sendLoyaltyScreenTag() {
-        screenName = viewModel.emptyState.get()?.let {
-            return@let when (it.titleRes) {
-                R.string.loyalty_state_waiting_association_title, R.string.loyalty_pending_title -> LOYALTY_PENDING_SCREEN_NAME
-                else -> LOYALTY_EMPTY_SCREEN_NAME
-            }
-        } ?: LOYALTY_DETAILS_SCREEN_NAME
-        tagManager.tagScreenView(this, screenName)
     }
 
     /* *********************************************
@@ -215,40 +247,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
     }
 
-
-    /* *********************************************
-     * ViewModel callbacks
-     * *********************************************/
-    override fun onShowAdvantages() = openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
-
-    override fun onLinkLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) = goTo(LoyaltyLinkingActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
-
-    override fun onCreateLoyalty(credentialsBundle: Bundle?, flowAccountCreation: Boolean) {
-        tagManager.tagEvent(this, getString(R.string.interaction_loyalty_has_card_association), null)
-        goTo(LoyaltyStoreActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
-    }
-
-    override fun onGotoStoreSummary(store: Store) = goTo(StoreDetailActivity.createIntent(this, store, LOYALTY))
-
-    override fun onShowFullScreenCard() = showFullScreen()
-
-    override fun onDataChanged(hasData: Boolean) = invalidateOptionsMenu()
-
-    override fun onGotoVouchers(showLoadedVouchers: Boolean, isPressOnZone: Boolean) {
-        if (isPressOnZone) {
-            tagManager.sendLoyaltyVouchersZonePressed()
-        }
-        goTo(DownloadableVouchersActivity.createIntent(this, showLoadedVouchers))
-    }
-
-    override fun showAuthenticateOrSigintUp() {
-        goTo(LoyaltyAuthenticationActivity.createIntent(this, viewModel.cardCreationRequestNotAuth
-                ?: false), REQUEST_SIGN_IN)
-    }
-
-    override fun showCreationLoyaltyFlow() {
-        goTo(LoyaltyFormActivity.createIntent(this))
-    }
 //================================================
     // BaseActivity
     //================================================
@@ -263,5 +261,13 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun sendScreenTag() {
         //Send tag manually
+    }
+
+
+    fun onLinkLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) = goTo(LoyaltyLinkingActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
+
+    fun onCreateLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) {
+        tagManager.tagEvent(this, getString(R.string.interaction_loyalty_has_card_association), null)
+        goTo(LoyaltyStoreActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
     }
 }

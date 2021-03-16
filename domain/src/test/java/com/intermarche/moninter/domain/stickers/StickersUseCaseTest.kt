@@ -1,16 +1,25 @@
 package com.intermarche.moninter.domain.stickers
 
+import android.content.SharedPreferences
 import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingItem
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
+import com.intermarche.moninter.domain.remoteconfig.Banner
+import com.intermarche.moninter.domain.remoteconfig.Banner.Type.FID_STICKERS
 import com.intermarche.moninter.domain.remoteconfig.PilotPdv
+import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardInvalidException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardUnknownException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.StickerQuantityExceededException
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Completable
@@ -18,6 +27,7 @@ import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.BDDMockito
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
@@ -30,12 +40,18 @@ class StickersUseCaseTest {
     @Mock lateinit var mobileLandingRepository: MobileLandingRepository
     @Mock lateinit var stickersOperationsRepository: StickersOperationsRepository
     @Mock lateinit var loyaltyRepository: LoyaltyRepository
+    @Mock lateinit var remoteBannersRepository: RemoteBannersRepository
+    @Mock lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: StickersUseCase
     
     @Before
     fun setup() {
-        useCase = StickersUseCase(pdvPilotRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository)
+        ItmSchedulers.initForTests()
+        FeatureFlippingLocal.init(sharedPreferences)
+
+        useCase = StickersUseCase(pdvPilotRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository, remoteBannersRepository)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
     }
 
     @Test
@@ -49,6 +65,23 @@ class StickersUseCaseTest {
                 fullInvestiPilotPdvList = pilotList)))
         given(onlinePreferences.getAccount()).willReturn(
                 com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+
+        // When
+        val res = useCase.isPilotPdv().test()
+
+        // Then
+        res.assertValue(true)
+    }
+
+    @Test
+    fun should_have_pilotpdv_flag_when_no_pilote() {
+        // Given
+        val storeId = "012345"
+        val pilotList = emptyList<String>()
+
+        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
+                cacomPilotPdvList = emptyList(),
+                fullInvestiPilotPdvList = pilotList)))
 
         // When
         val res = useCase.isPilotPdv().test()
@@ -251,5 +284,85 @@ class StickersUseCaseTest {
 
         // Then
         res3.assertError(StickerQuantityExceededException::class.java)
+    }
+
+    @Test
+    fun should_get_banner_when_available() {
+        // Given
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+
+        given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
+                Single.just(Banner(
+                        id = FID_STICKERS,
+                        screen = "fid",
+                        url = "banner.jpg",
+                        target = "PYR"
+                )))
+
+        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
+                cacomPilotPdvList = emptyList(),
+                fullInvestiPilotPdvList = emptyList())))
+
+
+        // When
+        val res = useCase.getOperationBanner().test()
+
+        // Then
+        res.assertNoErrors()
+        res.assertComplete()
+        res.assertValue { it.url == "banner.jpg" && it.target == "PYR" }
+    }
+
+    @Test
+    fun should_not_get_banner_when_ff_off() {
+        // Given
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(false)
+
+        // When
+        val res = useCase.getOperationBanner().test()
+
+        // Then
+        res.assertError(NoDataAvailableException::class.java)
+    }
+
+    @Test
+    fun should_not_get_banner_when_no_pilot_pdv() {
+        // Given
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+
+        val storeId = "012345"
+        val pilotList = listOf("112345", "212345")
+
+        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
+                cacomPilotPdvList = emptyList(),
+                fullInvestiPilotPdvList = pilotList)))
+        given(onlinePreferences.getAccount()).willReturn(
+                com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId))
+
+        // When
+        val res = useCase.getOperationBanner().test()
+
+        // Then
+        res.assertError(NoDataAvailableException::class.java)
+    }
+
+    @Test
+    fun should_not_get_banner_when_not_available() {
+        // Given
+        given(remoteBannersRepository.getBannerById(FID_STICKERS)).willReturn(
+                Single.error(NoDataAvailableException()))
+
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getFullInvestiId()), any())).willReturn(true)
+
+        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(
+                cacomPilotPdvList = emptyList(),
+                fullInvestiPilotPdvList = emptyList())))
+
+
+        // When
+        val res = useCase.getOperationBanner().test()
+
+        // Then
+        res.assertError(NoDataAvailableException::class.java)
     }
 }

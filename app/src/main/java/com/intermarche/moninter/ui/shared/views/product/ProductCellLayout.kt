@@ -149,7 +149,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
         shoppingCartView.setImageResource(if (isProductReplace) R.drawable.ic_substitution else R.drawable.ic_cart_add)
         model.apply {
-            if (FeatureFlippingConfig.isMarketplaceEnabled()) {
+            if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMarketplacev2Enabled()) {
                 marketPlaceSeller?.let {
                     marketPlaceSellerView.wording = resources?.getString(R.string.solde_by, marketPlaceSeller)?.toHtmlSpanned();
                     marketPlaceSellerView.show()

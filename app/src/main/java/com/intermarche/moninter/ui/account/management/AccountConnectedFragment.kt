@@ -105,7 +105,7 @@ class AccountConnectedFragment : BaseFragment() {
         val safeActivity = activity
         if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
             val intent =
-                    if (FeatureFlippingConfig.isMarketplaceEnabled()) {
+                    if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMarketplacev2Enabled()) {
                         AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
                     } else {
                         AccountOrdersActivity.createIntent(safeActivity)
@@ -208,7 +208,7 @@ class AccountConnectedFragment : BaseFragment() {
         profileView.setOnClickListener { startActivity(AccountInfoActivity.createIntent(it.context)) }
         ordersView.setOnClickListener {
             val intent =
-                    if (FeatureFlippingConfig.isMarketplaceEnabled()) {
+                    if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMarketplacev2Enabled()) {
                         AccountOrdersListWithMarketPlaceActivity.createIntent(it.context)
                     } else {
                         AccountOrdersActivity.createIntent(it.context)
@@ -252,7 +252,7 @@ class AccountConnectedFragment : BaseFragment() {
     }
 
     private fun goToNextActivity(type: AccountConnectedViewModel.NextActivityType) {
-        val intent = when(type) {
+        val intent = when (type) {
             AccountConnectedViewModel.NextActivityType.STICKERS -> StickersActivity.createIntent(requireActivity())
         }
         startActivity(intent)

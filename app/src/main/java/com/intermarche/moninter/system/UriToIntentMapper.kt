@@ -444,7 +444,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
     @SuppressLint("CheckResult")
     private fun ordersIntent(emitter: SingleEmitter<Intent>) {
         if (userSession.isSignedIn()) {
-            if (FeatureFlippingConfig.isMarketplaceEnabled()) {
+            if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMarketplacev2Enabled()) {
                 emitter.onSuccess(AccountOrdersListWithMarketPlaceActivity.createIntent(activity))
             } else {
                 emitter.onSuccess(AccountOrdersActivity.createIntent(activity))

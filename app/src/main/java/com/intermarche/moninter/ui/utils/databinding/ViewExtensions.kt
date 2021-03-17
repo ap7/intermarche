@@ -5,6 +5,7 @@ import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.view.View
+import android.view.View.OnFocusChangeListener
 import android.view.View.OnLayoutChangeListener
 import android.view.ViewGroup.MarginLayoutParams
 import android.widget.EditText
@@ -283,4 +284,9 @@ fun View.showMoreMenu(@MenuRes moreMenuId: Int, onItemSelected: (itemId: Int) ->
         }
         inflate(moreMenuId)
     }.show()
+}
+
+@BindingAdapter("onFocusChanged")
+fun setOnFocusChangedListener(view: View, listener: OnFocusChangeListener) {
+    view.setOnFocusChangeListener(listener)
 }

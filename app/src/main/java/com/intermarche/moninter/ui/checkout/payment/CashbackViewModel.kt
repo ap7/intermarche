@@ -5,6 +5,12 @@ import android.graphics.Typeface
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
+import android.view.KeyEvent
+import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.widget.CompoundButton
+import android.widget.TextView
+import androidx.databinding.Observable
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableDouble
 import androidx.databinding.ObservableField
@@ -15,6 +21,7 @@ import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.observe
@@ -23,6 +30,7 @@ import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.setSpan
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
 
@@ -98,15 +106,49 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase):
      */
     val error = ObservableInt()
 
-    var isStartHintFilled = false
+    fun onActiveChanged(isChecked: Boolean) {
+        if (isChecked) {
+            updateHintDisposable?.dispose()
+            updateHintDisposable = null
+
+            updateAmount(usedAmount.get())
+        } else {
+            reductionsUseCase.setLoyaltyCashback(0.0)
+
+            if (updateHintDisposable == null) {
+                initHintObserver()
+            }
+        }
+    }
+
+    fun onUsedAmountChanged(amount: CharSequence?) {
+        // With old views, each loyalty cashback updates reset this viewmodel and break edition.
+        // So onAmountFocusChanged and onAmountEditorAction are used when MKPV2 is off.
+        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            if (amount != null && isCashbackActive.get()) {
+                updateAmount(amount.toString())
+            }
+        }
+    }
+
+    fun onAmountFocusChanged(view: View?, hasFocus: Boolean) {
+        if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            if (isCashbackActive.get() && !hasFocus) { // just loosing focus
+                updateAmount(usedAmount.get())
+            }
+        }
+    }
+
+    fun onAmountEditorAction(view: TextView?, actionId: Int?, event: KeyEvent?): Boolean {
+        if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                updateAmount(usedAmount.get())
+            }
+        }
+        return false
+    }
 
     fun isValid(): Boolean = !isShown || !isCashbackActive.get() || amountError.get() == 0
-
-    val amountField = DelegatedField<String> { strValue ->
-        val isActive = isCashbackActive.get()
-        val (value, errMessage) = validateAmount(strValue, isActive)
-        Either(value != null, errMessage)
-    }
 
     /* ****************************************
      * Internal
@@ -134,33 +176,31 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase):
                 }
             }
 
+    private fun updateAmount(amount: String?) {
+        val (value, errMessage) = validateAmount(amount, true)
+        amountError.set(errMessage)
+        try {
+            reductionsUseCase.setLoyaltyCashback(value)
+        } catch (e: UseItmReductionsUseCase.PaymentTotalMustBePositiveException) {
+            amountError.set(R.string.cashback_maximum_value)
+        }
+    }
+
     /* ****************************************
      * Lifecycle
      * ****************************************/
 
     private val compositeDisposable = CompositeDisposable()
+    private var updateHintDisposable: Disposable? = null
 
     init {
         reset()
-        compositeDisposable += Observables.combineLatest(usedAmount.observe(), isCashbackActive.observe())
-                .subscribeOn(ItmSchedulers.io())
-                .distinctUntilChanged()
-                .forEach { (strValue, isActive) ->
-                    val (value, errMessage) = validateAmount(strValue, isActive)
-                    amountError.set(errMessage)
-                    try {
-                        reductionsUseCase.setLoyaltyCashback(value)
-                    } catch (e: UseItmReductionsUseCase.PaymentTotalMustBePositiveException) {
-                        amountError.set(R.string.cashback_maximum_value)
-                    }
-                }
     }
 
     fun reset() {
         compositeDisposable.clear()
         usedAmount.set("")
         error.set(0)
-        isStartHintFilled = false
         if (isShown) {
             isLoading.set(true)
             compositeDisposable += reductionsUseCase.getAvailableBalance()
@@ -171,21 +211,22 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase):
                         error.set(0)
                         isCashbackPossible.set(reductionsUseCase.isLoyaltyUsableOnCurrentStore() && balance > .0)
                         maxCashbackAmount.set(balance)
-                        initUsableReductionAmountObserver()
+                        onActiveChanged(isCashbackActive.get())
                     }, ::onError)
         }
     }
 
-    private fun initUsableReductionAmountObserver() {
-        compositeDisposable += reductionsUseCase.usableReductionAmount
+    private fun initHintObserver() {
+        updateHintDisposable = reductionsUseCase.usableReductionAmount
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    if (!isStartHintFilled  ||(usedAmount.get()?.toDouble() ?: 0.0) > it) {
+                    if (usedAmount.get() == "" ||(usedAmount.get()?.toDouble() ?: 0.0) > it) {
                         usedAmount.set(Math.min(maxCashbackAmount.get(), it).round().toString())
-                        isStartHintFilled = true
                     }
                 }, { Timber.e(it) })
+
+        compositeDisposable += updateHintDisposable!!
     }
 
     override fun onCleared() {

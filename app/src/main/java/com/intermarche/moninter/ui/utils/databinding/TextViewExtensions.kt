@@ -217,13 +217,18 @@ fun setTextUrlSpan(textView: TextView, text: String) {
 }
 
 @BindingAdapter("setLinkClickInterceptor")
-fun setLinkClickInterceptor( textView: TextView,textViewLinkHandler: TextViewLinkHandler){
+fun setLinkClickInterceptor( textView: TextView, textViewLinkHandler: TextViewLinkHandler){
     textView.movementMethod = textViewLinkHandler
 }
 
 @BindingAdapter("constraintGuidePercent")
 fun setConstraintGuidePercent(guideline: Guideline, value:Float){
     guideline.setGuidelinePercent(value)
+}
+
+@BindingAdapter("onEditorAction")
+fun setOnEditorActionListener(view: TextView, listener: TextView.OnEditorActionListener) {
+    view.setOnEditorActionListener(listener)
 }
 
 abstract class TextViewLinkHandler : LinkMovementMethod() {

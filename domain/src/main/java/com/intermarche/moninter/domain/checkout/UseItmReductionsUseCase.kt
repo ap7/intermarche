@@ -42,7 +42,7 @@ class UseItmReductionsUseCase(
             benefit: Double = discountAmount,
             coupons: Double = vouchersAmount,
             cashback: Double = cashbackAmount) {
-        if (itmCartPrice - (benefit + coupons + cashback) < 1.0) {
+        if (toCents(itmCartPrice - (benefit + coupons + cashback)) < 100) {
             throw PaymentTotalMustBePositiveException()
         }
     }
@@ -172,5 +172,9 @@ class UseItmReductionsUseCase(
 
     private fun requireAccount(): Account {
         return userProfile.getAccount()?: throw IllegalStateException("Account should be present at this point !")
+    }
+
+    private fun toCents(price: Double): Int {
+        return Math.round(price * 100.0).toInt()
     }
 }

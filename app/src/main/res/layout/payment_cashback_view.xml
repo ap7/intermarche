@@ -27,6 +27,7 @@
             android:drawableStart="@drawable/ic_store_fidelity"
             android:enabled="@{model.isCashbackPossible}"
             android:text="@{CashbackViewModel.getSwitchMessage(context, model.maxCashbackAmount)}"
+            android:onCheckedChanged="@{(view, isChecked) -> model.onActiveChanged(isChecked)}"
             tools:text="Utiliser mon solde fidélité\n17,00€ disponibles"
             />
 
@@ -62,10 +63,8 @@
             android:layout_marginTop="@dimen/value_16dp"
             android:paddingStart="@dimen/value_32dp"
             errorRes="@{model.amountError}"
-            fieldValidator="@{model.amountField}"
             app:isRequired="false"
             >
-
             <EditText
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -75,7 +74,10 @@
                 android:text="@={model.usedAmount}"
                 tools:text="3,14 €"
                 android:imeOptions="actionDone"
-                />
+                android:onTextChanged="@{(text, start, before, count) -> model.onUsedAmountChanged(text)}"
+                onFocusChanged="@{model::onAmountFocusChanged}"
+                onEditorAction="@{model::onAmountEditorAction}"
+            />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
     </LinearLayout>

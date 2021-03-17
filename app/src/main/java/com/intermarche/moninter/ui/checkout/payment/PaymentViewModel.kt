@@ -446,8 +446,12 @@ class PaymentViewModel(
                                 itmReductionsUseCase.cashbackAmount,
                                 itmReductionsUseCase.discountAmount,
                                 itmReductionsUseCase.vouchersAmount))
-
-                        refreshItems()
+                        val index = items.indexOfFirst { it is PaymentDetailsViewModel }
+                        if (index >  -1) {
+                            items.set(index, paymentDetails.get())
+                        } else {
+                            refreshItems()
+                        }
                     }
         }
 

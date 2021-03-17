@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data.loyaltyState
 import com.intermarche.moninter.ui.account.Data.onlineAccount
@@ -55,6 +56,7 @@ class CashbackViewModelTest {
         given(reductionsUseCase.isLoyaltyUsableOnCurrentStore()).willReturn(isLoyaltyUsableOnCurrentStore)
         given(reductionsUseCase.getAvailableBalance()).willReturn(Single.just(balance))
         given(reductionsUseCase.usableReductionAmount).willReturn(Observable.just(usableReductionAmount))
+        given(sharedPref.getBoolean(eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(true)
     }
 
     @Test
@@ -135,6 +137,7 @@ class CashbackViewModelTest {
 
         viewModel.isCashbackActive.set(true)
         viewModel.usedAmount.set(userInput)
+        viewModel.onUsedAmountChanged(userInput)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -142,7 +145,7 @@ class CashbackViewModelTest {
         assertThat(viewModel.isValid()).isTrue()
 
         val arg: ArgumentCaptor<Double> = ArgumentCaptor.forClass(Double::class.java)
-        verify(reductionsUseCase, times(3)).setLoyaltyCashback(capture(arg))
+        verify(reductionsUseCase, times(2)).setLoyaltyCashback(capture(arg))
 
         assertEquals(12.33, arg.allValues.last(), 0.001)
     }
@@ -160,6 +163,7 @@ class CashbackViewModelTest {
 
         viewModel.isCashbackActive.set(true)
         viewModel.usedAmount.set(userInput)
+        viewModel.onUsedAmountChanged(userInput)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -180,6 +184,7 @@ class CashbackViewModelTest {
 
         viewModel.isCashbackActive.set(true)
         viewModel.usedAmount.set(userInput)
+        viewModel.onUsedAmountChanged(userInput)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -220,8 +225,11 @@ class CashbackViewModelTest {
 
         // When
         viewModel.isCashbackActive.set(true)
+        viewModel.onActiveChanged(true)
         viewModel.usedAmount.set(userInput)
+        viewModel.onUsedAmountChanged(userInput)
         viewModel.isCashbackActive.set(false)
+        viewModel.onActiveChanged(false)
 
         // Then
         assertThat(viewModel.isShown).isTrue()
@@ -242,6 +250,7 @@ class CashbackViewModelTest {
 
         // When
         viewModel.isCashbackActive.set(true)
+        viewModel.onActiveChanged(true)
 
         // Then
         val arg: ArgumentCaptor<Double> = ArgumentCaptor.forClass(Double::class.java)
@@ -264,6 +273,7 @@ class CashbackViewModelTest {
         // When
         viewModel.isCashbackActive.set(true)
         viewModel.usedAmount.set(userInput)
+        viewModel.onUsedAmountChanged(userInput)
 
         // Then
         assertThat(viewModel.isShown).isTrue()

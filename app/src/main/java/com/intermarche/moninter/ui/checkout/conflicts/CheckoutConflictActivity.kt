@@ -7,6 +7,7 @@ import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
@@ -58,7 +59,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
     /*   Quantity Picker   */
     /* ******************* */
 
-    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount, offerId = null)
+    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount, offerId = null, stoFormat = null)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
         if (newQuantity == 0) {

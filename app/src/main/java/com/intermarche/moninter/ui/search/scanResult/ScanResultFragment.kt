@@ -182,7 +182,7 @@ class ScanResultFragment : BottomSheetDialogFragment() {
             activity?.let { context ->
                 quantityUpdateParams?.let { paramas ->
                     QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
-                            ?: paramas.quantityIncrementCount, offerId = paramas.offerId)
+                            ?: paramas.quantityIncrementCount, offerId = paramas.offerId, stoFormat = null)
                 }
             }
         })

@@ -192,7 +192,7 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
     }
 
     override fun showQuantityPicker(product: Product, offerId: String?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId)
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = null)
     }
 
     /* ***************** */

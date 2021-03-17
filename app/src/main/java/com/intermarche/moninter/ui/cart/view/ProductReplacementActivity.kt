@@ -7,6 +7,7 @@ import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
@@ -154,14 +155,14 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     /* ***************** */
 
     override fun onShoppingCartClick(model: CellProductModel) {
-        QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null)
+        QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null, stoFormat = null)
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
         tagManager.sendAddToCartECom(model.product, this, 1, 0)
 
     }
 
     override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null)
+        QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null, stoFormat = null)
         tagManager.sendUsedQuantityPicker()
     }
 

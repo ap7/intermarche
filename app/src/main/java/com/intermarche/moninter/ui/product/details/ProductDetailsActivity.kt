@@ -11,6 +11,7 @@ import android.view.View.VISIBLE
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.Toolbar
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductPage
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product

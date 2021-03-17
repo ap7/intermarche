@@ -68,6 +68,7 @@ import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
 import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
 import com.intermarche.moninter.ui.search.scanResult.ScanResultFragment
 import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.GaCheckbox
 import com.intermarche.moninter.ui.splash.QueueActivity
@@ -177,6 +178,7 @@ interface AppComponent {
     fun inject(fragment: AccountDiscountCodeDetailsFragment)
     fun inject(fragment: ProspectusFiltersFragment)
     fun inject(fragment: ProspectusSubFiltersFragment)
+    fun inject(fragment: QuantityPickerDialog)
     fun inject(activity: CheckoutConflictActivity)
     fun inject(activity: GalleriesActivity)
     fun inject(activity: CartItemCommentActivity)
@@ -227,14 +229,15 @@ interface AppComponent {
     fun inject(gaCheckbox: GaCheckbox)
     fun inject(preferencesNutritionInnitListingActivity: PreferencesNutritionInnitListingActivity)
     fun inject(tosFragment: TosFragment)
-    fun inject (tosActivity: TosActivity)
+    fun inject(tosActivity: TosActivity)
     fun inject(shoppingCartActivityV2: ShoppingCartActivityV2)
-    fun inject(activity:ScanStoreNoEcommerceEmptyStateActivity)
+    fun inject(activity: ScanStoreNoEcommerceEmptyStateActivity)
     fun inject(scanResultFragment: ScanResultFragment)
     fun inject(productDetailsFragment: ProductDetailsFragment)
     fun inject(productDetailsFragment: ScanProductDetailsFragment)
     fun inject(scanEmptyFragment: ScanEmptyFragment)
     fun inject(activity: StickersActivity)
     fun inject(activity: ShareStickersActivity)
+
 
 }

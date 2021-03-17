@@ -122,11 +122,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     @Parcelize
     data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
 
-    @Inject lateinit var viewModelFactory:SearchViewModelFactory
+    @Inject lateinit var viewModelFactory: SearchViewModelFactory
 
     val viewModel by lazy {
         viewModelFactory.supply()
-      }
+    }
 
     @Inject
     lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
@@ -253,7 +253,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             isCommingFromHome = true
         }
         autocompleteViewModel.onClickLastQueryBehaviorSubject.observe(this, Observer {
-            if (it.isNotBlank()){
+            if (it.isNotBlank()) {
                 search_last_layout.go(true)
                 scan.go(true)
                 scan_divider.go(true)
@@ -269,11 +269,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                     viewModel.updateItemQuantity(model.product, quantity)
                 }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)),
-                searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
+                                  searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
             }
 
-            override fun onShoppingCartQuantityClick(model: CellProductModel) {
-                QuantityPickerDialog.show(this@SearchActivity, model.product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = model.product.idProduit), offerId = null)
+            override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+                QuantityPickerDialog.show(this@SearchActivity, model.product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = model.product.idProduit), offerId = null, stoFormat = stoFormat)
             }
 
             override fun onAddToFavouriteListClick(product: Product) {
@@ -287,7 +287,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 this@SearchActivity.window.applyDefaultTransitions()
                 startActivity(ProductDetailsActivity.createIntent(this@SearchActivity, product, FROM_FAVOURITE), activityOptions?.toBundle())
             }
-
 
 
         }
@@ -458,6 +457,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onStop() {
+        if (isTagContextInitialized()) {
+            tagContext.updateSearchKeyword(null)
+            tagContext.updateSearchResult(null, null)
+            tagContext.updatePageFilter(null)
+            tagContext.updatePageSort(null)
+        }
         super.onStop()
         tagManager.sendCancelDisplayProductsBySearch()
     }
@@ -475,16 +480,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         searchViewManager.onRestoreInstanceState(savedInstanceState)
     }
 
-    override fun onDestroy() {
-        if (isTagContextInitialized()) {
-            tagContext.updateSearchKeyword(null)
-            tagContext.updateSearchResult(null, null)
-            tagContext.updatePageFilter(null)
-            tagContext.updatePageSort(null)
-        }
-        super.onDestroy()
-
-    }
 
     override fun onBackPressed() {
         if (isCommingFromHome) {
@@ -518,7 +513,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onPathChosen(path: List<ProductCategory>) {
 
-        when(path.size){
+        when (path.size) {
             //this is a universe
             1 -> {
                 ProductShelvesActivity.createIntent(this, path[0])
@@ -531,7 +526,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             3 -> {
                 ProductFamiliesActivity.createIntent(this, path[1], path[0], path[2].id)
             }
-             else -> null
+            else -> null
         }?.let {
             tagManager.tagEvent(this, getString(R.string.interaction_search_product_shelf_item), path.last().name)
             goTo(it)
@@ -548,7 +543,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                filters: List<Query.Filter> = emptyList(),
                                forceReload: Boolean = true) {
         butterFlyViewModel.clearFormat()
-        tagContext.updateQuerySearch(currentTerms)
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
             searchViewManager.clearContent()
             viewModel.setSearchQuery(currentTerms, filters)
@@ -576,10 +570,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         product.marketPlace?.let {
             val offerId = it.offerId
             if (offerId != null) {
-                QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.getIdProduct(), offerId = offerId)?.quantityIncrementCount, offerId = it.offerId)
+                QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.getIdProduct(), offerId = offerId)?.quantityIncrementCount, offerId = it.offerId, stoFormat = null)
             }
         } ?: kotlin.run {
-            QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.idProduit), offerId = null)
+            QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.idProduit), offerId = null, stoFormat = null)
         }
     }
 
@@ -606,7 +600,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
             viewModel.updateItemQuantity(model.product, quantity, offerId = model.product.marketPlace?.offerId)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)),
-        searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
+                                   searchProductData = SearchProductData(autocompleteViewModel.getCurrentKeyword(), autocompleteViewModel.getProductPosition(model.product)))
         tagManager.sendAddToCartFromSearch(model.product)
         tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
 
@@ -649,7 +643,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onShowDetails(product: Product, view: ProductCellLayout) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
-        val quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount ?: 0
+        val quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount
+                ?: 0
         tagManager.sendProductClickECom(this, product, quantity)
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_SEARCH), activityOptions.toBundle())
     }

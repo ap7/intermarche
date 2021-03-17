@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ProductItemViewHolder.ScreenStatus
@@ -106,8 +105,8 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
         return true
     }
 
-    private fun showQuantityPicker(product: Product) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()), offerId = null)
+    private fun showQuantityPicker(product: Product, stoFormat: StoFormat?) {
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()), offerId = null, stoFormat = stoFormat)
     }
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
@@ -115,15 +114,15 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
     }
 
     override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
-        tagManager.sendProductAddBasketCriteo(model.product, null)
         dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
+            tagManager.sendProductAddBasketCriteo(model.product, null, quantity)
             viewModel.updateItemQuantity(model.product, quantity)
             tagManager.sendAddToCartFromShoppingList(model.product)
         }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        showQuantityPicker(model.product)
+    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+        showQuantityPicker(model.product, stoFormat)
     }
 
 
@@ -131,7 +130,7 @@ class FavouriteShoppingListDetailsActivity : NavigableShoppingCartToolbarActivit
         tagManager.sendOpenProductCriteo(product, null)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, productCellLayout, toolbar!!)
         this.window.applyDefaultTransitions()
-        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE,quantityTextInitial = if (productCellLayout.quantityTextView.visibility== View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_FAVOURITE, quantityTextInitial = if (productCellLayout.quantityTextView.visibility == View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
     }
 
     override fun onSearch() {

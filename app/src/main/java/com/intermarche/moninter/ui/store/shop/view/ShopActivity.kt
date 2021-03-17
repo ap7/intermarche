@@ -6,7 +6,7 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
-import androidx.databinding.ObservableBoolean
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
@@ -282,7 +282,7 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
     }
 
     override fun showQuantityPicker(product: Product,offerId: String?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId)
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = null)
     }
 
 

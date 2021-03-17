@@ -243,9 +243,6 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[PAGE_SHOP_NAME_KEY] = shopName?.toSlugify() ?: ""
     }
 
-    fun updateSearchKeyword(keyWord: String?) {
-        screensVariables[SEARCH_KEYWORDS_KEY] = keyWord
-    }
 
     fun updateSearchResult(totalPageNumber: Int?, totalResult: Int?) {
         screensVariables[SEARCH_RESULTS_NUMBER_KEY] = totalResult
@@ -279,9 +276,14 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         }?.map { it.label }?.joinToString(separator = "::")
     }
 
-    fun updateQuerySearch(query: String) {
-        screensVariables[QUERY_SEARCH_KEY] = query
+    fun updateSearchKeyword(keyWord: String?) {
+        screensVariables[SEARCH_KEYWORDS_KEY] = keyWord
     }
+
+    fun getSearchQuery(): String? {
+        return screensVariables[SEARCH_KEYWORDS_KEY] as? String
+    }
+
 
     fun updatePageFilter(filterList: List<UiFilterGroup>?) {
         filterList?.let {
@@ -520,7 +522,6 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val CLASSIC = "classique"
         const val LIST_NAME_KEY = "list_name"
         const val BASKET_ID_KEY = "basket_id"
-        const val QUERY_SEARCH_KEY = "QUERY_SEARCH"
         const val PAGE_FILTER_KEY = "page_filter"
         const val PAGE_SORT_KEY = "page_sort"
         const val USER_SES_OPTIN = "user_ses_optin"
@@ -576,7 +577,8 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
                     bundle.putString(PRODUCT_QUALIFICATION_INNIT, "1::0")
                 }
             } else {
-                val qualificationsCount = (scoreInnit.productInnitQualifications ?: emptyList()).distinct().map { it.key }.count()
+                val qualificationsCount = (scoreInnit.productInnitQualifications
+                        ?: emptyList()).distinct().map { it.key }.count()
                 val avoidablesCount = (scoreInnit.avoidables ?: emptyList()).distinct().count()
                 if (qualificationsCount > 0) {
                     bundle.putString(PRODUCT_QUALIFICATION_INNIT, "${qualificationsCount}::${avoidablesCount}")

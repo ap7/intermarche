@@ -1178,10 +1178,10 @@ class TagManager(private val tagLooper: TagLooper,
 
     }
 
-    fun sendProductAddBasketCriteo(product: Product, stoFormat: StoFormat?) {
+    fun sendProductAddBasketCriteo(product: Product, stoFormat: StoFormat?, quantity: Int) {
         val productId = product.getProductIdStoTracker()
         if (stoFormat != null) {
-            criteoSdkManager.sendBasket(productId, stoFormat)
+            criteoSdkManager.sendBasket(productId, stoFormat, quantity)
         } else {
             criteoSdkManager.sendNativeBasket(productId, product.label)
         }

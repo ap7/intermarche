@@ -121,7 +121,7 @@ class FavouriteProductsViewModel(
 
     interface ProductRegularListener : BaseProductsListListener {
         fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat? = null)
-        fun onShoppingCartQuantityClick(model: CellProductModel)
+        fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat? = null)
         fun onAddToFavouriteListClick(product: Product)
 
     }
@@ -284,11 +284,11 @@ class FavouriteProductsViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ eCommerce ->
-                    productsViewModel.filterIsInstance(ProductItemViewHolder::class.java).forEach {
-                        it.updateShoppingListAvailability(eCommerce)
-                    }
-                },
-                        { error -> Timber.w(error) })
+                               productsViewModel.filterIsInstance(ProductItemViewHolder::class.java).forEach {
+                                   it.updateShoppingListAvailability(eCommerce)
+                               }
+                           },
+                           { error -> Timber.w(error) })
     }
 
     private fun observeShoppingCart() {
@@ -727,10 +727,10 @@ class UsualProductHeaderViewModel(nbrProducts: Int,
 
 
 class AlternativeProductItemViewHolder(cellModel: CellProductModel,
-                                        resources: AndroidResources,
-                                        listener: BaseProductsListListener?,
-                                        isUserConnected: Boolean = false,
-                                        layout: Int=R.layout.alternative_product_item): ProductItemViewHolder(cellModel, resources, listener, expandedViews = hashSetOf(), isUserConnected = isUserConnected, layout = layout) {
+                                       resources: AndroidResources,
+                                       listener: BaseProductsListListener?,
+                                       isUserConnected: Boolean = false,
+                                       layout: Int = R.layout.alternative_product_item) : ProductItemViewHolder(cellModel, resources, listener, expandedViews = hashSetOf(), isUserConnected = isUserConnected, layout = layout) {
 
     fun isOriginValid(): Boolean {
         cellModel.product.productOrigin?.let {
@@ -787,7 +787,7 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
     private var countDownTimerFlashSale: CountDownTimer? = null
     val scoreInnitFormatted: String = cellModel.product.getScoreInnit()?.formattedScore() ?: ""
     val productScoreInnit = cellModel.product.getScoreInnit()
-    val isCategoryVisible = cellModel.product.category?.isNotBlank()?:false
+    val isCategoryVisible = cellModel.product.category?.isNotBlank() ?: false
 
 
     init {
@@ -802,8 +802,8 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
 
     }
 
-    fun getProductCategory(context: Context):String{
-        return cellModel.product.category?.toCategoryFormat(context)?:""
+    fun getProductCategory(context: Context): String {
+        return cellModel.product.category?.toCategoryFormat(context) ?: ""
     }
 
     var isAddToListVisible = listener != null
@@ -845,7 +845,7 @@ open class ProductItemViewHolder(val cellModel: CellProductModel,
 
     fun onShoppingCartQuantityClick(view: View? = null) {
         if (listener is ProductRegularListener) {
-            listener.onShoppingCartQuantityClick(cellModel)
+            listener.onShoppingCartQuantityClick(cellModel, stoFormat)
         }
     }
 

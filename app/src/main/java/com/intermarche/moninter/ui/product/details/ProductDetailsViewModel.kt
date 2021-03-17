@@ -536,7 +536,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                                                      onAddToCart.value = AddToCartParams(model.product, null,productNutrition = null)
                                                  }
 
-                                                 override fun onShoppingCartQuantityClick(model: CellProductModel) {
+                                                 override fun onShoppingCartQuantityClick(model: CellProductModel,stoFormat: StoFormat?) {
                                                      sendAlternativeProductInteraction()
                                                      onOpenQuantityPicker.value = QuantityUpdateParams(model.product,shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount?:0,null)
                                                  }

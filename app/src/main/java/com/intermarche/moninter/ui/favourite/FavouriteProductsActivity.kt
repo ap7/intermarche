@@ -105,8 +105,8 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
         toolbar?.setTitle(R.string.favourite_activity_product_title)
     }
 
-    private fun showQuantityPicker(product: Product) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()), offerId = null)
+    private fun showQuantityPicker(product: Product,stoFormat: StoFormat?) {
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()), offerId = null, stoFormat = stoFormat)
     }
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
@@ -143,7 +143,7 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
 
         override fun onDeleteProductsError() {
             displaySnackbar(R.string.ws_error_delete_usual_product,
-                    R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
+                            R.string.retry, Snackbar.LENGTH_LONG, SnackbarType.ERROR) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
         }
 
         override fun sendScreenStatus(status: ScreenStatus) {
@@ -182,18 +182,18 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
         override fun onQuickViewClose(productId: String) {
         }
 
-        override fun onShoppingCartClick(model: CellProductModel,stoFormat: StoFormat?) {
+        override fun onShoppingCartClick(model: CellProductModel, stoFormat: StoFormat?) {
             dialog = addToShoppingCart(model.product, tagManager = tagManager, action = { quantity ->
                 viewModel.updateItemQuantity(model.product, quantity)
+                tagManager.sendProductAddBasketCriteo(model.product, stoFormat = null, quantity = quantity)
 
             }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(model.product)))
             tagManager.sendAddToCartFromFavourites(model.product)
             tagManager.sendAdjustAddToCartEvent(isMarketPlace = model.product.isMarketPlace)
-            tagManager.sendProductAddBasketCriteo(model.product,stoFormat = null)
         }
 
-        override fun onShoppingCartQuantityClick(model: CellProductModel) {
-            showQuantityPicker(model.product)
+        override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+            showQuantityPicker(model.product, stoFormat)
             tagManager.sendAddToCartFromFavourites(model.product)
         }
 
@@ -201,11 +201,11 @@ class FavouriteProductsActivity : NavigableShoppingCartToolbarActivity(R.layout.
             goTo(StoreLocatorActivity.createIntent(this@FavouriteProductsActivity))
         }
 
-        override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout,stoFormat: StoFormat?) {
-            tagManager.sendOpenProductCriteo(product,stoFormat = null)
+        override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
+            tagManager.sendOpenProductCriteo(product, stoFormat = null)
             val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteProductsActivity, productCellLayout, toolbar!!)
             this@FavouriteProductsActivity.window.applyDefaultTransitions()
-            startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity, product, FROM_FAVOURITE,quantityTextInitial = if (productCellLayout.quantityTextView.visibility== View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
+            startActivity(ProductDetailsActivity.createIntent(this@FavouriteProductsActivity, product, FROM_FAVOURITE, quantityTextInitial = if (productCellLayout.quantityTextView.visibility == View.VISIBLE) productCellLayout.quantityTextView.text.toString() else ""), activityOptions.toBundle())
         }
 
         override fun onStoreStatus(storeStatus: StoreStatus) {

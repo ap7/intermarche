@@ -347,7 +347,7 @@ class ProductListAdapter(private val context: Context,
                 (view.frame_foreground as FrameLayout).foreground = foreground
 
                 view.logo_butterfly.setOnClickListener {
-                    val stoFormatOptionType = butterFlyModel.stoButterfly.option
+                    val stoFormatOptionType = butterFlyModel.stoButterfly.optionType
                     val stoFormatOptionValue = butterFlyModel.stoButterfly.optionValue
                     if (stoFormatOptionType != null && stoFormatOptionValue != null) {
                         tagManager.sendOpenOptionTagCriteo(stoFormat = butterFlyModel.stoButterfly, stoFormatOptionType = stoFormatOptionType)
@@ -461,7 +461,7 @@ class ProductListAdapter(private val context: Context,
 
                 override fun onShoppingCartClick(view: ProductCellLayout, model: CellProductModel) {
                     itemClickListener?.onShoppingCartClick(model)
-                    tagManager.sendProductAddBasketCriteo(model.product, stoFormat)
+                    tagManager.sendProductAddBasketCriteo(model.product, stoFormat, quantity = 1)
                 }
 
                 override fun onShowDetails(product: Product) {

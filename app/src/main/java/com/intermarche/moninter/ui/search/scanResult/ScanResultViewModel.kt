@@ -98,7 +98,7 @@ open class ScanResultViewModel(
         onAddToCart.value= AddToCartParams(model.product,null,null)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel,stoFormat: StoFormat?) {
         onOpenQuantityPicker.value= QuantityUpdateParams(model.product,shoppingCart[model.product.getIdProduct()]?.quantityIncrementCount?:0,null)
     }
 

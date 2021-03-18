@@ -70,7 +70,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel(productDetails:ProductDetails?=null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(),dynamicPositionsRepository = mock(), unavailableRepository = mock())
+    fun viewModel(productDetails: ProductDetails? = null) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock())
 
 
     /* ****************************************
@@ -153,7 +153,6 @@ class ProductDetailsViewModelTest {
         viewModel.initViewModel()
 
 
-
         // When
         viewModel.addToCart()
 
@@ -220,7 +219,7 @@ class ProductDetailsViewModelTest {
         val collector = Product.Collector("label", "url", 2)
 
         val product = product.copy(collector = collector)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock(),dynamicPositionsRepository = mock(), unavailableRepository = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(), stoFormat = mock())
         viewModel.initViewModel()
 
         //Then
@@ -231,7 +230,7 @@ class ProductDetailsViewModelTest {
     fun should_not_have_collector() {
         //given
         val product = product.copy(collector = null)
-        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(),scoreLevelsRepository = mock(),dynamicPositionsRepository = mock(), unavailableRepository = mock())
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product, mock(), productDetails = productDetails, tagManager = tagManager, resources = mock(), tagContext = mock(), scoreLevelsRepository = mock(), dynamicPositionsRepository = mock(), unavailableRepository = mock(),stoFormat = mock())
         viewModel.initViewModel()
 
         //Then
@@ -239,10 +238,10 @@ class ProductDetailsViewModelTest {
     }
 
     @Test
-    fun should_be_minimum_product_info_when_is_catalogue_zero(){
+    fun should_be_minimum_product_info_when_is_catalogue_zero() {
         //given
-        val viewModelTest1= viewModel(productDetails= Data().domain.productDetails.copy(product=product.copy(isAvailableInStore = false)))
-        val viewModelTest2= viewModel(productDetails= Data().domain.productDetails.copy(product=product.copy(isAvailableInStore = null)))
+        val viewModelTest1 = viewModel(productDetails = Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = false)))
+        val viewModelTest2 = viewModel(productDetails = Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = null)))
         //then
         assertThat(viewModelTest1.productInfoUnavailableType).isEqualTo(PRODUCT_NOT_SOLD_IN_PDV)
         assertThat(viewModelTest2.productInfoUnavailableType).isEqualTo(PRODUCT_NOT_SOLD_IN_PDV)
@@ -251,9 +250,9 @@ class ProductDetailsViewModelTest {
     }
 
     @Test
-    fun should_be_unavailable_product_info_when_stock_is_zero_and_isAvailable_in_store_true(){
+    fun should_be_unavailable_product_info_when_stock_is_zero_and_isAvailable_in_store_true() {
         //given
-        val viewModelTest1= viewModel(productDetails= Data().domain.productDetails.copy(product=product.copy(isAvailableInStore = true,stock = 0)))
+        val viewModelTest1 = viewModel(productDetails = Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, stock = 0)))
         //then
         assertThat(viewModelTest1.productInfoUnavailableType).isEqualTo(PRODUCT_STOCK_ZERO)
 
@@ -261,12 +260,12 @@ class ProductDetailsViewModelTest {
 
 
     @Test
-    fun should_be_available_product_info_when_stock_is_not_zero_and_isAvailable_in_store_true(){
+    fun should_be_available_product_info_when_stock_is_not_zero_and_isAvailable_in_store_true() {
         //given
-        val viewModelTest1= viewModel(productDetails= Data().domain.productDetails.copy(product=product.copy(isAvailableInStore = true,stock = 10)))
+        val viewModelTest1 = viewModel(productDetails = Data().domain.productDetails.copy(product = product.copy(isAvailableInStore = true, stock = 10)))
         //then
         assertThat(viewModelTest1.productInfoUnavailableType).isNull()
-     }
+    }
 
     /* ****************************************
      * Helpers

@@ -88,6 +88,8 @@ interface UserShoppingCartRepository {
     //Get new cart total items count
     fun getTotalItemsV2(): Int
 
+    fun isStillEventsToProcess() : Single<Boolean>
+
 }
 
 /**

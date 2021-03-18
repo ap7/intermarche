@@ -919,6 +919,10 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
         }.count()
     }
 
+    override fun isStillEventsToProcess(): Single<Boolean> {
+        return dao.isStillEventsToProcess()
+    }
+
 }
 
 private fun DaoCartEvent.toItem(marketPlace: ProductMarketPlace?) = SnapshotItem(

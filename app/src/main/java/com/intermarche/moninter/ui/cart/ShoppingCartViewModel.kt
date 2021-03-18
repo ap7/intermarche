@@ -327,7 +327,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
     fun getDeliveriesObservable(isRetry: Boolean): Observable<Deliveries> {
-        return (if (isRetry) deliveriesUseCase.retryStepOne() else observeDeliveries())
+        return shoppingCart.isStillEventsToProcess()
+                .flatMap {
+                    if (isRetry || it) deliveriesUseCase.retryStepOne() else observeDeliveries()
+                }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .flatMapObservable { conflictCheck(it) }

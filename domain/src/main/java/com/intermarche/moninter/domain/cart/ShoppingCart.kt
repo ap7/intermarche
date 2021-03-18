@@ -28,6 +28,7 @@ import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
 import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
@@ -244,6 +245,8 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     .startWith(getItems(cartType))
                     .distinctUntilChanged()
                     .subscribeOn(ItmSchedulers.computation())
+
+    fun isStillEventsToProcess(): Single<Boolean> = shoppingCartRepository.isStillEventsToProcess()
 
     private fun storeLotList(syncedItems: Optional<SynchronizedItems>) {
         syncedItems.value?.let { synchronizedItems ->

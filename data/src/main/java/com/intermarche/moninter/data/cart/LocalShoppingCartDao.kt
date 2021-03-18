@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isMarketplacev2Enabled
+import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
 import io.reactivex.Completable
@@ -121,6 +122,11 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         emitter.onSuccess(sortedEvents)
     }
 
+    fun isStillEventsToProcess(): Single<Boolean> = Single.create {
+        val events = (if (isMarketplacev2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents()).filter { it.type != SNAPSHOT }
+        it.onSuccess(!events.isNullOrEmpty())
+    }
+
     fun removeSellerEvents(sellerId: String) {
         wrappedDao.removeSellerEvents(sellerId)
     }
@@ -137,8 +143,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
                         detailsPaniers: DetailsPaniers?,
                         isUserConnected: Boolean,
                         cartId: String?,
-                        isPresentAlcoholProduct: Boolean)
-            = Completable.create { emitter ->
+                        isPresentAlcoholProduct: Boolean) = Completable.create { emitter ->
         wrappedDao.replaceSnapshot(validatedEventIds, newEvents, isUserConnected)
         writeDetailsPaniers(detailsPaniers)
         writeLastSnapshotDate(lastSnapshotDate)

@@ -1,9 +1,15 @@
 package com.intermarche.moninter.data.network
 
+import com.intermarche.moninter.data.util.UUIDWrapper
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import okhttp3.*
+import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
+import okhttp3.MediaType
+import okhttp3.Protocol
+import okhttp3.Request
+import okhttp3.Response
+import okhttp3.ResponseBody
 import timber.log.Timber
 
 
@@ -15,6 +21,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     companion object {
         const val PLATFORM_HEADER = "X-Red-Device"
         const val VERSION_HEADER = "X-Red-Version"
+        const val SESSION_ID_HEADER = "X-ITM-SESSION-ID"
         const val TRACE_ID = "X-Red-TraceId"
         const val ERROR = "X-Red-Error"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
@@ -44,7 +51,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
         var firstToken = tokenProvider.getAccessToken()
 
-        if (tokenProvider.needRefresh||firstToken==null) {
+        if (tokenProvider.needRefresh || firstToken == null) {
             firstToken = blockRefresh(false)
             if (firstToken == null) {
                 reporter.reportError("Token is null\nrcId:${onlinePreferences.getAuthProfile()?.accountId}\napi:${chain.request().url()}")
@@ -104,6 +111,9 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
                     .apply {
                         if (request.header(PLATFORM_HEADER) == null) addHeader(PLATFORM_HEADER, config.platformId)
                         addHeader(VERSION_HEADER, config.appVersion)
+                        UUIDWrapper.getSessionId()?.let {
+                            addHeader(SESSION_ID_HEADER, it)
+                        }
                         accessToken?.let {
                             addHeader("Authorization", "Bearer $it")
                         }

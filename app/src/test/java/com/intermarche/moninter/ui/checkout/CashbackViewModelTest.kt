@@ -268,8 +268,7 @@ class CashbackViewModelTest {
         val userInput = "12.33"
 
         given(reductionsUseCase.setLoyaltyCashback(any())).willThrow(UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class.java)
-        viewModel = CashbackViewModel(reductionsUseCase)
-
+ 
         // When
         viewModel.isCashbackActive.set(true)
         viewModel.usedAmount.set(userInput)

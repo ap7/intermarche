@@ -161,7 +161,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
+    override fun onShoppingCartQuantityClick(model: CellProductModel,stoFormat: StoFormat?) {
         QuantityPickerDialog.show(this, model.product, model.quantity, true, offerId = null, stoFormat = null)
         tagManager.sendUsedQuantityPicker()
     }
@@ -224,7 +224,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(product: Product, view: ProductCellLayout) {
+    override fun onShowDetails(product: Product, view: ProductCellLayout,stoFormat: StoFormat?) {
         // No. Do not go to details.
     }
 

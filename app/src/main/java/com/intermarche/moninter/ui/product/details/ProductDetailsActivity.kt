@@ -59,8 +59,9 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
         private const val EXTRA_UNIVERSE_NAME = "universe_name"
         private const val EXTRA_SHELF_NAME = "shelf_name"
         private const val EXTRA_FAMILY_NAME = "family_name"
-        private const val QUANTITY_IN_CART_NAME ="quantity_in_cart_name"
-        fun createIntent(context: Context, product: Product, from: OpenedFrom?, universeName: String? = null, shelfName: String? = null, familyName: String? = null, quantityTextInitial:String=""): Intent =
+        private const val QUANTITY_IN_CART_NAME = "quantity_in_cart_name"
+        private const val EXTRA_STO_FORMAT = "STO_FORMAT"
+        fun createIntent(context: Context, product: Product, from: OpenedFrom?, universeName: String? = null, shelfName: String? = null, familyName: String? = null, quantityTextInitial: String = "", stoFormat: StoFormat? = null): Intent =
                 context.intentFor<ProductDetailsActivity>()
                         .apply {
                             putExtra(EXTRA_PRODUCT, product)
@@ -68,7 +69,8 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
                             if (universeName != null) putExtra(EXTRA_UNIVERSE_NAME, universeName)
                             if (shelfName != null) putExtra(EXTRA_SHELF_NAME, shelfName)
                             if (familyName != null) putExtra(EXTRA_FAMILY_NAME, familyName)
-                            putExtra(QUANTITY_IN_CART_NAME,quantityTextInitial)
+                            if (stoFormat != null) putExtra(EXTRA_STO_FORMAT, stoFormat)
+                            putExtra(QUANTITY_IN_CART_NAME, quantityTextInitial)
                         }
 
 
@@ -145,7 +147,10 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
         val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
         val transition = window.sharedElementEnterTransition
 
-        viewModel = getViewModel { productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext,intent.getStringExtra(QUANTITY_IN_CART_NAME)?:"") }
+        viewModel = getViewModel {
+            productDetailsViewModelFactory.supply(product, productDetails, tagManager, tagContext, intent.getStringExtra(QUANTITY_IN_CART_NAME)
+                    ?: "", stoFormat = intent.getSerializableExtra(EXTRA_STO_FORMAT) as? StoFormat)
+        }
         if (openedFrom?.hasTransition != true) {
             viewModel.initViewModel()
         } else {
@@ -156,10 +161,10 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
             FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
             FROM_PRODUCT_FAMILY -> {
                 viewModel.storeId.subscribe({
-                    tagManager.sendProductDetailsFromProductsListOfStore(it)
-                }, {
-                    Timber.e(it.toString())
-                })
+                                                tagManager.sendProductDetailsFromProductsListOfStore(it)
+                                            }, {
+                                                Timber.e(it.toString())
+                                            })
             }
             FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
         }
@@ -218,9 +223,6 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this@ProductDetailsActivity, shoppingListItem)
     }
-
-
-
 
 
     /** Enum used to construct the TabItems

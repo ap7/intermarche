@@ -9,6 +9,7 @@ import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.criteo.storetailsdk.view.StoFormatOptionType
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
@@ -40,18 +41,18 @@ import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 
-abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRes val layoutId:Int) : BaseFragment(), ProductListViewManager.Callbacks {
+abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutRes val layoutId: Int) : BaseFragment(), ProductListViewManager.Callbacks {
 
     abstract var viewModelFactory: T
-    val viewModel by  lazy {
+    val viewModel by lazy {
         return@lazy getViewModel {
             viewModelFactory.supply()
-        }}
+        }
+    }
     private val disposables = CompositeDisposable()
 
     private val lastFilledFilterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
-
 
 
     private lateinit var recyclerView: EmptyRecyclerView
@@ -59,8 +60,8 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
     private var delegate: Delegate? = null
     private var dialog: AlertDialog? = null
 
-    abstract val luckyCartPosition  :Int
-    abstract val luckyCartRepeatAfter :Int
+    abstract val luckyCartPosition: Int
+    abstract val luckyCartRepeatAfter: Int
 
     abstract fun injectViewModel()
     override fun onAttach(context: Context) {
@@ -77,7 +78,7 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
         super.onDetach()
     }
 
-    abstract fun getIdLuckyCart() : String
+    abstract fun getIdLuckyCart(): String
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -99,7 +100,6 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
                                                         tagManager = tagManager)
 
     }
-
 
 
     private fun setupBanner() {
@@ -149,7 +149,6 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
     }
 
 
-
     /* ***************** */
     /*    View Manager   */
     /* ***************** */
@@ -182,8 +181,8 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
         sendAddToCart(model.product)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        delegate?.showQuantityPicker(model.product, model.offerId)
+    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+        delegate?.showQuantityPicker(model.product, model.offerId, stoFormat)
         tagManager.sendUsedQuantityPicker()
         sendAddToCart(model.product)
 
@@ -236,8 +235,8 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(product: Product, view: ProductCellLayout) {
-        delegate?.onShowDetails(product, view)
+    override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
+        delegate?.onShowDetails(product, view, stoFormat)
     }
 
     /* ***************** */
@@ -267,9 +266,9 @@ abstract class BaseListProductFragment<T: ProductListViewModelFactory>(@LayoutRe
     /* ***************** */
 
     interface Delegate {
-        fun showQuantityPicker(product: Product, offerId:String?)
+        fun showQuantityPicker(product: Product, offerId: String?,stoFormat: StoFormat?)
         fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>)
         fun showSort()
-        fun onShowDetails(product: Product, view: ProductCellLayout)
+        fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?)
     }
 }

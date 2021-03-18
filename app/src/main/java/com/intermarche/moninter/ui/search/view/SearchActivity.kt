@@ -285,7 +285,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 tagManager.tagEvent(this@SearchActivity, getString(R.string.interaction_search_product_product_item), product.idProduit)
                 val activityOptions = toolbar?.let { ProductDetailsActivity.makeTransitionAnimations(this@SearchActivity, productCellLayout, it) }
                 this@SearchActivity.window.applyDefaultTransitions()
-                startActivity(ProductDetailsActivity.createIntent(this@SearchActivity, product, FROM_FAVOURITE), activityOptions?.toBundle())
+                startActivity(ProductDetailsActivity.createIntent(this@SearchActivity, product, FROM_FAVOURITE, stoFormat = stoFormat), activityOptions?.toBundle())
             }
 
 
@@ -566,14 +566,14 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     }
 
-    private fun showQuantityPicker(product: Product) {
+    private fun showQuantityPicker(product: Product, stoFormat: StoFormat?) {
         product.marketPlace?.let {
             val offerId = it.offerId
             if (offerId != null) {
-                QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.getIdProduct(), offerId = offerId)?.quantityIncrementCount, offerId = it.offerId, stoFormat = null)
+                QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.getIdProduct(), offerId = offerId)?.quantityIncrementCount, offerId = it.offerId, stoFormat = stoFormat)
             }
         } ?: kotlin.run {
-            QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.idProduit), offerId = null, stoFormat = null)
+            QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.idProduit), offerId = null, stoFormat = stoFormat)
         }
     }
 
@@ -606,8 +606,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        showQuantityPicker(model.product)
+    override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
+        showQuantityPicker(model.product, stoFormat)
         tagManager.sendUsedQuantityPicker()
         tagManager.sendAddToCartFromSearch(model.product)
     }
@@ -640,13 +640,13 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         viewModel.removeFilter(filter)
     }
 
-    override fun onShowDetails(product: Product, view: ProductCellLayout) {
+    override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
         val quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount
                 ?: 0
         tagManager.sendProductClickECom(this, product, quantity)
-        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_SEARCH), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_SEARCH, stoFormat = stoFormat), activityOptions.toBundle())
     }
 
     override fun onAddToShoppingListClick(product: Product) {

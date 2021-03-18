@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.product.families.view
 import android.app.Activity
 import android.os.Bundle
 import android.view.View
-import androidx.databinding.ViewDataBinding
 import com.criteo.storetailsdk.view.managing.StoPageType.StoProductsListPage
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
@@ -27,22 +26,17 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
-import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
-import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -191,8 +185,8 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
         tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
     }
 
-    override fun showQuantityPicker(product: Product, offerId: String?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = null)
+    override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = stoFormat)
     }
 
     /* ***************** */
@@ -212,12 +206,12 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
     /* ****************************************
      * Details
      * ****************************************/
-    override fun onShowDetails(product: Product, view: ProductCellLayout) {
+    override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
         tagManager.sendProductClickECom(this, product, viewModel.getShoppingCartItem(product.getIdProduct(product.marketPlace?.offerId), product.marketPlace?.offerId)?.quantityIncrementCount
                 ?: 0)
-        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY, universeName = universe.name, shelfName = shelf.name, familyName = viewManager.getCurrentFamilyName(),quantityTextInitial = if (view.quantityTextView.visibility==View.VISIBLE) view.quantityTextView.text.toString() else ""), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY, universeName = universe.name, shelfName = shelf.name, familyName = viewManager.getCurrentFamilyName(), quantityTextInitial = if (view.quantityTextView.visibility == View.VISIBLE) view.quantityTextView.text.toString() else "", stoFormat = stoFormat), activityOptions.toBundle())
     }
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {

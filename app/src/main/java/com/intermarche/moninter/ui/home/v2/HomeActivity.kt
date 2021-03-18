@@ -224,7 +224,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
                     override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout, stoFormat: StoFormat?) {
                         tagManager.sendOpenProductCriteo(product, stoFormat)
-                        goTo(ProductDetailsActivity.createIntent(this@HomeActivity, product, FROM_FLAGSHIP))
+                        goTo(ProductDetailsActivity.createIntent(this@HomeActivity, product, FROM_FLAGSHIP, stoFormat = stoFormat))
                     }
                 }, resources = AndroidResources(this), bannerClickListener = this, tagManager = tagManager)
             }

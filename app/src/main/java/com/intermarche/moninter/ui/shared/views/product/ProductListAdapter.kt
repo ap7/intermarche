@@ -66,6 +66,7 @@ class ProductListAdapter(private val context: Context,
 
     //Banner position, unreachable by default.
     private var bannerPosition = 100000
+
     //Banner display period, unreachable by default.
     private var bannerRepeatAfterPosition = Int.MAX_VALUE
 
@@ -87,7 +88,7 @@ class ProductListAdapter(private val context: Context,
         }
     }
 
-    inline fun <T> addBannersToModules(positions: List<Int>, originalItems: ArrayList<T>, itemCreator: () -> T) : ArrayList<T>{
+    inline fun <T> addBannersToModules(positions: List<Int>, originalItems: ArrayList<T>, itemCreator: () -> T): ArrayList<T> {
         positions.forEachIndexed { indexInPositions, valueOfPostion ->
             //When we add a banner it shifts the indexes of the products
             //We need to take it in count when we add multiple banners
@@ -156,9 +157,9 @@ class ProductListAdapter(private val context: Context,
                                                                       },
                                                                       flashSale = it,
                                                                       show = {
-                                                                          flashSaleContainer.flash_sale_chronometer.textSize=9F
-                                                                          flashSaleContainer.flash_sale_number.textSize=9F
-                                                                          flashSaleContainer.flash_sale_title.textSize=9F
+                                                                          flashSaleContainer.flash_sale_chronometer.textSize = 9F
+                                                                          flashSaleContainer.flash_sale_number.textSize = 9F
+                                                                          flashSaleContainer.flash_sale_title.textSize = 9F
                                                                           flashSaleContainer.show(true)
                                                                           flashSaleContainer.flash_sale_number.wording = resources?.getString(R.string.flash_sale_stock, model.product.stock)
                                                                                   ?: ""
@@ -229,7 +230,7 @@ class ProductListAdapter(private val context: Context,
     }
 
     override fun getItemViewType(position: Int): Int {
-        return when(getItem(position)){
+        return when (getItem(position)) {
             is CellProductModel -> PRODUCT.ordinal
             is ButterFlyModel -> BUTTERFLY.ordinal
             is LuckyCartBannerModel -> LUCKY_CART.ordinal
@@ -285,11 +286,11 @@ class ProductListAdapter(private val context: Context,
 
     interface ItemCallBacks {
         fun onShoppingCartClick(model: CellProductModel)
-        fun onShoppingCartQuantityClick(model: CellProductModel)
+        fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?)
         fun onInnitScoreDisplayed(view: View, customScore: Boolean)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
-        fun onShowDetails(product: Product, view: ProductCellLayout, position: Int)
+        fun onShowDetails(product: Product, view: ProductCellLayout, position: Int, stoFormat: StoFormat?)
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)
         fun openRedirectButterFly(stoFormatOptionValue: String, stoFormatOptionType: StoFormatOptionType)
@@ -317,7 +318,7 @@ class ProductListAdapter(private val context: Context,
                     if (productBrowsed != null && sendBrowseTag) {
                         tagManager.sendBrowseTagCriteo(it, productBrowsed)
                     }
-                    sendBrowseTag=true
+                    sendBrowseTag = true
                 }
                 value?.product?.toCellModel(value.itemShoppingCart, Locale.FRANCE, AndroidResources(view.context))?.let { cellModel ->
                     productCellLayout.show()
@@ -455,8 +456,7 @@ class ProductListAdapter(private val context: Context,
 
 
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: CellProductModel) {
-                    itemClickListener?.onShoppingCartQuantityClick(model)
-
+                    itemClickListener?.onShoppingCartQuantityClick(model, stoFormat)
                 }
 
                 override fun onShoppingCartClick(view: ProductCellLayout, model: CellProductModel) {
@@ -465,7 +465,7 @@ class ProductListAdapter(private val context: Context,
                 }
 
                 override fun onShowDetails(product: Product) {
-                    itemClickListener?.onShowDetails(product, productCellLayout, position)
+                    itemClickListener?.onShowDetails(product, productCellLayout, position, stoFormat)
                     tagManager.sendOpenProductCriteo(product, stoFormat)
 
                 }

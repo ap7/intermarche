@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.criteo.storetailsdk.view.StoFormatOptionType
+import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -159,8 +160,8 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onShoppingCartClick(model)
     }
 
-    override fun onShoppingCartQuantityClick(model: CellProductModel) {
-        callbacks?.onShoppingCartQuantityClick(model)
+    override fun onShoppingCartQuantityClick(model: CellProductModel,stoFormat: StoFormat?) {
+        callbacks?.onShoppingCartQuantityClick(model,stoFormat)
     }
 
     override fun onInnitScoreDisplayed(view: View, customScore: Boolean) {
@@ -179,9 +180,9 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onRetryRequested()
     }
 
-    override fun onShowDetails(product: Product, view: ProductCellLayout, position: Int) {
+    override fun onShowDetails(product: Product, view: ProductCellLayout, position: Int, stoFormat: StoFormat?) {
         tagContext.updateProductProperties(product, position)
-        callbacks?.onShowDetails(product, view)
+        callbacks?.onShowDetails(product, view, stoFormat)
     }
 
     override fun onAddToShoppingListClick(product: Product) {
@@ -202,14 +203,14 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
 
     interface Callbacks {
         fun onShoppingCartClick(model: CellProductModel)
-        fun onShoppingCartQuantityClick(model: CellProductModel)
+        fun onShoppingCartQuantityClick(model: CellProductModel,stoFormat: StoFormat?)
         fun onInnitDisplayed(view: View, customScore: Boolean)
         fun onSortClick()
         fun onFilterClick()
         fun onFilterDelete(filter: Query.Filter)
         fun onNextPageRequested()
         fun onRetryRequested()
-        fun onShowDetails(product: Product, view: ProductCellLayout)
+        fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?)
         fun onQuickViewOpened(product: Product)
         fun onAddToShoppingListClick(product: Product)
         fun onFlashSaleFinished(productId: String)

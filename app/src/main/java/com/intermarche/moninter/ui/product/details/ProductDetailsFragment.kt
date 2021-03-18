@@ -172,8 +172,8 @@ open class ProductDetailsFragment : BaseFragment() {
         viewModel.onExpendLabels.observe(viewLifecycleOwner, Observer { expanded ->
             if (expanded) {
                 Handler().postDelayed({
-                    scrollToView(binding.root.findViewById(R.id.product_qualification_details), false)
-                }, DELAY_TIME_SCROLL)
+                                          scrollToView(binding.root.findViewById(R.id.product_qualification_details), false)
+                                      }, DELAY_TIME_SCROLL)
             }
         })
 
@@ -192,12 +192,12 @@ open class ProductDetailsFragment : BaseFragment() {
 
                 if (isScrollToNutritionTableEnabled) {
                     Handler().postDelayed({
-                        activity?.let {
-                            if (!it.isFinishing) scrollToView(binding.nutritionTable, true)
-                        }
+                                              activity?.let {
+                                                  if (!it.isFinishing) scrollToView(binding.nutritionTable, true)
+                                              }
 
 
-                    }, DELAY_TIME_SCROLL)
+                                          }, DELAY_TIME_SCROLL)
 
                 } else {
                     isScrollToNutritionTableEnabled = true
@@ -209,9 +209,9 @@ open class ProductDetailsFragment : BaseFragment() {
         })
         viewModel.scrollToAlternativesObservable.observe(viewLifecycleOwner, Observer {
             Handler().postDelayed({
-                scrollToView(binding.productAlternativesContainer, true)
+                                      scrollToView(binding.productAlternativesContainer, true)
 
-            }, DELAY_TIME_SCROLL)
+                                  }, DELAY_TIME_SCROLL)
         })
         binding.nutritionTabs.getTabAt(1)?.apply {
             this.customView = layoutInflater.inflate(R.layout.innit_tab_layout, container, false)
@@ -233,6 +233,7 @@ open class ProductDetailsFragment : BaseFragment() {
         viewModel.onAddToCart.observe(viewLifecycleOwner, Observer { addToCartParams ->
             addToShoppingCart(addToCartParams.product, tagManager = tagManager, isInDetails = true, productNutrition = addToCartParams.productNutrition, action = { quantity ->
                 viewModel.updateItemQuantity(addToCartParams.product, quantity, offerId = addToCartParams.offerId)
+                tagManager.sendProductAddBasketCriteo(product = addToCartParams.product, stoFormat = viewModel.stoFormat, quantity = quantity)
             }, isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(listOf(addToCartParams.product)))
             tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
         })
@@ -250,7 +251,7 @@ open class ProductDetailsFragment : BaseFragment() {
             activity?.let { context ->
                 quantityUpdateParams?.let { paramas ->
                     QuantityPickerDialog.show(context, paramas.product, viewModel.shoppingCart.lotListProducts?.firstOrNull { paramas.product.idProduit == it.productId }?.quantity
-                            ?: paramas.quantityIncrementCount, offerId = paramas.offerId, stoFormat = null)
+                            ?: paramas.quantityIncrementCount, offerId = paramas.offerId, stoFormat = viewModel.stoFormat)
                 }
             }
         })
@@ -331,7 +332,7 @@ open class ProductDetailsFragment : BaseFragment() {
         })
 
         viewModel.scoreInnitExplanationClickedObservable.observe(viewLifecycleOwner, Observer {
-            activity?.let {context->
+            activity?.let { context ->
                 tagManager.tagEvent(context, appellant = getString(R.string.interaction_affichage_popin), eventLabel = getString(R.string.event_label_innit))
                 ScoreInnitExplanationDialogFragment.newInstance(customScore = it).apply {
                     this.show(context.supportFragmentManager, "InnitExplanationDialogFragment")
@@ -365,11 +366,11 @@ open class ProductDetailsFragment : BaseFragment() {
             }
         })
         viewModel.detailsLoadedObservable.observe(viewLifecycleOwner, Observer {
-           if (viewModel.productUnavailable) {
-               (activity as? BaseActivity)?.apply {
-                   screenshotUsabilla = getScreenshotBitmapFromView(view)
-               }
-           }
+            if (viewModel.productUnavailable) {
+                (activity as? BaseActivity)?.apply {
+                    screenshotUsabilla = getScreenshotBitmapFromView(view)
+                }
+            }
         })
         initHighlights()
 
@@ -392,9 +393,9 @@ open class ProductDetailsFragment : BaseFragment() {
                 viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
                     val viewHighlighted = if (it) binding.root.findViewById<View>(R.id.image_avoid_score) else binding.root.findViewById<View>(R.id.divider_score_container)
                     highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc,
-                     onTargetDismissed = { view: TapTargetView?, userInitiated: Boolean ->
-                            highlightSequence()
-                    })
+                                                 onTargetDismissed = { view: TapTargetView?, userInitiated: Boolean ->
+                                                     highlightSequence()
+                                                 })
                 }
             }
         }
@@ -411,9 +412,9 @@ open class ProductDetailsFragment : BaseFragment() {
         (activity as? AppCompatActivity)?.let { context ->
             scrollToViewDelayedAndTrigger(binding.root.findViewById<View>(R.id.text_additives_know_more)) {
                 highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_ADDITIVES, binding.root.findViewById<View>(R.id.text_additives_know_more), R.string.score_highlight_product_additives_title, R.string.score_highlight_product_additives_desc,
-                 onTargetDismissed = { view: TapTargetView?, userInitiated: Boolean ->
-                        resetScreenStateAfterHighlightsDisplay()
-                    })
+                                             onTargetDismissed = { view: TapTargetView?, userInitiated: Boolean ->
+                                                 resetScreenStateAfterHighlightsDisplay()
+                                             })
             }
         }
     }
@@ -426,9 +427,9 @@ open class ProductDetailsFragment : BaseFragment() {
 
     private fun scrollToViewDelayedAndTrigger(view: View, funct: () -> Unit = { }) {
         Handler().postDelayed({
-            binding.scrollView.smoothScrollBy(0, binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - binding.navBarSectionsProduct.height - (binding.scrollView.height / 2))
-            Handler().postDelayed({ funct.invoke() }, DELAY_TIME_SCROLL)
-        }, DELAY_TIME_SCROLL)
+                                  binding.scrollView.smoothScrollBy(0, binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - binding.navBarSectionsProduct.height - (binding.scrollView.height / 2))
+                                  Handler().postDelayed({ funct.invoke() }, DELAY_TIME_SCROLL)
+                              }, DELAY_TIME_SCROLL)
     }
     //endregion
 
@@ -472,8 +473,8 @@ open class ProductDetailsFragment : BaseFragment() {
                 it.startSmoothScroll(smoothScroller)
             }
             Handler().postDelayed({
-                scrollToView(binding.root.findViewById<View>(R.id.description_label_innit), true)
-            }, DELAY_TIME_SCROLL)
+                                      scrollToView(binding.root.findViewById<View>(R.id.description_label_innit), true)
+                                  }, DELAY_TIME_SCROLL)
         }
 
     }

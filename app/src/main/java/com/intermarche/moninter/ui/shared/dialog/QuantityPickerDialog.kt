@@ -143,7 +143,9 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     }
 
     override fun onQuantityItemPicked(item: Item) {
-        tagManager.sendProductAddBasketCriteo(product, stoFormat, item.units - selectedQuantityIncrementCount)
+        if (stoFormat != null) {
+            tagManager.sendProductAddBasketCriteo(product, stoFormat, item.units - selectedQuantityIncrementCount)
+        }
         listener?.onQuantityItemPicked(product, item.units, selectedQuantityIncrementCount, offerId)
         dismiss()
     }

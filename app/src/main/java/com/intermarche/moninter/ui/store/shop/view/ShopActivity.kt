@@ -54,7 +54,7 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
 
-class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop_activity, Type.SHELVES, useNavigableCoordinatorLayout = false),
+class ShopActivity : NavigableShoppingCartToolbarActivity(R.layout.product_shop_activity, Type.SHELVES, useNavigableCoordinatorLayout = false),
         QuantityPickerDialog.OnDialogInteractionListener,
         BaseListProductFragment.Delegate,
         ShopViewModelListener,
@@ -100,8 +100,9 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
                             navigationDrawerContentView,
                             onFiltersSelectionUpdate = {
                                 tagContext.updatePageFilter(it)
-                                tagManager.tagScreenView(this,screenName)
-                                viewManager.currentFragment?.applyFilters(it) },
+                                tagManager.tagScreenView(this, screenName)
+                                viewManager.currentFragment?.applyFilters(it)
+                            },
                             onFilterClosed = ::onFilterClosed)
     }
 
@@ -109,8 +110,9 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
         SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = { sort ->
                 tagContext.updatePageSort(sort)
-                tagManager.tagScreenView(this@ShopActivity,screenName)
-                viewManager.currentFragment?.applySort(sort) }
+                tagManager.tagScreenView(this@ShopActivity, screenName)
+                viewManager.currentFragment?.applySort(sort)
+            }
         }
     }
 
@@ -281,8 +283,8 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
 
     }
 
-    override fun showQuantityPicker(product: Product,offerId: String?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = null)
+    override fun showQuantityPicker(product: Product, offerId: String?,stoFormat: StoFormat?) {
+        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = stoFormat)
     }
 
 
@@ -303,13 +305,14 @@ class ShopActivity : NavigableShoppingCartToolbarActivity (R.layout.product_shop
     /* ****************************************
      * Details
      * ****************************************/
-    override fun onShowDetails(product: Product, view: ProductCellLayout) {
-        tagManager.sendOpenProductCriteo(product,null)
-        tagManager.sendProductClickECom(product = product, context = this, quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount ?: 0)
+    override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
+        tagManager.sendOpenProductCriteo(product, null)
+        tagManager.sendProductClickECom(product = product, context = this, quantity = viewModel.getShoppingCartItem(product.getIdProduct())?.quantityIncrementCount
+                ?: 0)
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
         val openFrom = if (isPromotionsById(shopId)) FROM_PROMOTION else FROM_SHOP
-        startActivity(ProductDetailsActivity.createIntent(this, product, openFrom,quantityTextInitial = if (view.quantityTextView.visibility==View.VISIBLE) view.quantityTextView.text.toString() else ""), activityOptions.toBundle())
+        startActivity(ProductDetailsActivity.createIntent(this, product, openFrom, quantityTextInitial = if (view.quantityTextView.visibility == View.VISIBLE) view.quantityTextView.text.toString() else "", stoFormat = stoFormat), activityOptions.toBundle())
     }
 
     override fun onSearch() {

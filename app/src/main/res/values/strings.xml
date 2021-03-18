@@ -2064,8 +2064,9 @@
     <string name="scan_title_empty_state_quick_view">Produit non reconnu</string>
     <string name="scan_title_unknown">Produit inconnu</string>
     <string name="scan_message_unknown">Aucun résultat ne correspond à cette recherche</string>
-    <string name="scan_title_error">Problème de connexion</string>
-    <string name="scan_message_error">Une erreur est survenue, veuillez réessayer</string>
+    <string name="scan_title_error">On vous a perdu !</string>
+    <string name="scan_message_error">Il y a eu un souci de connexion. Essayez de scanner à nouveau. </string>
+    <string name="scan_cta_error">Relancer le scan</string>
     <string name="scan_message_empty_state_quick_view">Mince, nous ne reconnaissons pas ce produit.</string>
     <string name="bar_code_format_empty_state">N° %s</string>
     <string name="scan_scroll_snack_title">Ça vous plairait ? Dites-le-nous !</string>

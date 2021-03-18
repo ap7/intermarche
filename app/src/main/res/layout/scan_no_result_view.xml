@@ -15,7 +15,7 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:paddingHorizontal="@dimen/value_8dp"
-		android:paddingVertical="@dimen/value_16dp">
+		android:paddingVertical="@dimen/value_20dp">
 
 
 		<androidx.constraintlayout.widget.Group
@@ -155,14 +155,15 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="@dimen/value_4dp"
 			android:backgroundTint="@color/red"
-			android:fontFamily="@font/opensans"
+			android:fontFamily="@font/opensans_bold"
 			android:onClick="@{() -> model.clickRetry()}"
-			android:text="@string/retry"
+			android:text="@string/scan_cta_error"
 			android:textAllCaps="false"
 			android:textColor="@color/white"
+			android:layout_marginStart="@dimen/value_12dp"
 			android:textSize="@dimen/value_13sp"
 			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintStart_toStartOf="@id/message_unknown"
+			app:layout_constraintStart_toEndOf="@id/guideline"
 			app:layout_constraintTop_toBottomOf="@id/message_unknown" />
 
 	</androidx.constraintlayout.widget.ConstraintLayout>

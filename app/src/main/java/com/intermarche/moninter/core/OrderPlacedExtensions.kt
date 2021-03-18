@@ -4,6 +4,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.ORDER_STATUS.CANCELED
 import com.intermarche.moninter.domain.order.ORDER_STATUS.CLOSED
+import com.intermarche.moninter.domain.order.ORDER_STATUS.CREATION_IN_PROGRESS
 import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERED
 import com.intermarche.moninter.domain.order.ORDER_STATUS.DELIVERY_IN_PROGRESS
 import com.intermarche.moninter.domain.order.ORDER_STATUS.INCIDENT_OPEN
@@ -42,8 +43,9 @@ fun OrderPlaced.toStatusColorRes() = when (status) {
     OrderPlaced.Status.CONTACT_STORE -> R.color.order_status_contact_store
 }
 
-fun ORDER_STATUS.toStatusLabel()=when(this){
-    PENDING ->R.string.order_status_pending_2
+fun ORDER_STATUS.toStatusLabel() = when (this) {
+    CREATION_IN_PROGRESS -> R.string.order_status_pending_2
+    PENDING -> R.string.order_status_pending_2
     VALIDATED -> R.string.order_status_validated_2
     PREPARATION_IN_PROGRESS -> R.string.order_status_preparation_in_progress
     PREPARED -> R.string.order_status_prepared
@@ -54,5 +56,5 @@ fun ORDER_STATUS.toStatusLabel()=when(this){
     CLOSED -> R.string.order_status_closed
     REFUNDED -> R.string.order_status_refunded
     INCIDENT_OPEN -> R.string.order_status_incident_open
-    UNKNOWN ->  R.string.empty
+    UNKNOWN -> R.string.empty
 }

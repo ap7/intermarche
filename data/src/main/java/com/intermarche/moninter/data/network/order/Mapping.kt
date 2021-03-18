@@ -5,18 +5,19 @@ import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPla
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toType
 import com.intermarche.moninter.data.network.store.firstWord
-import com.intermarche.moninter.domain.cart.CatalogType.MKP
-import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.order.ORDER_STATUS
+import com.intermarche.moninter.domain.order.ORDER_STATUS.CREATION_IN_PROGRESS
+import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
-import com.intermarche.moninter.domain.order.OrderPlacedItem
 import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedSlot
 import com.intermarche.moninter.domain.order.OrderPlacedV2
+import com.intermarche.moninter.domain.order.OrderPlacedV2Created
+import com.intermarche.moninter.domain.order.OrderPlacedV2CreationInProgress
 import com.intermarche.moninter.domain.order.ShippingDetails
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
@@ -82,7 +83,7 @@ internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
 internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return TimeSlot(ZonedDateTime.of(date, LocalTime.parse(start, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone(),
-            ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone())
+                    ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone())
 }
 
 fun String?.toAccessMode(): AccessMode = when (this) {
@@ -127,9 +128,9 @@ fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime): ShippingDetails? {
     return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && leadTimeToShip != null && selectedShippingTypeName != null) {
         formatDeliveryDatePackages(leadTimeToShip, true, createdDate.toCalendar())?.let {
             ShippingDetails(label = selectedShippingTypeName,
-                    price = selectedShippingTypePrice,
-                    shippingTypeEnum = selectedShippingTypeId,
-                    leadTimeToShipDate = it)
+                            price = selectedShippingTypePrice,
+                            shippingTypeEnum = selectedShippingTypeId,
+                            leadTimeToShipDate = it)
         }
     } else {
         null
@@ -137,27 +138,33 @@ fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime): ShippingDetails? {
 }
 
 fun OrderPlacedPageResponseJson.toDomain() = OrderPlacedPageResult(total = total, customerId = customerId, size = size, page = page, ordersPlaced = subOrders.mapNotNull { it.toDomain() })
+
 fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
-    return if (createdDate != null && seller != null && items != null && status != null && amount != null) {
-        val createdDateFormatted = createdDate.toZonedDateTime()
-        val shippingDetails = this.shippingDetailsJson?.toDomain(createdDateFormatted)
-        if (shippingDetails != null) {
-            OrderPlacedV2(id = id,
-                    seller = CartSeller(id = seller.id, name = seller.name),
-                    itemCount = items.size,
-                    amount = amount,
-                    createdDate = createdDateFormatted,
-                    status = try {
-                        enumValueOf<ORDER_STATUS>(status)
-                    } catch (e: IllegalArgumentException) {
-                        ORDER_STATUS.UNKNOWN
-                    },
-                    shippingDetails = shippingDetails)
+    val statusParsed = try {
+        enumValueOf<ORDER_STATUS>(status ?: "")
+    } catch (e: IllegalArgumentException) {
+        UNKNOWN
+    }
+    return if (statusParsed == CREATION_IN_PROGRESS) {
+        OrderPlacedV2CreationInProgress(id = id)
+    } else {
+        if (createdDate != null && seller != null && items != null && status != null && amount != null) {
+            val createdDateFormatted = createdDate.toZonedDateTime()
+            val shippingDetails = this.shippingDetailsJson?.toDomain(createdDateFormatted)
+            if (shippingDetails != null) {
+                OrderPlacedV2Created(id = id,
+                                     seller = CartSeller(id = seller.id, name = seller.name),
+                                     itemCount = items.size,
+                                     amount = amount,
+                                     createdDate = createdDateFormatted,
+                                     status = statusParsed,
+                                     shippingDetails = shippingDetails)
+            } else {
+                null
+            }
         } else {
             null
         }
-    } else {
-        null
     }
 }
 

@@ -29,6 +29,7 @@
     <string name="app_version">Version %s</string>
     <string name="app_version_debug">%s_Version %s</string>
     <string name="percent">%s%%</string>
+    <string name="empty"> </string>
 
     <string name="error_ws">Une erreur est survenue</string>
 
@@ -2124,6 +2125,9 @@
 
     <!--order mkp-->
     <string name="seller_order_title">Vendu et expedié par</string>
+    <string name="order_cretion_in_progress_info"><![CDATA[
+    <i>Votre commande a bien été prise en compte. <font color="#EF1033">Les informations ne sont toutefois pas encore disponibles.</font></i>
+    ]]></string>
 
     <!--GA interaction state-->
     <string name="interaction_success">success</string>

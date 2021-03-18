@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.order
 import android.graphics.Color
 
 enum class ORDER_STATUS(val isPending:Boolean?,val color: Int){
+    CREATION_IN_PROGRESS(isPending = true,color = Color.parseColor("#F48A3A")),
     PENDING(isPending = true, color = Color.parseColor("#F48A3A")),
     VALIDATED(isPending = true, color = Color.parseColor("#F48A3A")),
     PREPARATION_IN_PROGRESS(isPending = true,color= Color.parseColor("#F48A3A")),

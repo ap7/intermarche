@@ -196,7 +196,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        manageInAppBatch()
         ShortcutFactory().createShortcuts(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
@@ -371,6 +370,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
     override fun onResume() {
         super.onResume()
+        manageInAppBatch()
         updateItemsPositions()
         loadEditoRemoteConfig()
         loadHeaderRemoteImage()

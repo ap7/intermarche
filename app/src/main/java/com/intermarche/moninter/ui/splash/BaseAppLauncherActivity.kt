@@ -6,6 +6,7 @@ import android.content.SharedPreferences
 import android.os.Bundle
 import com.batch.android.Batch
 import com.intermarche.moninter.data.util.UniqueIdGenerator
+import com.batch.android.Batch.Messaging
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -48,6 +49,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
     var couldLaunchNextActivity: Boolean = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        Messaging.setDoNotDisturbEnabled(true)
         super.onCreate(savedInstanceState)
         UniqueIdGenerator.determineAdvertisingInfo(this)
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)

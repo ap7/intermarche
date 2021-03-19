@@ -23,6 +23,7 @@ import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -30,6 +31,7 @@ import io.reactivex.disposables.Disposable
 
 class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInteractionListener {
     val disposables: CompositeDisposable = CompositeDisposable()
+    var lastEanScanned = ""
     var allowScanning = true
 
     companion object {
@@ -59,7 +61,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
         return true
     }
 
-    private fun getProductDetailsFromBarCode(): Disposable {
+    private fun getProductDetailsFromEan(): Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
         return barCodeviewModel.observeBarcode()
                 .retry()
                 .distinctUntilChanged()
@@ -82,6 +84,7 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
                         notifyDetection()
                     }
                     tagManager.tagEvent(this, eventLabel = barCode, appellant = getString(R.string.interaction_search_scan_product))
+                    lastEanScanned = barCode
                     barCodeviewModel.getProductByEan(barCode)
                             .map {
                                 Triple<String, Optional<ProductDetails?>, Throwable?>(barCode, it, null)
@@ -89,40 +92,52 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
                             .onErrorResumeNext {
                                 Single.just(Triple(barCode, Optional(null), it))
                             }
-
                 }
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    val productDetails = it.second.value
-                    if (productDetails != null) {
-                        hideAndStoreHighlight()
+    }
+
+    private fun getProductDetailsFromLastEan(): Observable<Triple<String, Optional<ProductDetails?>, Throwable?>> {
+        return barCodeviewModel.getProductByEan(lastEanScanned)
+                .map {
+                    Triple<String, Optional<ProductDetails?>, Throwable?>(lastEanScanned, it, null)
+                }
+                .onErrorResumeNext {
+                    Single.just(Triple(lastEanScanned, Optional(null), it))
+                }.toObservable()
+    }
+
+    private fun processProductDetailFromResponse(observable: Observable<Triple<String, Optional<ProductDetails?>, Throwable?>>): Disposable {
+        return observable.subscribe({
+            val productDetails = it.second.value
+            if (productDetails != null) {
+                lastEanScanned = ""
+                hideAndStoreHighlight()
+                if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
+                    showScanResult(ScanResultFragment.newInstance(productDetails))
+                } else {
+                    goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
+                    if (!FeatureFlippingConfig.isScanExtendedEnabled()) {
+                        finish()
+                    }
+                }
+            } else {
+                val throwable = it.third
+                if (throwable != null) {
+                    if (throwable is BadRequestException || throwable is ServiceNotFoundException) {
                         if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
-                            showScanResult(ScanResultFragment.newInstance(productDetails))
+                            showScanResult(ScanEmptyFragment.newInstance(barcode = it.first))
                         } else {
-                            goTo(ProductDetailsActivity.createIntent(this, productDetails = productDetails))
-                            if (!FeatureFlippingConfig.isScanExtendedEnabled()) {
-                                finish()
-                            }
+                            gotoEmptyState(it.first)
                         }
                     } else {
-                        val throwable = it.third
-                        if (throwable != null) {
-                            if (throwable is BadRequestException || throwable is ServiceNotFoundException) {
-                                if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
-                                    showScanResult(ScanEmptyFragment.newInstance(barcode = it.first))
-                                } else {
-                                    gotoEmptyState(it.first)
-                                }
-                            } else {
-                                displayFragmentError()
-                            }
-                        }
+                        displayFragmentError()
                     }
+                }
+            }
 
-                }, {
-                    displayFragmentError()
-                })
-
+        }, {
+            displayFragmentError()
+        })
     }
 
     private fun displayFragmentError() {
@@ -152,12 +167,12 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
     }
 
     override val actionDetector: () -> Unit = {
-        compositeDisposable += getProductDetailsFromBarCode()
+        compositeDisposable += processProductDetailFromResponse(getProductDetailsFromEan())
     }
 
     fun onErrorRetry() {
         compositeDisposable.clear()
-        compositeDisposable += getProductDetailsFromBarCode()
+        compositeDisposable += processProductDetailFromResponse(getProductDetailsFromLastEan())
     }
 
     override fun onDestroy() {

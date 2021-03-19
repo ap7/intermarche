@@ -9,6 +9,8 @@ import android.util.AttributeSet
 import android.widget.ImageView
 import com.google.zxing.oned.CodaBarWriter
 import com.google.zxing.oned.Code128Writer
+import com.google.zxing.oned.EAN13Writer
+import com.google.zxing.oned.EAN8Writer
 
 /**
  * A view that can display a barcode (linear), based on ZXing, and optimized for Android with simple canvas.drawRect()
@@ -26,6 +28,17 @@ class BarcodeView @JvmOverloads constructor(context: Context, attrs: AttributeSe
             }
         }
 
+    var ean: String? = null
+        set(value) {
+            field = value
+            value?.let {
+                if (it.isNotEmpty()) {
+                    if (it.length == 13) booleanArrayRepresentation = it.loadEan13() else if (it.length == 8) booleanArrayRepresentation = it.loadEan8()
+                    invalidate()
+                }
+            }
+        }
+
     init {
         if (isInEditMode) {
             code = "3400912345621"
@@ -35,6 +48,8 @@ class BarcodeView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     private var booleanArrayRepresentation: BooleanArray? = null
 
     private fun String.loadBarcode() = Code128Writer().encode(this)
+    private fun String.loadEan13() = EAN13Writer().encode(this)
+    private fun String.loadEan8() = EAN8Writer().encode(this)
 
     private val paint = Paint().apply {
         color = Color.BLACK

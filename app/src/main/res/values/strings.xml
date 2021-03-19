@@ -2023,8 +2023,8 @@
 	<string name="highlight_new_feature">Nouvelle\nfonctionnalité !</string>
 	<string name="highlight_feature_innit">Personnalisez\nvotre score Innit</string>
 	<string name="highlight_new">Nouveau !</string>
-	<string name="highlight_scan_home_ecommerce">Y a du nouveau</string>
-	<string name="highlight_scan_home_not_ecommerce">Du nouveau !</string>
+	<string name="highlight_scan_home_not_ecommerce">Y a du nouveau</string>
+	<string name="highlight_scan_home_ecommerce">Du nouveau !</string>
 	<string name="highlight_scan_details_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.​</string>
 	<string name="highlight_scan_details_not_ecommerce">Encore plus pratique à utiliser et encore  plus de produits à scanner !​</string>
 
@@ -2063,7 +2063,7 @@
     <string name="product_not_availble">Produit Indisponible</string>
     <string name="scan_title_empty_state_quick_view">Produit non reconnu</string>
     <string name="scan_title_unknown">Produit inconnu</string>
-    <string name="scan_message_unknown">Aucun résultat ne correspond à cette recherche</string>
+    <string name="scan_message_unknown">Aucun résultat ne correspond à cette recherche.</string>
     <string name="scan_title_error">On vous a perdu !</string>
     <string name="scan_message_error">Il y a eu un souci de connexion. Essayez de scanner à nouveau. </string>
     <string name="scan_cta_error">Relancer le scan</string>

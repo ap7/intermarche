@@ -1,0 +1,76 @@
+{
+  "amount": 37.77,
+  "carts": [{
+    "amount": 37.77,
+    "catalog": "PDV",
+    "itemsNumber": 6,
+    "items": [{
+      "acceptSubstitution": true,
+      "amount": 2.94,
+      "comment": "",
+      "id": "6912",
+      "item": {
+        "avantages": []
+      },
+      "modificationDate": "2021-03-19T10:12:28+01:00",
+      "quantity": 3
+    }, {
+      "acceptSubstitution": true,
+      "amount": 5.19,
+      "comment": "",
+      "id": "16105",
+      "item": {
+        "avantages": []
+      },
+      "modificationDate": "2021-03-19T10:12:28+01:00",
+      "quantity": 3
+    }, {
+      "acceptSubstitution": true,
+      "amount": 4.5,
+      "comment": "",
+      "id": "19784",
+      "item": {
+        "avantages": []
+      },
+      "modificationDate": "2021-03-19T10:12:28+01:00",
+      "quantity": 3
+    }, {
+      "acceptSubstitution": true,
+      "amount": 7.56,
+      "comment": "",
+      "id": "65218",
+      "item": {
+        "avantages": []
+      },
+      "modificationDate": "2021-03-19T10:12:28+01:00",
+      "quantity": 3
+    }, {
+      "acceptSubstitution": true,
+      "amount": 8.4,
+      "comment": "",
+      "id": "109569",
+      "item": {
+        "avantages": []
+      },
+      "modificationDate": "2021-03-19T10:12:28+01:00",
+      "quantity": 3
+    }, {
+      "acceptSubstitution": true,
+      "amount": 9.18,
+      "comment": "",
+      "id": "117979",
+      "item": {
+        "avantages": []
+      },
+      "modificationDate": "2021-03-19T10:12:28+01:00",
+      "quantity": 3
+    }],
+    "seller": {
+      "id": "ITM",
+      "name": "Intermarché"
+    }
+  }],
+  "synchronizeDateTime": "2021-03-19T10:12:28+01:00",
+  "itemsNumber": 6,
+  "storeId": "01309"
+}

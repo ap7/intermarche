@@ -70,7 +70,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
 
                                 ConflictNameSoppingListException(it.message?.getErrorTextValues()?.get(ConflictNameSoppingListException.NAME_SHOPPING_LIST_KEY))
                             }
-                                    ?: CommonConflictFoundException(errorBody, t, formatErrorCode(t.code(), getErrorCode(errorBody), traceId))
+                                    ?: throw t
                         } catch (e: Exception) {
                             if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
                                 try {

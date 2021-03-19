@@ -1,0 +1,1950 @@
+{
+  "synchronizeDateTime": "2021-03-19T10:09:17.308Z",
+  "amount": 3.27,
+  "itemsNumber": 18,
+  "animations": [],
+  "valuations": {
+    "collectors": [],
+    "discountAmount": 0.0,
+    "loyaltyAmount": 0.0,
+    "discountStatus": "SUCCESS",
+    "collectorsCountStatus": "SUCCESS",
+    "loyaltyStatus": "SUCCESS"
+  },
+  "metaData": {
+    "invalid": {
+      "advantages": [
+        {
+          "itemId": "12345",
+          "catalog": "PDV"
+        }
+      ],
+      "stocks": [
+        {
+          "itemId": "12345",
+          "catalog": "PDV"
+        }
+      ],
+      "partialStocks": [
+        {
+          "itemId": "12345",
+          "catalog": "PDV"
+        }
+      ],
+      "unavailables": [
+        {
+          "itemId": "12345",
+          "catalog": "PDV"
+        }
+      ]
+    }
+  },
+  "carts": [
+    {
+      "amount": 3.27,
+      "itemsNumber": 18,
+      "seller": {
+        "id": "ITM",
+        "name": "Intermarché"
+      },
+      "metaData": {
+        "invalid": {
+          "advantages": [],
+          "unavailables": [
+            {
+              "itemId": "23083",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "66148",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "109036",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "23015",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "119827",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "6912",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "66149",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "36962",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "49750",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "115526",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "109027",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "66147",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "3756",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "66152",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "16105",
+              "catalog": "PDV"
+            },
+            {
+              "itemId": "115527",
+              "catalog": "PDV"
+            }
+          ],
+          "stocks": [],
+          "partialStocks": []
+        },
+        "unsynchronized": {
+          "clientItems": [],
+          "serverItems": []
+        }
+      },
+      "lots": [],
+      "animations": [],
+      "valuations": {
+        "collectors": [],
+        "discountAmount": 0.0,
+        "loyaltyAmount": 0.0,
+        "discountStatus": "SUCCESS",
+        "collectorsCountStatus": "SUCCESS",
+        "loyaltyStatus": "SUCCESS"
+      },
+      "items": [
+        {
+          "id": "3756",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "3756",
+            "idProduit": "3033710064434",
+            "identifier": 3756,
+            "produitEan13": "3033710064434",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":3756}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/38F143BAA3F589BC9FC6BDCCE4D624A1.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "P'tit Gourmand - Dessert chocolat, 8+ mois",
+            "compatibleConsigne": true,
+            "marque": "Nestlé Bébé",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1022,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:27:58+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "6912",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "6912",
+            "idProduit": "3274080001005",
+            "identifier": 6912,
+            "produitEan13": "3274080001005",
+            "typeProduit": {
+              "code": "PUV",
+              "value": "Pièce avec volume"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":6912}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 0,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/1D4D0698706FB855A9741A873CF1CA4D.jpg"
+            ],
+            "idSousFamille": 1832,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Eaux de source naturelle",
+            "compatibleConsigne": true,
+            "marque": "Cristaline",
+            "conditionnement": "le pack de 6 bouteilles de 1,5L - 9L",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 0,
+            "poidsUnite": 0,
+            "volume": 9000,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2220,
+            "idFamille": 160,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/L"
+            },
+            "idUnivers": 159,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:12:09+01:00",
+          "quantity": 3
+        },
+        {
+          "id": "16105",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "16105",
+            "idProduit": "3250390030799",
+            "identifier": 16105,
+            "produitEan13": "3250390030799",
+            "typeProduit": {
+              "code": "PUV",
+              "value": "Pièce avec volume"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":16105}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 0,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/E71E85880F6220DD14C025813F04530F.jpg"
+            ],
+            "idSousFamille": 1832,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Eau de source",
+            "compatibleConsigne": true,
+            "marque": "Fiée Des Lois",
+            "conditionnement": "les 6 bouteilles de 1,5 l",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 0,
+            "poidsUnite": 0,
+            "volume": 9000,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2220,
+            "idFamille": 160,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/L"
+            },
+            "idUnivers": 159,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:12:25+01:00",
+          "quantity": 3
+        },
+        {
+          "id": "16360",
+          "price": 1.65,
+          "amount": 1.65,
+          "comment": "",
+          "item": {
+            "itemId": "16360",
+            "idProduit": "7613031272990",
+            "identifier": 16360,
+            "produitEan13": "7613031272990",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 1.6500,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":16360}",
+            "prixKg": 4.1300,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": true,
+            "stock": 997,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/8BC375E16B53B75037C3589AEE62D20D.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "P'tit Gourmand - Semoule au lait, 6+ mois",
+            "compatibleConsigne": true,
+            "marque": "Nestlé Bébé",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 3,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1022,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:28:03+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "23015",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "23015",
+            "idProduit": "3250391370054",
+            "identifier": 23015,
+            "produitEan13": "3250391370054",
+            "typeProduit": {
+              "code": "PU",
+              "value": "Pièce unitaire"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":23015}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 250,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/826127454AB07630D9BC9ADD4B201C17.jpg"
+            ],
+            "idSousFamille": 6231,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Bas up Perfect Infaillible 20D, noir, T3",
+            "compatibleConsigne": true,
+            "marque": "Eldys",
+            "conditionnement": "la paire de bas up",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 250,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 5596,
+            "idFamille": 5597,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Pièce"
+            },
+            "idUnivers": 637,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T11:08:27+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "23083",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "23083",
+            "idProduit": "3250391395392",
+            "identifier": 23083,
+            "produitEan13": "3250391395392",
+            "typeProduit": {
+              "code": "PU",
+              "value": "Pièce unitaire"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":23083}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 100,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/C2BA377DF1B4EACD6646725B8CF27A24.jpg"
+            ],
+            "idSousFamille": 6230,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Collant infaillible naturel T1",
+            "compatibleConsigne": true,
+            "marque": "Eldys",
+            "conditionnement": "l'unité",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 100,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 5596,
+            "idFamille": 5597,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Pièce"
+            },
+            "idUnivers": 637,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T11:08:28+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "28348",
+          "price": 1.62,
+          "amount": 1.62,
+          "comment": "",
+          "item": {
+            "itemId": "28348",
+            "idProduit": "3033710036639",
+            "identifier": 28348,
+            "produitEan13": "3033710036639",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 1.6200,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":28348}",
+            "prixKg": 4.0500,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": true,
+            "stock": 997,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/E6C84C25146C41DD09869E1472559B6C.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "P'tit Gourmand - Dessert biscuit, 6+ mois",
+            "compatibleConsigne": true,
+            "marque": "Nestlé Bébé",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 3,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1022,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:27:17+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "36962",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "36962",
+            "idProduit": "3250391392650",
+            "identifier": 36962,
+            "produitEan13": "3250391392650",
+            "typeProduit": {
+              "code": "PU",
+              "value": "Pièce unitaire"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":36962}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 200,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/63ED28D4ED6C198AE6B7BFEB2418EBFF.jpg"
+            ],
+            "idSousFamille": 6230,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Collant voile résistant 15D noir T6",
+            "compatibleConsigne": true,
+            "marque": "Eldys",
+            "conditionnement": "Le lot de 2",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 200,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 5596,
+            "idFamille": 5597,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Pièce"
+            },
+            "idUnivers": 637,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T11:08:29+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "49750",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "49750",
+            "idProduit": "3250391828036",
+            "identifier": 49750,
+            "produitEan13": "3250391828036",
+            "typeProduit": {
+              "code": "PU",
+              "value": "Pièce unitaire"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":49750}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 40,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/F75CF3DD5F0442F154EF3AFA29747FAE.jpg"
+            ],
+            "idSousFamille": 6248,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Slips midi blanc/gris/noir t50/52",
+            "compatibleConsigne": true,
+            "marque": "Eldys",
+            "conditionnement": "le lot de 3",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 40,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 5596,
+            "idFamille": 5601,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Pièce"
+            },
+            "idUnivers": 637,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T11:08:32+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "66147",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "66147",
+            "idProduit": "7613035008984",
+            "identifier": 66147,
+            "produitEan13": "7613035008984",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":66147}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/2532A2837350AB294401D4FE93A38AE8.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "P'tit Brassé - Dessert framboise, 6+ mois",
+            "compatibleConsigne": true,
+            "marque": "Nestlé Bébé",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1022,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:28:01+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "66148",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "66148",
+            "idProduit": "7613035009011",
+            "identifier": 66148,
+            "produitEan13": "7613035009011",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":66148}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/F1D475779F11685C55225B195A6A1233.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "P'tit Brassé - Dessert poire, 6+ mois",
+            "compatibleConsigne": true,
+            "marque": "Nestlé Bébé",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1022,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:28:03+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "66149",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "66149",
+            "idProduit": "7613035009240",
+            "identifier": 66149,
+            "produitEan13": "7613035009240",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":66149}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/C729879BCFDDC0DE35328BE0ED4217DF.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "P'tit Brassé - Dessert fraise, 6+ mois",
+            "compatibleConsigne": true,
+            "marque": "Nestlé Bébé",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1022,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:27:07+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "66152",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "66152",
+            "idProduit": "7613035014220",
+            "identifier": 66152,
+            "produitEan13": "7613035014220",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":66152}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/6D35485622D73A35F7D2D5EE64AC5DBA.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "P'tit Brassé - Dessert abricot, 6+ mois",
+            "compatibleConsigne": true,
+            "marque": "Nestlé Bébé",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1022,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:27:16+01:00",
+          "quantity": 3
+        },
+        {
+          "id": "109027",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "109027",
+            "idProduit": "3041091289643",
+            "identifier": 109027,
+            "produitEan13": "3041091289643",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":109027}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 260,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/96B0EBF32048E625FB9F00D73334DFD1.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Les Récoltes BIO - Pommes bananes kiwis BIO, dès 6 mois",
+            "compatibleConsigne": true,
+            "marque": "Blédina",
+            "conditionnement": "les 2 pots de 130 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 260,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1021,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [
+              {
+                "idPicto": 15465,
+                "idCategorie": 6,
+                "libelleCategorie": "Qualité",
+                "image": "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/19457.jpg",
+                "infoBulle": ""
+              }
+            ],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:27:10+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "109036",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "109036",
+            "idProduit": "3041091303332",
+            "identifier": 109036,
+            "produitEan13": "3041091303332",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":109036}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 260,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/C6411874835663CEB1280602E458A3AB.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Les Récoltes BIO - Pommes fraises BIO, dès 6 mois",
+            "compatibleConsigne": true,
+            "marque": "Blédina",
+            "conditionnement": "les 2 pots de 130 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 260,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1021,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [
+              {
+                "idPicto": 15465,
+                "idCategorie": 6,
+                "libelleCategorie": "Qualité",
+                "image": "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/19457.jpg",
+                "infoBulle": ""
+              }
+            ],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:27:06+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "115526",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "115526",
+            "idProduit": "3250392605261",
+            "identifier": 115526,
+            "produitEan13": "3250392605261",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":115526}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/458B65E12802B52061E0FCFCEFCEE393.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Purée de pomme vanille BIO, dès 4/6 mois",
+            "compatibleConsigne": true,
+            "marque": "Bio Pommette",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1021,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [
+              {
+                "idPicto": 15465,
+                "idCategorie": 6,
+                "libelleCategorie": "Qualité",
+                "image": "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/19457.jpg",
+                "infoBulle": ""
+              }
+            ],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:28:02+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "115527",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "115527",
+            "idProduit": "3250392605483",
+            "identifier": 115527,
+            "produitEan13": "3250392605483",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":115527}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/8116BB43101119EAF1359A79E62E326F.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Purée de pomme poire BIO, dès 4 mois",
+            "compatibleConsigne": true,
+            "marque": "Bio Pommette",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1021,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [
+              {
+                "idPicto": 15465,
+                "idCategorie": 6,
+                "libelleCategorie": "Qualité",
+                "image": "https://ecorct5-img1.intermarche.com/fr/Ressources/images/publication/19457.jpg",
+                "infoBulle": ""
+              }
+            ],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:28:06+01:00",
+          "quantity": 1
+        },
+        {
+          "id": "119827",
+          "price": 0.0,
+          "amount": 0.00,
+          "comment": "",
+          "item": {
+            "itemId": "119827",
+            "idProduit": "3041091400161",
+            "identifier": 119827,
+            "produitEan13": "3041091400161",
+            "typeProduit": {
+              "code": "PUP",
+              "value": "Pièce avec poids"
+            },
+            "pviIncrement": 1,
+            "prix": 0.0000,
+            "prixBarre": 0.0000,
+            "privateData": "{\"nfProductId\":119827}",
+            "prixKg": 0.0000,
+            "poidsMinimum": 400,
+            "substituable": true,
+            "dispoCataloguePdv": false,
+            "stock": 0,
+            "avantages": [],
+            "images": [
+              "https://ecorct5-img1.intermarche.com/fr/Content/images/boitmal/produit/zoom/F4FE0F3C69274A7842ABEB817248335C.jpg"
+            ],
+            "idSousFamille": 0,
+            "catalog": "PDV",
+            "precommande": false,
+            "libelle": "Desserts pommes pêches fraises, de 6 à 36 mois",
+            "compatibleConsigne": true,
+            "marque": "Blédina",
+            "conditionnement": "les 4 pots de 100 g",
+            "favori": false,
+            "qteMaxPanier": 0,
+            "poidsNet": 400,
+            "poidsUnite": 0,
+            "volume": 0,
+            "isTrad": false,
+            "isPresentAlcoholProduct": false,
+            "idRayon": 2227,
+            "idFamille": 1021,
+            "vignetteCollector": 0,
+            "unitePrixVente": {
+              "value": "€/Kg"
+            },
+            "idUnivers": 288,
+            "pictogrammes": [],
+            "collectorPartenaire": false
+          },
+          "modificationDate": "2021-03-19T10:28:06+01:00",
+          "quantity": 1
+        }
+      ],
+      "catalog": "PDV",
+      "weight": 59.91,
+      "volume": 54.0,
+      "delivery": {
+        "deliveryMethods": {
+          "homeDelivery": {
+            "days": [
+              {
+                "date": "2021-03-19",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "11:00",
+                    "deliveryTimeSlotEndDateTime": "13:00",
+                    "timeSlotId": 47050283,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "INDISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "13:30",
+                    "deliveryTimeSlotEndDateTime": "15:30",
+                    "timeSlotId": 47048331,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "COMPLET",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "15:30",
+                    "deliveryTimeSlotEndDateTime": "17:30",
+                    "timeSlotId": 47044730,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "COMPLET",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "17:30",
+                    "deliveryTimeSlotEndDateTime": "19:30",
+                    "timeSlotId": 47044731,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "COMPLET",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "19:30",
+                    "deliveryTimeSlotEndDateTime": "21:30",
+                    "timeSlotId": 47051110,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "COMPLET",
+                    "costsOffered": false
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-20",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "11:00",
+                    "deliveryTimeSlotEndDateTime": "13:00",
+                    "timeSlotId": 47072323,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "13:30",
+                    "deliveryTimeSlotEndDateTime": "15:30",
+                    "timeSlotId": 47070371,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "15:30",
+                    "deliveryTimeSlotEndDateTime": "17:30",
+                    "timeSlotId": 47066770,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "17:30",
+                    "deliveryTimeSlotEndDateTime": "19:30",
+                    "timeSlotId": 47066771,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "19:30",
+                    "deliveryTimeSlotEndDateTime": "21:30",
+                    "timeSlotId": 47073150,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-21",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "11:00",
+                    "deliveryTimeSlotEndDateTime": "13:00",
+                    "timeSlotId": 47094365,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "13:30",
+                    "deliveryTimeSlotEndDateTime": "15:30",
+                    "timeSlotId": 47092411,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "15:30",
+                    "deliveryTimeSlotEndDateTime": "17:30",
+                    "timeSlotId": 47088808,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "17:30",
+                    "deliveryTimeSlotEndDateTime": "19:30",
+                    "timeSlotId": 47088809,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "19:30",
+                    "deliveryTimeSlotEndDateTime": "21:30",
+                    "timeSlotId": 47095191,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-22",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "11:00",
+                    "deliveryTimeSlotEndDateTime": "13:00",
+                    "timeSlotId": 47116404,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "13:30",
+                    "deliveryTimeSlotEndDateTime": "15:30",
+                    "timeSlotId": 47114451,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "15:30",
+                    "deliveryTimeSlotEndDateTime": "17:30",
+                    "timeSlotId": 47110850,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "17:30",
+                    "deliveryTimeSlotEndDateTime": "19:30",
+                    "timeSlotId": 47110851,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "19:30",
+                    "deliveryTimeSlotEndDateTime": "21:30",
+                    "timeSlotId": 47117231,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-23",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "11:00",
+                    "deliveryTimeSlotEndDateTime": "13:00",
+                    "timeSlotId": 47138446,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "13:30",
+                    "deliveryTimeSlotEndDateTime": "15:30",
+                    "timeSlotId": 47136491,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "15:30",
+                    "deliveryTimeSlotEndDateTime": "17:30",
+                    "timeSlotId": 47132890,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "17:30",
+                    "deliveryTimeSlotEndDateTime": "19:30",
+                    "timeSlotId": 47132891,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "19:30",
+                    "deliveryTimeSlotEndDateTime": "21:30",
+                    "timeSlotId": 47139272,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-24",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "11:00",
+                    "deliveryTimeSlotEndDateTime": "13:00",
+                    "timeSlotId": 47160485,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "13:30",
+                    "deliveryTimeSlotEndDateTime": "15:30",
+                    "timeSlotId": 47158531,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "15:30",
+                    "deliveryTimeSlotEndDateTime": "17:30",
+                    "timeSlotId": 47154930,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "17:30",
+                    "deliveryTimeSlotEndDateTime": "19:30",
+                    "timeSlotId": 47154931,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "19:30",
+                    "deliveryTimeSlotEndDateTime": "21:30",
+                    "timeSlotId": 47161311,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-25",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "11:00",
+                    "deliveryTimeSlotEndDateTime": "13:00",
+                    "timeSlotId": 47182525,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "13:30",
+                    "deliveryTimeSlotEndDateTime": "15:30",
+                    "timeSlotId": 47180571,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "15:30",
+                    "deliveryTimeSlotEndDateTime": "17:30",
+                    "timeSlotId": 47176970,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "17:30",
+                    "deliveryTimeSlotEndDateTime": "19:30",
+                    "timeSlotId": 47176971,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "19:30",
+                    "deliveryTimeSlotEndDateTime": "21:30",
+                    "timeSlotId": 47183352,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": false
+                  }
+                ]
+              }
+            ],
+            "maxVolumeEnabled": true,
+            "maxVolume": 60.0,
+            "deliveryType": "DOMICILE",
+            "serviceStatus": "NON_DESSERVI",
+            "availablePaymentTypes": [
+              {
+                "paymentMethod": "CB",
+                "paymentType": "EN_LIGNE",
+                "blockingAmountOrderEnabled": false,
+                "maxAmountOrder": 9999.0,
+                "blockingAmountFirstOrderEnabled": false,
+                "amountMaxFirstOrder": 9999.0,
+                "blockingAmountAlcoholEnabled": false,
+                "maxAmountAlcohol": 9999.0,
+                "availableCards": [
+                  "CB",
+                  "VISA",
+                  "EUROCARD_MASTERCARD"
+                ]
+              }
+            ],
+            "volumeCosts": 0.0,
+            "housingCosts": 0.0,
+            "minimumOrderAmount": 50.0,
+            "firstDeliveryMessage": "à partir de 50,00 €",
+            "smallCartThreshold": 50,
+            "bigCartThreshold": 180,
+            "smallCartNormalPricing": 0.0,
+            "normalCartNormalPricing": 0.0,
+            "bigCartNormalPricing": 0.0,
+            "smallCartEnhancedPricing": 0.0,
+            "normalCartEnhancedPricing": 0.0,
+            "bigCartEnhancedPricing": 0.0,
+            "smallCartPromoPricing": 0.0,
+            "normalCartPromoPricing": 0.0,
+            "bigCartPromoPricing": 0.0,
+            "housingExtraCostAmountEnabled": false,
+            "housingExtraCostAmount": 0.0,
+            "floorType": 1,
+            "volumeExtraCostAmountEnabled": true,
+            "volumeExtraCostAmount": 5.0,
+            "extraCostVolume": 20.0,
+            "actif": false
+          },
+          "storePickUp": {
+            "days": [
+              {
+                "date": "2021-03-19",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "12:00",
+                    "deliveryTimeSlotEndDateTime": "14:00",
+                    "timeSlotId": 47044732,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "COMPLET",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "14:00",
+                    "deliveryTimeSlotEndDateTime": "16:00",
+                    "timeSlotId": 47044733,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "COMPLET",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "16:00",
+                    "deliveryTimeSlotEndDateTime": "18:00",
+                    "timeSlotId": 47044734,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "COMPLET",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "18:00",
+                    "deliveryTimeSlotEndDateTime": "20:00",
+                    "timeSlotId": 47044735,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "COMPLET",
+                    "costsOffered": true
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-20",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "12:00",
+                    "deliveryTimeSlotEndDateTime": "14:00",
+                    "timeSlotId": 47066772,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "14:00",
+                    "deliveryTimeSlotEndDateTime": "16:00",
+                    "timeSlotId": 47066773,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "16:00",
+                    "deliveryTimeSlotEndDateTime": "18:00",
+                    "timeSlotId": 47066774,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "18:00",
+                    "deliveryTimeSlotEndDateTime": "20:00",
+                    "timeSlotId": 47066775,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-21",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "12:00",
+                    "deliveryTimeSlotEndDateTime": "14:00",
+                    "timeSlotId": 47088810,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "14:00",
+                    "deliveryTimeSlotEndDateTime": "16:00",
+                    "timeSlotId": 47088811,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "16:00",
+                    "deliveryTimeSlotEndDateTime": "18:00",
+                    "timeSlotId": 47088812,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "18:00",
+                    "deliveryTimeSlotEndDateTime": "20:00",
+                    "timeSlotId": 47088813,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-22",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "12:00",
+                    "deliveryTimeSlotEndDateTime": "14:00",
+                    "timeSlotId": 47110852,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "14:00",
+                    "deliveryTimeSlotEndDateTime": "16:00",
+                    "timeSlotId": 47110853,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "16:00",
+                    "deliveryTimeSlotEndDateTime": "18:00",
+                    "timeSlotId": 47110854,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "18:00",
+                    "deliveryTimeSlotEndDateTime": "20:00",
+                    "timeSlotId": 47110855,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-23",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "12:00",
+                    "deliveryTimeSlotEndDateTime": "14:00",
+                    "timeSlotId": 47132892,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "14:00",
+                    "deliveryTimeSlotEndDateTime": "16:00",
+                    "timeSlotId": 47132893,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "16:00",
+                    "deliveryTimeSlotEndDateTime": "18:00",
+                    "timeSlotId": 47132894,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "18:00",
+                    "deliveryTimeSlotEndDateTime": "20:00",
+                    "timeSlotId": 47132895,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-24",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "12:00",
+                    "deliveryTimeSlotEndDateTime": "14:00",
+                    "timeSlotId": 47154932,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "14:00",
+                    "deliveryTimeSlotEndDateTime": "16:00",
+                    "timeSlotId": 47154933,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "16:00",
+                    "deliveryTimeSlotEndDateTime": "18:00",
+                    "timeSlotId": 47154934,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "18:00",
+                    "deliveryTimeSlotEndDateTime": "20:00",
+                    "timeSlotId": 47154935,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  }
+                ]
+              },
+              {
+                "date": "2021-03-25",
+                "timeSlots": [
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "12:00",
+                    "deliveryTimeSlotEndDateTime": "14:00",
+                    "timeSlotId": 47176972,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "14:00",
+                    "deliveryTimeSlotEndDateTime": "16:00",
+                    "timeSlotId": 47176973,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "16:00",
+                    "deliveryTimeSlotEndDateTime": "18:00",
+                    "timeSlotId": 47176974,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  },
+                  {
+                    "saleDepartments": [],
+                    "deliveryTimeSlotStartDateTime": "18:00",
+                    "deliveryTimeSlotEndDateTime": "20:00",
+                    "timeSlotId": 47176975,
+                    "periodType": "NORMALE",
+                    "costs": 0.0,
+                    "status": "DISPONIBLE",
+                    "costsOffered": true
+                  }
+                ]
+              }
+            ],
+            "maxVolumeEnabled": false,
+            "maxVolume": 60.0,
+            "deliveryType": "DRIVEPIETON",
+            "serviceStatus": "ACTIF",
+            "availablePaymentTypes": [
+              {
+                "paymentMethod": "CB",
+                "paymentType": "EN_LIGNE",
+                "blockingAmountOrderEnabled": false,
+                "maxAmountOrder": 9999.0,
+                "blockingAmountFirstOrderEnabled": false,
+                "amountMaxFirstOrder": 9999.0,
+                "blockingAmountAlcoholEnabled": false,
+                "maxAmountAlcohol": 9999.0,
+                "availableCards": [
+                  "CB",
+                  "VISA",
+                  "EUROCARD_MASTERCARD"
+                ]
+              }
+            ],
+            "volumeCosts": 0.0,
+            "housingCosts": 0.0,
+            "minimumOrderAmount": 40.0,
+            "firstDeliveryMessage": "à partir de 0,00 €",
+            "smallCartThreshold": 80,
+            "bigCartThreshold": 120,
+            "smallCartNormalPricing": 0.0,
+            "normalCartNormalPricing": 0.0,
+            "bigCartNormalPricing": 0.0,
+            "smallCartEnhancedPricing": 0.0,
+            "normalCartEnhancedPricing": 0.0,
+            "bigCartEnhancedPricing": 0.0,
+            "smallCartPromoPricing": 0.0,
+            "normalCartPromoPricing": 0.0,
+            "bigCartPromoPricing": 0.0,
+            "housingExtraCostAmountEnabled": false,
+            "housingExtraCostAmount": 0.0,
+            "floorType": 1,
+            "volumeExtraCostAmountEnabled": false,
+            "volumeExtraCostAmount": 0.0,
+            "extraCostVolume": 20.0,
+            "parkingMobileEnabled": false,
+            "actif": true
+          },
+          "loyaltyActivated": true,
+          "discountCodeActivated": true
+        },
+        "catalog": "PDV"
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.product.Data
-import com.intermarche.moninter.data.util.UUIDWrapper
+import com.intermarche.moninter.data.util.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -47,7 +47,7 @@ import org.threeten.bp.ZonedDateTime
 class LocalShoppingCartRepositoryTest {
 
     private val repository: LocalShoppingCartRepository by lazy {
-        LocalShoppingCartRepository(dao, converter, uuid, true, mock(), mock())
+        LocalShoppingCartRepository(dao, converter, true, mock(), mock())
     }
 
     @Mock
@@ -57,7 +57,7 @@ class LocalShoppingCartRepositoryTest {
     private lateinit var converter: ProductToDatabaseEntityConverter
 
     @Mock
-    private lateinit var uuid: UUIDWrapper
+    private lateinit var uuid: UniqueIdGenerator
 
     val domain = Data.Domain()
     private val defaultProduct = domain.puProduct

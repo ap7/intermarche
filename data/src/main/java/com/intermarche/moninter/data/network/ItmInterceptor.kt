@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network
 
-import com.intermarche.moninter.data.util.UUIDWrapper
+import com.intermarche.moninter.data.util.UniqueIdGenerator
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import okhttp3.Interceptor
@@ -22,6 +22,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         const val PLATFORM_HEADER = "X-Red-Device"
         const val VERSION_HEADER = "X-Red-Version"
         const val SESSION_ID_HEADER = "X-ITM-SESSION-ID"
+        const val DEVICE_ID_HEADER = "X-ITM-DEVICE-FP"
         const val TRACE_ID = "X-Red-TraceId"
         const val ERROR = "X-Red-Error"
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
@@ -111,8 +112,11 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
                     .apply {
                         if (request.header(PLATFORM_HEADER) == null) addHeader(PLATFORM_HEADER, config.platformId)
                         addHeader(VERSION_HEADER, config.appVersion)
-                        UUIDWrapper.getSessionId()?.let {
+                        UniqueIdGenerator.getSessionId()?.let {
                             addHeader(SESSION_ID_HEADER, it)
+                        }
+                        UniqueIdGenerator.deviceIdentifier?.let {
+                            addHeader(DEVICE_ID_HEADER, it)
                         }
                         accessToken?.let {
                             addHeader("Authorization", "Bearer $it")

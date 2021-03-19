@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import com.batch.android.Batch
+import com.intermarche.moninter.data.util.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -26,7 +27,7 @@ import com.intermarche.moninter.utils.monInterApplication
 import timber.log.Timber
 import javax.inject.Inject
 
-abstract class BaseAppLauncherActivity(layoutId: Int,remoteConfigFetchEnabled:Boolean=false) : BaseActivity(layoutId,remoteConfigFetchEnabled= remoteConfigFetchEnabled) {
+abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: Boolean = false) : BaseActivity(layoutId, remoteConfigFetchEnabled = remoteConfigFetchEnabled) {
     @Inject lateinit var viewModel: SplashViewModel
     @Inject lateinit var userStoresManager: UserStoresManager
     @Inject lateinit var shopRepository: ShopRepository
@@ -38,12 +39,17 @@ abstract class BaseAppLauncherActivity(layoutId: Int,remoteConfigFetchEnabled:Bo
     @Inject lateinit var syncer: ShoppingCartSyncer
     @Inject lateinit var userProfile: UserProfile
     @Inject lateinit var notificationsManager: MobileNotificationsManager
-    private val batchAlreadyResetPrefKey = "batch_already_reset"
+
+    companion object {
+        private const val batchAlreadyResetPrefKey = "batch_already_reset"
+    }
+
     private lateinit var batchSharedPefs: SharedPreferences
     var couldLaunchNextActivity: Boolean = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        UniqueIdGenerator.determineAdvertisingInfo(this)
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
 

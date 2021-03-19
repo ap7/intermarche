@@ -6,7 +6,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.cart.newcart.CartApi
-import com.intermarche.moninter.data.util.UUIDWrapper
+import com.intermarche.moninter.data.util.UniqueIdGenerator
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
@@ -58,7 +58,6 @@ import java.util.concurrent.atomic.AtomicReference
 
 class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                                   private val productConverter: ProductToDatabaseEntityConverter,
-                                  private val uuid: UUIDWrapper = UUIDWrapper,
                                   var isUserConnectedInit: Boolean,
                                   private val onlinePreferences: OnlinePreferences,
                                   private val cartApi: CartApi) : ShoppingCartRepository {
@@ -899,12 +898,6 @@ class LocalShoppingCartRepository(private val dao: LocalShoppingCartDao,
                            }, {
                                Timber.e(it)
                            })
-    }
-
-    private fun generateAndStoreUUID(): String {
-        return uuid.randomUUID().also {
-            dao.cartId = it
-        }
     }
 
     override fun getTotalItems(): Int {

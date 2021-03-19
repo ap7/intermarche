@@ -16,7 +16,7 @@ import com.intermarche.moninter.data.cart.snapshotEvent
 import com.intermarche.moninter.data.cart.substitutionEvent
 import com.intermarche.moninter.data.network.cart.newcart.CartApi
 import com.intermarche.moninter.data.network.product.Data
-import com.intermarche.moninter.data.util.UUIDWrapper
+import com.intermarche.moninter.data.util.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -61,7 +61,7 @@ import org.threeten.bp.ZonedDateTime
 class LocalShoppingCartRepositoryV2Test {
 
     private val repository: LocalShoppingCartRepository by lazy {
-        LocalShoppingCartRepository(dao, converter, uuid, true, mock(), cartApi)
+        LocalShoppingCartRepository(dao, converter, true, mock(), cartApi)
     }
 
     @Mock
@@ -74,7 +74,7 @@ class LocalShoppingCartRepositoryV2Test {
     private lateinit var converter: ProductToDatabaseEntityConverter
 
     @Mock
-    private lateinit var uuid: UUIDWrapper
+    private lateinit var uuid: UniqueIdGenerator
 
     @Mock
     private val sharedPreferences = mock<SharedPreferences>()

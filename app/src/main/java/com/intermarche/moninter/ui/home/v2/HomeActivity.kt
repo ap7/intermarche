@@ -232,7 +232,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             null
         }
 
-        viewModel.observeStore()
+        disposables += viewModel.observeStore()
                 .distinctUntilChanged()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -747,6 +747,12 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
         super.onPause()
         disposables.clear()
         luckyCartDisposable.clear()
+    }
+
+    override fun onDestroy() {
+        disposables.clear()
+        luckyCartDisposable.clear()
+        super.onDestroy()
     }
 
     private fun rearrangeItemView(id: Int, newPosition: Int) {

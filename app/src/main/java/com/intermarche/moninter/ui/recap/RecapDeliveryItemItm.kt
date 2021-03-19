@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.domain.store.delivery.PartnerType.INTERNE
 import com.intermarche.moninter.domain.store.delivery.formatDay
 import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.system.AndroidResources
@@ -37,7 +38,9 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
     }
 
     fun isPartnerVisible(): Boolean {
-        return pickedPartner?.partnerType != null
+        return pickedPartner?.partnerType?.let {
+            it != INTERNE
+        } ?: false
     }
 
     fun getPartnerImageUrl(): String? {

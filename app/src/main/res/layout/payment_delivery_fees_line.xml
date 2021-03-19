@@ -8,61 +8,23 @@
             type="com.intermarche.moninter.ui.checkout.payment.PaymentDeliveryFeesLineViewModel" />
     </data>
 
-    <LinearLayout android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
 
-        <ImageView android:id="@+id/fee_line_delivery_company_icon"
-            imageUrl="@{model.partnerImageUrl}"
-            visible="@{model.partnerVisible &amp;&amp; model.partnerImageUrl != null}"
+        <TextView style="@style/AppTheme.TextAppearance.black"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_4dp"
-            tools:src="@drawable/ic_logo_intermarche_signle_ligne" />
+            android:layout_gravity="start|center_vertical"
+            android:text='@{@string/checkout_recap_fees_prefix + context.getString(model.label)}'
+            android:textSize="13sp"
+            tools:text="- Frais de préparation" />
 
-        <TextView android:id="@+id/delivery_fee_line_message"
-            visible="@{model.partnerVisible}"
+        <TextView style="@style/AppTheme.TextAppearance.Bold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_4dp"
-            android:gravity="end"
-            android:text="@string/recap_delivery_partner_description"
-            android:textColor="@color/intermarche_black" />
-
-
-        <Button android:id="@+id/partner_desc_button"
-            style="@style/AppTheme.Button.Borderless.NoPadding"
-            visible="@{model.partnerVisible}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="@dimen/zero"
-            android:onClick="@{() -> model.onDeliveryPartnerClicked(context)}"
-            android:paddingTop="@dimen/value_4dp"
-            android:paddingBottom="@dimen/value_4dp"
-            android:text="@string/checkout_recap_slots_partner_desc_button_text"
-            android:textColor="@color/intermarche_red"
-            android:textSize="@dimen/value_13sp" />
-
-
-        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-
-            <TextView style="@style/AppTheme.TextAppearance.black"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start|center_vertical"
-                android:text='@{@string/checkout_recap_fees_prefix + context.getString(model.label)}'
-                android:textSize="13sp"
-                tools:text="- Frais de préparation" />
-
-            <TextView style="@style/AppTheme.TextAppearance.Bold"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end|center_vertical"
-                android:text="@{model.isFree ? context.getString(model.freeRes) : model.priceFormatted}"
-                android:textColor="@{model.isFree ? @color/package_price_free : @color/intermarche_red}"
-                android:textSize="13sp"
-                tools:text="OFFERT" />
-        </FrameLayout>
-
-    </LinearLayout>
+            android:layout_gravity="end|center_vertical"
+            android:text="@{model.isFree ? context.getString(model.freeRes) : model.priceFormatted}"
+            android:textColor="@{model.isFree ? @color/package_price_free : @color/intermarche_red}"
+            android:textSize="13sp"
+            tools:text="OFFERT" />
+    </FrameLayout>
 </layout>

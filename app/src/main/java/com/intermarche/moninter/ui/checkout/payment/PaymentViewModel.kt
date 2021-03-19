@@ -392,7 +392,7 @@ class PaymentViewModel(
                     productCount = totalCommandUseCase.getProductCount(seller.id),
                     clearCart = null))
 
-            list.add(PaymentDeliveryFeesViewModel(pkgs, chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(), chooseDeliveryUseCase.getSelectedMethod()?.let { ShippingExtraCostViewModel(it) }))
+            list.add(PaymentDeliveryFeesViewModel(pkgs))
         }
     }
 

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.consomieux.ConsoMieuxAccountViewModel" />
+
+	</data>
+
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
+		android:id="@+id/conso_mieux_account_layout"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent">
+
+		<com.google.android.material.appbar.AppBarLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+			<include layout="@layout/toolbar" />
+
+		</com.google.android.material.appbar.AppBarLayout>
+
+		<androidx.core.widget.NestedScrollView xmlns:tools="http://schemas.android.com/tools"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:orientation="vertical">
+
+				<androidx.constraintlayout.widget.ConstraintLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:background="@color/off_white"
+					android:orientation="vertical"
+					android:paddingStart="@dimen/value_40dp"
+					android:paddingTop="@dimen/value_24dp"
+					android:paddingEnd="@dimen/value_40dp"
+					android:paddingBottom="@dimen/value_24dp">
+
+					<ImageView
+						android:id="@+id/account_info_icon"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:contentDescription="@null"
+						android:paddingBottom="@dimen/value_24dp"
+						android:src="@drawable/img_signin"
+						app:layout_constraintLeft_toLeftOf="parent"
+						app:layout_constraintRight_toRightOf="parent"
+						app:layout_constraintTop_toTopOf="parent" />
+
+					<TextView
+						android:id="@+id/account_info_title"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+						app:layout_constraintLeft_toLeftOf="@id/account_info_icon"
+						app:layout_constraintRight_toRightOf="@id/account_info_icon"
+						app:layout_constraintTop_toBottomOf="@id/account_info_icon"
+						tools:text="Michelle Lambert" />
+
+					<TextView
+						android:id="@+id/account_info_description"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="@dimen/value_16dp"
+						android:text="@string/conso_mieux_description"
+						app:layout_constraintLeft_toLeftOf="@id/account_info_title"
+						app:layout_constraintRight_toRightOf="@id/account_info_title"
+						app:layout_constraintTop_toBottomOf="@id/account_info_title" />
+				</androidx.constraintlayout.widget.ConstraintLayout>
+
+				<View style="@style/separatorHorizontal" />
+
+				<LinearLayout
+					visible="@{model.isSavedMoneyAllowed}"
+					android:layout_width="match_parent"
+					android:layout_height="@dimen/value_72dp"
+					android:background="?android:attr/selectableItemBackground"
+					android:gravity="center_vertical"
+					android:onClick="@{() -> model.savedMoneyClicked()}"
+					android:orientation="horizontal">
+
+					<ImageView
+						android:layout_width="@dimen/value_56dp"
+						android:layout_height="wrap_content"
+						android:contentDescription="@null"
+						app:srcCompat="@drawable/ic_saved_money" />
+
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:ellipsize="end"
+						android:text="@string/conso_mieux_saved"
+						android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					visible="@{model.preferencesAllowed}"
+					android:layout_width="match_parent"
+					android:layout_height="@dimen/value_72dp"
+					android:background="?android:attr/selectableItemBackground"
+					android:gravity="center_vertical"
+					android:onClick="@{() -> model.preferencesClicked()}"
+					android:orientation="horizontal">
+
+					<ImageView
+						android:layout_width="@dimen/value_56dp"
+						android:layout_height="wrap_content"
+						android:contentDescription="@null"
+						app:srcCompat="@drawable/ic_smart_conso_account" />
+
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:ellipsize="end"
+						android:text="@string/conso_mieux_prefs"
+						android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+
+				</LinearLayout>
+			</LinearLayout>
+		</androidx.core.widget.NestedScrollView>
+	</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

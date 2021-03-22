@@ -34,6 +34,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.*
+import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxAcccountActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
@@ -81,6 +82,9 @@ class AccountConnectedFragment : BaseFragment() {
     private val meansOfPaymentGroup by bindView<Group>(R.id.account_item_meansOfPayment_group)
     private val discountView by bindView<View>(R.id.account_item_discount_codes)
     private val scoreView by bindView<View>(R.id.account_item_score_ses)
+    private val consoMieuxView by bindView<View>(R.id.account_item_conso_mieux)
+    private val scoreViewGroup by bindView<Group>(R.id.questionnaire_group)
+    private val consoMieuxViewGroup by bindView<Group>(R.id.consomieux_group)
     private val signOutView by bindView<View>(R.id.account_signout_textview)
     private val progressBar by bindView<View>(R.id.progressBar)
     private val highLightInnit by bindView<HighlightFeatureView>(R.id.highLightInnit)
@@ -240,13 +244,20 @@ class AccountConnectedFragment : BaseFragment() {
         preferencesView.setOnClickListener { startActivity(NotificationsActivity.createIntent(requireActivity())) }
         discountView.setOnClickListener { startActivity(AccountDiscountsActivity.createIntent(it.context)) }
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
-        if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()) {
+        if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled() && !FeatureFlippingConfig.isConsomieuxAccountEnabled()) {
             scoreView.setOnClickListener {
                 highLightInnit.go()
                 startActivity(SmartConsoPrefencesRecapActivity.createIntent(it.context))
             }
         } else {
-            scoreView.go()
+            scoreViewGroup.go()
+        }
+        if (FeatureFlippingConfig.isConsomieuxAccountEnabled()) {
+            consoMieuxView.setOnClickListener {
+                startActivity(AccountConsoMieuxAcccountActivity.createIntent(it.context))
+            }
+        } else {
+            consoMieuxViewGroup.go()
         }
         signOutView.setOnClickListener { showSignOutDialog() }
     }

@@ -334,6 +334,16 @@
       "id": "tech_highlight_scan",
       "name": "Highlight Scan",
       "isEnabled": false
+    },
+    {
+      "id": "tech_consomieux_account",
+      "name": "Conso Mieux v2",
+      "isEnabled": true
+    },
+    {
+      "id": "tech_consomieux_saved_money",
+      "name": "Euros économisés",
+      "isEnabled": true
     }
   ]
 }

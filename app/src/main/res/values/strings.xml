@@ -2138,5 +2138,10 @@
     <string name="menu_cgv_itm">Conditions générales de vente Intermarché</string>
     <string name="menu_cgv_mkp">Conditions générales de vente ITM Shopping</string>
 
+	<!--ConsoMieux Account Entries -->
+	<string name="conso_mieux_description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ut consectetur turpis. Integer qui.r</string>
+	<string name="conso_mieux_prefs">Mes préférences alimentaires</string>
+	<string name="conso_mieux_saved">Mes euros économisés</string>
+
 </resources>
 

@@ -501,6 +501,15 @@
             android:parentActivityName=".ui.stickers.StickersActivity"
             android:windowSoftInputMode="adjustResize"
             />
+
+		<activity android:name=".ui.account.consomieux.AccountConsoMieuxAcccountActivity"
+			android:screenOrientation="portrait"
+			android:theme="@style/AppTheme.SmartConso"
+			android:label="@string/account_item_score_title"/>
+		<activity android:name=".ui.account.consomieux.BilanSavedMoneyActivity"
+			android:screenOrientation="portrait"
+			android:theme="@style/AppTheme.SmartConso"
+			android:label="@string/conso_mieux_saved"/>
     </application>
 
 </manifest>

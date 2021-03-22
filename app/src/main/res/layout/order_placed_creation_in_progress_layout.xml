@@ -38,7 +38,7 @@
             textHtml="@{@string/order_cretion_in_progress_info}"
             android:layout_marginTop="@dimen/value_16dp"
             android:textStyle="italic"
-            android:textColor="@color/gray_default"
+            android:textColor="@color/black"
             android:textSize="@dimen/value_13sp"
             android:fontFamily="@font/opensans"
             tools:text="Votre commande a bien été prise en compte. Les informations ne sont toutefois pas encore disponibles."

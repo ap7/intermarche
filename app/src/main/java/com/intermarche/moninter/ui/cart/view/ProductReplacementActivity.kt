@@ -166,10 +166,6 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         tagManager.sendUsedQuantityPicker()
     }
 
-    override fun onInnitDisplayed(view: View, customScore: Boolean) {
-        highlightUtils.computeScoreHighlight(this, view, customScore)
-    }
-
     override fun onQuickViewOpened(product: Product) {}
 
     override fun onAddToShoppingListClick(product: Product) {

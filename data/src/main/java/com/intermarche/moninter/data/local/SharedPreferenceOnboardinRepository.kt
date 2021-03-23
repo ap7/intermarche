@@ -26,13 +26,6 @@ class SharedPreferenceOnboardingRepository(context: Context): OnboardingReposito
     private fun mapKey(key: Highlights): String {
         // This values should not be modified across version, as keys are stored in user's device.
         return when(key) {
-            Highlights.HIGHLIGHT_LIST -> "highlight_1"
-            Highlights.HIGHLIGHT_CUSTOM_LIST -> "highlight_1_custom"
-            Highlights.HIGHLIGHT_PRODUCT_DETAILS -> "highlight_2"
-            Highlights.HIGHLIGHT_PRODUCT_ADDITIVES -> "highlight_additives"
-            Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR -> "highlight_feature_bottombar"
-            Highlights.HIGHLIGHT_FEATURE_ACCOUNT -> "highlight_feature_account"
-            Highlights.HIGHLIGHT_FEATURE_DETAIL -> "highlight_detail_product"
             Highlights.HIGHLIGHT_SCAN_HOME -> "highlight_scan_home"
             Highlights.HIGHLIGHT_SCAN_DETAIL -> "highlight_scan_details"
             Highlights.STICKERS_MANUAL -> "stickers_manual"

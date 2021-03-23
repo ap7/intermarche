@@ -95,11 +95,6 @@ class SmartConsoPrefencesRecapActivity : NavigableActivity(R.layout.smartconso_p
         })
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
-        //We hide the previous highlights
-        highlightBottomBar.go()
-        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
-        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_ACCOUNT)
     }
 
     fun onStartAnimationEnded() {

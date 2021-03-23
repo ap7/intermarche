@@ -56,9 +56,6 @@ open class ProductDetailsFragment : BaseFragment() {
 
     open val viewModel: ProductDetailsViewModel by activityViewModels<ProductDetailsViewModel>()
 
-    private val highLightFeatureProduct by lazy<HighlightFeatureView> {
-        binding.root.findViewById(R.id.highLightFeatureProduct)
-    }
     private var isScrollToNutritionTableEnabled = false
 
     //Since the highlight display is tied to the scroll in the activity, we use a boolean as an intermediate value, to avoid hundreds of call to the sharedPrefs (hide detection & co)
@@ -101,28 +98,14 @@ open class ProductDetailsFragment : BaseFragment() {
     private fun updateScrollTabValue(scrollY: Int) {
         if (scrollY > 0 && viewModel.liveDataNavigationTabs.value?.isNotEmpty() == true && !blockTabBarDisplay) {
             binding.navBarSectionsProduct.show(true)
-            if (highLightFeatureProductCanBeDisplayed) {
-                if (viewModel.liveDataNavigationTabs.value?.contains(ALTERNATE) == true) {
-                    highlightUtils.displayFeatureHighlightIfAvailable(highLightFeatureProduct, Highlights.HIGHLIGHT_FEATURE_DETAIL)
-                }
-            }
+
         } else {
             binding.navBarSectionsProduct.go(true)
-            if (highLightFeatureProductCanBeDisplayed) {
-                highLightFeatureProduct.go()
-            }
-
         }
         var indexTab = -1
         viewModel.liveDataNavigationTabs.value?.forEachIndexed { index, navigationTabs ->
             if (scrollY > (binding.scrollView.getTopCoordinateOfChild(navigationTabs.viewAnchor) - (binding.scrollView.height / 4))) {
                 indexTab = index
-                if (highLightFeatureProductCanBeDisplayed) {
-                    if (navigationTabs == ALTERNATE) {
-                        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
-                        highLightFeatureProduct.go()
-                    }
-                }
             }
         }
         if (indexTab != -1 && binding.navBarSectionsProduct.selectedTabPosition != indexTab) {
@@ -372,65 +355,9 @@ open class ProductDetailsFragment : BaseFragment() {
                 }
             }
         })
-        initHighlights()
-
-
         return binding.root
     }
 
-
-    private fun highlightSequence() {
-        if (binding.root.findViewById<View>(R.id.score_container_top).visibility == View.VISIBLE && highlightUtils.canShowHighlight(Highlights.HIGHLIGHT_PRODUCT_DETAILS)) {
-            highLightInnitScore()
-        } else if (binding.root.findViewById<View>(R.id.text_additives_know_more).visibility == View.VISIBLE && highlightUtils.canShowHighlight(Highlights.HIGHLIGHT_PRODUCT_ADDITIVES)) {
-            highLightAdditives()
-        } else resetScreenStateAfterHighlightsDisplay()
-    }
-
-    private fun highLightInnitScore() {
-        (activity as? AppCompatActivity)?.let { context ->
-            scrollToViewDelayedAndTrigger(binding.detailsProductHeader) {
-                viewModel.scoreInnitViewModel.get()?.value?.isAvoidableScore()?.let {
-                    val viewHighlighted = if (it) binding.root.findViewById<View>(R.id.image_avoid_score) else binding.root.findViewById<View>(R.id.divider_score_container)
-                    highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_DETAILS, viewHighlighted, R.string.score_highlight_product_title, R.string.score_highlight_product_desc,
-                                                 onTargetDismissed = { view: TapTargetView?, userInitiated: Boolean ->
-                                                     highlightSequence()
-                                                 })
-                }
-            }
-        }
-
-    }
-
-    /**
-     * Trigger each highlight in the correct order
-     * Each highlight dismiss can call this function to trigger the next one
-     */
-
-
-    private fun highLightAdditives() {
-        (activity as? AppCompatActivity)?.let { context ->
-            scrollToViewDelayedAndTrigger(binding.root.findViewById<View>(R.id.text_additives_know_more)) {
-                highlightUtils.showHighlight(context, Highlights.HIGHLIGHT_PRODUCT_ADDITIVES, binding.root.findViewById<View>(R.id.text_additives_know_more), R.string.score_highlight_product_additives_title, R.string.score_highlight_product_additives_desc,
-                                             onTargetDismissed = { view: TapTargetView?, userInitiated: Boolean ->
-                                                 resetScreenStateAfterHighlightsDisplay()
-                                             })
-            }
-        }
-    }
-
-    private fun resetScreenStateAfterHighlightsDisplay() {
-        binding.scrollView.smoothScrollTo(0, 0)
-        highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
-        blockTabBarDisplay = false
-    }
-
-    private fun scrollToViewDelayedAndTrigger(view: View, funct: () -> Unit = { }) {
-        Handler().postDelayed({
-                                  binding.scrollView.smoothScrollBy(0, binding.scrollView.getTopCoordinateOfChild(view) - binding.scrollView.scrollY - binding.navBarSectionsProduct.height - (binding.scrollView.height / 2))
-                                  Handler().postDelayed({ funct.invoke() }, DELAY_TIME_SCROLL)
-                              }, DELAY_TIME_SCROLL)
-    }
     //endregion
 
     //region Tabs
@@ -477,26 +404,6 @@ open class ProductDetailsFragment : BaseFragment() {
                                   }, DELAY_TIME_SCROLL)
         }
 
-    }
-
-    //region Highlights methods and utils
-    private fun initHighlights() {
-        viewModel.liveDataCanDisplayHighlights.observe(viewLifecycleOwner, Observer {
-            // Temporary block tabbar highlight to avoid displaying it while scrolling
-            highLightFeatureProductCanBeDisplayed = false
-            blockTabBarDisplay = true
-            Handler().postDelayed({ highlightSequence() }, DELAY_TIME_SCROLL)
-        })
-        if (FeatureFlippingConfig.isHighlightFeatureScorePersoEnabled()) {
-            highLightFeatureProductCanBeDisplayed = highlightUtils.canShowHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
-            if (highLightFeatureProductCanBeDisplayed) {
-                highLightFeatureProduct.updateListener(object : HighlightFeatureListener {
-                    override fun onHighlightClicked() {
-                        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_DETAIL)
-                    }
-                })
-            }
-        }
     }
 
     private fun dismissUnavaibleBottomViewIfPossible() {

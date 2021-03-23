@@ -87,7 +87,6 @@ class AccountConnectedFragment : BaseFragment() {
     private val consoMieuxViewGroup by bindView<Group>(R.id.consomieux_group)
     private val signOutView by bindView<View>(R.id.account_signout_textview)
     private val progressBar by bindView<View>(R.id.progressBar)
-    private val highLightInnit by bindView<HighlightFeatureView>(R.id.highLightInnit)
 
     private val disposable = CompositeDisposable()
 
@@ -181,7 +180,6 @@ class AccountConnectedFragment : BaseFragment() {
                            })
 
         viewModel.onResume()
-        manageHighlights()
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -246,7 +244,6 @@ class AccountConnectedFragment : BaseFragment() {
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
         if (FeatureFlippingConfig.isSmartconsoQestionnaireEnabled() && !FeatureFlippingConfig.isConsomieuxAccountEnabled()) {
             scoreView.setOnClickListener {
-                highLightInnit.go()
                 startActivity(SmartConsoPrefencesRecapActivity.createIntent(it.context))
             }
         } else {
@@ -267,19 +264,6 @@ class AccountConnectedFragment : BaseFragment() {
             AccountConnectedViewModel.NextActivityType.STICKERS -> StickersActivity.createIntent(requireActivity())
         }
         startActivity(intent)
-    }
-
-    private fun manageHighlights() {
-        //We hide the previous one
-        (activity as NavigableActivity).highlightBottomBar.go()
-        highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
-
-        highLightInnit.updateListener(object : HighlightFeatureListener {
-            override fun onHighlightClicked() {
-                highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_ACCOUNT)
-            }
-        })
-        highlightUtils.displayFeatureHighlightIfAvailable(highLightInnit, Highlights.HIGHLIGHT_FEATURE_ACCOUNT, true)
     }
 
     private fun initCustomTabsForLogout() {

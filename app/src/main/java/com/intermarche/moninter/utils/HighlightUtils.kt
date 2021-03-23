@@ -76,15 +76,6 @@ class HighlightUtils(private val isHighlightShownUseCase: IsHighlightShownUseCas
         return false
     }
 
-    fun computeScoreHighlight(activity: AppCompatActivity, view: View, customScore: Boolean) {
-        if (customScore) {
-            showHighlight(activity, Highlights.HIGHLIGHT_CUSTOM_LIST, view, R.string.score_custom_highlight_list_title, R.string.score_custom_highlight_list_desc)
-        } else if (canShowHighlight(Highlights.HIGHLIGHT_CUSTOM_LIST)) {
-            // If we didn't already show the custom highlight and we are in standard score, we can show this one
-            showHighlight(activity, Highlights.HIGHLIGHT_LIST, view, R.string.score_standard_highlight_list_title, R.string.score_standard_highlight_list_desc)
-        }
-    }
-
     fun displayFeatureHighlightIfAvailable(highlightView: View, key: Highlights, needUserConnected: Boolean = false) {
         if (isHighlightShownUseCase.canShowHighlight(key, needUserConnected)) {
             highlightView.show(true)

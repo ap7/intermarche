@@ -164,14 +164,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks?.onShoppingCartQuantityClick(model,stoFormat)
     }
 
-    override fun onInnitScoreDisplayed(view: View, customScore: Boolean) {
-        // If after the delay the view is still fully visible, we stop the recycler view and display the help
-        if (view.isFullyVisible()) {
-            recyclerView.stopScroll()
-            callbacks?.onInnitDisplayed(view, customScore)
-        }
-    }
-
     override fun onLoadNext(nextPosition: Int) {
         callbacks?.onNextPageRequested()
     }
@@ -204,7 +196,6 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     interface Callbacks {
         fun onShoppingCartClick(model: CellProductModel)
         fun onShoppingCartQuantityClick(model: CellProductModel,stoFormat: StoFormat?)
-        fun onInnitDisplayed(view: View, customScore: Boolean)
         fun onSortClick()
         fun onFilterClick()
         fun onFilterDelete(filter: Query.Filter)

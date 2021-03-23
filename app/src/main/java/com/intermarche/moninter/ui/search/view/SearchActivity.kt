@@ -612,10 +612,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         tagManager.sendAddToCartFromSearch(model.product)
     }
 
-    override fun onInnitDisplayed(view: View, customScore: Boolean) {
-        highlightUtils.computeScoreHighlight(this, view, customScore)
-    }
-
     override fun onQuickViewOpened(product: Product) {
         tagManager.sendQuickViewOpenedFromSearch(product)
     }

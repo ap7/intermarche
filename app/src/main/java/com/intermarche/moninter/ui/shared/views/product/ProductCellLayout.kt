@@ -112,7 +112,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    fun bind(model: CellProductModel, isProductReplace: Boolean, isUserConnected: Boolean, onInnitDisplayedListener: ((view: View) -> Unit)? = null) {
+    fun bind(model: CellProductModel, isProductReplace: Boolean, isUserConnected: Boolean) {
         val isProductAvailable = model.product.isAvailable
 
         model.product.getScoreInnit()?.let { productScoreInit ->
@@ -127,10 +127,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             scoreContainer.show()
             scoreBorder.show()
             innitBorder.show()
-
-            // We delay the listener call to allow the view some time to be displayed on screen
-            Handler().postDelayed({ onInnitDisplayedListener?.invoke(scoreText) }, 500)
-
         } ?: kotlin.run {
             scoreContainer.go()
             scoreBorder.go()

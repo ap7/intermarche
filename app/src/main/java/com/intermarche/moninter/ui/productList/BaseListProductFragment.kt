@@ -188,12 +188,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(@LayoutR
 
     }
 
-    override fun onInnitDisplayed(view: View, customScore: Boolean) {
-        (activity as? AppCompatActivity)?.let {
-            highlightUtils.computeScoreHighlight(it, view, customScore)
-        }
-    }
-
     override fun onQuickViewOpened(product: Product) {
 
     }

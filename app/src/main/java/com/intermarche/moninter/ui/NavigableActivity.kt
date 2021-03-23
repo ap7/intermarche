@@ -30,7 +30,6 @@ abstract class NavigableActivity(private val layoutId: Int,
                                  private val useNavigableCoordinatorLayout: Boolean = true,
                                  remoteConfigFetchEnabled:Boolean=false ) : BaseActivity(R.layout.navigable_activity,remoteConfigFetchEnabled= remoteConfigFetchEnabled), OnTabSelectedListener {
 
-    val highlightBottomBar by bindView<HighlightFeatureView>(R.id.highLightNewFeature)
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
@@ -53,11 +52,6 @@ abstract class NavigableActivity(private val layoutId: Int,
                 .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
         initBottomBar()
-        highlightBottomBar.updateListener(object : HighlightFeatureListener {
-            override fun onHighlightClicked() {
-                highlightUtils.hasSeenHighlight(Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR)
-            }
-        })
     }
 
     private fun notificationStatus() {
@@ -97,7 +91,6 @@ abstract class NavigableActivity(private val layoutId: Int,
         checkAvailableNotificaitons()
         notificationStatus()
         bottomNavigationTab.selectTabView(type)
-        highlightUtils.displayFeatureHighlightIfAvailable(highlightBottomBar, Highlights.HIGHLIGHT_FEATURE_BOTTOM_BAR, true)
     }
 
     override fun onTabSelected(tab: Tab) {

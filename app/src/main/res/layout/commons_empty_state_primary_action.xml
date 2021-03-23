@@ -10,6 +10,7 @@
     </data>
 
     <Button
+        android:id="@+id/primary_action"
         style="@style/AppTheme.Button"
         textRes="@{model.actionRes}"
         android:layout_width="match_parent"

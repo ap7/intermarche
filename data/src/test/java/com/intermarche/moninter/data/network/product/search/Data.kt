@@ -17,7 +17,8 @@ class Data {
         val response = ProductsSearchResponseJson(ProductsSearchResponseJson.MetadataJson(1, 2, 3, 4),
                                                   listOf(productData.json.product),
                                                   listOf(filter), false)
-        val query = ProductSearchRequestJson("text", 1, 2, 3, "PRIXKG", "DECROISSANT", listOf(filter), listOf(PDV.value, MKP.value))
+        val queryMkpON = ProductSearchRequestJson("text", 1, 2, 3, "PRIXKG", "DECROISSANT", listOf(filter), listOf(PDV.value, MKP.value))
+        val queryMkpOFF = ProductSearchRequestJson("text", 1, 2, 3, "PRIXKG", "DECROISSANT", listOf(filter), listOf(PDV.value))
 
         val usualProductsResponse = listOf(productData.json.product)
     }

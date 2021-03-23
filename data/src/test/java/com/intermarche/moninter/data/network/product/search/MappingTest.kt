@@ -1,11 +1,27 @@
 package com.intermarche.moninter.data.network.product.search
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.utils.given
+import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
 
+@RunWith(MockitoJUnitRunner.Silent::class)
 class MappingTest {
+    @Mock lateinit var mockPrefs: SharedPreferences
+
+    @Before
+    fun setup() {
+        FeatureFlippingLocal.isTesting = true
+        FeatureFlippingLocal.init(mockPrefs)
+    }
 
     @Test
     fun should_map_order_to_croissant() {
@@ -113,10 +129,50 @@ class MappingTest {
 
 
     @Test
-    fun should_map_query_to_json() {
+    fun should_map_query_to_with_mkp_off_json() {
         // Given
         val data = Data()
+        given(mockPrefs.getBoolean("marketplace", false)).willAnswer { false }
+        given(mockPrefs.getBoolean("tech_marketPlaceV2", false)).willAnswer { false }
+        given(mockPrefs.getBoolean("marketPlaceV2", false)).willAnswer { false }
+
         // Then
-        Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.query)
+        Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpOFF)
+    }
+
+    @Test
+    fun should_map_query_to_with_mkp_on_mkp_v2_off_json() {
+        // Given
+        val data = Data()
+        given(mockPrefs.getBoolean("marketplace", false)).willAnswer { true }
+        given(mockPrefs.getBoolean("tech_marketPlaceV2", false)).willAnswer { false }
+        given(mockPrefs.getBoolean("marketPlaceV2", false)).willAnswer { false }
+
+        // Then
+        Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpON)
+    }
+
+    @Test
+    fun should_map_query_to_with_mkp_off_mkp_v2_on_json() {
+        // Given
+        val data = Data()
+        given(mockPrefs.getBoolean("marketplace", false)).willAnswer { false }
+        given(mockPrefs.getBoolean("tech_marketPlaceV2", false)).willAnswer { true }
+        given(mockPrefs.getBoolean("marketPlaceV2", false)).willAnswer { true }
+
+        // Then
+        Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpON)
+    }
+
+    @Test
+    fun should_map_query_to_with_mkp_on_mkp_v2_on_json() {
+        // Given
+        val data = Data()
+        given(mockPrefs.getBoolean("marketplace", false)).willAnswer { true }
+        given(mockPrefs.getBoolean("tech_marketPlaceV2", false)).willAnswer { true }
+        given(mockPrefs.getBoolean("marketPlaceV2", false)).willAnswer { true }
+
+        // Then
+        Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpON)
     }
 }

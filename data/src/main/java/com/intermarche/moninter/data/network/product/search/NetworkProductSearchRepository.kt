@@ -40,6 +40,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
 
     override fun getProductByQuery(storeId: String, query: Query, withCache: Boolean): Single<ProductList> {
         val keyBuilder = StringBuilder("")
+        val queryJson = query.toJson()
         query.text?.let {
             keyBuilder.append(it)
         } ?: run {
@@ -47,6 +48,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
         }
         keyBuilder.append(storeId)
         keyBuilder.append(query.pageIndex)
+        keyBuilder.append(queryJson.catalog.toString())
         val key = keyBuilder.toString()
         return scoreLevelsRepository.getScoreLevels()
                 .onErrorReturn { emptyList() }
@@ -57,7 +59,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
                         }
                     } else {
                         scoreLevelsRepository
-                        productSearchApi.search(storeId, query.toJson()).map {
+                        productSearchApi.search(storeId, queryJson).map {
                             if (withCache) {
                                 cacheSearch.put(key, it)
                             }

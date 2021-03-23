@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 
 internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(keyword = if (isList) null else text,
                                                                               filters = filters.map { it.toJson() },
@@ -19,7 +21,7 @@ internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(ke
                                                                               page = pageIndex,
                                                                               pageSize = pageSize,
                                                                               category = if (isList) null else categoryId,
-                                                                              catalog = if (isList) null else listOf(PDV.value, MKP.value))
+                                                                              catalog = if (isList) null else if (FeatureFlippingConfig.isMarketplacev2Enabled() || FeatureFlippingConfig.isMarketplaceEnabled()) listOf(PDV.value, MKP.value) else listOf(PDV.value))
 
 internal fun Query.SortOrder.toJson(): String = when (this) {
     Query.SortOrder.ASCENDING -> "CROISSANT"
@@ -52,11 +54,11 @@ internal fun Int.toFilterType(): Query.Filter.Type = when (this) {
 internal fun Query.Filter.toJson() = ProductSearchFilterJson(id, type.toJson(), name, productCount)
 
 internal fun ProductsSearchResponseJson.toProductList(scoreLevelList: List<ScoreLevel> = emptyList()) = ProductList(metadata.totalProductCount,
-                                                                      metadata.currentPage,
-                                                                      metadata.totalPages,
-                                                                      products.toProducts(scoreLevels = scoreLevelList),
-                                                                      filters.map { it.toFilter() },
-                                                                      metadata.resultsPerPage,
-                                                                      isPresentAlcoholProduct)
+                                                                                                                    metadata.currentPage,
+                                                                                                                    metadata.totalPages,
+                                                                                                                    products.toProducts(scoreLevels = scoreLevelList),
+                                                                                                                    filters.map { it.toFilter() },
+                                                                                                                    metadata.resultsPerPage,
+                                                                                                                    isPresentAlcoholProduct)
 
 internal fun ProductSearchFilterJson.toFilter() = Query.Filter(id, type.toFilterType(), name, productCount)

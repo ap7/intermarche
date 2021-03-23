@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.product.details.FlashSale
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.product.getIdProduct
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.criteo.StoButtonContentModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout.ProductClickListener
@@ -88,7 +89,7 @@ class ProductListAdapter(private val context: Context,
         }
     }
 
-    inline fun <T> addBannersToModules(positions: List<Int>, originalItems: ArrayList<T>, itemCreator: () -> T): ArrayList<T> {
+    inline fun <T> addBannersToModules(positions: List<Int>, originalItems: ArrayList<T>, itemCreator: () -> T) : ArrayList<T>{
         positions.forEachIndexed { indexInPositions, valueOfPostion ->
             //When we add a banner it shifts the indexes of the products
             //We need to take it in count when we add multiple banners
@@ -230,7 +231,8 @@ class ProductListAdapter(private val context: Context,
     }
 
     override fun getItemViewType(position: Int): Int {
-        return when (getItem(position)) {
+
+        return when(getItem(position)){
             is CellProductModel -> PRODUCT.ordinal
             is ButterFlyModel -> BUTTERFLY.ordinal
             is LuckyCartBannerModel -> LUCKY_CART.ordinal
@@ -255,7 +257,7 @@ class ProductListAdapter(private val context: Context,
         }
 
 
-        if (containsAlcohol) {
+        if (containsAlcohol && FeatureFlippingConfig.isMlAlcoolEnabled()) {
             addBannersToModules(getAlcoholBannerPositions(this.models.size), this.models) { AlcoholBannerModel }
         }
 

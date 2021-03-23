@@ -223,7 +223,7 @@
 				app:layout_constraintBottom_toBottomOf="@id/account_item_conso_mieux"
 				app:layout_constraintStart_toStartOf="@id/account_item_conso_mieux"
 				app:layout_constraintTop_toTopOf="@id/account_item_conso_mieux"
-				app:srcCompat="@drawable/ic_smart_conso_account" />
+				app:srcCompat="@drawable/ic_consomieux" />
 
 			<TextView
 				android:id="@+id/account_item_conso_mieux_title"
@@ -241,7 +241,7 @@
 				android:id="@+id/account_item_conso_mieux_subtitle"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
-				android:text="@string/account_item_score_subtitle"
+				android:text="@string/account_item_consomieux_subtitle"
 				app:layout_constraintBottom_toBottomOf="@id/account_item_conso_mieux"
 				app:layout_constraintRight_toRightOf="@id/account_item_conso_mieux"
 				app:layout_constraintStart_toStartOf="@id/account_item_conso_mieux_title"

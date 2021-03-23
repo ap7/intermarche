@@ -64,6 +64,7 @@
 	<string name="account_item_stickers_subtitle">Gérer mes vignettes</string>
 	<string name="account_item_stickers_title">Mes vignettes</string>
     <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
+    <string name="account_item_consomieux_subtitle">Suivi personnalisé de ma consommation</string>
     <string name="account_item_score_title">ConsoMieux</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
@@ -2141,7 +2142,7 @@
 	<!--ConsoMieux Account Entries -->
 	<string name="conso_mieux_description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ut consectetur turpis. Integer qui.r</string>
 	<string name="conso_mieux_prefs">Mes préférences alimentaires</string>
-	<string name="conso_mieux_saved">Mes euros économisés</string>
+	<string name="conso_mieux_saved">Mes € économisés</string>
 
 </resources>
 

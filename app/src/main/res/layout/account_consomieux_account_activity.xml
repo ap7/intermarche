@@ -50,7 +50,7 @@
 						android:layout_height="wrap_content"
 						android:contentDescription="@null"
 						android:paddingBottom="@dimen/value_24dp"
-						android:src="@drawable/img_signin"
+						android:src="@drawable/ic_consomieux_header"
 						app:layout_constraintLeft_toLeftOf="parent"
 						app:layout_constraintRight_toRightOf="parent"
 						app:layout_constraintTop_toTopOf="parent" />
@@ -81,7 +81,7 @@
 				<LinearLayout
 					visible="@{model.isSavedMoneyAllowed}"
 					android:layout_width="match_parent"
-					android:layout_height="@dimen/value_72dp"
+					android:layout_height="@dimen/value_48dp"
 					android:background="?android:attr/selectableItemBackground"
 					android:gravity="center_vertical"
 					android:onClick="@{() -> model.savedMoneyClicked()}"
@@ -105,7 +105,7 @@
 				<LinearLayout
 					visible="@{model.preferencesAllowed}"
 					android:layout_width="match_parent"
-					android:layout_height="@dimen/value_72dp"
+					android:layout_height="@dimen/value_48dp"
 					android:background="?android:attr/selectableItemBackground"
 					android:gravity="center_vertical"
 					android:onClick="@{() -> model.preferencesClicked()}"
@@ -115,7 +115,7 @@
 						android:layout_width="@dimen/value_56dp"
 						android:layout_height="wrap_content"
 						android:contentDescription="@null"
-						app:srcCompat="@drawable/ic_smart_conso_account" />
+						app:srcCompat="@drawable/ic_preferences" />
 
 					<TextView
 						android:layout_width="wrap_content"

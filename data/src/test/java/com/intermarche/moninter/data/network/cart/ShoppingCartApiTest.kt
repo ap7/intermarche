@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.network.cart.newcart.SynchronizeCartRequest
 import com.intermarche.moninter.data.network.product.search.ProductSearchApiTest
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.given
@@ -24,7 +25,7 @@ import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 import org.skyscreamer.jsonassert.JSONAssert
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(MockitoJUnitRunner.Silent::class)
 class ShoppingCartApiTest {
 
     private lateinit var data: Data
@@ -88,7 +89,7 @@ class ShoppingCartApiTest {
 
     @Test
     fun should_parse_409_response_volume_v2() {
-        given(mockPrefs.getBoolean("marketPlaceV2", false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_volume.json"))
 
@@ -109,7 +110,7 @@ class ShoppingCartApiTest {
 
     @Test
     fun should_parse_409_unavailable_v2() {
-        given(mockPrefs.getBoolean("marketPlaceV2", false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_invalids.json"))
 
@@ -129,9 +130,10 @@ class ShoppingCartApiTest {
 
 
     }
+
     @Test
     fun should_parse_409_advantages_v2() {
-        given(mockPrefs.getBoolean("marketPlaceV2", false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_invalids.json"))
 
@@ -154,7 +156,7 @@ class ShoppingCartApiTest {
 
     @Test
     fun should_parse_409_no_stocks_v2() {
-        given(mockPrefs.getBoolean("marketPlaceV2", false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_invalids.json"))
 
@@ -177,7 +179,7 @@ class ShoppingCartApiTest {
 
     @Test
     fun should_parse_409_partial_stock_v2() {
-        given(mockPrefs.getBoolean("marketPlaceV2", false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_invalids.json"))
 

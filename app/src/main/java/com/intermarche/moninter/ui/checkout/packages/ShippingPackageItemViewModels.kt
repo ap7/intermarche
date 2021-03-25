@@ -13,12 +13,13 @@ import com.intermarche.moninter.utils.PriceFormatter
 
 open class ShippingPackageItemViewModel(val packId: Int, val timeToShip: Int?, val shippingType: ShippingType, val isEnabled: Boolean = true, override val layout: Int = R.layout.seller_picked_deliviery_item, override val variable: Int = BR.model, val fullDate: Boolean = true) : AutobindedViewModel {
     val isFree = shippingType.price == 0.0
-    val priceFormatted = PriceFormatter.format(price = shippingType.price ?: 0.0)
+    val priceFormatted = PriceFormatter.format(price = shippingType.price
+            ?: 0.0)
     val name: String? = shippingType.name
-    val minDateDelivery: String? = formatDeliveryDatePackages(shippingType.totalDeliveryTime ?: timeToShip, fullDate)
-    val minDateDeliveryVisibility: ObservableBoolean = ObservableBoolean(shippingType.totalDeliveryTime != null || timeToShip != null)
+    val minDateDelivery: String? = formatDeliveryDatePackages(timeToShip, fullDate)
+    val minDateDeliveryVisibility: ObservableBoolean = ObservableBoolean(timeToShip != null)
 
-    val iconResource: Int = shippingType.type?.toImageResource() ?: -1
+    val iconResource: Int = shippingType.type?.toImageResource()?:-1
 
     fun getTextColorRes(): Int {
         return if (isEnabled) {

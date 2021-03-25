@@ -97,7 +97,8 @@ private fun PackageItemJson.toDomain() = PackageItem(id = id,
 
 private fun ShippingTypeJson.toDomain() = ShippingType(type = shippingTypeToEnum(id),
                                                        name = name,
-                                                       price = price)
+                                                       price = price,
+                                                       totalDeliveryTime = totalDeliveryTime)
 
 fun shippingTypeToEnum(id: String): ShippingTypeEnum? {
     return when (id) {

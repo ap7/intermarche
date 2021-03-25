@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.search.scanResult
 
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,6 +12,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.ScanNoResultViewBinding
+import com.intermarche.moninter.ui.CornerStatus
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -63,6 +65,14 @@ class ScanEmptyFragment : BottomSheetDialogFragment() {
             isHideable = false
         }
         return binding.root
+    }
+    
+    override fun onDismiss(dialog: DialogInterface) {
+        super.onDismiss(dialog)
+        (activity as? SearchBarCodeScannerActivity)?.apply {
+            updateCornersColor(CornerStatus.RED)
+            actionDetector.invoke()
+        }
     }
 }
 

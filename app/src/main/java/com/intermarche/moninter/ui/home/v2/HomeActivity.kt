@@ -172,6 +172,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     }
 
     val disposables = CompositeDisposable()
+    private val storeDisposable = CompositeDisposable()
     private val luckyCartDisposable = CompositeDisposable()
 
     @Inject
@@ -231,7 +232,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             null
         }
 
-        disposables += viewModel.observeStore()
+        storeDisposable += viewModel.observeStore()
                 .distinctUntilChanged()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -752,6 +753,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     override fun onDestroy() {
         disposables.clear()
         luckyCartDisposable.clear()
+        storeDisposable.clear()
         super.onDestroy()
     }
 

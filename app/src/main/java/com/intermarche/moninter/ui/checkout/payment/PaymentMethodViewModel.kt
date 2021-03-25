@@ -73,7 +73,7 @@ class PaymentMethodViewModel(
 
         if (isCardSelectionError()) {
             cardErrorVisible.set(true)
-            parentViewModel.scrollTo(this)
+            parentViewModel.scrollToPaymentMethod()
             return false
         } else {
             return true
@@ -95,7 +95,7 @@ class PaymentMethodViewModel(
         // Scroll to the next step
         if (selectedPaymentType == ONLINE && !FeatureFlippingConfig.isPaylineEnabled()) {
             // scroll to the card type selection.
-            parentViewModel.scrollTo(this)
+            parentViewModel.scrollToPaymentMethod()
         } else if (selectedPaymentType != null) {
             parentViewModel.scrollToBottom()
         }

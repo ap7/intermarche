@@ -21,49 +21,84 @@
 			app:layout_constraintTop_toTopOf="parent"
 			/>
 
-        <!-- Terms of service -->
-        <include
-            android:id="@+id/payment_tos_old_footer"
-            layout="@layout/payment_terms_of_service_layout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:model="@{viewModel.termsOfService}"
-			android:visibility="@{viewModel.oldFooter ? View.VISIBLE : View.GONE}"
-			/>
-
 		<!-- Scrollable content -->
 		<!-- use descendantFocusability="beforeDescendants" and focusableInTouchMode="true"
-		     to avoid focus and scroll to edit texts on each autobind update -->
-		<androidx.recyclerview.widget.RecyclerView
-			android:id="@+id/recycler_view"
-			android:layout_width="match_parent"
-			android:layout_height="0dp"
-			android:layout_weight="1"
-			autobind="@{viewModel.items}"
-			scrollToPosition="@{viewModel.scrollToPosition}"
-			android:descendantFocusability="beforeDescendants"
-			android:focusableInTouchMode="true"
-			/>
+		     to avoid focus and scroll to edittexts on enter screen -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:descendantFocusability="beforeDescendants"
+        android:focusableInTouchMode="true"
+        scrollToChild="@{viewModel.scrollToChild}"
+        >
+        <LinearLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <!-- Itm cart -->
+            <include layout="@layout/cart_header"
+                app:viewModel="@{viewModel.itmCartHeaderViewModel}"
+                android:visibility="@{viewModel.hasItmDeliveries? View.VISIBLE: View.GONE}"
+                />
+            <include layout="@layout/payment_delivery_fees"
+                app:viewModel="@{viewModel.itmPaymentDeliveryFeesViewModel}"
+                android:visibility="@{viewModel.hasItmDeliveries? View.VISIBLE: View.GONE}"
+                />
 
+            <View style="@style/separatorHorizontal"
+                visible="@{viewModel.hasItmDeliveries}"
+                />
+            <include layout="@layout/payment_discount_view"
+                app:model="@{viewModel.discount}"
+                android:visibility="@{viewModel.hasItmDeliveries? View.VISIBLE: View.GONE}"
+                />
+            <include layout="@layout/payment_coupon"
+                app:model="@{viewModel.coupons}"
+                android:visibility="@{viewModel.isCouponsVisible? View.VISIBLE: View.GONE}"
+                />
+            <View style="@style/separatorHorizontal"
+                visible="@{viewModel.isCouponsVisible}" />
+
+            <include layout="@layout/payment_cashback_view"
+                android:id="@+id/payment_cashback"
+                app:model="@{viewModel.cashback}"
+                android:visibility="@{viewModel.isCashbackVisible? View.VISIBLE: View.GONE}"
+                />
+            <View style="@style/separatorHorizontal"
+                visible="@{viewModel.isCashbackVisible}" />
+
+            <!-- MKP carts -->
+            <LinearLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                autobind="@{viewModel.mkpItems}"
+                />
+
+            <include layout="@layout/order_recap_addresses"
+                app:model="@{viewModel.addressesViewModel}"
+                />
+
+            <include layout="@layout/payment_cards"
+                android:id="@+id/payment_methods"
+                app:viewModel="@{viewModel.paymentMethodViewModel}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                />
+            <include layout="@layout/alcohol_law_layout"
+                android:id="@+id/payment_alcohol_banner"
+                />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 		<include
 			android:id="@+id/payment_tos"
 			layout="@layout/payment_terms_of_service_layout"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			app:model="@{viewModel.termsOfService}"
-			android:visibility="@{viewModel.oldFooter ? View.GONE : View.VISIBLE}"
-			/>
-        <include
-            android:id="@+id/shopping_cart_footer"
-            layout="@layout/shopping_cart_footer"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/value_56dp"
-			android:visibility="@{viewModel.oldFooter ? View.VISIBLE : View.GONE}"
 			/>
 		<include
 			layout="@layout/cart_footer_view"
 			app:viewModel="@{viewModel.footerViewModel}"
-			android:visibility="@{viewModel.oldFooter ? View.GONE : View.VISIBLE}"
 			/>
     </LinearLayout>
 </layout>

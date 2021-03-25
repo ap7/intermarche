@@ -75,8 +75,6 @@
                 tools:text="3,14 €"
                 android:imeOptions="actionDone"
                 android:onTextChanged="@{(text, start, before, count) -> model.onUsedAmountChanged(text)}"
-                onFocusChanged="@{model::onAmountFocusChanged}"
-                onEditorAction="@{model::onAmountEditorAction}"
             />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 

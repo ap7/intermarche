@@ -122,30 +122,9 @@ class CashbackViewModel(private val reductionsUseCase: UseItmReductionsUseCase):
     }
 
     fun onUsedAmountChanged(amount: CharSequence?) {
-        // With old views, each loyalty cashback updates reset this viewmodel and break edition.
-        // So onAmountFocusChanged and onAmountEditorAction are used when MKPV2 is off.
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            if (amount != null && isCashbackActive.get()) {
-                updateAmount(amount.toString())
-            }
+        if (amount != null && isCashbackActive.get()) {
+            updateAmount(amount.toString())
         }
-    }
-
-    fun onAmountFocusChanged(view: View?, hasFocus: Boolean) {
-        if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            if (isCashbackActive.get() && !hasFocus) { // just loosing focus
-                updateAmount(usedAmount.get())
-            }
-        }
-    }
-
-    fun onAmountEditorAction(view: TextView?, actionId: Int?, event: KeyEvent?): Boolean {
-        if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
-            if (actionId == EditorInfo.IME_ACTION_DONE) {
-                updateAmount(usedAmount.get())
-            }
-        }
-        return false
     }
 
     fun isValid(): Boolean = !isShown || !isCashbackActive.get() || amountError.get() == 0

@@ -287,6 +287,6 @@ fun View.showMoreMenu(@MenuRes moreMenuId: Int, onItemSelected: (itemId: Int) ->
 }
 
 @BindingAdapter("onFocusChanged")
-fun setOnFocusChangedListener(view: View, listener: OnFocusChangeListener) {
-    view.setOnFocusChangeListener(listener)
+fun setOnFocusChangedListener(view: View, listener: OnFocusChangeListener?) {
+    view.onFocusChangeListener = listener
 }

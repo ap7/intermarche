@@ -13,6 +13,8 @@ import android.util.Log
 import android.view.Menu
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
+import androidx.databinding.ViewDataBinding
+import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
@@ -50,7 +52,10 @@ import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogInterface.OnDismissListener {
+class PaymentActivity : CheckoutFlowActivity(
+        if (FeatureFlippingConfig.isMarketplacev2Enabled()) R.layout.payment_activity
+        else R.layout.payment_activity_premkpv2
+), DialogInterface.OnDismissListener {
 
 
     override var id: Int? = null
@@ -78,7 +83,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
     @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
     private val paymentViewModel: PaymentViewModel by viewModels<PaymentViewModel> { paymentViewModelFactory }
-    private val bindings by bind<PaymentActivityBinding>(R.id.payment_activity)
+    private val bindings by bind<ViewDataBinding>(R.id.payment_activity)
 
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
@@ -97,7 +102,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
             })
         }
 
-        bindings.viewModel = paymentViewModel
+        bindings.setVariable(BR.viewModel, paymentViewModel)
         bindings.lifecycleOwner = this
 
         paymentViewModel.sendPaymentViewTagBundle?.let {
@@ -107,7 +112,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
         paymentViewModel.actionOpenActivity.observe(this, Observer {
             when (it) {
                 PaymentViewModel.ActivityType.EDIT_BILLING_ADDRESS ->
-                    paymentViewModel.billingAddressViewModel?.rawAddress?.let {
+                    paymentViewModel.billingAddressViewModel.get()?.rawAddress?.let {
                         goTo(AccountEditBillingAddressActivity.createIntent(this, it), EDIT_ADDRESS_REQUEST_CODE)
                     }
                 PaymentViewModel.ActivityType.ORDER_RECAP -> {
@@ -368,7 +373,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity), DialogI
             setPositiveButton(R.string.ok) { dialog, _ ->
                 dialog.dismiss()
                 paymentViewModel.resetCashback()
-                paymentViewModel.scrollTo(paymentViewModel.cashback)
+                paymentViewModel.scrollToCashback()
             }
         }
     }

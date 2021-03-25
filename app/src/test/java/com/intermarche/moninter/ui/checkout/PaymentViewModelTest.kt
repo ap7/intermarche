@@ -166,7 +166,7 @@ class PaymentViewModelTest {
         // cta not activated by default
         assertFalse(viewModel.footerViewModel.isValid.value == true)
 
-        val paymentMethodViewModel = viewModel.items.first { it is PaymentMethodViewModel } as PaymentMethodViewModel
+        val paymentMethodViewModel = viewModel.paymentMethodViewModel
 
         // When
         paymentMethodViewModel.selectedPaymentType = DELIVERY

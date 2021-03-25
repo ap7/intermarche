@@ -227,7 +227,7 @@ fun setConstraintGuidePercent(guideline: Guideline, value:Float){
 }
 
 @BindingAdapter("onEditorAction")
-fun setOnEditorActionListener(view: TextView, listener: TextView.OnEditorActionListener) {
+fun setOnEditorActionListener(view: TextView, listener: TextView.OnEditorActionListener?) {
     view.setOnEditorActionListener(listener)
 }
 

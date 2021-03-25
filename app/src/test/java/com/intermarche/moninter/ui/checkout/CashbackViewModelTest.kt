@@ -56,7 +56,6 @@ class CashbackViewModelTest {
         given(reductionsUseCase.isLoyaltyUsableOnCurrentStore()).willReturn(isLoyaltyUsableOnCurrentStore)
         given(reductionsUseCase.getAvailableBalance()).willReturn(Single.just(balance))
         given(reductionsUseCase.usableReductionAmount).willReturn(Observable.just(usableReductionAmount))
-        given(sharedPref.getBoolean(eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(true)
     }
 
     @Test

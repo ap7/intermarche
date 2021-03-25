@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    >
+
+    <data>
+        <variable
+            name="viewModel"
+            type="com.intermarche.moninter.ui.checkout.payment.PaymentViewModel"/>
+		<import type="android.view.View" />
+    </data>
+    <LinearLayout
+        android:id="@+id/payment_activity"
+        validateWith="@{viewModel.formValidator}"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+		android:orientation="vertical"
+        >
+
+        <include layout="@layout/toolbar"
+			app:layout_constraintTop_toTopOf="parent"
+			/>
+
+        <!-- Terms of service -->
+        <include
+            android:id="@+id/payment_tos_old_footer"
+            layout="@layout/payment_terms_of_service_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:model="@{viewModel.termsOfService}"
+			/>
+
+		<!-- Scrollable content -->
+		<!-- use descendantFocusability="beforeDescendants" and focusableInTouchMode="true"
+		     to avoid focus and scroll to edittexts on enter screen -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+			android:layout_weight="1"
+			android:descendantFocusability="beforeDescendants"
+			android:focusableInTouchMode="true"
+            scrollToChild="@{viewModel.scrollToChild}"
+            >
+            <LinearLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <View style="@style/separatorHorizontal" />
+                <include layout="@layout/payment_discount_view_premkpv2"
+                    app:model="@{viewModel.discount}"
+                    />
+                <include layout="@layout/payment_coupon"
+                    app:model="@{viewModel.coupons}"
+                    android:visibility="@{viewModel.coupons.isShown? View.VISIBLE: View.GONE}"
+                    />
+                <View style="@style/separatorHorizontal"
+                    visible="@{viewModel.coupons.isShown}" />
+
+                <include layout="@layout/payment_cashback_view"
+                    android:id="@+id/payment_cashback"
+                    app:model="@{viewModel.cashback}"
+                    android:visibility="@{viewModel.cashback.isShown? View.VISIBLE: View.GONE}"
+                    />
+                <View style="@style/separatorHorizontal"
+                    visible="@{viewModel.cashback.isShown}" />
+
+                <include layout="@layout/payment_balance_details"
+                    app:paymentDetails="@{viewModel.paymentDetails}"
+                    />
+                <View style="@style/separatorHorizontal" />
+
+                <include layout="@layout/account_address_billing"
+                    app:model="@{viewModel.billingAddressViewModel}"
+                />
+                <View style="@style/separatorHorizontal" />
+
+                <include layout="@layout/payment_cards"
+                    android:id="@+id/payment_methods"
+                    app:viewModel="@{viewModel.paymentMethodViewModel}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    />
+                <include layout="@layout/alcohol_law_layout" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <include
+            android:id="@+id/shopping_cart_footer"
+            layout="@layout/shopping_cart_footer"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/value_56dp"
+			/>
+    </LinearLayout>
+</layout>

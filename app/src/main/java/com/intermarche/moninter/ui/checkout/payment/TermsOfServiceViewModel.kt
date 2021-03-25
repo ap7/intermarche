@@ -13,6 +13,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.utils.databinding.showMoreMenu
 
 class TermsOfServiceViewModel(
+        private val parentViewModel: PaymentViewModel,
         private val userProfile: UserProfile,
         val hasItmCart: Boolean,
         val hasMkpCart: Boolean,
@@ -39,7 +40,10 @@ class TermsOfServiceViewModel(
 
     fun onCheckedChanged(view: CompoundButton, isChecked: Boolean) {
         isTosChecked.value = isChecked // onCheckChanged appelé avant la mise à jour du champ
-        validateTos()
+        if (validateTos()) {
+            parentViewModel.scrollToPaymentMethod()
+        }
+
     }
 
     fun isMultipleCartsPresent() = hasItmCart && hasMkpCart

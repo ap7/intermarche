@@ -129,7 +129,8 @@ class SynchronizeCartResponseJson {
             ) {
                 data class ShippingTypeJson(@SerializedName("id") val id: String,
                                             @SerializedName("name") val name: String?,
-                                            @SerializedName("price") val price: Double?
+                                            @SerializedName("price") val price: Double?,
+                                            @SerializedName("totalDeliveryTime") val totalDeliveryTime: Int? = null
                 )
 
                 data class PackageItemJson(@SerializedName("id") val id: String,

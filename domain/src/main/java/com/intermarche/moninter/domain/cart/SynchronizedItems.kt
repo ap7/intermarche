@@ -117,7 +117,8 @@ sealed class SynchronizedItems {
             @Parcelize
             data class ShippingType(val type: ShippingTypeEnum?,
                                     val name: String?,
-                                    val price: Double?
+                                    val price: Double?,
+                                    val totalDeliveryTime: Int? = null
             ) : Parcelable
 
             @Parcelize

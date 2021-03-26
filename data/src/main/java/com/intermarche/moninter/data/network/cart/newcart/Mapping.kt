@@ -41,6 +41,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.SHOP
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL_JACKPOT
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 fun ShoppingCartJsonV2.toSynchronizedItems() = SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = lastSynchronizedDate,
@@ -97,7 +98,8 @@ private fun PackageItemJson.toDomain() = PackageItem(id = id,
 
 private fun ShippingTypeJson.toDomain() = ShippingType(type = shippingTypeToEnum(id),
                                                        name = name,
-                                                       price = price)
+                                                       price = price,
+                                                       totalDeliveryTime = if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else null)
 
 fun shippingTypeToEnum(id: String): ShippingTypeEnum? {
     return when (id) {

@@ -273,7 +273,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
 
             override fun onShoppingCartQuantityClick(model: CellProductModel, stoFormat: StoFormat?) {
-                QuantityPickerDialog.show(this@SearchActivity, model.product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = model.product.idProduit), offerId = null, stoFormat = stoFormat)
+                QuantityPickerDialog.show(activity = this@SearchActivity, product = model.product, quantityIncrementCount = viewModel.shoppingCart.getShoppingCartItemQuantity(productId = model.product.getIdProduct()), offerId = null, stoFormat = stoFormat)
             }
 
             override fun onAddToFavouriteListClick(product: Product) {
@@ -570,10 +570,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         product.marketPlace?.let {
             val offerId = it.offerId
             if (offerId != null) {
-                QuantityPickerDialog.show(this, product, viewModel.getMKPCartItem(idPdrouct = product.getIdProduct(), offerId = offerId)?.quantityIncrementCount, offerId = it.offerId, stoFormat = stoFormat)
+                QuantityPickerDialog.show(this, product = product, quantityIncrementCount = viewModel.getMKPCartItem(idPdrouct = product.getIdProduct(offerId), offerId = offerId)?.quantityIncrementCount, offerId = it.offerId, stoFormat = stoFormat)
             }
         } ?: kotlin.run {
-            QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.idProduit), offerId = null, stoFormat = stoFormat)
+            QuantityPickerDialog.show(this, product = product, quantityIncrementCount = viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct()), offerId = null, stoFormat = stoFormat)
         }
     }
 

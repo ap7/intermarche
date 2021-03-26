@@ -19,7 +19,6 @@ import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
 import com.intermarche.moninter.utils.injector
-import org.threeten.bp.ZonedDateTime
 import javax.inject.Inject
 
 open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
@@ -28,7 +27,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     @Inject
     lateinit var viewModelFactory: DeliveryMethodsMainViewModelFactory
 
-    protected val activityViewModel: DeliveryMethodsMainViewModel by activityViewModels() {viewModelFactory }
+    protected val activityViewModel: DeliveryMethodsMainViewModel by activityViewModels() { viewModelFactory }
 
     protected lateinit var viewManager: DeliverySlotsViewManager
     protected lateinit var deliveryMethod: DeliveryMethod
@@ -38,22 +37,18 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     companion object {
         private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
         private const val IS_SINGLE_ARG = "IS_SINGLE_ARG"
-        private const val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
 
         fun newInstance(deliveryMethod: DeliveryMethod,
-                        isInSingleMode: Boolean,
-                        benefitExpirationDate: ZonedDateTime?): DeliverySlotsFragment {
-            val bundle = createBundle(deliveryMethod, isInSingleMode, benefitExpirationDate)
+                        isInSingleMode: Boolean): DeliverySlotsFragment {
+            val bundle = createBundle(deliveryMethod, isInSingleMode)
             return DeliverySlotsFragment().apply { arguments = bundle }
         }
 
         fun createBundle(deliveryMethod: DeliveryMethod,
-                         isInSingleMode: Boolean,
-                         benefitExpirationDate: ZonedDateTime?): Bundle {
+                         isInSingleMode: Boolean): Bundle {
             return Bundle().apply {
                 putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
                 putBoolean(IS_SINGLE_ARG, isInSingleMode)
-                putSerializable(BENEFIT_EXPIRATION_DATE_ARG, benefitExpirationDate)
             }
         }
     }
@@ -74,8 +69,8 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         requiredArguments {
             deliveryMethod = getParcelable(DELIVERY_METHOD_ARG)!!
             val isInSingleMode: Boolean = getBoolean(IS_SINGLE_ARG)
-            val benefitExpirationDate = getSerializable(BENEFIT_EXPIRATION_DATE_ARG) as ZonedDateTime?
-            val deliveryMethodAvailabilityStatus = deliveryMethod.isAvailable(activityViewModel?.getCartPrice()?: 0.0)
+            val deliveryMethodAvailabilityStatus = deliveryMethod.isAvailable(activityViewModel?.getCartPrice()
+                                                                                      ?: 0.0)
 
             isInEmptyState = deliveryMethodAvailabilityStatus.isEmptyView()
 
@@ -83,13 +78,13 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                                                    timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
                                                                                 accessMode = deliveryMethod.accessMode,
                                                                                 days = deliveryMethod.daysList,
-                                                                                benefitExpirationDate = benefitExpirationDate,
                                                                                 onDeliverySlotSelected = { timeSlot ->
                                                                                     activityViewModel.selectTimeSlot(deliveryMethod.accessMode, timeSlot.slot)
                                                                                 },
                                                                                 isInSingleMode = isInSingleMode,
                                                                                 shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
-                                                                                price = activityViewModel?.getCartPrice()?: 0.0,
+                                                                                price = activityViewModel?.getCartPrice()
+                                                                                        ?: 0.0,
                                                                                 onNeedBagUpdate = { newValue ->
                                                                                     activityViewModel.updateNeedBag(newValue)
                                                                                 },
@@ -110,20 +105,20 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         }
 
         activityViewModel?.selectedTimeSlot?.observe(viewLifecycleOwner,
-                Observer { selected: Pair<AccessMode, Int>? ->
-                    val slotId = if (selected?.first == deliveryMethod.accessMode)
-                        selected.second else null
-                    viewManager.updateSelected(slotId)
-                })
+                                                     Observer { selected: Pair<AccessMode, Int>? ->
+                                                         val slotId = if (selected?.first == deliveryMethod.accessMode)
+                                                             selected.second else null
+                                                         viewManager.updateSelected(slotId)
+                                                     })
 
     }
 
     override fun onResume() {
         super.onResume()
-        context?.let {context ->
+        context?.let { context ->
             tagManager.tagEvent(context,
-                    context.getString(R.string.interaction_checkout_shipping_tab),
-                    deliveryMethod.toTitle(context))
+                                context.getString(R.string.interaction_checkout_shipping_tab),
+                                deliveryMethod.toTitle(context))
         }
     }
 

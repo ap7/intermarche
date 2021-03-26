@@ -86,7 +86,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun onViewCreated() {
-        mainViewModel.displayPopup.observe(this, Observer {  displayPopup(it) })
+        mainViewModel.displayPopup.observe(this, Observer { displayPopup(it) })
         mainViewModel.nextActivityToDisplay.observe(this, Observer { startNextActivity(it) })
         mainViewModel.finishWithResult.observe(this, Observer { (resultCode, intent) ->
             if (intent != null) {
@@ -108,26 +108,26 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         binding.methodsViewModel = deliveryMethodsViewModel
 
         val adapter = DeliveryMethodsFragmentPagerAdapter(this,
-                deliveryMethodsViewModel)
+                                                          deliveryMethodsViewModel)
 
         binding.deliveryMethodsViewpager.adapter = adapter
 
         TabLayoutMediator(binding.deliveryMethodsTablayout,
-                binding.deliveryMethodsViewpager) { tab, position ->
+                          binding.deliveryMethodsViewpager) { tab, position ->
             tab.text = deliveryMethodsViewModel.getTabName(position, this)
         }.attach()
 
         binding.deliveryMethodsViewpager.currentItem = deliveryMethodsViewModel.getSelectedPageIndex()
 
         binding.deliveryMethodsViewpager.registerOnPageChangeCallback(
-            object: ViewPager2.OnPageChangeCallback() {
-                override fun onPageSelected(position: Int) {
+                object : ViewPager2.OnPageChangeCallback() {
+                    override fun onPageSelected(position: Int) {
 
-                    deliveryMethodsViewModel.onPageSelected(position)
-                    mainViewModel.deselectTimeSlot()
-                    mainViewModel.clearData()
-                }
-            })
+                        deliveryMethodsViewModel.onPageSelected(position)
+                        mainViewModel.deselectTimeSlot()
+                        mainViewModel.clearData()
+                    }
+                })
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -178,13 +178,13 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun displayPopup(type: PopupType) {
-        when(type) {
+        when (type) {
             PopupType.CLOSED_SHELFS -> tagManager.tagEvent(this,
-                    getString(R.string.interaction_shelfs_closed),
-                    getString(string.interaction_shelfs_closed_event_label))
+                                                           getString(R.string.interaction_shelfs_closed),
+                                                           getString(string.interaction_shelfs_closed_event_label))
         }
 
-        val fragment = when(type) {
+        val fragment = when (type) {
             PopupType.CLOSED_SHELFS -> ClosedRayonDialogAlert.newInstance()
         }
         fragment.show(supportFragmentManager, "alert")
@@ -193,7 +193,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
 
 private class DeliveryMethodsFragmentPagerAdapter(activity: FragmentActivity,
-      private val viewModel: DeliveryMethodsViewModel) : FragmentStateAdapter(activity) {
+                                                  private val viewModel: DeliveryMethodsViewModel) : FragmentStateAdapter(activity) {
     override fun getItemCount(): Int = viewModel.tabsCount
 
     override fun createFragment(position: Int): Fragment {
@@ -203,15 +203,13 @@ private class DeliveryMethodsFragmentPagerAdapter(activity: FragmentActivity,
             AccessMode.DRIVE24 -> DeliverySlotsDrive24Fragment.newInstance(
                     deliveryMethod = deliveryMethod,
                     isInSingleMode = !viewModel.isManyTabs,
-                    benefitExpirationDate = viewModel.getBenefitExpirationDate(),
                     cumbersome = viewModel.cumbersome)
             AccessMode.SHIPPING -> DeliverySlotsShippingFragment.newInstance(
                     deliveryMethod = deliveryMethod,
-                    isInSingleMode = !viewModel.isManyTabs,
-                    benefitExpirationDate = viewModel.getBenefitExpirationDate())
-            else -> DeliverySlotsFragment.newInstance(deliveryMethod = deliveryMethod,
-                    isInSingleMode = !viewModel.isManyTabs,
-                    benefitExpirationDate = viewModel.getBenefitExpirationDate())
+                    isInSingleMode = !viewModel.isManyTabs)
+            else -> DeliverySlotsFragment.newInstance(
+                    deliveryMethod = deliveryMethod,
+                    isInSingleMode = !viewModel.isManyTabs)
         }
     }
 }

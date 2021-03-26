@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.checkout.drive24
 
-import android.content.Context
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AlertDialog
@@ -12,7 +11,6 @@ import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewMan
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.PagerAware
-import org.threeten.bp.ZonedDateTime
 
 class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
 
@@ -23,9 +21,8 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
 
         fun newInstance(deliveryMethod: DeliveryMethod,
                         isInSingleMode: Boolean,
-                        cumbersome: List<ShoppingCart.Item>,
-                        benefitExpirationDate: ZonedDateTime?): DeliverySlotsDrive24Fragment {
-            val bundle = createBundle(deliveryMethod, isInSingleMode, benefitExpirationDate).apply {
+                        cumbersome: List<ShoppingCart.Item>): DeliverySlotsDrive24Fragment {
+            val bundle = createBundle(deliveryMethod, isInSingleMode).apply {
                 putParcelableArray(CUMBERSOME_LIST_ARG, cumbersome.toTypedArray())
             }
             return DeliverySlotsDrive24Fragment().apply { arguments = bundle }
@@ -38,7 +35,8 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment(), PagerAware {
         requiredArguments {
             val cumbersome: List<ShoppingCart.Item> = getParcelableArray(CUMBERSOME_LIST_ARG)!!.map { it as ShoppingCart.Item }
 
-            if (!isInEmptyState) initCumbersomeView(cumbersome, activityViewModel?.getProductCount()?: 0, view)
+            if (!isInEmptyState) initCumbersomeView(cumbersome, activityViewModel?.getProductCount()
+                    ?: 0, view)
         }
     }
 

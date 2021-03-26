@@ -46,11 +46,6 @@
       "isEnabled": true
     },
     {
-      "id": "expired_advantages_timeSlot",
-      "name": "Avantages expirés",
-      "isEnabled": true
-    },
-    {
       "id": "new_itm_connect",
       "name": "ITM Connect V2",
       "isEnabled": false

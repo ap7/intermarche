@@ -12,14 +12,14 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
 import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
 import com.intermarche.moninter.domain.store.delivery.unavailableSlots
-import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotDescView
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
+import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
@@ -32,13 +32,11 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import org.threeten.bp.LocalDate
-import org.threeten.bp.ZonedDateTime
 
 class TimeSlotsView(private val view: RecyclerView,
                     private val accessMode: AccessMode,
                     private val isInSingleMode: Boolean = false,
                     days: List<Day>,
-                    private val benefitExpirationDate: ZonedDateTime? = null,
                     onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
                     private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
                     private val price: Double? = null,
@@ -47,32 +45,28 @@ class TimeSlotsView(private val view: RecyclerView,
                     val tagManager: TagManager) {
 
     private val adapter by unsafeLazy {
-        ArrayAdapter<Item>(MixedDelegate(
-                Binder<Item, UiDeliverySlotDesc>(R.id.type_delivery_slot_desc,
-                                                 R.layout.delivery_slot_desc,
-                                                 { view -> DeliverySlotDescView(view) }
-                ),
-                Binder<Item, BagManagementItem>(R.id.type_delivery_slot_bag_management,
-                                                R.layout.delivery_slot_bag_management,
-                                                { view -> BagManagementView(view, onNeedBagUpdate, tagManager) }
-                ),
-                Binder<Item, UiTimeSlotItem>(R.id.type_delivery_slot_item,
-                                             R.layout.delivery_slot_list_item,
-                                             { view -> TimeSlotItemView(view, onDeliverySlotSelected) }
-                ),
-                Binder<Item, Header>(R.id.type_delivery_slot_header,
-                                     R.layout.delivery_slot_list_header,
-                                     { view -> HeaderView(view, accessMode) }
-                ),
-                Binder<Item, BonusExpirationErrorMessage>(R.id.type_delivery_slot_bonus_expiration,
-                                                          R.layout.delivery_slot_ac_warrning
-                                                          , { view -> BonusExpirationErrorMessageView(view) }),
+        val also = ArrayAdapter(MixedDelegate(
+                Binder(R.id.type_delivery_slot_desc,
+                       R.layout.delivery_slot_desc
+                ) { view -> DeliverySlotDescView(view) },
+                Binder(R.id.type_delivery_slot_bag_management,
+                       R.layout.delivery_slot_bag_management
+                ) { view -> BagManagementView(view, onNeedBagUpdate, tagManager) },
+                Binder(R.id.type_delivery_slot_item,
+                       R.layout.delivery_slot_list_item
+                ) { view -> TimeSlotItemView(view, onDeliverySlotSelected) },
+                Binder(R.id.type_delivery_slot_header,
+                       R.layout.delivery_slot_list_header
+                ) { view -> HeaderView(view, accessMode) },
+                Binder(R.id.type_delivery_slot_bonus_expiration,
+                       R.layout.delivery_slot_ac_warrning) { view -> BonusExpirationErrorMessageView(view) },
                 Binder<Item, ClosedRayonErrorMessage>(R.id.type_delivery_slot_closed_rayon,
-                                                      R.layout.delivery_slots_error_message,
-                                                      { view ->
-                                                          ClosedRayonErrorMessageView(view)
-                                                      })
+                                                      R.layout.delivery_slots_error_message
+                ) { view ->
+                    ClosedRayonErrorMessageView(view)
+                }
         )).also { view.adapter = it }
+        also
     }
 
     init {
@@ -91,18 +85,9 @@ class TimeSlotsView(private val view: RecyclerView,
         setData(days)
     }
 
-    private fun setData(items: Collection<DeliveryMethod.Day>) {
-        var isLoyaltyWarningAlreadyShown = false
+    private fun setData(items: Collection<Day>) {
         val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
             acc.apply {
-                if (!FeatureFlippingConfig.isExpiredAdvantagesTimeslotEnabled()) {
-                    benefitExpirationDate?.let {
-                        if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
-                            add(BonusExpirationErrorMessage())
-                            isLoyaltyWarningAlreadyShown = true
-                        }
-                    }
-                }
                 add(Header(day))
                 val closedRayons = day.getClosedRayons()
                 if (!closedRayons.isEmpty() && day.availableSlots.isNotEmpty()) {
@@ -156,12 +141,12 @@ class TimeSlotsView(private val view: RecyclerView,
         private val countNewFormat = view.findViewById<TextView>(R.id.delivery_slot_picker_slots_count_new_format)
 
         override fun bindItem(item: Header) {
-            if (FeatureFlippingConfig.isLadEnabled() && accessMode == AccessMode.SHIPPING){
+            if (FeatureFlippingConfig.isLadEnabled() && accessMode == AccessMode.SHIPPING) {
                 newContainer.show()
                 oldContainer.go()
                 dayOfWeek.apply {
                     val dayOfWeek = item.day.toDayOfWeek(AndroidResources(view.context))
-                    if (dayOfWeek.isEmpty()){
+                    if (dayOfWeek.isEmpty()) {
                         dayNewFormat.go()
                         wording = item.day.format()
                     } else {
@@ -190,11 +175,11 @@ class TimeSlotsView(private val view: RecyclerView,
     }
 
     class ClosedRayonErrorMessageView(override val view: View) : ViewHolderDelegate<ClosedRayonErrorMessage> {
-        override fun bindItem(item: ClosedRayonErrorMessage) { }
+        override fun bindItem(item: ClosedRayonErrorMessage) {}
     }
 
     class BonusExpirationErrorMessageView(override val view: View) : ViewHolderDelegate<BonusExpirationErrorMessage> {
-        override fun bindItem(item: BonusExpirationErrorMessage) { }
+        override fun bindItem(item: BonusExpirationErrorMessage) {}
     }
 
     class BagManagementItem : Item {
@@ -220,21 +205,21 @@ class TimeSlotsView(private val view: RecyclerView,
 }
 
 //TODO: test
-fun DeliveryMethod.Day.toSlotsAvailableCount(resources: AndroidResources) = when {
+fun Day.toSlotsAvailableCount(resources: AndroidResources) = when {
     unavailableSlots.size == timeSlots.size -> resources.getString(R.string.delivery_slot_picker_list_header_unavailable)
     availableSlots.isEmpty() -> resources.getString(R.string.delivery_slot_picker_list_header_full)
-    else -> if (!FeatureFlippingConfig.isLadEnabled()){
+    else -> if (!FeatureFlippingConfig.isLadEnabled()) {
         resources.getString(R.string.delivery_slot_picker_list_header_count, availableSlots.size, timeSlots.size)
     } else {
         resources.getString(R.string.delivery_shipping_slots_left, availableSlots.size)
     }
 }
 
-fun DeliveryMethod.Day.toDayOfWeek(resources: AndroidResources) : String {
+fun Day.toDayOfWeek(resources: AndroidResources): String {
     val today = LocalDate.now()
-    return if (date.toEpochDay() == today.toEpochDay()){
+    return if (date.toEpochDay() == today.toEpochDay()) {
         resources.getString(R.string.today)
-    } else if (date.toEpochDay() == today.toEpochDay() + 1){
+    } else if (date.toEpochDay() == today.toEpochDay() + 1) {
         resources.getString(R.string.tomorrow)
     } else {
         ""

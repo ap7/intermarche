@@ -51,9 +51,10 @@ data class ProductDetailsJson(
         @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
         @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
         @SerializedName("score") val productScoreInnitDefaultJson: ProductScoreInnitJson? = null,
-        @SerializedName("itemId") val itemId:String?=null,
-        @SerializedName("itemParentId") val itemParentId:String?=null,
-        @SerializedName("customScore")val customProductScoreInnitJson:ProductScoreInnitJson?=null)
+        @SerializedName("itemId") val itemId: String? = null,
+        @SerializedName("itemParentId") val itemParentId: String? = null,
+        @SerializedName("customScore") val customProductScoreInnitJson: ProductScoreInnitJson? = null,
+        @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean? = null)
 
 data class AlternativeProductJson(@SerializedName("origin") val provider: String?, @SerializedName("product") val productJson: ProductJson)
 
@@ -135,11 +136,11 @@ data class ProductOriginJson(@SerializedName("paysElevage") val raisedAt: String
                              @SerializedName("paysTransform") val transformedAt: String? = null,
                              @SerializedName("variete") val variety: String? = null,
                              @SerializedName("espece") val specie: String? = null,
-                             @SerializedName("calibre") val calibre:String? = null,
+                             @SerializedName("calibre") val calibre: String? = null,
                              @SerializedName("categorie") val category: String? = null,
-                             @SerializedName("traitementChimique") val treatment:String? = null,
-                             @SerializedName("zonePeche") val fishingZone:String? = null,
-                             @SerializedName("sousZonePeche") val fishingSubZone:String? = null,
+                             @SerializedName("traitementChimique") val treatment: String? = null,
+                             @SerializedName("zonePeche") val fishingZone: String? = null,
+                             @SerializedName("sousZonePeche") val fishingSubZone: String? = null,
                              @SerializedName("origine") val origin: String? = null)
 
 

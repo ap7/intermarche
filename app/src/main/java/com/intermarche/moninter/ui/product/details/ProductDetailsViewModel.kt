@@ -689,7 +689,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null)
         nutritionGroupLabel.set(productDetails.nutrition?.label)
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
-        productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin) })
+        productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin, productDetails.isPresentAlcoholProduct) })
         nutritionFacts.set(productDetails.nutrition?.let {
             ProductNutritionFactsViewModel(it, scoreLevelsRepository, innit = FeatureFlippingConfig.isScoreInnitEnabled() && hasScoreInnitNutrition.get()) {
                 scoreInnitNutritionExplanationClickedObservable.value = true

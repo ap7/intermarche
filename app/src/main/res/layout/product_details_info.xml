@@ -6,9 +6,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="@dimen/value_8dp"
-        android:paddingEnd="@dimen/value_16dp"
-        android:paddingStart="@dimen/value_16dp">
+        android:paddingBottom="@dimen/value_8dp">
 
     </LinearLayout>
 

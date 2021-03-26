@@ -1386,6 +1386,7 @@
     <string name="product_details_section_nutrition">Nutrition</string>
     <string name="product_details_section_alternate">Produits alternatifs</string>
     <string name="product_details_section_labels">Valeurs</string>
+    <string name="product_details_alcohol_image_content_desc">produit contenant de l\'alcool</string>
 
 	<string name="product_details_nutrition_facts">Nutrition</string>
     <string name="product_details_origin">Caractéristiques</string>

@@ -3,16 +3,13 @@ package com.intermarche.moninter.domain.product.details
 import android.os.Parcelable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
-import com.intermarche.moninter.domain.product.ScoreNutritionLevel
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.CHAQUE_JOUR
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_HEURES
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
-import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import java.util.Calendar
-import java.util.prefs.AbstractPreferences
 
 enum class SCORE_INNIT_TYPE(val typeTag: String) {
     STANDARD("0"), CUSTOM("1")
@@ -43,7 +40,8 @@ data class ProductDetails(val productInfo: ProductInfo?,
                           val productHeterogeneous: List<Product> = emptyList(),
                           val alternativesProducts: List<Product> = emptyList(),
                           override val standardProductScoreInnit: ProductScoreInnit?,
-                          override val customProductScoreInnit: ProductScoreInnit? = null) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
+                          override val customProductScoreInnit: ProductScoreInnit? = null,
+                          val isPresentAlcoholProduct: Boolean? = false) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
 
 
 @Parcelize
@@ -105,11 +103,12 @@ data class ProductNutritionSectionValue(val label: String,
                                         val InnitRating: INNIT_NUTRITION_RATING? = null) : Parcelable
 
 @Parcelize
-data class OriginInfo(val originInfoKeys : ORIGIN_INFO_KEY,val value:String):Parcelable
-@Parcelize
-class OriginInfosProductType(val infos: List<OriginInfo>):Parcelable
+data class OriginInfo(val originInfoKeys: ORIGIN_INFO_KEY, val value: String) : Parcelable
 
-enum class ORIGIN_INFO_KEY(val isHighlighted:Boolean){
+@Parcelize
+class OriginInfosProductType(val infos: List<OriginInfo>) : Parcelable
+
+enum class ORIGIN_INFO_KEY(val isHighlighted: Boolean) {
     FISHING_ZONE(isHighlighted = true),
     FISHING_SUB_ZONE(isHighlighted = false),
     ORIGIN(isHighlighted = true),
@@ -125,7 +124,7 @@ enum class ORIGIN_INFO_KEY(val isHighlighted:Boolean){
 }
 
 @Parcelize
-data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(), val isBio: Boolean = false, val avoidables: List<ProductInnitQualification>? = null, val productInnitQualifications: List<ProductInnitQualification>?=null) : Parcelable {
+data class ProductScoreInnit(val score: Float, val keyRating: String, var scoreLevel: ScoreLevel? = null, val additives: List<Additive> = emptyList(), val isBio: Boolean = false, val avoidables: List<ProductInnitQualification>? = null, val productInnitQualifications: List<ProductInnitQualification>? = null) : Parcelable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false

@@ -11,60 +11,75 @@ import com.intermarche.moninter.domain.product.details.OriginInfosProductType
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.android.capitalized
 import com.intermarche.moninter.utils.android.toHtmlSpanned
-import java.util.*
+import java.util.Locale
 
 
-class ProductInfoViewModel(val productInfo: ProductInformations, val origin: OriginInfosProductType?) {
-    val hasOrigin = origin!=null
+class ProductInfoViewModel(val productInfo: ProductInformations, val origin: OriginInfosProductType?, val isPresentAlcoholProduct: Boolean? = false) {
+    val hasOrigin = origin != null
     val sectionLabel = productInfo.label
 
-    fun getOrigin(context: Context) :String {
-       return origin?.infos?.joinToString("\n") { it.format(context) } ?:""
+    fun getOrigin(context: Context): String {
+        return origin?.infos?.joinToString("\n") { it.format(context) } ?: ""
     }
 
-    fun getItems(context: Context): List<ProductInfoItemView> {
-        val sections = ObservableArrayList<ProductInfoItemView>()
+    fun getItems(context: Context): List<AutobindedViewModel> {
+        val sections = ObservableArrayList<AutobindedViewModel>()
         sections.clear()
+
+        isPresentAlcoholProduct?.let {
+            if (it) {
+                sections.add(AlcoholBannerItemViewHolder())
+                sections.add(ItemSeparatorViewModel())
+            }
+        }
+
         if (hasOrigin) {
             sections.add(ProductInfoItemView(label = context.getString(R.string.product_details_origin), value = getOrigin(context).toHtmlSpanned()))
         }
 
         productInfo.sections?.forEach {
             var value = it.value
-            if (it.id==ALLERGENES){
-                value = it.value.replace(";",", ").toUpperCase(Locale.FRANCE)
+            if (it.id == ALLERGENES) {
+                value = it.value.replace(";", ", ").toUpperCase(Locale.FRANCE)
             }
             sections.add(ProductInfoItemView(label = it.label, value = value.toHtmlSpanned()))
-
         }
+
         return sections
 
     }
 }
 
-fun OriginInfo.format(context: Context):String{
-    return when(this.originInfoKeys){
-        ORIGIN_INFO_KEY.FISHING_ZONE -> context.getString(R.string.product_details_fishing_zone,this.formatValue())
-        ORIGIN_INFO_KEY.FISHING_SUB_ZONE -> context.getString(R.string.product_details_sub_fishing_zone,this.formatValue())
-        ORIGIN_INFO_KEY.ORIGIN -> context.getString(R.string.product_details_origin_country,this.formatValue())
-        ORIGIN_INFO_KEY.CATEGORY -> context.getString(R.string.product_details_category,this.formatValue())
-        ORIGIN_INFO_KEY.CALIBRE -> context.getString(R.string.product_details_calibre,this.formatValue())
-        ORIGIN_INFO_KEY.TREATMENT -> context.getString(R.string.product_details_treatement,this.formatValue())
-        ORIGIN_INFO_KEY.VARIETY -> context.getString(R.string.product_details_origin_variety,this.formatValue())
-        ORIGIN_INFO_KEY.KILLED_AT -> context.getString(R.string.product_details_origin_killed_at,this.formatValue())
-        ORIGIN_INFO_KEY.BORN_AT -> context.getString(R.string.product_details_origin_borned_at,this.formatValue())
-        ORIGIN_INFO_KEY.SPECIE -> context.getString(R.string.product_details_specie,this.formatValue())
-        ORIGIN_INFO_KEY.RAISED_AT -> context.getString(R.string.product_details_origin_raised_at,this.formatValue())
+fun OriginInfo.format(context: Context): String {
+    return when (this.originInfoKeys) {
+        ORIGIN_INFO_KEY.FISHING_ZONE -> context.getString(R.string.product_details_fishing_zone, this.formatValue())
+        ORIGIN_INFO_KEY.FISHING_SUB_ZONE -> context.getString(R.string.product_details_sub_fishing_zone, this.formatValue())
+        ORIGIN_INFO_KEY.ORIGIN -> context.getString(R.string.product_details_origin_country, this.formatValue())
+        ORIGIN_INFO_KEY.CATEGORY -> context.getString(R.string.product_details_category, this.formatValue())
+        ORIGIN_INFO_KEY.CALIBRE -> context.getString(R.string.product_details_calibre, this.formatValue())
+        ORIGIN_INFO_KEY.TREATMENT -> context.getString(R.string.product_details_treatement, this.formatValue())
+        ORIGIN_INFO_KEY.VARIETY -> context.getString(R.string.product_details_origin_variety, this.formatValue())
+        ORIGIN_INFO_KEY.KILLED_AT -> context.getString(R.string.product_details_origin_killed_at, this.formatValue())
+        ORIGIN_INFO_KEY.BORN_AT -> context.getString(R.string.product_details_origin_borned_at, this.formatValue())
+        ORIGIN_INFO_KEY.SPECIE -> context.getString(R.string.product_details_specie, this.formatValue())
+        ORIGIN_INFO_KEY.RAISED_AT -> context.getString(R.string.product_details_origin_raised_at, this.formatValue())
     }
 }
-fun OriginInfo.formatValue():String{
+
+fun OriginInfo.formatValue(): String {
     val valueCapitalized = this.value.capitalized()
-    return if (this.originInfoKeys.isHighlighted)"<big>$valueCapitalized</big>" else valueCapitalized
+    return if (this.originInfoKeys.isHighlighted) "<big>$valueCapitalized</big>" else valueCapitalized
 }
 
 class ProductInfoItemView(val label: String?, val value: Spanned?) : AutobindedViewModel {
     override val layout: Int = R.layout.product_details_info_item
+    override val variable: Int = BR.model
+}
+
+class AlcoholBannerItemViewHolder : AutobindedViewModel {
+    override val layout: Int = R.layout.alcohol_item_layout
     override val variable: Int = BR.model
 }

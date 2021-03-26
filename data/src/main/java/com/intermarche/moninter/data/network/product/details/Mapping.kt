@@ -37,7 +37,8 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
                 alternativesProducts = alternativeProductsJson?.map { it.toDomain(scoreLevels) }
                         ?: emptyList(),
                 standardProductScoreInnit = productScoreInnitDefaultJson.toDomain(scoreLevels,featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
-                customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels,featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled())
+                customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels,featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
+                isPresentAlcoholProduct = isPresentAlcoholProduct ?: false && FeatureFlippingConfig.isMlAlcoolEnabled()
         )
 
 private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(

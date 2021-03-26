@@ -106,10 +106,6 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
 
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         supportActionBar?.setDisplayShowTitleEnabled(true)
         tagManager.openOrderSummary()
         (tagContext.userProperties[TagContext.USER_ECUSTOMER_STAT_KEY] as? Int)?.let {
@@ -123,8 +119,8 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
             })
             recapViewModel.orderStatus.observe(this, Observer {
                 val titleRes = when (it) {
-                    FAIL -> R.string.order_recap_page_title_fail
-                    else -> R.string.order_recap_page_title_success
+                    FAIL -> string.order_recap_page_title_fail
+                    else -> string.order_recap_page_title_success
                 }
                 setTitle(titleRes)
             })

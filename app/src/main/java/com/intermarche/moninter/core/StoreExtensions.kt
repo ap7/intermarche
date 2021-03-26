@@ -13,19 +13,25 @@ import com.intermarche.moninter.domain.cart.ShippingTypeEnum.EXP
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.PDOM
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.RETPDV
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum.STD
-import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package.ShippingType
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.utils.*
-import org.threeten.bp.*
+import com.intermarche.moninter.utils.TimeFormatter
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.getLabel
+import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.uiFormat
+import org.threeten.bp.DayOfWeek
+import org.threeten.bp.Instant
+import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalDateTime
+import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
 import org.threeten.bp.temporal.WeekFields
-import java.util.*
-import kotlin.collections.isNullOrEmpty
+import java.util.Locale
 
 
 val Store.postCodeCity
@@ -82,7 +88,8 @@ private fun Store.openTimeSlot(currentTime: LocalDateTime): TimeSlot? {
     }
 
     //check if it's an opening day.
-    val openingDay = openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek } ?: return null
+    val openingDay = openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek }
+            ?: return null
 
     //check latest closing time.
     timeSlotResult = openingDay.slots.find { it.from.isBefore(currentTime.toLocalTime()) && it.to.isAfter(currentTime.toLocalTime()) }
@@ -166,37 +173,35 @@ private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, 
         diffDays = quadruple.diffDays
     }
 
-    if (FeatureFlippingConfig.isExceptionalDatesEnabled()) {
-        // check if it's not an exceptional closing
-        val closings = this.getExceptionalClosings()
-        if (closings != null) {
-            for (exceptionalClosing in closings) {
-                if (exceptionalClosing.date?.from != null && exceptionalClosing.date?.to != null) {
-                    val dateFrom = exceptionalClosing.date?.from as LocalDate
-                    val dateTo = exceptionalClosing.date?.to as LocalDate
-                    while (nextSlotDate in dateFrom..dateTo) {
-                        val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
-                        nextSlotDate = quadruple.localDate
-                        nextTimeSlotResult = quadruple.timeSlot
-                        wordingResult = quadruple.wording
-                        diffDays = quadruple.diffDays
-                    }
+    // check if it's not an exceptional closing
+    val closings = this.getExceptionalClosings()
+    if (closings != null) {
+        for (exceptionalClosing in closings) {
+            if (exceptionalClosing.date?.from != null && exceptionalClosing.date?.to != null) {
+                val dateFrom = exceptionalClosing.date?.from as LocalDate
+                val dateTo = exceptionalClosing.date?.to as LocalDate
+                while (nextSlotDate in dateFrom..dateTo) {
+                    val quadruple = getNextSlot(currentTime.toLocalDate(), diffDays)
+                    nextSlotDate = quadruple.localDate
+                    nextTimeSlotResult = quadruple.timeSlot
+                    wordingResult = quadruple.wording
+                    diffDays = quadruple.diffDays
                 }
             }
         }
+    }
 
-        // check if there's an exceptional opening before nextSlot
-        val exceptionalOpening = this.getNextExceptionalOpening()?.firstOrNull()
-        if (exceptionalOpening != null) {
-            val dateFrom = exceptionalOpening.date?.from
-            val dateTo = exceptionalOpening.date?.to
-            if (dateFrom != null && dateTo != null) {
-                val opening: LocalDate = dateFrom
-                if (opening.isBefore(nextSlotDate)) {
-                    val nextOpeningDay = Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
-                    wordingResult = if (currentTime.plusDays(1).toLocalDate() == opening) "demain" else nextOpeningDay.dayOfWeek.getLabel()
-                    nextOpeningDay.slots.minBy { it.from.toSecondOfDay() }?.let { nextTimeSlotResult = it }
-                }
+    // check if there's an exceptional opening before nextSlot
+    val exceptionalOpening = this.getNextExceptionalOpening()?.firstOrNull()
+    if (exceptionalOpening != null) {
+        val dateFrom = exceptionalOpening.date?.from
+        val dateTo = exceptionalOpening.date?.to
+        if (dateFrom != null && dateTo != null) {
+            val opening: LocalDate = dateFrom
+            if (opening.isBefore(nextSlotDate)) {
+                val nextOpeningDay = Store.OpeningDay(opening.dayOfWeek, exceptionalOpening.slots as List<TimeSlot>)
+                wordingResult = if (currentTime.plusDays(1).toLocalDate() == opening) "demain" else nextOpeningDay.dayOfWeek.getLabel()
+                nextOpeningDay.slots.minBy { it.from.toSecondOfDay() }?.let { nextTimeSlotResult = it }
             }
         }
     }
@@ -245,31 +250,26 @@ enum class StoreState {
 
 fun Store.getNextExceptionalDateLabel(context: Context): String? {
     var result = ""
+    this.exceptionalDates?.firstOrNull { it.date?.from?.month == now().month && it.date?.from?.year == now().year }
+            ?.let {
+                val dateLabel = (if (it.date?.from == it.date?.to) it.date?.getLabelFrom(true, true, forceShowYear = true)
+                else it.date?.getLabel(forceShowYear = true)).toString()
 
-    if (FeatureFlippingConfig.isExceptionalDatesEnabled()) {
-        this.exceptionalDates?.firstOrNull { it.date?.from?.month == now().month && it.date?.from?.year == now().year}
-                ?.let {
-                    val dateLabel = (if (it.date?.from == it.date?.to) it.date?.getLabelFrom(true, true, forceShowYear = true)
-                    else it.date?.getLabel(forceShowYear = true)).toString()
+                var slotLabel = it.slots
+                        ?.filterNotNull()
+                        ?.sortedBy { s -> s.from }
+                        ?.joinToString(
+                                separator = ", ",
+                                transform = { s -> "${s.from.uiFormat()} - ${s.to.uiFormat()}" }
+                        ).toString()
+                if (!slotLabel.isBlank()) slotLabel = "<br>$slotLabel"
 
-                    var slotLabel = it.slots
-                            ?.filterNotNull()
-                            ?.sortedBy { s -> s.from }
-                            ?.joinToString(
-                                    separator = ", ",
-                                    transform = { s -> "${s.from.uiFormat()} - ${s.to.uiFormat()}" }
-                            ).toString()
-                    if (!slotLabel.isBlank()) slotLabel = "<br>$slotLabel"
-
-                    result = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING){
-                        context.getString(R.string.store_detail_exceptional_opening, dateLabel, slotLabel)
-                    }
-                    else {
-                        context.getString(R.string.store_detail_exceptional_closing, dateLabel, slotLabel)
-                    }
+                result = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
+                    context.getString(R.string.store_detail_exceptional_opening, dateLabel, slotLabel)
+                } else {
+                    context.getString(R.string.store_detail_exceptional_closing, dateLabel, slotLabel)
                 }
-    }
-
+            }
     return result
 }
 
@@ -288,22 +288,26 @@ fun Store.AccessMode.toImageRes(): Int = when (this) {
     Store.AccessMode.SHIPPING -> R.drawable.ic_shipping
 }
 
-fun Store.OpeningDay.getLabel() = this.dayOfWeek?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.capitalize() ?: ""
-fun Store.DateSlot.getLabelFrom(showMonth: Boolean, canShowYear: Boolean, forceShowYear: Boolean = false) : String {
+fun Store.OpeningDay.getLabel() = this.dayOfWeek?.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE)?.capitalize()
+        ?: ""
+
+fun Store.DateSlot.getLabelFrom(showMonth: Boolean, canShowYear: Boolean, forceShowYear: Boolean = false): String {
     var monthLabel = ""
     if (showMonth) monthLabel = this.from.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)
 
     var yearLabel = ""
     if ((canShowYear && this.from.year > ZonedDateTime.now().year) || forceShowYear) yearLabel = this.from.year.toString()
 
-  return "${this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.from.dayOfMonth} ${monthLabel} ${yearLabel}"
+    return "${this.from.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.from.dayOfMonth} ${monthLabel} ${yearLabel}"
 }
-fun Store.DateSlot.getLabelTo(canShowYear: Boolean, forceShowYear: Boolean = false) : String {
+
+fun Store.DateSlot.getLabelTo(canShowYear: Boolean, forceShowYear: Boolean = false): String {
     var yearLabel = ""
     if ((canShowYear && this.to.year > ZonedDateTime.now().year) || forceShowYear) yearLabel = this.to.year.toString()
     return "${this.to.dayOfWeek.getDisplayName(TextStyle.FULL_STANDALONE, Locale.FRANCE).capitalize()} ${this.to.dayOfMonth} ${this.to.month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.FRANCE)} ${yearLabel}"
 }
-fun Store.DateSlot.getLabel(forceShowYear: Boolean = false) : String {
+
+fun Store.DateSlot.getLabel(forceShowYear: Boolean = false): String {
     var showMonthForFromDate = true
     if (this.from.month == this.to.month) showMonthForFromDate = false
 
@@ -337,7 +341,7 @@ fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
 
     this.map {
         var d = it.date?.from
-        while(d != it.date?.to?.plusDays(1)) {
+        while (d != it.date?.to?.plusDays(1)) {
             d?.let { localDate ->
                 val weekFields = WeekFields.of(Locale.FRANCE)
                 val localDateWeek = localDate.get(weekFields.weekOfWeekBasedYear())
@@ -351,8 +355,8 @@ fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
     return exceptionalDayOfWeekList
 }
 
-fun ShippingTypeEnum.toImageResource(): Int{
-    return when(this){
+fun ShippingTypeEnum.toImageResource(): Int {
+    return when (this) {
         RETPDV -> R.drawable.ic_drive
         EXP -> R.drawable.ic_shipping
         PDOM -> R.drawable.ic_shipping

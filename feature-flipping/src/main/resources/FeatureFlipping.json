@@ -101,11 +101,6 @@
       "isEnabled": true
     },
     {
-      "id": "exceptional_dates",
-      "name": "dates exceptionnelles",
-      "isEnabled": true
-    },
-    {
       "id": "en_ce_moment",
       "name": "Avantage En ce moment",
       "isEnabled": true

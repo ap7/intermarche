@@ -84,6 +84,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val totalPriceMkp: Double
         get() {
+            if (!FeatureFlippingConfig.isMarketplaceEnabled() && !FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                return 0.0
+            }
             val localItem = filterItems(includeNoStock = false, cartType = MKP)
             val localPrice = localItem.sumByDouble { it.price }
 
@@ -341,7 +344,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
 
-    fun delete(items: List<Item>, observer: CompletableObserver?=null) {
+    fun delete(items: List<Item>, observer: CompletableObserver? = null) {
         var index = items.size - 1
         var endLoop = false
         items.forEach {
@@ -366,12 +369,12 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
     }
 
     @SuppressLint("CheckResult")
-    fun syncCart(observer: CompletableObserver?=null) {
-        if (syncer.valorizationNeeded.value||observer!=null){
+    fun syncCart(observer: CompletableObserver? = null) {
+        if (syncer.valorizationNeeded.value || observer != null) {
             syncForCheckout().subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
-                    .subscribe(observer?:kotlin.run {
-                        object :CompletableObserver{
+                    .subscribe(observer ?: kotlin.run {
+                        object : CompletableObserver {
                             override fun onComplete() {
                             }
 
@@ -388,7 +391,9 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                     )
 
 
-        } else {syncer.notifyChange()}
+        } else {
+            syncer.notifyChange()
+        }
     }
 
     fun updateValorizationNeed(needsValorization: Boolean) {

@@ -61,11 +61,6 @@
       "isEnabled": true
     },
     {
-      "id": "home_edito_remote",
-      "name": "Home edito remote",
-      "isEnabled": true
-    },
-    {
       "id": "home_header_remote",
       "name": "Home header remote",
       "isEnabled": true

@@ -490,20 +490,14 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     }
 
     private fun loadEditoRemoteConfig() {
-        if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
-            disposables += viewModel.loadHomeRemoteItems()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                                   if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
-                                       updateItemsPositions(it)
-                                   }
-                               }, {
-                                   if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
-                                       Timber.e(it, "Could not reach home remote items")
-                                   }
-                               })
-        }
+        disposables += viewModel.loadHomeRemoteItems()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               updateItemsPositions(it)
+                           }, {
+                               Timber.e(it, "Could not reach home remote items")
+                           })
     }
 
     private fun updateItemsPositions(homeRowList: List<HomeRemoteRowModel> = listOf()) {
@@ -567,11 +561,8 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     }
 
     private fun updateRemoteItemsPosition(homeRowList: List<HomeRemoteRowModel>) {
-        if (FeatureFlippingConfig.isHomeEditoRemoteEnabled()) {
-            FROM_GRAVITY_REMOTE.values().forEach {
-                addRemoteViews(homeRowList, it)
-
-            }
+        FROM_GRAVITY_REMOTE.values().forEach {
+            addRemoteViews(homeRowList, it)
         }
     }
 

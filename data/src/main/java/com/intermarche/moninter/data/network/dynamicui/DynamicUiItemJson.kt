@@ -7,7 +7,9 @@ data class DynamicUiItemJson (
         @SerializedName("textColor") val textColor : String,
         @SerializedName("isBold") val isBold : Boolean,
         @SerializedName("textAlignment") val textAlignment : String,
-        @SerializedName("fontSize") val fontSize : Int
+        @SerializedName("fontSize") val fontSize : Int,
+        @SerializedName("textPosition") val textPosition: String?,
+        @SerializedName("backgroundImage") val backgroundImage: String?
 )
 
 data class DynamicUiJson(

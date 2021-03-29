@@ -290,3 +290,11 @@ fun View.showMoreMenu(@MenuRes moreMenuId: Int, onItemSelected: (itemId: Int) ->
 fun setOnFocusChangedListener(view: View, listener: OnFocusChangeListener?) {
     view.onFocusChangeListener = listener
 }
+
+@BindingAdapter("constraintVerticalBias")
+fun setConstraintVerticalBias(view: View, bias: Float?) {
+    val params = view.layoutParams as? ConstraintLayout.LayoutParams
+    if (params != null && bias != null) {
+        params.verticalBias = bias
+    }
+}

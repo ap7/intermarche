@@ -1,9 +1,11 @@
 package com.intermarche.moninter.data.network.dynamicui
 
-import android.annotation.SuppressLint
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
+import com.intermarche.moninter.domain.dynamicui.DynamicUiItem.Position.BOTTOM
+import com.intermarche.moninter.domain.dynamicui.DynamicUiItem.Position.CENTER
+import com.intermarche.moninter.domain.dynamicui.DynamicUiItem.Position.TOP
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -15,20 +17,31 @@ class DynamicUiRepositoryImp(val remoteConfigContract: RemoteConfigContract) : D
         return remoteConfigContract.getRemoteConfigString(DYNAMIC_UI_KEY)
                 .subscribeOn(ItmSchedulers.io())
                 .map {
-                    Gson().fromJson(it,DynamicUiJson::class.java)
+                    Gson().fromJson(it, DynamicUiJson::class.java)
                 }
                 .firstOrError()
                 .map { dynamicUiJson ->
-                    when(dynamicUiType){
+                    when (dynamicUiType) {
                         DYNAMIC_UI_TYPE.HOME -> dynamicUiJson.homeDynamicUiJson
                         DYNAMIC_UI_TYPE.RAYON -> dynamicUiJson.rayonDynamicUiJson
-                    }.first{
-                        it.id==categoryId
+                    }.first {
+                        it.id == categoryId
                     }
                 }
                 .map {
                     DynamicUiItem(
-                            id = it.id,textAlignment =it.textAlignment,textColor = it.textColor,fontSize = it.fontSize,isBold = it.isBold
+                            id = it.id,
+                            textAlignment = it.textAlignment,
+                            textColor = it.textColor,
+                            fontSize = it.fontSize,
+                            isBold = it.isBold,
+                            textPosition = when (it.textPosition) {
+                                "top" -> TOP
+                                "bottom" -> BOTTOM
+                                "center" -> CENTER
+                                else -> null
+                            },
+                            backgroundImage = it.backgroundImage
                     )
                 }
 

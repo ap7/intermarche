@@ -393,6 +393,7 @@
 
                                 <LinearLayout android:id="@+id/list_univers"
                                     autobind="@{productUniversesViewModel.homeUniverseItemViewModels}"
+                                    onItemClick="@{productUniversesViewModel::onItemClick}"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/value_16dp"

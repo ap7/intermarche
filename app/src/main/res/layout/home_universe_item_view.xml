@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
-	xmlns:bind="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools">
-
 	<data>
-
 		<variable name="model" type="com.intermarche.moninter.ui.home.view.HomeUniverseItemViewHolder"/>
 	</data>
 
@@ -14,23 +11,23 @@
 		android:layout_width="@dimen/width_home_category"
 		android:layout_height="@dimen/height_home_category"
 		android:contentDescription="@string/common_univer_card_item_content_desc"
-		android:onClick="@{model::onCategoryClicked}"
+
 		android:orientation="vertical"
 		app:cardCornerRadius="@dimen/value_4dp"
 		app:cardUseCompatPadding="true">
-
-		<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-
-			<androidx.constraintlayout.widget.ConstraintLayout
-				android:layout_width="match_parent"
-				android:layout_height="match_parent">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
 				<ImageView
 					android:layout_width="match_parent"
 					android:layout_height="match_parent"
 					android:adjustViewBounds="true"
 					android:scaleType="fitXY"
-					bind:imageCategoryHomeRes="@{model.productCategory}"
+                    imageUrl="@{model.imageUrl}"
+                    drawableRes="@{model.defaultImageRes}"
+                    onError="@{model.defaultImageRes}"
+                    placeholder="@{model.defaultImageRes}"
 					tools:src="@drawable/bg_rayon_tout_le_bio_small"/>
 
 				<TextView android:layout_width="match_parent"
@@ -48,10 +45,10 @@
 					app:layout_constraintEnd_toEndOf="parent"
 					app:layout_constraintStart_toStartOf="parent"
 					app:layout_constraintTop_toTopOf="parent"
-					app:layout_constraintVertical_bias="0.2"
+                    constraintVerticalBias="@{model.verticalPosition}"
 					tools:text="Épicerie salée"/>
 			</androidx.constraintlayout.widget.ConstraintLayout>
-		</FrameLayout>
+
 
 	</androidx.cardview.widget.CardView>
 </layout>

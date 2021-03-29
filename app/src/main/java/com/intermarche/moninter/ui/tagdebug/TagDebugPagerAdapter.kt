@@ -28,7 +28,7 @@ class TagDebugPagerAdapter(val context: Context, val debuggers: List<TagDebug<ou
 
                         })
 
-                    }, null, null, null, null, null, null, null)
+                    }, null, null, null, null, null, null, null, null, null)
         }.also {
             container.addView(it)
         }

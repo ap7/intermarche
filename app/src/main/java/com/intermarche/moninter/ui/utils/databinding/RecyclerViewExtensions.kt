@@ -6,6 +6,7 @@ import android.graphics.Rect
 import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.OnClickListener
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.annotation.ColorRes
@@ -51,7 +52,7 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
 }
 
 
-@BindingAdapter("autobind", "layoutManager","firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "forceLayoutManager" ,requireAll = false)
+@BindingAdapter("autobind", "layoutManager","firstPosition", "lastPosition", "firstPositionChangedEvent", "lastPositionChangedEvent", "lastPositionReached", "adaptPagingUpdate", "forceLayoutManager", "onItemClick" ,requireAll = false)
 fun autobind(recycler: RecyclerView,
              autobindedViewModels: List<AutobindedViewModel>?,
              layoutManager: LayoutManager?,
@@ -61,7 +62,8 @@ fun autobind(recycler: RecyclerView,
              lastPositionChangedEvent: InverseBindingListener?,
              lastPositionReachedEvent: InverseBindingListener?,
              adaptPagingUpdate: Boolean?,
-             forceLayoutManager: Boolean?=false) {
+             forceLayoutManager: Boolean? = false,
+             onItemClickListener: OnItemClickListener<AutobindedViewModel>? = null) {
 
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
@@ -69,8 +71,10 @@ fun autobind(recycler: RecyclerView,
     if (!sameLayoutManger(new = layoutManager,old = recycler.layoutManager)||forceLayoutManager==true){
         recycler.layoutManager = layoutManager?:LinearLayoutManager(recycler.context, VERTICAL, false)
     }
+
     (recycler.adapter as? AutobindedViewModelAdapter)?.apply {
-        this.replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate)
+        onItemClickListener?.let { setOnItemClickListener(it) }
+        replaceData(autobindedViewModels.orEmpty(), adaptPagingUpdate)
     }
 
     onScroll(
@@ -259,6 +263,7 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
 
     private val inflater = LayoutInflater.from(context)
 
+    private var itemClickListener: OnItemClickListener<AutobindedViewModel>? = null
     val viewModels: MutableList<AutobindedViewModel> = ArrayList()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GenericAutobindedViewHolder {
@@ -273,7 +278,13 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
     }
 
     override fun onBindViewHolder(holder: GenericAutobindedViewHolder, position: Int) {
-        holder.data = viewModels[position]
+        val viewModel = viewModels[position]
+        holder.data = viewModel
+        itemClickListener?.let { itemClickListener ->
+            holder.itemView.setOnClickListener {
+                itemClickListener.onItemClick(viewModel)
+            }
+        }
     }
 
     fun replaceData(contentModels: List<AutobindedViewModel>, adaptPagingUpdate: Boolean?) {
@@ -301,6 +312,10 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
     override fun getItemId(position: Int): Long {
         return position.toLong()
     }
+
+    fun setOnItemClickListener(listener: OnItemClickListener<AutobindedViewModel>) {
+        itemClickListener = listener
+    }
 }
 
 class GenericAutobindedViewHolder(private val binding: ViewDataBinding) : ViewHolder(binding.root) {
@@ -319,6 +334,10 @@ interface AutobindedViewModel {
     val layout: Int
     val variable: Int
     fun onCleared() {}
+}
+
+interface OnItemClickListener<T> {
+    fun onItemClick(item: T)
 }
 
 class DiffUtilAutoBindedItemsCallback(private val oldItems: List<AutobindedViewModel>,

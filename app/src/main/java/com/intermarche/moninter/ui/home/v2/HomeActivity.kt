@@ -44,7 +44,6 @@ import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -53,6 +52,8 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ShortcutFactory
+import com.intermarche.moninter.system.event.EmptyEventObserver
+import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -241,28 +242,15 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                            }, {
                                Timber.e(it)
                            })
+        productUniversesViewModel.actionGoToPromoGallery.observe(this, EmptyEventObserver {
+            goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
+        })
 
-        productUniversesViewModel.listener = object : HomeUniversesViewModel.HomeCategoryClickListener {
-            override fun onPromoGalleryClicked(gallery: Gallery) {
-                goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
-            }
-
-            override fun onCategoryClicked(productCategory: ProductCategory) {
-                tagContext.updatePageCategory(productCategory)
-                goTo(ProductShelvesActivity.createIntent(this@HomeActivity, productCategory))
-            }
-
-        }
-        productUniversesViewModel.visibilityInHomeListener = object : HomeUniversesViewModel.VisibilityInHomeListener {
-            override fun show() {
-                products_categories.show(true)
-            }
-
-            override fun hide() {
-                products_categories.go(true)
-            }
-
-        }
+        productUniversesViewModel.actionGoToUniverse.observe(this, EventObserver {
+            tagContext.updatePageCategory(it)
+            goTo(ProductShelvesActivity.createIntent(this@HomeActivity, it))
+        })
+        
         btnConfigureHome.setOnClickListener {
             goTo(Intent(this, HomeCustomisationActivity::class.java))
         }
@@ -631,7 +619,8 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                                               goTo(TimeSlotsActivity.createIntent(this))
                                           })
 
-                productUniversesViewModel.setHomeUniverse(onSuccessHomeGalleries = {
+                disposables += productUniversesViewModel.setHomeUniverse(
+                    onSuccessHomeGalleries = {
                     viewModel.homeGalleries.onSuccess(it)
                     it.homeGallery?.shops?.let { homeShopsList ->
                         tagManager.sendGalleriesECom(this, homeShop = homeShopsList, from = HOME)

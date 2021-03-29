@@ -32,22 +32,23 @@ val ProductCategory.localImageResId: Int
         else -> R.drawable.bg_empty
     }
 
-fun getHomeImageUniverse(context: Context, idCategory: Int): Drawable? {
+
+fun categoryIdToSmallImageRes(idCategory: Int): Int? {
     return when (idCategory) {
-        3516 -> context.getDrawable(R.drawable.bg_rayon_tout_le_bio_small)
-        288 -> context.getDrawable(R.drawable.bg_rayon_bebe_small)
-        2212 -> context.getDrawable(R.drawable.bg_rayon_produits_laitiers_small)
-        2214 -> context.getDrawable(R.drawable.bg_rayon_fruits_legumes_small)
-        2217 -> context.getDrawable(R.drawable.bg_rayon_marchefrais_small)
-        262 -> context.getDrawable(R.drawable.bg_rayon_surgeles_small)
-        2213 -> context.getDrawable(R.drawable.bg_rayon_epicerie_sale_small)
-        2874 -> context.getDrawable(R.drawable.bg_rayon_epicerie_sucree_small)
-        159 -> context.getDrawable(R.drawable.bg_rayon_boissons_small)
-        486 -> context.getDrawable(R.drawable.bg_rayon_animaux_small)
-        2875 -> context.getDrawable(R.drawable.bg_rayon_beaute_small)
-        2215 -> context.getDrawable(R.drawable.bg_rayon_entretien_small)
-        637 -> context.getDrawable(R.drawable.bg_rayon_maison_small)
-        7748 -> context.getDrawable(R.drawable.bg_rayon_high_teck_small)
+        3516 -> R.drawable.bg_rayon_tout_le_bio_small
+        288 -> R.drawable.bg_rayon_bebe_small
+        2212 -> R.drawable.bg_rayon_produits_laitiers_small
+        2214 -> R.drawable.bg_rayon_fruits_legumes_small
+        2217 -> R.drawable.bg_rayon_marchefrais_small
+        262 -> R.drawable.bg_rayon_surgeles_small
+        2213 -> R.drawable.bg_rayon_epicerie_sale_small
+        2874 -> R.drawable.bg_rayon_epicerie_sucree_small
+        159 -> R.drawable.bg_rayon_boissons_small
+        486 -> R.drawable.bg_rayon_animaux_small
+        2875 -> R.drawable.bg_rayon_beaute_small
+        2215 -> R.drawable.bg_rayon_entretien_small
+        637 -> R.drawable.bg_rayon_maison_small
+        7748 -> R.drawable.bg_rayon_high_teck_small
         else -> null
     }
 

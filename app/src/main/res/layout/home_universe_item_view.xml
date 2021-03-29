@@ -26,8 +26,8 @@
 					android:scaleType="fitXY"
                     imageUrl="@{model.imageUrl}"
                     drawableRes="@{model.defaultImageRes}"
-                    onError="@{model.defaultImageRes}"
-                    placeholder="@{model.defaultImageRes}"
+                    onErrorRes="@{model.defaultImageRes}"
+                    placeholderRes="@{model.defaultImageRes}"
 					tools:src="@drawable/bg_rayon_tout_le_bio_small"/>
 
 				<TextView android:layout_width="match_parent"

@@ -56,8 +56,8 @@ class StickersItemViewModel(
         else R.string.stickers_item_countdown_burn
     }
 
-    val isModalityVisible = model.modalityUrl != null
-    val isShopVisible = model.associatedStoreId != null
+    val isModalityActive = model.modalityUrl != null
+    val isShopActive = model.associatedStoreId != null
 
     val isShareActive = model.balance > 0
 
@@ -66,7 +66,9 @@ class StickersItemViewModel(
     }
 
     fun onClickShop(view: View?) {
-        model.associatedStoreId?.let { parentViewModel.goToShop(it) }
+        if (isShopActive) {
+            model.associatedStoreId?.let { parentViewModel.goToShop(it) }
+        }
     }
 
 
@@ -79,7 +81,9 @@ class StickersItemViewModel(
     }
 
     fun onClickModalities(view: View?) {
-        model.modalityUrl?.let { parentViewModel.openUrl(it) }
+        if (isModalityActive) {
+            model.modalityUrl?.let { parentViewModel.openUrl(it) }
+        }
     }
 
 }

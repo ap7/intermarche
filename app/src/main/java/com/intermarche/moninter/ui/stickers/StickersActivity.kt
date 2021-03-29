@@ -8,7 +8,6 @@ import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.Toast
 import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.widget.Toolbar
@@ -28,10 +27,10 @@ import com.intermarche.moninter.ui.stickers.ShareStickersActivity.Companion.ARG_
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
 import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.toast
 import javax.inject.Inject
 
 class StickersActivity: NavigableActivity(R.layout.stickers_activity,
@@ -64,7 +63,7 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
     //================================================
     override fun onCreate(savedInstanceState: Bundle?) {
         // Set nav bar type before super.onCreate, which will actually select the right tab.
-        type = intent.getSerializableExtra(PARAM_NAVTAB_TYPE) as Type
+        type = intent.getSerializableExtra(PARAM_NAVTAB_TYPE) as? Type ?: type
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
@@ -81,7 +80,7 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
         }
 
         viewModel.toast.observe(this, EventObserver {
-            Toast.makeText(this, it, Toast.LENGTH_LONG).show()
+            displaySnackbar(it)
         })
         viewModel.actionFinish.observe(this, Observer { if (it) finish() })
         viewModel.actionOpenUrl.observe(this, EventObserver { openCustomTab(it) })
@@ -137,8 +136,9 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
                         RESULT_OK,
                         RESULT_CANCELED -> {
                             viewModel.refreshBalances()
-                            toast(message)
+                            displaySnackbar(message)
                         }
+                        else -> {}
                     }
                 }
             }

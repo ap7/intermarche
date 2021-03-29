@@ -148,7 +148,7 @@ class StickersItemViewModelTest {
         viewModel = StickersItemViewModel(operation, parentViewModel)
 
         // Then
-        assertFalse(viewModel.isModalityVisible)
+        assertFalse(viewModel.isModalityActive)
     }
 
     @Test
@@ -194,6 +194,6 @@ class StickersItemViewModelTest {
         viewModel = StickersItemViewModel(operation, parentViewModel)
 
         // Then
-        assertFalse(viewModel.isShopVisible)
+        assertFalse(viewModel.isShopActive)
     }
 }

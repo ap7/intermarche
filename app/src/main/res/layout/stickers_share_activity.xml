@@ -142,7 +142,7 @@ au prix du carton."
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/recipient_fid"
-            app:layout_constraintBottom_toTopOf="@+id/consent_label"
+            app:layout_constraintBottom_toTopOf="@+id/consent_checkbox"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -166,37 +166,15 @@ au prix du carton."
 
         <CheckBox
             android:id="@+id/consent_checkbox"
-            android:layout_width="wrap_content"
-            android:layout_height="0dp"
-            app:layout_constraintBottom_toBottomOf="@+id/consent_label"
-            app:layout_constraintTop_toTopOf="@+id/consent_label"
-            app:layout_constraintLeft_toLeftOf="parent"
-            android:checked="@={model.consent}"
-            />
-
-<!--        android:onCheckedChanged="@{(view, checked) -> model.onCheckedChanged(view, checked)}"-->
-
-        <TextView
-            android:id="@+id/consent_label"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/stickers_quantity"
             app:layout_constraintBottom_toTopOf="@+id/give_button"
-
-            android:foreground="?selectableItemBackground"
             android:paddingStart="@dimen/value_16dp"
-            android:layout_marginBottom="@dimen/value_16dp"
-            android:text="@string/stickers_share_consent_label"
             app:isRequired="true"
-            app:layout_constraintLeft_toRightOf="@+id/consent_checkbox"
-            app:layout_constraintRight_toRightOf="parent"/>
-
-<!--        <View-->
-<!--            android:id="@+id/tos_error_separator"-->
-<!--            style="@style/separatorHorizontal"-->
-<!--            android:layout_margin="@dimen/value_16dp"-->
-<!--            android:background="@color/intermarche_red"-->
-<!--            app:layout_constraintTop_toBottomOf="@+id/payment_tos_text"/>-->
+            android:checked="@={model.consent}"
+            android:text="@string/stickers_share_consent_label"
+            />
 
         <TextView
             android:id="@+id/tos_error_text"
@@ -207,7 +185,7 @@ au prix du carton."
             android:text="@string/shopping_cart_error_field_required"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/consent_label"
+            app:layout_constraintTop_toBottomOf="@+id/consent_checkbox"
             android:visibility="gone"/>
 
         <com.intermarche.moninter.ui.widget.GATagButtonView

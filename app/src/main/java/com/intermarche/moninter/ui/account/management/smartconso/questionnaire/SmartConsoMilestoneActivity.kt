@@ -8,7 +8,6 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SmartconsoMilestoneBinding
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
-import com.intermarche.moninter.system.USABILLA_EVENT_END_QUESTIONNAIRE
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
@@ -16,7 +15,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.usabilla.sdk.ubform.Usabilla
 
 class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) {
 
@@ -53,7 +51,6 @@ class SmartConsoMilestoneActivity : BaseActivity(R.layout.smartconso_milestone) 
         observeViewModels()
 
         if (viewModel.isFinished) {
-            Usabilla.sendEvent(this, USABILLA_EVENT_END_QUESTIONNAIRE)
             tagManager.tagEvent(this, getString(R.string.interaction_my_score_complete), questionnaire.smartConsoPreferencesQuestions.size.toString())
         }
     }

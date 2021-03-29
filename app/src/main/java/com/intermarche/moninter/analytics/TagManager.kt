@@ -55,8 +55,6 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT
-import com.intermarche.moninter.system.USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT_CUSTOM
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList
@@ -1024,9 +1022,6 @@ class TagManager(private val tagLooper: TagLooper,
                 SHOPPING_LIST -> "ecom_add_to_cart_from_shopping_list"
                 AUTO_COMPLETE -> "ecom_add_to_cart_completion"
             }, singleElement = true)
-            if (oldQuantity == 0) {
-                sendUsabillaScoreInnitEvent(product, context)
-            }
         } else {
             sendRemoveFromCartECom(product, context, quantityToRemove = oldQuantity - newQuantity,
                                    appellant = if (form == AUTO_COMPLETE) {
@@ -1038,18 +1033,6 @@ class TagManager(private val tagLooper: TagLooper,
     }
 
     data class SearchProductData(val searchKeyword: String?, val position: Int?)
-
-    private fun sendUsabillaScoreInnitEvent(product: Product, context: Context) {
-        product.getScoreInnit()?.let {
-            if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
-                if (product.customProductScoreInnit != null) {
-                    Usabilla.sendEvent(context, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT_CUSTOM)
-                } else {
-                    Usabilla.sendEvent(context, USABILLA_EVENT_ID_ADD_TO_CART_PRODUCT_SCORE_INNIT)
-                }
-            }
-        }
-    }
 
 
     fun sendRemoveFromCartECom(product: Product, context: Context, quantityToRemove: Int, appellant: String = "ecom_remove_from_cart") {

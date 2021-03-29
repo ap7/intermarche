@@ -72,6 +72,8 @@ class ProductListAdapter(private val context: Context,
     private var bannerRepeatAfterPosition = Int.MAX_VALUE
 
     private var luckyCartBanner: Banner? = null
+    private var attachButterFly: Boolean = false
+    private var containsAlcohol: Boolean = false
 
     private var butterFlyModel: ButterFlyModel? = null
     private var currentPostionButterFlyModel = -1
@@ -81,11 +83,13 @@ class ProductListAdapter(private val context: Context,
         bannerPosition = position
         bannerRepeatAfterPosition = repeatAfter
         luckyCartBanner = banner
+        updateData(models.filterIsInstance<CellProductModel>(), attachButterFly, containsAlcohol)
+    }
 
+    private fun setupLuckyCartBanners(){
         if (models.none { it is LuckyCartBannerModel }) {
             val luckyCartPositions = getLuckyCartPositions(models.size, bannerPosition, bannerRepeatAfterPosition)
             addBannersToModules(luckyCartPositions, models) { LuckyCartBannerModel }
-            notifyDataSetChanged()
         }
     }
 
@@ -247,13 +251,17 @@ class ProductListAdapter(private val context: Context,
 
     fun updateData(models: List<CellProductModel>, attachButterFly: Boolean = true, containsAlcohol: Boolean = false) {
         this.models = models.toJavaArrayList()
+
+        this.attachButterFly = attachButterFly
+        this.containsAlcohol = containsAlcohol
+
         if (attachButterFly) {
             attachButterFly()
         }
 
 
         luckyCartBanner?.let {
-            setLuckyCartBanner(it, bannerPosition, bannerRepeatAfterPosition)
+            setupLuckyCartBanners()
         }
 
 

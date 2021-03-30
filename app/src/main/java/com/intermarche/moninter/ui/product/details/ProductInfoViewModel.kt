@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.details.OriginInfosProductType
 import com.intermarche.moninter.domain.product.details.ProductInfoSectionIdValues.ALLERGENES
 import com.intermarche.moninter.domain.product.details.ProductInformations
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.widget.AlcoholBannerViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.android.capitalized
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -31,7 +32,7 @@ class ProductInfoViewModel(val productInfo: ProductInformations, val origin: Ori
 
         isPresentAlcoholProduct?.let {
             if (it) {
-                sections.add(AlcoholBannerItemViewHolder())
+                sections.add(AlcoholBannerViewModel(R.layout.alcohol_item_layout))
                 sections.add(ItemSeparatorViewModel())
             }
         }
@@ -76,10 +77,5 @@ fun OriginInfo.formatValue(): String {
 
 class ProductInfoItemView(val label: String?, val value: Spanned?) : AutobindedViewModel {
     override val layout: Int = R.layout.product_details_info_item
-    override val variable: Int = BR.model
-}
-
-class AlcoholBannerItemViewHolder : AutobindedViewModel {
-    override val layout: Int = R.layout.alcohol_item_layout
     override val variable: Int = BR.model
 }

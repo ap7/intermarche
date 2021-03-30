@@ -4,7 +4,7 @@
 
     <data>
         <variable name="model"
-            type="com.intermarche.moninter.ui.product.details.AlcoholBannerItemViewHolder" />
+            type="com.intermarche.moninter.ui.widget.AlcoholBannerViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

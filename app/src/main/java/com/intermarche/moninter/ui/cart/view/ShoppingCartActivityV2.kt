@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.CART
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
@@ -18,7 +17,6 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_CART
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import kotlinx.android.synthetic.main.shopping_cart_activity_v2.*
@@ -109,7 +107,7 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                val sellerCartViewData = mutableListOf<SellerCartViewData>()
-                               it.second.forEach { entry ->
+                               it.third.forEach { entry ->
                                    val shoppingCart = entry.value.a
                                    val universes = entry.value.b
                                    val benefits = entry.value.c
@@ -123,7 +121,7 @@ class ShoppingCartActivityV2 : ShoppingCartBaseActivity(R.layout.shopping_cart_a
 
 
                                isEcommerceAvailable = it.first
-                               (shoppingCartView as ShoppingCartViewV2).setData(isEcommerceAvailable, sellerCartViewData)
+                               (shoppingCartView as ShoppingCartViewV2).setData(isEcommerceAvailable, it.second, sellerCartViewData)
                            },
                            {
                                Timber.e(it.toString())

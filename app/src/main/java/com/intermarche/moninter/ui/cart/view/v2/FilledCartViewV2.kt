@@ -10,12 +10,22 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.UiCartItem
-import com.intermarche.moninter.ui.cart.view.*
+import com.intermarche.moninter.ui.cart.view.BaseFilledCartView
+import com.intermarche.moninter.ui.cart.view.CartItemView
+import com.intermarche.moninter.ui.cart.view.computeAvailableHeaderLabel
+import com.intermarche.moninter.ui.cart.view.computeUnavailableHeaderLabel
+import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.cart.view.v2.ShoppingCartViewV2.SellerCartViewData
-import com.intermarche.moninter.ui.shared.widget.*
+import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
+import com.intermarche.moninter.ui.shared.widget.Binder
+import com.intermarche.moninter.ui.shared.widget.DatabindingMixedDelegateItem
+import com.intermarche.moninter.ui.shared.widget.DatabindingViewHolderDelegate
+import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
+import com.intermarche.moninter.ui.widget.AlcoholBannerViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -51,6 +61,10 @@ class FilledCartViewV2(private val view: RecyclerView,
                         R.layout.cart_header,
                         R.layout.cart_header
                 ) { view -> DatabindingViewHolderDelegate(view) },
+                Binder<Item, DatabindingMixedDelegateItem>(
+                        R.layout.alcohol_banner_layout,
+                        R.layout.alcohol_banner_layout
+                ) { view -> DatabindingViewHolderDelegate(view) },
                 Binder(R.id.type_shopping_cart_substitution,
                         R.layout.shopping_cart_list_substitution
                 ) { view -> SubstitutionView(view, onSubstitutionClicked) },
@@ -77,8 +91,8 @@ class FilledCartViewV2(private val view: RecyclerView,
         cartAdapter.removeItemAt(position)
     }
 
-    fun setData(cartViewData: List<SellerCartViewData>) {
-        processList(view.context, cartViewData).let { list ->
+    fun setData(isAlcoholPresent: Boolean, cartViewData: List<SellerCartViewData>) {
+        processList(view.context, isAlcoholPresent, cartViewData).let { list ->
             cartAdapter.apply {
                 val diff = DiffUtil.calculateDiff(DiffUtilCallback(getItems(), list))
                 setItems(list, notifyChanges = false)
@@ -89,7 +103,7 @@ class FilledCartViewV2(private val view: RecyclerView,
 
     }
 
-    private fun processList(context: Context, shoppingCartDatas: List<SellerCartViewData>): List<Item> {
+    private fun processList(context: Context, isAlcoholPresent: Boolean, shoppingCartDatas: List<SellerCartViewData>): List<Item> {
 
         val result = mutableListOf<Item>()
 
@@ -139,7 +153,7 @@ class FilledCartViewV2(private val view: RecyclerView,
                         result.add(it)
                     }
                 }
-
+                
                 // Products per universe
                 data.universes.forEach { universe ->
                     availableItems[universe]?.let { universeItems ->
@@ -163,6 +177,11 @@ class FilledCartViewV2(private val view: RecyclerView,
                 }
 
             }
+        }
+
+
+        if (isAlcoholPresent && FeatureFlippingConfig.isMlAlcoolEnabled()) {
+            result.add(DatabindingMixedDelegateItem(AlcoholBannerViewModel(R.layout.alcohol_banner_layout)))
         }
         return result
     }

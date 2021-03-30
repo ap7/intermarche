@@ -138,13 +138,13 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                         animations)
     }
 
-    fun observeShoppingCartV2(): Observable<Pair<Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>>> {
+    fun observeShoppingCartV2(): Observable<Triple<Boolean, Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>>> {
         return Observables.combineLatest(
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus()
         ) { sellerToItems, universes, eCommerceStatus ->
-            eCommerceStatus to mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2)
+            Triple(eCommerceStatus, shoppingCart.isPresentAlcoholProduct(), mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2))
         }
     }
 

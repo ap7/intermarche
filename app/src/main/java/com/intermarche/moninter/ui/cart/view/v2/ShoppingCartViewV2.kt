@@ -21,11 +21,12 @@ class ShoppingCartViewV2(private val filledView: FilledCartViewV2,
                          private val footerView: CartFooterView,
                          private val onStateChange: (State) -> Unit) : BaseShoppingCartView() {
 
-    fun setData(eCommerceAvailable: Boolean, shopppingCartViewData: List<SellerCartViewData>) {
-        updateViews(eCommerceAvailable, shopppingCartViewData)
+    fun setData(eCommerceAvailable: Boolean, isAlcoholPresent: Boolean, shopppingCartViewData: List<SellerCartViewData>) {
+        updateViews(eCommerceAvailable, isAlcoholPresent, shopppingCartViewData)
     }
 
     private fun updateViews(eCommerceAvailable: Boolean,
+                            isAlcoholPresent: Boolean,
                             sellerCartDataList: List<SellerCartViewData>) {
 
 
@@ -42,7 +43,7 @@ class ShoppingCartViewV2(private val filledView: FilledCartViewV2,
             UNDEFINED -> Unit
         }
 
-        filledView.setData(sellerCartDataList)
+        filledView.setData(isAlcoholPresent, sellerCartDataList)
 
         val itemCount = sellerCartDataList.flatMap { it.uiShoppingCart.items }.count()
         val totalEco = sellerCartDataList.map { it.uiBenefit?.totalDiscountSource ?: 0.0 }.sum()

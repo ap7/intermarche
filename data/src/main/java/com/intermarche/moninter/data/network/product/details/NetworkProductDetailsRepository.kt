@@ -25,7 +25,7 @@ class NetworkProductDetailsRepository(private val productSearchApi: ProductSearc
                                                            NUTRISCORE.toString(),
                                                            NUTRITION.toString(),
                                                            PRIX.toString(),
-                                                           ORIGINE.toString()))
+                                                           ORIGINE.toString()).joinToString())
         }else{
             productSearchApi.productDetails(storeId, productId, listOf(CATEGORISATION.toString(),
                                                                        INFORMATIONS.toString(),

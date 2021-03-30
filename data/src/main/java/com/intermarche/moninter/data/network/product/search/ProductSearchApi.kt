@@ -73,7 +73,7 @@ interface ProductSearchApi {
     @GET("produits/v1/products/{productId}/scan")
     fun scan(@Path("productId") productId: String,
              @Query("storeId") storeId: String,
-             @Query("extensions") extension: List<String>):Single<ProductDetailsJson>
+             @Query("extensions") extension: String):Single<ProductDetailsJson>
 
 
 }

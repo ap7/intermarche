@@ -252,6 +252,7 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
             tagContext.updateStoreDeliveryPartners()
             tagContext.updateStoreSelectedSlotDeliveryPartners()
         }
+        disposable.clear()
         super.onDestroy()
     }
 

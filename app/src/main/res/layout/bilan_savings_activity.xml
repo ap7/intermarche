@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModel" />
+
+	</data>
+
+	<androidx.coordinatorlayout.widget.CoordinatorLayout
+		android:id="@+id/bilan_saved_layout"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent">
+
+		<com.google.android.material.appbar.AppBarLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+			<include layout="@layout/toolbar" />
+
+		</com.google.android.material.appbar.AppBarLayout>
+
+		<androidx.constraintlayout.widget.ConstraintLayout
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+			<ScrollView
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="@dimen/value_0dp"
+				app:layout_constraintTop_toTopOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintRight_toRightOf="parent"
+				app:layout_constraintBottom_toTopOf="@id/container_no_card">
+			</ScrollView>
+
+			<ImageView
+				android:id="@+id/image_savings_total"
+				android:layout_width="28dp"
+				android:layout_height="28dp"
+				android:layout_marginStart="@dimen/value_12dp"
+				android:layout_marginTop="18dp"
+				android:src="@drawable/ic_savings_total"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="parent" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_marginBottom="@dimen/value_8dp"
+				android:layout_marginStart="@dimen/value_8dp"
+				android:fontFamily="@font/intermarche_bold"
+				android:gravity="center"
+				android:text="@{model.totalSaved}"
+				android:textColor="@color/black"
+				android:textSize="30sp"
+				app:layout_constraintBottom_toTopOf="@id/separator_card_top"
+				app:layout_constraintStart_toEndOf="@id/image_savings_total"
+				tools:text="183$" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_marginEnd="@dimen/value_16dp"
+				android:fontFamily="@font/opensans_regular"
+				android:gravity="center"
+				android:text="@{model.date}"
+				android:textColor="@color/black"
+				android:textSize="12sp"
+				app:layout_constraintBottom_toBottomOf="@id/image_savings_total"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintTop_toTopOf="@id/image_savings_total"
+				tools:text="Depuis le 1er Mars" />
+
+			<View
+				android:id="@+id/separator_card_top"
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="0.5dp"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:background="@color/grey_border"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/image_savings_total" />
+
+			<ImageView
+				android:id="@+id/image_savings_card"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:layout_marginStart="@dimen/value_12dp"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:src="@drawable/ic_savings_card"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/separator_card_top" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_marginStart="@dimen/value_24dp"
+				android:fontFamily="@font/opensans_bold"
+				android:gravity="center"
+				android:text="Avantages carte"
+				android:textSize="@dimen/value_12sp"
+				app:layout_constraintBottom_toBottomOf="@id/image_savings_card"
+				app:layout_constraintStart_toEndOf="@id/image_savings_card"
+				app:layout_constraintTop_toTopOf="@id/image_savings_card" />
+
+			<ImageView
+				android:id="@+id/ic_arrow_card"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginEnd="20dp"
+				android:rotation="@{model.loyaltyExpanded ? 180 : 0}"
+				android:src="@drawable/ic_expandable_arrow"
+				app:layout_constraintBottom_toBottomOf="@id/image_savings_card"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintTop_toTopOf="@id/image_savings_card" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_marginStart="@dimen/value_24dp"
+				android:layout_marginEnd="@dimen/value_48dp"
+				android:fontFamily="@font/opensans_bold"
+				android:gravity="center"
+				android:text="@{model.loyaltySaved}"
+				android:textSize="@dimen/value_12sp"
+				app:layout_constraintBottom_toBottomOf="@id/image_savings_card"
+				app:layout_constraintEnd_toStartOf="@id/ic_arrow_card"
+				app:layout_constraintTop_toTopOf="@id/image_savings_card"
+				tools:text="13$" />
+
+			<View
+				android:id="@+id/separator_card_bottom"
+				visible="@{model.loyaltyExpanded}"
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="0.5dp"
+				android:layout_marginTop="@dimen/value_12dp"
+				android:background="@color/grey_border"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/image_savings_card" />
+
+			<TextView
+				android:id="@+id/text_card_desc"
+				visible="@{model.loyaltyExpanded}"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:fontFamily="@font/opensans_regular"
+				android:text="@{model.loyaltyAmount > 0.0 ? @string/conso_mieux_savings_card_money : @string/conso_mieux_savings_card_no_money}"
+				android:textSize="@dimen/value_15sp"
+				app:layout_constraintEnd_toEndOf="@id/ic_arrow_card"
+				app:layout_constraintStart_toStartOf="@id/image_savings_card"
+				app:layout_constraintTop_toBottomOf="@id/separator_card_bottom"
+				tools:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam lacus augue, semper nec pellentesque at.Lorem ipsum dolor sit amet, consectetur." />
+
+			<View
+				android:id="@+id/separator_card_desc"
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="0.5dp"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:background="@color/grey_border"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/text_card_desc" />
+
+			<View
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="@dimen/value_0dp"
+				android:onClick="@{() -> model.clickCardTile()}"
+				app:layout_constraintBottom_toBottomOf="@id/separator_card_desc"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintHorizontal_bias="0.0"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="@id/separator_card_top"
+				app:layout_constraintVertical_bias="0.0"
+				tools:visibility="gone" />
+
+			<ImageView
+				android:id="@+id/image_savings_immediate"
+				android:layout_width="24dp"
+				android:layout_height="24dp"
+				android:layout_marginStart="@dimen/value_12dp"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:src="@drawable/ic_savings_immediate"
+				android:tint="@color/red_innit"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/separator_card_desc" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_marginStart="@dimen/value_24dp"
+				android:fontFamily="@font/opensans_bold"
+				android:gravity="center"
+				android:text="Remises immédiates"
+				android:textSize="@dimen/value_12sp"
+				app:layout_constraintBottom_toBottomOf="@id/image_savings_immediate"
+				app:layout_constraintStart_toEndOf="@id/image_savings_immediate"
+				app:layout_constraintTop_toTopOf="@id/image_savings_immediate" />
+
+			<ImageView
+				android:id="@+id/ic_arrow_immediate"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginEnd="20dp"
+				android:rotation="@{model.immediateDiscountExpanded ? 180 : 0}"
+				android:src="@drawable/ic_expandable_arrow"
+				app:layout_constraintBottom_toBottomOf="@id/image_savings_immediate"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintTop_toTopOf="@id/image_savings_immediate" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="0dp"
+				android:layout_marginStart="@dimen/value_24dp"
+				android:layout_marginEnd="@dimen/value_48dp"
+				android:fontFamily="@font/opensans_bold"
+				android:gravity="center"
+				android:text="@{model.immediateDiscountSaved}"
+				android:textSize="@dimen/value_12sp"
+				app:layout_constraintBottom_toBottomOf="@id/image_savings_immediate"
+				app:layout_constraintEnd_toStartOf="@id/ic_arrow_immediate"
+				app:layout_constraintTop_toTopOf="@id/image_savings_immediate"
+				tools:text="26$" />
+
+			<View
+				android:id="@+id/separator_immediate_bottom"
+				visible="@{model.immediateDiscountExpanded}"
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="0.5dp"
+				android:layout_marginTop="@dimen/value_12dp"
+				android:background="@color/grey_border"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/image_savings_immediate" />
+
+			<TextView
+				android:id="@+id/text_immediate_desc"
+				visible="@{model.immediateDiscountExpanded}"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:fontFamily="@font/opensans_regular"
+				android:text="@{model.hasCard ? @string/conso_mieux_savings_immediate : @string/conso_mieux_savings_immediate_no_card}"
+				android:textSize="@dimen/value_15sp"
+				app:layout_constraintEnd_toEndOf="@id/ic_arrow_card"
+				app:layout_constraintStart_toStartOf="@id/image_savings_immediate"
+				app:layout_constraintTop_toBottomOf="@id/separator_immediate_bottom"
+				tools:text="@string/conso_mieux_savings_immediate_no_card" />
+
+			<View
+				android:id="@+id/separator_immediate_desc"
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="0.5dp"
+				android:layout_marginTop="@dimen/value_16dp"
+				android:background="@color/grey_border"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintLeft_toLeftOf="parent"
+				app:layout_constraintTop_toBottomOf="@id/text_immediate_desc" />
+
+			<View
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="@dimen/value_0dp"
+				android:onClick="@{() -> model.clickImmediateTile()}"
+				app:layout_constraintBottom_toBottomOf="@id/separator_immediate_desc"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				app:layout_constraintTop_toTopOf="@id/separator_card_desc"
+				tools:visibility="gone" />
+
+			<Button
+				visible="@{model.hasCard}"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_marginHorizontal="@dimen/value_16dp"
+				android:layout_marginBottom="@dimen/value_40dp"
+				android:fontFamily="@font/opensans_semibold"
+				android:onClick="@{() -> model.clickShopping()}"
+				android:text="@string/conso_mieux_savings_cta_card"
+				android:textSize="@dimen/value_15sp"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				tools:text="@string/conso_mieux_savings_cta_card"
+				tools:visibility="visible" />
+
+			<LinearLayout
+				visible="@{!model.hasCard}"
+				android:layout_width="@dimen/value_0dp"
+				android:id="@+id/container_no_card"
+				android:layout_height="260dp"
+				android:layout_marginBottom="@dimen/value_16dp"
+				android:background="@color/light_background_grey"
+				android:orientation="vertical"
+				android:paddingHorizontal="@dimen/value_16dp"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				tools:visibility="gone">
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_40dp"
+					android:fontFamily="@font/opensans_bold"
+					android:text="@string/conso_mieux_savings_cta_explanation"
+					android:textSize="@dimen/value_15sp" />
+
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_24dp"
+					android:fontFamily="@font/opensans_regular"
+					android:text="@string/conso_mieux_savings_cta_explanation_subtext"
+					android:textSize="@dimen/value_12sp" />
+
+				<Button
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_32dp"
+					android:fontFamily="@font/opensans_semibold"
+					android:onClick="@{() -> model.clickFid()}"
+					android:text="@string/conso_mieux_savings_cta_no_card"
+					android:textSize="@dimen/value_15sp"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/separator_immediate_desc"
+					tools:text="@string/conso_mieux_savings_cta_no_card" />
+
+			</LinearLayout>
+
+		</androidx.constraintlayout.widget.ConstraintLayout>
+
+	</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

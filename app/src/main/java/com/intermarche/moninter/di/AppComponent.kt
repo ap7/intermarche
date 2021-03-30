@@ -5,8 +5,8 @@ import com.intermarche.moninter.system.LinkDispatcherActivity
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
-import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxAcccountActivity
-import com.intermarche.moninter.ui.account.consomieux.BilanSavedMoneyActivity
+import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.*
@@ -240,8 +240,8 @@ interface AppComponent {
     fun inject(scanEmptyFragment: ScanEmptyFragment)
     fun inject(activity: StickersActivity)
     fun inject(activity: ShareStickersActivity)
-    fun inject(activity: AccountConsoMieuxAcccountActivity)
-    fun inject(activity: BilanSavedMoneyActivity)
+    fun inject(activity: AccountConsoMieuxActivity)
+    fun inject(activity: BilanConsoSavingsActivity)
 
 
 }

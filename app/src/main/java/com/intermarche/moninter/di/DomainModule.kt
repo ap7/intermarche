@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.*
+import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
+import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -343,6 +345,10 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideGetDynamicUiUseCase(dynamicUiRepository: DynamicUiRepository)=GetDynamicUiUseCase(dynamicUiRepository)
+
+    @Provides
+    @Singleton
+    fun provideSavingsUseCase(repository: BilanConsoSavingsRepository, userProfile: UserProfile) = SavingsUseCase(repository, userProfile)
 
 }
 

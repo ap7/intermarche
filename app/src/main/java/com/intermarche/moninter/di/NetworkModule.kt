@@ -25,6 +25,7 @@ import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
+import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.newcart.CartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
@@ -415,6 +416,12 @@ class NetworkModule {
     @Singleton
     fun provideSmartConsoPreferencesApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): SmartConsoPreferencesApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.smartConsoPrefrencesUrl, gsonConverterFactory).create(SmartConsoPreferencesApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideBilanConsoApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): BilanConsoApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.smartConsoPrefrencesUrl, gsonConverterFactory).create(BilanConsoApi::class.java)
     }
 
     @Provides

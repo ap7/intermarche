@@ -6,7 +6,7 @@
 
 		<variable
 			name="model"
-			type="com.intermarche.moninter.ui.account.consomieux.ConsoMieuxAccountViewModel" />
+			type="com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModel" />
 
 	</data>
 
@@ -79,12 +79,12 @@
 				<View style="@style/separatorHorizontal" />
 
 				<LinearLayout
-					visible="@{model.isSavedMoneyAllowed}"
+					visible="@{model.isSavingsAllowed}"
 					android:layout_width="match_parent"
 					android:layout_height="@dimen/value_48dp"
 					android:background="?android:attr/selectableItemBackground"
 					android:gravity="center_vertical"
-					android:onClick="@{() -> model.savedMoneyClicked()}"
+					android:onClick="@{() -> model.savingsClicked()}"
 					android:orientation="horizontal">
 
 					<ImageView

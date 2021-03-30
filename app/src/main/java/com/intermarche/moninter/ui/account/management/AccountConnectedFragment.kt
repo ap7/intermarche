@@ -26,7 +26,6 @@ import com.intermarche.moninter.databinding.AccountConnectedFragmentBinding
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -34,7 +33,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.*
-import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxAcccountActivity
+import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
@@ -42,8 +41,6 @@ import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarke
 import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.ui.widget.HighlightFeatureView
-import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import net.openid.appauth.AppAuthConfiguration
@@ -251,7 +248,7 @@ class AccountConnectedFragment : BaseFragment() {
         }
         if (FeatureFlippingConfig.isConsomieuxAccountEnabled()) {
             consoMieuxView.setOnClickListener {
-                startActivity(AccountConsoMieuxAcccountActivity.createIntent(it.context))
+                startActivity(AccountConsoMieuxActivity.createIntent(it.context))
             }
         } else {
             consoMieuxViewGroup.go()

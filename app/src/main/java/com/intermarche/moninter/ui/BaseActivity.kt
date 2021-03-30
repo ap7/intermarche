@@ -517,6 +517,10 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
+    fun redirectToDeeplink(deeplinkValue: String) {
+        redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}$deeplinkValue"))
+    }
+
     fun resetBaseUsabillaConfig() {
         Usabilla.updateFragmentManager(supportFragmentManager)
         containerUsabillaID = R.id.usabilla_frame

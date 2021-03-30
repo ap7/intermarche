@@ -2134,8 +2134,16 @@
     <string name="menu_cgv_mkp">Conditions générales de vente ITM Shopping</string>
 
 	<!--ConsoMieux Account Entries -->
-	<string name="conso_mieux_description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ut consectetur turpis. Integer qui.r</string>
+	<string name="conso_mieux_description">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
 	<string name="conso_mieux_prefs">Mes préférences alimentaires</string>
+	<string name="conso_mieux_savings_card_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité depuis le début du mois lors de vos courses en ligne et en magasin (hors régularisations).​</string>
+	<string name="conso_mieux_savings_card_no_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité depuis le début du mois lors de vos courses en ligne et en magasin.​​</string>
+	<string name="conso_mieux_savings_immediate">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits depuis le début du mois lors de vos courses en ligne et en magasin avec votre carte de fidélité. ​</string>
+	<string name="conso_mieux_savings_immediate_no_card">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits depuis le début du mois avec vos courses en ligne.</string>
+	<string name="conso_mieux_savings_cta_card">Faire le plein d’économies​</string>
+	<string name="conso_mieux_savings_cta_no_card">Créer / activer ma carte​</string>
+	<string name="conso_mieux_savings_cta_explanation">Faites le plein d’avantages avec\nla carte de fidélité Intermarché !​​</string>
+	<string name="conso_mieux_savings_cta_explanation_subtext">Cumulez des euros grâce à vos achats du quotidien et utilisez votre solde sur vos prochaines courses.​</string>
 	<string name="conso_mieux_saved">Mes € économisés</string>
 
 </resources>

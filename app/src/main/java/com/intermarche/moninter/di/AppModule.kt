@@ -58,6 +58,8 @@ import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteracto
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
+import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
+import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -123,7 +125,9 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
-import com.intermarche.moninter.ui.account.consomieux.ConsoMieuxAccountViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModel
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
@@ -992,8 +996,14 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideConsoMieuxAccountFactory(): ConsoMieuxAccountViewModelFactory {
-        return ConsoMieuxAccountViewModelFactory()
+    fun provideConsoMieuxAccountFactory(): AccountConsoMieuxViewModelFactory {
+        return AccountConsoMieuxViewModelFactory()
+    }
+
+    @Provides
+    @Singleton
+    fun provideBilanConsoSavingsFactory(savingsUseCase: SavingsUseCase): BilanConsoSavingsViewModelFactory {
+        return BilanConsoSavingsViewModelFactory(savingsUseCase)
     }
 
     @Provides

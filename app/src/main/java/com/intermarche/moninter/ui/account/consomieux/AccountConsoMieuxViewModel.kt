@@ -4,23 +4,23 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.tools.databinding.ObservableString
 
-class ConsoMieuxAccountViewModelFactory : ViewModelProvider.Factory {
+class AccountConsoMieuxViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return ConsoMieuxAccountViewModel() as T
+        return AccountConsoMieuxViewModel() as T
     }
 }
 
-class ConsoMieuxAccountViewModel() : ViewModel() {
+class AccountConsoMieuxViewModel : ViewModel() {
 
     val redirectionLiveData: MutableLiveData<ConsoMieuxRedirection> = MutableLiveData()
     val isPreferencesAllowed = FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()
-    val isSavedMoneyAllowed = FeatureFlippingConfig.isConsomieuxSavedMoneyEnabled()
+    val isSavingsAllowed = FeatureFlippingConfig.isConsomieuxSavedMoneyEnabled()
 
-    fun savedMoneyClicked() {
-        redirectionLiveData.value = ConsoMieuxRedirection.SAVED_MONEY
+    fun savingsClicked() {
+        redirectionLiveData.value = ConsoMieuxRedirection.SAVINGS
     }
+
     fun preferencesClicked() {
         redirectionLiveData.value = ConsoMieuxRedirection.PREFERENCES
     }
@@ -29,5 +29,5 @@ class ConsoMieuxAccountViewModel() : ViewModel() {
 
 enum class ConsoMieuxRedirection {
     PREFERENCES,
-    SAVED_MONEY
+    SAVINGS
 }

@@ -148,7 +148,7 @@
 				android:id="@+id/questionnaire_group"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				app:constraint_referenced_ids="account_item_score_ses, account_item_score_icon, account_item_score_title, account_item_score_subtitle, highLightInnit" />
+				app:constraint_referenced_ids="account_item_score_ses, account_item_score_icon, account_item_score_title, account_item_score_subtitle" />
 
 			<View
 				android:id="@+id/account_item_score_ses"

@@ -54,6 +54,8 @@ import com.intermarche.moninter.data.network.account.sav.NetworkSavService
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
+import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
+import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.newcart.CartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
@@ -120,6 +122,7 @@ import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
+import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -408,6 +411,12 @@ class DataModule {
     @Singleton
     fun providePagedOrderPlacedRepository(api:OrdersPlacedApi): PagedOrderPlacedRepository {
         return PagedOrderPlacedRepositoryImp(api)
+    }
+
+    @Provides
+    @Singleton
+    fun provideBilanConsoSavingsRepository(api:BilanConsoApi): BilanConsoSavingsRepository {
+        return BilanConsoSavingsRepositoryImp(api)
     }
 
     @Provides

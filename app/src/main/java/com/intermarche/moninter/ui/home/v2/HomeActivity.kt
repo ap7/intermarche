@@ -96,13 +96,14 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.home_activity.*
 import kotlinx.android.synthetic.main.home_pending_order.*
 import timber.log.Timber
-import java.util.Calendar
+import java.util.*
 import javax.inject.Inject
 
 
@@ -175,6 +176,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     val disposables = CompositeDisposable()
     private val storeDisposable = CompositeDisposable()
     private val luckyCartDisposable = CompositeDisposable()
+    private val lifeTimeDisposables = CompositeDisposable()
 
     @Inject
     lateinit var viewModel: HomeViewModel
@@ -233,7 +235,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             null
         }
 
-        storeDisposable += viewModel.observeStore()
+        lifeTimeDisposables += viewModel.observeStore()
                 .distinctUntilChanged()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -250,7 +252,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             tagContext.updatePageCategory(it)
             goTo(ProductShelvesActivity.createIntent(this@HomeActivity, it))
         })
-        
+
         btnConfigureHome.setOnClickListener {
             goTo(Intent(this, HomeCustomisationActivity::class.java))
         }
@@ -348,7 +350,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
         }
 
     }
-
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -469,6 +470,35 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
         val welcomeMsg = viewModel.getWelcomeMsg(viewModel.userFirstName, this.applicationContext, Calendar.getInstance())
         bindings.txtUserName.wording = welcomeMsg
+    }
+
+    override fun onFeatureFlippingLoaded() {
+        super.onFeatureFlippingLoaded()
+        lifeTimeDisposables += viewModel.observeRemoteActions()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    val remoteAction = it.first
+                    val storeName = it.second
+                    val isUserLogin = it.third
+                    showAlertDialog {
+                        setTitle(getString(string.title_change_pdv_force, storeName.toUpperCase(Locale.getDefault())))
+                        setMessage(getString(string.message_change_pdv_force))
+                        setCancelable(false)
+                        setPositiveButton(getString(string.cta_change_pdv_force)) { dialogInterface, _ ->
+                            if (isUserLogin) {
+                                if (remoteAction.restData && remoteAction.logout) {
+                                    logoutSessionEnded(true)
+                                    finish()
+                                } else {
+                                    logoutSessionEnded(false)
+                                }
+                            }
+                        }
+                    }
+
+                }, {
+
+                })
     }
 
     private fun loadHeaderRemoteImage() {
@@ -610,7 +640,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                                               goTo(TimeSlotsActivity.createIntent(this))
                                           })
 
-                disposables += productUniversesViewModel.setHomeUniverse(
+                lifeTimeDisposables += productUniversesViewModel.setHomeUniverse(
                     onSuccessHomeGalleries = {
                     viewModel.homeGalleries.onSuccess(it)
                     it.homeGallery?.shops?.let { homeShopsList ->
@@ -731,9 +761,9 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     }
 
     override fun onDestroy() {
+        lifeTimeDisposables.clear()
         disposables.clear()
         luckyCartDisposable.clear()
-        storeDisposable.clear()
         super.onDestroy()
     }
 

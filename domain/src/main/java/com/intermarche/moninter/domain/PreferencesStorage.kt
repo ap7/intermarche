@@ -12,5 +12,6 @@ interface PreferencesStorage {
     fun remove(key: String)
     fun getSet(key: String): Set<String>
     fun addToSet(key: String, value: String)
+    fun clear()
 }
 

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui
 
 import android.app.Activity
+import android.app.ActivityManager
 import android.app.Dialog
 import android.content.*
 import android.content.pm.ActivityInfo
@@ -36,6 +37,7 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ResetAppDataUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
@@ -59,6 +61,7 @@ import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.utils.requiredArguments
+import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.ui.widget.NetworkBaseActivity
 import com.intermarche.moninter.ui.widget.VerticalLayout
 import com.intermarche.moninter.utils.*
@@ -92,6 +95,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     @Inject lateinit var appVersionStatusManager: AppVersionStatusManager
     @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
     @Inject lateinit var highlightUtils: HighlightUtils
+    @Inject lateinit var restAppDataUseCase: ResetAppDataUseCase
+
 
     lateinit var signOutViewModel: SignOutViewModel
 
@@ -400,9 +405,14 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         if (!remoteConfigFetchEnabled) return
         remoteConfigContract.fetchRemoteConfigData(onSuccess = {
             syncWithRemoteConfig()
+            onFeatureFlippingLoaded()
         }, onFailed = {
             syncWithRemoteConfig(it)
         })
+
+    }
+
+    open fun onFeatureFlippingLoaded() {
 
     }
 
@@ -586,6 +596,22 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
+    fun resetUserData(): Disposable {
+        return restAppDataUseCase.execute(this)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    goTo(WelcomeActivity.createIntent(this).apply {
+                        this.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    })
+                    finish()
+                }, {
+                    //force clear app data and  kill it
+                    (getSystemService(ACTIVITY_SERVICE) as? ActivityManager)?.clearApplicationUserData()
+                            ?: finish()
+                })
+    }
+
     fun getScreenshotBitmapFromView(view: View?): Bitmap? {
         view?.let {
             if (view.width < 0 || view.height < 0) return null
@@ -763,8 +789,8 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
     }
 
-    fun logoutSessionEnded() {
-        goTo(Intent(this, SignOutActivity::class.java), REQUEST_SIGN_OUT)
+    fun logoutSessionEnded(isRestData: Boolean = false) {
+        goTo(SignOutActivity.createIntent(this, isRestData))
 
     }
 

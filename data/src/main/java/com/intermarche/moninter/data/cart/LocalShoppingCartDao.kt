@@ -195,7 +195,6 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
 
     }
 
-
 }
 
 

@@ -185,6 +185,10 @@ class IntermarcheOnlinePreferencesTest {
             memoryStorageMap[key] = (getSet(key) + value).joinToString(",")
         }
 
+        override fun clear() {
+            memoryStorageMap.clear()
+        }
+
     }
 
 

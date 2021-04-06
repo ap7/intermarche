@@ -7,4 +7,5 @@ interface UserLocalStoreRepository {
     fun hasLocalStore(): Boolean
     fun getLocalStore(): Store?
     fun saveLocalStore(store: Store)
+    fun clear()
 }

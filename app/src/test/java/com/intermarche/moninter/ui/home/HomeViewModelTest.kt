@@ -142,7 +142,8 @@ class HomeViewModelTest {
                                   remoteHomeRowRepo = remoteHomeRowRepo,
                                   remoteAssetsRepo = remoteAssetsRepo,
                                   onlinePreferences = mock(),
-                                  isHighlightShownUseCase = mock())
+                                  isHighlightShownUseCase = mock(),
+                                  remoteActionUseCase = mock())
     }
 
     @Test

@@ -7,10 +7,7 @@ import com.intermarche.moninter.data.network.account.activation.NetworkEmailActi
 import com.intermarche.moninter.data.network.faq.FAQRepositoryImp
 import com.intermarche.moninter.data.network.mobileLanding.MobileLandingImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
-import com.intermarche.moninter.domain.DynamicPositionsRepository
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.*
 import com.intermarche.moninter.domain.account.*
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
@@ -47,6 +44,8 @@ import com.intermarche.moninter.domain.product.details.GetProductDetailsInteract
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
+import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
+import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
@@ -349,6 +348,18 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideSavingsUseCase(repository: BilanConsoSavingsRepository, userProfile: UserProfile) = SavingsUseCase(repository, userProfile)
+
+    @Provides
+    @Singleton
+    fun provideResetAppDataUseCase(restAppDataManager: ResetAppDataManager): ResetAppDataUseCase {
+        return ResetAppDataUseCase(restAppDataManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRemoteActionUseCase(remoteActionsRepository: RemoteActionsRepository): RemoteActionUseCase {
+        return RemoteActionUseCase(remoteActionsRepository)
+    }
 
 }
 

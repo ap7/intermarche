@@ -85,6 +85,7 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.sav.SavRepository
@@ -854,7 +855,8 @@ class AppModule(private val application: Application) {
                              tagContext: TagContext,
                              remoteHomeRowRepo: RemoteHomeRowRepo,
                              remoteAssetsRepo: RemoteAssetsRepo,
-                             onlinePreferences: OnlinePreferences): HomeViewModel {
+                             onlinePreferences: OnlinePreferences,
+                             remoteActionUseCase: RemoteActionUseCase): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                 userProfile = userProfile,
                 storesManager = storesManager,
@@ -875,7 +877,8 @@ class AppModule(private val application: Application) {
                 tagContext = tagContext,
                 remoteHomeRowRepo = remoteHomeRowRepo,
                 remoteAssetsRepo = remoteAssetsRepo,
-                onlinePreferences = onlinePreferences)
+                onlinePreferences = onlinePreferences,
+                remoteActionUseCase = remoteActionUseCase)
     }
 
     @Provides
@@ -1009,8 +1012,8 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideStickersViewModelFactory(
-        isHighlightShownUseCase: IsHighlightShownUseCase,
-        stickersUseCase: StickersUseCase
+            isHighlightShownUseCase: IsHighlightShownUseCase,
+            stickersUseCase: StickersUseCase
     ) = StickersViewModelFactoryBuilder(isHighlightShownUseCase, stickersUseCase)
 
     @Provides
@@ -1021,7 +1024,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideMarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase: OrderPlacedPageUseCase):MarketPlaceOrdersListFragmentViewModelFactory{
+    fun provideMarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase: OrderPlacedPageUseCase): MarketPlaceOrdersListFragmentViewModelFactory {
         return MarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase)
     }
 }

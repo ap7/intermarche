@@ -34,6 +34,8 @@ import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
+import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
+import com.intermarche.moninter.domain.remoteActions.RemoteActions
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
@@ -43,6 +45,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
@@ -94,7 +97,8 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                     tagContext: TagContext,
                     val onlinePreferences: OnlinePreferences,
                     val remoteHomeRowRepo: RemoteHomeRowRepo,
-                    val remoteAssetsRepo: RemoteAssetsRepo) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+                    val remoteAssetsRepo: RemoteAssetsRepo,
+                    val remoteActionUseCase: RemoteActionUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -294,6 +298,26 @@ class HomeViewModel(shoppingCart: ShoppingCart,
 
     fun dismissScanHighlight(highlights: Highlights) {
         isHighlightShownUseCase.hasSeenHighlight(highlights)
+    }
+
+    fun observeRemoteActions(): Single<Triple<RemoteActions, String, Boolean>> {
+        return storesManager.getStoreOrError()
+                .flatMap {
+                    remoteActionUseCase.execute(it.id)
+                            .map { optional ->
+                                if (optional.isPresent) {
+                                    optional.value!!
+
+                                } else {
+                                    throw  NoSuchElementException()
+                                }
+                            }.map { remoteActions ->
+                                Triple(remoteActions, it.fullStoreName, userProfile.getAuthProfile()?.let { true }
+                                        ?: false)
+                            }
+                }
+
+
     }
 
 

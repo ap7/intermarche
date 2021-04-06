@@ -21,7 +21,7 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
             return currentAuthState.get() ?: readState().also { currentAuthState.set(it) }
         }
 
-    private val stateObservable = BehaviorSubject.create<AuthState>()
+    private var stateObservable = BehaviorSubject.create<AuthState>()
 
     fun saveCurrent() {
         writeState(currentState)
@@ -41,6 +41,7 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
 
     fun removeAuthState() {
         currentAuthState.set(null)
+        stateObservable = BehaviorSubject.create<AuthState>()
         removeState()
     }
 

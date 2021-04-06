@@ -34,7 +34,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
 
     }
 
-    val loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
+    private var loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
 
     override fun getAuthProfile(): AuthProfile? {
         synchronized(this) {
@@ -265,4 +265,10 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         preferencesStorage.remove(SMART_CONSO_ON_BOARDING_KEY)
         preferencesStorage.remove(SMART_CONSO_CONSET_SHOWED_KEY)
     }
+
+    override fun reset() {
+        accountObservable.onNext(empty())
+        loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
+    }
+
 }

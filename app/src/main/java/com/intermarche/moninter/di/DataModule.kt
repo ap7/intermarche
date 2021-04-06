@@ -22,6 +22,7 @@ import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.ItmUserSession
+import com.intermarche.moninter.data.ResetAppDataManagerImp
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.advertisement.LuckyCartRepositoryImpl
@@ -39,7 +40,6 @@ import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
-import com.intermarche.moninter.data.network.DynamicPositionsRepositoryImp
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
 import com.intermarche.moninter.data.network.account.activation.EmailActivationApi
@@ -112,6 +112,7 @@ import com.intermarche.moninter.data.network.versionstatus.VersionStatusRepoImpl
 import com.intermarche.moninter.data.order.PlaceOrderService
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
+import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
 import com.intermarche.moninter.data.search.LocalUserQueryRepository
 import com.intermarche.moninter.data.search.SuggestionsConfigRepositoryImpl
 import com.intermarche.moninter.data.search.UserQueryDao
@@ -150,6 +151,7 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
@@ -213,12 +215,12 @@ class DataModule {
                                  userSession: UserSession): SyncAccountService {
 
         return NetworkSyncAccountService(accountService = accountService,
-                                         onlinePreferences = onlinePreferences,
-                                         gson = gson,
-                                         authStateManager = authStateManager,
-                                         cartSyncer = cartSyncer,
-                                         userCacheService = userCacheService,
-                                         userSession = userSession)
+                onlinePreferences = onlinePreferences,
+                gson = gson,
+                authStateManager = authStateManager,
+                cartSyncer = cartSyncer,
+                userCacheService = userCacheService,
+                userSession = userSession)
     }
 
     @Provides
@@ -407,9 +409,10 @@ class DataModule {
     fun provideOrdersPlacedRepository(api: OrdersPlacedApi): OrdersPlacedRepository {
         return NetworkOrdersPlacedRepository(api)
     }
+
     @Provides
     @Singleton
-    fun providePagedOrderPlacedRepository(api:OrdersPlacedApi): PagedOrderPlacedRepository {
+    fun providePagedOrderPlacedRepository(api: OrdersPlacedApi): PagedOrderPlacedRepository {
         return PagedOrderPlacedRepositoryImp(api)
     }
 
@@ -527,10 +530,10 @@ class DataModule {
     @Singleton
     fun provideLoyaltyCache(gson: Gson, diskLruCache: DiskLruCache): Cache<LoyaltyState> {
         return LRUPersistentCache(gson = gson,
-                                  type = LoyaltyState::class.java,
-                                  diskLruCache = diskLruCache,
-                                  defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
-                                  shouldExpire = false)
+                type = LoyaltyState::class.java,
+                diskLruCache = diskLruCache,
+                defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
+                shouldExpire = false)
     }
 
     @Provides
@@ -581,10 +584,10 @@ class DataModule {
                                  voucherBrandsCache: Cache<Array<VoucherFilter>>,
                                  catalinaEncrypter: CatalinaEncrypter): VoucherRepository {
         return NetworkVoucherRepository(voucherApi = voucherApi,
-                                        voucherCache = voucherCache,
-                                        voucherStatusCache = voucherStatusCache,
-                                        voucherFiltersCache = voucherBrandsCache,
-                                        catalinaEncrypter = catalinaEncrypter)
+                voucherCache = voucherCache,
+                voucherStatusCache = voucherStatusCache,
+                voucherFiltersCache = voucherBrandsCache,
+                catalinaEncrypter = catalinaEncrypter)
     }
 
     @Provides
@@ -829,4 +832,16 @@ class DataModule {
         return RemoteBannersRepositoryImpl(remoteConfigContract)
     }
 
+
+    @Provides
+    @Singleton
+    fun provideResetAppDataManager(onlinePreferences: OnlinePreferences, preferencesStorage: PreferencesStorage, monInterDatabase: MonInterDatabase, smartConsoPreferencesQuestionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase, newsletterOptionsStorage: LocalNewsletterOptionsStorage, userLocalStoreRepository: UserLocalStoreRepository): ResetAppDataManager {
+        return ResetAppDataManagerImp(onlinePreferences, preferencesStorage, monInterDatabase, smartConsoPreferencesQuestionnaireDataBase, userLocalStoreRepository, newsletterOptionsStorage)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRemoteActionsRepository(remoteConfigContract: RemoteConfigContract): RemoteActionsRepository {
+        return RemoteActionsRepositoryImp(remoteConfigContract)
+    }
 }

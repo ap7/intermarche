@@ -52,4 +52,8 @@ class LocalNewsletterOptionsStorage(context: Context) {
         null
     }
 
+    fun clear() {
+        prefs.edit().clear().apply()
+    }
+
 }

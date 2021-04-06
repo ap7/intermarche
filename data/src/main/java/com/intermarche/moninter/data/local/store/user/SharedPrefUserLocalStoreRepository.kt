@@ -40,4 +40,9 @@ class SharedPrefUserLocalStoreRepository(application: Application, private val g
             .apply()
             .also { storeRef.set(store) }
 
+    override fun clear() {
+        storeRef.set(null)
+        prefs.edit().clear().apply()
+    }
+
 }

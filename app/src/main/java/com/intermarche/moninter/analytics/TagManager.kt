@@ -1080,6 +1080,10 @@ class TagManager(private val tagLooper: TagLooper,
         tagEComEvent(context, appellant = "ecom_product_detail", extraBundle = arrayListOf(product.toBundle(quantity, context = context, isInDetails = true, productNutrition = productNutrition)), singleElement = true)
     }
 
+    fun sendProductScanECom(context: Context, product: Product, productNutrition: ProductNutrition?) {
+        tagEComEvent(context, appellant = "ecom_scan_product", extraBundle = arrayListOf(product.toBundle(0, context = context, isInDetails = true, productNutrition = productNutrition)), singleElement = true)
+    }
+
     fun sendAddToSHoppingListInteractionEvent(context: Context, productId: String) {
         tagEvent(context, eventLabel = productId, appellant = context.getString(R.string.produt_add_to_list))
     }

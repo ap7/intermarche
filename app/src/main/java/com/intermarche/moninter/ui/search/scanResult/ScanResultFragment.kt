@@ -71,9 +71,9 @@ class ScanResultFragment : BottomSheetDialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
-        arguments?.getParcelable<ProductDetails>(PRODUCT_DETAILS_KEY)?.let {
+        arguments?.getParcelable<ProductDetails>(PRODUCT_DETAILS_KEY)?.let { productDetails ->
             viewModel = getViewModel {
-                scanResultViewModelFactory.supply(it)
+                scanResultViewModelFactory.supply(productDetails)
             }
             shoppingCartToolbarViewModel = shoppingCartToolbarViewModelFactory.create(ShoppingCartToolbarViewModel::class.java)
             shoppingCartToolbarViewModel.searchClicked.observe(this, Observer { searchType ->
@@ -81,14 +81,15 @@ class ScanResultFragment : BottomSheetDialogFragment() {
                 dismiss()
             })
             this.lifecycle.addObserver(shoppingCartToolbarViewModel)
-
+            context?.let {
+                tagManager.tagScreenView(it, this.javaClass.simpleName)
+                tagManager.sendProductScanECom(it, productDetails.product, productNutrition = productDetails.nutrition)
+            }
         } ?: kotlin.run {
             dismiss()
         }
         setHasOptionsMenu(true)
-        context?.let {
-            tagManager.tagScreenView(it, this.javaClass.simpleName)
-        }
+
     }
 
     var initialProductCellHeight: Int? = null

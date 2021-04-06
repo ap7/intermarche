@@ -13215,6 +13215,112 @@
           }
         ]
       }
+    },
+    {
+      "technicalName": "ecom_scan_product",
+      "value": {
+        "type": "view_item",
+        "params": [
+          {
+            "key": "items",
+            "values": [
+              {
+                "key": "ITEM_BRAND",
+                "value": "%product_brand%"
+              },
+              {
+                "key": "ITEM_ID",
+                "value": "%product_id%"
+              },
+              {
+                "key": "ITEM_NAME",
+                "value": "%product_name%"
+              },
+              {
+                "key": "ITEM_VARIANT",
+                "value": "%product_type%"
+              },
+              {
+                "key": "PRICE",
+                "value": "%product_price%"
+              },
+              {
+                "key": "dimension104",
+                "value": "%product_availability%"
+              },
+              {
+                "key": "dimension108",
+                "value": "%product_score_innit_type%"
+              },
+              {
+                "key": "dimension109",
+                "value": "%product_score_innit%"
+              },
+              {
+                "key": "dimension118",
+                "value": "%product_statut%"
+              },
+              {
+                "key": "dimension119",
+                "value": "product_reco_type"
+              },
+              {
+                "key": "dimension120",
+                "value": "%product_additives_to_avoid%"
+              },
+              {
+                "key": "dimension121",
+                "value": "%product_poor_nutritional_value%"
+              },
+              {
+                "key": "dimension57",
+                "value": "%product_promo_type%"
+              },
+              {
+                "key": "dimension58",
+                "value": "%product_promo_mechanics%"
+              },
+              {
+                "key": "dimension62",
+                "value": "%product_seller_name%"
+              },
+              {
+                "key": "dimension63",
+                "value": "%product_seller_ranking%"
+              },
+              {
+                "key": "dimension64",
+                "value": "%product_seller_rating_number%"
+              },
+              {
+                "key": "dimension65",
+                "value": "%product_offer_number%"
+              }
+            ]
+          },
+          {
+            "key": "ecommerceBundle",
+            "values": [
+              {
+                "key": "EVENT_ACTION",
+                "value": "product scan"
+              },
+              {
+                "key": "EVENT_CATEGORY",
+                "value": "ecommerce"
+              },
+              {
+                "key": "EVENT_LABEL",
+                "value": "%page_type%"
+              },
+              {
+                "key": "PAGE_NAME",
+                "value": "%page_name%"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

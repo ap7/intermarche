@@ -30,6 +30,9 @@ interface SmartConsoPreferencesQuestionnaireDao {
     @Query("delete from QUESTION_ANSWERS_EVENT where accountId=:accountId")
     fun deleteAllAnswers(accountId: String): Int
 
+    @Query("delete from QUESTION_ANSWERS_EVENT where accountId=:accountId AND synced=:synced")
+    fun deleteAllSyncedAnswers(accountId: String, synced: Boolean): Int
+
     @Delete
     fun deleteAnswers (vararg smartConsoPreferencesQuestionnaireAnsweredEvents: SmartConsoPreferencesQuestionnaireAnsweredEvent?):Single<Int>
 

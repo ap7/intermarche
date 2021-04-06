@@ -9,4 +9,5 @@ interface SmartConsoPreferencesRepository {
     fun getSmartConsoPreferencesResponse(accountId: String, questionnaireId: Int): Single<SmartConsoPreferences>
     fun sendSmartConsoPreferencesResponse(accountId: String, questionnaireId: Int, questionnaireAnsweredValue: List<SmartConsoPreferencesAnsweredValue>):Single<SmartConsoPreferences>
     fun deletePreferences(accountId: String, questionnaireId: Int): Completable
+    fun deleteSyncedPreferences(accountId: String)
 }

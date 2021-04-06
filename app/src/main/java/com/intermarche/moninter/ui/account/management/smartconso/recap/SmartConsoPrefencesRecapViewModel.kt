@@ -36,6 +36,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartCons
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.android.schedulers.AndroidSchedulers
+import retrofit2.HttpException
 import timber.log.Timber
 import kotlin.math.roundToInt
 import kotlin.properties.Delegates
@@ -210,21 +211,34 @@ class SmartConsoRecapViewModel(accountService: AccountService,
             }.subscribeOn(ItmSchedulers.io())
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe({
-                        loading.set(false)
-                        smartConsoPreferences = null
-                        answeredQuestion = 0
-                        visibilityProgressBar.set(false)
-                        questionnaireState.set(QUESTIONNAIRE_STATE.START_QUESTIONNAIRE)
-                        screenNameObservable.value = QUESTIONNAIRE_STATE.START_QUESTIONNAIRE.screenName
-                        if (updateOptin) updateOptinSmartConso(false)
-                        preferencesDeletedComplete.postValue(true)
+                       removeOptin(updateOptin)
                     }, {
+                        (it.cause as? HttpException)?.apply {
+                            if (code() == 404) {
+                                // For this very specific case, a 404 returned by the endpoint is not a technical error
+                                // but a specific case where the HTTP DELETE encounters 0 data matching
+                                // In this case we have to delete all the local synced answers (server data is fresher than our data) and remove the optin
+                                smartConsoPreferencesRepository.deleteSyncedPreferences(accountId ?: "")
+                                removeOptin(updateOptin)
+                            }
+                        }
                         loading.set(false)
                         if (it !is ServiceNotFoundException) {
                             preferencesDeletedFailed.postValue(Pair(it, updateOptin))
                         }
                     }))
         }
+    }
+
+    private fun removeOptin(updateOptin: Boolean) {
+        loading.set(false)
+        smartConsoPreferences = null
+        answeredQuestion = 0
+        visibilityProgressBar.set(false)
+        questionnaireState.set(QUESTIONNAIRE_STATE.START_QUESTIONNAIRE)
+        screenNameObservable.value = QUESTIONNAIRE_STATE.START_QUESTIONNAIRE.screenName
+        if (updateOptin) updateOptinSmartConso(false)
+        preferencesDeletedComplete.postValue(true)
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)

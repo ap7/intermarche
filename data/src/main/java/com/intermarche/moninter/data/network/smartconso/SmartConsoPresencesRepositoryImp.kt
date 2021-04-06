@@ -162,6 +162,19 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
                                                                      })
     }
 
+    @SuppressLint("CheckResult")
+    override fun deleteSyncedPreferences(accountId: String) {
+        Single.fromCallable {
+            questionnaireDao.deleteAllSyncedAnswers(accountId, true)
+        }.subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread()).subscribe({
+                    Timber.d("deleted row $it")
+                    dropUserCache()
+                }, {
+                    Timber.e(it.toString())
+                })
+    }
+
     private fun dropUserCache (){
         userCacheService.dropUserCache()
     }

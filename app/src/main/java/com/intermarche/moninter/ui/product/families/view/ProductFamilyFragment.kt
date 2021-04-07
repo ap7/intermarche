@@ -5,7 +5,7 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.criteo.ButterflyViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
@@ -23,20 +23,20 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         private const val ARG_UNIVERSE_CATEGORY = "x-universe-category"
         private const val ARG_SHELF_CATEGORY = "x-shelf-category"
 
-        fun newInstance(category: ProductCategory, shelf: ProductCategory, universe: ProductCategory) = ProductFamilyFragment().apply {
+        fun newInstance(category: SimplifiedProductCategory, shelf: SimplifiedProductCategory, universe: String) = ProductFamilyFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(ARG_FAMILY_CATEGORY, category)
                 putParcelable(ARG_SHELF_CATEGORY, shelf)
-                putParcelable(ARG_UNIVERSE_CATEGORY, universe)
+                putString(ARG_UNIVERSE_CATEGORY, universe)
             }
         }
 
     }
 
 
-    private lateinit var family: ProductCategory
-    private lateinit var shelf: ProductCategory
-    private lateinit var universe: ProductCategory
+    private lateinit var family: SimplifiedProductCategory
+    private lateinit var shelf: SimplifiedProductCategory
+    private lateinit var universeName: String
 
     override val luckyCartPosition: Int = 5
     override val luckyCartRepeatAfter: Int = 30
@@ -51,7 +51,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         requiredArguments {
             family = getParcelable(ARG_FAMILY_CATEGORY)!!
             shelf = getParcelable(ARG_SHELF_CATEGORY)!!
-            universe = getParcelable(ARG_UNIVERSE_CATEGORY)!!
+            universeName = getString(ARG_UNIVERSE_CATEGORY)!!
         }
 
     }
@@ -97,7 +97,7 @@ class ProductFamilyFragment : BaseListProductFragment<ProductListViewModelFamily
         tagManager.sendAddToCartFromUniverses(product = product,
                                               familyName = family.name,
                                               shelfName = shelf.name,
-                                              universeName = universe.name
+                                              universeName = universeName
         )
     }
 

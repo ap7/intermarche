@@ -74,7 +74,7 @@ class ShopProductListViewModelTest {
         val observer = viewModel.productList.test()
 
         // When
-        viewModel.setCategory(shop, "12")
+        viewModel.setCategory(shop.shopId, "12")
 
         // Then
         observer.assertNotComplete()
@@ -90,7 +90,7 @@ class ShopProductListViewModelTest {
         given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(Single.error(Exception()))
         val observer = viewModel.productList.test()
         // When
-        viewModel.setCategory(shop, "12")
+        viewModel.setCategory(shop.shopId, "12")
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -116,7 +116,7 @@ class ShopProductListViewModelTest {
                     }
                 }))
         val observer = viewModel.productList.test()
-        viewModel.setCategory(shop, "12")
+        viewModel.setCategory(shop.shopId, "12")
         // When
         viewModel.retry()
         // Then
@@ -134,7 +134,7 @@ class ShopProductListViewModelTest {
         // Given
         given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
-        viewModel.setCategory(shop, "12")
+        viewModel.setCategory(shop.shopId, "12")
         // When
         viewModel.setSort(Sort.PRICE_ASCENDING)
         // Then
@@ -152,7 +152,7 @@ class ShopProductListViewModelTest {
         // Given
         given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
-        viewModel.setCategory(shop, "12")
+        viewModel.setCategory(shop.shopId, "12")
 
         // When
         viewModel.setFilters(listOf(mock()))
@@ -172,7 +172,7 @@ class ShopProductListViewModelTest {
         // Given
         given(shopRepository.getProductByQuery(any(), any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val observer = viewModel.productList.test()
-        viewModel.setCategory(shop, "12")
+        viewModel.setCategory(shop.shopId, "12")
 
         // When
         viewModel.updateItemQuantity(product, 2)
@@ -192,7 +192,7 @@ class ShopProductListViewModelTest {
         given(shopRepository.getProductByQuery(any(), argThat { it.pageIndex == 2 }, any())).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList(), containsAlcohol = false)))
         given(shopRepository.getProductByQuery(any(),argThat { it.pageIndex == 3 }, any())).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList(), containsAlcohol = false)))
         val observer = viewModel.productList.test()
-        viewModel.setCategory(shop, "12")
+        viewModel.setCategory(shop.shopId, "12")
         // When
         viewModel.nextPage() // Will load page 2
         viewModel.nextPage() // Will load page 3
@@ -230,7 +230,7 @@ class ShopProductListViewModelTest {
             }
         }
         val observer = viewModel.productList.test()
-        viewModel.setCategory(shop, "12")
+        viewModel.setCategory(shop.shopId, "12")
         viewModel.setFilters(uiFiltersWithTwoFiltersSelected)
         // When
         viewModel.removeFilter(filterData.ui.filter41.filter)

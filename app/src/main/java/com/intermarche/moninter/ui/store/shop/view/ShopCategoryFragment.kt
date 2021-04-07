@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.store.shop.view
 import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
@@ -20,15 +19,16 @@ class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFac
         private const val ARG_CATEGORY = "x-category"
         private const val PROMOTIONS_ID = "1332"
 
-        fun newInstance(shop: Shop, category: Shop.Category) = ShopCategoryFragment().apply {
+        fun newInstance(shopId: String, categoryId: String) = ShopCategoryFragment().apply {
             arguments = Bundle().apply {
-                putParcelable(ARG_SHOP, shop)
-                putParcelable(ARG_CATEGORY, category)
+                putString(ARG_SHOP, shopId)
+                putString(ARG_CATEGORY, categoryId)
             }
         }
     }
-    private lateinit var parentShop: Shop
-    private lateinit var parentCategory: Shop.Category
+
+    private lateinit var parentShopId: String
+    private lateinit var parentCategoryId: String
     override val luckyCartPosition: Int = 2
     override val luckyCartRepeatAfter: Int = 30
     override fun injectViewModel() {
@@ -36,16 +36,16 @@ class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFac
     }
 
     override fun getIdLuckyCart(): String {
-        return parentShop.shopId
+        return parentShopId
     }
 
 
     override fun shouldAddLuckyCart(): Boolean {
-        return parentShop.shopId == PROMOTIONS_ID
+        return parentShopId == PROMOTIONS_ID
     }
 
     override fun setCategory() {
-        viewModel.setCategory(parentShop, parentCategory.id)
+        viewModel.setCategory(parentShopId, parentCategoryId)
     }
 
     override fun sendAddToCart(product: Product) {
@@ -60,8 +60,8 @@ class ShopCategoryFragment : BaseListProductFragment<ProductListViewModelShopFac
         super.onCreate(savedInstanceState)
 
         requiredArguments {
-            parentShop = getParcelable(ARG_SHOP)!!
-            parentCategory = getParcelable(ARG_CATEGORY)!!
+            parentShopId = getString(ARG_SHOP)!!
+            parentCategoryId = getString(ARG_CATEGORY)!!
         }
     }
 }

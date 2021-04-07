@@ -11,3 +11,7 @@ data class ProductCategory(val id: Int,
                            val hasSubCategories: Boolean,
                            val imageHome: String? = null,
                            val isPresentAlcoholProduct: Boolean? = null) : Parcelable
+
+@Parcelize
+data class SimplifiedProductCategory(val id: Int,
+                                     val name: String) : Parcelable

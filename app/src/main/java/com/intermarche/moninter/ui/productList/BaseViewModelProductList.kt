@@ -21,7 +21,6 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.removeFilter
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
-import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
@@ -31,7 +30,6 @@ import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode.CATEGORY
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.jakewharton.rxrelay2.BehaviorRelay
@@ -102,17 +100,17 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
     }
 
 
-    fun setCategory(shop: Shop,
+    fun setCategory(shopId: String,
                     categoryId: String) {
         isShop = true
         var currentQueryParams = queryParams.value
-        if (currentQueryParams is InValidQueryParams){
-            currentQueryParams= QueryParamsShop(shop=shop,categoryId = categoryId)
-        }else {
+        if (currentQueryParams is InValidQueryParams) {
+            currentQueryParams = QueryParamsShop(shopId = shopId, categoryId = categoryId)
+        } else {
             if (currentQueryParams is QueryParamsShop) {
-                if (shop == currentQueryParams.shop && categoryId == currentQueryParams.categoryId) return
-                currentQueryParams.shop=shop
-                currentQueryParams.categoryId=categoryId
+                if (shopId == currentQueryParams.shopId && categoryId == currentQueryParams.categoryId) return
+                currentQueryParams.shopId = shopId
+                currentQueryParams.categoryId = categoryId
             }
         }
         queryParams.accept(currentQueryParams)

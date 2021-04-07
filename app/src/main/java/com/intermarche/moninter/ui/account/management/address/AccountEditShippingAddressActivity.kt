@@ -80,7 +80,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
                         .commit()
             } else {
                 supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragment_placeholder, AccountEditShippingAddressMainFragment.newInstance(initialAddress, forceFavorite))
+                        .replace(R.id.fragment_placeholder, AccountEditShippingAddressMainFragment.newInstance(forceFavorite))
                         .commit()
             }
         }
@@ -115,8 +115,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
     override fun onZipcodeValidated(zipcodeView: View, cityView: View) {
         supportFragmentManager.beginTransaction()
                 .replace(R.id.fragment_placeholder,
-                         AccountEditShippingAddressMainFragment
-                                 .newInstance(initialAddress, forceFavorite, true))
+                         AccountEditShippingAddressMainFragment.newInstance(forceFavorite, true))
                 .addToBackStack(null)
                 .commit()
     }

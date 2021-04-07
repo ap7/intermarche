@@ -81,6 +81,7 @@ class ProductDetailsActivity : BaseShoppingCartToolbarActivity(layoutId = R.layo
                         .putExtra(OPENED_FROM, FROM_SCAN_DEEPLINK)
 
 
+        //TODO: investigate passing image in the bundle may cause the TransactionTooLargeException
         fun makeTransitionAnimations(activity: Activity, view: ProductCellLayout, toolbar: Toolbar?): ActivityOptions {
             return activity.run {
 

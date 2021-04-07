@@ -73,7 +73,7 @@ class ShopViewManager(private val view: View,
         var currentFragment: ShopCategoryFragment? = null
             private set
 
-        override fun getItem(position: Int): Fragment = ShopCategoryFragment.newInstance(shop, shop.categories[position])
+        override fun getItem(position: Int): Fragment = ShopCategoryFragment.newInstance(shop.shopId, shop.categories[position].id)
 
         override fun getCount() = shop.categories.size
 

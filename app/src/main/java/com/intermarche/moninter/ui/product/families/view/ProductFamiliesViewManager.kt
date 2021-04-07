@@ -13,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
 import com.intermarche.moninter.ui.BaseFragmentPagerAdapter
 import com.intermarche.moninter.ui.product.UiCategory
 import com.intermarche.moninter.utils.bindView
@@ -76,7 +77,7 @@ class ProductFamiliesViewManager(private val view: View,
     }
 
     fun getCurrentFamilyName(): String = familiesAdapter.families[viewPager.currentItem].name
-    fun getCurrentFamily() =if(familiesAdapter.families.isNotEmpty()) familiesAdapter.families[viewPager.currentItem] else null
+    fun getCurrentFamily() = if (familiesAdapter.families.isNotEmpty()) familiesAdapter.families[viewPager.currentItem] else null
 
 
     /* ***************** */
@@ -93,7 +94,7 @@ class ProductFamiliesViewManager(private val view: View,
         var currentFragment: ProductFamilyFragment? = null
             private set
 
-        override fun getItem(position: Int): Fragment = ProductFamilyFragment.newInstance(families[position].category, shelf, universe)
+        override fun getItem(position: Int): Fragment = ProductFamilyFragment.newInstance(SimplifiedProductCategory(families[position].category.id, families[position].category.name), SimplifiedProductCategory(shelf.id, shelf.name), universe.name)
 
         override fun getCount() = families.size
 

@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.productList
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.ShopCategory
-import com.intermarche.moninter.domain.store.shop.Shop
 
 abstract  class QueryParams(open var page: Int = 1,
                             open  var filters: List<Query.Filter> = emptyList(),
@@ -36,12 +35,12 @@ data class QueryParamsProducts(override var page: Int=1,
 data class QueryParamsShop(override var page: Int = 1,
                            override var filters: List<Query.Filter> = emptyList(),
                            override var sort: Sort = Sort.DEFAULT,
-                           var shop: Shop? = null,
-                           var categoryId: String? = null) :QueryParams(page,filters,sort){
+                           var shopId: String? = null,
+                           var categoryId: String? = null) : QueryParams(page, filters, sort) {
 
-    override val isValid: Boolean = shop != null && categoryId != null
-    override fun toQuery() : Query {
-        return Query(shopCategory = ShopCategory(shop!!.shopId, categoryId!!),
+    override val isValid: Boolean = shopId != null && categoryId != null
+    override fun toQuery(): Query {
+        return Query(shopCategory = ShopCategory(shopId!!, categoryId!!),
                      pageIndex = page,
                      filters = filters,
                      sortCriteria = sort.criteria,

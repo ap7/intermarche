@@ -29,14 +29,12 @@ import timber.log.Timber
 class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
 
     companion object {
-        private const val ARG_INITIAL_ADDRESS = "INITIAL_ADDRESS"
         private const val ARG_FORCE_FAVORITE = "FORCE_FAVORITE"
         private const val ARG_RESTRICT_TO_STORE = "RESTRICT_TO_STORE"
 
-        fun newInstance(initialAddress: UserAddress?, forceFavorite: Boolean, restrictToStore: Boolean = false): AccountEditShippingAddressMainFragment =
+        fun newInstance(forceFavorite: Boolean, restrictToStore: Boolean = false): AccountEditShippingAddressMainFragment =
                 AccountEditShippingAddressMainFragment().apply {
                     arguments = Bundle().apply {
-                        putParcelable(ARG_INITIAL_ADDRESS, initialAddress)
                         putBoolean(ARG_FORCE_FAVORITE, forceFavorite)
                         putBoolean(ARG_RESTRICT_TO_STORE, restrictToStore)
                     }

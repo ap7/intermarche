@@ -20,7 +20,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.StickersActivity
-import com.intermarche.moninter.ui.store.StoreDetailActivity
+import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo

@@ -15,6 +15,10 @@ import com.intermarche.moninter.utils.drawableLeft
 import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.setDrawableRight
 
+interface OnToggleChangeListener {
+    fun onToggleChange(view: View?, isOpen: Boolean)
+}
+
 /**
  * Expand or collapse target view on button click.
  * Use it inside XML by simply adding :
@@ -24,8 +28,8 @@ import com.intermarche.moninter.utils.setDrawableRight
  * ...where `refOfMyView` is the R.id name of the referenced view in camelCase. In case of doubt, use AndroidStudio
  * completion.
  */
-@BindingAdapter("toggleView", "buttonToggleDrawableLeftUrl", requireAll = false)
-fun addToggleFeature(button: Button, targetView: View, leftDrawableUrl: String?) {
+@BindingAdapter("toggleView", "buttonToggleDrawableLeftUrl", "onToggle", requireAll = false)
+fun addToggleFeature(button: Button, targetView: View, leftDrawableUrl: String?, toggleListener: OnToggleChangeListener?) {
     button.apply {
         setDrawableRight(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)
 
@@ -36,7 +40,10 @@ fun addToggleFeature(button: Button, targetView: View, leftDrawableUrl: String?)
         setOnClickListener {
             when (targetView.visibility) {
                 View.VISIBLE -> {
-                    targetView.collapse { setDrawableRight(R.drawable.ic_keyboard_arrow_down) }
+                    targetView.collapse {
+                        setDrawableRight(R.drawable.ic_keyboard_arrow_down)
+                        toggleListener?.onToggleChange(this, false)
+                    }
                 }
                 View.GONE -> {
                     targetView.expand {
@@ -47,12 +54,12 @@ fun addToggleFeature(button: Button, targetView: View, leftDrawableUrl: String?)
                         targetView.getDrawingRect(targetRect)
                         targetRect.union(buttonRect)
                         button.requestRectangleOnScreen(targetRect)
+                        toggleListener?.onToggleChange(this, true)
                     }
                 }
             }
         }
     }
-
 }
 
 @BindingAdapter("toggleView")

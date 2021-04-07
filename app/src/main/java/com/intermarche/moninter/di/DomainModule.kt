@@ -26,6 +26,8 @@ import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
+import com.intermarche.moninter.domain.gasstation.GasStationRepository
+import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
@@ -362,5 +364,9 @@ class DomainModule {
         return RemoteActionUseCase(remoteActionsRepository)
     }
 
+    @Provides
+    @Singleton
+    fun provideGasStationUseCase(gasStationRepository: GasStationRepository)
+        = GasStationUseCase(gasStationRepository)
 }
 

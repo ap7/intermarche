@@ -33,6 +33,7 @@ import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnel
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
+import com.intermarche.moninter.data.network.gasstation.GasStationApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
@@ -447,5 +448,12 @@ class NetworkModule {
     fun provideAppVersionStatusApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): VersionStatusApi {
         return buildRetrofit(okHttpClient, urlEnvConfig.appVersionBaseUrl, gsonConverterFactory)
                 .create(VersionStatusApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideGasStationApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): GasStationApi {
+        return buildRetrofit(okHttpClient, urlEnvConfig.gasStationBaseUrl, gsonConverterFactory)
+                .create(GasStationApi::class.java)
     }
 }

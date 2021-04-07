@@ -5,7 +5,7 @@
 	<data>
 		<variable
 			name="model"
-			type="com.intermarche.moninter.ui.store.StoreExceptionalDateViewModel"/>
+			type="com.intermarche.moninter.ui.store.details.StoreExceptionalDateViewModel"/>
 	</data>
 
 	<LinearLayout

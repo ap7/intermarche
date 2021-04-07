@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.store.details.GasPriceViewModel"/>
+    </data>
+<LinearLayout
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/value_32dp"
+    android:background="@drawable/bg_gas_price"
+    android:layout_marginBottom="@dimen/value_4dp"
+    clipToOutline="@{true}">
+    <View android:layout_width="@dimen/value_8dp" android:layout_height="match_parent"
+        backgroundColorRes="@{model.colorRes}"
+        />
+    <TextView android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/black"
+        android:textSize="13sp"
+        android:fontFamily="@font/opensans_semibold"
+        android:text="@{model.name}"
+        android:layout_marginTop="@dimen/value_1dp"
+        android:layout_marginBottom="@dimen/value_1dp"
+        android:background="@color/white"
+        tools:text="SP95"
+        />
+    <View android:layout_width="@dimen/value_1dp"
+        android:layout_height="match_parent"
+        android:background="@color/grey_border"
+        />
+    <TextView android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/black"
+        android:textSize="13sp"
+        android:fontFamily="@font/opensans_semibold"
+        android:text="@{@string/store_detail_gas_price_label(model.price)}"
+        tools:text="1,535 €/L"
+        />
+</LinearLayout>
+</layout>

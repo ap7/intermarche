@@ -14,7 +14,7 @@ import androidx.test.uiautomator.UiSelector
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
-import com.intermarche.moninter.ui.store.StoreDetailActivity
+import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickBack
 import com.schibsted.spain.barista.interaction.BaristaClickInteractions.clickOn

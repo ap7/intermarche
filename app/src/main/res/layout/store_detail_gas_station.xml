@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<data>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.store.details.GasStationViewModel"/>
+	</data>
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+        android:divider="@drawable/divider_grey"
+		visible="@{model.isShown}">
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.Divider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/off_white"
+            android:padding="@dimen/value_12dp"
+            android:text="@string/store_detail_gas_station"/>
+
+        <TextView android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            textHtml="@{@string/store_detail_gas_open_24_7}"
+            style="@style/AppTheme.Button.Borderless.Toggler.bold"
+            totalPaddingStart="@{@dimen/value_56dp}"
+            drawableStartWidthDp="@{18}"
+            drawableStart="@{@drawable/ic_access_time}"
+            visible="@{model.isOpen247()}"
+            />
+		<Button
+			style="@style/AppTheme.Button.Borderless.Toggler.bold"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+            totalPaddingStart="@{@dimen/value_56dp}"
+            drawableStartWidthDp="@{19}"
+            drawableStart="@{@drawable/ic_service_station}"
+			android:text="@string/store_detail_gas_title"
+            toggleView="@{gasPricesList}"
+            onToggle="@{model::onTogglePrices}"
+            />
+		<LinearLayout
+			android:id="@+id/gas_prices_list"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+            android:padding="@dimen/value_16dp"
+            android:orientation="vertical"
+            >
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:background="@color/white"
+				android:orientation="vertical"
+                autobind="@{model.gasPrices}"
+				/>
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+                android:gravity="end"
+				android:text="@{@string/store_detail_gas_update_date(model.updateDate)}"
+                android:layout_marginTop="@dimen/value_8dp"
+				android:paddingBottom="@dimen/value_4dp"
+                android:textColor="@color/text_light_shade"
+                android:textSize="13sp"
+                android:fontFamily="@font/opensans_regular"
+                visible="@{model.hasGasPrices}"
+				/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:text="@string/store_detail_gas_source"
+                android:paddingBottom="@dimen/value_4dp"
+                android:textColor="@color/text_light_shade"
+                android:textSize="13sp"
+                android:fontFamily="@font/opensans_regular"
+                visible="@{model.hasGasPrices}"
+                />
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+</layout>

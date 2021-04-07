@@ -5,7 +5,7 @@
 
         <variable
             name="feedback"
-            type="com.intermarche.moninter.ui.store.StoreFeedbackViewModel"/>
+            type="com.intermarche.moninter.ui.store.details.StoreFeedbackViewModel"/>
     </data>
 
     <LinearLayout

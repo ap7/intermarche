@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.ui.store.details.StoreOpeningViewModel
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq

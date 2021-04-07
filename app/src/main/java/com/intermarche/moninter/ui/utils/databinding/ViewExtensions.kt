@@ -298,3 +298,9 @@ fun setConstraintVerticalBias(view: View, bias: Float?) {
         params.verticalBias = bias
     }
 }
+
+@BindingAdapter("clipToOutline")
+fun setClipToOutline(view: View, clipToOutLine: Boolean?) {
+    clipToOutLine?.let { view.clipToOutline = it }
+}
+

@@ -299,7 +299,7 @@
             android:label=""
             android:parentActivityName=".ui.home.v2.HomeActivity"
             android:theme="@style/AppTheme.NavigableActivity"/>
-        <activity android:name=".ui.store.StoreDetailActivity"/>
+        <activity android:name=".ui.store.details.StoreDetailActivity"/>
         <activity android:name=".ui.store.StoreLocatorActivity"/>
         <activity
             android:name=".ui.substitution.SubstitutionActivity"

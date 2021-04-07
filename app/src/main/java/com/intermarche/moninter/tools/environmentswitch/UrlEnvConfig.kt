@@ -37,7 +37,8 @@ class UrlEnvConfig private constructor(
         val luckyCartGameUrl: String,
         val paymentBaseUrl: String,
         val smartConsoPrefrencesUrl: String,
-        val appVersionBaseUrl: String
+        val appVersionBaseUrl: String,
+        val gasStationBaseUrl: String
 ) {
 
 
@@ -186,7 +187,8 @@ class UrlEnvConfig private constructor(
                              favouriteListsUrl: String,
                              luckyCartUrl: String,
                              luckyCartGameUrl: String,
-                             paymentEnv: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
+                             paymentEnv: String,
+                             gasStationPath: String = "/gasstation/") = UrlEnvConfig(signInApiBaseUrl = baseUrl,
                                                                 accountApiBaseUrl = baseUrl,
                                                                 newsletterApiBaseUrl = baseUrl + newsletterEnv,
                                                                 activationApiBaseUrl = baseUrl + activationEnv,
@@ -220,7 +222,8 @@ class UrlEnvConfig private constructor(
                                                                 luckyCartGameUrl = luckyCartGameUrl,
                                                                 paymentBaseUrl = baseUrl + paymentEnv,
                                                                 smartConsoPrefrencesUrl = "$baseUrl/consommateur/v1/customers/",
-                                                                appVersionBaseUrl = baseUrl)
+                                                                appVersionBaseUrl = baseUrl,
+        gasStationBaseUrl = baseUrl + gasStationPath)
     }
 }
 

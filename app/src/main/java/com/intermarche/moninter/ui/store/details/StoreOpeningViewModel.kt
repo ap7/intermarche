@@ -1,6 +1,7 @@
-package com.intermarche.moninter.ui.store
+package com.intermarche.moninter.ui.store.details
 
 import android.content.Context
+import android.text.Spanned
 import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.core.currentWeekDaysList
 import com.intermarche.moninter.core.getExceptionalClosings
@@ -27,7 +28,14 @@ class StoreOpeningViewModel(private val store: Store,
 
     private val lineBreak = if (store.hasExceptionalDates()) "<br>" else ""
     fun getCurrentOpenings(context: Context, withFont: Boolean = false, now: Long = System.currentTimeMillis()) = store.computeOpenTillMessage(context, now, withFont)
-    fun getCurrentOpeningsWithFont(context: Context) = (getCurrentOpenings(context, true) + lineBreak + store.getNextExceptionalDateLabel(context)).run { toHtmlSpanned() }
+    fun getCurrentOpeningsWithFont(context: Context): Spanned? {
+        val exceptionalLabel = store.getNextExceptionalDateLabel(context)
+        var label = getCurrentOpenings(context, true)
+        if (!exceptionalLabel.isNullOrBlank()) {
+            label += lineBreak + exceptionalLabel
+        }
+        return label?.toHtmlSpanned()
+    }
 
     val isShown = store.openingDays.isNotEmpty()
 

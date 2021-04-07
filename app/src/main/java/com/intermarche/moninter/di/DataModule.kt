@@ -71,6 +71,8 @@ import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeReposit
 import com.intermarche.moninter.data.network.dynamicui.DynamicUiRepositoryImp
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
+import com.intermarche.moninter.data.network.gasstation.GasStationApi
+import com.intermarche.moninter.data.network.gasstation.GasStationRepositoryImp
 import com.intermarche.moninter.data.network.home.RemoteHomeRowRepoImpl
 import com.intermarche.moninter.data.network.home.TGTGRepositoryImpl
 import com.intermarche.moninter.data.network.home.TGTGRepositoryImplLegacy
@@ -135,6 +137,7 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
+import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -833,7 +836,6 @@ class DataModule {
         return RemoteBannersRepositoryImpl(remoteConfigContract)
     }
 
-
     @Provides
     @Singleton
     fun provideResetAppDataManager(onlinePreferences: OnlinePreferences, preferencesStorage: PreferencesStorage, monInterDatabase: MonInterDatabase, smartConsoPreferencesQuestionnaireDataBase: SmartConsoPreferencesQuestionnaireDataBase, newsletterOptionsStorage: LocalNewsletterOptionsStorage, userLocalStoreRepository: UserLocalStoreRepository): ResetAppDataManager {
@@ -845,4 +847,11 @@ class DataModule {
     fun provideRemoteActionsRepository(remoteConfigContract: RemoteConfigContract): RemoteActionsRepository {
         return RemoteActionsRepositoryImp(remoteConfigContract)
     }
+
+    @Provides
+    @Singleton
+    fun provideGasStationRepository(gasStationApi: GasStationApi): GasStationRepository {
+        return GasStationRepositoryImp(gasStationApi)
+    }
+
 }

@@ -3,7 +3,7 @@ package com.intermarche.moninter.uitests
 import android.view.View
 import com.CritizrSDK.CritizrActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.store.StoreDetailActivity
+import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.uitests.utils.*

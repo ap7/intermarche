@@ -12,13 +12,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         visible="@{services.isShown}"
-        android:showDividers="middle"
-        android:divider="@drawable/divider_grey">
+        >
         <Button
             style="@style/AppTheme.Button.Borderless.Toggler.bold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:drawableLeft="@drawable/ic_settings"
+            totalPaddingStart="@{@dimen/value_56dp}"
+            drawableStartWidthDp="@{18}"
+            drawableStart="@{@drawable/ic_settings}"
             android:text="@string/store_detail_services_title"
             app:toggleView="@{storeServices}"
             android:textColor="@color/black"

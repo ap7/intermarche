@@ -19,6 +19,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -42,6 +43,10 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.UIStoreType.BOTH
 import com.intermarche.moninter.ui.store.UIStoreType.ECOMMERCE
 import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
+import com.intermarche.moninter.ui.store.details.GasStationViewModel
+import com.intermarche.moninter.ui.store.details.StoreFeedbackViewModel
+import com.intermarche.moninter.ui.store.details.StoreMessageViewModel
+import com.intermarche.moninter.ui.store.details.StoreOpeningViewModel
 import com.intermarche.moninter.ui.widget.LoadingButton
 import io.reactivex.Completable
 import io.reactivex.Maybe
@@ -59,11 +64,12 @@ class StoreDetailViewModelFactory(private val locationSource: LocationSource,
                                   private val syncAccountInteractor: SyncAccountInteractor,
                                   private val saveDriveStore: SaveUserDriveStoreInteractor,
                                   private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
+                                  private val gasStationUseCase: GasStationUseCase,
                                   private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                                   private val tagContext: TagContext) {
     fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, storesManager,
                                                                           userProfile, saveDriveStore, saveLoyaltyStore, syncAccountInteractor,
-                                                                          storeNextTimeSlotInteractor, store, storeType,
+                                                                          storeNextTimeSlotInteractor, gasStationUseCase, store, storeType,
                                                                           tagContext)
 }
 
@@ -77,6 +83,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
                            private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
                            private val syncAccountInteractor: SyncAccountInteractor,
                            private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+                           private val gasStationUseCase: GasStationUseCase,
                            private val store: Store,
                            private val storeType: StoreType,
                            private val tagContext: TagContext) : ViewModel(), LifecycleObserver {
@@ -122,9 +129,10 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     val openingsViewModel = StoreOpeningViewModel(store)
     val servicesViewModel = StoreServicesViewModel(store.services)
-    val storeMessageViewModel =StoreMessageViewModel(message = store.getStoreNews())
+    val storeMessageViewModel = StoreMessageViewModel(message = store.getStoreNews())
 
     val eCommerceViewModel = ObservableField<StoreECommerceServicesViewModel>()
+    val gasStationViewModel = GasStationViewModel(store, gasStationUseCase)
     val feedbackViewModel = StoreFeedbackViewModel { listener?.onFeedbackClick() }
 
     val isMyFidelityStore = userProfile.getAccount()?.loyaltyCard?.storeId == store.id

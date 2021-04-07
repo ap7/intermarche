@@ -334,6 +334,11 @@
       "id": "tech_delivery_time",
       "name": "MKP total delivery time",
       "isEnabled": false
+    },
+    {
+      "id": "fiche_carburant",
+      "name": "Fiche carburant",
+      "isEnabled": true
     }
   ]
 }

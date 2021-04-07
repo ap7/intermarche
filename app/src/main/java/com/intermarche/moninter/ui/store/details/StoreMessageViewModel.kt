@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.store
+package com.intermarche.moninter.ui.store.details
 
 
 class StoreMessageViewModel(val message: String?) {

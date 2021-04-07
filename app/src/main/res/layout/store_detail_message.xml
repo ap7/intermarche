@@ -5,40 +5,37 @@
 
     <data>
 
-        <variable name="model" type="com.intermarche.moninter.ui.store.StoreMessageViewModel" />
+        <variable name="model" type="com.intermarche.moninter.ui.store.details.StoreMessageViewModel" />
     </data>
 
-    <androidx.constraintlayout.widget.ConstraintLayout visible="@{model.visible}"
-        android:layout_width="match_parent"
+    <LinearLayout android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:divider="@drawable/divider_grey"
+        visible="@{model.visible}"
         android:orientation="vertical"
-        android:showDividers="middle">
+        >
 
         <Button android:id="@+id/button"
             style="@style/AppTheme.Button.Borderless.Toggler.bold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:drawableStart="@drawable/ic_store_message"
+            totalPaddingStart="@{@dimen/value_56dp}"
+            drawableStartWidthDp="@{26}"
+            drawableStart="@{@drawable/ic_store_message}"
             android:text="@string/store_detail_message_title"
             android:textColor="@color/black"
-            app:layout_constraintTop_toTopOf="parent"
             app:toggleView="@{message}" />
 
 
         <TextView android:id="@+id/message"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingStart="@dimen/value_8dp"
-            android:layout_marginEnd="@dimen/value_8dp"
+            android:paddingTop="@dimen/value_8dp"
+            android:paddingBottom="@dimen/value_16dp"
+            android:paddingLeft="@dimen/value_16dp"
+            android:paddingRight="@dimen/value_16dp"
             android:fontFamily="@font/opensans_regular"
-            android:paddingBottom="@dimen/value_8dp"
             android:text="@{model.message}"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/button"
             tools:text="Cette semaine. Eo adducta re per Isauriam, rege Persarum bellis finitimis inligato repellenteque a conlimitiis suis ferocissimas In his tractibus navigerum nusquam visitur flumen sed in locis plurimis aquae suapte natura calentes emergunt ad usus aptae multiplicium medelarum. verum has quoque regiones pari sorte." />
 
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 </layout>

@@ -1,0 +1,41 @@
+package com.intermarche.moninter.data.network.gasstation
+
+import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.domain.gasstation.GasPrice
+import com.intermarche.moninter.utils.toLocalDate
+import java.util.Date
+
+data class GasStationPricesJson(
+        @SerializedName("storeId") val storeId: String,
+        @SerializedName("gasPrices") val gasPrices: List<GasPriceJson>
+) {
+    data class GasPriceJson(
+            @SerializedName("gasId") val gasId: Int,
+            @SerializedName("gasName") val gasName: String,
+            @SerializedName("updateDate") val updateDate: Date,
+            @SerializedName("price") val price: Double,
+            @SerializedName("fuelDisplayPosition") val fuelDisplayPosition: Int
+    )
+
+    fun toDomain(): List<GasPrice> {
+        return gasPrices.sortedBy { it.fuelDisplayPosition }.map {
+            GasPrice(type = gasNameToType(it.gasId),
+            name = it.gasName,
+            price = it.price,
+            updateDate = it.updateDate)
+        }
+    }
+
+    private fun gasNameToType(gasId: Int): GasPrice.Type {
+        return when(gasId) {
+            1 -> GasPrice.Type.E10
+            6 -> GasPrice.Type.SP98
+            5 -> GasPrice.Type.SP95
+            2 -> GasPrice.Type.E85
+            3 -> GasPrice.Type.GAZOLE
+            4 -> GasPrice.Type.GPL
+            else -> GasPrice.Type.UNKNOWN
+        }
+    }
+}
+

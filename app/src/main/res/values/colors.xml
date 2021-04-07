@@ -147,4 +147,12 @@
     <color name="package_header_background">#979797</color>
     <color name="package_price_free">#509E2F</color>
 
+
+    <!-- Gas -->
+    <color name="gas_SP95_E10">#FF509E2F</color>
+    <color name="gas_SP98">#FF00843D</color>
+    <color name="gas_SP95">#FF006341</color>
+    <color name="gas_E85">#FF009FA5</color>
+    <color name="gas_GAZOLE">#FFFFCD00</color>
+    <color name="gas_GPL">#FF000000</color>
 </resources>

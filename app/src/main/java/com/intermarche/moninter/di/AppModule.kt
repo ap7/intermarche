@@ -70,6 +70,7 @@ import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -558,9 +559,10 @@ class AppModule(private val application: Application) {
                                             syncAccountInteractor: SyncAccountInteractor,
                                             saveDriveStore: SaveUserDriveStoreInteractor,
                                             saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
+                                            gasStationUseCase: GasStationUseCase,
                                             storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                                             tagContext: TagContext): StoreDetailViewModelFactory {
-        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore, storeNextTimeSlotInteractor, tagContext)
+        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore, gasStationUseCase, storeNextTimeSlotInteractor, tagContext)
     }
 
     @Provides

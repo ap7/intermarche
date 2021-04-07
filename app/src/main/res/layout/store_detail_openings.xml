@@ -6,7 +6,7 @@
 	<data>
 		<variable
 			name="parentOpening"
-			type="com.intermarche.moninter.ui.store.StoreOpeningViewModel"/>
+			type="com.intermarche.moninter.ui.store.details.StoreOpeningViewModel"/>
 	</data>
 
 	<LinearLayout
@@ -20,9 +20,11 @@
 			style="@style/AppTheme.Button.Borderless.Toggler.bold"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:drawableStart="@drawable/ic_access_time"
+            totalPaddingStart="@{@dimen/value_56dp}"
+            drawableStartWidthDp="@{18}"
+            drawableStart="@{@drawable/ic_access_time}"
 			android:text="@{parentOpening.getCurrentOpeningsWithFont(context)}"
-			toggleView="@{storeOpeningDays}"
+            toggleView="@{storeOpeningDays}"
 			tools:text="Ouvert jusqu'à 22:00"
 			/>
 
@@ -30,6 +32,7 @@
 			android:id="@+id/store_opening_days"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/value_16dp"
 			android:orientation="vertical">
 
 			<LinearLayout
@@ -50,7 +53,7 @@
 				android:text="@string/store_detail_exceptional_date_text"
 				style="@style/AppTheme.TextAppearance.OpeningDayExceptionalLabel"
 				android:paddingTop="@dimen/value_8dp"
-				android:paddingLeft="@dimen/value_16dp"
+				android:paddingStart="@dimen/value_16dp"
 				android:textStyle="italic"
 				visible="@{parentOpening.currentWeekHasExceptionalDates}"
 				/>

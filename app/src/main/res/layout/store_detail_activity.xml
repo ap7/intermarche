@@ -18,7 +18,7 @@
         android:layout_height="match_parent"
         android:background="@android:color/white"
         android:orientation="vertical"
-        tools:context=".ui.store.StoreDetailActivity">
+        tools:context=".ui.store.details.StoreDetailActivity">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
@@ -55,7 +55,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@color/off_white"
-                    android:padding="@dimen/value_12dp"
                     android:text="@string/store_detail_practical_information"/>
 
                 <include
@@ -68,6 +67,9 @@
                 <include
                     layout="@layout/store_detail_services"
                     bind:services="@{model.servicesViewModel}"/>
+                <include
+                    layout="@layout/store_detail_gas_station"
+                    bind:model="@{model.gasStationViewModel}"/>
 
                 <include
                     layout="@layout/store_detail_feedback"

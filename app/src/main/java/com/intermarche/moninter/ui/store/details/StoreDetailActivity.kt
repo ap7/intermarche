@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.store
+package com.intermarche.moninter.ui.store.details
 
 import android.app.Activity
 import android.content.Context
@@ -20,7 +20,13 @@ import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.store.StoreDetailViewModel
+import com.intermarche.moninter.ui.store.StoreDetailViewModel.Listener
+import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.store.StoreMapManager
+import com.intermarche.moninter.ui.store.TouchableMapFragment
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.utils.displaySnackbar
@@ -34,7 +40,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 
-class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), PrivateStorePasswordDialogFragment.Callbacks, StoreDetailViewModel.Listener {
+class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), PrivateStorePasswordDialogFragment.Callbacks, Listener {
 
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
@@ -81,7 +87,6 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         storeDetailViewModel.listener = this
 
         bindings.model = storeDetailViewModel
-
         manageMap()
         if (storeDetailViewModel.canChoose.get()) screenName = SCREEN_NAME_CHOOSE_STORE
     }

@@ -1,9 +1,10 @@
-package com.intermarche.moninter.ui.store
+package com.intermarche.moninter.ui.store.details
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -19,6 +20,8 @@ import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.Data
+import com.intermarche.moninter.ui.store.StoreDetailViewModel
+import com.intermarche.moninter.ui.store.StoreDetailViewModel.Listener
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.UIStoreType.BOTH
@@ -36,20 +39,20 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
-import org.mockito.Mockito.isNull
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class StoreDetailViewModelTest {
 
-    @Mock lateinit var listener: StoreDetailViewModel.Listener
+    @Mock lateinit var listener: Listener
     @Mock lateinit var locationSource: LocationSource
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var saveUserDrive: SaveUserDriveStoreInteractor
     @Mock lateinit var saveUserLoyalty: SaveUserLoyaltyStoreInteractor
     @Mock lateinit var syncAccountInteractor: SyncAccountInteractor
     @Mock lateinit var storesManager: UserStoresManager
+    @Mock lateinit var gasStationUseCase: GasStationUseCase
     @Mock lateinit var storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor
 
     val store = Store(
@@ -280,7 +283,8 @@ class StoreDetailViewModelTest {
                                      saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor = saveUserLoyalty,
                                      syncAccountInteractor: SyncAccountInteractor = this.syncAccountInteractor,
                                      storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor = this.storeNextTimeSlotInteractor,
+                                     gasStationUseCase: GasStationUseCase = this.gasStationUseCase,
                                      store: Store = this.store,
                                      storeType: StoreType = DRIVE) =
-            StoreDetailViewModel(locationSource, storesManager, userProfile, saveUserDriveStoreInteractor, saveUserLoyaltyStoreInteractor, syncAccountInteractor, storeNextTimeSlotInteractor, store, storeType, mock())
+            StoreDetailViewModel(locationSource, storesManager, userProfile, saveUserDriveStoreInteractor, saveUserLoyaltyStoreInteractor, syncAccountInteractor, storeNextTimeSlotInteractor, gasStationUseCase, store, storeType, mock())
 }

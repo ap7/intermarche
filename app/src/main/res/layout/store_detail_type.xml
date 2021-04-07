@@ -13,7 +13,8 @@
         android:gravity="center"
         android:background="@color/white"
         android:minHeight="@dimen/value_48dp"
-        android:padding="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_16dp"
         >
         <TextView
             style="@style/AppTheme.TextAppearance.Black"
@@ -24,14 +25,10 @@
             tools:text="Courses en magasin et en ligne"
             textRes="@{model.storeCategory.labelRes}"
             drawableStartRes="@{model.storeCategory.drawableRes}"
-            android:drawablePadding="@dimen/value_8dp"
+            totalPaddingStart="@{@dimen/value_56dp}"
+            drawableStartWidthDp="@{21}"
+            android:paddingEnd="@dimen/value_16dp"
             android:gravity="start|center_vertical"
-            />
-
-        <androidx.legacy.widget.Space
-            android:layout_width="@dimen/value_16dp"
-            android:layout_height="wrap_content"
-            visible="@{model.isMyFidelityStore}"
             />
 
         <TextView
@@ -41,9 +38,10 @@
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/ic_store_fidelity"
             android:text="@string/store_detail_my_fidelity_store"
-            android:drawablePadding="@dimen/value_8dp"
+            android:drawablePadding="@dimen/value_16dp"
             visible="@{model.isMyFidelityStore}"
             android:gravity="start|center_vertical"
+            android:paddingEnd="@dimen/value_16dp"
             />
     </LinearLayout>
 </layout>

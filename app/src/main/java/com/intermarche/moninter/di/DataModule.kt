@@ -206,6 +206,7 @@ class DataModule {
     fun provideLifecycleSyncer(): AppLifecycleSyncer = AppLifecycleRouter()
 
     @Provides
+    @Singleton
     fun provideItmConnectService(onlinePreferences: OnlinePreferences,
                                  gson: Gson,
                                  cartSyncer: ShoppingCartSyncer,

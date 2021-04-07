@@ -32,10 +32,10 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
     fun observeStoreStatus(forceLoad: Boolean = false): Observable<StoreStatus> = Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
             .switchMapSingle { (optAccount, _) ->
                 getStoreStatus(optAccount.value, forceLoad)
-                        .onErrorReturn { StoreStatusUnknown(it) }
+                        .onErrorReturn { if (it is StoreStatusException) throw it else StoreStatusUnknown(it) }
             }
 
-    fun getStoreOrError(): Single<Store> = getStoreStatus(onlinePreferences.getAccount()).flatMap { status ->
+    fun getStoreOrError(forceLoad: Boolean = false): Single<Store> = getStoreStatus(onlinePreferences.getAccount(), forceLoad).flatMap { status ->
         when (status) {
             is StorePresent -> Single.just(status.store)
             else -> Single.error(StoreStatusException(status))
@@ -86,9 +86,8 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             }
             forceLoad -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account), forceLoad)
             localStore != null && accountStoreId == localStore.id -> {
-
                 Single.just(StorePresent(localStore,
-                                         checkLoyaltyStatus(account)))
+                        checkLoyaltyStatus(account)))
             }
             localStore == null -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account), forceLoad)
             else -> {
@@ -109,10 +108,10 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe({
 
-                               },
-                               {
-                                   Timber.e(it.toString())
-                               })
+                    },
+                            {
+                                Timber.e(it.toString())
+                            })
             LoyaltyException(type = CANCELED)
         } else null
     }
@@ -170,14 +169,14 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             account != null && account.storeId == store.id && !store.eCommerceIsAvailable() -> Completable.complete()
             authProfile != null && account != null ->
                 accountService.updateAccount(authProfile.accountId,
-                                             AccountRequestBuilder.createAccountRequest {
-                                                 if (store.eCommerceIsAvailable()) {
-                                                     this.storeId = store.id
+                        AccountRequestBuilder.createAccountRequest {
+                            if (store.eCommerceIsAvailable()) {
+                                this.storeId = store.id
 
-                                                 } else
-                                                     this.storeId = store.id
+                            } else
+                                this.storeId = store.id
 
-                                             })
+                        })
             else -> Completable.error(IllegalStateException("AuthProfile and account should be null or non-null simultaneously."))
         }
     }

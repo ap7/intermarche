@@ -47,6 +47,7 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -235,15 +236,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             null
         }
 
-        lifeTimeDisposables += viewModel.observeStore()
-                .distinctUntilChanged()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                               bindStore(it)
-                           }, {
-                               Timber.e(it)
-                           })
+
         productUniversesViewModel.actionGoToPromoGallery.observe(this, EmptyEventObserver {
             goTo(GalleriesActivity.createIntent(this@HomeActivity, isFromUniverses = false))
         })
@@ -365,6 +358,18 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
         loadEditoRemoteConfig()
         loadHeaderRemoteImage()
         tagManager.trackScreenCriteo(StoHomePage)
+        storeDisposable += viewModel.observeStore()
+                .distinctUntilChanged()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    bindStore(it)
+                }, {
+                    if (it is StoreStatusException){
+                        handleStoreStatus(it.storeStatus)
+                    }
+                    Timber.e(it)
+                })
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -757,6 +762,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     override fun onPause() {
         super.onPause()
         disposables.clear()
+        storeDisposable.clear()
         luckyCartDisposable.clear()
     }
 
@@ -823,13 +829,12 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
 
     private fun onRefreshAll() {
-        viewModel.apply {
+         viewModel.apply {
             retryProspectusesLoad()
             retryNextSlots()
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
-            retryStoreLoad()
             retryGalleries(onSuccessListener = { homeGalleries ->
                 homeGalleries.homeGallery?.shops?.let {
                     tagManager.sendGalleriesECom(this@HomeActivity, homeShop = it, from = HOME)
@@ -837,6 +842,14 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             })
             loadBanner()
             checkTgt(pdvId)
+            storeDisposable+= forceRefreshStore()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                        bindStore(StorePresent(it))
+                    }, {
+                        Timber.e(it)
+                    })
         }
         loadEditoRemoteConfig()
         loadHeaderRemoteImage()

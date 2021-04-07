@@ -127,11 +127,11 @@ class HomeViewModel(shoppingCart: ShoppingCart,
 
     fun observeSearchType(): Observable<SearchType> = observeSearchType(storesManager)
 
-    fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus(true)
-            .replayWhen(storeRetry)
-            .switchMap { (_, _) ->
-                storesManager.observeStoreStatus(true)
-            }
+    fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus(false)
+
+    fun forceRefreshStore(): Single<Store> {
+        return storesManager.getStoreOrError(true)
+    }
 
     fun observeProspectuses(): Observable<State<List<UiHomeProspectus>>> = storesManager.observeStoreStatus()
             .replayWhen(prospectusesRetry)

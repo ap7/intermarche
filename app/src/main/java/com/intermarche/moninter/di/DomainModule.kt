@@ -323,27 +323,28 @@ class DomainModule {
     fun provideIsHighlightShownUseCase(
             onboardingRepository: OnboardingRepository,
             userSession: UserSession
-        ) = IsHighlightShownUseCase(onboardingRepository, userSession)
+    ) = IsHighlightShownUseCase(onboardingRepository, userSession)
 
     @Provides
     @Singleton
     fun provideStickersUseCase(
-        pdvPiloteRepo: RemotePilotPdvRepo,
-        onlinePreferences: OnlinePreferences,
-        mobileLandingRepository: MobileLandingRepository,
-        stickersOperationsRepository: StickersOperationsRepository,
-        loyaltyRepository: LoyaltyRepository,
-        remoteBannersRepository: RemoteBannersRepository
+            pdvPiloteRepo: RemotePilotPdvRepo,
+            onlinePreferences: OnlinePreferences,
+            mobileLandingRepository: MobileLandingRepository,
+            stickersOperationsRepository: StickersOperationsRepository,
+            loyaltyRepository: LoyaltyRepository,
+            remoteBannersRepository: RemoteBannersRepository
     ) = StickersUseCase(pdvPiloteRepo, onlinePreferences, mobileLandingRepository, stickersOperationsRepository, loyaltyRepository, remoteBannersRepository)
 
     @Provides
     @Singleton
-    fun provideOrderPlacedPageUseCase(userProfile: UserProfile,pagedOrderPlacedRepository: PagedOrderPlacedRepository):OrderPlacedPageUseCase{
-        return  OrderPlacedPageUseCase(pagedOrderPlacedRepository,userProfile)
+    fun provideOrderPlacedPageUseCase(userProfile: UserProfile, pagedOrderPlacedRepository: PagedOrderPlacedRepository): OrderPlacedPageUseCase {
+        return OrderPlacedPageUseCase(pagedOrderPlacedRepository, userProfile)
     }
+
     @Provides
     @Singleton
-    fun provideGetDynamicUiUseCase(dynamicUiRepository: DynamicUiRepository)=GetDynamicUiUseCase(dynamicUiRepository)
+    fun provideGetDynamicUiUseCase(dynamicUiRepository: DynamicUiRepository) = GetDynamicUiUseCase(dynamicUiRepository)
 
     @Provides
     @Singleton

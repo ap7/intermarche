@@ -142,9 +142,10 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         return Observables.combineLatest(
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
-                observeStoreEcommerceStatus()
-        ) { sellerToItems, universes, eCommerceStatus ->
-            Triple(eCommerceStatus, shoppingCart.isPresentAlcoholProduct(), mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2))
+                observeStoreEcommerceStatus(),
+                shoppingCart.alcoholPresentObservable().distinctUntilChanged()
+        ) { sellerToItems, universes, eCommerceStatus, isPresentAlcoholProduct ->
+            Triple(eCommerceStatus, isPresentAlcoholProduct, mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2))
         }
     }
 

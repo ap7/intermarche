@@ -76,13 +76,13 @@ class GasStationRepositoryImpTest {
         repository.getPrices(storeId = storeId).subscribe(observer)
 
         val cal = Calendar.getInstance()
-        cal.set(Calendar.YEAR, 2020);
-        cal.set(Calendar.MONTH, 8);
-        cal.set(Calendar.DAY_OF_MONTH, 5);
-        cal.set(Calendar.HOUR, 0);
-        cal.set(Calendar.MINUTE, 0);
-        cal.set(Calendar.SECOND, 0);
-        cal.set(Calendar.MILLISECOND, 0);
+        cal.set(Calendar.YEAR, 2020)
+        cal.set(Calendar.MONTH, 8)
+        cal.set(Calendar.DAY_OF_MONTH, 5)
+        cal.set(Calendar.HOUR_OF_DAY, 0)
+        cal.set(Calendar.MINUTE, 0)
+        cal.set(Calendar.SECOND, 0)
+        cal.set(Calendar.MILLISECOND, 0)
 
 
         val date = cal.time

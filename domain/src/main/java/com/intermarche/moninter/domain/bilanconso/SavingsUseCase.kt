@@ -7,7 +7,7 @@ import io.reactivex.Single
 class SavingsUseCase(val repository: BilanConsoSavingsRepository, val userProfile: UserProfile) {
 
     fun getCurrentMonthSavings(): Single<BilanConsoSavings> {
-        return repository.getSavings(userProfile.getAuthProfile()?.accountId ?: "", 0)
+        return repository.getSavings(userProfile.getAuthProfile()?.accountId ?: "", 1)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
     }

@@ -561,6 +561,8 @@
 
     <string name="recap_mkp_shipping_fee_title">Frais de livraison</string>
     <string name="recap_mkp_drive_fee_title">Frais de retrait</string>
+    <string name="order_recap_mkp_shipping_fee_title">dont frais de livraison</string>
+    <string name="order_recap_mkp_drive_fee_title">dont frais de retrait</string>
 
     <string name="order_recap_reminder_add_event">Ajouter à mon agenda</string>
     <!-- Order Recap content description -->
@@ -602,6 +604,10 @@
     <string name="payment_fees_floor">Frais d\'étages</string>
     <string name="payment_fees_preparation">Frais de préparation</string>
 	<string name="payment_fees_shipping_mkp">Frais de livraison</string>
+    <string name="recap_fees_liquid">dont frais de liquide</string>
+    <string name="recap_fees_floor">dont frais d\'étages</string>
+    <string name="recap_fees_preparation">dont frais de préparation</string>
+	<string name="recap_fees_shipping_mkp">dont frais de livraison</string>
     <string name="payment_cashback_alert_title">Information</string>
     <string name="payment_cashback_alert_message">Le montant que vous voyez ici est une réserve. Il ne comprend pas la réduction après utilisation de votre solde fidélité.
         \nCependant, le montant qui vous sera réellement débité apparaîtra sur l\'email de récapitulatif, envoyé dès la fin de la préparation de votre commande.</string>

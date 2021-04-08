@@ -135,7 +135,7 @@
                 <TextView
                     android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
                     style="@style/AppTheme.TextAppearance.Black"
-                    android:text="@string/payment_fees_preparation"/>
+                    android:text="@string/recap_fees_preparation"/>
 
                 <TextView
                     android:textColor="@{model.details.getPreparationTextColor(context, model.isEnabled)}"
@@ -151,7 +151,7 @@
                 <TextView
                     android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
                     style="@style/AppTheme.TextAppearance.Black"
-                    android:text="@string/payment_fees_liquid"
+                    android:text="@string/recap_fees_liquid"
                     />
 
                 <TextView
@@ -169,7 +169,7 @@
                 <TextView
                     android:textColor="@{model.isEnabled ? @color/intermarche_black : @color/grey_shade}"
                     style="@style/AppTheme.TextAppearance.Black"
-                    android:text="@string/payment_fees_floor"
+                    android:text="@string/recap_fees_floor"
                     />
 
                 <TextView

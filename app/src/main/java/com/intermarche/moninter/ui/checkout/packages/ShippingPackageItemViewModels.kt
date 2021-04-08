@@ -11,7 +11,7 @@ import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 
-open class ShippingPackageItemViewModel(val packId: Int, val timeToShip: Int?, val shippingType: ShippingType, val isEnabled: Boolean = true, override val layout: Int = R.layout.seller_picked_deliviery_item, override val variable: Int = BR.model, val fullDate: Boolean = true) : AutobindedViewModel {
+open class ShippingPackageItemViewModel(val packId: Int, val timeToShip: Int?, val shippingType: ShippingType, val isEnabled: Boolean = true, override val layout: Int = R.layout.seller_picked_deliviery_item, override val variable: Int = BR.model, val fullDate: Boolean = true, val isOrderRecapView: Boolean = false) : AutobindedViewModel {
     val isFree = shippingType.price == 0.0
     val priceFormatted = PriceFormatter.format(price = shippingType.price ?: 0.0)
     val name: String? = shippingType.name
@@ -28,8 +28,8 @@ open class ShippingPackageItemViewModel(val packId: Int, val timeToShip: Int?, v
 
     fun getFeeTitle(context: Context): String {
         return if (shippingType.type == RETPDV) {
-            context.getString(R.string.recap_mkp_drive_fee_title)
-        } else context.getString(R.string.recap_mkp_shipping_fee_title)
+            context.getString(if (isOrderRecapView) R.string.order_recap_mkp_drive_fee_title else R.string.recap_mkp_drive_fee_title)
+        } else context.getString(if (isOrderRecapView) R.string.order_recap_mkp_shipping_fee_title else R.string.recap_mkp_shipping_fee_title)
     }
 }
 

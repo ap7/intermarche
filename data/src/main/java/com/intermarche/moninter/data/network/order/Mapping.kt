@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.order.OrderPlacedV2CreationInProgress
 import com.intermarche.moninter.domain.order.ShippingDetails
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toCalendar
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -125,8 +126,8 @@ internal fun String?.toStatus(): Status = when (this) {
 }
 
 fun ShippingDetailsJson.toDomain(createdDate: ZonedDateTime): ShippingDetails? {
-    return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && leadTimeToShip != null && selectedShippingTypeName != null) {
-        formatDeliveryDatePackages(leadTimeToShip, true, createdDate.toCalendar())?.let {
+    return if (selectedShippingTypeId != null && selectedShippingTypePrice != null && (leadTimeToShip != null || totalDeliveryTime != null) && selectedShippingTypeName != null) {
+        formatDeliveryDatePackages(if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else leadTimeToShip, true, createdDate.toCalendar())?.let {
             ShippingDetails(label = selectedShippingTypeName,
                             price = selectedShippingTypePrice,
                             shippingTypeEnum = selectedShippingTypeId,

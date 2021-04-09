@@ -56,7 +56,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         }
 
         store.getNextExceptionalDateLabel(context).let {
-            if (it.isNullOrBlank()) {
+            if (it.isBlank()) {
                 storeSchedulesExceptionalView.go()
             } else {
                 storeSchedulesExceptionalView.wording = it.toHtmlSpanned()

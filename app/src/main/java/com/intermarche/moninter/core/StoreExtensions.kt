@@ -30,6 +30,7 @@ import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
+import org.threeten.bp.temporal.ChronoUnit
 import org.threeten.bp.temporal.WeekFields
 import java.util.Locale
 
@@ -248,9 +249,13 @@ enum class StoreState {
     OPEN, CLOSED_WILL_OPEN_SAME_DAY, CLOSED_WILL_OPEN_NEXT_DAYS, UNDEFINED
 }
 
-fun Store.getNextExceptionalDateLabel(context: Context): String? {
+fun Store.getNextExceptionalDateLabel(context: Context): String {
     var result = ""
-    this.exceptionalDates?.firstOrNull { it.date?.from?.month == now().month && it.date?.from?.year == now().year }
+    this.exceptionalDates?.filter {
+        it.date?.from != null
+    }?.firstOrNull {
+        ChronoUnit.DAYS.between(it.date?.from, now()) <= 30
+    }
             ?.let {
                 val dateLabel = (if (it.date?.from == it.date?.to) it.date?.getLabelFrom(true, true, forceShowYear = true)
                 else it.date?.getLabel(forceShowYear = true)).toString()

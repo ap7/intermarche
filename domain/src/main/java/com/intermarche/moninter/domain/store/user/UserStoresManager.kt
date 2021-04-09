@@ -29,9 +29,9 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
 
     private val onNewLocalStorage = BehaviorSubject.createDefault(Unit)
 
-    fun observeStoreStatus(forceLoad: Boolean = false): Observable<StoreStatus> = Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
+    fun observeStoreStatus(forceLoad: Boolean = false, updateStoreInfo: Boolean = false): Observable<StoreStatus> = Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
             .switchMapSingle { (optAccount, _) ->
-                getStoreStatus(optAccount.value, forceLoad)
+                getStoreStatus(optAccount.value, forceLoad, updateStoreInfo)
                         .onErrorReturn { if (it is StoreStatusException) throw it else StoreStatusUnknown(it) }
             }
 
@@ -76,7 +76,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
  * ****************************************/
 
     @SuppressLint("CheckResult")
-    private fun getStoreStatus(account: Account?, forceLoad: Boolean = false): Single<StoreStatus> {
+    private fun getStoreStatus(account: Account?, forceLoad: Boolean = false, updateStoreInfo: Boolean = false): Single<StoreStatus> {
         val accountStoreId = account?.storeId
         val localStore = userLocalStoreRepository.getLocalStore()
         return when {
@@ -86,8 +86,21 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             }
             forceLoad -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account), forceLoad)
             localStore != null && accountStoreId == localStore.id -> {
-                Single.just(StorePresent(localStore,
-                        checkLoyaltyStatus(account)))
+                if (updateStoreInfo) {
+                    Timber.e("updateStoreInfo")
+                    storeRepository.getStoreDetails(localStore.id, forceLoad = true)
+                            .map {
+                                saveToLocalStorageIfNecessary(store = it, forceLoad = true)
+                                it
+                            }.onErrorReturn {
+                                localStore
+                            }
+                } else {
+                    Single.just(localStore)
+                }.map {
+                    StorePresent(it,
+                            checkLoyaltyStatus(account))
+                }
             }
             localStore == null -> manageGetAccountStore(accountStoreId, checkLoyaltyStatus(account), forceLoad)
             else -> {

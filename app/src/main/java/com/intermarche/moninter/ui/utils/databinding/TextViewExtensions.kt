@@ -159,19 +159,21 @@ fun drawable(view: TextView, start: Drawable?, top: Drawable?, end: Drawable?, b
         if (drawable == null) return@forEachIndexed
 
         color?.let { DrawableCompat.setTint(drawable, it) }
-
-        totalPaddings[index]?.let { totalPadding ->
-            val drawableWidth = sizes[index]?.let { view.context.convertDpToPixel(it) }
-                                                ?: run { drawable.intrinsicWidth }
-            val padding = ((totalPadding - drawableWidth) / 2).toInt()
-            paddings[index] = padding
-            view.compoundDrawablePadding = padding
+        if (index < totalPaddings.size) {
+            totalPaddings[index]?.let { totalPadding ->
+                val drawableWidth = sizes[index]?.let { view.context.convertDpToPixel(it) }
+                        ?: run { drawable.intrinsicWidth }
+                val padding = ((totalPadding - drawableWidth) / 2).toInt()
+                paddings[index] = padding
+                view.compoundDrawablePadding = padding
+            }
         }
-
-        sizes[index]?.let { sizeDp ->
-            val size = view.context.convertDpToPixel(sizeDp)
-            val bmp = getBitmap(view.context, drawable, size, size)
-            drawables[index] = BitmapDrawable(view.context.resources, bmp)
+        if (index < sizes.size) {
+            sizes[index]?.let { sizeDp ->
+                val size = view.context.convertDpToPixel(sizeDp)
+                val bmp = getBitmap(view.context, drawable, size, size)
+                drawables[index] = BitmapDrawable(view.context.resources, bmp)
+            }
         }
     }
 

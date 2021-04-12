@@ -110,6 +110,7 @@ sealed class SynchronizedItems {
         data class Package(
                 val id: UUID = UUID.randomUUID(),
                 val leadTimeToShip: Int? = null,
+                val totalDeliveryTime: Int? = null,
                 val allowedShippingTypes: List<ShippingType>?,
                 val pickedShippingType: ShippingType? = null,
                 val items: List<PackageItem>

@@ -337,7 +337,7 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
                                                              orderCouponValue = 0.0,
                                                              orderRefundValue = 0.0,
                                                              orderPaymentOption = if (recapViewModel.paymentMethodUseCase.getSelectedPaymentOption()?.type == ONLINE) "CB" else "borne",
-                                                             orderSlotTime = order.selectedPackage?.leadTimeToShip?.let {
+                                                             orderSlotTime = (order.selectedPackage?.totalDeliveryTime ?: order.selectedPackage?.leadTimeToShip)?.let {
                                                                  formatDeliveryDatePackages(it, true)
                                                              },
                                                              orderServiceType = order.selectedPackage?.pickedShippingType?.name,

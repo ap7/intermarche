@@ -31,6 +31,7 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.Order
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 
 fun OrderResponseJson.toOrderResponse(countries: List<Country>): OrderResponse {
@@ -71,7 +72,9 @@ fun OrderJson.toOrder(): Order {
                  discountCodeAmount,
                  id,
                  itemsNumber,
-                 Package(leadTimeToShip = leadTimeToShip, allowedShippingTypes = emptyList(), items = emptyList(), pickedShippingType = ShippingType(shippingTypeToEnum(selectedShippingType ?: ""), selectedShippingName, selectedShippingPrice)),
+                 Package(leadTimeToShip = leadTimeToShip,
+                         totalDeliveryTime = if (FeatureFlippingConfig.isDeliveryTimeEnabled()) totalDeliveryTime else null,
+                         allowedShippingTypes = emptyList(), items = emptyList(), pickedShippingType = ShippingType(shippingTypeToEnum(selectedShippingType ?: ""), selectedShippingName, selectedShippingPrice)),
                  seller.toSeller(),
                  shippingPrice,
                  status?.toOrderStatus(),

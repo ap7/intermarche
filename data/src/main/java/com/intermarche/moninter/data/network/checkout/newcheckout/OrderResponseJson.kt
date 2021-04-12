@@ -31,6 +31,7 @@ data class OrderResponseJson(
             @SerializedName("id") val id: String?,
             @SerializedName("itemsNumber") val itemsNumber: Int?,
             @SerializedName("leadTimeToShip") val leadTimeToShip: Int?,
+            @SerializedName("totalDeliveryTime") val totalDeliveryTime: Int?,
             @SerializedName("selectedShippingType") val selectedShippingType: String?,
             @SerializedName("selectedShippingName") val selectedShippingName: String?,
             @SerializedName("selectedShippingPrice") val selectedShippingPrice: Double?,

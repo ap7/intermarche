@@ -387,8 +387,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountConnectedViewModelFactory(userProfile: UserProfile, tagManager: TagManager)
-        = AccountConnectedViewModelFactory(userProfile, tagManager)
+    fun provideAccountConnectedViewModelFactory(userProfile: UserProfile, tagManager: TagManager) = AccountConnectedViewModelFactory(userProfile, tagManager)
 
     @Provides
     @Singleton
@@ -561,8 +560,10 @@ class AppModule(private val application: Application) {
                                             saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
                                             gasStationUseCase: GasStationUseCase,
                                             storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                                            tagContext: TagContext): StoreDetailViewModelFactory {
-        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore, gasStationUseCase, storeNextTimeSlotInteractor, tagContext)
+                                            tagContext: TagContext,
+                                            shoppingCart: ShoppingCart,
+                                            usualProductsRepository: ProductSearchRepository): StoreDetailViewModelFactory {
+        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore, gasStationUseCase, storeNextTimeSlotInteractor, tagContext, shoppingCart, usualProductsRepository)
     }
 
     @Provides

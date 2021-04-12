@@ -27,9 +27,11 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPS
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.PrivateStoreException
@@ -113,6 +115,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var storesManager: UserStoresManager
     @Inject lateinit var storesOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor
     @Inject lateinit var productSearchRepository: ProductSearchRepository
+    @Inject lateinit var shoppingCart: ShoppingCart
 
 
     private val viewModel by unsafeLazy {
@@ -129,7 +132,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 saveUserDriveStoreInteractor = saveDriveStore,
                 saveUserLoyaltyStoreInteractor = saveLoyaltyStore,
                 storesManager = storesManager,
-                usualProductsRepository = productSearchRepository)
+                usualProductsRepository = productSearchRepository,
+                shoppingCart = shoppingCart)
     }
 
     private val compositeDisposable = CompositeDisposable()
@@ -163,20 +167,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             storeListHeaderLayout = this.storeHeaderTop
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(store: Store) {
-                    val loadingDialog = loadingDialog()
-                    loadingDialog?.show()
-                    compositeDisposable += viewModel.saveStore(store, storeType)
-                            .subscribeOn(ItmSchedulers.io())
-                            .observeOn(ItmSchedulers.mainThread())
-                            .subscribe({
-                                           loadingDialog?.dismiss()
-                                           onSuccess(store)
-                                       },
-                                       {
-                                           loadingDialog?.dismiss()
-                                           manageSaveStoreError(store, it)
-                                       })
-
+                    saveStore(store, false)
                 }
 
                 override fun onStoreClick(store: Model) {
@@ -270,6 +261,22 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
         supportFragmentManager.beginTransaction().add(R.id.store_locator_filter_navigation_view, filterFragment).commit()
 
+    }
+
+    fun saveStore(store: Store, force: Boolean) {
+        val loadingDialog = loadingDialog()
+        loadingDialog.show()
+        compositeDisposable += viewModel.saveStore(store, storeType, force)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               loadingDialog.dismiss()
+                               onSuccess(store)
+                           },
+                           {
+                               loadingDialog.dismiss()
+                               manageSaveStoreError(store, it)
+                           })
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -496,7 +503,17 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private fun manageSaveStoreError(store: Store, throwable: Throwable) {
         when (throwable) {
-
+            is SaveStoreITMCartNotEmptyException -> {
+                showAlertDialog {
+                    setTitle(getString(string.change_store_dialog_title))
+                    setMessage(getString(string.change_store_dialog_mesage))
+                    setNegativeButton(getString(string.change_store_dialog_stay)) { _, i ->
+                    }
+                    setPositiveButton(getString(string.change_store_dialog_change)) { _, _ ->
+                        saveStore(store, true)
+                    }
+                }
+            }
             is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store).show(supportFragmentManager, "TAG_REQUEST_PASSWORD")
 
             else -> {

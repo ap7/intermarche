@@ -5,6 +5,9 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -25,6 +28,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -60,6 +64,8 @@ class StoreLocatorViewModelTest {
     private val storesFromOrFavoriteInteractor: StoresFromSearchOrFavoritesInteractor = mock()
     private val storesManager: UserStoresManager = mock()
     private val locale = Locale.FRANCE
+    private val shoppingCart: ShoppingCart = mock()
+    private val usualProductsRepository: ProductSearchRepository = mock()
 
     private fun viewModel(storeType: StoreType) = StoreLocatorViewModel(
             locationSource = locationSource,
@@ -73,7 +79,8 @@ class StoreLocatorViewModelTest {
             syncAccountInteractor = syncAccountInteractor,
             storesManager = storesManager,
             userStoreType = storeType,
-            usualProductsRepository = mock()
+            usualProductsRepository = usualProductsRepository,
+            shoppingCart = shoppingCart
     )
 
     @Before
@@ -176,6 +183,7 @@ class StoreLocatorViewModelTest {
         val viewModel = viewModel(StoreType.DRIVE)
         given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(saveUserDrive.execute(eq(store), any())).willReturn(Completable.complete())
+        given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
 
         // When
         viewModel.saveStore(store, DRIVE)
@@ -316,6 +324,7 @@ class StoreLocatorViewModelTest {
         val store = storeDrive24
         val type = StoreType.DRIVE
         given(saveUserDrive.execute(eq(store), any())).willReturn(Completable.complete())
+        given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
 
         // When
         viewModel.saveStore(store, type).test()
@@ -369,6 +378,15 @@ class StoreLocatorViewModelTest {
         // Then
         verify(syncAccountInteractor).doSync()
 
+    }
+
+    @Test
+    fun should_notify_user_when_he_change_store_and_itm_cart_not_empty() {
+        val viewModel = viewModel(DRIVE)
+        given(shoppingCart.getItems(ITM)).willAnswer { listOf(mock<ShoppingCart.Item>()) }
+        viewModel.saveStore(store, storeType = DRIVE)
+                .test()
+                .assertError(SaveStoreITMCartNotEmptyException::class.java)
     }
 }
 

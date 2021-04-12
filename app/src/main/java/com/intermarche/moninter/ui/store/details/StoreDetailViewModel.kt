@@ -19,7 +19,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -33,8 +35,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.ItmSchedulers.io
-import com.intermarche.moninter.ext.rx.ItmSchedulers.mainThread
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
@@ -48,7 +48,6 @@ import com.intermarche.moninter.ui.store.details.StoreFeedbackViewModel
 import com.intermarche.moninter.ui.store.details.StoreMessageViewModel
 import com.intermarche.moninter.ui.store.details.StoreOpeningViewModel
 import com.intermarche.moninter.ui.widget.LoadingButton
-import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
 import org.json.JSONObject
@@ -66,19 +65,21 @@ class StoreDetailViewModelFactory(private val locationSource: LocationSource,
                                   private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
                                   private val gasStationUseCase: GasStationUseCase,
                                   private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                                  private val tagContext: TagContext) {
+                                  private val tagContext: TagContext,
+                                  private val shoppingCart: ShoppingCart,
+                                  private val usualProductsRepository: ProductSearchRepository) {
     fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, storesManager,
                                                                           userProfile, saveDriveStore, saveLoyaltyStore, syncAccountInteractor,
                                                                           storeNextTimeSlotInteractor, gasStationUseCase, store, storeType,
-                                                                          tagContext)
+                                                                          tagContext, shoppingCart = shoppingCart, usualProductsRepository = usualProductsRepository)
 }
 
 /**
  * ViewModel that describes a [Store] in details
  */
 class StoreDetailViewModel(private val locationSource: LocationSource,
-                           storesManager: UserStoresManager,
-                           userProfile: UserProfile,
+                           private val storesManager: UserStoresManager,
+                           private val userProfile: UserProfile,
                            private val saveDriveStore: SaveUserDriveStoreInteractor,
                            private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
                            private val syncAccountInteractor: SyncAccountInteractor,
@@ -86,13 +87,16 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
                            private val gasStationUseCase: GasStationUseCase,
                            private val store: Store,
                            private val storeType: StoreType,
-                           private val tagContext: TagContext) : ViewModel(), LifecycleObserver {
+                           private val tagContext: TagContext,
+                           private val shoppingCart: ShoppingCart,
+                           private val usualProductsRepository: ProductSearchRepository) : ViewModel(), LifecycleObserver, ChangeStoreManager by ChangeStoreManagerImp(userProfile, storesManager, shoppingCart, saveLoyaltyStore, saveDriveStore, usualProductsRepository) {
 
     /* *********************************************
      * Listeners
      * *********************************************/
     var listener: Listener? = null
     var eventLabelChooseStore: String = "${store.id}::${store.fullStoreName}"
+
 
     interface Listener {
         fun onPhoneCall(phoneNumber: String)
@@ -157,6 +161,10 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     val isPrivate: Boolean = store.isPrivate
 
+    fun setLoading(state:Boolean){
+        saveInProgress.set(state)
+    }
+
     /* *********************************************
      * Hooks
      * *********************************************/
@@ -171,7 +179,9 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         if (view is LoadingButton) {
             Timber.e(view.eventLabel)
         }
-        compositeDisposables += saveStore(store, storeType)
+        compositeDisposables += saveStore(store, storeType, force = false)
+                .doOnSubscribe { saveInProgress.set(true) }
+                .doFinally { saveInProgress.set(false) }
                 .subscribe(
                         {
                             listener?.onStoreChosen(store)
@@ -181,16 +191,6 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
                         }
                 )
     }
-
-    private fun saveStore(store: Store, storeType: StoreType): Completable =
-            when (storeType) {
-                DRIVE -> saveDriveStore.execute(store)
-                LOYALTY -> saveLoyaltyStore.execute(store)
-            }.subscribeOn(io())
-                    .observeOn(mainThread())
-                    .doOnSubscribe { saveInProgress.set(true) }
-                    .doFinally { saveInProgress.set(false) }
-
 
     fun onGoto(view: View) {
         compositeDisposables += getLastKnownLocation(view.context)

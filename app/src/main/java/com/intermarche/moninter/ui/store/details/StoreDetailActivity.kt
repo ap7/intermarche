@@ -9,6 +9,7 @@ import com.CritizrSDK.CritizrSDK
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.StoreDetailActivityBinding
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.PrivateStoreException
@@ -20,6 +21,8 @@ import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
 import com.intermarche.moninter.ui.store.StoreDetailViewModel
 import com.intermarche.moninter.ui.store.StoreDetailViewModel.Listener
 import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
@@ -58,6 +61,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         }
     }
 
+    private lateinit var storeType: StoreType
     private val compositeDisposable = CompositeDisposable()
 
     @Inject lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactory
@@ -79,7 +83,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         injector.appComponent().inject(this)
 
         store = intent.getParcelableExtra(EXTRA_STORE)
-        val storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
+        storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
         storeDetailViewModel = getViewModel {
             storeDetailViewModelFactory.supply(store, storeType)
@@ -149,6 +153,24 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
 
     override fun onSaveUserStoreError(error: Throwable) {
         when (error) {
+            is SaveStoreITMCartNotEmptyException -> {
+                showAlertDialog {
+                    setTitle(getString(string.change_store_dialog_title))
+                    setMessage(getString(string.change_store_dialog_mesage))
+                    setNegativeButton(getString(string.change_store_dialog_stay)) { _, i ->
+                    }
+                    setPositiveButton(getString(string.change_store_dialog_change)) { _, _ ->
+                        storeDetailViewModel.saveStore(store, storeType, true)
+                                .doOnSubscribe { storeDetailViewModel.setLoading(true) }
+                                .doFinally { storeDetailViewModel.setLoading(false) }
+                                .subscribe({
+                                               onStoreChosen(store)
+                                           }, {
+                                               onSaveUserStoreError(error)
+                                           })
+                    }
+                }
+            }
             is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store).show(supportFragmentManager, "TAG_PRIVATE_STORE")
             else -> displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
         }

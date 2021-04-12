@@ -1,9 +1,13 @@
 package com.intermarche.moninter.ui.store.details
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.cart.CartType.ITM
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -19,13 +23,17 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data
+import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
 import com.intermarche.moninter.ui.store.StoreDetailViewModel
 import com.intermarche.moninter.ui.store.StoreDetailViewModel.Listener
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.UIStoreType.BOTH
 import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -33,6 +41,7 @@ import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
@@ -54,7 +63,8 @@ class StoreDetailViewModelTest {
     @Mock lateinit var storesManager: UserStoresManager
     @Mock lateinit var gasStationUseCase: GasStationUseCase
     @Mock lateinit var storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor
-
+    @Mock lateinit var mockPreferences: SharedPreferences
+    @Mock lateinit var shoppingCart: ShoppingCart
     val store = Store(
             id = "id",
             tradeNameLabel = "tradeName",
@@ -70,6 +80,7 @@ class StoreDetailViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        FeatureFlippingLocal.init(mockPreferences)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
         given(syncAccountInteractor.doSync()).willReturn(Completable.complete())
     }
@@ -141,16 +152,17 @@ class StoreDetailViewModelTest {
     @Test
     fun should_invoke_save_then_invoke_listener_when_user_requested_save() {
         // Given
+        given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(any<Store>(), ArgumentMatchers.isNull())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(any<Store>(), ArgumentMatchers.isNotNull())).willReturn(Completable.complete())
 
         // When
         viewModel.onChoose(mock())
 
         // Then
         inOrder(saveUserDrive, listener) {
-            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNull())
+            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNotNull())
             verify(listener).onStoreChosen(eq(store))
         }
     }
@@ -177,14 +189,15 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(any<Store>(), ArgumentMatchers.isNull())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(any<Store>(), ArgumentMatchers.isNotNull())).willReturn(Completable.complete())
+        given(shoppingCart.getItems(ITM)).willAnswer { emptyList<ShoppingCart.Item>() }
 
         // When
         viewModel.onChoose(mock())
 
         // Then
         inOrder(saveUserDrive, listener) {
-            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNull())
+            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNotNull())
             verify(listener).onStoreChosen(eq(store))
         }
     }
@@ -235,14 +248,15 @@ class StoreDetailViewModelTest {
         // Given
         val viewModel = storeDetailViewModel()
         viewModel.listener = listener
-        given(saveUserDrive.execute(eq(store), ArgumentMatchers.isNull())).willReturn(Completable.error(RuntimeException("Test error")))
+        given(saveUserDrive.execute(eq(store), ArgumentMatchers.isNotNull())).willReturn(Completable.error(RuntimeException("Test error")))
+        given(shoppingCart.getItems(ITM)).willReturn(emptyList())
 
         // When
         viewModel.onChoose(mock())
 
         // Then
         inOrder(saveUserDrive, listener) {
-            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNull())
+            verify(saveUserDrive).execute(eq(store), ArgumentMatchers.isNotNull())
             verify(listener).onSaveUserStoreError(any())
         }
     }
@@ -276,6 +290,14 @@ class StoreDetailViewModelTest {
 
     }
 
+    @Test
+    fun should_notify_user_when_he_change_store_and_itm_cart_not_empty() {
+        given(shoppingCart.getItems(ITM)).willAnswer { listOf(mock<ShoppingCart.Item>()) }
+        storeDetailViewModel().saveStore(store, storeType = DRIVE)
+                .test()
+                .assertError(SaveStoreITMCartNotEmptyException::class.java)
+    }
+
     private fun storeDetailViewModel(locationSource: LocationSource = this.locationSource,
                                      userProfile: UserProfile = this.userProfile,
                                      storesManager: UserStoresManager = this.storesManager,
@@ -286,5 +308,5 @@ class StoreDetailViewModelTest {
                                      gasStationUseCase: GasStationUseCase = this.gasStationUseCase,
                                      store: Store = this.store,
                                      storeType: StoreType = DRIVE) =
-            StoreDetailViewModel(locationSource, storesManager, userProfile, saveUserDriveStoreInteractor, saveUserLoyaltyStoreInteractor, syncAccountInteractor, storeNextTimeSlotInteractor, gasStationUseCase, store, storeType, mock())
+            StoreDetailViewModel(locationSource, storesManager, userProfile, saveUserDriveStoreInteractor, saveUserLoyaltyStoreInteractor, syncAccountInteractor, storeNextTimeSlotInteractor, gasStationUseCase, store, storeType, mock(), shoppingCart, mock())
 }

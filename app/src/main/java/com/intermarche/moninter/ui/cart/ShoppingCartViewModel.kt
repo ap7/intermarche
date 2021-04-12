@@ -138,14 +138,14 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
                         animations)
     }
 
-    fun observeShoppingCartV2(): Observable<Triple<Boolean, Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>>> {
+    fun observeShoppingCartV2(): Observable<FourUple<Boolean, Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>, Boolean>> {
         return Observables.combineLatest(
                 shoppingCart.observeItemsCarts().distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
                 observeStoreEcommerceStatus(),
                 shoppingCart.alcoholPresentObservable().distinctUntilChanged()
         ) { sellerToItems, universes, eCommerceStatus, isPresentAlcoholProduct ->
-            Triple(eCommerceStatus, isPresentAlcoholProduct, mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2))
+            FourUple(eCommerceStatus, isPresentAlcoholProduct, mapToCartUiV2(sellerToItems, universes, shoppingCart.lastValorisationForCartsV2), shoppingCart.countUniqueMkp > 0)
         }
     }
 
@@ -214,13 +214,13 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
 
-    fun deleteUnavailableItems(onDeleted:(List<Pair<Product, Int>>)->Unit, onDeletedFail: () -> Unit) {
+    fun deleteUnavailableItems(onDeleted: (List<Pair<Product, Int>>) -> Unit, onDeletedFail: () -> Unit) {
         val unAvailable = shoppingCart.getItems(ITM).filter { !it.product.isAvailable }
         val undoRemove = unAvailable
                 .map {
                     Pair(it.product, it.quantityIncrementCount)
                 }
-        deleteListItems(items = unAvailable,observer = object :CompletableObserver{
+        deleteListItems(items = unAvailable, observer = object : CompletableObserver {
             override fun onComplete() {
                 onDeleted(undoRemove)
             }
@@ -238,8 +238,8 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
 
     }
 
-    private fun deleteListItems(items: List<Item>,observer: CompletableObserver?=null) {
-        shoppingCart.delete(items,observer)
+    private fun deleteListItems(items: List<Item>, observer: CompletableObserver? = null) {
+        shoppingCart.delete(items, observer)
     }
 
     fun addListOfProductToCart(productsQuantity: List<Pair<Product, Int>>) {

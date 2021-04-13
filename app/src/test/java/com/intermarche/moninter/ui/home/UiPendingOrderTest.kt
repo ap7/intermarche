@@ -39,9 +39,9 @@ class UiPendingOrderTest {
                                       title = "Bonjour Jean Michel",
                                       pickUpDateTime = "À retirer le 06/03 à 10:00",
                                       accessModeImageRes = R.drawable.ic_drive,
-                                      status = "Validée",
-                                      statusColorRes = R.color.order_status_pending)
-        Truth.assertThat(order.toUiPendingOrder(androidResources, "Jean Michel", Locale.FRANCE)).isEqualTo(expected)
+                                      status = "Confirmée",
+                                      statusColorRes = androidResources.getColor(R.color.order_status_pending))
+        Truth.assertThat(order.toUiPendingOrder(androidResources, "Jean Michel", Locale.FRANCE, null)).isEqualTo(expected)
     }
 
     @Test
@@ -51,8 +51,8 @@ class UiPendingOrderTest {
                                       title = "Bonjour Jean Michel",
                                       pickUpDateTime = "En livraison le 06/03 à 10:00",
                                       accessModeImageRes = R.drawable.ic_shipping,
-                                      status = "Validée",
-                                      statusColorRes = R.color.order_status_pending)
-        Truth.assertThat(order.toUiPendingOrder(androidResources, "Jean Michel", Locale.FRANCE)).isEqualTo(expected)
+                                      status = "Confirmée",
+                                      statusColorRes = androidResources.getColor(R.color.order_status_pending))
+        Truth.assertThat(order.toUiPendingOrder(androidResources, "Jean Michel", Locale.FRANCE, null)).isEqualTo(expected)
     }
 }

@@ -22,7 +22,7 @@ class PendingOrderViewManager(private val view: View,
         pickupTimeView.wording = uiOrder.pickUpDateTime
         orderStatusView.apply {
             wording = uiOrder.status
-            setBackgroundResource(uiOrder.statusColorRes)
+            setBackgroundColor(uiOrder.statusColorRes)
         }
         view.setOnClickListener { onOrderClicked(uiOrder.order) }
         accessModeImageView.setImageResource(uiOrder.accessModeImageRes)

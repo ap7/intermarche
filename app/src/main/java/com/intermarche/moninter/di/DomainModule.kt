@@ -7,8 +7,25 @@ import com.intermarche.moninter.data.network.account.activation.NetworkEmailActi
 import com.intermarche.moninter.data.network.faq.FAQRepositoryImp
 import com.intermarche.moninter.data.network.mobileLanding.MobileLandingImp
 import com.intermarche.moninter.data.network.product.details.ScoreLevelsRepositoryImp
-import com.intermarche.moninter.domain.*
-import com.intermarche.moninter.domain.account.*
+import com.intermarche.moninter.domain.DynamicPositionsRepository
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.ResetAppDataManager
+import com.intermarche.moninter.domain.ResetAppDataUseCase
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.EmailActivationRepository
+import com.intermarche.moninter.domain.account.GetOptInsUseCase
+import com.intermarche.moninter.domain.account.NewsletterService
+import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
+import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.account.SyncAccountService
+import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
+import com.intermarche.moninter.domain.account.UpdateProfileInteractor
+import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
+import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -45,19 +62,29 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
-import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
+import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.stickers.StickersUseCase
-import com.intermarche.moninter.domain.store.*
+import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
+import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
-import com.intermarche.moninter.domain.store.shop.*
+import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
+import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
+import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
+import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.DefaultNow
@@ -366,7 +393,12 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideGasStationUseCase(gasStationRepository: GasStationRepository)
-        = GasStationUseCase(gasStationRepository)
+    fun provideGasStationUseCase(gasStationRepository: GasStationRepository) = GasStationUseCase(gasStationRepository)
+
+    @Provides
+    @Singleton
+    fun provideRemoteOrderStatusConfigUseCase(remoteOrderStatusRepository: RemoteOrderStatusRepository): GetRemoteOrderStatusConfigUseCase {
+        return GetRemoteOrderStatusConfigUseCase(remoteOrderStatusRepository)
+    }
 }
 

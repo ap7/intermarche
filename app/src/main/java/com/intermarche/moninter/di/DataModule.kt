@@ -98,6 +98,7 @@ import com.intermarche.moninter.data.network.product.search.ProductsSearchRespon
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
 import com.intermarche.moninter.data.network.remoteconfig.RemoteAssetsRepoImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemoteBannersRepositoryImpl
+import com.intermarche.moninter.data.network.remoteconfig.RemoteOrderStatusRepositoryImpl
 import com.intermarche.moninter.data.network.remoteconfig.RemotePilotPdvRepoImpl
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsApi
 import com.intermarche.moninter.data.network.shopAnimations.ShopAnimationsNetworkRepository
@@ -160,6 +161,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
@@ -219,12 +221,12 @@ class DataModule {
                                  userSession: UserSession): SyncAccountService {
 
         return NetworkSyncAccountService(accountService = accountService,
-                onlinePreferences = onlinePreferences,
-                gson = gson,
-                authStateManager = authStateManager,
-                cartSyncer = cartSyncer,
-                userCacheService = userCacheService,
-                userSession = userSession)
+                                         onlinePreferences = onlinePreferences,
+                                         gson = gson,
+                                         authStateManager = authStateManager,
+                                         cartSyncer = cartSyncer,
+                                         userCacheService = userCacheService,
+                                         userSession = userSession)
     }
 
     @Provides
@@ -422,7 +424,7 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideBilanConsoSavingsRepository(api:BilanConsoApi): BilanConsoSavingsRepository {
+    fun provideBilanConsoSavingsRepository(api: BilanConsoApi): BilanConsoSavingsRepository {
         return BilanConsoSavingsRepositoryImp(api)
     }
 
@@ -534,10 +536,10 @@ class DataModule {
     @Singleton
     fun provideLoyaltyCache(gson: Gson, diskLruCache: DiskLruCache): Cache<LoyaltyState> {
         return LRUPersistentCache(gson = gson,
-                type = LoyaltyState::class.java,
-                diskLruCache = diskLruCache,
-                defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
-                shouldExpire = false)
+                                  type = LoyaltyState::class.java,
+                                  diskLruCache = diskLruCache,
+                                  defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)),
+                                  shouldExpire = false)
     }
 
     @Provides
@@ -588,10 +590,10 @@ class DataModule {
                                  voucherBrandsCache: Cache<Array<VoucherFilter>>,
                                  catalinaEncrypter: CatalinaEncrypter): VoucherRepository {
         return NetworkVoucherRepository(voucherApi = voucherApi,
-                voucherCache = voucherCache,
-                voucherStatusCache = voucherStatusCache,
-                voucherFiltersCache = voucherBrandsCache,
-                catalinaEncrypter = catalinaEncrypter)
+                                        voucherCache = voucherCache,
+                                        voucherStatusCache = voucherStatusCache,
+                                        voucherFiltersCache = voucherBrandsCache,
+                                        catalinaEncrypter = catalinaEncrypter)
     }
 
     @Provides
@@ -852,6 +854,12 @@ class DataModule {
     @Singleton
     fun provideGasStationRepository(gasStationApi: GasStationApi): GasStationRepository {
         return GasStationRepositoryImp(gasStationApi)
+    }
+
+    @Provides
+    @Singleton
+    fun provideRemoteOrderStatusRepository(remoteConfigContract: RemoteConfigContract): RemoteOrderStatusRepository {
+        return RemoteOrderStatusRepositoryImpl(remoteConfigContract)
     }
 
 }

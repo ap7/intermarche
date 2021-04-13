@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.isActive
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.resolveQuantity
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.product.ReadOnlyProductView
 import com.intermarche.moninter.ui.shared.views.product.UiReadOnlyProduct
@@ -67,9 +68,9 @@ class OrderViewManager(private val view: RecyclerView,
         view.show(animated = true)
     }
 
-    fun setData(order: OrderPlaced) {
+    fun setData(order: OrderPlaced, remoteOrderStatusConfig: RemoteOrderStatusConfig?) {
         val resources = AndroidResources(view.context)
-        val itemList = mutableListOf<Item>(order.toUiOrderDetailsRecap(resources))
+        val itemList = mutableListOf<Item>(order.toUiOrderDetailsRecap(resources, remoteOrderStatusConfig = remoteOrderStatusConfig))
                 .apply { addAll(order.toProductList(resources = resources)) }
 
         orderAdapter.setItems(itemList)
@@ -89,11 +90,12 @@ class OrderViewManager(private val view: RecyclerView,
 }
 
 fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
-                                      locale: Locale = Locale.getDefault()) =
+                                      locale: Locale = Locale.getDefault(),
+                                      remoteOrderStatusConfig: RemoteOrderStatusConfig? = null) =
         UiOrderDetailsRecap(recapItem = this,
                             orderNumber = orderNumber,
-                            statusLabel = toStatusLabel(resources),
-                            statusColorRes = toStatusColorRes(),
+                            statusLabel = toStatusLabel(resources, remoteOrderStatusConfig),
+                            statusColorRes = toStatusColorRes(resources, remoteOrderStatusConfig),
                             pickUpDateTime = toPickUpDateTimeLabel(locale),
                             accessModeLabel = deliveryMethod.toLabel(resources),
                             accessModeImageRes = deliveryMethod.toImageRes(),

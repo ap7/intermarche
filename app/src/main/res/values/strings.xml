@@ -569,8 +569,8 @@
     <string name="cart_image_content_description">image de panier</string>
 
     <!-- Order Status-->
-    <string name="order_status_pending_validation">En attente de validation</string>
-    <string name="order_status_confirmed">Validée</string>
+    <string name="order_status_pending_validation">Enregistrée</string>
+    <string name="order_status_confirmed">Confirmée</string>
     <string name="order_status_in_preparation">En préparation</string>
     <string name="order_status_ready">Préparée</string>
     <string name="order_status_in_delivery">En livraison</string>
@@ -580,8 +580,8 @@
     <string name="order_status_contact_store">Contactez votre magasin</string>
 
     <!-- Order Status_2-->
-    <string name="order_status_pending_2">En attente de validation</string>
-    <string name="order_status_validated_2">Validée</string>
+    <string name="order_status_pending_2">Enregistrée</string>
+    <string name="order_status_validated_2">Confirmée</string>
     <string name="order_status_preparation_in_progress">En préparation</string>
     <string name="order_status_prepared">En préparation</string>
     <string name="order_status_delivery_in_progress">En chemin</string>

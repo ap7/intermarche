@@ -17,6 +17,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.order.Data
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -55,7 +56,7 @@ class AccountOrdersViewModelTest {
     fun should_have_only_one_order_history() {
         given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(listOf(order.copy(status = Status.DELIVERED))) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
+        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, mock())
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(2)
 
@@ -67,7 +68,7 @@ class AccountOrdersViewModelTest {
     fun should_have_only_one_ongoing_order() {
         given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(listOf(order.copy(status = Status.READY))) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
+        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, mock())
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(2)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -83,7 +84,7 @@ class AccountOrdersViewModelTest {
 
         given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(orders) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
+        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, mock())
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(5)
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -104,7 +105,7 @@ class AccountOrdersViewModelTest {
 
         given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just<List<OrderPlaced>>(emptyList()) }
-        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
+        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, mock())
         viewModel.refresh()
         assertThat(viewModel.ordersViewModel).hasSize(0)
         assertThat(viewModel.emptyStateViewModel.get()).isNotNull()

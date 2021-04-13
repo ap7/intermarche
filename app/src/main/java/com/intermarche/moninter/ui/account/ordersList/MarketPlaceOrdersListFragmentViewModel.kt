@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.domain.order.OrderPlacedV2CreationInProgress
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -24,7 +25,8 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
-class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase: OrderPlacedPageUseCase) : ViewModel() {
+class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase: OrderPlacedPageUseCase,
+                                             private val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) : ViewModel() {
     val disposables: CompositeDisposable = CompositeDisposable()
     var pageIndex = 0
     var totalOrder = -1
@@ -107,9 +109,10 @@ class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase:
     }
 
     private fun OrderPlacedV2.toViewHolder(): AutobindedViewModel {
+        val orderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
         return when (this) {
-            is OrderPlacedV2Created -> OrderPlacedItemViewHolder(this)
-            is OrderPlacedV2CreationInProgress -> OrderPlacedCreationInProgressItemView(this)
+            is OrderPlacedV2Created -> OrderPlacedItemViewHolder(this, orderStatusConfig)
+            is OrderPlacedV2CreationInProgress -> OrderPlacedCreationInProgressItemView(this, orderStatusConfig)
         }
     }
 

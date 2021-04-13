@@ -6,6 +6,7 @@ import com.intermarche.moninter.core.toStatusColorRes
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.pickupDateTime
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.system.AndroidResources
 import org.threeten.bp.format.DateTimeFormatter
@@ -22,13 +23,14 @@ data class UiPendingOrder(val order: OrderPlaced,
 
 fun OrderPlaced.toUiPendingOrder(androidResources: AndroidResources,
                                  firstName: String?,
-                                 locale: Locale = Locale.getDefault()) = UiPendingOrder(order = this,
-                                                                                        title = androidResources.getString(R.string.home_hello_title, firstName?.let { it }
-                                                                                                ?: ""),
-                                                                                        pickUpDateTime = toPickUpDateTimeLabel(androidResources, locale),
-                                                                                        accessModeImageRes = deliveryMethod.toImageRes(),
-                                                                                        status = toStatusLabel(androidResources),
-                                                                                        statusColorRes = toStatusColorRes())
+                                 locale: Locale = Locale.getDefault(),
+                                 remoteOrderStatusConfig: RemoteOrderStatusConfig?) = UiPendingOrder(order = this,
+                                                                                                    title = androidResources.getString(R.string.home_hello_title, firstName?.let { it }
+                                                                                                            ?: ""),
+                                                                                                    pickUpDateTime = toPickUpDateTimeLabel(androidResources, locale),
+                                                                                                    accessModeImageRes = deliveryMethod.toImageRes(),
+                                                                                                    status = toStatusLabel(androidResources, remoteOrderStatusConfig),
+                                                                                                    statusColorRes = toStatusColorRes(androidResources, remoteOrderStatusConfig))
 
 
 private fun OrderPlaced.toPickUpDateTimeLabel(androidResources: AndroidResources, locale: Locale = Locale.getDefault()): String {

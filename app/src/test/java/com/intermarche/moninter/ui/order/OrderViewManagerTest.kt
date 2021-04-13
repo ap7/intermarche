@@ -27,8 +27,8 @@ class OrderViewManagerTest {
         val order = order.copy(status = OrderPlaced.Status.CONFIRMED)
         val expected = UiOrderDetailsRecap(data.domain.orders[0],
                                            orderNumber = "orderNumber",
-                                           statusLabel = "Validée",
-                                           statusColorRes = R.color.order_status_pending,
+                                           statusLabel = "Confirmée",
+                                           statusColorRes = resources.getColor(R.color.order_status_pending),
                                            pickUpDateTime = "Lundi 06/03 à 10:00",
                                            accessModeLabel = "Drive",
                                            accessModeImageRes = R.drawable.ic_drive,

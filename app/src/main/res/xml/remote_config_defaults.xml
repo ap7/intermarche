@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <defaultsMap>
+    <entry>
+        <key>orderStatus</key>
+        <value>
+            {"mkp":[{"status":"CREATION_IN_PROGRESS","label":"Enregistrée","color":"F48A3A"},{"status":"PENDING","label":"Enregistrée","color":"F48A3A"},{"status":"VALIDATED","label":"Confirmée","color":"F48A3A"},{"status":"PREPARATION_IN_PROGRESS","label":"En préparation","color":"F48A3A"},{"status":"PREPARED","label":"En préparation","color":"F48A3A"},{"status":"DELIVERY_IN_PROGRESS","label":"En chemin","color":"F48A3A"},{"status":"DELIVERED","label":"Livrée","color":"F48A3A"},{"status":"REFUSED","label":"Refusée","color":"E2001A"},{"status":"CLOSED","label":"Terminée","color":"26845F"},{"status":"REFUNDED","label":"Remboursée","color":"26845F"},{"status":"INCIDENT_OPEN","label":"Incident ouvert","color":"F48A3A"},{"status":"CANCELED","label":"Annulée","color":"999999"}],"itm":[{"status":"ATTENTE_VALIDATION","label":"Enregistrée","color":"F48A3A"},{"status":"VALIDEE","label":"Confirmée","color":"F48A3A"},{"status":"EN_PREPARATION","label":"En préparation","color":"F48A3A"},{"status":"PREPAREE","label":"Préparée","color":"8CBD32"},{"status":"EN_LIVRAISON","label":"En livraison","color":"F48A3A"},{"status":"LIVREE","label":"Livrée","color":"8CBD32"},{"status":"REFUSEE","label":"Refusée","color":"999999"},{"status":"ANNULEE","label":"Annulée","color":"999999"},{"status":"CONTACT_MAGASIN","label":"Contactez votre magasin","color":"EF1033"}]}
+        </value>
+    </entry>
 	<entry>
 		<key>DynamicUI</key>
 		<value>{

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.order
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import kotlinx.android.parcel.Parcelize
@@ -78,4 +79,16 @@ data class OrderPlaced(
         CANCELED,
         CONTACT_STORE
     }
+}
+
+fun Status.toOriginalString(): String = when (this) {
+    Status.PENDING_VALIDATION -> "ATTENTE_VALIDATION"
+    Status.CONFIRMED -> "VALIDEE"
+    Status.IN_PREPARATION -> "EN_PREPARATION"
+    Status.READY -> "PREPAREE"
+    Status.IN_DELIVERY -> "EN_LIVRAISON"
+    Status.DELIVERED -> "LIVREE"
+    Status.DENIED -> "REFUSEE"
+    Status.CANCELED -> "ANNULEE"
+    Status.CONTACT_STORE -> "CONTACT_MAGASIN"
 }

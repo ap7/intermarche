@@ -19,6 +19,8 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.isActive
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -38,11 +40,11 @@ import java.util.Currency
 import java.util.Locale
 
 
-class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository, private val userLocalStoreRepository: UserLocalStoreRepository) {
-    fun supply(isSav: Boolean = false) = if (!isSav) AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository) else SavOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
+class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository, private val userLocalStoreRepository: UserLocalStoreRepository, val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) {
+    fun supply(isSav: Boolean = false) = if (!isSav) AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, remoteOrderStatusConfigUseCase) else SavOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, remoteOrderStatusConfigUseCase)
 }
 
-open class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository, private val userLocalStoreRepository: UserLocalStoreRepository) : ViewModel(), LifecycleObserver {
+open class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository, private val userLocalStoreRepository: UserLocalStoreRepository, val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) : ViewModel(), LifecycleObserver {
 
     //================================================
     // Listener
@@ -80,7 +82,8 @@ open class AccountOrdersViewModel(val resources: AndroidResources, context: Cont
                                                     withStoreDetails = true,
                                                     withBillingAddress = false,
                                                     resultCount = 999,
-                                                    storeId = userLocalStoreRepository.getLocalStore()?.id ?: "")
+                                                    storeId = userLocalStoreRepository.getLocalStore()?.id
+                                                            ?: "")
                         .subscribeOn(ItmSchedulers.io())
                         .doOnSubscribe { isLoading.set(true) }
                         .doFinally { isLoading.set(false) }
@@ -90,6 +93,7 @@ open class AccountOrdersViewModel(val resources: AndroidResources, context: Cont
     }
 
     open fun onOrdersLoaded(orders: List<OrderPlaced>) {
+        val OrderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
         ordersViewModel.clear()
         if (orders.isEmpty()) {
             listener?.onDisplayEmptyState()
@@ -101,9 +105,9 @@ open class AccountOrdersViewModel(val resources: AndroidResources, context: Cont
             val (onGoingOrders, finishedOrders) = orders.partition { it.isActive }
             ordersViewModel.apply {
                 if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_ongoing))
-                addAll(onGoingOrders.map { order -> AccountOrderViewModel(order, resources, listener) })
+                addAll(onGoingOrders.map { order -> AccountOrderViewModel(order, resources, OrderStatusConfig, listener) })
                 if (finishedOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_history))
-                addAll(finishedOrders.map { AccountOrderViewModel(it, resources, listener) })
+                addAll(finishedOrders.map { AccountOrderViewModel(it, resources, remoteOrderStatusConfigUseCase.remoteOrderStatusConfig, listener) })
             }
             emptyStateViewModel.set(null)
 
@@ -131,7 +135,7 @@ open class AccountOrdersViewModel(val resources: AndroidResources, context: Cont
     }
 }
 
-class SavOrdersViewModel(resources: AndroidResources, context: Context, userProfile: UserProfile, ordersPlacedRepository: OrdersPlacedRepository, userLocalStoreRepository: UserLocalStoreRepository) : AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository) {
+class SavOrdersViewModel(resources: AndroidResources, context: Context, userProfile: UserProfile, ordersPlacedRepository: OrdersPlacedRepository, userLocalStoreRepository: UserLocalStoreRepository, remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) : AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, remoteOrderStatusConfigUseCase) {
     override fun onOrdersLoaded(orders: List<OrderPlaced>) {
         ordersViewModel.clear()
         if (orders.isEmpty()) {
@@ -143,7 +147,7 @@ class SavOrdersViewModel(resources: AndroidResources, context: Context, userProf
             listener?.onDisplayOrders()
             ordersViewModel.addAll(
                     orders.map {
-                        AccountOrderViewModel(it, resources, listener)
+                        AccountOrderViewModel(it, resources, remoteOrderStatusConfigUseCase.remoteOrderStatusConfig, listener)
                     })
             emptyStateViewModel.set(null)
 
@@ -152,7 +156,7 @@ class SavOrdersViewModel(resources: AndroidResources, context: Context, userProf
     }
 }
 
-class AccountOrderViewModel(val order: OrderPlaced, resources: AndroidResources, val listener: Listener?, override val layout: Int = R.layout.orders_list_item, override val variable: Int = BR.model) : AutobindedViewModel {
+class AccountOrderViewModel(val order: OrderPlaced, resources: AndroidResources, private val remoteOrderStatusConfig: RemoteOrderStatusConfig?, val listener: Listener?, override val layout: Int = R.layout.orders_list_item, override val variable: Int = BR.model) : AutobindedViewModel {
 
     //================================================
     // Exposed data
@@ -164,8 +168,8 @@ class AccountOrderViewModel(val order: OrderPlaced, resources: AndroidResources,
                                            resources.getPluralString(R.plurals.account_orders_item_count, order.itemCount, order.itemCount),
                                            PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), order.totalPayable))
     val orderStoreName = order.getStoreLabel(resources)
-    val orderStatus = order.toStatusLabel(resources)
-    val orderStatusColor = order.toStatusColorRes()
+    val orderStatus = order.toStatusLabel(resources, remoteOrderStatusConfig)
+    val orderStatusColor = order.toStatusColorRes(resources, remoteOrderStatusConfig)
     val deliveryMethodDrawable = order.deliveryMethod.toImageRes()
 
     fun onClick(view: View) {

@@ -66,7 +66,7 @@ class OrderDetailsRecapView(override val view: View,
         }
         statusView.apply {
             compoundDrawablesRelative[0].tint(view.context.getColorCompat(R.color.white))
-            setBackgroundResource(item.statusColorRes)
+            setBackgroundColor(item.statusColorRes)
             wording = item.statusLabel
         }
         if (item.shouldShowCancellationStatus) {

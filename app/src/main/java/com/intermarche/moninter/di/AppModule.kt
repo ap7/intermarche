@@ -58,7 +58,6 @@ import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteracto
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -89,6 +88,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.sav.SavRepository
 import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
@@ -128,13 +128,17 @@ import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModel
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
+import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
+import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
+import com.intermarche.moninter.ui.account.management.AccountViewModel
+import com.intermarche.moninter.ui.account.management.ItmConnectProvider
+import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
@@ -144,6 +148,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.onboarding.Smar
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
+import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavContactFormThemesViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesViewModelFactory
@@ -161,11 +166,10 @@ import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewMode
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
-import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModelFactory
-import com.intermarche.moninter.ui.account.management.*
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
+import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
@@ -177,7 +181,6 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactor
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
-import com.intermarche.moninter.ui.home.v2.HomeUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModelFactory
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
 import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
@@ -414,8 +417,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideHomeUniversesViewModelFactory(usecase: GetUniversesUseCase,
-                                         storesManager: UserStoresManager,
-                                         getDynamicUiUseCase: GetDynamicUiUseCase): HomeUniversesViewModel {
+                                             storesManager: UserStoresManager,
+                                             getDynamicUiUseCase: GetDynamicUiUseCase): HomeUniversesViewModel {
         return HomeUniversesViewModel(usecase, getDynamicUiUseCase)
     }
 
@@ -438,7 +441,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideShoppingCartToolbarViewModelFactory(shoppingCart: ShoppingCart,
-                                            storesManager: UserStoresManager): ShoppingCartToolbarViewModelFactory {
+                                                   storesManager: UserStoresManager): ShoppingCartToolbarViewModelFactory {
         return ShoppingCartToolbarViewModelFactory(shoppingCart, storesManager)
     }
 
@@ -570,8 +573,9 @@ class AppModule(private val application: Application) {
     fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context,
                                              ordersPlacedRepository: OrdersPlacedRepository,
                                              userProfile: UserProfile,
-                                             userLocalStoreRepository: UserLocalStoreRepository) =
-            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository)
+                                             userLocalStoreRepository: UserLocalStoreRepository,
+                                             remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) =
+            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository, userLocalStoreRepository, remoteOrderStatusConfigUseCase)
 
 
     @Provides
@@ -716,8 +720,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideScanResultViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources):ScanResultViewModelFactory{
-        return ScanResultViewModelFactory(storesManager, shoppingCart,userSession,tagContext,resources)
+    fun provideScanResultViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, resources: AndroidResources): ScanResultViewModelFactory {
+        return ScanResultViewModelFactory(storesManager, shoppingCart, userSession, tagContext, resources)
     }
 
     @Provides
@@ -833,8 +837,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor,shoppingCart: ShoppingCart,userSession: UserSession,tagContext: TagContext,isHighlightShownUseCase: IsHighlightShownUseCase): BarCodeViewModeSearchFactory {
-        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor,shoppingCart,userSession,tagContext, isHighlightShownUseCase)
+    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, isHighlightShownUseCase: IsHighlightShownUseCase): BarCodeViewModeSearchFactory {
+        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor, shoppingCart, userSession, tagContext, isHighlightShownUseCase)
     }
 
     @Provides
@@ -859,29 +863,31 @@ class AppModule(private val application: Application) {
                              remoteHomeRowRepo: RemoteHomeRowRepo,
                              remoteAssetsRepo: RemoteAssetsRepo,
                              onlinePreferences: OnlinePreferences,
-                             remoteActionUseCase: RemoteActionUseCase): HomeViewModel {
+                             remoteActionUseCase: RemoteActionUseCase,
+                             remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
-                userProfile = userProfile,
-                storesManager = storesManager,
-                isHighlightShownUseCase = isHighlightShownUseCase,
-                prospectusProviderUseCase = prospectusProviderUseCase,
-                shopAnimationsRepository = shopAnimations,
-                orderPlacedRepository = ordersPlacedRepository,
-                loyaltyRepository = loyaltyRepository,
-                storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
-                getHomeGalleriesInteractor = getHomeGalleriesInteractor,
-                userSession = userSession,
-                getUserVoucherInteractor = getUserVouchersInteractor,
-                syncAccountInteractor = syncAccountInteractor,
-                androidResources = androidResources,
-                userLocalStoreRepository = userLocalStoreRepo,
-                tgtgRepository = TGTGRepository,
-                adsFactory = adsFactory,
-                tagContext = tagContext,
-                remoteHomeRowRepo = remoteHomeRowRepo,
-                remoteAssetsRepo = remoteAssetsRepo,
-                onlinePreferences = onlinePreferences,
-                remoteActionUseCase = remoteActionUseCase)
+                             userProfile = userProfile,
+                             storesManager = storesManager,
+                             isHighlightShownUseCase = isHighlightShownUseCase,
+                             prospectusProviderUseCase = prospectusProviderUseCase,
+                             shopAnimationsRepository = shopAnimations,
+                             orderPlacedRepository = ordersPlacedRepository,
+                             loyaltyRepository = loyaltyRepository,
+                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
+                             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
+                             userSession = userSession,
+                             getUserVoucherInteractor = getUserVouchersInteractor,
+                             syncAccountInteractor = syncAccountInteractor,
+                             androidResources = androidResources,
+                             userLocalStoreRepository = userLocalStoreRepo,
+                             tgtgRepository = TGTGRepository,
+                             adsFactory = adsFactory,
+                             tagContext = tagContext,
+                             remoteHomeRowRepo = remoteHomeRowRepo,
+                             remoteAssetsRepo = remoteAssetsRepo,
+                             onlinePreferences = onlinePreferences,
+                             remoteActionUseCase = remoteActionUseCase,
+                             remoteOrderStatusConfigUseCase = remoteOrderStatusConfigUseCase)
     }
 
     @Provides
@@ -1027,8 +1033,9 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideMarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase: OrderPlacedPageUseCase): MarketPlaceOrdersListFragmentViewModelFactory {
-        return MarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase)
+    fun provideMarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase: OrderPlacedPageUseCase,
+                                                             remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase): MarketPlaceOrdersListFragmentViewModelFactory {
+        return MarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase, remoteOrderStatusConfigUseCase)
     }
 }
 

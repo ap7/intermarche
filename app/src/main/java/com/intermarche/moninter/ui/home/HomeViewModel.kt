@@ -31,6 +31,7 @@ import com.intermarche.moninter.domain.remoteActions.RemoteActions
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
 import com.intermarche.moninter.domain.remoteconfig.RemoteHomeRowRepo
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
 import com.intermarche.moninter.domain.store.Store
@@ -86,7 +87,8 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                     val onlinePreferences: OnlinePreferences,
                     val remoteHomeRowRepo: RemoteHomeRowRepo,
                     val remoteAssetsRepo: RemoteAssetsRepo,
-                    val remoteActionUseCase: RemoteActionUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+                    val remoteActionUseCase: RemoteActionUseCase,
+                    val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -96,9 +98,9 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     private val storeRetry = PublishSubject.create<Unit>()
     private var updateStoreDetails: Boolean = true
 
-    val searchTextMode : ObservableBoolean  = ObservableBoolean(false)
-    val scanOnly : ObservableBoolean  = ObservableBoolean(false)
-    val searchAvailable : ObservableBoolean = ObservableBoolean(false)
+    val searchTextMode: ObservableBoolean = ObservableBoolean(false)
+    val scanOnly: ObservableBoolean = ObservableBoolean(false)
+    val searchAvailable: ObservableBoolean = ObservableBoolean(false)
     val isScanHighlighAvailable = ObservableBoolean(false)
 
     val vouchers by lazy {
@@ -158,7 +160,7 @@ class HomeViewModel(shoppingCart: ShoppingCart,
                         .flatMap { orderList ->
                             orderList.nearestPickupTimeOrder()?.let { order ->
                                 Single.create<Optional<UiPendingOrder>> {
-                                    it.onSuccess(Optional(order.toUiPendingOrder(androidResources, userProfile.getAccount()?.firstName)))
+                                    it.onSuccess(Optional(order.toUiPendingOrder(androidResources, userProfile.getAccount()?.firstName, remoteOrderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig)))
                                 }
                             }
                                     ?: Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }

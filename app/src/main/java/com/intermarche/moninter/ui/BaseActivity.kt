@@ -28,7 +28,6 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
@@ -39,6 +38,7 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
+import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versionstatus.Configuration
 import com.intermarche.moninter.domain.versionstatus.VersionStatusButtonType.*
@@ -84,7 +84,7 @@ import javax.inject.Inject
 import kotlin.math.abs
 
 
-abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Boolean = true,val remoteConfigFetchEnabled:Boolean = false) : NetworkBaseActivity() {
+abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Boolean = true, val remoteConfigFetchEnabled: Boolean = false) : NetworkBaseActivity() {
     @Inject lateinit var appVersionManager: AppVersionManager
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var tagContext: TagContext
@@ -96,6 +96,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     @Inject lateinit var uriToIntentMapperFactory: UriToIntentMapperFactory
     @Inject lateinit var highlightUtils: HighlightUtils
     @Inject lateinit var restAppDataUseCase: ResetAppDataUseCase
+    @Inject lateinit var remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
 
 
     lateinit var signOutViewModel: SignOutViewModel
@@ -420,6 +421,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         if (error != null) {
             CrashlyticsExceptionReporter.reportNotFatalException(error, "Failed to fetch remote config !! rcId : ${onlinePreferences.getAuthProfile()?.accountId} ${this::class.java.simpleName}.observeOnRemoteConfig()")
         }
+        remoteOrderStatusConfigUseCase.execute()
         WordingServiceImp.syncWording()
         baseCompositeDisposable += featureFlippingRepository.fetchAppFeatures()
                 .map {
@@ -601,15 +603,15 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    goTo(WelcomeActivity.createIntent(this).apply {
-                        this.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    })
-                    finish()
-                }, {
-                    //force clear app data and  kill it
-                    (getSystemService(ACTIVITY_SERVICE) as? ActivityManager)?.clearApplicationUserData()
-                            ?: finish()
-                })
+                               goTo(WelcomeActivity.createIntent(this).apply {
+                                   this.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
+                               })
+                               finish()
+                           }, {
+                               //force clear app data and  kill it
+                               (getSystemService(ACTIVITY_SERVICE) as? ActivityManager)?.clearApplicationUserData()
+                                       ?: finish()
+                           })
     }
 
     fun getScreenshotBitmapFromView(view: View?): Bitmap? {

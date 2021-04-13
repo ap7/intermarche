@@ -21,7 +21,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isLandscape
-import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
@@ -69,7 +68,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         disposables += viewModel.isEcommerceAvailable()
                 .subscribe({
                                isEcomAvailable = it
-                               viewManager.setData(order)
+                               viewManager.setData(order, remoteOrderStatusConfigUseCase.remoteOrderStatusConfig)
                            }, {
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.isEcommerceAvailable()")

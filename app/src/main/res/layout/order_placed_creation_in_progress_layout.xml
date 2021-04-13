@@ -27,7 +27,7 @@
             android:textAlignment="textEnd"
             android:textColor="@{model.statusColor}"
             app:layout_constraintEnd_toEndOf="parent"
-            android:text="@{model.status}"
+            android:text="@{model.getStatusText(context)}"
             app:layout_constraintStart_toEndOf="@+id/commande_id"
             app:layout_constraintTop_toTopOf="@+id/commande_id" tools:text="En cours de préparation" />
 

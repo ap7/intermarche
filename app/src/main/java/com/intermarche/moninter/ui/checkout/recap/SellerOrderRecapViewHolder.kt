@@ -51,7 +51,7 @@ class SellerOrderRecapViewHolder(val cartSeller: CartSeller,
             }
         } else {
             sellerPickedPackage?.pickedShippingType?.let {
-                recapItems.add(ShippingPackageItemViewModel(packId = 1, timeToShip = sellerPickedPackage.totalDeliveryTime ?: sellerPickedPackage.leadTimeToShip, shippingType = it, isEnabled = isOrderSuccessful))
+                recapItems.add(ShippingPackageItemViewModel(packId = 1, timeToShip = sellerPickedPackage.totalDeliveryTime ?: sellerPickedPackage.leadTimeToShip, shippingType = it, isEnabled = isOrderSuccessful, isOrderRecapView = true))
             }
         }
     }

@@ -63,6 +63,7 @@ class PaymentDetailsViewModel(cartPrice: Double,
 
     val hasDeliveryFees = sortedFees[DELIVERY] != null
     fun getDeliveryFeeAmount(context: Context) = sortedFees[DELIVERY]?.amount?.toLabel(context)
+    fun getDeliveryFeeTextColor(context: Context, isEnabled: Boolean) = sortedFees[DELIVERY]?.amount?.toTextColor(context, isEnabled)
 
     val hasLiquidFees = sortedFees[VOLUME] != null
     fun getLiquidFeeAmount(context: Context) = sortedFees[VOLUME]?.amount?.toLabel(context)

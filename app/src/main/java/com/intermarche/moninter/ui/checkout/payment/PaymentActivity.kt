@@ -318,8 +318,7 @@ class PaymentActivity : CheckoutFlowActivity(
                 if (throwable.needToBeTracked) {
                     CrashlyticsExceptionReporter.reportNotFatalException(throwable.throwable, PaymentActivity::class.simpleName.toString())
                 }
-                displaySnackbar(view = rootView.findViewById(R.id.recycler_view),
-                                actionResId = string.error_checkout_common_cta,
+                displaySnackbar(actionResId = string.error_checkout_common_cta,
                                 snackbarType = SnackbarType.ERROR,
                                 action = {
                                     leaveFlow(LEAVE_FLOW_RESULT_CODE)
@@ -335,8 +334,7 @@ class PaymentActivity : CheckoutFlowActivity(
 
     private fun handleCommonError(throwable: Throwable) {
         if (isNetworkErrorCodeDisplayEnabled()) {
-            displaySnackbar(view = rootView.findViewById(R.id.recycler_view),
-                            message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
+            displaySnackbar(message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
                             duration = Snackbar.LENGTH_SHORT)
         } else {
             legacyMessage(throwable)
@@ -345,8 +343,7 @@ class PaymentActivity : CheckoutFlowActivity(
 
     private fun legacyMessage(throwable: Throwable) {
         val message = throwable.toCommonErrorStringRes(true)
-        displaySnackbar(view = rootView.findViewById(R.id.recycler_view),
-                        messageResId = message,
+        displaySnackbar(messageResId = message,
                         duration = Snackbar.LENGTH_SHORT)
     }
 

@@ -55,6 +55,10 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
         return timeSlot?.start?.formatDay() ?: ""
     }
 
+    fun getMarginTop(context: Context): Float {
+        return if (isOrderRecap) context.resources.getDimension(R.dimen.value_4dp) else context.resources.getDimension(R.dimen.zero)
+    }
+
     fun getDeliveryTime(): String {
         return timeSlot?.formattedSlot ?: ""
     }
@@ -77,7 +81,7 @@ class RecapDeliveryItemItm(val timeSlot: TimeSlot?,
         }
     }
 
-    private fun getPartnerDeliveryCost() : Double? {
+    private fun getPartnerDeliveryCost(): Double? {
         return timeSlot
                 ?.serviceProviders
                 ?.firstOrNull { it.id == pickedPartner?.idServiceProvider }

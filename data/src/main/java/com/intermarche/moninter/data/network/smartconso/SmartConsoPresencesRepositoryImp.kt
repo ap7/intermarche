@@ -28,6 +28,10 @@ class SmartConsoPresencesRepositoryImp(private val smartConsoPrefrencesApi: Smar
     override fun getSmartConsoPreferencesResponse(accountId: String, questionnaireId: Int): Single<SmartConsoPreferences> {
         return smartConsoPrefrencesApi.getSmartConsoPreferences(accountId, questionnaireId)
                 .map {
+                    if (it.responses?.isEmpty() != false) {
+                        // Empty list from server means our local saved answers are not up to date, and we need to delete them
+                        questionnaireDao.deleteAllSyncedAnswers(accountId, true)
+                    }
                     it.responses?.map { it.toEntityDb(accountId = accountId, synced = true) }
                             ?: emptyList()
                 }.flatMapCompletable {

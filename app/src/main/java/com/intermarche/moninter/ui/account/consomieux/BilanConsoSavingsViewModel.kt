@@ -1,39 +1,27 @@
 package com.intermarche.moninter.ui.account.consomieux
 
-import android.animation.TimeInterpolator
-import android.animation.ValueAnimator
-import android.annotation.SuppressLint
-import androidx.core.view.animation.PathInterpolatorCompat
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableDouble
-import androidx.databinding.ObservableInt
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
-import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.*
 
-class BilanConsoSavingsViewModelFactory(val savingsUseCase: SavingsUseCase) : ViewModelProvider.Factory {
+class BilanConsoSavingsViewModelFactory(val savingsUseCase: SavingsUseCase, val userProfile: UserProfile) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return BilanConsoSavingsViewModel(savingsUseCase) as T
+        return BilanConsoSavingsViewModel(savingsUseCase, userProfile) as T
     }
 }
 
-class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase) : ViewModel() {
+class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, private val userProfile: UserProfile) : ViewModel() {
 
 
     var disposable = CompositeDisposable()
@@ -61,15 +49,22 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase) : V
                 .subscribe({ savings ->
                     savingsTotal = savings
                     savings.loyaltyCardSpentAmount?.let {
-                        hasCard.set(true)
-                        loyaltySaved.set(PriceFormatter.format(price = it))
-                        loyaltyAmount.set(it)
+                        updateSavedAmount(it)
+                    }
+                    if (userProfile.getAccount()?.isLoyaltyPending == true) {
+                        updateSavedAmount(0.0)
                     }
                     immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
                     totalSavingsReceived.value = savings.totalSavedAmount
                 }, {
                     Timber.e(it)
                 })
+    }
+
+    private fun updateSavedAmount(amount: Double) {
+        hasCard.set(true)
+        loyaltySaved.set(PriceFormatter.format(price = amount))
+        loyaltyAmount.set(amount)
     }
 
     fun updateTotalSavings(value: String) {

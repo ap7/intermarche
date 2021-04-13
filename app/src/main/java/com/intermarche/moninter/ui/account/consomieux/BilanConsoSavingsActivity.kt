@@ -2,20 +2,17 @@ package com.intermarche.moninter.ui.account.consomieux
 
 import android.animation.ValueAnimator
 import android.content.Context
-import android.net.Uri
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.core.view.animation.PathInterpolatorCompat
 import androidx.lifecycle.Observer
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.BilanSavingsActivityBinding
 import com.intermarche.moninter.system.LOYALTY_PATH
 import com.intermarche.moninter.system.SHOPS_PROMOS_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject

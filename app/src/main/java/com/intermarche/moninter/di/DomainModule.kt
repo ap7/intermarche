@@ -43,6 +43,8 @@ import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
+import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
+import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
@@ -61,6 +63,7 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
+import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteActions.RemoteActionsRepository
@@ -378,6 +381,16 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideSavingsUseCase(repository: BilanConsoSavingsRepository, userProfile: UserProfile) = SavingsUseCase(repository, userProfile)
+
+    @Provides
+    @Singleton
+    fun provideAutoCompleteUseCase(productSearchRepository: ProductSearchRepository) = AutoCompleteUseCase(productSearchRepository)
+
+    @Provides
+    @Singleton
+    fun provideUserMemoCrudUseCase(userMemoRepository: UserMemoRepository): UserMemoCrudUseCase {
+        return UserMemoCrudUseCase(userMemoRepository)
+    }
 
     @Provides
     @Singleton

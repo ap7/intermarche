@@ -42,6 +42,10 @@ import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.*
+import com.intermarche.moninter.ui.favourite.memo.GroceryMemoActivity
+import com.intermarche.moninter.ui.favourite.memo.MemoInputActivity
+import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchActivity
+import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchFragment
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -242,6 +246,10 @@ interface AppComponent {
     fun inject(activity: ShareStickersActivity)
     fun inject(activity: AccountConsoMieuxActivity)
     fun inject(activity: BilanConsoSavingsActivity)
+    fun inject(activity: GroceryMemoActivity)
+    fun inject(activity: MemoInputActivity)
+    fun inject(activity: MemoSearchActivity)
+    fun inject(memoSearchFragment: MemoSearchFragment)
 
 
 }

@@ -2,15 +2,24 @@ package com.intermarche.moninter.ui.favourite
 
 import android.app.Activity
 import android.os.Bundle
+import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.ItemTouchHelper
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
-import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
-import com.intermarche.moninter.ui.favourite.FavouriteViewModel.Callback
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.HandleStoreState
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteListsActivity
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteProductsActivity
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchMemoActivity
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnChangePdv
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignInClick
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignUpClick
+import com.intermarche.moninter.ui.favourite.memo.GroceryMemoActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -19,7 +28,7 @@ import com.intermarche.moninter.utils.launchSignInFragment
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.FAVOURITES, true), Callback {
+class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.FAVOURITES, true) {
 
 
     @Inject lateinit var favouriteViewModelFactory: FavouriteViewModelFactory
@@ -34,6 +43,7 @@ class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourit
 
     override val bindings by bind<FavouriteActivityBinding>(R.id.favourite_activity_layout)
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -41,7 +51,17 @@ class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourit
             favouriteViewModelFactory.supply()
         }
         bindings.model = favouriteViewModel
-        favouriteViewModel.callback = this
+        favouriteViewModel.callback.observe(this, Observer {
+            when (it) {
+                is HandleStoreState -> handleStoreStatus(it.storeStatus)
+                LaunchFavouriteListsActivity -> goTo(FavouriteShoppingListsActivity.createIntent(this))
+                LaunchFavouriteProductsActivity -> goTo(FavouriteProductsActivity.createIntent(this))
+                OnChangePdv -> goTo(StoreLocatorActivity.createIntent(this))
+                OnSignInClick -> launchSignInFragment()
+                OnSignUpClick -> goTo(SignUpCredentialsActivity.createIntent(this))
+                LaunchMemoActivity -> goTo(GroceryMemoActivity.createIntent(this))
+            }
+        })
     }
 
     override fun onResume() {
@@ -49,27 +69,5 @@ class FavouriteActivity : NavigableShoppingCartToolbarActivity(R.layout.favourit
         tagManager.sendFavouritesBottomBarNavigationTag()
     }
 
-    override fun launchFavouriteProductsActivity() {
-        goTo(FavouriteProductsActivity.createIntent(this))
-    }
 
-    override fun launchFavouriteListsActivity() {
-        goTo(FavouriteShoppingListsActivity.createIntent(this))
-    }
-
-    override fun onChangePdv() {
-        goTo(StoreLocatorActivity.createIntent(this))
-    }
-
-    override fun onSignUpClick() {
-        goTo(SignUpCredentialsActivity.createIntent(this))
-    }
-
-    override fun onSignInClick() {
-        launchSignInFragment()
-    }
-
-    override fun handleStoreState(storeStatus: StoreStatus) {
-        handleStoreStatus(storeStatus)
-    }
 }

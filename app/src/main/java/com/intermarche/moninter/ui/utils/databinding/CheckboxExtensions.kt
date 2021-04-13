@@ -1,13 +1,15 @@
 package com.intermarche.moninter.ui.utils.databinding
 
-import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.StateListDrawable
 import android.util.StateSet
 import android.widget.CheckBox
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.android.toSpannable
+import com.intermarche.moninter.utils.android.withStrikethrough
 
 
 @BindingAdapter("checkboxTint", "checkboxCustomDrawable", requireAll = false)
@@ -32,4 +34,15 @@ fun setCheckboxTint(checkBox: CheckBox, checkboxTint: Int, checkboxCustomDrawabl
     stateListDrawable.addState(StateSet.WILD_CARD, iconEmpty) // rest all the state
 
     checkBox.buttonDrawable = stateListDrawable
+}
+
+
+@BindingAdapter("isStrikeThrough", "originalText", requireAll = true)
+fun isStrikeThrough(checkBox: CheckBox, isStrikeThrough: Boolean, originalText: String) {
+    if (isStrikeThrough) {
+        checkBox.text = originalText.toSpannable().withStrikethrough()
+    } else {
+        checkBox.text = originalText.toSpannable()
+    }
+
 }

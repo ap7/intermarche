@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.favourite.memo.MemoItemViewHolder" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/AppTheme.Liftable"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@{model.isSelected?@color/grey_border:@color/white}"
+        onLongClick="@{model.onLongClicked}"
+        android:padding="@dimen/value_16dp">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/checkBox"
+            isStrikeThrough="@{model.done}"
+            originalText="@{model.memoItem.value}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="@={model.done}"
+            android:fontFamily="@font/opensans_regular"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="dmsmd" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</layout>

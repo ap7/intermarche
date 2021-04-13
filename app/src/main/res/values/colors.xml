@@ -155,4 +155,7 @@
     <color name="gas_E85">#FF009FA5</color>
     <color name="gas_GAZOLE">#FFFFCD00</color>
     <color name="gas_GPL">#FF000000</color>
+    <!--memo-->
+    <color name="bg_memo">#F1F1F1</color>
+
 </resources>

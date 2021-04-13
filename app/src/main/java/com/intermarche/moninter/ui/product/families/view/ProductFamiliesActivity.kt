@@ -14,39 +14,24 @@ import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.criteo.StoFormatViewModelFactory
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
-import com.intermarche.moninter.ui.favourite.ListItemViewModel
-import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
-import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
-import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
-import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
-import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
-import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
-import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
 
-class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.product_families_activity, Type.SHELVES),
-        QuantityPickerDialog.OnDialogInteractionListener,
-        BaseListProductFragment.Delegate,
-        ChooseBetweenShoppingListsDialogFragmentCallback {
+class ProductFamiliesActivity : BaseProductFamilies(R.layout.product_families_activity, Type.SHELVES) {
 
     companion object {
         private val ARG_SHELF_CATEGORY = "x-shelf-category"
@@ -63,30 +48,18 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
         }
     }
 
-    @Inject lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
-    @Inject lateinit var viewModel: ProductFamiliesViewModel
-    override val bindings by bind<ProductFamiliesActivityBinding>(R.id.root_families)
-    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe, tagContext) }
-    private val filterDrawerManager by unsafeLazy {
-        FilterDrawerManager(drawerLayout,
-                            navigationDrawerContentView,
-                            onFiltersSelectionUpdate = {
-                                tagContext.updatePageFilter(it)
-                                tagManager.tagScreenView(this, screenName)
-                                viewManager.currentFragment?.applyFilters(it)
-                            },
-                            onFilterClosed = ::onFilterClosed)
+    @Inject
+    lateinit var stoFormatViewModelFactory: StoFormatViewModelFactory
+
+    @Inject
+    override lateinit var viewModel: ProductFamiliesViewModel
+    override fun getCurrentFragment(): BaseListProductFragment<*>? {
+        return viewManager.currentFragment
     }
 
-    private val sortDrawerManager by unsafeLazy {
-        SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
-            onSortChangedListener = { sort ->
-                tagContext.updatePageSort(sort)
-                tagManager.tagScreenView(this@ProductFamiliesActivity, screenName)
-                viewManager.currentFragment?.applySort(sort)
-            }
-        }
-    }
+    override val bindings by bind<ProductFamiliesActivityBinding>(R.id.root_families)
+
+    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe, tagContext) }
 
     private val disposables = CompositeDisposable()
     private lateinit var shelf: ProductCategory
@@ -120,22 +93,21 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ categories ->
-                               if (categories.isNotEmpty()) {
-                                   viewManager.setFamilies(categories, familyId)
-                                   if (familyId != null) {
-                                       intent.removeExtra(ARG_FAMILY_ID)
-                                       familyId = null
-                                   }
-                                   tagManager.sendFinishDisplayProductsByCategory()
-                               } else {
-                                   tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
-                                   //TODO empty state
-                               }
-                           },
-                           { t ->
-                               tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_WS)
-                               Timber.e(t)
-                           })
+                    if (categories.isNotEmpty()) {
+                        viewManager.setFamilies(categories, familyId)
+                        if (familyId != null) {
+                            intent.removeExtra(ARG_FAMILY_ID)
+                            familyId = null
+                        }
+                        tagManager.sendFinishDisplayProductsByCategory()
+                    } else {
+                        tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
+                    }
+                },
+                        { t ->
+                            tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_WS)
+                            Timber.e(t)
+                        })
 
         viewManager.getCurrentFamily()?.let {
             tagManager.trackScreenCriteo(StoProductsListPage, it.category.productCount, univers = universe.name, shelf = shelf.name, family = it.name)
@@ -149,7 +121,7 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
         super.onPause()
     }
 
-    private fun handelBack() {
+    override fun handelBack() {
         if (isTaskRoot) {
             goTo(ProductShelvesActivity.createIntent(this, universe))
             finish()
@@ -158,12 +130,6 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
         }
     }
 
-    override fun onBackPressed() {
-        if (filterDrawerManager.isOpen()) filterDrawerManager.close()
-        else {
-            handelBack()
-        }
-    }
 
     override fun onDestroy() {
         tagContext.updatePageSubSubCategory("")
@@ -174,38 +140,9 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
 
     override fun onSupportNavigateUp() = handelBack().let { true }
 
-
-    /* ***************** */
-    /*  Quantity Picker  */
-    /* ***************** */
-
-    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int, offerId: String?) {
-        viewModel.updateItemQuantity(product, newQuantity, oldQuantity, offerId = offerId)
-        tagManager.sendAddToCartECom(product, this, newQuantity, oldQuantity)
-        tagManager.sendAdjustAddToCartEvent(oldQuantity, newQuantity, product.isMarketPlace)
-    }
-
-    override fun showQuantityPicker(product: Product, offerId: String?, stoFormat: StoFormat?) {
-        QuantityPickerDialog.show(this, product, viewModel.shoppingCart.getShoppingCartItemQuantity(productId = product.getIdProduct(offerId), offerId = offerId), offerId = offerId, stoFormat = stoFormat)
-    }
-
-    /* ***************** */
-    /*       Filters     */
-    /* ***************** */
-
-    override fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>) {
-        filterDrawerManager.bind(data.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
-    }
-
-    private fun onFilterClosed() = tagManager.sendFilterButtonPressed()
-
-    override fun showSort() {
-        sortDrawerManager.openDrawer()
-    }
-
     /* ****************************************
-     * Details
-     * ****************************************/
+        * Details
+        * ****************************************/
     override fun onShowDetails(product: Product, view: ProductCellLayout, stoFormat: StoFormat?) {
         val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
         this.window.applyDefaultTransitions()
@@ -214,9 +151,6 @@ class ProductFamiliesActivity : NavigableShoppingCartToolbarActivity(R.layout.pr
         startActivity(ProductDetailsActivity.createIntent(this, product, FROM_PRODUCT_FAMILY, universeName = universe.name, shelfName = shelf.name, familyName = viewManager.getCurrentFamilyName(), quantityTextInitial = if (view.quantityTextView.visibility == View.VISIBLE) view.quantityTextView.text.toString() else "", stoFormat = stoFormat), activityOptions.toBundle())
     }
 
-    override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
-        displayConfirmationSnackBar(this, shoppingListItem)
-    }
-
 
 }
+

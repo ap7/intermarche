@@ -24,13 +24,7 @@ import com.bumptech.glide.request.target.SimpleTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.material.card.MaterialCardView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.utils.collapse
-import com.intermarche.moninter.utils.convertDpToPixel
-import com.intermarche.moninter.utils.deepEnable
-import com.intermarche.moninter.utils.expand
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.inputMethodManager
-import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.*
 
 
 /**
@@ -42,12 +36,16 @@ import com.intermarche.moninter.utils.show
  * shall have no reference to the java variables. Then it's easier to have a simple `boolean` set to toggle the
  * visibility of the view, and more readable inside the unit tests of the viewModel.
  */
-@BindingAdapter("visible", "whenNotVisible", requireAll = false)
-fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?) {
-    view.visibility = if (visible == true) View.VISIBLE else when (whenNotVisible?.toLowerCase()) {
-        "gone", null -> View.GONE
-        "invisible" -> View.INVISIBLE
-        else -> throw IllegalStateException("Unknown visibility $whenNotVisible")
+@BindingAdapter("visible", "whenNotVisible", "animated", requireAll = false)
+fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?, animated: Boolean = false) {
+    if (visible == true) {
+        view.show(animated)
+    } else {
+        when (whenNotVisible?.toLowerCase()) {
+            "gone", null -> view.go(animated)
+            "invisible" -> view.hide(animated)
+            else -> throw IllegalStateException("Unknown visibility $whenNotVisible")
+        }
     }
 }
 
@@ -77,7 +75,6 @@ fun setExpandable(view: View, expand: Boolean?) {
         }
     }
 }
-
 
 
 @BindingAdapter("backgroundColorRes", "backgroundRes", "backgroundColorCode", requireAll = false)
@@ -180,8 +177,8 @@ fun setMargin(view: View, margin: Int) {
 }
 
 @BindingAdapter("strokeWidth")
-fun setStrokeWidth(view: MaterialCardView, width: Int){
-    view.strokeWidth= view.context.convertDpToPixel(width)
+fun setStrokeWidth(view: MaterialCardView, width: Int) {
+    view.strokeWidth = view.context.convertDpToPixel(width)
 }
 
 @BindingAdapter("layoutMarginTop")
@@ -228,6 +225,7 @@ fun setCardLayoutWidth(view: View, width: Int, horizontalScrolling: Boolean) {
         view.layoutParams = layoutParams
     }
 }
+
 @BindingAdapter("layoutCardHeight", "verticalScrolling", requireAll = true)
 fun setCardLayoutHeight(view: View, height: Int, verticalScrolling: Boolean) {
     if (verticalScrolling) {
@@ -304,3 +302,12 @@ fun setClipToOutline(view: View, clipToOutLine: Boolean?) {
     clipToOutLine?.let { view.clipToOutline = it }
 }
 
+
+@BindingAdapter("onLongClick")
+fun setOnLongClick(view: View, action: () -> Unit) {
+    view.setOnLongClickListener {
+        action()
+        return@setOnLongClickListener true
+
+    }
+}

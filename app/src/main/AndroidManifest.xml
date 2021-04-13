@@ -509,6 +509,24 @@
 		<activity android:name=".ui.account.consomieux.BilanConsoSavingsActivity"
 			android:screenOrientation="portrait"
 			android:label="@string/conso_mieux_saved"/>
+
+		<activity
+			android:name=".ui.favourite.memo.GroceryMemoActivity"
+			android:label="@string/memo_label_activity"
+			android:parentActivityName=".ui.favourite.FavouriteActivity"
+			android:screenOrientation="portrait"
+			android:theme="@style/AppTheme" />
+		<activity
+			android:name=".ui.favourite.memo.MemoInputActivity"
+			android:parentActivityName=".ui.favourite.memo.GroceryMemoActivity"
+			android:screenOrientation="portrait"
+			android:theme="@style/AppTheme" />
+
+		<activity android:name=".ui.favourite.memo.search.MemoSearchActivity"
+			android:parentActivityName=".ui.favourite.memo.GroceryMemoActivity"
+			android:screenOrientation="portrait"
+			android:label="@string/memo_search_label"
+			android:theme="@style/AppTheme"/>
     </application>
 
 </manifest>

@@ -34,6 +34,9 @@ import com.intermarche.moninter.data.cart.*
 import com.intermarche.moninter.data.featureflipping.FeatureFlippingRepositoryImp
 import com.intermarche.moninter.data.local.*
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
+import com.intermarche.moninter.data.local.memo.MemoDao
+import com.intermarche.moninter.data.local.memo.MemoDatabase
+import com.intermarche.moninter.data.local.memo.UserMemoRepositoryImp
 import com.intermarche.moninter.data.local.product.ProductLocalSharedPreferences
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.local.sqlite.Transaction
@@ -139,6 +142,7 @@ import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
+import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -852,6 +856,25 @@ class DataModule {
 
     @Provides
     @Singleton
+    fun provideUserMemoDataBase(application: Application): MemoDatabase {
+        return Room.databaseBuilder(application, MemoDatabase::class.java, "UserMemoDataBase")
+                .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserMemoDao(memoDatabase: MemoDatabase): MemoDao {
+        return memoDatabase.memoDatabase()
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserMemoRepository(memoDao: MemoDao): UserMemoRepository {
+        return UserMemoRepositoryImp(memoDao)
+    }
+
+    @Provides
+    @Singleton
     fun provideGasStationRepository(gasStationApi: GasStationApi): GasStationRepository {
         return GasStationRepositoryImp(gasStationApi)
     }
@@ -863,3 +886,4 @@ class DataModule {
     }
 
 }
+

@@ -139,13 +139,13 @@
                 tools:visibility="visible"/>
 
             <!-- Suggestions layer -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/search_completion_layout"
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/search_completion_layout"
                 autobind="@{autocomplete.suggestions}"
                 itemDecoration="@{autocomplete.getDecorations(context)}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/semi_transparent_shadow"/>
+                android:background="@color/semi_transparent_shadow" />
 
             <LinearLayout android:layout_width="match_parent"
                           android:layout_height="wrap_content"

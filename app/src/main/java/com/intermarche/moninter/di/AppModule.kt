@@ -69,6 +69,7 @@ import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
+import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
@@ -84,6 +85,7 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.product.search.AutoCompleteUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteAssetsRepo
@@ -166,6 +168,10 @@ import com.intermarche.moninter.ui.favourite.FavouriteListRenamingDialogViewMode
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelFactory
 import com.intermarche.moninter.ui.favourite.FavouriteViewModelFactory
+import com.intermarche.moninter.ui.favourite.memo.GroceryMemoViewModelViewModelFactory
+import com.intermarche.moninter.ui.favourite.memo.MemoInputViewModelFactory
+import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchListViewModelFactory
+import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
@@ -691,6 +697,25 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
+    @Singleton
+    fun provideMemoSearchListViewModelFactory(productSearchRepository: ProductSearchRepository,
+                                              shoppingCart: ShoppingCart,
+                                              locale: Locale,
+                                              resources: AndroidResources,
+                                              exceptionReporter: ExceptionReporter,
+                                              userSession: UserSession,
+                                              tagContext: TagContext,
+                                              storesManager: UserStoresManager): MemoSearchListViewModelFactory {
+        return MemoSearchListViewModelFactory(productSearchRepository, shoppingCart, locale, resources, exceptionReporter, userSession, tagContext, storesManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideMemoSearchViewModelFactory(shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext): MemoSearchViewModelFactory {
+        return MemoSearchViewModelFactory(shoppingCart, userSession, tagContext)
+    }
+
+    @Provides
     fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession, stickersUseCase: StickersUseCase): LoyaltyViewModelFactory {
         return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase)
     }
@@ -1037,5 +1062,16 @@ class AppModule(private val application: Application) {
                                                              remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase): MarketPlaceOrdersListFragmentViewModelFactory {
         return MarketPlaceOrdersListFragmentViewModelFactory(orderPlacedPageUseCase, remoteOrderStatusConfigUseCase)
     }
+
+    @Provides
+    @Singleton
+    fun provideGroceryMemoViewModelViewModelFactory(userProfile: UserProfile, userMemoCrudUseCase: UserMemoCrudUseCase) = GroceryMemoViewModelViewModelFactory(userProfile,userMemoCrudUseCase)
+
+    @Provides
+    @Singleton
+    fun provideMemoInputViewModelFactory(autoCompleteUseCase: AutoCompleteUseCase, storesManager: UserStoresManager): MemoInputViewModelFactory {
+        return MemoInputViewModelFactory(autoCompleteUseCase, storesManager)
+    }
+
 }
 

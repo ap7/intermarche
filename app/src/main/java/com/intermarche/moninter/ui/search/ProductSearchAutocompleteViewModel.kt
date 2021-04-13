@@ -75,6 +75,9 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                                          private val shoppingCart: ShoppingCart,
                                          private val userSession: UserSession) : ViewModel(), LifecycleObserver {
 
+    companion object{
+       const val debounceAutoComplete = 500L
+    }
     /* *********************************************
      * Exposed
      * *********************************************/
@@ -269,7 +272,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
 
     private fun completeOnTermsChange() {
         compositeDisposable += currentTermsBehavior
-                .debounce(500, MILLISECONDS)
+                .debounce(debounceAutoComplete, MILLISECONDS)
                 .subscribeOn(ItmSchedulers.io())
                 .doOnNext { isLoading.set(true) }
                 .switchMapSingle { searchTerms ->

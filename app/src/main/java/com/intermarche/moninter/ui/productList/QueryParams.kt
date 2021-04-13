@@ -12,6 +12,8 @@ abstract  class QueryParams(open var page: Int = 1,
 
 }
 
+
+
 data class QueryParamsProducts(override var page: Int=1,
                                override var filters: List<Query.Filter> = emptyList(),
                                override var sort: Sort = Sort.DEFAULT,
@@ -25,8 +27,6 @@ data class QueryParamsProducts(override var page: Int=1,
                      sortOrder = sort.order,
                      filters = filters)
     }
-
-
 
 
 }
@@ -53,7 +53,7 @@ data class QueryParamsShop(override var page: Int = 1,
 data class QueryParamsSearch(override var page: Int = 1,
                              override var filters: List<Query.Filter> = emptyList(),
                              override var sort: Sort = Sort.DEFAULT,
-                             val searchText: String = "",
+                             var searchText: String = "",
                              var totalPages: Int = 1):QueryParams(page,filters,sort) {
 
     override val isValid: Boolean = searchText.isNotEmpty() && page <= totalPages

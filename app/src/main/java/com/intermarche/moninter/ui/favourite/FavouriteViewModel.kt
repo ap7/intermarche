@@ -5,6 +5,8 @@ import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.Lifecycle.Event.ON_STOP
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
@@ -16,6 +18,13 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.HandleStoreState
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteListsActivity
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteProductsActivity
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchMemoActivity
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnChangePdv
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignInClick
+import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignUpClick
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import io.reactivex.disposables.CompositeDisposable
@@ -25,13 +34,26 @@ import timber.log.Timber
 class FavouriteViewModel(private val storesManager: UserStoresManager,
                          private val userSession: UserSession) : ViewModel(), LifecycleObserver {
 
+    private val _callback: MutableLiveData<FavouriteCallback> = MutableLiveData()
+
+    val callback: LiveData<FavouriteCallback> = _callback
+
+
     val layoutVisibility = ObservableBoolean(false)
 
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
 
-    fun onFavouriteProductsClick() = callback?.launchFavouriteProductsActivity()
+    fun onFavouriteProductsClick() {
+        _callback.value = LaunchFavouriteProductsActivity
+    }
 
-    fun onFavouriteListsClick() = callback?.launchFavouriteListsActivity()
+    fun onFavouriteListsClick() {
+        _callback.value = LaunchFavouriteListsActivity
+    }
+
+    fun onMemoClick() {
+        _callback.value = LaunchMemoActivity
+    }
 
     private var disposable = CompositeDisposable()
 
@@ -55,7 +77,9 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
                                            layoutVisibility.set(true)
                                        } else showNotEcomEmptyState()
                                    }
-                                   else -> callback?.handleStoreState(it)
+                                   else -> {
+                                       _callback.value = HandleStoreState(it)
+                                   }
                                }
                            }, {
                                Timber.e(it)
@@ -75,7 +99,7 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
                                                     actions = listOf(
                                                             ActionViewModel(actionRes = string.home_change_store,
                                                                             onClick = {
-                                                                                callback?.onChangePdv()
+                                                                                _callback.value = OnChangePdv
                                                                             },
                                                                             isPrimary = true)
                                                     )))
@@ -86,26 +110,27 @@ class FavouriteViewModel(private val storesManager: UserStoresManager,
                                                     imageRes = R.drawable.img_usual_products,
                                                     infoRes = R.string.favourite_activity_not_connected_description,
                                                     actions = listOf(ActionViewModel(actionRes = string.usual_products_not_signed_state_sign_up,
-                                                                                     onClick = { callback?.onSignUpClick() },
+                                                                                     onClick = { _callback.value = OnSignUpClick },
                                                                                      isPrimary = true),
                                                                      ActionViewModel(actionRes = string.usual_products_not_signed_state_sign_in,
-                                                                                     onClick = { callback?.onSignInClick() },
+                                                                                     onClick = { _callback.value = OnSignInClick },
                                                                                      isPrimary = false,
                                                                                      actionDescriptionRes = string.favourite_activity_create_account))))
     }
 
-    var callback: Callback? = null
 
-    interface Callback {
-        fun launchFavouriteProductsActivity()
-        fun launchFavouriteListsActivity()
-        fun onChangePdv()
-        fun onSignUpClick()
-        fun onSignInClick()
-        fun handleStoreState(storeStatus: StoreStatus)
-    }
 }
 
 class FavouriteViewModelFactory(val storesManager: UserStoresManager, val userSession: UserSession) {
     fun supply() = FavouriteViewModel(storesManager, userSession = userSession)
+}
+
+sealed class FavouriteCallback {
+    object LaunchFavouriteProductsActivity : FavouriteCallback()
+    object LaunchFavouriteListsActivity : FavouriteCallback()
+    object LaunchMemoActivity : FavouriteCallback()
+    object OnChangePdv : FavouriteCallback()
+    object OnSignUpClick : FavouriteCallback()
+    object OnSignInClick : FavouriteCallback()
+    class HandleStoreState(val storeStatus: StoreStatus) : FavouriteCallback()
 }

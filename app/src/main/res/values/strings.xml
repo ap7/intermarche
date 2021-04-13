@@ -2170,7 +2170,16 @@
 	<string name="conso_mieux_savings_cta_explanation_subtext">Cumulez des euros grâce à vos achats du quotidien et utilisez votre solde sur vos prochaines courses.​</string>
 	<string name="conso_mieux_saved">Mes € économisés</string>
 
-
+	<!--memo-->
+	<string name="favourite_activity_memo_title">Mes memos de courses</string>
+	<string name="memo_label_activity">Mes mémos</string>
+	<string name="favourite_activity_memo_count">Mémos (%s)</string>
+	<string name="favourite_activity_memo_description">Consulter ou saisir un nouveau mémo</string>
+	<string name="favourite_memo_empty_state_description">Comment enregistrer un mémo ?\nAjouter un mémo en tapant un mot ci-dessous.\n(Exemple : « café »)</string>
+	<string name="memo_query_hint">Ajouter un mémo…</string>
+	<string name="memo_redirection">Consulter (%s)</string>
+	<string name="memo_search_label">rechercher un produit</string>
+    <string name="memo_select_all">Tout sélectionner</string>
 
 </resources>
 

@@ -133,6 +133,23 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
 
     }
 
+    fun setSearchQuery(query:String){
+        isShop = false
+        var currentQueryParams = queryParams.value
+        if (currentQueryParams is InValidQueryParams){
+            currentQueryParams = QueryParamsSearch(searchText= query)
+            queryParams.accept(currentQueryParams)
+        }else{
+            if (currentQueryParams is QueryParamsSearch && query != currentQueryParams.searchText) {
+                currentQueryParams.searchText=query
+                queryParams.accept(currentQueryParams)
+            }else{
+                return
+            }
+        }
+    }
+
+
     fun setSort(sort: Sort) {
         withSearchCache.set(false)
         val currentQueryParams  = queryParams.value

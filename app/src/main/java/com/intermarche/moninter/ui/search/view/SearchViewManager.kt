@@ -35,8 +35,8 @@ import io.reactivex.subjects.BehaviorSubject
 
 class SearchViewManager(rootView: View,
                         callbacks: ProductListViewManager.Callbacks,
-                        initalQuery: String = "",
-                        firstSubmit: Boolean = true,
+                        private val initalQuery: String = "",
+                        private val firstSubmit: Boolean = true,
                         isUserConnected: Boolean,
                         tagContext: TagContext,
                         tagManager: TagManager) {
@@ -80,16 +80,17 @@ class SearchViewManager(rootView: View,
 
     init {
         searchButton.setOnClickListener { setSearchMode() }
-        if (initalQuery.isNotEmpty()) {
-            searchView.setQuery(initalQuery, firstSubmit)
-        } else {
-            searchView.requestFocus()
-        }
+
     }
 
     fun shouldRunSearch(currentTerms: String, forceReload: Boolean) = forceReload || currentTerms != searchTerms
     fun setOnQueryTextListener(onQueryTextListener: SearchView.OnQueryTextListener) {
         searchView.setOnQueryTextListener(onQueryTextListener)
+        if (this.initalQuery.isNotEmpty()) {
+            searchView.setQuery(initalQuery, firstSubmit)
+        } else {
+            searchView.requestFocus()
+        }
     }
 
     /* *********************************************

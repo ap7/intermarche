@@ -39,7 +39,7 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                         private val resources: AndroidResources,
                         private val productListener: ProductRegularListener,
                         private val flagShipBannerClickListener: FlagShipBannerClickListener?,
-                        private val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository,tagManager) {
+                        private val tagManager: TagManager) : StoFormatViewModel(shoppingCart, storesManager, productSearchRepository, tagManager) {
     val productsViewModelList = ObservableArrayList<ProductItemViewHolder>()
     val productsList = mutableListOf<Product>()
     var visible: ObservableBoolean = ObservableBoolean(false)
@@ -74,7 +74,7 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                 val stoFormat = stoFormatCustom
                 val stoFormatType = when (optionType) {
                     "pdf" -> {
-                        if (stoFormat != null) optionVal = stoFormat.getPath() + stoFormat.getValues()["option_file"]
+                        if (stoFormat != null) optionVal = stoFormat.path + stoFormat.values["option_file"]
                         StoFormatOptionType.PDF
                     }
                     "redirection" -> REDIRECTION
@@ -117,23 +117,19 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
         formats?.filterIsInstance(StoFormatCustom::class.java)?.firstOrNull()?.let { stoFormat ->
             if (stoFormatCustom == null || stoFormatCustom?.uniqueID != stoFormat.uniqueID) {
                 try {
-                    val stoButtonContents = stoFormat.getValues()["products"]
-                    val bannerBg = stoFormat.getValues()["bg_img_mobile"]
-                    optionValue = stoFormat.getValues()["option_redirection_url"] as String?
-                    optionType = stoFormat.getValues()["option"] as String?
+                    val stoButtonContents = stoFormat.values["products"]
+                    val bannerBg = stoFormat.values["bg_img_mobile"]
+                    optionValue = stoFormat.values["option_redirection_url"] as String?
+                    optionType = stoFormat.values["option"] as String?
                     if (stoButtonContents is List<*>) {
                         mapProductToButton(buildStoButtonContents(stoButtonContents))
-                                .map {
-                                    if (it.stoButtonContent.isMandatory && it.product == null) {
-                                        throw NoMandatoryProductAvailable()
-                                    } else {
-                                        it
-                                    }
-                                }
                                 .toSortedList { button1, button2 ->
                                     button1.stoButtonContent.position.compareTo(button2.stoButtonContent.position)
                                 }
                                 .map { list ->
+                                    if (list.any { it.stoButtonContent.isMandatory && it.product == null }) {
+                                        throw NoMandatoryProductAvailable(list.mapNotNull { it.product }.size)
+                                    }
                                     val filtedList = list.filterNotNull().filter {
                                         it.product != null
                                     }
@@ -161,20 +157,20 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                                                    visible.set(false)
                                                } else {
                                                    bannerBg?.let {
-                                                       banner.set(stoFormat.getPath() + stoFormat.getValues()["bg_img_mobile"])
+                                                       banner.set(stoFormat.path + stoFormat.values["bg_img_mobile"])
                                                        Timber.e("bg_img ${banner.get()}")
                                                    }
                                                    stoFormatCustom = stoFormat
-                                                   stoFormatCustom?.position = 0
                                                    visible.set(true)
-                                                   tagManager.sendStoFormatBind(stoFormat, availability = it.size)
+                                                   stoFormatCustom?.let { safeStoFormat ->
+                                                       safeStoFormat.position = 0
+                                                       tagManager.sendStoFormatBind(safeStoFormat, availability = it.size)
+                                                   }
                                                }
-
-
                                            },
                                            {
                                                visible.set(false)
-                                               if (it is NoMandatoryProductAvailable) tagManager.sendStoFormatBind(stoFormat, availability = 0, nodisplay = true)
+                                               if (it is NoMandatoryProductAvailable) tagManager.sendStoFormatBind(stoFormat, availability = it.productAvailablesCount, nodisplay = true)
                                                Timber.e(it.toString())
                                            })
                     }
@@ -223,7 +219,7 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
 }
 
 
-class NoMandatoryProductAvailable : Throwable()
+class NoMandatoryProductAvailable(val productAvailablesCount: Int) : Throwable()
 interface FlagShipBannerClickListener {
     fun onFlagShipBannerClick(optionValue: String, stoFormatOptionType: StoFormatOptionType)
 }

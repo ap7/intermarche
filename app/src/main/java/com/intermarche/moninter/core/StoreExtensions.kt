@@ -21,6 +21,7 @@ import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.getLabel
 import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.uiFormat
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
@@ -31,8 +32,10 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
 import org.threeten.bp.temporal.ChronoUnit
+import org.threeten.bp.temporal.ChronoUnit.DAYS
 import org.threeten.bp.temporal.WeekFields
 import java.util.Locale
+import kotlin.math.abs
 
 
 val Store.postCodeCity
@@ -249,33 +252,36 @@ enum class StoreState {
     OPEN, CLOSED_WILL_OPEN_SAME_DAY, CLOSED_WILL_OPEN_NEXT_DAYS, UNDEFINED
 }
 
-fun Store.getNextExceptionalDateLabel(context: Context): String {
-    var result = ""
-    this.exceptionalDates?.filter {
+fun Store.getNextExceptionalDate(): Store.ExceptionalDate? {
+    return this.exceptionalDates?.filter {
         it.date?.from != null
+    }?.sortedBy {
+        it.date!!.from.toEpochMilli()
     }?.firstOrNull {
-        ChronoUnit.DAYS.between(it.date?.from, now()) <= 30
+        it.date!!.from.isAfter(now().toLocalDate()) && abs(DAYS.between(it.date?.from, now())) in 1..30
     }
-            ?.let {
-                val dateLabel = (if (it.date?.from == it.date?.to) it.date?.getLabelFrom(true, true, forceShowYear = true)
-                else it.date?.getLabel(forceShowYear = true)).toString()
+}
 
-                var slotLabel = it.slots
-                        ?.filterNotNull()
-                        ?.sortedBy { s -> s.from }
-                        ?.joinToString(
-                                separator = ", ",
-                                transform = { s -> "${s.from.uiFormat()} - ${s.to.uiFormat()}" }
-                        ).toString()
-                if (!slotLabel.isBlank()) slotLabel = "<br>$slotLabel"
+fun Store.getNextExceptionalDateLabel(context: Context): String {
+    return this.getNextExceptionalDate()?.let {
+        val dateLabel = (if (it.date?.from == it.date?.to) it.date?.getLabelFrom(true, true, forceShowYear = true)
+        else it.date?.getLabel(forceShowYear = true)).toString()
+        var slotLabel = it.slots
+                ?.filterNotNull()
+                ?.sortedBy { s -> s.from }
+                ?.joinToString(
+                        separator = ", ",
+                        transform = { s -> "${s.from.uiFormat()} - ${s.to.uiFormat()}" }
+                )?:""
+        if (slotLabel.isNotBlank()) slotLabel = "<br>$slotLabel"
 
-                result = if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
-                    context.getString(R.string.store_detail_exceptional_opening, dateLabel, slotLabel)
-                } else {
-                    context.getString(R.string.store_detail_exceptional_closing, dateLabel, slotLabel)
-                }
-            }
-    return result
+        if (it.type == Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING) {
+            context.getString(R.string.store_detail_exceptional_opening, dateLabel, slotLabel)
+        } else {
+            context.getString(R.string.store_detail_exceptional_closing, dateLabel, slotLabel)
+        }
+    } ?: ""
+
 }
 
 fun Store.AccessMode.toLabel(androidResources: AndroidResources): String = when (this) {

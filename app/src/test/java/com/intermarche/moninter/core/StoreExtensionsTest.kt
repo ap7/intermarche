@@ -9,6 +9,9 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.DateSlot
+import com.intermarche.moninter.domain.store.Store.ExceptionalDate
+import com.intermarche.moninter.domain.store.Store.ExceptionalDate.ExceptionalDateType.EXCEPTIONAL_OPENING
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
@@ -18,13 +21,16 @@ import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.now
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.DayOfWeek.TUESDAY
+import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
+import java.time.temporal.TemporalAmount
 
 
 @RunWith(RobolectricTestRunner::class)
@@ -243,6 +249,33 @@ class StoreExtensionsTest {
         //then
         val styleSpan = decorateName.getSpans(modelLastCharIndex + 1, decorateName.length, StyleSpan::class.java)
         Truth.assertThat(styleSpan.size).isEqualTo(0)
+    }
+
+    @Test
+    fun should_formatted_exceptional_dates() {
+        val exceptionalDate20days = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(20).plusHours(-1).toLocalDate(), to = now().plusDays(20).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
+        val exceptionalDate10days = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(10).plusHours(-1).toLocalDate(), to = now().plusDays(10).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
+        val exceptionalDate1days = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(1).plusHours(-1).toLocalDate(), to = now().plusDays(1).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
+        val store = data.domain.store.copy(exceptionalDates = listOf(exceptionalDate10days, exceptionalDate20days, exceptionalDate1days))
+        Truth.assertThat(store.getNextExceptionalDate()).isEqualTo(exceptionalDate1days)
+
+    }
+
+    @Test
+    fun should_drop_past_exceptional_dates() {
+        val exceptionalDatePastDay = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(-1).plusHours(-1).toLocalDate(), to = now().plusDays(-1).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
+        val store = data.domain.store.copy(exceptionalDates = listOf(exceptionalDatePastDay))
+
+        Truth.assertThat(store.getNextExceptionalDate()).isNull()
+
+    }
+
+    @Test
+    fun should_drop_exceptional_dates_after() {
+        val exceptionalDate120days = ExceptionalDate(EXCEPTIONAL_OPENING, date = DateSlot(from = now().plusDays(120).plusHours(-1).toLocalDate(), to = now().plusDays(120).plusHours(1).toLocalDate()), isRecurring = false, slots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45)))
+        val store = data.domain.store.copy(exceptionalDates = listOf(exceptionalDate120days))
+        Truth.assertThat(store.getNextExceptionalDate()).isNull()
+
     }
 
     @Test

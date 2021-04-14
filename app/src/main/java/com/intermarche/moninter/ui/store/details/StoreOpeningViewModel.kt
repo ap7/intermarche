@@ -29,11 +29,7 @@ class StoreOpeningViewModel(private val store: Store,
     private val lineBreak = if (store.hasExceptionalDates()) "<br>" else ""
     fun getCurrentOpenings(context: Context, withFont: Boolean = false, now: Long = System.currentTimeMillis()) = store.computeOpenTillMessage(context, now, withFont)
     fun getCurrentOpeningsWithFont(context: Context): Spanned? {
-        val exceptionalLabel = store.getNextExceptionalDateLabel(context)
         var label = getCurrentOpenings(context, true)
-        if (!exceptionalLabel.isNullOrBlank()) {
-            label += lineBreak + exceptionalLabel
-        }
         return label?.toHtmlSpanned()
     }
 

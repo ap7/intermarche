@@ -17,6 +17,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.stickers.StickersViewModel
+import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Single
@@ -114,24 +115,13 @@ class GasStationViewModelTest {
         // Given
         given(gasStationUseCase.isPresent(any())).willReturn(true)
         given(gasStationUseCase.getHours(any())).willReturn(false)
-        given(gasStationUseCase.getPrices(any())).willReturn(Single.just(
-                listOf(GasPrice(
-                        type = E10,
-                        name = "E10",
-                        price = 1.275,
-                        updateDate = Date()),
-                       GasPrice(
-                        type = SP98,
-                        name = "SP98",
-                        price = 1.349,
-                        updateDate = Date()))
-        ))
+        given(gasStationUseCase.getPrices(any())).willReturn(Single.just(Data().gasPrices))
 
         // When
         viewModel = GasStationViewModel(store, gasStationUseCase)
 
         // Then
-        assertEquals(2, viewModel.gasPrices.size)
+        assertEquals(4, viewModel.gasPrices.size)
         assertEquals(R.color.gas_SP95_E10, (viewModel.gasPrices[0] as GasPriceViewModel).colorRes)
     }
 
@@ -155,34 +145,17 @@ class GasStationViewModelTest {
     @Test
     fun should_display_last_update_date() {
 
-        val cal = Calendar.getInstance()
-        cal.set(Calendar.YEAR, 2020);
-        cal.set(Calendar.MONTH, 10);
-        cal.set(Calendar.DAY_OF_MONTH, 1);
-        val date = cal.time
-
-// Given
+        // Given
         given(gasStationUseCase.isPresent(any())).willReturn(true)
         given(gasStationUseCase.getHours(any())).willReturn(false)
-        given(gasStationUseCase.getPrices(any())).willReturn(Single.just(
-                listOf(GasPrice(
-                        type = E10,
-                        name = "E10",
-                        price = 1.275,
-                        updateDate = date),
-                       GasPrice(
-                               type = SP98,
-                               name = "SP98",
-                               price = 1.349,
-                               updateDate = date))
-        ))
+        given(gasStationUseCase.getPrices(any())).willReturn(Single.just(Data().gasPrices))
 
         // When
         viewModel = GasStationViewModel(store, gasStationUseCase)
 
         // Then
-        assertEquals("1 novembre 2020", viewModel.updateDate.get())
-        assertEquals(2, viewModel.gasPrices.size)
+        assertEquals("5 septembre 2020", viewModel.updateDate.get())
+        assertEquals(4, viewModel.gasPrices.size)
         assertEquals(R.color.gas_SP95_E10, (viewModel.gasPrices[0] as GasPriceViewModel).colorRes)
     }
 }

@@ -48,7 +48,9 @@ fun loadImage(imageView: ImageView, url: String?, placeholder: Drawable?, onErro
 
     onError?.let { options.add(ImageOption.error(it)) } ?: onErrorRes?.let { options.add(ImageOption.error(it)) }
 
-    url?.let { imageView.loadUrl(url, *options.toTypedArray()) }
+    if (!url.isNullOrBlank()) {
+        imageView.loadUrl(url, *options.toTypedArray())
+    }
 }
 
 @BindingAdapter("gray")

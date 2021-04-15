@@ -4,6 +4,9 @@ import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import androidx.databinding.ObservableBoolean
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.OnLifecycleEvent
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART
@@ -15,6 +18,8 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.advertisement.AdsEmplacements
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
+import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGLink
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -49,6 +54,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
+import com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.loading
@@ -67,28 +73,31 @@ import org.threeten.bp.ZonedDateTime
 import java.util.Calendar
 
 class HomeViewModel(shoppingCart: ShoppingCart,
-                    private val userProfile: UserProfile,
-                    private val storesManager: UserStoresManager,
-                    private val prospectusProviderUseCase: ProspectusProviderUseCase,
-                    private val isHighlightShownUseCase: IsHighlightShownUseCase,
-                    private val shopAnimationsRepository: ShopAnimationsRepository,
-                    private val orderPlacedRepository: OrdersPlacedRepository,
-                    private val loyaltyRepository: LoyaltyRepository,
-                    private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
-                    private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-                    private val getUserVoucherInteractor: GetUserVouchersInteractor,
-                    userSession: UserSession,
-                    private val syncAccountInteractor: SyncAccountInteractor,
-                    private val androidResources: AndroidResources,
-                    private val userLocalStoreRepository: UserLocalStoreRepository,
-                    private val tgtgRepository: TGTGRepository,
-                    val adsFactory: AdsFactory,
-                    tagContext: TagContext,
-                    val onlinePreferences: OnlinePreferences,
-                    val remoteHomeRowRepo: RemoteHomeRowRepo,
-                    val remoteAssetsRepo: RemoteAssetsRepo,
-                    val remoteActionUseCase: RemoteActionUseCase,
-                    val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
+        private val userProfile: UserProfile,
+        private val storesManager: UserStoresManager,
+        private val prospectusProviderUseCase: ProspectusProviderUseCase,
+        private val isHighlightShownUseCase: IsHighlightShownUseCase,
+        private val shopAnimationsRepository: ShopAnimationsRepository,
+        private val orderPlacedRepository: OrdersPlacedRepository,
+        private val loyaltyRepository: LoyaltyRepository,
+        private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
+        private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
+        private val getUserVoucherInteractor: GetUserVouchersInteractor,
+        userSession: UserSession,
+        private val syncAccountInteractor: SyncAccountInteractor,
+        private val androidResources: AndroidResources,
+        private val userLocalStoreRepository: UserLocalStoreRepository,
+        private val tgtgRepository: TGTGRepository,
+        val adsFactory: AdsFactory,
+        tagContext: TagContext,
+        val onlinePreferences: OnlinePreferences,
+        val remoteHomeRowRepo: RemoteHomeRowRepo,
+        val remoteAssetsRepo: RemoteAssetsRepo,
+        val remoteActionUseCase: RemoteActionUseCase,
+        val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase,
+        gasStationUseCase: GasStationUseCase,
+        getDynamicUiUseCase: GetDynamicUiUseCase
+    ): QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
@@ -110,6 +119,8 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     val homeGalleries by lazy {
         HomeGalleryViewModel(getHomeGalleriesInteractor)
     }
+
+    val gasPricesViewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
 
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) = HomeShopAnimationsViewModel(animations, listener)
 
@@ -317,5 +328,14 @@ class HomeViewModel(shoppingCart: ShoppingCart,
 
     }
 
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    fun onResume() {
+        gasPricesViewModel.onResume()
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        gasPricesViewModel.onCleared()
+    }
 
 }

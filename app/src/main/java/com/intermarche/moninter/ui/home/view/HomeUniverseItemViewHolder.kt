@@ -20,7 +20,8 @@ abstract class DynamicUiItemViewHolder(private val dynamicUiItem: DynamicUiItem?
     val isBold = dynamicUiItem?.isBold
     val textAlignment = dynamicUiItem?.textAlignment
     val textSize = dynamicUiItem?.fontSize
-    val textColor = dynamicUiItem?.textColor?.let { Color.parseColor("#${it}") }
+    val textColor = dynamicUiItem?.textColor
+
 }
 
 

@@ -1,7 +1,13 @@
 package com.intermarche.moninter.ui.store
 
+import com.intermarche.moninter.domain.gasstation.GasPrice
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95
+import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import java.util.Calendar
 
 class Data {
 
@@ -25,6 +31,42 @@ class Data {
                           geoIdentity = null,
                           exceptionalDates = null)
     }
+
+
+    private val cal = Calendar.getInstance()
+    init {
+        cal.set(Calendar.YEAR, 2020)
+        cal.set(Calendar.MONTH, 8)
+        cal.set(Calendar.DAY_OF_MONTH, 5)
+        cal.set(Calendar.HOUR_OF_DAY, 0)
+        cal.set(Calendar.MINUTE, 0)
+        cal.set(Calendar.SECOND, 0)
+        cal.set(Calendar.MILLISECOND, 0)
+    }
+
+    val gasPricesUpdateDate = cal.time
+    val gasPrices = listOf(
+            GasPrice(
+                    type = E10,
+                    name = "E10",
+                    price = 1.275,
+                    updateDate = gasPricesUpdateDate),
+            GasPrice(
+                    type = SP98,
+                    name = "SP98",
+                    price = 1.349,
+                    updateDate = gasPricesUpdateDate),
+            GasPrice(
+                    type = SP95,
+                    name = "SP95",
+                    price = 1.329,
+                    updateDate = gasPricesUpdateDate),
+            GasPrice(
+                    type = GAZOLE,
+                    name = "Gazole",
+                    price = 1.179,
+                    updateDate = gasPricesUpdateDate)
+    )
 
 }
 

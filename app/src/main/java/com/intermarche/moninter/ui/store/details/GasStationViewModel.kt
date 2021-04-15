@@ -82,7 +82,7 @@ class GasStationViewModel(
     // Lifecycle
 
     init {
-        if (FeatureFlippingConfig.isFicheCarburantEnabled() && gasStationUseCase.isPresent(store)) {
+        if (gasStationUseCase.isPresent(store)) {
             isShown.set(true)
             isOpen247.set(gasStationUseCase.getHours(store))
             refreshGasPrices()
@@ -95,8 +95,9 @@ class GasStationViewModel(
 
 }
 
-class GasPriceViewModel(gasPrice: GasPrice): AutobindedViewModel {
-    override val layout = R.layout.store_detail_gas_price_item
+class GasPriceViewModel(
+        gasPrice: GasPrice,
+        override val layout: Int = R.layout.store_detail_gas_price_item): AutobindedViewModel {
     override val variable = BR.model
     val colorRes: Int = when(gasPrice.type) {
         E10 -> R.color.gas_SP95_E10

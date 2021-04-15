@@ -8,6 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSnapHelper
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.SnapHelper
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.bumptech.glide.Glide
@@ -17,8 +21,6 @@ import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
 import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.id
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
@@ -29,6 +31,7 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.home.HomeCustomisation
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
+import com.intermarche.moninter.domain.home.KeyHomeItems.GAS_PRICES
 import com.intermarche.moninter.domain.home.KeyHomeItems.LOYALTY
 import com.intermarche.moninter.domain.home.KeyHomeItems.PROSPECTUS
 import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
@@ -158,19 +161,19 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     var hasPdvMessage = false
 
     private val prospectusesViewManager by lazy {
-        ProspectusesViewManager(findViewById<View>(id.home_prospectuses),
+        ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
                                 ::showProspectus,
                                 { viewModel.retryProspectusesLoad() })
     }
 
     private val pendingOrderViewManager by lazy {
-        PendingOrderViewManager(findViewById<View>(id.home_pending_order),
+        PendingOrderViewManager(findViewById<View>(R.id.home_pending_order),
                                 { goTo(OrderDetailActivity.createIntent(this, it)) })
     }
 
     private val loyaltyViewManager by lazy {
-        LoyaltyViewManager(findViewById(id.home_loyalty),
-                           findViewById(id.home_no_loyalty),
+        LoyaltyViewManager(findViewById(R.id.home_loyalty),
+                           findViewById(R.id.home_no_loyalty),
                            { goTo(LoyaltyActivity.createIntent(this@HomeActivity)) })
     }
 
@@ -205,6 +208,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)
+        lifecycle.addObserver(viewModel)
         bindings.model = viewModel
         bindings.productUniversesViewModel = productUniversesViewModel
         bindings.flagshipViewModel = if (FeatureFlippingConfig.isCriteoFlagshipEnabled()) {
@@ -310,9 +314,9 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
     private fun showCheckOrderPopup() {
         showAlertDialog {
-            setTitle(string.home_check_order_popup_title)
-            setMessage(string.home_check_order_popup_message)
-            setPositiveButton(string.ok) { dialogInterface, _ ->
+            setTitle(R.string.home_check_order_popup_title)
+            setMessage(R.string.home_check_order_popup_message)
+            setPositiveButton(R.string.ok) { dialogInterface, _ ->
                 dialogInterface.dismiss()
             }
         }
@@ -320,9 +324,9 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
     private fun showLogoutPopup() {
         showAlertDialog {
-            setTitle(string.home_logout_popup_title)
-            setMessage(string.home_logout_popup_message)
-            setPositiveButton(string.home_logout_popup_positve_action) { dialogInterface, _ ->
+            setTitle(R.string.home_logout_popup_title)
+            setMessage(R.string.home_logout_popup_message)
+            setPositiveButton(R.string.home_logout_popup_positve_action) { dialogInterface, _ ->
                 dialogInterface.dismiss()
                 launchSignInFragment()
             }
@@ -486,10 +490,10 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                     val storeName = it.second
                     val isUserLogin = it.third
                     showAlertDialog {
-                        setTitle(getString(string.title_change_pdv_force, storeName.toUpperCase(Locale.getDefault())))
-                        setMessage(getString(string.message_change_pdv_force))
+                        setTitle(getString(R.string.title_change_pdv_force, storeName.toUpperCase(Locale.getDefault())))
+                        setMessage(getString(R.string.message_change_pdv_force))
                         setCancelable(false)
-                        setPositiveButton(getString(string.cta_change_pdv_force)) { dialogInterface, _ ->
+                        setPositiveButton(getString(R.string.cta_change_pdv_force)) { dialogInterface, _ ->
                             if (isUserLogin) {
                                 if (remoteAction.restData && remoteAction.logout) {
                                     logoutSessionEnded(true)
@@ -539,7 +543,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
         removeRemoteViews()
         initialIndexHomeCustomisation = if (hasPdvMessage) 2 else 1
         updateLocalItemsPosition()
-        rearrangeItemView(id.flagship, 4) // Add Criteo-Flagship in 5th position
+        rearrangeItemView(R.id.flagship, 4) // Add Criteo-Flagship in 5th position
         updateRemoteItemsPosition(homeRowList)
     }
 
@@ -549,24 +553,28 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
             when (it.keyLocal) {
                 PROSPECTUS -> {
-                    rearrangeItemView(id.home_prospectuses, index)
+                    rearrangeItemView(R.id.home_prospectuses, index)
                 }
                 RAYONS -> {
-                    rearrangeItemView(id.products_categories, index)
+                    rearrangeItemView(R.id.products_categories, index)
                 }
                 GALLERIES -> {
-                    rearrangeItemView(id.home_galleries, index)
+                    rearrangeItemView(R.id.home_galleries, index)
                 }
                 SHOPANIMATION -> {
-                    rearrangeItemView(id.shop_animations, index)
+                    rearrangeItemView(R.id.shop_animations, index)
 
                 }
                 COMMANDES -> {
-                    rearrangeItemView(id.home_pending_order_container, index)
+                    rearrangeItemView(R.id.home_pending_order_container, index)
 
                 }
                 LOYALTY -> {
-                    rearrangeItemView(id.home_loyalty_container, index)
+                    rearrangeItemView(R.id.home_loyalty_container, index)
+                }
+                GAS_PRICES -> {
+                    rearrangeItemView(R.id.home_gas_prices, index)
+
                 }
 
             }
@@ -638,7 +646,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                 homeStoreLayout.bindStore(storeStatus.store,
                                           onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
                                           onStoreDetailsClickListener = {
-                                              tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(string.interaction_home_show_shop_details))
+                                              tagManager.tagEvent(context = this, eventLabel = "${tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]}::${tagContext.screensVariables.get(TagContext.STORE_CITY_KEY)}", appellant = getString(R.string.interaction_home_show_shop_details))
                                               goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE))
                                           },
                                           onTimeSlotsClickListener = {

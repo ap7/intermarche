@@ -406,12 +406,16 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideGasStationUseCase(gasStationRepository: GasStationRepository) = GasStationUseCase(gasStationRepository)
-
-    @Provides
-    @Singleton
     fun provideRemoteOrderStatusConfigUseCase(remoteOrderStatusRepository: RemoteOrderStatusRepository): GetRemoteOrderStatusConfigUseCase {
         return GetRemoteOrderStatusConfigUseCase(remoteOrderStatusRepository)
     }
+
+    @Provides
+    @Singleton
+    fun provideGasStationUseCase(
+            gasStationRepository: GasStationRepository,
+            storeLocalRepository: UserLocalStoreRepository
+    )
+        = GasStationUseCase(gasStationRepository, storeLocalRepository)
 }
 

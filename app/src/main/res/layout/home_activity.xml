@@ -327,6 +327,15 @@
                             <include layout="@layout/home_pending_order" />
                         </androidx.cardview.widget.CardView>
 
+                        <!-- Gas prices -->
+                        <include
+                            android:id="@+id/home_gas_prices"
+                            layout="@layout/home_gas_prices"
+                            model="@{model.gasPricesViewModel}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            />
+
                         <!-- Loyalty -->
                         <FrameLayout android:id="@+id/home_loyalty_container"
                             android:layout_width="match_parent"

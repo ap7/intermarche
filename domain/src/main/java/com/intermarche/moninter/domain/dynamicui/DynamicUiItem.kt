@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.dynamicui
 
 data class DynamicUiItem (
         val id : String,
-        val textColor : String,
+        val textColor : Int,
         val isBold : Boolean,
         val textAlignment : String,
         val fontSize : Int,

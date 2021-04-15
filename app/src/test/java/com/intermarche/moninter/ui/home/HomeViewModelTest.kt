@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -108,6 +109,7 @@ class HomeViewModelTest {
     @Mock private lateinit var tagContext: TagContext
     @Mock private lateinit var remoteHomeRowRepo: RemoteHomeRowRepo
     @Mock private lateinit var remoteAssetsRepo: RemoteAssetsRepo
+    @Mock private lateinit var getDynamicUiUseCase: GetDynamicUiUseCase
     @Mock private lateinit var mockPrefs: SharedPreferences
 
     @Before
@@ -122,6 +124,8 @@ class HomeViewModelTest {
         adsFactory = mock()
         tgtgRepository = mock()
         given(getVouchersInteractor.getUserVouchers(any())).willReturn(Single.just(DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())))
+
+        given(getDynamicUiUseCase.getCategoryDynamicUi(any(), any())).willReturn(Single.just(Optional(null)))
         viewModel = HomeViewModel(shoppingCart = shoppingCart,
                                   userProfile = userProfile,
                                   storesManager = storesManager,
@@ -144,7 +148,9 @@ class HomeViewModelTest {
                                   onlinePreferences = mock(),
                                   isHighlightShownUseCase = mock(),
                                   remoteActionUseCase = mock(),
-                                  remoteOrderStatusConfigUseCase = mock())
+                                  remoteOrderStatusConfigUseCase = mock(),
+                                  gasStationUseCase = mock(),
+                                  getDynamicUiUseCase = getDynamicUiUseCase)
     }
 
     @Test

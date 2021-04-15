@@ -141,6 +141,7 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
+import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
@@ -174,6 +175,7 @@ import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
 import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
+import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -204,6 +206,7 @@ import dagger.Module
 import dagger.Provides
 import org.threeten.bp.Duration
 import org.threeten.bp.temporal.ChronoUnit
+import org.threeten.bp.temporal.TemporalAmount
 import java.io.File
 import javax.inject.Singleton
 
@@ -822,12 +825,15 @@ class DataModule {
     fun provideOnboardingRepository(context: Context): OnboardingRepository = SharedPreferenceOnboardingRepository(context)
 
     @Provides
+    fun provideStickersOperationsCache(): Cache<List<StickersOperation>>
+        = InMemoryCache(TTL.expiringOnNextHour())
+
+    @Provides
     @Singleton
-    fun provideStickersOperationsRepository(loyaltyApi: LoyaltyApi): StickersOperationsRepository {
-        return NetworkStickersOperationsRepository(
-                loyaltyApi = loyaltyApi,
-                cache = InMemoryCache(TTL.expiringOnNextHour())
-        )
+    fun provideStickersOperationsRepository(
+            loyaltyApi: LoyaltyApi,
+            cache: Cache<List<StickersOperation>>): StickersOperationsRepository {
+        return NetworkStickersOperationsRepository(loyaltyApi = loyaltyApi, cache = cache)
     }
 
     @Provides
@@ -855,6 +861,18 @@ class DataModule {
     }
 
     @Provides
+    fun provideGasStationCache(): Cache<List<GasPrice>> = InMemoryCache(TTL.expiringOnNextHour())
+
+    @Provides
+    @Singleton
+    fun provideGasStationRepository(
+            gasStationApi: GasStationApi,
+            cache: Cache<List<GasPrice>>): GasStationRepository {
+        return GasStationRepositoryImp(gasStationApi, cache)
+    }
+
+
+    @Provides
     @Singleton
     fun provideUserMemoDataBase(application: Application): MemoDatabase {
         return Room.databaseBuilder(application, MemoDatabase::class.java, "UserMemoDataBase")
@@ -871,12 +889,6 @@ class DataModule {
     @Singleton
     fun provideUserMemoRepository(memoDao: MemoDao): UserMemoRepository {
         return UserMemoRepositoryImp(memoDao)
-    }
-
-    @Provides
-    @Singleton
-    fun provideGasStationRepository(gasStationApi: GasStationApi): GasStationRepository {
-        return GasStationRepositoryImp(gasStationApi)
     }
 
     @Provides

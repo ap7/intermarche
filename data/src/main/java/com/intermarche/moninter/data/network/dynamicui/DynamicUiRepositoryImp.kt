@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.dynamicui
 
+import android.graphics.Color
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.DynamicUiItem
@@ -32,7 +33,7 @@ class DynamicUiRepositoryImp(val remoteConfigContract: RemoteConfigContract) : D
                     DynamicUiItem(
                             id = it.id,
                             textAlignment = it.textAlignment,
-                            textColor = it.textColor,
+                            textColor = Color.parseColor("#${it.textColor}"),
                             fontSize = it.fontSize,
                             isBold = it.isBold,
                             textPosition = when (it.textPosition) {

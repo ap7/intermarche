@@ -276,6 +276,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     override fun onCleared() {
         super.onCleared()
         compositeDisposables.clear()
+        gasStationViewModel.onCleared()
     }
 
 }

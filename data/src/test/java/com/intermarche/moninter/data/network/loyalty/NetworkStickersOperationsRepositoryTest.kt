@@ -132,7 +132,6 @@ class NetworkStickersOperationsRepositoryTest {
     @Test
     fun should_use_cache() {
         // Given
-
         given(cache.get(eq("STICKERS_OPERATIONS"))).willReturn(stickersOperations)
 
         // When

@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.home.HomeCustomisationItem
 import com.intermarche.moninter.domain.home.KeyHomeItems
 import com.intermarche.moninter.domain.home.KeyHomeItems.COMMANDES
 import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
+import com.intermarche.moninter.domain.home.KeyHomeItems.GAS_PRICES
 import com.intermarche.moninter.domain.home.KeyHomeItems.LOYALTY
 import com.intermarche.moninter.domain.home.KeyHomeItems.PROSPECTUS
 import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
@@ -52,6 +53,7 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
             SHOPANIMATION -> R.string.shop_animation_title
             COMMANDES -> R.string.my_order_home_title_customisation
             LOYALTY -> R.string.home_loyltiy_title
+            GAS_PRICES -> R.string.home_gas_prices_title
         }
     }
 

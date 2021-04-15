@@ -12,4 +12,10 @@ class SavingsUseCase(val repository: BilanConsoSavingsRepository, val userProfil
                 .observeOn(ItmSchedulers.mainThread())
     }
 
+    fun getSpendableMoneyAvailable(): Single<BilanConsoSavings> {
+        return repository.getSavings(userProfile.getAuthProfile()?.accountId ?: "", 1)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+    }
+
 }

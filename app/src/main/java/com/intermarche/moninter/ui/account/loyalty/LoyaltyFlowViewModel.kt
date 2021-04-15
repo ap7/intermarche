@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
@@ -47,6 +48,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     var tosCode: String? = null
     var lsCardPdvId: String? = null
     var operationalCardStoreId: String? = null
+    var customContext: NavigableActivity.Type? = null
 
     private fun getStoreLoyaltyId(): String? = operationalCardStoreId
             ?: userProfile.getLoyaltyStore()?.id

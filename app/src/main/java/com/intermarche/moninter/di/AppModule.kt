@@ -131,6 +131,7 @@ import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModelFactory
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
@@ -1041,6 +1042,12 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideBilanConsoSavingsFactory(savingsUseCase: SavingsUseCase, userProfile: UserProfile): BilanConsoSavingsViewModelFactory {
         return BilanConsoSavingsViewModelFactory(savingsUseCase, userProfile)
+    }
+
+    @Provides
+    @Singleton
+    fun provideBilanConsoSpendableFactory(savingsUseCase: SavingsUseCase, storesManager: UserStoresManager): BilanConsoSpendableViewModelFactory {
+        return BilanConsoSpendableViewModelFactory(savingsUseCase, storesManager)
     }
 
     @Provides

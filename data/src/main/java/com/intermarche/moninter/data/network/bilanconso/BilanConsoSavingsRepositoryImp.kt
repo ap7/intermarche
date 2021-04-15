@@ -9,7 +9,9 @@ class BilanConsoSavingsRepositoryImp(private val bilanConsoApi: BilanConsoApi) :
     override fun getSavings(accountId: String, previousMonths: Int): Single<BilanConsoSavings> {
         return bilanConsoApi.getSavings(accountId, previousMonths)
                 .map {
-                   BilanConsoSavings(it.totalSavedAmount, it.loyaltyCardEarnedAmount, it.immediateDiscountAmount)
+                   BilanConsoSavings(it.totalSavedAmount, it.loyaltyCardEarnedAmount, it.immediateDiscountAmount,
+                   it.loyaltyCardTotalAmount, it.loyaltyCardUnlimitedAmount, it.loyaltyCardLimitedAmount,
+                   it.loyaltyCardLimitedAmountEndDate, it.loyaltyCardAmountCalculDate)
                 }
     }
 }

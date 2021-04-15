@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.FrameLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -12,21 +13,19 @@ import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.data.advertisement.OnAdClickListener
 import com.intermarche.moninter.domain.notification.NotificationRepository
-import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.ui.widget.HighlightFeatureView
-import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
+const val CUSTOM_CONTEXT = "custom_context_key"
 
 abstract class NavigableActivity(private val layoutId: Int,
                                  protected var type: Type,
-                                 private val isRootActivity: Boolean = false,
+                                 private var isRootActivity: Boolean = false,
                                  private val useNavigableCoordinatorLayout: Boolean = true,
                                  remoteConfigFetchEnabled:Boolean=false ) : BaseActivity(R.layout.navigable_activity,remoteConfigFetchEnabled= remoteConfigFetchEnabled), OnTabSelectedListener {
 
@@ -119,14 +118,29 @@ abstract class NavigableActivity(private val layoutId: Int,
         }
     }
 
-
     fun initBottomBar() {
+        handleCustomContext(intent)
         bottomNavigationTab.apply {
             addOnTabSelectedListener(this@NavigableActivity)
         }
         bottomNavigationTab.getTabAt(type.index)?.decorateWithSelectedDrawable()
     }
 
+    fun handleCustomContext(intent: Intent) {
+        if (intent.extras?.containsKey(CUSTOM_CONTEXT) == true) {
+            (intent.extras?.getSerializable(CUSTOM_CONTEXT) as? Type)?.let {
+                isRootActivity = false
+                displayUpAsBack(true)
+                type = it
+            }
+        }
+    }
+
+    fun resetAsRoot(newType: Type) {
+        isRootActivity = true
+        displayUpAsBack(false)
+        type = newType
+    }
 
     private fun goToTab(tab: Tab) {
         NavigationBehaviour.changeTab(this, tab.position)

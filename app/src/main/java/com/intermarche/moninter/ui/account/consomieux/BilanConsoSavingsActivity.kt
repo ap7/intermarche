@@ -9,10 +9,13 @@ import androidx.core.view.animation.PathInterpolatorCompat
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.BilanSavingsActivityBinding
-import com.intermarche.moninter.system.LOYALTY_PATH
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.system.SHOPS_PROMOS_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -36,15 +39,14 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
         bindings.model = viewModel
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        viewModel.getSavings()
         viewModel.livedataRedirection.observe(this, Observer {
             it?.let { redirection ->
                 when (redirection) {
                     SavingsRedirection.SHOPPING -> {
-                        redirectToDeeplink(SHOPS_PROMOS_PATH)
+                        goTo(ShopActivity.createIntent(this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT))
                     }
                     SavingsRedirection.FID -> {
-                        redirectToDeeplink(LOYALTY_PATH)
+                        goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
                     }
                 }
             }
@@ -58,6 +60,11 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
             animator.interpolator = PathInterpolatorCompat.create(0.42f, 0f, 1f, 1f)
             animator.start()
         })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.getSavings()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

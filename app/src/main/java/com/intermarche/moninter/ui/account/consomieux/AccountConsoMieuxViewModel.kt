@@ -16,9 +16,14 @@ class AccountConsoMieuxViewModel : ViewModel() {
     val redirectionLiveData: MutableLiveData<ConsoMieuxRedirection> = MutableLiveData()
     val isPreferencesAllowed = FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()
     val isSavingsAllowed = FeatureFlippingConfig.isConsomieuxSavedMoneyEnabled()
+    val isSpendableAllowed = FeatureFlippingConfig.isConsomieuxSpendableMoneyEnabled()
 
     fun savingsClicked() {
         redirectionLiveData.value = ConsoMieuxRedirection.SAVINGS
+    }
+
+    fun spendableClicked() {
+        redirectionLiveData.value = ConsoMieuxRedirection.SPENDABLE
     }
 
     fun preferencesClicked() {
@@ -29,5 +34,6 @@ class AccountConsoMieuxViewModel : ViewModel() {
 
 enum class ConsoMieuxRedirection {
     PREFERENCES,
-    SAVINGS
+    SAVINGS,
+    SPENDABLE
 }

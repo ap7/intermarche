@@ -98,7 +98,7 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
 
     private fun leaveFlow() {
         injector.releaseSignUpComponent()
-        goTo(LoyaltyActivity.createIntent(this))
+        goTo(LoyaltyActivity.createIntent(this, viewModel.customContext))
         finish()
     }
 

@@ -17,9 +17,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.wording.WordingServiceImp
-import com.intermarche.moninter.ui.ACTIVATE_LOYALTY_CARD_TITLE
-import com.intermarche.moninter.ui.ASSOCIATE_LOYALTY_CARD_TITLE
-import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
+import com.intermarche.moninter.ui.*
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
@@ -29,7 +27,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.LoyaltyCardField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.shared.views.getDrawableRightOnTouchListener
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
@@ -54,9 +51,12 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     companion object {
         const val BARCODE_REQUEST_CODE = 1002
-        fun createIntent(source: Activity, flowAccountCreation: Boolean? = null, credentialsBundle: Bundle? = null) = source.intentFor<LoyaltyLinkingActivity>().apply {
+        fun createIntent(source: Activity, flowAccountCreation: Boolean? = null, credentialsBundle: Bundle? = null, customContext: NavigableActivity.Type? = null) = source.intentFor<LoyaltyLinkingActivity>().apply {
             flowAccountCreation?.let {
                 putExtra(IS_FLOW_ACCOUNT_CREATION, flowAccountCreation)
+            }
+            customContext?.let {
+                putExtra(CUSTOM_CONTEXT, it)
             }
             credentialsBundle?.let {
                 putExtra(SignUpCredentialsActivity.EMAIL_ARG, it.getString(SignUpCredentialsActivity.EMAIL_ARG, ""))
@@ -103,6 +103,9 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
             viewModel.flowType = LINKING(false)
         }
         viewModel.shouldResetLoyaltyFlow = false
+        if (intent.extras?.containsKey(CUSTOM_CONTEXT) == true) {
+            viewModel.customContext = intent.extras?.getSerializable(CUSTOM_CONTEXT) as? NavigableActivity.Type
+        }
         super.onCreate(savedInstanceState)
         initTitle()
         initFormFields()

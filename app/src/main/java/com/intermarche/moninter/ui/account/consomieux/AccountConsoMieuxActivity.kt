@@ -37,6 +37,7 @@ class AccountConsoMieuxActivity : NavigableActivity(R.layout.account_consomieux_
                 when (redirection) {
                     ConsoMieuxRedirection.PREFERENCES -> startActivity(SmartConsoPrefencesRecapActivity.createIntent(this))
                     ConsoMieuxRedirection.SAVINGS -> startActivity(BilanConsoSavingsActivity.createIntent(this))
+                    ConsoMieuxRedirection.SPENDABLE -> startActivity(BilanConsoSpendableActivity.createIntent(this))
                 }
             }
         })

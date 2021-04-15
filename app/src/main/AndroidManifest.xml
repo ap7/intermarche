@@ -509,6 +509,9 @@
 		<activity android:name=".ui.account.consomieux.BilanConsoSavingsActivity"
 			android:screenOrientation="portrait"
 			android:label="@string/conso_mieux_saved"/>
+		<activity android:name=".ui.account.consomieux.BilanConsoSpendableActivity"
+			android:screenOrientation="portrait"
+			android:label="@string/conso_mieux_spendable"/>
 
 		<activity
 			android:name=".ui.favourite.memo.GroceryMemoActivity"

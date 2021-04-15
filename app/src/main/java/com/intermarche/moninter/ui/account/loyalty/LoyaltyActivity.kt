@@ -12,9 +12,12 @@ import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
+import com.intermarche.moninter.domain.NoAccountFound
+import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.ui.CUSTOM_CONTEXT
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity.Companion.USER_SINGIN_SUCCESS_CODE
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
@@ -27,6 +30,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isLandscape
+import io.reactivex.Single
 import javax.inject.Inject
 
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true) {
@@ -40,7 +44,11 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         private const val LOYALTY_EMPTY_SCREEN_NAME = "screen_loyalty_empty"
         private const val DELETE_REQUEST_CODE = 1
         private const val REQUEST_SIGN_IN = 2
-        fun createIntent(source: Context) = source.intentFor<LoyaltyActivity>()
+        fun createIntent(source: Context, customContext: Type? = null) = source.intentFor<LoyaltyActivity>().apply {
+            customContext?.let {
+                putExtra(CUSTOM_CONTEXT, it)
+            }
+        }
     }
 
     //================================================
@@ -174,9 +182,19 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
     override fun onNewIntent(intent: Intent?) {
+        // Since Activity is single task, we check onNewIntent bundle to detect changes when task is already initialised
+        intent?.extras?.let {
+            if (it.containsKey(CUSTOM_CONTEXT)) {
+                // Custom context is detected, but bottom bar is already setup. We refresh it with the new arguments
+                handleCustomContext(intent)
+            } else {
+                resetAsRoot(Type.LOYALTY)
+            }
+        } ?: kotlin.run {
+            resetAsRoot(Type.LOYALTY)
+        }
         super.onNewIntent(intent)
         forkWhenNotAuthenticated()
-
     }
 
     override fun onStart() {
@@ -230,6 +248,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onOptionsItemSelected(item: MenuItem?): Boolean {
         return when (item?.itemId) {
+            android.R.id.home -> {
+                onBackPressed()
+                true
+            }
             R.id.loyalty_delete_menu_item_delete -> {
                 startActivityForResult(LoyaltyDeleteActivity.createIntent(this), DELETE_REQUEST_CODE)
                 true
@@ -264,7 +286,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
 
-    fun onLinkLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) = goTo(LoyaltyLinkingActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle))
+    fun onLinkLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) = goTo(LoyaltyLinkingActivity.createIntent(source = this, flowAccountCreation = flowAccountCreation, credentialsBundle = credentialsBundle, customContext = intent.extras?.getSerializable(CUSTOM_CONTEXT) as? Type))
 
     fun onCreateLoyalty(flowAccountCreation: Boolean, credentialsBundle: Bundle?) {
         tagManager.tagEvent(this, getString(R.string.interaction_loyalty_has_card_association), null)

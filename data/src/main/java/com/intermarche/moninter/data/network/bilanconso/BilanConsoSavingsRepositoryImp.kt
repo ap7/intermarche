@@ -10,7 +10,7 @@ class BilanConsoSavingsRepositoryImp(private val bilanConsoApi: BilanConsoApi) :
         return bilanConsoApi.getSavings(accountId, previousMonths)
                 .map {
                    BilanConsoSavings(it.totalSavedAmount, it.loyaltyCardEarnedAmount, it.immediateDiscountAmount,
-                   it.loyaltyCardTotalAmount, it.loyaltyCardUnlimitedAmount, it.loyaltyCardLimitedAmount,
+                   it.loyaltyCardTotalAmount, it.loyaltyCardLimitedAmount,
                    it.loyaltyCardLimitedAmountEndDate, it.loyaltyCardAmountCalculDate)
                 }
     }

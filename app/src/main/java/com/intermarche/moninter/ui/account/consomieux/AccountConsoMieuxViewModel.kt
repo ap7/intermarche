@@ -3,15 +3,16 @@ package com.intermarche.moninter.ui.account.consomieux
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
-class AccountConsoMieuxViewModelFactory : ViewModelProvider.Factory {
+class AccountConsoMieuxViewModelFactory(val userProfile: UserProfile) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return AccountConsoMieuxViewModel() as T
+        return AccountConsoMieuxViewModel(userProfile) as T
     }
 }
 
-class AccountConsoMieuxViewModel : ViewModel() {
+class AccountConsoMieuxViewModel(private val userProfile: UserProfile) : ViewModel() {
 
     val redirectionLiveData: MutableLiveData<ConsoMieuxRedirection> = MutableLiveData()
     val isPreferencesAllowed = FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()
@@ -23,7 +24,11 @@ class AccountConsoMieuxViewModel : ViewModel() {
     }
 
     fun spendableClicked() {
-        redirectionLiveData.value = ConsoMieuxRedirection.SPENDABLE
+        redirectionLiveData.value = if (userProfile.hasLoyaltyCard()) {
+            ConsoMieuxRedirection.SPENDABLE
+        } else {
+            ConsoMieuxRedirection.LOYALTY
+        }
     }
 
     fun preferencesClicked() {
@@ -35,5 +40,6 @@ class AccountConsoMieuxViewModel : ViewModel() {
 enum class ConsoMieuxRedirection {
     PREFERENCES,
     SAVINGS,
-    SPENDABLE
+    SPENDABLE,
+    LOYALTY,
 }

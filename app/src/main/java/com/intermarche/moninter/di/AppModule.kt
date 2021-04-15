@@ -1038,8 +1038,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideConsoMieuxAccountFactory(): AccountConsoMieuxViewModelFactory {
-        return AccountConsoMieuxViewModelFactory()
+    fun provideConsoMieuxAccountFactory(userProfile: UserProfile): AccountConsoMieuxViewModelFactory {
+        return AccountConsoMieuxViewModelFactory(userProfile)
     }
 
     @Provides

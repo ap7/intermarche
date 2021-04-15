@@ -107,4 +107,8 @@
     <dimen name="stickers_link_height">44dp</dimen>
 	<!--Home universes -->
 	<dimen name="home_universe_text_size">13sp</dimen>
+
+	<dimen name="stripes_consomieux">15dp</dimen>
+
+
 </resources>

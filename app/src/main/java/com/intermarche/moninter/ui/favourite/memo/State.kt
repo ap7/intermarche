@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.favourite.memo
 
-import androidx.databinding.Observable
-import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import com.intermarche.moninter.R
@@ -19,16 +17,16 @@ sealed class State(val items: List<MemoItemViewHolder>, val loading: Boolean) {
                                                  infoRes = R.string.favourite_memo_empty_state_description) else null
     } else null
 
-    val searchVisible = ObservableBoolean(resolveSearchVisibility())
+    val searchEnabled = ObservableBoolean(resolveSearchVisibility())
 
     fun onMemoChecked() {
-        searchVisible.set(resolveSearchVisibility())
+        searchEnabled.set(resolveSearchVisibility())
         countSelectedItems.set(getItemsSelectedCount())
         selectedAllVisible.set(resolveSelectedAllVisibility())
     }
 
     fun handelItemsSelectionChange() {
-        searchVisible.set(resolveSearchVisibility())
+        searchEnabled.set(resolveSearchVisibility())
         countSelectedItems.set(getItemsSelectedCount())
         selectedAllVisible.set(resolveSelectedAllVisibility())
     }

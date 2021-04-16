@@ -27,8 +27,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.*
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
-import com.intermarche.moninter.domain.onboarding.Highlights
-import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.remoteActions.RemoteActionUseCase
@@ -76,7 +74,6 @@ class HomeViewModel(shoppingCart: ShoppingCart,
         private val userProfile: UserProfile,
         private val storesManager: UserStoresManager,
         private val prospectusProviderUseCase: ProspectusProviderUseCase,
-        private val isHighlightShownUseCase: IsHighlightShownUseCase,
         private val shopAnimationsRepository: ShopAnimationsRepository,
         private val orderPlacedRepository: OrdersPlacedRepository,
         private val loyaltyRepository: LoyaltyRepository,
@@ -110,7 +107,6 @@ class HomeViewModel(shoppingCart: ShoppingCart,
     val searchTextMode: ObservableBoolean = ObservableBoolean(false)
     val scanOnly: ObservableBoolean = ObservableBoolean(false)
     val searchAvailable: ObservableBoolean = ObservableBoolean(false)
-    val isScanHighlighAvailable = ObservableBoolean(false)
 
     val vouchers by lazy {
         LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
@@ -298,14 +294,6 @@ class HomeViewModel(shoppingCart: ShoppingCart,
 
     fun loadRemoteAsset(path: String): Observable<Uri> {
         return remoteAssetsRepo.fetchRemoteAsset(path)
-    }
-
-    fun refreshHighlightAvailability() {
-        isScanHighlighAvailable.set(isHighlightShownUseCase.canShowHighlight(Highlights.HIGHLIGHT_SCAN_HOME))
-    }
-
-    fun dismissScanHighlight(highlights: Highlights) {
-        isHighlightShownUseCase.hasSeenHighlight(highlights)
     }
 
     fun observeRemoteActions(): Single<Triple<RemoteActions, String, Boolean>> {

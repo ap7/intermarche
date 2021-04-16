@@ -38,9 +38,7 @@ import com.intermarche.moninter.domain.home.KeyHomeItems.RAYONS
 import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
-import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.remoteconfig.FROM_GRAVITY_REMOTE
 import com.intermarche.moninter.domain.remoteconfig.HomeRemoteRowModel
@@ -98,7 +96,6 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
@@ -279,16 +276,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
             this@HomeActivity.lifecycle.addObserver(this)
         }
         bindings.productUniversesViewModel = productUniversesViewModel
-        bindings.highLightScanEcommerce.updateListener(object : HighlightFeatureListener {
-            override fun onHighlightClicked() {
-                viewModel.dismissScanHighlight(Highlights.HIGHLIGHT_SCAN_HOME)
-            }
-        })
-        bindings.highLightScanOnly.updateListener(object : HighlightFeatureListener {
-            override fun onHighlightClicked() {
-                viewModel.dismissScanHighlight(Highlights.HIGHLIGHT_SCAN_HOME)
-            }
-        })
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -338,11 +325,9 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
     private fun handleScanProduct() {
         bindings.icnSearchWithScan.setOnClickListener {
-            bindings.highLightScanEcommerce.go()
             goToScanActivity()
         }
         bindings.scanOnlyContainer.setOnClickListener {
-            bindings.highLightScanOnly.go()
             goToScanActivity(false)
         }
 
@@ -392,7 +377,6 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                 .subscribe({
                                bindings.stuffContainer.searchType = it
 
-                               viewModel.refreshHighlightAvailability()
                                if (FeatureFlippingConfig.isScanExtendedEnabled()) {
                                    viewModel.searchAvailable.set(it.isTextAvailable || it.isScanAvailable)
                                    viewModel.scanOnly.set(!it.isTextAvailable && it.isScanAvailable)

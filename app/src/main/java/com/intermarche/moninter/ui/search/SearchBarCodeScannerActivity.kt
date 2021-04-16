@@ -111,7 +111,6 @@ class SearchBarCodeScannerActivity : BaseBarCodeScannerActivity(), OnDialogInter
             val productDetails = it.second.value
             if (productDetails != null) {
                 lastEanScanned = ""
-                hideAndStoreHighlight()
                 if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
                     showScanResult(ScanResultFragment.newInstance(productDetails))
                 } else {

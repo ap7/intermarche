@@ -12,7 +12,6 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.SurfaceHolder
 import android.view.SurfaceView
-import android.view.View
 import android.widget.FrameLayout
 import android.widget.FrameLayout.LayoutParams
 import android.widget.ImageView
@@ -25,37 +24,23 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.onboarding.Highlights
-import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isScanWithLightAndBellEnabled
-import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.search.scanResult.ScanResultViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.ui.widget.HighlightFeatureListener
-import com.intermarche.moninter.ui.widget.HighlightFeatureView
-import com.intermarche.moninter.utils.CameraSource
-import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.ViewPort
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.vibratePhone
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.go
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.PublishSubject
 import javax.inject.Inject
-
 
 abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_association_barcode_activity) {
     companion object {
@@ -74,7 +59,6 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     private val cornerTopRight by bindView<ImageView>(R.id.scan_corner_top_right)
     private val cornerBottomRight by bindView<ImageView>(R.id.scan_corner_bottom_right)
     private val cornerBottomLeft by bindView<ImageView>(R.id.scan_corner_bottom_left)
-    private val highlightView by bindView<HighlightFeatureView>(R.id.highLightScanEcommerce)
     @Inject lateinit var barCodeViewModeSearchFactory: BarCodeViewModeSearchFactory
     val barCodeviewModel: BarCodeViewModeSearch by viewModels<BarCodeViewModeSearch> { barCodeViewModeSearchFactory }
     @Inject lateinit var cameraSource: CameraSource
@@ -111,20 +95,8 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
         })
 
         initButtons()
-        barCodeviewModel.storeScanHighlightSeen(Highlights.HIGHLIGHT_SCAN_HOME)
-        highlightView.updateText(barCodeviewModel.getHighlightMessageFromStoreStatus(storeEcommerce))
-        highlightView.visibility = if (barCodeviewModel.canShowScanDetailHighlight()) View.VISIBLE else View.GONE
-        highlightView.updateListener(object : HighlightFeatureListener {
-            override fun onHighlightClicked() {
-                hideAndStoreHighlight()
-            }
-        })
     }
 
-    fun hideAndStoreHighlight() {
-        barCodeviewModel.storeScanHighlightSeen(Highlights.HIGHLIGHT_SCAN_DETAIL)
-        highlightView.go()
-    }
 
     private fun initButtons() {
         if (isScanWithLightAndBellEnabled()) {
@@ -243,20 +215,12 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
     }
 
 }
-class BarCodeViewModeSearchFactory(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, val shoppingCart: ShoppingCart, val userSession: UserSession, val tagContext: TagContext, val isHighlightShownUseCase: IsHighlightShownUseCase):Factory{
+class BarCodeViewModeSearchFactory(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, val shoppingCart: ShoppingCart, val userSession: UserSession, val tagContext: TagContext):Factory{
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return BarCodeViewModeSearch(barcodeEmitter=barcodeEmitter,getProductDetailsInteractor = getProductDetailsInteractor,shoppingCart = shoppingCart,userSession = userSession,tagContext = tagContext, isHighlightShownUseCase = isHighlightShownUseCase) as T
+        return BarCodeViewModeSearch(barcodeEmitter=barcodeEmitter,getProductDetailsInteractor = getProductDetailsInteractor,shoppingCart = shoppingCart,userSession = userSession,tagContext = tagContext) as T
     }
 }
-class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, override val shoppingCart: ShoppingCart, override val userSession: UserSession, override val tagContext: TagContext, val isHighlightShownUseCase: IsHighlightShownUseCase):QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
-
-    fun storeScanHighlightSeen(highlights: Highlights) {
-        isHighlightShownUseCase.hasSeenHighlight(highlights)
-    }
-
-    fun canShowScanDetailHighlight() = isHighlightShownUseCase.canShowHighlight(Highlights.HIGHLIGHT_SCAN_DETAIL)
-
-    fun getHighlightMessageFromStoreStatus(ecommerce: Boolean) = if (ecommerce) R.string.highlight_scan_details_ecommerce else R.string.highlight_scan_details_not_ecommerce
+class BarCodeViewModeSearch(val barcodeEmitter: PublishSubject<Barcode>, val getProductDetailsInteractor: GetProductDetailsInteractor, override val shoppingCart: ShoppingCart, override val userSession: UserSession, override val tagContext: TagContext):QuantityUpdateViewModel(shoppingCart, userSession, tagContext) {
 
     fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<Barcode> {
         return barcodeEmitter

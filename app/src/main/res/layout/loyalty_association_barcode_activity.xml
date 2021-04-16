@@ -80,18 +80,6 @@
 
     </FrameLayout>
 
-		<com.intermarche.moninter.ui.widget.HighlightFeatureView
-			android:id="@+id/highLightScanEcommerce"
-			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginHorizontal="50dp"
-			app:layout_constraintBottom_toBottomOf="@id/guideline_horizontal"
-			app:layout_constraintLeft_toLeftOf="parent"
-			app:layout_constraintRight_toRightOf="parent"
-			app:nameFeature="@string/highlight_scan_details_ecommerce"
-			app:orientationArrowFeature="bottom_center"
-			tools:visibility="visible" />
-
 		<androidx.constraintlayout.widget.Guideline
 			android:id="@+id/guideline_horizontal"
 			android:layout_width="wrap_content"

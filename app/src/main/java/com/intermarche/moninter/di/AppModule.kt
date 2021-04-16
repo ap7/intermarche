@@ -288,7 +288,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideGooglePlaces(context: Context, locationProvider: LocationProvider): GooglePlaceSearch = GooglePlaceSearch(geocoder = Geocoder(context, Locale.getDefault()), client = (application as MonInterApplication).placesClient)
+    fun provideGooglePlaces(context: Context,       locationProvider: LocationProvider): GooglePlaceSearch = GooglePlaceSearch(geocoder = Geocoder(context, Locale.getDefault()), client = (application as MonInterApplication).placesClient)
 
     @Provides
     @Singleton
@@ -863,15 +863,14 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext, isHighlightShownUseCase: IsHighlightShownUseCase): BarCodeViewModeSearchFactory {
-        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor, shoppingCart, userSession, tagContext, isHighlightShownUseCase)
+    fun provideBarCodeViewModeSearchFactory(barcodeEmitter: PublishSubject<Barcode>, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext): BarCodeViewModeSearchFactory {
+        return BarCodeViewModeSearchFactory(barcodeEmitter, getProductDetailsInteractor, shoppingCart, userSession, tagContext)
     }
 
     @Provides
     fun provideHomeViewModel(shoppingCart: ShoppingCart,
                              userProfile: UserProfile,
                              storesManager: UserStoresManager,
-                             isHighlightShownUseCase: IsHighlightShownUseCase,
                              prospectusProviderUseCase: ProspectusProviderUseCase,
                              shopAnimations: ShopAnimationsRepository,
                              ordersPlacedRepository: OrdersPlacedRepository,
@@ -896,7 +895,6 @@ class AppModule(private val application: Application) {
         return HomeViewModel(shoppingCart = shoppingCart,
                 userProfile = userProfile,
                 storesManager = storesManager,
-                isHighlightShownUseCase = isHighlightShownUseCase,
                 prospectusProviderUseCase = prospectusProviderUseCase,
                 shopAnimationsRepository = shopAnimations,
                 orderPlacedRepository = ordersPlacedRepository,

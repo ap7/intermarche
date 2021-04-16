@@ -5,7 +5,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
-import android.graphics.Color
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Bundle
@@ -31,7 +30,6 @@ import com.intermarche.moninter.domain.product.details.GetProductDetailsInteract
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isScanWithLightAndBellEnabled
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.vibratePhone
@@ -99,38 +97,30 @@ abstract class BaseBarCodeScannerActivity : BaseActivity(R.layout.loyalty_associ
 
 
     private fun initButtons() {
-        if (isScanWithLightAndBellEnabled()) {
-            val params:FrameLayout.LayoutParams = lampButton.layoutParams as LayoutParams
-            params.gravity= if (FeatureFlippingConfig.isScanExtendedV2Enabled()){
-                Gravity.TOP.or(Gravity.END)
-            }else{
-                Gravity.BOTTOM.or(Gravity.END)
-            }
-            lampButton.layoutParams = params
-            lampButton.setImageResource(R.drawable.ic_scanner_lamp_off)
-            lampButton.setOnClickListener {
-                lampButton.setImageResource(if (isLampEnabled) {
-                    cameraSource.enableFlash(false)
-                    R.drawable.ic_scanner_lamp_off
-                } else {
-                    cameraSource.enableFlash(true)
-                    R.drawable.ic_scanner_lamp_on
-                })
-                isLampEnabled = !isLampEnabled
-            }
+        val params: FrameLayout.LayoutParams = lampButton.layoutParams as LayoutParams
+        params.gravity = if (FeatureFlippingConfig.isScanExtendedV2Enabled()) {
+            Gravity.TOP.or(Gravity.END)
         } else {
-            viewPort.setBackgroundColor(Color.TRANSPARENT)
-            lampButton.go()
+            Gravity.BOTTOM.or(Gravity.END)
+        }
+        lampButton.layoutParams = params
+        lampButton.setImageResource(R.drawable.ic_scanner_lamp_off)
+        lampButton.setOnClickListener {
+            lampButton.setImageResource(if (isLampEnabled) {
+                cameraSource.enableFlash(false)
+                R.drawable.ic_scanner_lamp_off
+            } else {
+                cameraSource.enableFlash(true)
+                R.drawable.ic_scanner_lamp_on
+            })
+            isLampEnabled = !isLampEnabled
         }
     }
 
     fun notifyDetection() {
-        if (isScanWithLightAndBellEnabled()) {
-            requestABeep()
+        requestABeep()
 
-            updateCornersColor(CornerStatus.GREEN)
-
-        }
+        updateCornersColor(CornerStatus.GREEN)
     }
 
     fun updateCornersColor(status: CornerStatus) {

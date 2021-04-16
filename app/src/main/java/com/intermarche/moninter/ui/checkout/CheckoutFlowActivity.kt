@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import timber.log.Timber
+import java.lang.Exception
 
 abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Boolean = true, val sendEcomCheckoutProgress: Boolean = true, needReWording: Boolean = true) : PagerViewBaseActivity(layoutId, needReWording) {
 
@@ -43,10 +44,16 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
         } catch (e: DaggerComponentInjector.UninitializedComponent) {
             Timber.e(e, "Checkout component must be initialized first")
-            goTo(ShoppingCartActivity.createIntent(this))
-            finish()
-            return
+            drop()
+        } catch (e: Exception){
+            Timber.e(e, "Could not initialize, activity recreated ?")
+            drop()
         }
+    }
+
+    private fun drop() {
+        goTo(ShoppingCartActivity.createIntent(this))
+        finish()
     }
 
     override fun onResume() {

@@ -46,6 +46,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.HighlightFeatureListener
 import com.intermarche.moninter.ui.widget.HighlightFeatureView
 import com.intermarche.moninter.utils.*
+import com.pixelcan.inkpageindicator.InkPageIndicator
 import timber.log.Timber
 
 open class ProductDetailsFragment : BaseFragment() {
@@ -200,9 +201,10 @@ open class ProductDetailsFragment : BaseFragment() {
             this.customView = layoutInflater.inflate(R.layout.innit_tab_layout, container, false)
             this.select()
         }
-
-        binding.root.findViewById<ViewPager>(R.id.product_image_pager).adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, childFragmentManager, FeatureFlippingConfig.isZoomProductImageEnabled(), gray = if (FeatureFlippingConfig.isScanExtendedEnabled()) viewModel.productInfoUnavailableType != null else false)
-
+        binding.root.findViewById<ViewPager>(R.id.product_image_pager)?.let {
+            it.adapter = ProductDetailsFragmentPagerAdapter(viewModel.imageUrls, childFragmentManager, gray = if (FeatureFlippingConfig.isScanExtendedEnabled()) viewModel.productInfoUnavailableType != null else false)
+            binding.root.findViewById<InkPageIndicator>(R.id.product_image_pager_indicator).setViewPager(it)
+        }
 
         viewModel.liveDataNavigationTabs.observe(viewLifecycleOwner, Observer {
             createTabsFromSections(it)

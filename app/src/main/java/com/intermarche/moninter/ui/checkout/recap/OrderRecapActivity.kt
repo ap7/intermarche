@@ -315,7 +315,8 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
                                                          orderProductQuantity = recapViewModel.orderRecapUseCase.getItmSellerItems().size,
                                                          orderItemQuantity = recapViewModel.orderRecapUseCase.getItmSellerItems().sumBy { it.quantityIncrementCount },
                                                          pickedDeliveryPartner = recapViewModel.chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas()?.label,
-                                                         shoppingCartItems = recapViewModel.orderRecapUseCase.getItmSellerItems()
+                                                         shoppingCartItems = recapViewModel.orderRecapUseCase.getItmSellerItems(),
+                                                         hasEarnedStickers = recapViewModel.hasEarnedStickers
         ))
     }
 
@@ -345,7 +346,8 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
                                                                      ?: 0,
                                                              orderItemQuantity = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id).sumBy { it.quantityIncrementCount },
                                                              pickedDeliveryPartner = "",
-                                                             shoppingCartItems = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id)
+                                                             shoppingCartItems = recapViewModel.orderRecapUseCase.getMkpSellerItems(order.seller.id),
+                                                             hasEarnedStickers = recapViewModel.hasEarnedStickers
             ), true)
         }
     }

@@ -156,13 +156,7 @@ class PaymentActivity : CheckoutFlowActivity(
 
         })
 
-        paymentViewModel.actionHandleOrderError.observe(this, Observer {
-            if (it != null) {
-                handleError(it)
-                paymentViewModel.actionShowExceptionDialog.value = null
-            }
-
-        })
+        paymentViewModel.actionHandleOrderError.observe(this) { handleError(it) }
 
         paymentViewModel.eventPlaceOrder.observe(this, Observer {
             if (it) {

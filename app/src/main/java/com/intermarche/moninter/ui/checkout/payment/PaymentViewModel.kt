@@ -40,6 +40,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
@@ -79,7 +80,7 @@ class PaymentViewModel(
     val actionOpenUrl = MutableLiveData<String>()
     val actionOpenActivity = MutableLiveData<ActivityType>()
     val actionShowExceptionDialog = MutableLiveData<String>()
-    val actionHandleOrderError = MutableLiveData<Throwable>()
+    val actionHandleOrderError = LiveEvent<Throwable>()
     val eventPlaceOrder = MutableLiveData<Boolean>()
 
     //tags
@@ -268,7 +269,7 @@ class PaymentViewModel(
                                    tagOrderSuccess()
                                }
                            }, {
-                               actionHandleOrderError.value = it
+                               actionHandleOrderError.pushEvent(it)
                                if (!isOnlinePayment()) {
                                    tagOrderFailure(it)
                                }

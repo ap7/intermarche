@@ -88,7 +88,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
     val orderRecapViewHoldersList = ObservableArrayList<AutobindedViewModel>()
     var addressesViewHolder: OrderRecapAddressesViewHolder? = null
     var ordersBySeller = emptyList<Pair<CartSeller, OrderResponse.Order>>()
-    var orderRecap: OrderData? = null
+    var orderRecap: OrderData? = orderRecapUseCase.orderRecap
     var paymentDetailsViewModel: PaymentDetailsViewModel? = null
     var orderRecapBenefitsViewHolder: OderRecapBenefitsInfoViewHolder? = null
     var luckyCartBannerViewHolder: LuckyCartBannerViewHolder? = null
@@ -96,10 +96,9 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
     val isLoading = ObservableBoolean(false)
     val pageVisibility = ObservableBoolean(false)
     val orderStatus = MutableLiveData<CartOrdersStatus>()
+    val hasEarnedStickers: Boolean = orderRecapUseCase.hasEarnedStickers
 
     init {
-        orderRecap = orderRecapUseCase.orderRecap
-
         paymentDetailsViewModel = if (FeatureFlippingConfig.isMarketplacev2Enabled()) PaymentDetailsViewModel(
                 cartPrice = orderRecap?.getItmOrder()?.amount ?: 0.0,
                 fees = paymentMethodUseCase.itmFees,

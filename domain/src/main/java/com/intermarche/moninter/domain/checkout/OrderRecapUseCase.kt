@@ -17,6 +17,8 @@ class OrderRecapUseCase(val checkoutInfosRepository: CheckoutInfosRepository) {
             checkoutInfosRepository.checkoutData.cartItems = value
         }
 
+    val hasEarnedStickers: Boolean get() = orderRecap?.valuations?.collectors?.isNotEmpty() == true
+
     fun getItmSellerItems(): List<Item> {
         return cartItems?.filter { if (FeatureFlippingConfig.isMarketplacev2Enabled()) it.seller?.id == ITM_SELLER_ID else !it.product.isMarketPlace }
                 ?: emptyList()

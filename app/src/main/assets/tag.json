@@ -10193,7 +10193,7 @@
           },
           {
             "key": "event_action",
-            "value": "optin sms partenraires"
+            "value": "optin sms partenaires"
           },
           {
             "key": "event_label",
@@ -10629,7 +10629,7 @@
           },
           {
             "key": "event_label",
-            "value": "user_id"
+            "value": "%user_id%"
           },
           {
             "key": "event_screen",
@@ -10798,6 +10798,30 @@
           {
             "key": "event_label",
             "value": "%idTypeStockage%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_stickers_open_manual_at_first_launch",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "engagement"
+          },
+          {
+            "key": "event_action",
+            "value": "affichage popin"
+          },
+          {
+            "key": "event_label",
+            "value": "mes vignettes operation pilote 1ere visite"
           },
           {
             "key": "event_screen",
@@ -13129,6 +13153,10 @@
               {
                 "key": "dimension127",
                 "value": "%stickers_optin%"
+              },
+              {
+                "key": "dimension78",
+                "value": "%order_voucher_code_name%"
               }
             ]
           }
@@ -13210,6 +13238,10 @@
               {
                 "key": "dimension127",
                 "value": "%stickers_optin%"
+              },
+              {
+                "key": "dimension78",
+                "value": "%order_voucher_code_name%"
               }
             ]
           }

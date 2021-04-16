@@ -6,6 +6,7 @@ import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_RAYON
+import com.intermarche.moninter.analytics.TagContext.Companion.HAS_EARNED_STICKERS_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_COUPON_VALUE_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_DELIVERY_EXTRACOST_KEY
 import com.intermarche.moninter.analytics.TagContext.Companion.ORDER_DELIVERY_PARTNER_KEY
@@ -38,14 +39,12 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_CATEGORY_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.EVENT_LABEL_KEY
 import com.intermarche.moninter.analytics.TagManager.PDMData.PREFIX_GA
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
-import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
-import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.datalayer.DataLayer
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.product.BundleDiscount
@@ -78,7 +77,6 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 import java.security.MessageDigest
-import java.util.ArrayList
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -486,6 +484,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val ORDER_PRODUCT_QUANTITY_KEY = "order_product_quantity"
         const val ORDER_ITEM_QUANTITY_KEY = "order_item_quantity"
         const val ORDER_RANK_KEY = "order_rank"
+        const val HAS_EARNED_STICKERS_KEY = "stickers_optin"
         const val PAGE_CATEGORY_ID_KEY = "page_category_id"
         const val PAGE_CATEGORY_KEY = "page_category"
         const val PAGE_SUB_CATEGORY_KEY = "page_sub_category"
@@ -677,6 +676,7 @@ fun OrderPurchaseTag.toBundlePurchase(): Bundle = Bundle().apply {
     putString(ORDER_SERVICE_TYPE_KEY, orderServiceType.toString())
     putString(ORDER_PRODUCT_QUANTITY_KEY, orderProductQuantity.toString())
     putString(ORDER_ITEM_QUANTITY_KEY, orderItemQuantity.toString())
+    putString(HAS_EARNED_STICKERS_KEY, if (hasEarnedStickers) "1" else "0")
     pickedDeliveryPartner?.let {
         putString(ORDER_DELIVERY_PARTNER_KEY, it)
     }
@@ -684,7 +684,8 @@ fun OrderPurchaseTag.toBundlePurchase(): Bundle = Bundle().apply {
 
 
 data class OrderTag(var orderId: String? = null, val orderTotal: Double?, val orderShipping: Double = 0.0, val orderCoupon: String?, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
-data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderDiscountCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int, val pickedDeliveryPartner: String? = null, val shoppingCartItems: List<ShoppingCart.Item> = emptyList())
+
+data class OrderPurchaseTag(var orderId: String? = null, val orderTotalValue: Double?, val orderPreparationFee: Double?, val orderDeliveryValue: Double?, val orderDeliveryExtraCost: Double, val orderDiscountCodeValue: Double, val orderCouponValue: Double?, val orderRefundValue: Double?, val orderPaymentOption: String, val orderSlotTime: String?, val orderServiceType: String?, val orderProductQuantity: Int, val orderItemQuantity: Int, val pickedDeliveryPartner: String? = null, val shoppingCartItems: List<ShoppingCart.Item> = emptyList(), val hasEarnedStickers: Boolean = false)
 
 fun HomeShop.toBundle(from: GALLERIES_FROM_CALLED): Bundle {
     val bundle = Bundle()

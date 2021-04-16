@@ -116,10 +116,13 @@
     <string name="interaction_stickers_show_manual">interaction_stickers_show_manual</string>
     <string name="interaction_stickers_show_onboarding">interaction_stickers_show_onboarding</string>
     <string name="interaction_stickers_open_manual">interaction_stickers_open_manual</string>
+    <string name="interaction_stickers_open_manual_at_first_launch">interaction_stickers_open_manual_at_first_launch</string>
+
 
 
     <string name="event_label_stickers_manual">mes vignettes operation pilote</string>
     <string name="event_label_stickers_onboarding">mes vignettes comment ca marche</string>
+    <string name="event_label_stickers_manual_first_launch">mes vignettes operation pilote 1ere visite</string>
 
     <string name="interaction_unavailable_product">interaction_unavailable_product</string>
     <string name="interaction_find_product">interaction_find_product</string>

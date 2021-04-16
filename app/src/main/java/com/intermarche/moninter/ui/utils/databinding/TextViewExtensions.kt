@@ -109,11 +109,11 @@ fun setImagesAsText(view: TextView, images: List<Int>?) {
 }
 
 @BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes",
-                "drawableTint",
+                "drawableTint", "drawableTintRes",
                 "totalPaddingStart", "totalPaddingTop", "totalPaddingEnd", "totalPaddingBottom",
                 "drawableStartWidthDp", "drawableTopHeightDp", "drawableEndWidthDp", "drawableBottomHeightDp",
                 requireAll = false)
-fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?, @ColorInt color: Int?,
+fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?, @ColorInt color: Int?, @ColorRes colorRes: Int?,
                 totalPaddingStart: Float?, totalPaddingTop: Float?, totalPaddingEnd: Float?, totalPaddingBottom: Float?,
                 drawableStartWidthDp: Int?, drawableTopHeightDp: Int?, drawableEndWidthDp: Int?, drawableBottomHeightDp: Int?) {
     try {
@@ -121,7 +121,7 @@ fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?
             if (it != null)
                 view.context.getDrawable(it) else null
         }
-        drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color,
+        drawable(view, drawables[0], drawables[1], drawables[2], drawables[3], color, colorRes,
              totalPaddingStart, totalPaddingTop, totalPaddingEnd, totalPaddingBottom,
              drawableStartWidthDp, drawableTopHeightDp, drawableEndWidthDp, drawableBottomHeightDp)
     } catch (e: Exception) {
@@ -130,23 +130,12 @@ fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?
 
 }
 
-@BindingAdapter("drawableResourceStart", "drawableTint")
-fun startDrawableResWithColorTint(view: TextView, @DrawableRes start: Int?, @ColorRes colorRes: Int) {
-    start?.let { res ->
-        val drawable = view.context.getDrawable(res)
-        drawable?.let {
-            DrawableCompat.setTint(it, view.context.getColorCompat(colorRes))
-            view.setCompoundDrawablesRelativeWithIntrinsicBounds(it, null, null, null)
-        }
-    }
-}
-
 @BindingAdapter("drawableStart", "drawableTop", "drawableEnd", "drawableBottom",
-                "drawableTint",
+                "drawableTint", "drawableTintRes",
                 "totalPaddingStart", "totalPaddingTop", "totalPaddingEnd", "totalPaddingBottom",
                 "drawableStartWidthDp", "drawableTopHeightDp", "drawableEndWidthDp", "drawableBottomHeightDp",
                 requireAll = false)
-fun drawable(view: TextView, start: Drawable?, top: Drawable?, end: Drawable?, bottom: Drawable?, @ColorInt color: Int?,
+fun drawable(view: TextView, start: Drawable?, top: Drawable?, end: Drawable?, bottom: Drawable?, @ColorInt color: Int?, @ColorRes colorRes: Int?,
              totalPaddingStart: Float?, totalPaddingTop: Float?, totalPaddingEnd: Float?, totalPaddingBottom: Float?,
              drawableStartWidthDp: Int?, drawableTopHeightDp: Int?, drawableEndWidthDp: Int?, drawableBottomHeightDp: Int?) {
     val drawables = mutableListOf(start, top, end, bottom)
@@ -158,7 +147,8 @@ fun drawable(view: TextView, start: Drawable?, top: Drawable?, end: Drawable?, b
     listOf(start, top, end, bottom).forEachIndexed { index, drawable ->
         if (drawable == null) return@forEachIndexed
 
-        color?.let { DrawableCompat.setTint(drawable, it) }
+        val colorInt = color ?: colorRes?.let { view.context.getColorCompat(it) }
+        colorInt?.let { DrawableCompat.setTint(drawable, it) }
         if (index < totalPaddings.size) {
             totalPaddings[index]?.let { totalPadding ->
                 val drawableWidth = sizes[index]?.let { view.context.convertDpToPixel(it) }

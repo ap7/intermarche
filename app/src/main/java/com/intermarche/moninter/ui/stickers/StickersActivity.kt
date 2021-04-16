@@ -93,6 +93,9 @@ class StickersActivity: NavigableActivity(R.layout.stickers_activity,
 
         if (viewModel.isShowManualOnStart) {
             showManual()
+            tagManager.tagEvent(this,
+                                getString(R.string.interaction_stickers_open_manual_at_first_launch),
+                                getString(R.string.event_label_stickers_manual_first_launch))
         }
 
         val adapter = AutobindedViewModelAdapter(this)

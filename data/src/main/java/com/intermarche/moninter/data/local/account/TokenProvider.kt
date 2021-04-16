@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.local.account
 
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
+import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException.TYPE_GENERAL_ERROR
 import net.openid.appauth.AuthorizationService
 import timber.log.Timber
@@ -12,6 +13,14 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
         return authStateManager.containsState()
     }
 
+    override fun isTokenExpired(): Boolean {
+        val accessTokenExpirationTime = authStateManager.currentState.accessTokenExpirationTime
+        if (accessTokenExpirationTime != null) {
+            return accessTokenExpirationTime <= (System.currentTimeMillis() - AuthState.EXPIRY_TIME_TOLERANCE_MS)
+        }
+        return false
+    }
+
     override fun refreshToken(forceRefresh: Boolean, traceId: String?) {
         if (forceRefresh) {
             authStateManager.currentState.needsTokenRefresh = true
@@ -20,7 +29,7 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
     }
 
     override fun getAccessToken(): String? {
-        if (authStateManager.currentState.needsTokenRefresh) {
+        if (authStateManager.currentState.needsTokenRefresh || isTokenExpired()) {
             needRefresh = true
         }
         return authStateManager.currentState.accessToken
@@ -47,7 +56,7 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
             signOut(traceId)
             return
         }
-        if (authStateManager.currentState.needsTokenRefresh) {
+        if (authStateManager.currentState.needsTokenRefresh || isTokenExpired()) {
             Timber.d("Need refresh token")
             try {
                 authStateManager.currentState.performActionWithFreshTokens(authorizationService) { accessToken, idToken, authException ->

@@ -132,6 +132,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         abstract fun refreshToken(forceRefresh: Boolean, traceId: String? = null)
         abstract fun getAccessToken(): String?
         abstract fun isUserConnected(): Boolean
+        abstract fun isTokenExpired(): Boolean
     }
 }
 

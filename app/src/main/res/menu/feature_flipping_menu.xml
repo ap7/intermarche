@@ -41,6 +41,10 @@
         <item android:id="@+id/analytics"
             android:title="@string/drawer_analytics_button_text" />
     </group>
+    <group>
+        <item android:id="@+id/graphic_charter"
+            android:title="@string/drawer_graphic_charter_button_text" />
+    </group>
     <group android:id="@+id/features_flipping_group">
 
     </group>

@@ -9,11 +9,14 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import android.widget.Switch
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
+import androidx.drawerlayout.widget.DrawerLayout
 import com.batch.android.Batch.Debug.startDebugActivity
 import com.google.android.material.navigation.NavigationView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.local.SharedPreferencesUnavailableRepository
+import com.intermarche.moninter.databinding.DebugGraphicCharterBinding
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -26,6 +29,7 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
+import com.intermarche.moninter.ui.grahiccharter.GraphicCharterViewModel
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.utils.*
 import com.usabilla.sdk.ubform.Usabilla
@@ -103,6 +107,15 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 true
             }
         }
+
+        val graphicCharterButton = debugNavigationView.menu.findItem(R.id.graphic_charter)
+        graphicCharterButton.apply {
+            setOnMenuItemClickListener {
+                showGraphicCharterView(findViewById<FrameLayout>(R.id.debug_content_view))
+                findViewById<DrawerLayout>(R.id.home_drawer_layout).closeDrawers()
+                true
+            }
+        }
         while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)
             if (menuItem.groupId == R.id.env_group) {
@@ -175,5 +188,19 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             R.id.env_postprod -> POSTPROD
             else -> PROD
         }
+    }
+
+    private fun showGraphicCharterView(parentView: ViewGroup): View {
+        val bindings = DebugGraphicCharterBinding.inflate(layoutInflater, parentView, false)
+        bindings.model = GraphicCharterViewModel(resources)
+        parentView.addView(bindings.root)
+        bindings.root.findViewById<Toolbar>(R.id.toolbar).apply {
+            setTitle(R.string.debug_graphical_charter_title)
+            setNavigationIcon(R.drawable.ic_close)
+            setNavigationOnClickListener {
+                parentView.removeView(bindings.root)
+            }
+        }
+        return bindings.root
     }
 }

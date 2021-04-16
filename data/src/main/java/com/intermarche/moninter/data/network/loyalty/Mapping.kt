@@ -28,24 +28,16 @@ import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
 
-internal fun createLoyaltyQuery(isFeatureLsCardEnabled: Boolean, loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime): LoyaltyRequestJson {
+internal fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime): LoyaltyRequestJson {
     val parisDateTime = dateTime.withZoneSameInstant(ZONE_ID_PARIS)
     return LoyaltyRequestJson(
-            if (isFeatureLsCardEnabled) HeaderJsonMainstream(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
+            HeaderJsonMainstream(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
                                                              requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
                                                              loyaltyCode = "IF",
                                                              channel = "WEB",
                                                              lang = "FR",
-                                                             processType = "3")
-            else HeaderJsonLegacy(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
-                                  requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
-                                  loyaltyCode = "IF",
-                                  channel = "WEB",
-                                  lang = "FR",
-                                  processType = "3"),
-            if (isFeatureLsCardEnabled)
+                                                             processType = "3"),
                 ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate?.toJson(false), "FR", "IM")
-            else ClientIdentificationJsonLegacy(loyaltyNumber, lastName, firstName, birthDate?.toJson(true))
     )
 
 }
@@ -54,7 +46,7 @@ internal fun LocalDate.toJson(legacy: Boolean): String = format(if (legacy) BIRT
 private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 private val BIRTH_DATE_FORMATTER_LEGACY = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
-internal fun LoyaltyResponse.toLoyaltyState(featureLsCardEnabled: Boolean): LoyaltyState =
+internal fun LoyaltyResponse.toLoyaltyState(): LoyaltyState =
         when (this) {
             is LoyaltyResponseExtendedJson -> LoyaltyState(
                     infos = LoyaltyState.Infos(
@@ -66,13 +58,13 @@ internal fun LoyaltyResponse.toLoyaltyState(featureLsCardEnabled: Boolean): Loya
                             dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                             bonusSentence = bonusSentence,
                             balanceReset = getBalanceReset(),
-                            operational = if (featureLsCardEnabled) cardStatus == STATUS_CARD_OPERATIONAL else true,
+                            operational = cardStatus == STATUS_CARD_OPERATIONAL,
                             stickersBalances = operationsBalances?.map { it.toDomain() }?: emptyList()),
                     status = LoyaltyState.Status.OK)
             is LoyaltyResponseMinimumJson -> LoyaltyState(infos = LoyaltyState.Infos(
                     loyaltyNumber = loyaltyNumber,
                     storeId = storeId,
-                    operational = if (featureLsCardEnabled) cardStatus == STATUS_CARD_OPERATIONAL else true,
+                    operational = cardStatus == STATUS_CARD_OPERATIONAL,
                     balance = 0,
                     dateTime = ZonedDateTime.now(),
                     balanceReset = null,
@@ -97,13 +89,6 @@ internal fun LoyaltyResponseExtendedJson.getBalanceReset(): LoyaltyState.Balance
         Timber.e("Wrong date format for update or end date : ${this}", e)
         null
     }
-}
-
-internal fun LoyaltyResponseExtendedJson.ErrorJsonLegacy.toException() = when (code) {
-    1, 5, 9 -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
-    3 -> LoyaltyException(LoyaltyException.Type.CANCELED)
-    4 -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
-    else -> Exception()
 }
 
 internal fun ErrorJson.toException() = when (code) {

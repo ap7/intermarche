@@ -25,7 +25,6 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                                private val localPreferences: LocalPreferences) : LoyaltyRepository {
 
     companion object {
-        private val LOYALTY_INFO_ENDPOINT_LEGACY = "cardbonusinfo2"
         private val LOYALTY_INFO_ENDPOINT_MAINSTREAM = "loyalty_card/infos"
     }
 
@@ -37,15 +36,18 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
             }
         }
 
-        return Single.fromCallable { createLoyaltyQuery(FeatureFlippingConfig.isLsCardEnabled(),
+        return Single.fromCallable { createLoyaltyQuery(
                                                         loyaltyIdentifiers.cardNumber,
                                                         loyaltyIdentifiers.firstName,
                                                         loyaltyIdentifiers.lastName,
                                                         loyaltyIdentifiers.birthDate, dateTime)
             }
                 .flatMap { request ->
-                    if (FeatureFlippingConfig.isLsCardEnabled()) if (verifyCardStatus) loyaltyApi.checkCardStatus(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request) else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
-                    else loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_LEGACY, request)
+                    if (verifyCardStatus) {
+                        loyaltyApi.checkCardStatus(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
+                    } else {
+                        loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
+                    }
                 }
                 .map { response ->
                     handleLoyaltyStateResponse(response)
@@ -75,17 +77,11 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     private fun handleLoyaltyStateResponse(response: Response<out LoyaltyResponse>): LoyaltyState {
         return when {
             response.isSuccessful -> {
-                response.body()?.toLoyaltyState(FeatureFlippingConfig.isLsCardEnabled())
+                response.body()?.toLoyaltyState()
                         ?: throw UnexpectedException("Body null")
             }
             response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
-            else -> {
-                if (FeatureFlippingConfig.isLsCardEnabled()) {
-                    throw response.parseError(gson).toException()
-                } else {
-                    throw response.parseErrorLegacy(gson).toException()
-                }
-            }
+            else -> throw response.parseError(gson).toException()
         }
     }
 
@@ -114,5 +110,4 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     }
 }
 
-internal fun Response<*>.parseErrorLegacy(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseExtendedJson.ErrorJsonLegacy::class.java)
 internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), ErrorJson::class.java)

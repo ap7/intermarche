@@ -18,7 +18,7 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
                          isFromLoyalty: Boolean = false) = source.intentFor<SignUpCredentialsActivity>().apply {
             putExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
             putExtra(ARG_FROM_LOYALTY, isFromLoyalty)
-            if (!isFromLoyalty && FeatureFlippingConfig.isLsCardEnabled()) {
+            if (!isFromLoyalty) {
                 addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
             }
 
@@ -26,7 +26,7 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
     }
 
     override val onValidationCallback = {
-        if (isFromLoyalty && FeatureFlippingConfig.isLsCardEnabled()) {
+        if (isFromLoyalty) {
             setResult(Activity.RESULT_OK, Intent().apply {
                 putExtra(EMAIL_ARG, viewModel.form.email)
                 putExtra(PASSWORD_ARG,viewModel.form.password)

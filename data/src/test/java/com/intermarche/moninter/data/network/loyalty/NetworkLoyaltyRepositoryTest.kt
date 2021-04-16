@@ -123,7 +123,7 @@ class NetworkLoyaltyRepositoryTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                     """{
-                         "code" : "3",
+                         "code" : "CARD_RESILATED",
                          "msg" : "Carte Résiliée"
                     }"""
             )
@@ -156,7 +156,7 @@ class NetworkLoyaltyRepositoryTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                     """{
-                         "code" : "4",
+                         "code" : "USER_INFO_INCORRECT",
                          "msg" : "Le nom/prénom (ou date de naissance si renseignée) ne correspond pas au porteur de la carte"
                     }"""
             )
@@ -175,7 +175,7 @@ class NetworkLoyaltyRepositoryTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                     """{
-                         "code" : "1",
+                         "code" : "CARD_INVALID",
                          "msg" : "Algorithme incorrect"
                     }"""
             )

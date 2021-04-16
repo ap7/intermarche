@@ -269,7 +269,7 @@ class NetworkModule {
     @Provides
     fun provideLoyaltyApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): LoyaltyApi {
         return buildRetrofit(okHttpClient = okHttpClient,
-                             baseUrl = if (FeatureFlippingConfig.isLsCardEnabled()) urlEnvConfig.loyaltyApiBaseUrl else urlEnvConfig.loyaltyApiBaseUrlLegacy,
+                             baseUrl = urlEnvConfig.loyaltyApiBaseUrl,
                              gsonConverterFactory = gsonConverterFactory).create(LoyaltyApi::class.java)
     }
 

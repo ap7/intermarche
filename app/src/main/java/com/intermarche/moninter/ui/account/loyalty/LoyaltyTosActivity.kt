@@ -263,7 +263,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         injector.releaseSignUpComponent()
         compositeDisposable.clear()
         if (viewModel.flowType.withAccountCreation) {
-            val isLsCardFlow = FeatureFlippingConfig.isLsCardEnabled() && viewModel.flowType is LS_CARD_FLOW
+            val isLsCardFlow = viewModel.flowType is LS_CARD_FLOW
             goTo(EmailActivationActivity.createFirstStepIntent(this, viewModel.getUserEmail(), isLsCardFlow))
             finishAffinity()
         } else {

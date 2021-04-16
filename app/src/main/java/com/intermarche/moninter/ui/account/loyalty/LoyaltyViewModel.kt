@@ -184,7 +184,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     fun refreshData(force: Boolean) {
 
 
-        if (!userSession.isSignedIn() && FeatureFlippingConfig.isLsCardEnabled()) {
+        if (!userSession.isSignedIn()) {
             manageNoLoyalty()
             actionSendLoyaltyScreenTag.pushEvent()
             return
@@ -432,61 +432,40 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * *********************************************/
 
     private fun manageNoLoyalty() {
-        if (FeatureFlippingConfig.isLsCardEnabled()) {
-            emptyState.set(EmptyStateViewModel(
-                    titleRes = R.string.loyalty_setup_title,
-                    infoRes = R.string.loyalty_setup_text,
-                    imageRes = R.drawable.img_loyalty,
-                    actions = listOf(
-                            ActionViewModel(
-                                    actionRes = R.string.loyalty_cta_create_card,
-                                    isPrimary = true,
-                                    onClick = {
-                                        if (userSession.isSignedIn()) {
-                                            actionGoToCreateLoyalty.pushEvent()
-                                        } else {
-                                            cardCreationRequestNotAuth = true
-                                            cardAssociationRequestNotAuth = false
-                                            actionShowAuthenticateOrSigintUp.pushEvent()
-                                            autoRefresh = false
-                                        }
-                                    }),
-                            ActionViewModel(
-                                    actionRes = R.string.loyalty_setup_linking_cta,
-                                    isPrimary = false,
-                                    onClick = {
-                                        if (userSession.isSignedIn()) {
-                                            actionGoToLinkLoyalty.pushEvent()
-                                        } else {
-                                            cardAssociationRequestNotAuth = true
-                                            cardCreationRequestNotAuth = false
-                                            actionShowAuthenticateOrSigintUp.pushEvent()
-                                            autoRefresh = false
-
-                                        }
+        emptyState.set(EmptyStateViewModel(
+                titleRes = R.string.loyalty_setup_title,
+                infoRes = R.string.loyalty_setup_text,
+                imageRes = R.drawable.img_loyalty,
+                actions = listOf(
+                        ActionViewModel(
+                                actionRes = R.string.loyalty_cta_create_card,
+                                isPrimary = true,
+                                onClick = {
+                                    if (userSession.isSignedIn()) {
+                                        actionGoToCreateLoyalty.pushEvent()
+                                    } else {
+                                        cardCreationRequestNotAuth = true
+                                        cardAssociationRequestNotAuth = false
+                                        actionShowAuthenticateOrSigintUp.pushEvent()
+                                        autoRefresh = false
                                     }
-                            )
-                    )
-            ))
-        } else {
-            emptyState.set(EmptyStateViewModel(
-                    titleRes = R.string.loyalty_setup_title,
-                    infoRes = R.string.loyalty_setup_text,
-                    imageRes = R.drawable.img_loyalty,
-                    actions = listOf(
-                            ActionViewModel(
-                                    actionRes = R.string.loyalty_setup_linking_cta,
-                                    isPrimary = true,
-                                    onClick = { actionGoToLinkLoyalty.pushEvent() }),
-                            ActionViewModel(
-                                    actionRes = R.string.loyalty_cta_create_card_legacy,
-                                    isPrimary = false,
-                                    actionDescriptionRes = R.string.loyalty_no_card_question,
-                                    onClick = { actionGoToCreateLoyalty.pushEvent() }
-                            )
-                    )
-            ))
-        }
+                                }),
+                        ActionViewModel(
+                                actionRes = R.string.loyalty_setup_linking_cta,
+                                isPrimary = false,
+                                onClick = {
+                                    if (userSession.isSignedIn()) {
+                                        actionGoToLinkLoyalty.pushEvent()
+                                    } else {
+                                        cardAssociationRequestNotAuth = true
+                                        cardCreationRequestNotAuth = false
+                                        actionShowAuthenticateOrSigintUp.pushEvent()
+                                        autoRefresh = false
+                                    }
+                                }
+                        )
+                )
+        ))
         hasData.set(false)
         isLoading.set(false)
     }

@@ -180,7 +180,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     override fun onBackPressed() {
         super.onBackPressed()
-        if (!FeatureFlippingConfig.isLsCardEnabled() || viewModel.flowType !is LS_CARD_FLOW) injector.releaseSignUpComponent()
+        if (viewModel.flowType !is LS_CARD_FLOW) injector.releaseSignUpComponent()
     }
 
     private fun manageLoyaltyStore() {
@@ -209,10 +209,10 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) if (FeatureFlippingConfig.isLsCardEnabled()) {
+        if (item.itemId == android.R.id.home) {
             onBackPressed()
             return true
-        } else injector.releaseSignUpComponent()
+        }
         return super.onOptionsItemSelected(item)
     }
 

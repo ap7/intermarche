@@ -101,7 +101,6 @@ class LoyaltyViewModelTest {
     @Test
     fun should_get_an_empty_state_with_create_car_has_card_when_not_authenticated() {
         //Given
-        given(FeatureFlippingConfig.isLsCardEnabled()).willReturn(true)
         given(userSession.isSignedIn()).willReturn(false)
         // When
         viewModel.refresh()
@@ -245,7 +244,6 @@ class LoyaltyViewModelTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(loyaltyCard = null))
-        given(FeatureFlippingConfig.isLsCardEnabled()).willReturn(true)
         given(userSession.isSignedIn()).willReturn(true)
 
         // When

@@ -254,7 +254,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     override fun onBackPressed() {
         super.onBackPressed()
-        if (FeatureFlippingConfig.isLsCardEnabled()) injector.releaseSignUpComponent()
+        injector.releaseSignUpComponent()
     }
 
 }

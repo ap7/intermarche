@@ -56,11 +56,6 @@
       "isEnabled": true
     },
     {
-      "id": "ls_card",
-      "name": "Carte LS",
-      "isEnabled": true
-    },
-    {
       "id": "home_header_remote",
       "name": "Home header remote",
       "isEnabled": true

@@ -75,47 +75,32 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             return
         }
         if (requestCode == REQUEST_SIGN_IN) {
-            if (FeatureFlippingConfig.isLsCardEnabled()) {
-                when (resultCode) {
-                    Activity.RESULT_OK -> {
-                        data?.let {
-                            if (it.extras != null) {
-                                if (viewModel.cardCreationRequestNotAuth == true) {
-                                    onCreateLoyalty(true, data.extras)
-                                    return
-                                }
-                                if (viewModel.cardAssociationRequestNotAuth == true) {
-                                    onLinkLoyalty(true, data.extras)
-                                }
-                            } else {
-                                viewModel.autoRefresh = true
+            when (resultCode) {
+                Activity.RESULT_OK -> {
+                    data?.let {
+                        if (it.extras != null) {
+                            if (viewModel.cardCreationRequestNotAuth == true) {
+                                onCreateLoyalty(true, data.extras)
+                                return
                             }
-                        } ?: kotlin.run {
+                            if (viewModel.cardAssociationRequestNotAuth == true) {
+                                onLinkLoyalty(true, data.extras)
+                            }
+                        } else {
                             viewModel.autoRefresh = true
                         }
-                    }
-                    USER_SINGIN_SUCCESS_CODE -> {
+                    } ?: kotlin.run {
                         viewModel.autoRefresh = true
                     }
-                    Activity.RESULT_CANCELED -> {
-                        viewModel.autoRefresh = true
-                    }
-
                 }
-            } else {
-                forkWhenNotAuthenticated()
+                USER_SINGIN_SUCCESS_CODE -> {
+                    viewModel.autoRefresh = true
+                }
+                Activity.RESULT_CANCELED -> {
+                    viewModel.autoRefresh = true
+                }
             }
         }
-    }
-
-    private fun forkWhenNotAuthenticated(): Boolean {
-        if (FeatureFlippingConfig.isLsCardEnabled()) return false
-        if (!viewModel.isUserSignIn()) {
-            // Route to authentication activity when no account exists
-            goTo(LoyaltyAuthenticationLegacyActivity.createIntent(this), REQUEST_SIGN_IN)
-            return true
-        }
-        return false
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -124,7 +109,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
         viewModel = getViewModel { viewModelFactory.supply() }
         bindings.model = viewModel
-        if (forkWhenNotAuthenticated()) return
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) {
             tagManager.tagEvent(this, eventLabel = getString(R.string.interaction_loyalty_show_card_paysage), appellant = getString(R.string.interaction_loyalty_show_card))
             showFullScreen()
@@ -194,7 +178,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             resetAsRoot(Type.LOYALTY)
         }
         super.onNewIntent(intent)
-        forkWhenNotAuthenticated()
     }
 
     override fun onStart() {
@@ -238,10 +221,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (viewModel.hasData.get()) {
             menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
             menuInflater.inflate(R.menu.loyalty_conditions_menu, menu)
-            if (FeatureFlippingConfig.isLsCardEnabled()) {
-                menuInflater.inflate(R.menu.loyalty_add_new_card, menu)
-            }
-
+            menuInflater.inflate(R.menu.loyalty_add_new_card, menu)
         }
         return true
     }

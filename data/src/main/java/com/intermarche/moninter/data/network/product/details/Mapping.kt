@@ -36,8 +36,8 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
                         ?: emptyList(),
                 alternativesProducts = alternativeProductsJson?.map { it.toDomain(scoreLevels) }
                         ?: emptyList(),
-                standardProductScoreInnit = productScoreInnitDefaultJson.toDomain(scoreLevels,featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
-                customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels,featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
+                standardProductScoreInnit = productScoreInnitDefaultJson.toDomain(scoreLevels, featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
+                customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels, featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
                 isPresentAlcoholProduct = isPresentAlcoholProduct ?: false && FeatureFlippingConfig.isMlAlcoolEnabled()
         )
 
@@ -54,8 +54,8 @@ private fun ProductNutritionFactsJson.toDomain() = NutritionFacts(
         carbohydrates = carbohydrates
 )
 
-private fun AlternativeProductJson.toDomain(scoreLevels: List<ScoreLevel>):Product{
-    return productJson.toProduct(scoreLevels,provider,isRecommended = true)
+private fun AlternativeProductJson.toDomain(scoreLevels: List<ScoreLevel>): Product {
+    return productJson.toProduct(scoreLevels, provider, isRecommended = true)
 
 
 }
@@ -80,17 +80,20 @@ private fun ProductInformationsJson?.toDomain() = ProductInformations(label = th
 
 
 private fun toOriginInfo(key: ORIGIN_INFO_KEY, value: String?): OriginInfo? {
-    return OriginInfo(key, (value ?: "-").let { if (it.isBlank()) "-" else it })
+    return value?.let {
+        OriginInfo(key, value.let { if (value.isBlank()) "-" else value })
+    }
 }
+
 private fun ProductOriginJson.toDomain(): OriginInfosProductType? {
     return if (this.fishingZone != null) {
-        OriginInfosProductType(listOfNotNull(toOriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE,this.fishingZone), toOriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE,fishingSubZone)))
+        OriginInfosProductType(listOfNotNull(toOriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE, this.fishingZone), toOriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE, fishingSubZone)))
     } else {
         if (this.origin != null) {
-            OriginInfosProductType(listOfNotNull(toOriginInfo(ORIGIN_INFO_KEY.ORIGIN,this.origin), toOriginInfo(ORIGIN_INFO_KEY.CATEGORY,category), toOriginInfo(ORIGIN_INFO_KEY.VARIETY,variety), toOriginInfo(ORIGIN_INFO_KEY.TREATMENT,treatment), toOriginInfo(ORIGIN_INFO_KEY.CALIBRE,calibre)))
+            OriginInfosProductType(listOfNotNull(toOriginInfo(ORIGIN_INFO_KEY.ORIGIN, this.origin), toOriginInfo(ORIGIN_INFO_KEY.CATEGORY, category), toOriginInfo(ORIGIN_INFO_KEY.VARIETY, variety), toOriginInfo(ORIGIN_INFO_KEY.TREATMENT, treatment), toOriginInfo(ORIGIN_INFO_KEY.CALIBRE, calibre)))
         } else {
             if (this.raisedAt != null || this.killedAt != null || this.bornAt != null) {
-                OriginInfosProductType(listOfNotNull(toOriginInfo(ORIGIN_INFO_KEY.KILLED_AT,killedAt), toOriginInfo(ORIGIN_INFO_KEY.BORN_AT,bornAt), toOriginInfo(ORIGIN_INFO_KEY.SPECIE,specie), toOriginInfo(ORIGIN_INFO_KEY.RAISED_AT,raisedAt)))
+                OriginInfosProductType(listOfNotNull(toOriginInfo(ORIGIN_INFO_KEY.KILLED_AT, killedAt), toOriginInfo(ORIGIN_INFO_KEY.BORN_AT, bornAt), toOriginInfo(ORIGIN_INFO_KEY.SPECIE, specie), toOriginInfo(ORIGIN_INFO_KEY.RAISED_AT, raisedAt)))
             } else {
                 null
             }
@@ -150,20 +153,22 @@ private fun String.toIdType() = when (this) {
     else -> throw IllegalArgumentException("Product type code not known $this")
 }
 
-fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>?= emptyList(), featureFlipping: Boolean): ProductScoreInnit? {
+fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList(), featureFlipping: Boolean): ProductScoreInnit? {
 
     return if (!featureFlipping) null
     else
         this?.default?.let { score ->
             val qualificationList: MutableList<ProductInnitQualification> = mutableListOf()
-            qualificationList.addAll(labelsJson?.qualification?.mapNotNull { it.toProductInnitQualification() } ?: emptyList())
-            qualificationList.addAll(labelsJson?.desirables?.mapNotNull { it.toProductInnitQualification() }?.filter { it !in qualificationList } ?: emptyList())
+            qualificationList.addAll(labelsJson?.qualification?.mapNotNull { it.toProductInnitQualification() }
+                                             ?: emptyList())
+            qualificationList.addAll(labelsJson?.desirables?.mapNotNull { it.toProductInnitQualification() }?.filter { it !in qualificationList }
+                                             ?: emptyList())
 
 
             this.scoreInnitRatingJson?.key?.let { key ->
                 ProductScoreInnit(score = score,
                                   keyRating = key,
-                                  scoreLevel = scoreLevels?.firstOrNull{it.key==key},
+                                  scoreLevel = scoreLevels?.firstOrNull { it.key == key },
                                   additives = this.additiveJson?.mapNotNull {
                                       it.toDomain()
                                   } ?: emptyList(),
@@ -187,7 +192,8 @@ fun AdditiveJson.toDomain(): Additive? {
     val code = this.nameJson?.code
     val rating = INNIT_ADDITIVE_RATING.values().firstOrNull { it.key == this.levelJson?.key }
     return if (label != null && rating != null) {
-        Additive(name = if (code == null) label else "$label ($code)", rating = rating, key = this.nameJson?.key ?: "")
+        Additive(name = if (code == null) label else "$label ($code)", rating = rating, key = this.nameJson?.key
+                ?: "")
     } else {
         null
     }

@@ -18,7 +18,7 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import java.util.Locale
 
 
-class ProductInfoViewModel(val productInfo: ProductInformations, val origin: OriginInfosProductType?, val isPresentAlcoholProduct: Boolean? = false) {
+class ProductInfoViewModel(private val productInfo: ProductInformations, val origin: OriginInfosProductType?, private val isPresentAlcoholProduct: Boolean? = false) {
     val hasOrigin = origin != null
     val sectionLabel = productInfo.label
 

@@ -38,6 +38,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.getQuantity
@@ -54,7 +55,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche  .moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList
@@ -329,6 +330,12 @@ class TagManager(private val tagLooper: TagLooper,
 
     fun sendQuickViewOpenedFromFamily(product: Product, universe: String, shelf: String, family: String) {
         withBatch { quickViewVisited(product.label, product.brand) }
+    }
+
+    fun sendStickersBalances(stickersBalances: List<StickersBalance>) {
+        stickersBalances.forEach {
+            withBatch { sendStickersBalance(it) }
+        }
     }
 
     fun sendShoppingCartDisplay(cartType: CartType) {
@@ -1238,6 +1245,9 @@ class TagManager(private val tagLooper: TagLooper,
         }
     }
 
+    fun resetAppData() {
+        batchTagManager.resetAppData()
+    }
 
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"

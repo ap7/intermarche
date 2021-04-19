@@ -42,6 +42,10 @@ class BatchTagSender(private val locationSource: LocationSource, val isNotificat
         }
     }
 
+    fun resetAppData() {
+        Batch.User.editor().clearAttributes()
+    }
+
     fun sendUserPushOptin() {
         saveAttribute(BATCH_PUSH_OPTIN, isNotificationEnabled)
     }
@@ -52,6 +56,7 @@ class BatchTagSender(private val locationSource: LocationSource, val isNotificat
         } ?: Batch.User.editor().removeAttribute(BATCH_SMART_CONSO_IN).save()
 
     }
+
 
 
     /**

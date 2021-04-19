@@ -603,6 +603,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
+                               tagManager.resetAppData()
                                goTo(WelcomeActivity.createIntent(this).apply {
                                    this.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK
                                })

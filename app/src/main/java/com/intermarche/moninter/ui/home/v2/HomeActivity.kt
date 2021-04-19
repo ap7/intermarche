@@ -22,6 +22,7 @@ import com.criteo.storetailsdk.view.models.StoFormat
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
@@ -444,6 +445,13 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                 .onErrorReturn {
                     Timber.e(it)
                     LoyaltyState(null, NOT_CONNECTED)
+                }
+                .map { loyaltyStatus ->
+                    loyaltyStatus.also {
+                        it.infos?.stickersBalances?.let { stickersBalances ->
+                            tagManager.sendStickersBalances(stickersBalances)
+                        }
+                    }
                 }
 
         disposables += Observable.zip(pendingOrdersMaybe,

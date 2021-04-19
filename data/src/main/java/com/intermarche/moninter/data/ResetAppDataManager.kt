@@ -11,7 +11,13 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 
-class ResetAppDataManagerImp(private val onlinePreferences: OnlinePreferences, private val preferencesStorage: PreferencesStorage, private val monInterDatabase: MonInterDatabase, private val smartConsoDatabase: SmartConsoPreferencesQuestionnaireDataBase, private val userLocalStoreRepository: UserLocalStoreRepository, private val localNewsletterOptionsStorage: LocalNewsletterOptionsStorage) : ResetAppDataManager {
+class ResetAppDataManagerImp(
+        private val onlinePreferences: OnlinePreferences,
+        private val preferencesStorage: PreferencesStorage,
+        private val monInterDatabase: MonInterDatabase,
+        private val smartConsoDatabase: SmartConsoPreferencesQuestionnaireDataBase,
+        private val userLocalStoreRepository: UserLocalStoreRepository,
+        private val localNewsletterOptionsStorage: LocalNewsletterOptionsStorage) : ResetAppDataManager {
 
     override fun clearData(context: Context): Completable {
         return Completable.fromCallable {

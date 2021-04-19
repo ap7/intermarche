@@ -161,19 +161,21 @@ class GroceryMemoViewModel(private val userProfile: UserProfile, private val use
             }
             is UserIntent.RenameMemo -> {
                 _state.value?.items?.toMutableList()?.let { list ->
-                    val indexOfItem = list.indexOfFirst { item -> item.memoItem.timeStamp == userIntent.memoItem.timeStamp }
-                    if (indexOfItem >= 0) {
-                        list[indexOfItem] = list[indexOfItem].copy(memoItem = userIntent.memoItem)
-                        _state.value = MemoState(list)
+                    if (list.none { it.memoItem.value == userIntent.memoItem.value }) {
+                        val indexOfItem = list.indexOfFirst { item -> item.memoItem.timeStamp == userIntent.memoItem.timeStamp }
+                        if (indexOfItem >= 0) {
+                            list[indexOfItem] = list[indexOfItem].copy(memoItem = userIntent.memoItem)
+                            _state.value = MemoState(list)
+                        }
                     }
-                }
-                userMemoCrudUseCase.updateUserMemo(memoItem = userIntent.memoItem)
-                        .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe({
+                    userMemoCrudUseCase.updateUserMemo(memoItem = userIntent.memoItem)
+                            .observeOn(AndroidSchedulers.mainThread())
+                            .subscribe({
 
-                                   }, {
-                                       Timber.e(it.toString())
-                                   })
+                                       }, {
+                                           Timber.e(it.toString())
+                                       })
+                }
             }
         }
 

@@ -2189,7 +2189,7 @@
 	<string name="favourite_memo_empty_state_description">Comment enregistrer un mémo ?\nAjouter un mémo en tapant un mot ci-dessous.\n(Exemple : « café »)</string>
 	<string name="memo_query_hint">Ajouter un mémo…</string>
 	<string name="memo_redirection">Consulter (%s)</string>
-	<string name="memo_search_label">rechercher un produit</string>
+	<string name="memo_search_label">Rechercher un produit</string>
     <string name="memo_select_all">Tout sélectionner</string>
 
 </resources>

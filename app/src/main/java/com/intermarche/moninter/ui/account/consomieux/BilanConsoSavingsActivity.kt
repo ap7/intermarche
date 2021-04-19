@@ -10,7 +10,6 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.BilanSavingsActivityBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
-import com.intermarche.moninter.system.SHOPS_PROMOS_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -60,11 +59,16 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
             animator.interpolator = PathInterpolatorCompat.create(0.42f, 0f, 1f, 1f)
             animator.start()
         })
+        lifecycle.addObserver(viewModel)
+        viewModel.trackingScreen.observe(this, Observer {
+            tagManager.tagScreenView(this, it)
+        })
+        viewModel.trackingInteraction.observe(this, Observer {
+            tagManager.tagEvent(this, getString(it.first), it.second)
+        })
     }
 
-    override fun onResume() {
-        super.onResume()
-        viewModel.getSavings()
+    override fun sendScreenTag() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

@@ -10,8 +10,6 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.BilanSpendableActivityBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
-import com.intermarche.moninter.system.LOYALTY_PATH
-import com.intermarche.moninter.system.SHOPS_PROMOS_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -40,8 +38,6 @@ class BilanConsoSpendableActivity : NavigableActivity(R.layout.bilan_spendable_a
         bindings.model = viewModel
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        viewModel.getSpendable()
-
         viewModel.livedataRedirection.observe(this, Observer {
             it?.let { redirection ->
                 when (redirection) {
@@ -64,6 +60,17 @@ class BilanConsoSpendableActivity : NavigableActivity(R.layout.bilan_spendable_a
             animator.interpolator = PathInterpolatorCompat.create(0.42f, 0f, 1f, 1f)
             animator.start()
         })
+        lifecycle.addObserver(viewModel)
+        viewModel.trackingScreen.observe(this, Observer {
+            tagManager.tagScreenView(this, it)
+        })
+        viewModel.trackingInteraction.observe(this, Observer {
+            tagManager.tagEvent(this, getString(it.first), it.second)
+        })
+
+    }
+
+    override fun sendScreenTag() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

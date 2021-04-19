@@ -27,14 +27,15 @@
 
 		<androidx.constraintlayout.widget.ConstraintLayout
 			android:layout_width="match_parent"
+			visible="@{model.detailsLoaded}"
 			android:layout_height="match_parent"
 			app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
 			<ImageView
 				android:id="@+id/image_savings_total"
-				android:layout_width="42dp"
-				android:layout_height="42dp"
-				android:layout_marginStart="@dimen/value_12dp"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginStart="@dimen/value_8dp"
 				android:layout_marginTop="18dp"
 				android:paddingTop="5dp"
 				android:paddingBottom="5dp"

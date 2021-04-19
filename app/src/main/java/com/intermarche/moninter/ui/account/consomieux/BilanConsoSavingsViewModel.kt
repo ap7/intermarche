@@ -5,32 +5,30 @@ import androidx.databinding.ObservableDouble
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS_NO_CARD
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.*
 
-class BilanConsoSavingsViewModelFactory(val savingsUseCase: SavingsUseCase, val userProfile: UserProfile) : ViewModelProvider.Factory {
+class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCase, private val userProfile: UserProfile) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
         return BilanConsoSavingsViewModel(savingsUseCase, userProfile) as T
     }
 }
 
-class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, private val userProfile: UserProfile) : ViewModel() {
+class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, private val userProfile: UserProfile) : BilanConsoBaseViewModel() {
 
-
-    var disposable = CompositeDisposable()
-
-    val livedataRedirection = MutableLiveData<SavingsRedirection>()
     val totalSavingsReceived = MutableLiveData<Double>()
+    val trackingScreen = MutableLiveData<String>()
+    val trackingInteraction = MutableLiveData<Pair<Int, String>>()
 
     val totalSaved = ObservableString("")
-
     val loyaltySaved = ObservableString("-")
     val loyaltyAmount = ObservableDouble(0.0)
     val loyaltyExpanded = ObservableBoolean(false)
@@ -40,12 +38,13 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
 
     val date = ObservableString("Depuis le 1er ${Calendar.getInstance().getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.getDefault())}")
 
-    var savingsTotal: BilanConsoSavings? = null
-
-    var hasCard = ObservableBoolean(false)
-
-    fun getSavings() {
+    override fun loadInfos() {
         disposable += savingsUseCase.getCurrentMonthSavings()
+                .doOnSubscribe {
+                    loyaltyExpanded.set(false)
+                    immediateDiscountExpanded.set(false)
+                    detailsLoaded.set(false)
+                }
                 .subscribe({ savings ->
                     savingsTotal = savings
                     savings.loyaltyCardSpentAmount?.let {
@@ -56,9 +55,15 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
                     }
                     immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
                     totalSavingsReceived.value = savings.totalSavedAmount
+                    detailsLoaded.set(true)
+                    checkTrackingsInfos()
                 }, {
                     Timber.e(it)
                 })
+    }
+
+    private fun checkTrackingsInfos() {
+        trackingScreen.value = if (hasCard.get()) SCREEN_SAVINGS else SCREEN_SAVINGS_NO_CARD
     }
 
     private fun updateSavedAmount(amount: Double) {
@@ -85,10 +90,12 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
 
     fun clickShopping() {
         livedataRedirection.value = SavingsRedirection.SHOPPING
+        trackingInteraction.value = Pair(R.string.interaction_savings_shop, savingsTotal?.totalSavedAmount.toString())
     }
 
     fun clickFid() {
         livedataRedirection.value = SavingsRedirection.FID
+        trackingInteraction.value = Pair(R.string.interaction_savings_loyalty, userProfile.getAuthProfile()?.accountId ?: "")
     }
 
 }

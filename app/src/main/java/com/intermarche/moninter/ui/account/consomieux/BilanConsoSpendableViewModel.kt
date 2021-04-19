@@ -7,6 +7,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_CARD
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_MONEY
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -19,19 +24,20 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.*
 
-class BilanConsoSpendableViewModelFactory(val savingsUseCase: SavingsUseCase,
-                                          val storesManager: UserStoresManager) : ViewModelProvider.Factory {
+class BilanConsoSpendableViewModelFactory(private val savingsUseCase: SavingsUseCase,
+                                          private val storesManager: UserStoresManager,
+                                          private val userProfile: UserProfile) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return BilanConsoSpendableViewModel(savingsUseCase, storesManager) as T
+        return BilanConsoSpendableViewModel(savingsUseCase, storesManager, userProfile) as T
     }
 }
 
 class BilanConsoSpendableViewModel(private val savingsUseCase: SavingsUseCase,
-                                   private val storesManager: UserStoresManager) : ViewModel() {
+                                   private val storesManager: UserStoresManager,
+                                   private val userProfile: UserProfile) : BilanConsoBaseViewModel() {
 
-    var disposable = CompositeDisposable()
-
-    val livedataRedirection = MutableLiveData<SavingsRedirection>()
+    val trackingScreen = MutableLiveData<String>()
+    val trackingInteraction = MutableLiveData<Pair<Int, String>>()
 
     val totalSpendableReceived = MutableLiveData<Double>()
 
@@ -41,7 +47,6 @@ class BilanConsoSpendableViewModel(private val savingsUseCase: SavingsUseCase,
     val unlimitedGauge = ObservableFloat(0f)
     val limitedGauge = ObservableFloat(0f)
 
-    val cardAmountReset = ObservableString("")
     val cardAmountCalcul = ObservableString("")
 
     val ctaWording = ObservableInt(R.string.conso_mieux_spendable_cta_no_money)
@@ -54,48 +59,70 @@ class BilanConsoSpendableViewModel(private val savingsUseCase: SavingsUseCase,
     val someLimitedAmountCircle = ObservableBoolean(false)
     val onlyLimitedAmountCircle = ObservableBoolean(false)
 
-    override fun onCleared() {
-        disposable.clear()
-        super.onCleared()
-    }
-
-    fun getSpendable() {
+    override fun loadInfos() {
+        detailsLoaded.set(false)
         disposable += savingsUseCase.getSpendableMoneyAvailable()
+                .doOnSubscribe {
+                    someLimitedAmountCircle.set(false)
+                    onlyLimitedAmountCircle.set(false)
+                }
                 .subscribe({ spendable ->
-                    loyaltySpendable.set(PriceFormatter.format(price = spendable.loyaltyCardTotalAmount))
-
-                    val resetAmount = spendable.loyaltyCardLimitedAmount
-                    val resetDate = spendable.loyaltyCardLimitedAmountEndDate
-
-                    if (resetAmount != null && resetDate != null) {
-                        resetVisibleObservable.set(true)
-                        resetAmountObservable.set(PriceFormatter.format(price = resetAmount))
-                        resetDateObservable.set(getReadableDateFromTimestamp(resetDate))
-                        limitedGauge.set(resetAmount.toFloat())
-                    }
-                    unlimitedGauge.set((spendable.loyaltyCardTotalAmount - (spendable.loyaltyCardLimitedAmount ?: 0.0)).toFloat())
-
-                    cardAmountCalcul.set(getReadableDateFromTimestamp(spendable.loyaltyCardAmountCalculDate))
-
-                    totalSpendableReceived.value = spendable.loyaltyCardTotalAmount
-                    if (spendable.loyaltyCardTotalAmount > 0) ctaWording.set(R.string.conso_mieux_spendable_cta_money)
+                    savingsTotal = spendable
+                    updateObservable()
                     handleCircleStatus()
+                    trackInfos()
+                    detailsLoaded.set(true)
                 }, {
                     Timber.e(it)
                 })
         isEcommerce()
     }
 
-    private fun handleCircleStatus() {
-        someLimitedAmountCircle.set(false)
-        onlyLimitedAmountCircle.set(false)
+    private fun updateObservable() {
+        savingsTotal?.let { spendable ->
+            loyaltySpendable.set(PriceFormatter.format(price = spendable.loyaltyCardTotalAmount))
 
+            val resetAmount = spendable.loyaltyCardLimitedAmount
+            val resetDate = spendable.loyaltyCardLimitedAmountEndDate
+
+            if (resetAmount != null && resetDate != null) {
+                resetVisibleObservable.set(true)
+                resetAmountObservable.set(PriceFormatter.format(price = resetAmount))
+                resetDateObservable.set(getReadableDateFromTimestamp(resetDate))
+                limitedGauge.set(resetAmount.toFloat())
+            }
+            val unlimitedAmount = (spendable.loyaltyCardTotalAmount - (spendable.loyaltyCardLimitedAmount
+                    ?: 0.0)).toFloat()
+            unlimitedGauge.set(if (unlimitedAmount == 0f) 0.1f else unlimitedAmount)
+
+            cardAmountCalcul.set(getReadableDateFromTimestamp(spendable.loyaltyCardAmountCalculDate))
+
+            totalSpendableReceived.value = spendable.loyaltyCardTotalAmount
+            if (spendable.loyaltyCardTotalAmount > 0) ctaWording.set(R.string.conso_mieux_spendable_cta_money)
+        }
+    }
+
+    private fun handleCircleStatus() {
         when {
-            (unlimitedGauge.get() > 0f && limitedGauge.get() > 0f) -> {
+            (unlimitedGauge.get() > 0.1f && limitedGauge.get() > 0f) -> {
                 someLimitedAmountCircle.set(true)
             }
-            (unlimitedGauge.get() == 0f && limitedGauge.get() > 0f) -> {
+            (unlimitedGauge.get() == 0.1f && limitedGauge.get() > 0f) -> {
                 onlyLimitedAmountCircle.set(true)
+            }
+        }
+    }
+
+    private fun trackInfos() {
+        trackingScreen.value = when {
+            userProfile.hasLoyaltyCard() -> {
+                SCREEN_SPENDABLE_NO_CARD
+            }
+            savingsTotal?.loyaltyCardTotalAmount ?: 0 == 0 -> {
+                SCREEN_SPENDABLE_NO_MONEY
+            }
+            else -> {
+                SCREEN_SPENDABLE
             }
         }
     }
@@ -119,6 +146,13 @@ class BilanConsoSpendableViewModel(private val savingsUseCase: SavingsUseCase,
 
     fun clickShopping() {
         livedataRedirection.value = SavingsRedirection.SHOPPING
+        savingsTotal?.loyaltyCardTotalAmount?.let {
+            if (it > 0) {
+                trackingInteraction.value = Pair(R.string.interaction_remaining_empty_shop, it.toString())
+            } else {
+                trackingInteraction.value = Pair(R.string.interaction_remaining_empty_shop, "")
+            }
+        }
     }
 
     fun clickCard() {
@@ -128,7 +162,7 @@ class BilanConsoSpendableViewModel(private val savingsUseCase: SavingsUseCase,
     fun getReadableDateFromTimestamp(timestamp: Long): String {
         val cal = Calendar.getInstance(Locale.getDefault())
         cal.timeInMillis = timestamp * 1000
-        val readableDate = "${cal.get(Calendar.DAY_OF_MONTH)}/${cal.get(Calendar.MONTH)}/${cal.get(Calendar.YEAR)}"
-        return readableDate
+        val month = String.format("%02d", cal.get(Calendar.MONTH) + 1)
+        return "${cal.get(Calendar.DAY_OF_MONTH)}/${month}/${cal.get(Calendar.YEAR)}"
     }
 }

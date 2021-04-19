@@ -1048,8 +1048,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideBilanConsoSpendableFactory(savingsUseCase: SavingsUseCase, storesManager: UserStoresManager): BilanConsoSpendableViewModelFactory {
-        return BilanConsoSpendableViewModelFactory(savingsUseCase, storesManager)
+    fun provideBilanConsoSpendableFactory(savingsUseCase: SavingsUseCase, storesManager: UserStoresManager, userProfile: UserProfile): BilanConsoSpendableViewModelFactory {
+        return BilanConsoSpendableViewModelFactory(savingsUseCase, storesManager, userProfile)
     }
 
     @Provides

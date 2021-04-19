@@ -2178,7 +2178,7 @@
 	<string name="conso_mieux_spendable">Mes € à dépenser</string>
 	<string name="conso_mieux_spendable_cta_money">J’en profite</string>
 	<string name="conso_mieux_spendable_cta_no_money">Faire le plein d’avantages</string>
-	<string name="conso_mieux_spendable_amount_reset">dont %1$s à depenser avant le %2$s</string>
+	<string name="conso_mieux_spendable_amount_reset">dont %1$s à dépenser avant le %2$s</string>
 	<string name="conso_mieux_spendable_amount_calcul_date">(solde calculé le %1$s)</string>
 
 	<!--memo-->

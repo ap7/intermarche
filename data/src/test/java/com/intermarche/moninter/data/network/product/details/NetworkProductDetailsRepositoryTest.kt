@@ -125,7 +125,7 @@ class NetworkProductDetailsRepositoryTest {
     }
 
     @Test
-    fun should_set_place_holder_value_in_orgin_when_it_is_null() {
+    fun should_drop_value_in_orgin_when_it_is_null() {
         val productCategoriesJsonCopy = Data.productCategoriesJson.copy(origin = ProductOriginJson(fishingSubZone = null, fishingZone = "Mer", origin = "France"))
         val productExtensionJsonCopy = Data.productExtensionJson.copy(origin = null)
         val detailsJson = Data.productDetailsJson.copy(categories = productCategoriesJsonCopy, extension = productExtensionJsonCopy)
@@ -142,7 +142,7 @@ class NetworkProductDetailsRepositoryTest {
                 .assertValueCount(1)
                 .assertValueAt(0) {
                     it.get().origin != null
-                    it.get().origin?.infos == listOf<OriginInfo>(OriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE, "Mer"), OriginInfo(ORIGIN_INFO_KEY.FISHING_SUB_ZONE, "-"))
+                    it.get().origin?.infos == listOf<OriginInfo>(OriginInfo(ORIGIN_INFO_KEY.FISHING_ZONE, "Mer"))
                 }
 
     }

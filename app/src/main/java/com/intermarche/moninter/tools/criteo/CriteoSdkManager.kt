@@ -56,8 +56,6 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
         setStore()
     }
 
-    private var lastSearchQueryTimeStamp: Long = -1
-
 
     @SuppressLint("CheckResult")
     fun enableSdk() {
@@ -89,15 +87,10 @@ class CriteoSdkManager(val userStoresManager: UserStoresManager, val application
                 }
             }
             StoSearchPage -> {
-                val processKeyWord = lastSearchQueryTimeStamp == -1L || System.currentTimeMillis() - lastSearchQueryTimeStamp > DEBOUNCE_SEARCH_QUERY_DELAY
-                lastSearchQueryTimeStamp = System.currentTimeMillis()
-                if (processKeyWord) {
-                    getSearchQuery()?.let {
-
-                        val searchResultNumber = tagContext.getScreenVariable(TagContext.SEARCH_RESULTS_NUMBER_KEY)
-                        if (searchResultNumber is Int) {
-                            stoTracker.lodSearch(it, searchResultNumber)
-                        }
+                getSearchQuery()?.let {
+                    val searchResultNumber = tagContext.getScreenVariable(TagContext.SEARCH_RESULTS_NUMBER_KEY)
+                    if (searchResultNumber is Int) {
+                        stoTracker.lodSearch(it, searchResultNumber)
                     }
                 }
             }

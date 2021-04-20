@@ -263,6 +263,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 search_last_layout.go(true)
                 scan.go(true)
                 scan_divider.go(true)
+                tagContext.updateSearchKeyword(it)
                 setResultsMode(it)
 
             }
@@ -367,6 +368,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
                         when {
                             state.success -> state.asSuccess().data.let { productList ->
+                                tagContext.updateSearchResult(totalPageNumber = productList.totPageCount, totalResult = productList.totalProductCount)
+                                tagManager.trackScreenCriteo(StoSearchPage)
                                 val selectedFilters = productList.filters.toSelectedFilters()
                                 tagFilters(selectedFilters)
                                 searchViewManager.setData(totalItemCount = productList.totalProductCount,
@@ -382,12 +385,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                             }
                             state.error -> {
                                 tagContext.updateSearchResult(0, 0)
+                                tagManager.trackScreenCriteo(StoSearchPage)
                                 tagManager.tagScreenView(this, screenName)
                                 handleError(state.asError())
                             }
                             state.loading -> searchViewManager.onLoading()
                         }
-                        tagManager.trackScreenCriteo(StoSearchPage)
                     }, {
                         Timber.e(it)
                         CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.viewModel.searchResults()")

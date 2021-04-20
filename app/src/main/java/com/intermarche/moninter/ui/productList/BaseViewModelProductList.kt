@@ -90,7 +90,8 @@ open class BaseViewModelProductList(productListRepository: BaseProductListReposi
                                                               filters = productList.filters.toUiModel(modeFilter).applySelections(query.filters),
                                                               totalProductCount = productList.totalCount,
                                                               lastPageIndex = productList.lastPageIndex,
-                                                              containsAlcohol = productList.containsAlcohol
+                                                              containsAlcohol = productList.containsAlcohol,
+                                                              totPageCount = productList.totalPageCount
                                             )
                                         }
                             }

@@ -133,7 +133,7 @@ class BatchTagManager(private val sender: BatchTagSender) {
     }
 
     fun sendStickersBalance(stickersBalance: StickersBalance) {
-        val id = "fid_stickers_nb_${stickersBalance.code}"
+        val id = "fid_stickers_nb_${stickersBalance.code.toLowerCase()}"
         val value = stickersBalance.balance.toString()
         BatchTagSender.saveAttribute(id, value)
     }

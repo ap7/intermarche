@@ -43,10 +43,10 @@ class UrlEnvConfig private constructor(
 
 
     companion object {
-        val QA = wsConfig(baseUrl = "https://qa-api-red.mousquetaires.com",
+        val QA = wsConfig(baseUrl = "https://qa-api.intermarche.com",
                           newsletterEnv = "/gestiondecompte/v1/moncompte/",
                           activationEnv = "/gestiondecompte/v1/moncompte/",
-                          appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/mobileversions/develop/",
+                          appVersionApiBaseUrl = "https://qa-api.intermarche.com/mobileversions/develop/",
                           appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                           appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                           itmConnectDiscoveryUrl = "https://qa-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_POST_PROD}/.well-known/openid-configuration",
@@ -64,10 +64,10 @@ class UrlEnvConfig private constructor(
                           luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                           paymentEnv = "/payment/v1/payments/")
 
-        val INTEG = wsConfig(baseUrl = "https://int-api-red.mousquetaires.com",
+        val INTEG = wsConfig(baseUrl = "https://int-api.intermarche.com",
                              newsletterEnv = "/gestiondecompte/v1/moncompte/",
                              activationEnv = "/gestiondecompte/v1/moncompte/",
-                             appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/mobileversions/develop/",
+                             appVersionApiBaseUrl = "https://int-api.intermarche.com/mobileversions/develop/",
                              appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                              appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                              itmConnectDiscoveryUrl = "https://int-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
@@ -85,10 +85,10 @@ class UrlEnvConfig private constructor(
                              luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                              paymentEnv = "/payment/v1/payments/")
 
-        val PREPROD = wsConfig(baseUrl = "https://pp-api-red.mousquetaires.com",
+        val PREPROD = wsConfig(baseUrl = "https://ppr-api.intermarche.com",
                                newsletterEnv = "/gestiondecompte/v1/moncompte/",
                                activationEnv = "/gestiondecompte/v1/moncompte/",
-                               appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
+                               appVersionApiBaseUrl = "https://ppr-api.intermarche.com/mobileversions/",
                                appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                                appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
@@ -106,10 +106,10 @@ class UrlEnvConfig private constructor(
                                luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                                paymentEnv = "/payment/v1/payments/")
 
-        val HOMOLOGATION = wsConfig(baseUrl = "https://homologation-api-red.mousquetaires.com",
+        val HOMOLOGATION = wsConfig(baseUrl = "https://homologation-api.intermarche.com",
                                     newsletterEnv = "/gestiondecompte/v1/moncompte/",
                                     activationEnv = "/gestiondecompte/v1/moncompte/",
-                                    appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
+                                    appVersionApiBaseUrl = "https://homologation-api.intermarche.com/mobileversions/",
                                     appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                                     appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                                     itmConnectDiscoveryUrl = "https://homologation-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_HOMOLOGATION}/.well-known/openid-configuration",
@@ -126,10 +126,10 @@ class UrlEnvConfig private constructor(
                                     luckyCartUrl = "https://promomatching.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                                     luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                                     paymentEnv = "/payment/v1/payments/")
-        val POSTPROD = wsConfig(baseUrl = "https://postprod-api-red.mousquetaires.com",
+        val POSTPROD = wsConfig(baseUrl = "https://postprod-api.intermarche.com",
                                 newsletterEnv = "/gestiondecompte/v1/moncompte/",
                                 activationEnv = "/gestiondecompte/v1/moncompte/",
-                                appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
+                                appVersionApiBaseUrl = "https://postprod-api.intermarche.com/mobileversions/",
                                 appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                                 appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                                 itmConnectDiscoveryUrl = "https://postprod-itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",
@@ -147,10 +147,10 @@ class UrlEnvConfig private constructor(
                                 luckyCartGameUrl = "https://api.luckycart.com/${BuildConfig.LUCKY_CART_SITE_KEY}/",
                                 paymentEnv = "/payment/v1/payments/")
 
-        val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
+        val PROD = wsConfig(baseUrl = "https://api.intermarche.com",
                             newsletterEnv = "/gestiondecompte/v1/moncompte/",
                             activationEnv = "/gestiondecompte/v1/moncompte/",
-                            appVersionApiBaseUrl = "https://api-red.mousquetaires.com/mobileversions/",
+                            appVersionApiBaseUrl = "https://api.intermarche.com/mobileversions/",
                             appProspectusApiBaseUrlLegacy = "https://intermarche.webalogues.fr/",
                             appProspectusApiBaseUrl = "https://api-out-prod-intermarche.e-catalogues.pro/",
                             itmConnectDiscoveryUrl = "https://itmconnect.intermarche.com/auth/realms/${REALM_ITM_CONNECT_DEFAULT}/.well-known/openid-configuration",

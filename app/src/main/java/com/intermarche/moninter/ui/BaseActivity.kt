@@ -616,15 +616,19 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     fun getScreenshotBitmapFromView(view: View?): Bitmap? {
-        view?.let {
-            if (view.width < 0 || view.height < 0) return null
-            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-            bitmap.eraseColor(Color.WHITE)
-            val canvas = Canvas(bitmap)
-            view.draw(canvas)
-            return bitmap
-        }
-        return null
+        view?.let { currentView ->
+            return try {
+                val bitmap = Bitmap.createBitmap(currentView.width, currentView.height, Bitmap.Config.RGB_565)
+                bitmap.eraseColor(Color.WHITE)
+                val canvas = Canvas(bitmap)
+                currentView.draw(canvas)
+                bitmap
+            } catch (e: Exception) {
+                Timber.e(e)
+                CrashlyticsExceptionReporter.reportNotFatalException(e, "${this::class.java.simpleName}.getScreenshotBitmapFromView")
+                null
+            }
+        } ?: return null
     }
 
     /**

@@ -181,6 +181,7 @@ import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
 import com.intermarche.moninter.ui.notification.NotificationCenterViewModelFactory
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
+import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModelFactory
 import com.intermarche.moninter.ui.product.InnitExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingViewModelFactory
@@ -1082,5 +1083,8 @@ class AppModule(private val application: Application) {
         return MemoInputViewModelFactory(autoCompleteUseCase, storesManager)
     }
 
+    @Provides
+    @Singleton
+    fun providePDMGeneratorViewModelFactory(tagManager: TagManager) = PDMGeneratorViewModelFactory(tagManager)
 }
 

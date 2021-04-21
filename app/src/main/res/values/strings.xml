@@ -1760,6 +1760,7 @@
     <string name="drawer_batch_debugger">Batch debugger</string>
     <string name="drawer_analytics_button_text">Analytics</string>
     <string name="drawer_graphic_charter_button_text">Graphic charter</string>
+    <string name="drawer_generate_pdm_button_text">Generate PDM</string>
 
 
     <string name="too_good_to_go_msg"><![CDATA[Nous luttons contre le gaspillage alimentaire avec Too Good To Go. Retrouvez votre magasin sur l’application. <font color="#EF1033"><b>En savoir plus</b></font>]]></string>
@@ -2191,6 +2192,12 @@
 	<string name="memo_redirection">Consulter (%s)</string>
 	<string name="memo_search_label">Rechercher un produit</string>
     <string name="memo_select_all">Tout sélectionner</string>
+
+    <!-- PDM generator -->
+    <string name="generate_pdm_title">générateur PDM</string>
+    <string name="generate_screen_pdm">screen pdm</string>
+    <string name="generate_interaction_pdm">interaction pdm</string>
+    <string name="generate_ecom_pdm">ecom pdm</string>
 
 </resources>
 

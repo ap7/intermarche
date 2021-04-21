@@ -56,6 +56,7 @@ import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingFragment
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationSourcesActivity
@@ -252,6 +253,5 @@ interface AppComponent {
     fun inject(activity: MemoInputActivity)
     fun inject(activity: MemoSearchActivity)
     fun inject(memoSearchFragment: MemoSearchFragment)
-
-
+    fun inject(pdmGeneratorActivity: PDMGeneratorActivity)
 }

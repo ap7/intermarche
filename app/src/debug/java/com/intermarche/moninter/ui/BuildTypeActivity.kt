@@ -18,8 +18,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.local.SharedPreferencesUnavailableRepository
 import com.intermarche.moninter.databinding.DebugGraphicCharterBinding
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
-import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.i_annotation.Feature
 import com.intermarche.moninter.tools.environmentswitch.Environment
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.HOMOLOGATION
@@ -30,9 +30,9 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.ui.grahiccharter.GraphicCharterViewModel
+import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
 import com.intermarche.moninter.ui.tagdebug.TagDebugActivity
 import com.intermarche.moninter.utils.*
-import com.usabilla.sdk.ubform.Usabilla
 import javax.inject.Inject
 
 
@@ -100,10 +100,19 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 true
             }
         }
+
         val analyticsDebuggerButton = debugNavigationView.menu.findItem(R.id.analytics)
         analyticsDebuggerButton.apply {
             setOnMenuItemClickListener {
                 goTo(intentFor<TagDebugActivity>())
+                true
+            }
+        }
+
+        val pdmGeneratorButton = debugNavigationView.menu.findItem(R.id.pdm_generator)
+        pdmGeneratorButton.apply {
+            setOnMenuItemClickListener {
+                goTo(intentFor<PDMGeneratorActivity>())
                 true
             }
         }

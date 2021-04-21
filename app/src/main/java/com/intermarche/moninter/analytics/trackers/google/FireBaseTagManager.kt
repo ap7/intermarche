@@ -59,8 +59,6 @@ class FireBaseTagManager(private val fireBaseAnalytics: FirebaseAnalytics) {
         }
     }
 
-    fun getDeclaredDebugName() = "GOOGLE ANALYTICS"
-
     fun getScreenDebug() = screenDebug
 
     fun getUserDebug() = userDebug

@@ -55,8 +55,12 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche  .moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
+import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
+import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM
+import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.INTERACTION
+import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.SCREEN
 import com.intermarche.moninter.ui.shared.views.product.getProductIdStoTracker
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
@@ -178,6 +182,14 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun withFireBaseAnalytics(closure: FireBaseTagManager.() -> Unit) {
         tagLooper.sendTag { fireBaseTagManager.closure() }
+    }
+
+    fun getDebuggerEvents(type: GATagTemplate): List<Pair<String, Pair<String, Bundle>>> {
+        return when (type) {
+            SCREEN -> fireBaseTagManager.getScreenDebug().getTagsForPdm()
+            ECOM -> fireBaseTagManager.getEcomDebug().getTagsForPdm()
+            INTERACTION -> fireBaseTagManager.getInteractionDebug().getTagsForPdm()
+        }
     }
 
 

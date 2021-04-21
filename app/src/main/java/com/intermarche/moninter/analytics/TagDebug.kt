@@ -19,6 +19,12 @@ abstract class TagDebug<T> {
         }
     }
 
+    fun getTagsForPdm() : List<Pair<String, T>> {
+        return tags.map {
+            it.first.format() to it.second
+        }
+    }
+
     private fun Date.format(): String {
         return SimpleDateFormat("MM/dd/yyyy -- HH:mm:ss:SSS", Locale.FRANCE).format(this)
     }

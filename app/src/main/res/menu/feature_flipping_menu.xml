@@ -40,6 +40,9 @@
     <group>
         <item android:id="@+id/analytics"
             android:title="@string/drawer_analytics_button_text" />
+
+        <item android:id="@+id/pdm_generator"
+            android:title="@string/drawer_generate_pdm_button_text" />
     </group>
     <group>
         <item android:id="@+id/graphic_charter"

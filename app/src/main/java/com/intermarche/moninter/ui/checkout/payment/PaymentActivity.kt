@@ -20,8 +20,8 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
+import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
 import com.intermarche.moninter.data.util.toSlugify
-import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
@@ -184,17 +184,17 @@ class PaymentActivity : CheckoutFlowActivity(
                 }
 
                 PAYLINE_ERROR_INVALID_SNAPSHOT_ACTION -> {
-                    showErrorDialog(titleRes = string.payment_validation_error_invalid_snapshot_tilte,
+                    showErrorDialog(titleRes = string.payment_validation_error_invalid_snapshot_title,
                                     bodyRes = string.payment_validation_error_invalid_snapshot_desc)
                 }
 
                 PAYLINE_ERROR_MEAN_OF_PAYMENT_ACTION -> {
-                    showErrorDialog(titleRes = string.payment_validation_error_mean_of_payment_tilte,
+                    showErrorDialog(titleRes = string.payment_validation_error_mean_of_payment_title,
                                     bodyRes = string.payment_validation_error_mean_of_payment_desc)
                 }
 
                 PAYLINE_ERROR_SESSION_EXPIRED_ACTION -> {
-                    showErrorDialog(titleRes = string.payment_validation_error_session_expired_tilte,
+                    showErrorDialog(titleRes = string.payment_validation_error_session_expired_title,
                                     bodyRes = string.payment_validation_error_session_expired_desc)
                 }
 
@@ -204,7 +204,7 @@ class PaymentActivity : CheckoutFlowActivity(
     }
 
     private fun showErrorDialog(titleRes: Int, bodyRes: Int) {
-        showAlertDialog {
+        dialog = showAlertDialog {
             setTitle(titleRes)
             setMessage(bodyRes)
             setPositiveButton(string.ok) { dialogInterface, _ ->
@@ -302,12 +302,20 @@ class PaymentActivity : CheckoutFlowActivity(
             is MaxVolumeExceededException -> {
                 handleMaxVolumeExceededException(throwable.formatMaxVolume())
             }
+
             is MaxAmountExceededException -> {
                 handleMaxAmountExceededException(throwable.maxAmount)
             }
+
             is MinAmountNotReachedException -> {
                 handleMinAmountReachedException(throwable.minAmount)
             }
+
+            is OnlinePaymentNotSupportedException -> {
+                showErrorDialog(titleRes = string.payment_validation_error_mean_of_payment_title,
+                                bodyRes = string.payment_validation_error_mean_of_payment_desc)
+            }
+
             is OrderErrorNeedReturnToCart -> {
                 if (throwable.needToBeTracked) {
                     CrashlyticsExceptionReporter.reportNotFatalException(throwable.throwable, PaymentActivity::class.simpleName.toString())
@@ -320,6 +328,7 @@ class PaymentActivity : CheckoutFlowActivity(
                                 message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
                                 duration = Snackbar.LENGTH_INDEFINITE)
             }
+
             else -> {
                 handleCommonError(throwable.cause ?: throwable)
             }

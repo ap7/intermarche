@@ -108,6 +108,7 @@ class OrderErrorMapper : ErrorMapper {
             "UNSUPPORTED_PAYMENT_PROVIDER" -> UnsupportedPaymentProviderException(throwable)
             "MKP_SELLER_NOT_FOUND" -> MkpSellerNotFoundException(throwable)
             "UNSUPPORTED_CARTS_TYPE" -> UnsupportedCartsTypeException(throwable)
+            "ONLINE_PAYMENT_NOT_SUPPORTED" -> OnlinePaymentNotSupportedException(throwable)
             else -> {
                 OrderErrorNeedReturnToCart(throwable)
             }

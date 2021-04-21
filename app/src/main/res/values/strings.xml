@@ -695,11 +695,11 @@
     <string name="payment_min_amount_dialog_error_msg">Le montant de votre panier n\'atteint pas le minimum autorisé de %s, merci de compléter votre commande</string>
 
     <!-- payment validation error dialogs -->
-    <string name="payment_validation_error_invalid_snapshot_tilte">Une erreur s\'est produite</string>
+    <string name="payment_validation_error_invalid_snapshot_title">Une erreur s\'est produite</string>
     <string name="payment_validation_error_invalid_snapshot_desc">Nous ne pouvons finaliser votre commande pour l\'instant.\nVeuillez réessayer.</string>
-    <string name="payment_validation_error_mean_of_payment_tilte">Paiement refusé</string>
+    <string name="payment_validation_error_mean_of_payment_title">Paiement refusé</string>
     <string name="payment_validation_error_mean_of_payment_desc">Votre demande de paiement a été refusée, votre commande n\'a pas pu aboutir. Nous vous invitons à changer de moyen de paiement.</string>
-    <string name="payment_validation_error_session_expired_tilte">Une erreur s\'est produite.</string>
+    <string name="payment_validation_error_session_expired_title">Une erreur s\'est produite.</string>
     <string name="payment_validation_error_session_expired_desc"> Votre session de paiement a expiré. Nous vous invitions à réessayer.</string>
 
     <plurals name="product_list_header_results_nbr">

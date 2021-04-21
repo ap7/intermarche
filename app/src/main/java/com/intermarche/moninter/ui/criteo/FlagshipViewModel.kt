@@ -116,6 +116,7 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
     override fun handleSotFormatsReceived(formats: MutableList<StoFormat>?) {
         formats?.filterIsInstance(StoFormatCustom::class.java)?.firstOrNull()?.let { stoFormat ->
             if (stoFormatCustom == null || stoFormatCustom?.uniqueID != stoFormat.uniqueID) {
+                stoFormat.position = 0
                 try {
                     val stoButtonContents = stoFormat.values["products"]
                     val bannerBg = stoFormat.values["bg_img_mobile"]
@@ -162,10 +163,8 @@ class FlagshipViewModel(private val shoppingCart: ShoppingCart,
                                                    }
                                                    stoFormatCustom = stoFormat
                                                    visible.set(true)
-                                                   stoFormatCustom?.let { safeStoFormat ->
-                                                       safeStoFormat.position = 0
-                                                       tagManager.sendStoFormatBind(safeStoFormat, availability = it.size)
-                                                   }
+                                                   tagManager.sendStoFormatBind(stoFormat, availability = it.size)
+
                                                }
                                            },
                                            {

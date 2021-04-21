@@ -44,6 +44,7 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
         } catch (e: Exception) {
             // abort if checkout component not ready.
             handleRedirection(ERROR_ACTION_DROP)
+            return
         }
 
         super.onCreate(savedInstanceState)

@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
-import android.content.Intent.ACTION_VIEW
 import android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
 import android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
 import android.net.Uri
@@ -124,9 +123,7 @@ class PaymentActivity : CheckoutFlowActivity(
                     goTo(OrderRecapActivity.createIntent(this))
                 }
                 PaymentViewModel.ActivityType.PAYLINE_WEBVIEW ->
-                    startActivity(Intent(ACTION_VIEW).apply {
-                        data = Uri.parse(paymentViewModel.paymentRedirectionUrl)
-                    })
+                    openCustomTab(Uri.parse(paymentViewModel.paymentRedirectionUrl))
 
                 PaymentViewModel.ActivityType.PAYMENT_WEBVIEW -> paymentViewModel.paymentRedirectionUrl?.let {
                     goTo(PaymentWebViewActivity.createIntent(this,

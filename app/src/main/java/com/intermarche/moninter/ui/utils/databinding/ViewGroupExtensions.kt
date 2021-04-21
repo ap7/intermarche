@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.utils.databinding
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.databinding.BindingAdapter
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
@@ -16,17 +14,21 @@ import com.intermarche.moninter.utils.forEachChild
 @BindingAdapter("autobind", "onItemClick", requireAll = false)
 fun autobindViewModels(viewGroup: ViewGroup, contentModels: List<AutobindedViewModel>?, itemClickListener: OnItemClickListener<AutobindedViewModel>?) {
     viewGroup.apply {
-        removeAllViews()
-        contentModels?.forEach { model ->
-            val bindings = DataBindingUtil.inflate<ViewDataBinding>(
-                    LayoutInflater.from(context), model.layout, this, false)
-            bindings.setVariable(model.variable, model)
-            itemClickListener?.let { itemClickListener ->
-                bindings.root.setOnClickListener {
-                    itemClickListener.onItemClick(model)
+        post {
+            removeAllViews()
+        }
+        post {
+            contentModels?.forEach { model ->
+                val bindings = DataBindingUtil.inflate<ViewDataBinding>(
+                        LayoutInflater.from(context), model.layout, this, false)
+                bindings.setVariable(model.variable, model)
+                itemClickListener?.let { itemClickListener ->
+                    bindings.root.setOnClickListener {
+                        itemClickListener.onItemClick(model)
+                    }
                 }
+                addView(bindings.root)
             }
-            addView(bindings.root)
         }
     }
 }

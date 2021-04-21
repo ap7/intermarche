@@ -189,9 +189,9 @@ class PaymentViewModel(
     fun validate(): Boolean {
         if (!(termsOfService.validateTos()
                         && formValidator.validateForm()
-                        && cashback == null ||cashback?.isValid() == true
                         && paymentMethodViewModel.validate()
                         && paymentDetails.get().let { it == null || it.isValid }
+                        && (cashback == null || cashback.isValid())
                         )) {
             return false
         }

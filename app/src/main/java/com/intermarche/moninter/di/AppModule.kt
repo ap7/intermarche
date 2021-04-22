@@ -1022,7 +1022,10 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSmartConsoRecapViewModelFactory(accountService: AccountService, userProfile: UserProfile, onlinePreferences: OnlinePreferences, smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository, androidResources: AndroidResources): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(accountService, userProfile, onlinePreferences, smartConsoPreferencesRepository, questionnairePreferencesRepository, androidResources)
+    fun provideSmartConsoRecapViewModelFactory(accountService: AccountService, userProfile: UserProfile, onlinePreferences: OnlinePreferences,
+                                               smartConsoPreferencesRepository: SmartConsoPreferencesRepository, questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
+                                               androidResources: AndroidResources, syncAccountInteractor: SyncAccountInteractor): SmartConsoOptinViewModelFactory
+    = SmartConsoOptinViewModelFactory(accountService, userProfile, onlinePreferences, smartConsoPreferencesRepository, questionnairePreferencesRepository, androidResources, syncAccountInteractor)
 
     @Provides
     fun providePreferencesNutritionInnitListingViewModelFactory(scoreLevelsRepository: ScoreLevelsRepository): PreferencesNutritionInnitListingViewModelFactory {

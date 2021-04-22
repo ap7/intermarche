@@ -6,6 +6,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -33,6 +34,9 @@ class SmartConsoRecapViewModelTest {
     lateinit var userProfile: UserProfile
 
     @Mock
+    lateinit var syncAccountInteractor: SyncAccountInteractor
+
+    @Mock
     lateinit var smartConsoPreferencesRepository: SmartConsoPreferencesRepository
 
     @Mock
@@ -51,7 +55,7 @@ class SmartConsoRecapViewModelTest {
         FeatureFlippingLocal.init(mockPreferences)
         FeatureFlippingLocal.isTesting = true
         given(androidResources.getString(any())).willReturn("test")
-        viewModel = SmartConsoRecapViewModel(onlinePreferences = onlinePreferences, accountService = accountService, userProfile = userProfile, smartConsoPreferencesRepository = smartConsoPreferencesRepository, questionnairePreferencesRepository = questionnairePreferencesRepository, androidResources = androidResources)
+        viewModel = SmartConsoRecapViewModel(onlinePreferences = onlinePreferences, accountService = accountService, userProfile = userProfile, smartConsoPreferencesRepository = smartConsoPreferencesRepository, questionnairePreferencesRepository = questionnairePreferencesRepository, androidResources = androidResources, syncAccountInteractor = syncAccountInteractor)
     }
 
     @Rule

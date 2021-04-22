@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesAnsweredValue
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestion
@@ -26,6 +27,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.recap.QUESTIONN
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoRecapViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import io.reactivex.Completable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Rule
@@ -57,6 +59,9 @@ class SmartConsoRecapViewModelTest {
     @Mock
     lateinit var androidResources: AndroidResources
 
+   @Mock
+    lateinit var accountInteractor: SyncAccountInteractor
+
     @Mock
     lateinit var mockPreferences: SharedPreferences
 
@@ -74,7 +79,8 @@ class SmartConsoRecapViewModelTest {
 
         FeatureFlippingLocal.init(mockPreferences)
         given(userProfile.getAuthProfile()).willAnswer { authProfile }
-        viewModel = SmartConsoRecapViewModel(accountService, userProfile, onlinePreferences, smartConsoPreferncesRepository, questionnairePreferencesRepository, androidResources)
+        given(accountInteractor.doSync()).willAnswer { Completable.complete() }
+        viewModel = SmartConsoRecapViewModel(accountService, userProfile, onlinePreferences, smartConsoPreferncesRepository, questionnairePreferencesRepository, androidResources, accountInteractor)
     }
 
     @Test

@@ -21,10 +21,12 @@ import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseSmartConsoOptinViewModel
@@ -46,8 +48,8 @@ class SmartConsoOptinViewModelFactory(private val accountService: AccountService
                                       val onlinePreferences: OnlinePreferences,
                                       private val smartConsoPreferncesRepository: SmartConsoPreferencesRepository,
                                       private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-                                      val androidResources: AndroidResources) {
-    fun supplyRecapView() = SmartConsoRecapViewModel(accountService, userProfile, onlinePreferences, smartConsoPreferncesRepository, questionnairePreferencesRepository, androidResources)
+                                      val androidResources: AndroidResources, private val syncAccountInteractor: SyncAccountInteractor) {
+    fun supplyRecapView() = SmartConsoRecapViewModel(accountService, userProfile, onlinePreferences, smartConsoPreferncesRepository, questionnairePreferencesRepository, androidResources, syncAccountInteractor)
     fun supplyOptinView() = SmartConsoOptinViewModel(accountService, userProfile, onlinePreferences)
 
 }
@@ -57,7 +59,7 @@ class SmartConsoRecapViewModel(accountService: AccountService,
                                onlinePreferences: OnlinePreferences,
                                private val smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
                                private val questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-                               val androidResources: AndroidResources) : BaseSmartConsoOptinViewModel(accountService, userProfile, onlinePreferences = onlinePreferences), LifecycleObserver {
+                               val androidResources: AndroidResources, private val syncAccountInteractor: SyncAccountInteractor) : BaseSmartConsoOptinViewModel(accountService, userProfile, onlinePreferences = onlinePreferences), LifecycleObserver {
 
     private var questionnaireId = 0
     val thumbAnimation: MutableLiveData<Float> = MutableLiveData()
@@ -243,12 +245,23 @@ class SmartConsoRecapViewModel(accountService: AccountService,
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun updateStatus() {
-        val isOptin = getOptin()
-        optinStatus.value = isOptin
-        optinSwitchVisible.set(onlinePreferences.isSmartConsoConsetShowed() || isOptin)
+        getOptinData()
         getRemoteData()
     }
 
+    private fun getOptinData() {
+        compositeDisposable += syncAccountInteractor.doSync()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnTerminate { updateOptin() }
+                .subscribe({ }, Timber::e)
+    }
+
+    private fun updateOptin() {
+        val isOptin = getOptin()
+        optinStatus.value = isOptin
+        optinSwitchVisible.set(onlinePreferences.isSmartConsoConsetShowed() || isOptin)
+    }
 
     fun onFaqClicked() {
         redirectionLiveData.value = SmartConsoRedirection.FAQ

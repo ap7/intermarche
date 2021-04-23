@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.remoteconfig.PilotPdv
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardInvalidException
+import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardIsSenderException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardUnknownException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.StickerQuantityExceededException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -284,6 +285,16 @@ class StickersUseCaseTest {
 
         // Then
         res3.assertError(StickerQuantityExceededException::class.java)
+
+        // Given
+        given(stickersOperationsRepository.shareStickers(any(), any(), any(), any(), any()))
+                .willReturn(Completable.error(BadRequestException(null, Throwable(), "", "RECIPIENT_CARD_SENDER")))
+
+        // When
+        val res4 = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn).test()
+
+        // Then
+        res4.assertError(RecipientCardIsSenderException::class.java)
     }
 
     @Test

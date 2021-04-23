@@ -7,6 +7,7 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardInvalidException
+import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardIsSenderException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardUnknownException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.StickerQuantityExceededException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -217,6 +218,17 @@ class ShareStickersViewModelTest {
         // Then
         event = viewModel.error.getEventValue()
         assertEquals(R.string.stickers_share_error_quantity_exceeded, event?.first)
+
+        // Given
+        given(stickersUseCase.shareStickers(eq(operation), eq("1234567890123456789"), eq(2), eq(true)))
+                .willReturn(Completable.error(RecipientCardIsSenderException()))
+
+        // When
+        viewModel.onClickGiveStickers(null)
+
+        // Then
+        event = viewModel.error.getEventValue()
+        assertEquals(R.string.stickers_share_error_card_recipient_is_sender, event?.first)
     }
 
     @Test

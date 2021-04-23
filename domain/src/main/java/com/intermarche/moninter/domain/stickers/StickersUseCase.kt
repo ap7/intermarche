@@ -65,6 +65,7 @@ class StickersUseCase(
                         when (it.code) {
                             "RECIPIENT_CARD_UNKNOWN" -> RecipientCardUnknownException(recipientCardNumber)
                             "RECIPIENT_CARD_INVALID" -> RecipientCardInvalidException(recipientCardNumber)
+                            "RECIPIENT_CARD_SENDER" -> RecipientCardIsSenderException()
                             "STICKER_QTY_EXCEEDED" -> StickerQuantityExceededException()
                             else -> it
                         }
@@ -76,6 +77,7 @@ class StickersUseCase(
 
     class RecipientCardUnknownException(val recipientCardNumber: String): Exception()
     class RecipientCardInvalidException(val recipientCardNumber: String): Exception()
+    class RecipientCardIsSenderException(): Exception()
     class StickerQuantityExceededException: Exception()
 
     private fun getOperations(forceLoad: Boolean): Single<List<StickersOperation>> {

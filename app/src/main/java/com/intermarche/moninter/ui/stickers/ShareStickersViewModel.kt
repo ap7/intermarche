@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardInvalidException
+import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardIsSenderException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardUnknownException
 import com.intermarche.moninter.domain.stickers.StickersUseCase.StickerQuantityExceededException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -109,6 +110,7 @@ class ShareStickersViewModel(
                                    when (it) {
                                        is RecipientCardUnknownException -> error.pushEvent(R.string.stickers_share_error_card_unknown to recipientCardNumber)
                                        is RecipientCardInvalidException -> error.pushEvent(R.string.stickers_share_error_card_invalid to recipientCardNumber)
+                                       is RecipientCardIsSenderException -> error.pushEvent(R.string.stickers_share_error_card_recipient_is_sender to null)
                                        is StickerQuantityExceededException -> error.pushEvent(R.string.stickers_share_error_quantity_exceeded to null)
                                        else -> actionFinishError.pushEvent(R.string.stickers_share_error_send)
                                    }

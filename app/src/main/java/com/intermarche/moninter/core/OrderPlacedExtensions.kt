@@ -2,6 +2,7 @@ package com.intermarche.moninter.core
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.ORDER_STATUS
+import com.intermarche.moninter.domain.order.ORDER_STATUS.ABORTED
 import com.intermarche.moninter.domain.order.ORDER_STATUS.CANCELED
 import com.intermarche.moninter.domain.order.ORDER_STATUS.CLOSED
 import com.intermarche.moninter.domain.order.ORDER_STATUS.CREATION_IN_PROGRESS
@@ -62,4 +63,13 @@ fun ORDER_STATUS.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?
     REFUNDED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(REFUNDED) ?: resources.getString(R.string.order_status_refunded)
     INCIDENT_OPEN -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(INCIDENT_OPEN) ?: resources.getString(R.string.order_status_incident_open)
     UNKNOWN -> resources.getString(R.string.empty)
+    ABORTED -> remoteOrderStatusConfig?.getRemoteMkpOrderLabel(ABORTED) ?: resources.getString(R.string.order_status_refused)
+}
+
+fun ORDER_STATUS.extraWording(resources: AndroidResources): String {
+    return when (this) {
+        CREATION_IN_PROGRESS -> resources.getString(R.string.order_cretion_in_progress_info)
+        ABORTED -> resources.getString(R.string.order_aborted_info)
+        else -> ""
+    }
 }

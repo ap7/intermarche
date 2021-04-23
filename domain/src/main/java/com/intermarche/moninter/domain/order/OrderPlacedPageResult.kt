@@ -24,9 +24,9 @@ data class ShippingDetails(
 
 sealed class OrderPlacedV2(open val status: ORDER_STATUS)
 
-data class OrderPlacedV2CreationInProgress(
+data class OrderPlacedV2MinimInfo(
         val id: String,
-        override val status: ORDER_STATUS = CREATION_IN_PROGRESS
+        override val status: ORDER_STATUS
 ) : OrderPlacedV2(status = status)
 
 data class OrderPlacedV2Created(

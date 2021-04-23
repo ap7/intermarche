@@ -13,7 +13,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
-import com.intermarche.moninter.domain.order.OrderPlacedV2CreationInProgress
+import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteOrderStatusConfigUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -112,7 +112,7 @@ class MarketPlaceOrdersListFragmentViewModel(private val orderPlacedPageUseCase:
         val orderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
         return when (this) {
             is OrderPlacedV2Created -> OrderPlacedItemViewHolder(this, orderStatusConfig)
-            is OrderPlacedV2CreationInProgress -> OrderPlacedCreationInProgressItemView(this, orderStatusConfig)
+            is OrderPlacedV2MinimInfo -> OrderPlacedCreationInProgressItemView(this, orderStatusConfig)
         }
     }
 

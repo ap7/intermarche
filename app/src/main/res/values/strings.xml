@@ -2152,6 +2152,7 @@
     <string name="order_cretion_in_progress_info"><![CDATA[
     <i>Votre commande a bien été prise en compte. <font color="#EF1033">Les informations ne sont toutefois pas encore disponibles.</font></i>
     ]]></string>
+    <string name="order_aborted_info">Le vendeur n\'a malheureusement pas confirmé votre commande dans les délais impartis. Veuillez nous excuser pour la gêne occasionnée. Vous ne serez bien évidemment pas débité du montant de cette commande.</string>
 
     <!--GA interaction state-->
     <string name="interaction_success">success</string>

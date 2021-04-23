@@ -17,7 +17,7 @@ import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedSlot
 import com.intermarche.moninter.domain.order.OrderPlacedV2
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
-import com.intermarche.moninter.domain.order.OrderPlacedV2CreationInProgress
+import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
 import com.intermarche.moninter.domain.order.ShippingDetails
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
@@ -146,8 +146,8 @@ fun OrderPlacedV2Json.toDomain(): OrderPlacedV2? {
     } catch (e: IllegalArgumentException) {
         UNKNOWN
     }
-    return if (statusParsed == CREATION_IN_PROGRESS) {
-        OrderPlacedV2CreationInProgress(id = id)
+    return if (statusParsed.minimumInfos) {
+        OrderPlacedV2MinimInfo(id = id,status = statusParsed)
     } else {
         if (createdDate != null && seller != null && items != null && status != null && amount != null) {
             val createdDateFormatted = createdDate.toZonedDateTime()

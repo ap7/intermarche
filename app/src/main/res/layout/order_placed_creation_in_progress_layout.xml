@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            textHtml="@{@string/order_cretion_in_progress_info}"
+            textHtml="@{model.getExtraWording(context)}"
             android:layout_marginTop="@dimen/value_16dp"
             android:textStyle="italic"
             android:textColor="@color/black"

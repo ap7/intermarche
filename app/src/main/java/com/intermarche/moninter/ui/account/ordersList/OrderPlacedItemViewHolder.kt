@@ -4,10 +4,11 @@ import android.content.Context
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.plurals
+import com.intermarche.moninter.core.extraWording
 import com.intermarche.moninter.core.toImageResource
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
-import com.intermarche.moninter.domain.order.OrderPlacedV2CreationInProgress
+import com.intermarche.moninter.domain.order.OrderPlacedV2MinimInfo
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusConfig
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.getRemoteMkpOrderColor
 import com.intermarche.moninter.system.AndroidResources
@@ -33,13 +34,15 @@ class OrderPlacedItemViewHolder(private val orderPlaced: OrderPlacedV2Created, p
     val shippingVisible = orderPlaced.shippingDetails != null
 }
 
-class OrderPlacedCreationInProgressItemView(private val orderPlaced: OrderPlacedV2CreationInProgress, val remoteOrderStatusConfig: RemoteOrderStatusConfig?, override val layout: Int = R.layout.order_placed_creation_in_progress_layout, override val variable: Int = BR.model) : AutobindedViewModel {
+class OrderPlacedCreationInProgressItemView(private val orderPlaced: OrderPlacedV2MinimInfo, val remoteOrderStatusConfig: RemoteOrderStatusConfig?, override val layout: Int = R.layout.order_placed_creation_in_progress_layout, override val variable: Int = BR.model) : AutobindedViewModel {
     val transactionId = orderPlaced.id
     fun getStatusText(context: Context): String {
         return orderPlaced.status.toStatusLabel(remoteOrderStatusConfig, AndroidResources(context))
     }
+    fun getExtraWording(context: Context):String {
+        return orderPlaced.status.extraWording(AndroidResources(context))
+    }
     val statusColor = remoteOrderStatusConfig?.getRemoteMkpOrderColor(orderPlaced.status) ?: orderPlaced.status.color
-
 
 }
 

@@ -19,11 +19,14 @@ class CheckoutAddressesUseCaseTest {
     @Mock lateinit var checkoutInfosRepository: CheckoutInfosRepository
     @Mock lateinit var userAddressesRepository: UserAddressesRepository
     @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
-
+    @Mock lateinit var checkoutData: CheckoutData
     lateinit var useCase: CheckoutAddressesUseCase
+
 
     @Before
     fun setUp() {
+        given(checkoutData.isItmOnly).willAnswer { false }
+        given(checkoutInfosRepository.checkoutData).willAnswer { checkoutData }
         useCase = CheckoutAddressesUseCase(checkoutInfosRepository, userAddressesRepository, userLocalStoreRepository)
     }
 

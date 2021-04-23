@@ -115,6 +115,7 @@ class RecapAddressViewModel(
                     flagsAddressLoading()
                 }
                 .subscribe({
+                               manageDeliveryInstructions(it)
                                setupShippingAddress(it)
                                shippingAddressValid = true
                                flagsAddressValid()
@@ -129,6 +130,12 @@ class RecapAddressViewModel(
                                }
                                updateNextValidation()
                            })
+    }
+
+    private fun manageDeliveryInstructions(userAddress: UserAddress) {
+        val instructions = userAddress.addressInfo.adviceForDeliveryMan
+        recapUseCase.isDeliveryInstructionsOn = !instructions.isNullOrBlank()
+        recapUseCase.deliveryInstructions = instructions ?: ""
     }
 
     fun setupShippingAddress(userAddress: UserAddress) {
@@ -213,7 +220,8 @@ class RecapAddressViewModel(
 class RecapAddressViewModelFactory(
         private val totalCommandUseCase: TotalCommandUseCase,
         private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
-        private val recapUseCase: RecapUseCase) {
+        private val recapUseCase: RecapUseCase
+) {
     fun supply(): RecapAddressViewModel {
         return RecapAddressViewModel(totalCommandUseCase,
                                      checkoutAddressesUseCase, recapUseCase)

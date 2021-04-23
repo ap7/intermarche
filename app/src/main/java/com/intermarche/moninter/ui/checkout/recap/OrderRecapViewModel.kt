@@ -184,7 +184,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
 
         //comment info
         recapUseCase.deliveryInstructions?.let {
-            if (it.isNotBlank()) {
+            if (it.isNotBlank() && recapUseCase.isDeliveryInstructionsOn) {
                 orderRecapViewHoldersList.add(OrderRecapDeliveryCommentViewHolder(message = it))
             }
         }

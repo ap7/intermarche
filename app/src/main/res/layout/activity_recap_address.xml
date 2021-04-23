@@ -270,14 +270,13 @@
                     android:text="@string/recap_leave_comment_title" />
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout android:id="@+id/delivery_address_message_input_layout"
-                    visible="@{model.selectionHasShippingMode &amp;&amp; model.isDeliveryInstructionsOn}"
+                    visible="@{model.selectionHasShippingMode}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginEnd="@dimen/value_16dp"
                     android:layout_marginBottom="@dimen/value_8dp"
                     android:hint="@string/delivery_address_message_hint"
-
                     app:counterEnabled="true"
                     app:counterMaxLength="@integer/delivery_address_message_max_length"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"

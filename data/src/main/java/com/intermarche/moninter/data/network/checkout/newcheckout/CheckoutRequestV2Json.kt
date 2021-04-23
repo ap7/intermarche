@@ -235,7 +235,7 @@ private fun createItmDeliveryModel(checkoutData: CheckoutData): ItmDeliveryJson?
                            deliveryTimeSlotEndDateTime = checkoutData.getSlot()?.end,
                            deliveryTimeSlotStartDateTime = checkoutData.getSlot()?.start,
                            deliveryType = checkoutData.getMethod()?.deliveryType,
-                           depositDelivery = checkoutData.deliveryInstructions,
+                           depositDelivery = if (checkoutData.isDeliveryInstructionsOn) checkoutData.deliveryInstructions else null,
                            discountCode = checkoutData.usedDiscount?.code,
                            loyaltyAmountToApply = checkoutData.usedLoyalty,
                            needBag = checkoutData.needBag,

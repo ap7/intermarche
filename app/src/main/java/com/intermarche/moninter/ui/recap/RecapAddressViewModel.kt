@@ -1,6 +1,9 @@
 package com.intermarche.moninter.ui.recap
 
+import androidx.databinding.Observable
+import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
+import androidx.databinding.ObservableInt
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
@@ -21,6 +24,7 @@ class RecapAddressViewModel(
     val phoneNumber = ObservableString(recapUseCase.phoneNumber ?: "")
 
     val phoneField = PhoneField(MOBILE) { Country(Country.FRANCE_CODE, "") }
+    val phoneNumberError = ObservableInt()
 
     val addressError = ObservableBoolean(false)
     val addressEmpty = ObservableBoolean(false)
@@ -42,6 +46,8 @@ class RecapAddressViewModel(
     val isDeliveryInstructionsOn = ObservableBoolean(recapUseCase.isDeliveryInstructionsOn)
     val isPrepareConfirmationOn = ObservableBoolean(getDefaultPrepareOptinValue())
 
+    var shippingAddressValid = false
+    var phoneValid = false
     private fun getDefaultPrepareOptinValue(): Boolean {
         return if (!recapUseCase.phoneNumber.isNullOrBlank()) {
             recapUseCase.isDeliveryConfirmationOn = true
@@ -52,7 +58,37 @@ class RecapAddressViewModel(
     }
 
     init {
+        checkPhoneField()
+        isPrepareConfirmationOn.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                checkPhoneField()
+            }
+
+        })
+        phoneNumber.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                checkPhoneField()
+            }
+
+        })
         initAddresses()
+    }
+
+    fun checkPhoneField() {
+        if (isPrepareConfirmationOn.get() || !checkoutAddressesUseCase.isItmOnly) {
+            val validationPhoneValue = phoneField.validate(phoneNumber.get(), true)
+            phoneValid = validationPhoneValue.value
+            phoneNumberError.set(validationPhoneValue.message)
+        } else {
+            phoneValid = true
+            phoneNumberError.set(0)
+        }
+        updateNextValidation()
+
+    }
+
+    fun updateNextValidation() {
+        isValid.value = shippingAddressValid && phoneValid
     }
 
     fun initAddresses(reset: Boolean = false) {
@@ -63,6 +99,9 @@ class RecapAddressViewModel(
         updateBillingData()
         if (selectionHasShippingMode()) {
             initShippingData()
+        } else {
+            shippingAddressValid = true
+            updateNextValidation()
         }
 
         if (selectionHasDriveMode()) {
@@ -77,13 +116,18 @@ class RecapAddressViewModel(
                 }
                 .subscribe({
                                setupShippingAddress(it)
+                               shippingAddressValid = true
                                flagsAddressValid()
+                               updateNextValidation()
+
                            }, {
+                               shippingAddressValid = false
                                if (it is CheckoutAddressesUseCase.EmptyAddressesException) {
                                    flagsAddressEmpty()
                                } else {
                                    flagsAddressError()
                                }
+                               updateNextValidation()
                            })
     }
 
@@ -95,7 +139,7 @@ class RecapAddressViewModel(
     private fun resetFlags() {
         addressError.set(false)
         addressEmpty.set(false)
-        isValid.value = !selectionHasShippingMode()
+        isValid.value = !selectionHasShippingMode() && phoneValid
         isLoading.value = false
         isAddressLoading.set(false)
     }
@@ -103,7 +147,6 @@ class RecapAddressViewModel(
     private fun flagsAddressError() {
         addressError.set(true)
         addressEmpty.set(false)
-        isValid.value = false
         isLoading.value = false
         isAddressLoading.set(false)
     }
@@ -111,7 +154,6 @@ class RecapAddressViewModel(
     private fun flagsAddressEmpty() {
         addressError.set(false)
         addressEmpty.set(true)
-        isValid.value = false
         isLoading.value = false
         isAddressLoading.set(false)
     }
@@ -119,7 +161,6 @@ class RecapAddressViewModel(
     private fun flagsAddressLoading() {
         addressError.set(false)
         addressEmpty.set(false)
-        isValid.value = false
         isLoading.value = false
         isAddressLoading.set(true)
     }
@@ -127,7 +168,6 @@ class RecapAddressViewModel(
     private fun flagsAddressValid() {
         addressError.set(false)
         addressEmpty.set(false)
-        isValid.value = true
         isLoading.value = false
         isAddressLoading.set(false)
     }

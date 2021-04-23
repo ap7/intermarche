@@ -20,6 +20,7 @@ class CheckoutAddressesUseCase(
 
     // Local var to minimize loading duration.
     var pickedShippingAddress: UserAddress? = null
+    val isItmOnly = data.isItmOnly
 
     fun isShippingMode(): Boolean {
         //panier itm en mode livraison ou au moins un des packages mkp en mode livraison.

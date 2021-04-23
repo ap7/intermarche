@@ -43,7 +43,8 @@ data class CheckoutData(
         var orderRecap: OrderData? = null,
         @Deprecated("Only for pre-MKPV2, user orderRecap instead")
         var orderId: String? = null,
-        var cartItems: List<Item>? = emptyList()) {
+        var cartItems: List<Item>? = emptyList(),
+        val isItmOnly: Boolean = deliveries.mkpDeliveryMethods?.keys?.isEmpty() ?: false) {
 
     fun getMethod(am: Store.AccessMode? = this.chosenAccessMode): DeliveryMethod? {
         return deliveries.itmDeliveryMethods?.deliveryMethods?.get(am)

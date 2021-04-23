@@ -18,7 +18,7 @@ fun validateWith(view: ViewGroup, validator: FormValidator?) {
 
 @BindingAdapter(value = ["fieldValidator", "validateOnTextChange"], requireAll = false)
 fun <T : Field<String>> setValidator(view: FormTextInputLayout, validator: T, validateOnTextChanged: Boolean?) {
-    view.validator = validator::validate
+    view.validator = { value: String?, required: Boolean -> validator.validate(value, required) }
     if (validateOnTextChanged == true) {
         view.textChangeListener = { view.validate() }
     }

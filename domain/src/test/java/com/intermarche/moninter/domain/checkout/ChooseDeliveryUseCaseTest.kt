@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.utils.capture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -34,7 +35,7 @@ class ChooseDeliveryUseCaseTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        useCase = ChooseDeliveryUseCase(checkoutInfosRepository, shoppingCart, storeRepository, storesManager)
+        useCase = ChooseDeliveryUseCase(checkoutInfosRepository, shoppingCart, storeRepository, storesManager, mock())
     }
 
     @Test

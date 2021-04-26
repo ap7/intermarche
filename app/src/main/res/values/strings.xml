@@ -2200,6 +2200,8 @@
     <string name="generate_screen_pdm">screen pdm</string>
     <string name="generate_interaction_pdm">interaction pdm</string>
     <string name="generate_ecom_pdm">ecom pdm</string>
+    <string name="packages_message_understand_button">J\'ai compris</string>
+    <string name="packages_message_text">Nos vendeurs partenaires gèrent directement la livraison de leurs produits. Sélectionnez votre mode de livraison pour chaque panier partenaire pour terminer votre commande.</string>
 
 </resources>
 

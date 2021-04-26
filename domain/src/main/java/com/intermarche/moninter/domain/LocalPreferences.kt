@@ -23,4 +23,7 @@ interface LocalPreferences {
     fun requestLSCardUpdate()
     fun isLSUpdateRequested(): Boolean
     fun removeLsUpdateRequest()
+
+    fun isDeliveryMessageAccepted() : Boolean
+    fun setDeliveryMessageAccepted()
 }

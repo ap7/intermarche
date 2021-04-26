@@ -1,16 +1,14 @@
 package com.intermarche.moninter.ui.checkout.packages
 
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
 import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.decorateLabel
-import com.intermarche.moninter.core.getQuantityLabel
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
@@ -18,9 +16,7 @@ import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
 import com.intermarche.moninter.utils.DividerViewHolder
-import com.intermarche.moninter.utils.SingleLiveEvent
 import com.intermarche.moninter.utils.isNullOrEmpty
-import java.util.*
 
 class SellerPackagesViewModel(
         private val seller: SynchronizedItems.CartSeller,
@@ -35,6 +31,9 @@ class SellerPackagesViewModel(
     private val packageChosenMap: MutableMap<Int, Package> = mutableMapOf()
     val autoBindedViewModels = ObservableArrayList<AutobindedViewModel>()
     private val allItemsPackagesCount = packages.count()
+
+    var isMessageExpanded = ObservableBoolean(false)
+    var isMessageVisible = ObservableBoolean(!chooseDeliveryUseCase.isDeliveryMessageAccepted())
 
     init {
         autoBindedViewModels.add(CartHeaderViewModel(
@@ -85,6 +84,19 @@ class SellerPackagesViewModel(
                 autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.white))
             }
         }
+    }
+
+    fun onExpanded() {
+        isMessageExpanded.set(true)
+    }
+
+    fun onClose() {
+        isMessageVisible.set(false)
+    }
+
+    fun onAccept() {
+        isMessageVisible.set(false)
+        chooseDeliveryUseCase.setDeliveryMessageAccepted()
     }
 
     @OnLifecycleEvent(ON_RESUME)

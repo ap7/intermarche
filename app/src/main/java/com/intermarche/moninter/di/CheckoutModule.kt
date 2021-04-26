@@ -5,12 +5,14 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.data.checkout.CheckoutInfosLocalRepository
+import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutLegacyRepoImpl
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderRepositoryImpl
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderValidationRepositoryImpl
 import com.intermarche.moninter.data.order.PlaceOrderService
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -20,7 +22,6 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
 import com.intermarche.moninter.domain.checkout.CheckoutLegacyRepo
@@ -310,11 +311,13 @@ class CheckoutModule {
             checkoutInfosRepository: CheckoutInfosRepository,
             shoppingCart: ShoppingCart,
             storeRepository: StoreRepository,
-            storesManager: UserStoresManager) = ChooseDeliveryUseCase(
+            storesManager: UserStoresManager,
+            localPreferences: LocalPreferences) = ChooseDeliveryUseCase(
             checkoutInfosRepository = checkoutInfosRepository,
             shoppingCart = shoppingCart,
             storeRepository = storeRepository,
-            storesManager = storesManager)
+            storesManager = storesManager,
+            localPreferences = localPreferences)
 
 
     @Provides

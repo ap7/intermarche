@@ -1,6 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store
@@ -8,14 +8,14 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.toSortedList
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
 
 class ChooseDeliveryUseCase(
         private val checkoutInfosRepository: CheckoutInfosRepository,
         private val shoppingCart: ShoppingCart,
         private val storeRepository: StoreRepository,
-        private val storesManager: UserStoresManager
+        private val storesManager: UserStoresManager,
+        private val localPreferences: LocalPreferences
 ) {
 
     private val data get() = checkoutInfosRepository.checkoutData
@@ -129,6 +129,14 @@ class ChooseDeliveryUseCase(
     fun refreshDeliveries(newDeliveries: GetDeliveriesUseCase.Deliveries) {
         data.deliveries = newDeliveries
         checkoutInfosRepository.updateData(data)
+    }
+
+    fun isDeliveryMessageAccepted(): Boolean {
+        return localPreferences.isDeliveryMessageAccepted()
+    }
+
+    fun setDeliveryMessageAccepted() {
+        localPreferences.setDeliveryMessageAccepted()
     }
 
     fun clearData() {

@@ -16,6 +16,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val VERSION_HOME_CUSTOMISATION_KEY = "is_home_customisation_init"
         private const val VERSION_HOME_CUSTOMISATION = 1
         private const val LS_CARD_ACTIVATION_DATE_KEY = "ls_card_activation_date_key"
+        private const val DELIVERY_MESSAGE_ACCEPTED = "delivery_message_accepted"
         const val LS_ATTACHMENT_DELAY = 1000 * 60 * 6 // 6 min
     }
 
@@ -144,6 +145,18 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     override fun removeLsUpdateRequest() {
         synchronized(this) {
             preferencesStorage.remove(LS_CARD_ACTIVATION_DATE_KEY)
+        }
+    }
+
+    override fun isDeliveryMessageAccepted(): Boolean {
+        synchronized(this) {
+            return preferencesStorage.getBoolean(DELIVERY_MESSAGE_ACCEPTED, false)
+        }
+    }
+
+    override fun setDeliveryMessageAccepted() {
+        synchronized(this) {
+            preferencesStorage.save(DELIVERY_MESSAGE_ACCEPTED, true)
         }
     }
 

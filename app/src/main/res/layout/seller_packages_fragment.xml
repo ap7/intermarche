@@ -1,15 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout
-    xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <variable
-            name="model"
+
+        <import type="android.view.View" />
+
+        <variable name="model"
             type="com.intermarche.moninter.ui.checkout.packages.SellerPackagesViewModel" />
     </data>
-    <androidx.recyclerview.widget.RecyclerView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        autobind="@{model.autoBindedViewModels}" />
+
+    <LinearLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/gray_animation"
+            visible="@{model.isMessageVisible()}"
+            android:orientation="vertical">
+
+            <ImageView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:foreground="?selectableItemBackgroundBorderless"
+                android:onClick="@{() -> model.onClose()}"
+                android:paddingTop="@dimen/value_8dp"
+                android:paddingEnd="@dimen/value_20dp"
+                android:paddingStart="@dimen/value_20dp"
+                android:src="@drawable/ic_close_small"
+                tools:ignore="ContentDescription" />
+
+            <LinearLayout android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/value_12dp"
+                android:onClick="@{(v)-> model.onExpanded()}"
+                android:paddingEnd="@dimen/value_48dp">
+
+                <ImageView android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/value_8dp"
+                    android:paddingTop="@dimen/value_4dp"
+                    android:paddingEnd="@dimen/value_8dp"
+                    android:src="@drawable/ic_info"
+                    tools:ignore="ContentDescription" />
+
+                <TextView style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/value_4dp"
+                    android:ellipsize="end"
+                    android:maxLines="@{model.isMessageExpanded() ? 100 : 2}"
+                    android:text="@string/packages_message_text" />
+
+            </LinearLayout>
+
+
+            <Button style="@style/AppTheme.Button"
+                visible="@{model.isMessageExpanded()}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:onClick="@{() -> model.onAccept()}"
+                android:text="@string/packages_message_understand_button" />
+
+            <ImageView android:id="@+id/packages_expand_icon"
+                visible="@{!model.isMessageExpanded()}"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/value_24dp"
+                android:layout_gravity="center"
+                android:foreground="?selectableItemBackgroundBorderless"
+                android:onClick="@{(v)-> model.onExpanded()}"
+                android:paddingTop="@dimen/value_8dp"
+                android:paddingBottom="@dimen/value_8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_expandable_arrow"
+                tools:ignore="ContentDescription" />
+
+        </LinearLayout>
+
+
+        <androidx.recyclerview.widget.RecyclerView autobind="@{model.autoBindedViewModels}"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </LinearLayout>
 </layout>
 

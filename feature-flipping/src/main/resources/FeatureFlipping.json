@@ -306,18 +306,23 @@
       "isEnabled": false
     },
     {
-      "id": "tech_consomieux_account",
+      "id": "consomieux_account",
       "name": "Conso Mieux v2",
       "isEnabled": true
     },
     {
-      "id": "tech_consomieux_saved_money",
+      "id": "consomieux_saved_money",
       "name": "Euros économisés",
       "isEnabled": true
     },
     {
-      "id": "tech_consomieux_spendable_money",
+      "id": "consomieux_spendable_money",
       "name": "Euros à dépenser",
+      "isEnabled": false
+    },
+    {
+      "id": "onboarding_update",
+      "name": "Onboarding Update",
       "isEnabled": true
     },
     {

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.splash
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.net.Uri
 import android.os.Bundle
 import com.batch.android.Batch
 import com.intermarche.moninter.data.util.UniqueIdGenerator
@@ -91,8 +92,8 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
             finish()
 
         } ?: let {
-            if (viewModel.shouldShowOnBoarding()) {
-                goTo(OnboardingActivity.createIntent(this), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
+            if (viewModel.shouldShowOnBoarding() || viewModel.shouldShowUpdateOnBoarding()) {
+                goTo(OnboardingActivity.createIntent(this, viewModel.shouldShowUpdateOnBoarding()), OnboardingActivity.SHOW_ON_BOARDING_REQUEST)
             } else {
                 manageRedirectionWhenNoOnboarding()
             }
@@ -110,7 +111,12 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) = when (requestCode) {
         OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
             viewModel.dontShowOnBoardingNextTime()
-            manageRedirectionWhenNoOnboarding()
+            data?.getStringExtra(OnboardingActivity.ONBOARDING_REDIRECTION_KEY)?.let {
+                redirect(Uri.parse(it))
+                finish()
+            } ?: kotlin.run {
+                manageRedirectionWhenNoOnboarding()
+            }
         }
         else -> super.onActivityResult(requestCode, resultCode, data)
     }

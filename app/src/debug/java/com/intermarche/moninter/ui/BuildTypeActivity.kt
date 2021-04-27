@@ -17,6 +17,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.local.SharedPreferencesUnavailableRepository
 import com.intermarche.moninter.databinding.DebugGraphicCharterBinding
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.i_annotation.Feature
@@ -40,6 +41,9 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
     @Inject
     lateinit var onboardingRepository: OnboardingRepository
+
+    @Inject
+    lateinit var profile: UserProfile
 
     @Inject
     lateinit var unavailableRepository: SharedPreferencesUnavailableRepository
@@ -88,6 +92,16 @@ abstract class BuildTypeActivity : AppCompatActivity() {
             setOnMenuItemClickListener {
                 onboardingRepository.reset()
                 unavailableRepository.reset()
+                true
+            }
+            this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")
+        }
+
+        val resetOnboardingButton = debugNavigationView.menu.findItem(R.id.reset_onboarding)
+        resetOnboardingButton.apply {
+            setOnMenuItemClickListener {
+                profile.shouldShowOnboarding(true)
+                profile.shouldShowUpdateOnboarding(true)
                 true
             }
             this.isVisible = BuildConfig.BUILD_TYPE !in arrayOf("rc", "ct")

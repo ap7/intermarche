@@ -28,6 +28,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
@@ -173,6 +174,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
                     it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(FeedbackActivity.createIntent(activity))
                     it.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
                     it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri, emitter)
+                    it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso(emitter)
                     it.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(AccountActivity.createIntent(activity))
                     it.startsWith(STORE_DETAIL_PATH, ignoreCase = true) -> storeDetailIntent(emitter)
                     it.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent(emitter)
@@ -209,6 +211,14 @@ class UriToIntentMapper(private val activity: BaseActivity,
             }
         } else {
             emitter.onError(UserNoAuthenticated(SmartConsoPrefencesRecapActivity.createIntent(activity)))
+        }
+    }
+
+    private fun manageBilanConso(emitter: SingleEmitter<Intent>) {
+        if (userSession.isSignedIn()) {
+            emitter.onSuccess(AccountConsoMieuxActivity.createIntent(activity))
+        } else {
+            emitter.onError(UserNoAuthenticated(AccountConsoMieuxActivity.createIntent(activity)))
         }
     }
 

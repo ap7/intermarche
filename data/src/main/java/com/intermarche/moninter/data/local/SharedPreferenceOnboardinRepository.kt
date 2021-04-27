@@ -15,8 +15,16 @@ class SharedPreferenceOnboardingRepository(context: Context): OnboardingReposito
         return sharedPreferences.contains(mapKey(key))
     }
 
+    override fun getDisplayNumber(key: Highlights): Int {
+        return sharedPreferences.getInt(mapKey(key), 0)
+    }
+
     override fun seen(key: Highlights) {
         sharedPreferences.edit().putBoolean(mapKey(key), true).apply()
+    }
+
+    override fun setDisplayNumber(key: Highlights, numberSeen: Int) {
+        sharedPreferences.edit().putInt(mapKey(key), numberSeen).apply()
     }
 
     override fun reset() {
@@ -28,6 +36,7 @@ class SharedPreferenceOnboardingRepository(context: Context): OnboardingReposito
         return when(key) {
             Highlights.STICKERS_MANUAL -> "stickers_manual"
             Highlights.STICKERS_HIGHLIGHT_ONBOARDING -> "stickers_highlight_onboarding"
+            Highlights.ACCOUNT_CONSOMIEUX_NEW -> "account_consomieux_highlight_new"
         }
     }
 }

@@ -26,6 +26,8 @@ import com.intermarche.moninter.databinding.AccountConnectedFragmentBinding
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.onboarding.Highlights
+import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -80,6 +82,7 @@ class AccountConnectedFragment : BaseFragment() {
     private val discountView by bindView<View>(R.id.account_item_discount_codes)
     private val scoreView by bindView<View>(R.id.account_item_score_ses)
     private val consoMieuxView by bindView<View>(R.id.account_item_conso_mieux)
+    private val consoMieuxNew by bindView<TextView>(R.id.new_consomieux)
     private val scoreViewGroup by bindView<Group>(R.id.questionnaire_group)
     private val consoMieuxViewGroup by bindView<Group>(R.id.consomieux_group)
     private val signOutView by bindView<View>(R.id.account_signout_textview)
@@ -92,6 +95,7 @@ class AccountConnectedFragment : BaseFragment() {
     @Inject lateinit var viewModel: AccountViewModel
     @Inject lateinit var authConfig: AppAuthConfiguration
     @Inject lateinit var shoppingCart: ShoppingCart
+    @Inject lateinit var highlightUsecase: IsHighlightShownUseCase
 
     @Inject lateinit var viewModelFactory: AccountConnectedViewModelFactory
     private val connectedViewModel by viewModels<AccountConnectedViewModel> { viewModelFactory }
@@ -156,6 +160,14 @@ class AccountConnectedFragment : BaseFragment() {
     override fun onResume() {
         super.onResume()
 
+        if (FeatureFlippingConfig.isOnboardingUpdateEnabled()) {
+            if (highlightUsecase.canShowHighlight(Highlights.ACCOUNT_CONSOMIEUX_NEW)) {
+                consoMieuxNew.show(true)
+                highlightUsecase.hasSeenRepeatingHighlight(Highlights.ACCOUNT_CONSOMIEUX_NEW)
+            } else {
+                consoMieuxNew.go(true)
+            }
+        }
         disposable += viewModel.observeAccount()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -248,6 +260,9 @@ class AccountConnectedFragment : BaseFragment() {
         }
         if (FeatureFlippingConfig.isConsomieuxAccountEnabled()) {
             consoMieuxView.setOnClickListener {
+                if (FeatureFlippingConfig.isOnboardingUpdateEnabled()) {
+                    highlightUsecase.hasSeenRepeatingHighlight(Highlights.ACCOUNT_CONSOMIEUX_NEW, true)
+                }
                 startActivity(AccountConsoMieuxActivity.createIntent(it.context))
             }
         } else {

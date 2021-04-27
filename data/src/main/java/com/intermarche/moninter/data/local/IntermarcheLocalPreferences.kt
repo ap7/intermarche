@@ -10,6 +10,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     companion object {
         private const val ONBOARDING_KEY = "should_display_onboarding"
+        private const val ONBOARDING_UPDATE_KEY = "should_display_update_onboarding"
         private const val USER_PRIVATE_STORES = "user_private_stores"
         private const val USER_BETA_QUESTIONS_ANSWERED = "user_beta_questions_answered"
         private const val START_TIME_TUNNEL = "start_time_tunnel"
@@ -29,6 +30,18 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     override fun shouldShowOnboarding(shouldShow: Boolean) {
         synchronized(this) {
             preferencesStorage.save(ONBOARDING_KEY, shouldShow.toString())
+        }
+    }
+
+    override fun shouldShowUpdateOnboarding(): Boolean {
+        synchronized(this) {
+            return preferencesStorage.get(ONBOARDING_UPDATE_KEY)?.toBoolean() ?: true
+        }
+    }
+
+    override fun shouldShowUpdateOnboarding(shouldShow: Boolean) {
+        synchronized(this) {
+            preferencesStorage.save(ONBOARDING_UPDATE_KEY, shouldShow.toString())
         }
     }
 

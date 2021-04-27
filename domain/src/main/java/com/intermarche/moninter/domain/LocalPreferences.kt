@@ -6,6 +6,8 @@ import com.intermarche.moninter.domain.home.KeyHomeItems
 interface LocalPreferences {
     fun shouldShowOnboarding(): Boolean
     fun shouldShowOnboarding(shouldShow: Boolean)
+    fun shouldShowUpdateOnboarding(): Boolean
+    fun shouldShowUpdateOnboarding(shouldShow: Boolean)
     fun hasAccessToStore(storeId: String): Boolean
     fun grantAccessToStore(storeId: String)
     fun answeredBetaQuestion(feedbackType: FeedbackType)

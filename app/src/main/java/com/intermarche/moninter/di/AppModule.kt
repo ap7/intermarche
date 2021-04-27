@@ -731,7 +731,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideOnboardingViewModel(userProfile: UserProfile) = OnboardingViewModel(userProfile)
+    fun provideOnboardingViewModel() = OnboardingViewModel()
 
     @Provides
     @Singleton

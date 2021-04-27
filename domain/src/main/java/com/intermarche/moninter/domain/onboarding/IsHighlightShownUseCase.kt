@@ -13,6 +13,7 @@ class IsHighlightShownUseCase(
         val ff = when (key) {
             STICKERS_MANUAL,
             STICKERS_HIGHLIGHT_ONBOARDING -> true
+            ACCOUNT_CONSOMIEUX_NEW -> canShowRepeatingHighlights(ACCOUNT_CONSOMIEUX_NEW)
         }
 
         val userConnectedCondition = !needUserConnected || userSession.isSignedIn()
@@ -23,9 +24,17 @@ class IsHighlightShownUseCase(
     fun hasSeenHighlight(key: Highlights) {
         onboardingRepository.seen(key)
     }
+
+    fun hasSeenRepeatingHighlight(key: Highlights, force: Boolean = false) {
+        val numberSeen = if (!force) onboardingRepository.getDisplayNumber(key) + 1 else key.maxNumberDisplay
+        onboardingRepository.setDisplayNumber(key, numberSeen)
+    }
+
+    private fun canShowRepeatingHighlights(key: Highlights) = onboardingRepository.getDisplayNumber(key) < key.maxNumberDisplay
 }
 
-enum class Highlights {
+enum class Highlights(val maxNumberDisplay: Int = 1) {
     STICKERS_MANUAL,
-    STICKERS_HIGHLIGHT_ONBOARDING;
+    STICKERS_HIGHLIGHT_ONBOARDING,
+    ACCOUNT_CONSOMIEUX_NEW(3);
 }

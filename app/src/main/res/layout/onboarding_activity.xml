@@ -1,66 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
 
-    <androidx.viewpager.widget.ViewPager
-        android:id="@+id/onboarding_pager"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        app:layout_constraintBottom_toTopOf="@id/onboarding_indicator"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+	<data>
 
-    <com.pixelcan.inkpageindicator.InkPageIndicator
-        android:id="@+id/onboarding_indicator"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/value_8dp"
-        app:ipi_currentPageIndicatorColor="@color/selected_page_indicator"
-        app:ipi_pageIndicatorColor="@color/page_indicator"
-        app:layout_constraintBottom_toTopOf="@id/onboarding_action_button"
-        app:layout_constraintEnd_toEndOf="@id/guideline_right"
-        app:layout_constraintStart_toStartOf="@id/guideline_left"
-        app:layout_constraintTop_toBottomOf="@id/onboarding_pager"/>
+		<variable
+			name="model"
+			type="com.intermarche.moninter.ui.onboarding.OnboardingViewModel" />
+	</data>
 
-    <Button
-        android:id="@+id/onboarding_action_button"
-        style="@style/AppTheme.Button"
-        android:layout_width="0dp"
-        android:layout_height="51dp"
-        android:text="@string/onboarding_cta_next"
-        app:layout_constraintBottom_toTopOf="@id/onboarding_skip_button"
-        app:layout_constraintEnd_toEndOf="@id/guideline_right"
-        app:layout_constraintStart_toStartOf="@id/guideline_left"
-        app:layout_constraintTop_toBottomOf="@id/onboarding_indicator"/>
+	<androidx.constraintlayout.widget.ConstraintLayout
+		android:id="@+id/container_onboarding"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent">
 
-    <Button
-        android:id="@+id/onboarding_skip_button"
-        style="@style/AppTheme.Button.Borderless"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-         android:text="@string/onboarding_cta_skip"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@id/guideline_right"
-        app:layout_constraintStart_toStartOf="@id/guideline_left"
-        app:layout_constraintTop_toBottomOf="@id/onboarding_action_button"/>
+		<androidx.viewpager.widget.ViewPager
+			android:id="@+id/onboarding_pager"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:clipToPadding="false"
+			app:layout_constraintBottom_toTopOf="@id/onboarding_indicator"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline_left"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="@dimen/value_40dp"/>
+		<com.pixelcan.inkpageindicator.InkPageIndicator
+			android:id="@+id/onboarding_indicator"
+			visible="@{model.indicatorVisibility}"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:padding="@dimen/value_8dp"
+			app:ipi_currentPageIndicatorColor="@color/selected_page_indicator"
+			app:ipi_pageIndicatorColor="@color/page_indicator"
+			app:layout_constraintBottom_toTopOf="@id/onboarding_action_button"
+			app:layout_constraintEnd_toEndOf="@id/guideline_right"
+			app:layout_constraintStart_toStartOf="@id/guideline_left"
+			app:layout_constraintTop_toBottomOf="@id/onboarding_pager" />
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline_right"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_end="@dimen/value_40dp"/>
+		<Button
+			android:id="@+id/onboarding_action_button"
+			style="@style/AppTheme.Button"
+			android:layout_width="0dp"
+			android:layout_height="51dp"
+			android:onClick="@{() -> model.onClickActionButton()}"
+			android:text="@{model.actionWording}"
+			app:layout_constraintBottom_toTopOf="@id/onboarding_skip_button"
+			app:layout_constraintEnd_toEndOf="@id/guideline_right"
+			app:layout_constraintStart_toStartOf="@id/guideline_left"
+			app:layout_constraintTop_toBottomOf="@id/onboarding_indicator"
+			tools:text="@string/onboarding_cta_next" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+		<Button
+			android:id="@+id/onboarding_skip_button"
+			style="@style/AppTheme.Button.Borderless"
+			animated="@{true}"
+			whenNotVisible='@{"invisible"}'
+			visible="@{model.skipButtonVisibility}"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:onClick="@{() -> model.onClickSkipButton()}"
+			android:text="@string/onboarding_cta_skip"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="@id/guideline_right"
+			app:layout_constraintStart_toStartOf="@id/guideline_left"
+			app:layout_constraintTop_toBottomOf="@id/onboarding_action_button" />
+
+		<androidx.constraintlayout.widget.Guideline
+			android:id="@+id/guideline_left"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			app:layout_constraintGuide_begin="@dimen/value_40dp" />
+
+		<androidx.constraintlayout.widget.Guideline
+			android:id="@+id/guideline_right"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			app:layout_constraintGuide_end="@dimen/value_40dp" />
+
+	</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

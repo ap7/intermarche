@@ -51,6 +51,20 @@ class OnboardingFragment : BaseFragment() {
             }
             view.onboarding_title?.wording = getString(it.title)
             view.onboarding_image?.setImageResource(it.image)
+
+            (it as? OnBoardingUpdateFragmentViewModel)?.let {
+                it.lottieAnimation?.let { rawId ->
+                    view.onboarding_image?.visibility = View.GONE
+                    view.animation_view.visibility = View.VISIBLE
+                    view.animation_view.setAnimation(rawId)
+                    view.onboarding_image?.visibility = View.GONE
+                }
+                view.text_new.visibility = View.VISIBLE
+            } ?: kotlin.run {
+                view.text_new.visibility = View.GONE
+                view.onboarding_image?.visibility = View.VISIBLE
+                view.animation_view.visibility = View.GONE
+            }
         }
 
         return view

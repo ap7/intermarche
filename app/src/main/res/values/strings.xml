@@ -1373,6 +1373,13 @@
 	<string name="onboarding_step4_title">Vos courses simplifiées</string>
 	<string name="onboarding_step4_text">Choisissez les produits qui correspondent le plus à vos attentes, en fonction de vos besoins, valeurs et habitudes alimentaires.</string>
 
+	<string name="onboarding_update_new">Nouveau</string>
+
+	<string name="onboarding_update_step1_title">Tout savoir sur ma consommation !</string>
+	<string name="onboarding_update_step1_text">Avec le service ConsoMieux, Intermarché vous aide à mieux manger tout en respectant votre budget ! Rendez-vous dans l’espace « Mon compte ».</string>
+	<string name="onboarding_update_step1_cta">Accéder à la page</string>
+	<string name="onboarding_update_step1_cta_deeplink">monintermarche://intermarche.com/moncompte/bilanconso</string>
+
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
     <string name="account_address_only_france">Seules les adresses de livraison en France sont disponibles pour le moment.</string>
     <string name="store_private_password_title">Petite vérification</string>
@@ -1757,6 +1764,7 @@
     <!-- Navigation Drawer -->
     <string name="drawer_reset_all_button_text">Reset all features</string>
     <string name="drawer_reset_highlight_button_text">Reset highlights and bottom views</string>
+    <string name="drawer_reset_onboarding">Reset onboarding display</string>
     <string name="drawer_batch_debugger">Batch debugger</string>
     <string name="drawer_analytics_button_text">Analytics</string>
     <string name="drawer_graphic_charter_button_text">Graphic charter</string>

@@ -7,6 +7,23 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent" android:layout_height="match_parent">
 
+	<TextView
+		android:id="@+id/text_new"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/value_40dp"
+		android:layout_marginTop="@dimen/value_24dp"
+		android:background="@drawable/bg_new"
+		android:fontFamily="@font/opensans_bold"
+		android:paddingHorizontal="@dimen/value_12dp"
+		android:paddingVertical="@dimen/value_4dp"
+		android:text="@string/onboarding_update_new"
+		android:textColor="@color/white"
+		android:textSize="@dimen/value_13sp"
+		android:visibility="gone"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent" />
+
     <ImageView
         android:id="@+id/onboarding_image"
         android:layout_width="wrap_content"
@@ -19,7 +36,19 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@drawable/img_onboarding_step1"/>
 
-    <TextView
+	<com.airbnb.lottie.LottieAnimationView
+		android:id="@+id/animation_view"
+		android:layout_width="@dimen/value_240dp"
+		android:layout_height="@dimen/value_240dp"
+		android:layout_gravity="center"
+		app:layout_constraintBottom_toTopOf="@+id/onboarding_title"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:lottie_autoPlay="true"
+		app:lottie_loop="true"/>
+
+	<TextView
         android:id="@+id/onboarding_title"
         style="@style/AppTheme.TextAppearance.Title.H3.Bold"
         android:layout_width="wrap_content"

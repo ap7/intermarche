@@ -61,10 +61,10 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
     override fun bindItem(item: UiCartItem) {
 
         item.apply {
-           if (this.productCategory?.isNotBlank() == true){
+            if (this.productCategory?.isNotBlank() == true) {
                 productCategoryTextView.show()
                 productCategoryTextView.text = this.productCategory.toCategoryFormat(view.context)
-            }else{
+            } else {
                 productCategoryTextView.go()
             }
             view.setOnClickListener {
@@ -229,12 +229,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks, va
             unitsPerWeightView.apply {
                 val cartItem = item.cartItem
                 val unitsPerWeight = cartItem.product.getUnitsPerWeight(cartItem.product.getQuantity(cartItem.quantityIncrementCount))
-                if (FeatureFlippingConfig.isGrammageUnitsEnabled()) {
-                    unitsPerWeight?.let {
-                        show()
-                        text = it
-                    } ?: go()
-                } else go()
+                unitsPerWeight?.let {
+                    show()
+                    text = it
+                } ?: go()
+
             }
         }
     }

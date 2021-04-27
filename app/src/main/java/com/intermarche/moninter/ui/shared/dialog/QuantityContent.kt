@@ -56,7 +56,7 @@ class QuantityContent(context: Context) {
         return (product.firstQuantityIncrement..product.getQuantity(max) step product.quantityIncrement).mapIndexedTo(items) { i, quantity ->
             val index = i + 1
             Item(index,
-                 if (FeatureFlippingConfig.isGrammageUnitsEnabled()) product.formatQuantityWithUnitWeight(quantity, locale) else product.formatQuantity(quantity, locale),
+                 product.formatQuantityWithUnitWeight(quantity, locale),
                  benefitLabels[index])
         }
     }

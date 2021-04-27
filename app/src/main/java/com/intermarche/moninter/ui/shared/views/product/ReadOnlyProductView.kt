@@ -63,26 +63,25 @@ class ReadOnlyProductView(override val view: View, val hideBenefit: Boolean = fa
 
             productOriginView.apply {
                 product?.productOrigin?.formatOrigin()?.let {
-                    if (it.isNotBlank()){
+                    if (it.isNotBlank()) {
                         wording = it
                         show()
-                    }else{
+                    } else {
                         go()
                     }
                 } ?: go()
             }
 
             unitsPerWeightView.apply {
-                if (FeatureFlippingConfig.isGrammageUnitsEnabled()) {
-                    val product = item.product
-                    item.quantityIncrementCount?.let { quantity ->
-                        val unitsPerWeight = product?.getUnitsPerWeight(product.getQuantity(quantity))
-                        unitsPerWeight?.let {
-                            wording = it
-                            show()
-                        } ?: go()
+                val product = item.product
+                item.quantityIncrementCount?.let { quantity ->
+                    val unitsPerWeight = product?.getUnitsPerWeight(product.getQuantity(quantity))
+                    unitsPerWeight?.let {
+                        wording = it
+                        show()
                     } ?: go()
-                } else go()
+                } ?: go()
+
             }
         }
     }

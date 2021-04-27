@@ -22,7 +22,7 @@ class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCa
     }
 }
 
-class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, private val userProfile: UserProfile) : BilanConsoBaseViewModel() {
+class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val userProfile: UserProfile) : BilanConsoBaseViewModel(savingsUseCase) {
 
     val totalSavingsReceived = MutableLiveData<Double>()
     val trackingScreen = MutableLiveData<String>()
@@ -36,10 +36,8 @@ class BilanConsoSavingsViewModel(private val savingsUseCase: SavingsUseCase, pri
     val immediateDiscountSaved = ObservableString("")
     val immediateDiscountExpanded = ObservableBoolean(false)
 
-    val date = ObservableString("Depuis le 1er ${Calendar.getInstance().getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.getDefault())}")
-
     override fun loadInfos() {
-        disposable += savingsUseCase.getCurrentMonthSavings()
+        disposable += getRequestForDate(dateSelected)
                 .doOnSubscribe {
                     loyaltyExpanded.set(false)
                     immediateDiscountExpanded.set(false)

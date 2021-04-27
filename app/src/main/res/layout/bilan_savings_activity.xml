@@ -26,9 +26,9 @@
 		</com.google.android.material.appbar.AppBarLayout>
 
 		<androidx.constraintlayout.widget.ConstraintLayout
+			visible="@{model.detailsLoaded}"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
-			visible="@{model.detailsLoaded}"
 			app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
 			<ScrollView
@@ -56,6 +56,7 @@
 						app:layout_constraintTop_toTopOf="parent" />
 
 					<TextView
+						android:id="@+id/text_total"
 						android:layout_width="wrap_content"
 						android:layout_height="0dp"
 						android:fontFamily="@font/intermarche_bold"
@@ -68,19 +69,17 @@
 						app:layout_constraintTop_toTopOf="@id/image_savings_total"
 						tools:text="183$" />
 
-					<TextView
+					<androidx.appcompat.widget.AppCompatSpinner
+						style="@style/bilanConsoSpinner"
 						android:layout_width="wrap_content"
 						android:layout_height="0dp"
-						android:layout_marginEnd="@dimen/value_16dp"
-						android:fontFamily="@font/opensans_regular"
-						android:gravity="center"
-						android:text="@{model.date}"
-						android:textColor="@color/black"
-						android:textSize="12sp"
+						android:entries="@{model.getDateSpinnerEntries(context)}"
+						android:gravity="end"
+						android:spinnerMode="dropdown"
 						app:layout_constraintBottom_toBottomOf="@id/image_savings_total"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintTop_toTopOf="@id/image_savings_total"
-						tools:text="Depuis le 1er Mars" />
+						tools:setOnItemSelectedListener="@{model.clicksListener}" />
 
 					<View
 						android:id="@+id/separator_card_top"

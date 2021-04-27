@@ -11,7 +11,6 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_CARD
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_MONEY
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -20,7 +19,6 @@ import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.*
 
@@ -32,9 +30,9 @@ class BilanConsoSpendableViewModelFactory(private val savingsUseCase: SavingsUse
     }
 }
 
-class BilanConsoSpendableViewModel(private val savingsUseCase: SavingsUseCase,
+class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
                                    private val storesManager: UserStoresManager,
-                                   private val userProfile: UserProfile) : BilanConsoBaseViewModel() {
+                                   private val userProfile: UserProfile) : BilanConsoBaseViewModel(savingsUseCase) {
 
     val trackingScreen = MutableLiveData<String>()
     val trackingInteraction = MutableLiveData<Pair<Int, String>>()
@@ -61,7 +59,7 @@ class BilanConsoSpendableViewModel(private val savingsUseCase: SavingsUseCase,
 
     override fun loadInfos() {
         detailsLoaded.set(false)
-        disposable += savingsUseCase.getSpendableMoneyAvailable()
+        disposable += getRequestForDate(dateSelected)
                 .doOnSubscribe {
                     someLimitedAmountCircle.set(false)
                     onlyLimitedAmountCircle.set(false)

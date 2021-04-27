@@ -511,10 +511,10 @@
 			android:screenOrientation="portrait"
 			android:label="@string/conso_mieux_saved"/>
 
-        <activity android:name=".ui.pdmGenerator.PDMGeneratorActivity"
-            android:screenOrientation="portrait"
-            android:label="@string/generate_pdm_title"/>
-
+		<activity android:name=".ui.pdmGenerator.PDMGeneratorActivity"
+			android:screenOrientation="portrait"
+			android:label="@string/generate_pdm_title"/>
+		
 		<activity android:name=".ui.account.consomieux.BilanConsoSpendableActivity"
 			android:screenOrientation="portrait"
 			android:label="@string/conso_mieux_spendable"/>

@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.onboarding
 
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.onboarding.Highlights.*
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 class IsHighlightShownUseCase(
         private val onboardingRepository: OnboardingRepository,
@@ -13,12 +14,17 @@ class IsHighlightShownUseCase(
         val ff = when (key) {
             STICKERS_MANUAL,
             STICKERS_HIGHLIGHT_ONBOARDING -> true
-            ACCOUNT_CONSOMIEUX_NEW -> canShowRepeatingHighlights(ACCOUNT_CONSOMIEUX_NEW)
+            ACCOUNT_CONSOMIEUX_NEW -> FeatureFlippingConfig.isOnboardingUpdateEnabled()
         }
 
         val userConnectedCondition = !needUserConnected || userSession.isSignedIn()
 
-        return ff && userConnectedCondition && !onboardingRepository.isAlreadyShown(key)
+        val canShow = if (key.maxNumberDisplay > 1) {
+            canShowRepeatingHighlights(key)
+        } else {
+            !onboardingRepository.isAlreadyShown(key)
+        }
+        return ff && userConnectedCondition && canShow
     }
 
     fun hasSeenHighlight(key: Highlights) {

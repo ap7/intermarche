@@ -113,6 +113,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
     val screensVariables: MutableMap<String, Any?> = mutableMapOf()
     val userProperties: MutableMap<String, Any?> = mutableMapOf()
     val nonNullKeys = listOf(SEARCH_RESULTS_NUMBER_KEY)
+    var dataLayer : DataLayer? = null
 
     var pdvId: String? = null
         private set
@@ -132,6 +133,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
+                               dataLayer = it
                                updateProperties(it)
                                it.rucId?.let { rcuId ->
                                    BatchTagSender.saveAttribute(BatchTagSender.BATCH_RCU_ID, rcuId)

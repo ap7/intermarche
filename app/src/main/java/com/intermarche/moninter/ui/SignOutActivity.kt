@@ -46,12 +46,9 @@ class SignOutActivity : BaseActivity() {
                 })
     }
 
-    override fun onResume() {
-        super.onResume()
-    }
-
     @SuppressLint("CheckResult")
     override fun onSignOut() {
+        super.onSignOut()
         if (isResetData) {
             disposable += resetUserData()
         } else {

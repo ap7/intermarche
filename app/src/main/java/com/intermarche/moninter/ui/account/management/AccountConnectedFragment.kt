@@ -34,16 +34,22 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.*
+import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
@@ -316,6 +322,7 @@ class AccountConnectedFragment : BaseFragment() {
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
+                               tagManager.resetUsabillaCustomVariables()
                                tagContext.getDataLayer()
                                context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
                            },

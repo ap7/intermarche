@@ -385,7 +385,6 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
         observeOnRemoteConfig()
         UsabillaKeysUtils.displayUsabillaEventIfNeeded(this)
-
         requestedMandatoryUpdate?.show(supportFragmentManager, "MandatoryUpdateDialog")
         requestedMandatoryUpdate = null
 
@@ -569,11 +568,6 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
             })
         }
-    }
-
-    fun sendUsabillaEvent(event: String) {
-        tagManager.tagUsabillaAcccount()
-        Usabilla.sendEvent(this, event)
     }
 
     fun forceLoadUsabilla(formId: String, onLoadFail: () -> Unit = {}, screenShot: Bitmap? = null, onFragmentDismissed: () -> Unit = {}) {
@@ -876,7 +870,7 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
     }
 
     open fun onSignOut() {
-
+        tagManager.resetUsabillaCustomVariables()
     }
 
     fun goToScanActivity(ecommerce: Boolean = true) {

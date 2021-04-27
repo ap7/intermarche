@@ -55,7 +55,6 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.criteo.CriteoSdkManager
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM
@@ -1234,9 +1233,53 @@ class TagManager(private val tagLooper: TagLooper,
         onlinePreferences.getAccount()?.email?.let {
             Usabilla.customVariables["user_email"] = it
         }
+
         userProfile.getAuthProfile()?.accountId?.let {
             Usabilla.customVariables["user_id"] = it
         }
+
+        tagContext.dataLayer?.let { dataLayer ->
+            dataLayer.storeCity?.let {
+                Usabilla.customVariables["store_city"] = it
+            }
+
+            dataLayer.storeEcommerceStatus?.let {
+                Usabilla.customVariables["store_ecommerce_status"] = it
+            }
+
+            dataLayer.storeIdITM?.let {
+                Usabilla.customVariables["store_id_ITM"] = it
+            }
+
+            dataLayer.storeName?.let {
+                Usabilla.customVariables["store_name"] = it
+            }
+
+            dataLayer.storeItmRegion?.let {
+                Usabilla.customVariables["store_itm_region"] = it
+            }
+
+            dataLayer.storePostalcode?.let {
+                Usabilla.customVariables["store_postalcode"] = it
+            }
+
+            dataLayer.storeVocation?.let {
+                Usabilla.customVariables["store_vocation"] = it
+            }
+
+            dataLayer.userAccountType?.let {
+                Usabilla.customVariables["user_account_type"] = it
+            }
+
+            dataLayer.rucId?.let {
+                Usabilla.customVariables["rcu_id"] = it
+            }
+        }
+        Usabilla.customVariables["device_os"] = "Android"
+    }
+
+    fun resetUsabillaCustomVariables() {
+        Usabilla.customVariables.clear()
     }
 
     private fun updatePageProperties(context: Context) {

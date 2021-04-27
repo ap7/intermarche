@@ -110,6 +110,7 @@ class ItmConnectActivity : BaseActivity() {
 
     //on case of error when loading user info
     override fun onSignOut() {
+        super.onSignOut()
         finishWithResult(FAIL_RESULT_CODE)
     }
 

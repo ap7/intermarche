@@ -221,8 +221,7 @@
                     android:padding="@dimen/value_16dp"
                     errorRes="@{model.phoneNumberError}"
                     app:hasStarSuffix="false"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                    app:isRequired="true">
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
 
                     <com.google.android.material.textfield.TextInputEditText style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"

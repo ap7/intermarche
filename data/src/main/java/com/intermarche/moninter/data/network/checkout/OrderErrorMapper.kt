@@ -19,7 +19,6 @@ import com.intermarche.moninter.domain.order.MkpSellerNotFoundException
 import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
 import com.intermarche.moninter.domain.order.OrderException
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
-import com.intermarche.moninter.domain.order.UnavailableDeliverySlotException
 import com.intermarche.moninter.domain.order.UnavailableProductException
 import com.intermarche.moninter.domain.order.UnavailableTimeSlotException
 import com.intermarche.moninter.domain.order.UnknownCustomerException
@@ -76,14 +75,10 @@ class OrderErrorMapper : ErrorMapper {
             }
             "LOYALTY_BALANCE_EXCEEDED" -> LoyaltyBalanceExceededException(throwable)
             "MAX_VOLUME_EXCEEDED" -> {
-                if (FeatureFlippingConfig.is60lErrorManagementEnabled()) {
-                    val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
-                    errorTextValues?.get(MaxVolumeExceededException.MAX_VOLUME_TEXT_KEY)?.let {
-                        MaxVolumeExceededException(throwable = throwable, maxVolume = it)
-                    } ?: OrderErrorNeedReturnToCart(throwable)
-                } else {
-                    OrderErrorNeedReturnToCart(throwable)
-                }
+                val errorTextValues = errorMessage?.let { getErrorTextValues(it) }
+                errorTextValues?.get(MaxVolumeExceededException.MAX_VOLUME_TEXT_KEY)?.let {
+                    MaxVolumeExceededException(throwable = throwable, maxVolume = it)
+                } ?: OrderErrorNeedReturnToCart(throwable)
             }
             "MAX_AMOUNT_EXCEEDED" -> {
                 val errorTextValues = errorMessage?.let { getErrorTextValues(it) }

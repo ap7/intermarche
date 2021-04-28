@@ -20,7 +20,7 @@ open class QuantityUpdateViewModel(open val shoppingCart: ShoppingCart, open val
 
     fun updateItemQuantity(product: Product, newQuantity: Int, oldQuantity: Int = 0, withSync: Boolean = true, observer: CompletableObserver? = null, offerId: String? = null) {
         tagContext.updateProductQuantity(newQuantity)
-        if (FeatureFlippingConfig.isLotPicnicEnabled() && product.hasPicnicLotProducts()) {
+        if (product.hasPicnicLotProducts()) {
             addLotProductIntoCart(product, newQuantity, oldQuantity, withSync, observer, offerId)
         } else addProductIntoCart(product, newQuantity, oldQuantity, withSync, observer, offerId)
     }

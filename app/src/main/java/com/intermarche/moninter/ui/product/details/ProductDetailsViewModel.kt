@@ -183,7 +183,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
 
     private fun manageLotProductsDisplay(productDetails: ProductDetails) {
-        val lotProductsList = if (productDetails.product.productsLotList.isNullOrEmpty() || !FeatureFlippingConfig.isLotPicnicEnabled()) productDetails.productHeterogeneous else productDetails.product.productsLotList
+        val lotProductsList = if (productDetails.product.productsLotList.isNullOrEmpty()) productDetails.productHeterogeneous else productDetails.product.productsLotList
         if (lotProductsList.isNullOrEmpty()) {
             hasLotProduct.set(false)
             return

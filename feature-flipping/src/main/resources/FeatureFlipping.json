@@ -126,11 +126,6 @@
       "isEnabled": false
     },
     {
-      "id": "lot_picnic",
-      "name": "Lot picnic",
-      "isEnabled": true
-    },
-    {
       "id": "nomadism",
       "name": "Nomadisme",
       "isEnabled": true

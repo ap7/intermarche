@@ -355,7 +355,6 @@ dependencies {
     implementation "io.didomi.sdk:android:$didomi_version"
     implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
 
-    implementation 'com.github.elainedb:datadome-android-package:7ae6af2'
     implementation "com.queue_it.androidsdk:library:$queue_it_version"
 
     implementation "com.jcminarro:Philology:$philology_version"
@@ -371,6 +370,7 @@ dependencies {
     rcImplementation(name: 'frstimemcommercedebug-adjust-android-signaturev2-v1.3.8-s8', ext: 'aar')
     releaseImplementation(name: 'frstimemcommerce-adjust-android-signaturev2-v1.3.8-s10', ext: 'aar')
     implementation files('libs/criteo-storetailsdk-2.1.0-release.aar')
+    implementation files('libs/datadome-sdk-release.aar')
 
     implementation ("com.usabilla.sdk:ubform:$usabilla_version"){
         exclude group: 'androidx.appcompat', module: 'appcompat'

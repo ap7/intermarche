@@ -355,7 +355,7 @@ dependencies {
     implementation "io.didomi.sdk:android:$didomi_version"
     implementation "com.google.android.gms:play-services-tagmanager:$google_tag_manager_version"
 
-    implementation "co.datadome.sdk:sdk:$data_dome_version"
+    implementation 'com.github.elainedb:datadome-android-package:7ae6af2'
     implementation "com.queue_it.androidsdk:library:$queue_it_version"
 
     implementation "com.jcminarro:Philology:$philology_version"

@@ -40,7 +40,6 @@ class OrderErrorMapperTest {
     @Before
     fun setup() {
         given(mockPreferences.getBoolean(eq(FeatureFlippingConfig.getUnavailableSlotsId()), any())).willReturn(true)
-        given(mockPreferences.getBoolean(eq(FeatureFlippingConfig.get60lErrorManagementId()), any())).willReturn(true)
         FeatureFlippingLocal.init(mockPreferences)
         orderErrorRepository = OrderErrorMapper()
     }

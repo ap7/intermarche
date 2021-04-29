@@ -24,7 +24,6 @@ class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCa
 
 class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val userProfile: UserProfile) : BilanConsoBaseViewModel(savingsUseCase) {
 
-    val totalSavingsReceived = MutableLiveData<Double>()
     val trackingScreen = MutableLiveData<String>()
     val trackingInteraction = MutableLiveData<Pair<Int, String>>()
 
@@ -52,7 +51,7 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
                         updateSavedAmount(0.0)
                     }
                     immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
-                    totalSavingsReceived.value = savings.totalSavedAmount
+                    totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
                     detailsLoaded.set(true)
                     checkTrackingsInfos()
                 }, {
@@ -68,14 +67,6 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
         hasCard.set(true)
         loyaltySaved.set(PriceFormatter.format(price = amount))
         loyaltyAmount.set(amount)
-    }
-
-    fun updateTotalSavings(value: String) {
-        try {
-            totalSaved.set(PriceFormatter.format(price = value.toDouble()))
-        } catch (exception: NumberFormatException) {
-            Timber.e(exception)
-        }
     }
 
     fun clickCardTile() {

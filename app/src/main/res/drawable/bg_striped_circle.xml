@@ -13,9 +13,9 @@
 
 	<item
 		android:bottom="40dp"
-		android:left="-170dp">
+		android:left="-155dp">
 
-		<rotate android:fromDegrees="60">
+		<rotate android:fromDegrees="65">
 
 			<shape android:shape="line">
 
@@ -29,10 +29,10 @@
 
 	<item
 		android:bottom="90dp"
-		android:left="-180dp"
+		android:left="-170dp"
 		android:right="-125dp">
 
-		<rotate android:fromDegrees="60">
+		<rotate android:fromDegrees="65">
 
 			<shape android:shape="line">
 
@@ -49,7 +49,7 @@
 		android:right="-120dp"
 		android:top="-80dp">
 
-		<rotate android:fromDegrees="60">
+		<rotate android:fromDegrees="65">
 
 			<shape android:shape="line">
 

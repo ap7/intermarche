@@ -1,11 +1,9 @@
 package com.intermarche.moninter.ui.account.consomieux
 
-import android.animation.ValueAnimator
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
-import androidx.core.view.animation.PathInterpolatorCompat
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.BilanSavingsActivityBinding
@@ -49,15 +47,6 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
                     }
                 }
             }
-        })
-        viewModel.totalSavingsReceived.observe(this, Observer { amount ->
-            val animator = ValueAnimator.ofFloat(0f, amount.toFloat())
-            animator.duration = 1000
-            animator.addUpdateListener {
-                viewModel.updateTotalSavings(it.animatedValue.toString())
-            }
-            animator.interpolator = PathInterpolatorCompat.create(0.42f, 0f, 1f, 1f)
-            animator.start()
         })
         lifecycle.addObserver(viewModel)
         viewModel.trackingScreen.observe(this, Observer {

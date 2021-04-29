@@ -37,8 +37,6 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
     val trackingScreen = MutableLiveData<String>()
     val trackingInteraction = MutableLiveData<Pair<Int, String>>()
 
-    val totalSpendableReceived = MutableLiveData<Double>()
-
     val totalSpendable = ObservableString("")
     val loyaltySpendable = ObservableString(PriceFormatter.format(price = 0.0))
 
@@ -83,8 +81,11 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
             val resetAmount = spendable.loyaltyCardLimitedAmount
             val resetDate = spendable.loyaltyCardLimitedAmountEndDate
 
+
             if (resetAmount != null && resetDate != null) {
-                resetVisibleObservable.set(true)
+                if (resetAmount > 0 && resetAmount != spendable.loyaltyCardTotalAmount) {
+                    resetVisibleObservable.set(true)
+                }
                 resetAmountObservable.set(PriceFormatter.format(price = resetAmount))
                 resetDateObservable.set(getReadableDateFromTimestamp(resetDate))
                 limitedGauge.set(resetAmount.toFloat())
@@ -95,7 +96,7 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
 
             cardAmountCalcul.set(getReadableDateFromTimestamp(spendable.loyaltyCardAmountCalculDate))
 
-            totalSpendableReceived.value = spendable.loyaltyCardTotalAmount
+            totalSpendable.set(PriceFormatter.format(price = spendable.loyaltyCardTotalAmount))
             if (spendable.loyaltyCardTotalAmount > 0) ctaWording.set(R.string.conso_mieux_spendable_cta_money)
         }
     }
@@ -132,14 +133,6 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
                 .subscribe({
                     ctaVisible.set(it == SearchType.TEXT_AND_SCAN)
                 }, { error -> Timber.w(error) })
-    }
-
-    fun updateTotalSavings(value: String) {
-        try {
-            totalSpendable.set(PriceFormatter.format(price = value.toDouble()))
-        } catch (exception: NumberFormatException) {
-            Timber.e(exception)
-        }
     }
 
     fun clickShopping() {

@@ -2186,7 +2186,10 @@
 	<string name="conso_mieux_savings_cta_explanation">Faites le plein d’avantages avec\nla carte de fidélité Intermarché !​​</string>
 	<string name="conso_mieux_savings_cta_explanation_subtext">Cumulez des euros grâce à vos achats du quotidien et utilisez votre solde sur vos prochaines courses.​</string>
 	<string name="conso_mieux_saved">Mes € économisés</string>
+	<string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
+	<string name="conso_mieux_savings_part_ri">Remises immédiates</string>
 	<string name="conso_mieux_spendable">Mes € à dépenser</string>
+	<string name="conso_mieux_spendable_part_card">Mon solde avantages carte</string>
 	<string name="conso_mieux_spendable_cta_money">J’en profite</string>
 	<string name="conso_mieux_spendable_cta_no_money">Faire le plein d’avantages</string>
 	<string name="conso_mieux_spendable_amount_reset">dont %1$s à dépenser avant le %2$s</string>

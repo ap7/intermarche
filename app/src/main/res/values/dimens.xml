@@ -108,7 +108,7 @@
 	<!--Home universes -->
 	<dimen name="home_universe_text_size">13sp</dimen>
 
-	<dimen name="stripes_consomieux">15dp</dimen>
+	<dimen name="stripes_consomieux">20dp</dimen>
 
 
 </resources>

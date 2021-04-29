@@ -126,11 +126,6 @@
       "isEnabled": false
     },
     {
-      "id": "nomadism",
-      "name": "Nomadisme",
-      "isEnabled": true
-    },
-    {
       "id": "message_pdv",
       "name": "Message pdv",
       "isEnabled": true

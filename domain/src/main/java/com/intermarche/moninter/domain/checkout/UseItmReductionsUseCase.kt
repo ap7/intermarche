@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.toMaybe
@@ -128,10 +127,7 @@ class UseItmReductionsUseCase(
     fun hasLoyaltyCard(): Boolean = requireAccount().loyaltyCard != null
 
     fun isLoyaltyUsableOnCurrentStore(): Boolean {
-        val account = requireAccount()
         return hasLoyaltyCard()
-                && (account.storeId == account.loyaltyCard?.storeId
-                || FeatureFlippingConfig.isNomadismEnabled())
     }
 
     fun getLoyaltyStoreName(): String? =  userProfile.getLoyaltyStore()?.fullStoreName

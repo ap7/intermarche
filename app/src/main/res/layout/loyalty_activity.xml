@@ -123,8 +123,6 @@
                     <!-- Store -->
                     <View android:id="@+id/first_separator"
                         style="@style/separatorHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/stickers_banner" />
@@ -139,8 +137,6 @@
 
                     <View android:id="@+id/second_separator"
                         style="@style/separatorHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/space" />
@@ -153,30 +149,6 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/second_separator"
                         bind:model="@{model.storeSummary}" />
-
-                    <View android:id="@+id/third_separator"
-                        style="@style/separatorHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/loyalty_store_summary_section" />
-
-                    <include android:id="@+id/loyalty_store_disclaimer_section"
-                        layout="@layout/loyalty_store_disclaimer"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        visible="@{model.disclaimerVisible}"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/third_separator" />
-
-                    <View style="@style/separatorHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/loyalty_store_disclaimer_section" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.core.widget.NestedScrollView>

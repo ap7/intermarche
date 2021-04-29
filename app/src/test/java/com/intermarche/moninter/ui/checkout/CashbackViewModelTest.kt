@@ -3,26 +3,17 @@ package com.intermarche.moninter.ui.checkout
 import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNomadismEnabled
-import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
-import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.ui.account.Data.loyaltyState
-import com.intermarche.moninter.ui.account.Data.onlineAccount
-import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.checkout.payment.CashbackViewModel
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.capture
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.times
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.subjects.BehaviorSubject
-import io.reactivex.subjects.PublishSubject
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -30,7 +21,6 @@ import org.junit.runner.RunWith
 import org.mockito.ArgumentCaptor
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -51,7 +41,8 @@ class CashbackViewModelTest {
             hasLoyalty: Boolean = true,
             isLoyaltyUsableOnCurrentStore: Boolean = true,
             balance: Double = 12.5,
-            usableReductionAmount: Double = 19.0) {
+            usableReductionAmount: Double = 19.0
+    ) {
         given(reductionsUseCase.hasLoyaltyCard()).willReturn(hasLoyalty)
         given(reductionsUseCase.isLoyaltyUsableOnCurrentStore()).willReturn(isLoyaltyUsableOnCurrentStore)
         given(reductionsUseCase.getAvailableBalance()).willReturn(Single.just(balance))
@@ -267,7 +258,7 @@ class CashbackViewModelTest {
         val userInput = "12.33"
 
         given(reductionsUseCase.setLoyaltyCashback(any())).willThrow(UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class.java)
- 
+
         // When
         viewModel.isCashbackActive.set(true)
         viewModel.usedAmount.set(userInput)

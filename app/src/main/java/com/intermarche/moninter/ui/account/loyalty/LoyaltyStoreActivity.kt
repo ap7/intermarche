@@ -14,8 +14,6 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNomadismEnabled
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
@@ -123,20 +121,16 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
             }
         }
         manageLoyaltyStore()
-        changeStoreMsg.text = getString(if (isNomadismEnabled()) R.string.loyalty_store_text_nomadism else R.string.loyalty_store_text)
+        changeStoreMsg.text = getString(R.string.loyalty_store_text_nomadism)
     }
 
     private fun showKeepOrChangeLoyaltyPdvDialog() {
         val builder = AlertDialog.Builder(this)
         builder.setView(R.layout.ls_card_loyalty_store_change_dialog_layout)
-        tagManager.tagEvent(this,getString(R.string.interaction_loyalty_pdv_popup),eventLabel = null)
+        tagManager.tagEvent(this, getString(R.string.interaction_loyalty_pdv_popup), eventLabel = null)
         dialog = builder.show()
         dialog?.apply {
-            findViewById<TextView>(R.id.ls_dialog_body).wording = getString(if (isNomadismEnabled()) {
-                R.string.loyalty_store_change_dialog_body_nomadism
-            } else {
-                R.string.loyalty_store_change_dialog_body
-            }, lsStore?.fullStoreName).toHtmlSpanned()
+            findViewById<TextView>(R.id.ls_dialog_body).wording = getString(R.string.loyalty_store_change_dialog_body_nomadism, lsStore?.fullStoreName).toHtmlSpanned()
             findViewById<Button>(R.id.keep_ls_loyalty_pdv_Button).setOnClickListener {
                 this.dismiss()
                 nextStep()

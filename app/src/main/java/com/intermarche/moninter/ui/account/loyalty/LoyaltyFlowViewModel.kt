@@ -4,19 +4,27 @@ import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceResponseJson
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.*
-import com.intermarche.moninter.domain.loyalty.*
+import com.intermarche.moninter.domain.account.AccountRequest
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.isMobilePhone
+import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
+import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
+import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.tos.TosViewModel
 import io.reactivex.Completable
@@ -157,31 +165,15 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                     phone = it orAccountValue userAccount?.phone
                 }
             }
-
-            if (!FeatureFlippingConfig.isConsentManagementEnabled()) {
-                optins {
-                    mail = form.optinMail ?: false
-                    sms = form.optinSms ?: false
-                    email = form.optinEmail ?: false
-                    shareDetails = form.optinShareDetails ?: false
-                    groupement = form.optinGroupement ?: false
-                    phone = form.phone?.let {
-                        if (form.phone?.isMobilePhone(form.country) == true) null else false
-                    } ?: kotlin.run {
-                        userAccount?.optins?.phone
-                    }
-                }
-            } else {
-                optins {
-                    emailPartner = form.optinEmailPartner ?: false
-                    smsPartner = form.optinSmsPartner ?: false
-                    emailItm = form.optinEmailItm
-                    smsItm = form.optinSmsItm
-                }
-                optouts {
-                    //If checked then optout -> false otherwise it's true (in reverse)
-                    communication = form.optoutCommunications?.not() ?: true
-                }
+            optins {
+                emailPartner = form.optinEmailPartner ?: false
+                smsPartner = form.optinSmsPartner ?: false
+                emailItm = form.optinEmailItm
+                smsItm = form.optinSmsItm
+            }
+            optouts {
+                //If checked then optout -> false otherwise it's true (in reverse)
+                communication = form.optoutCommunications?.not() ?: true
             }
         }
     }

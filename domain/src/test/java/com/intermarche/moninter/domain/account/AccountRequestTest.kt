@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -14,13 +15,6 @@ import org.junit.Test
 import org.threeten.bp.LocalDate
 
 class AccountRequestTest {
-
-    @Before
-    fun init() {
-        FeatureFlippingLocal.init(mock())
-        FeatureFlippingLocal.appFeatures = listOf(Feature(id = FeatureFlippingConfig.getConsentManagementId(), name = "", isEnabled = false))
-    }
-
     @Test
     fun test_account_request_builder() {
 
@@ -91,8 +85,8 @@ private val expectedAccountRequest = AccountRequest(isPro = true,
                                                     postCode = "75011",
                                                     country = Country("251", "FRANCE"),
                                                     corporation = Corporation("RED", "1234567890"),
-                                                    optins = Optins(email = true, sms = true, mail = true, groupement = true, shareDetails = true, emailItm = null, smsItm = null, emailPartner = null, smsPartner = null),
-                                                    optouts = null,
+                                                    optins = Optins(email = null, sms = null, mail = true, groupement = null, shareDetails = null, emailItm = true, smsItm = true, emailPartner = true, smsPartner = true, phone = null),
+                                                    optouts = OptOuts(communications=true, navigation=true, cibling=true),
                                                     storeId = "012345",
                                                     loyaltyCardNumber = "123456789",
                                                     loyaltyStoreId = "012345",

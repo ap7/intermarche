@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isConsentManagementEnabled
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import io.reactivex.Completable
 import io.reactivex.Maybe
@@ -49,9 +48,6 @@ class SignUpViewModel(private val accountService: AccountService,
     var listener: Listener? = null
 
     override val isLoading = ObservableBoolean()
-
-    override val isConsentManagementVisible: ObservableBoolean
-        get() = ObservableBoolean(isConsentManagementEnabled())
 
     override fun validateForm() {
         if (!form.validator.validateForm()) {
@@ -119,27 +115,15 @@ class SignUpViewModel(private val accountService: AccountService,
                     phone = it
                 }
             }
-
-            if (!isConsentManagementEnabled()) {
-                optins {
-                    mail = form.optinMail ?: false
-                    sms = form.optinSms ?: false
-                    email = form.optinEmail ?: false
-                    shareDetails = form.optinShareDetails ?: false
-                    phone = if (form.phone?.isMobilePhone(form.country) == true) null else false
-                    groupement = form.optinGroupement ?: false
-                }
-            } else {
-                optins {
-                    emailPartner = form.optinEmailPartner ?: false
-                    smsPartner = form.optinSmsPartner ?: false
-                    emailItm = form.optinEmailItm
-                    smsItm = form.optinSmsItm
-                }
-                optouts {
-                    //If checked then optout -> false otherwise it's true (in reverse)
-                    communication = form.optoutCommunications?.not() ?: true
-                }
+            optins {
+                emailPartner = form.optinEmailPartner ?: false
+                smsPartner = form.optinSmsPartner ?: false
+                emailItm = form.optinEmailItm
+                smsItm = form.optinSmsItm
+            }
+            optouts {
+                //If checked then optout -> false otherwise it's true (in reverse)
+                communication = form.optoutCommunications?.not() ?: true
             }
         }
 

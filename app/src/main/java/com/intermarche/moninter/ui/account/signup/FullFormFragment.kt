@@ -58,8 +58,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val optinSms by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms)
     private val optinEmail by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_email) }
     private val optinMail by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_mail) }
-    private val optinShareDetails by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_share_details) }
-    private val optinGroupement by unsafeLazy { findView<BooleanRadioGroup>(R.id.full_form_optin_groupement) }
 
     private val termsOfServiceView by bindView<TextView>(R.id.full_form_part_terms_of_service)
 
@@ -119,15 +117,6 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
         optinMail.apply {
             addOnOptionChangeListener { value -> form.optinMail = value }
             form.optinMail?.let { value = it }
-        }
-        optinShareDetails.apply {
-            addOnOptionChangeListener { value -> form.optinShareDetails = value }
-            form.optinShareDetails?.let { value = it }
-        }
-
-        optinGroupement.apply {
-            addOnOptionChangeListener { value -> form.optinGroupement = value }
-            form.optinGroupement?.let { value = it }
         }
 
         countryView.apply {

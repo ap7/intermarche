@@ -8,8 +8,6 @@ import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountPreferencesNotificationsActivityBinding
-import com.intermarche.moninter.databinding.AccountPreferencesNotificationsActivityLegacyBinding
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isConsentManagementEnabled
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModel.Listener
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
@@ -22,7 +20,7 @@ import com.intermarche.moninter.utils.intentFor
 import kotlinx.android.synthetic.main.account_preferences_notifications_activity.*
 import javax.inject.Inject
 
-class NotificationsActivity : NavigableActivity(if (isConsentManagementEnabled()) R.layout.account_preferences_notifications_activity else R.layout.account_preferences_notifications_activity_legacy, Type.ACCOUNT, false),
+class NotificationsActivity : NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),
         RequestCellPhoneDialogFragment.Callbacks, Listener {
 
 
@@ -39,15 +37,8 @@ class NotificationsActivity : NavigableActivity(if (isConsentManagementEnabled()
         injector.appComponent().inject(this)
 
         viewModel = getViewModel { viewModelFactory.create() }
-
-        if (isConsentManagementEnabled()) {
-            DataBindingUtil.bind<AccountPreferencesNotificationsActivityBinding>(notifications)?.apply {
-                this.model = viewModel
-            }
-        } else {
-            DataBindingUtil.bind<AccountPreferencesNotificationsActivityLegacyBinding>(notifications)?.apply {
-                this.model = viewModel
-            }
+        DataBindingUtil.bind<AccountPreferencesNotificationsActivityBinding>(notifications)?.apply {
+            this.model = viewModel
         }
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)

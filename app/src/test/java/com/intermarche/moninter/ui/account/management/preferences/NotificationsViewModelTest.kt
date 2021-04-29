@@ -32,7 +32,7 @@ class NotificationsViewModelTest {
     private val updateUseCase: UpdateOptInsUseCase = mock()
     private val getUseCase: GetOptInsUseCase = mock()
     private val notificationManager: MobileNotificationsManager = mock()
-    private val mockPreferences= mock<SharedPreferences>()
+    private val mockPreferences = mock<SharedPreferences>()
 
     private val viewModel: NotificationsViewModel by lazy {
         NotificationsViewModel(getUseCase, updateUseCase, notificationManager)
@@ -54,7 +54,7 @@ class NotificationsViewModelTest {
         val voucher = NewsletterOption("voucher", true)
         val options = NewsletterOptions(driveInfo = driveInfo, promo = promo, fid = voucher)
         given(getUseCase.get(any())).willReturn(Single.just(OptinStatus(
-                accountOptins = Optins(email = true, sms = true, mail = true, groupement = true, emailItm = false, emailPartner = false, smsItm = false, smsPartner = false, shareDetails = true),
+                accountOptins = Optins(email = false, sms = false, mail = true, groupement = true, emailItm = true, emailPartner = false, smsItm = true, smsPartner = false, shareDetails = true),
                 newsletterOptions = options,
                 accountOptOuts = OptOuts()
         )))

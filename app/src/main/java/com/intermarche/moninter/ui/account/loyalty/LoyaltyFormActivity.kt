@@ -15,7 +15,6 @@ import androidx.appcompat.widget.AppCompatCheckBox
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
@@ -36,8 +35,15 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.children
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.wording
 import javax.inject.Inject
 
 
@@ -49,7 +55,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
 
-    private val optinContainerLegacy by bindView<ViewGroup>(R.id.optin_container_legacy)
     private val optinContainer by bindView<ViewGroup>(R.id.optin_container)
 
     private val scrollView by bindView<ScrollView>(R.id.full_form_scrollview)
@@ -66,10 +71,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
     private val optinSms by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms)
-    private val optinEmail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_email) }
-    private val optinMail by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_mail) }
-    private val optinShareDetails by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_share_details) }
-    private val optinGroupement by unsafeLazy { findViewById<BooleanRadioGroup>(R.id.full_form_optin_groupement) }
 
 
     private val optinEmailItm by bindView<BooleanRadioGroup>(R.id.full_form_optin_email_itm)
@@ -83,7 +84,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
     private val seeMore by bindView<LinearLayout>(R.id.see_more)
     private val tosTextViewForeground by bindView<View>(R.id.signup_terms_of_service_foreground)
-    private val tosLayout by bindView<LinearLayout>(R.id.full_form_tos_layout)
     private val tosAgeTextView by bindView<TextView>(R.id.full_form_part_terms_of_service)
     private val tosTextView by bindView<TextView>(R.id.signup_terms_of_service)
 
@@ -131,15 +131,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             addOnValueChangeListener { value -> viewModel.form.gender = value as Account.Gender? }
             viewModel.form.gender?.let { selectedValue = it }
         }
-
-        if (FeatureFlippingConfig.isConsentManagementEnabled()){
-            optinContainerLegacy.enableContent(false)
-            setupOptins()
-        } else {
-            optinContainer.enableContent(false)
-            setupOptinsLegacy()
-        }
-
+        setupOptins()
         countryView.values = viewModel.form.selectableCountries
         countryView.addOnValueChangeListener { value ->
             (value as Country?).let { country ->
@@ -220,7 +212,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         formValidator.getNextEmptyField()?.requestFocus()
 
         tosAgeTextView.go()
-        tosLayout.show()
         tosTextView.apply {
             wording = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
             movementMethod = LinkMovementMethod.getInstance()
@@ -233,33 +224,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         button.setOnClickListener { attemptNext() }
-    }
-
-    private fun setupOptinsLegacy() {
-        optinContainerLegacy.show()
-        optinSms.validator = SmsOptinField({ viewModel.form.country }, { viewModel.form.phone })
-        optinSms.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinSms = value }
-            viewModel.form.optinSms?.let { value = it }
-        }
-
-        optinEmail.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinEmail = value }
-            viewModel.form.optinEmail?.let { value = it }
-        }
-        optinMail.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinMail = value }
-            viewModel.form.optinMail?.let { value = it }
-        }
-        optinShareDetails.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinShareDetails = value }
-            viewModel.form.optinShareDetails?.let { value = it }
-        }
-
-        optinGroupement.apply {
-            addOnOptionChangeListener { value -> viewModel.form.optinGroupement = value }
-            viewModel.form.optinGroupement?.let { value = it }
-        }
     }
 
     private fun setupOptins() {

@@ -19,7 +19,6 @@ import com.intermarche.moninter.domain.account.NewsletterOptions
 import com.intermarche.moninter.domain.account.NoMobilePhoneNumberException
 import com.intermarche.moninter.domain.account.OptinStatus
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isConsentManagementEnabled
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.MobileNotificationsManager
@@ -118,8 +117,8 @@ class NotificationsViewModel(private val getOptInsUseCase: GetOptInsUseCase,
         error.set(null)
         form.write {
             optinMail = optinStatus.accountOptins.mail
-            optinSms = if (isConsentManagementEnabled()) optinStatus.accountOptins.smsItm else optinStatus.accountOptins.sms
-            optinEmail = if (isConsentManagementEnabled()) optinStatus.accountOptins.emailItm else optinStatus.accountOptins.email
+            optinSms = optinStatus.accountOptins.smsItm
+            optinEmail = optinStatus.accountOptins.emailItm
             optinShareDetails = optinStatus.accountOptins.shareDetails
             optinGroupement = optinStatus.accountOptins.groupement
             optinPartnerSms = optinStatus.accountOptins.smsPartner

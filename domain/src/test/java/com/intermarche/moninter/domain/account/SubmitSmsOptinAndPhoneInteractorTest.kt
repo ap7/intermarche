@@ -46,7 +46,7 @@ class SubmitSmsOptinAndPhoneInteractorTest {
         // Then
         test.assertComplete()
                 .assertNoErrors()
-        verify(accountService).updateAccount(eq(Data.authProfile.accountId), argThat { it.optins?.sms == true && it.cellPhone == "phoneNumber" })
+        verify(accountService).updateAccount(eq(Data.authProfile.accountId), argThat { it.optins?.smsItm == true && it.cellPhone == "phoneNumber" })
     }
 
     @Test

@@ -243,156 +243,7 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/optin_container_legacy"
-                visible="@{!model.isConsentManagementVisible()}"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:orientation="vertical">
-
-                <!-- Title -->
-                <TextView style="@style/AppTheme.TextAppearance.Title.H4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/full_form_optin_title" />
-
-                <!-- Subtitle -->
-                <TextView style="@style/AppTheme.TextAppearance"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/full_form_optin_body" />
-
-                <!-- SMS -->
-                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup android:id="@+id/full_form_optin_sms"
-                    style="@style/AppTheme.BooleanRadioGroup"
-                    fieldValidator="@{model.form.optinSmsValidator}"
-                    value="@={model.form.optinSms}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:enabled="@{!model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_sms"
-                    app:yesId="@id/full_form_optin_sms_yes"
-                    app:noId="@id/full_form_optin_sms_no"/>
-
-                <!-- Mail -->
-                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup android:id="@+id/full_form_optin_mail"
-                    style="@style/AppTheme.BooleanRadioGroup"
-                    value="@={model.form.optinMail}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:enabled="@{!model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_mail"
-                    app:yesId="@id/full_form_optin_mail_yes"
-                    app:noId="@id/full_form_optin_mail_no"/>
-
-                <!-- Email -->
-                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup android:id="@+id/full_form_optin_email"
-                    style="@style/AppTheme.BooleanRadioGroup"
-                    value="@={model.form.optinEmail}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:enabled="@{!model.isConsentManagementVisible()}"
-                    app:label="@string/full_form_optin_email"
-                    app:yesId="@id/full_form_optin_email_yes"
-                    app:noId="@id/full_form_optin_email_no"/>
-
-                <!-- Groupement -->
-                <TextView android:id="@+id/full_form_optin_groupement_text"
-                    style="@style/AppTheme.TextAppearance"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_32dp"
-                    android:text="@string/full_form_optin_groupement" />
-
-                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup android:id="@+id/full_form_optin_groupement"
-                    style="@style/AppTheme.BooleanRadioGroup"
-                    value="@={model.form.optinGroupement}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:enabled="@{!model.isConsentManagementVisible()}"
-                    app:yesId="@id/full_form_optin_groupement_yes"
-                    app:noId="@id/full_form_optin_groupement_no"/>
-
-                <!-- Partners -->
-                <TextView style="@style/AppTheme.TextAppearance"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_32dp"
-                    android:text="@string/full_form_optin_partenaire"
-                    android:visibility="gone" />
-
-                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup android:id="@+id/full_form_optin_share_details"
-                    style="@style/AppTheme.BooleanRadioGroup"
-                    value="@={model.form.optinShareDetails}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:enabled="@{!model.isConsentManagementVisible()}"
-                    android:visibility="gone"
-                    app:yesId="@id/full_form_optin_share_details_yes"
-                    app:noId="@id/full_form_optin_share_details_no"/>
-
-                <LinearLayout android:id="@+id/full_form_tos_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_32dp"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-
-                    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <TextView android:id="@+id/signup_terms_of_service"
-                            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:maxLines="4"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <View android:id="@+id/signup_terms_of_service_foreground"
-                            android:layout_width="0dp"
-                            android:layout_height="0dp"
-                            android:background="@drawable/bg_alpha_gradient_textview"
-                            app:layout_constraintBottom_toBottomOf="@id/signup_terms_of_service"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-                    <LinearLayout android:id="@+id/see_more"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/value_8dp"
-                        android:orientation="vertical">
-
-                        <TextView android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="@dimen/value_8dp"
-                            android:layout_marginBottom="@dimen/value_8dp"
-                            android:fontFamily="@font/opensans"
-                            android:text="@string/signup_rgpd_see_more"
-                            android:textColor="@color/color_accent_state_list"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <FrameLayout android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:background="@color/see_more_separator" />
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
                 android:id="@+id/optin_container"
-                visible="@{model.isConsentManagementVisible()}"
-                android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
@@ -420,7 +271,6 @@
                     value="@={model.form.optinEmailItm}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:enabled="@{model.isConsentManagementVisible()}"
                     app:gaName="@string/interaction_consentement_email_itm"
                     app:label="@string/full_form_optin_email"
                     app:yesId="@id/full_form_optin_email_yes"
@@ -433,7 +283,6 @@
                     value="@={model.form.optinSmsItm}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:enabled="@{model.isConsentManagementVisible()}"
                     app:gaName="@string/interaction_consentement_sms_itm"
                     app:label="@string/full_form_optin_sms"
                     app:yesId="@id/full_form_optin_sms_yes"
@@ -455,7 +304,6 @@
                     value="@={model.form.optinEmailPartner}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:enabled="@{model.isConsentManagementVisible()}"
                     app:gaName="@string/interaction_consentement_email_partenaires"
                     app:label="@string/full_form_optin_email"
                     app:yesId="@id/full_form_optin_email_partner_yes"
@@ -468,7 +316,6 @@
                     value="@={model.form.optinSmsPartner}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:enabled="@{model.isConsentManagementVisible()}"
                     app:gaName="@string/interaction_consentement_sms_partenaires"
                     app:label="@string/full_form_optin_sms"
                     app:yesId="@id/full_form_optin_sms_partner_yes"
@@ -487,7 +334,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_24dp"
-                        android:enabled="@{model.isConsentManagementVisible()}"
                         android:checked="@={model.form.optoutCommunications}"
                         app:gaEventNameCheckbox="@string/interaction_consentement_communication"
                         android:text="@string/optin_account_creation_form_see_decline_personalisation" />

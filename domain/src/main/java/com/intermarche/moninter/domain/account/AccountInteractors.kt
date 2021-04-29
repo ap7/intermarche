@@ -56,7 +56,7 @@ class SubmitSmsOptinAndPhoneInteractor(private val onlinePreferences: OnlinePref
         return accountService.updateAccount(accountId, AccountRequestBuilder.createAccountRequest {
             this.cellPhone = cellPhone
             optins {
-                sms = true
+                smsItm = true
             }
         })
     }

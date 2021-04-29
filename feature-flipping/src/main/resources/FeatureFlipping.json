@@ -141,11 +141,6 @@
       "isEnabled": true
     },
     {
-      "id": "consent_management",
-      "name": "Gestion des concentements",
-      "isEnabled": true
-    },
-    {
       "id": "feature_discovery_smart_conso",
       "name": "feature discovery smart conso",
       "isEnabled": true

@@ -33,12 +33,6 @@ class UpdateOptInsUseCaseTest {
         UpdateOptInsUseCase(accountService, newsletterService, onlinePreferences)
     }
 
-    @Before
-    fun init() {
-        FeatureFlippingLocal.init(mock())
-        FeatureFlippingLocal.appFeatures = listOf(Feature(id = FeatureFlippingConfig.getConsentManagementId(), name = "", isEnabled = false))
-    }
-
     @Test
     fun should_not_update_account_when_data_has_not_changed() {
         // Given
@@ -87,7 +81,7 @@ class UpdateOptInsUseCaseTest {
                 .assertNoErrors()
 
         verify(accountService).updateAccount(eq("accountId"), argThat {
-            it.optins?.email == false
+            it.optins?.emailItm == false
         })
         verifyZeroInteractions(newsletterService)
     }

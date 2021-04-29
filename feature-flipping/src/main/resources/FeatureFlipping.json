@@ -146,11 +146,6 @@
       "isEnabled": true
     },
     {
-      "id": "faq",
-      "name": "FAQ",
-      "isEnabled": true
-    },
-    {
       "id": "smartconso_qestionnaire",
       "name": "Smart Conso Questionnaire",
       "isEnabled": true

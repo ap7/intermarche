@@ -96,7 +96,6 @@ class AccountHelpActivity : NavigableActivity(if (isHelpCenterV2Enabled()) R.lay
             }
         }
 
-        account_help_faq.visibility = if (FeatureFlippingConfig.isFaqEnabled()) View.VISIBLE else View.GONE
         account_help_faq.setOnClickListener { goTo(AccountFAQActivity.createIntent(this)) }
 
         help_version_text.wording = resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)

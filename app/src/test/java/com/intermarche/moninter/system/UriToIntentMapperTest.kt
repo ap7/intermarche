@@ -145,7 +145,6 @@ internal class UriToIntentMapperTest {
     fun shoudld_dispatch_to_FAQ() {
         //given
         FeatureFlippingLocal.isTesting = true
-        given(mockPreferences.getBoolean(FeatureFlippingConfig.getFaqId(), false)).willAnswer { true }
         FeatureFlippingLocal.init(mockPreferences)
         given(userSession.isSignedIn()).willAnswer { true }
 
@@ -160,7 +159,6 @@ internal class UriToIntentMapperTest {
     fun shoudld_dispatch_to_FAQ_INNIT() {
         //given
         FeatureFlippingLocal.isTesting = true
-        given(mockPreferences.getBoolean(FeatureFlippingConfig.getFaqId(), false)).willAnswer { true }
         FeatureFlippingLocal.init(mockPreferences)
         given(userSession.isSignedIn()).willAnswer { true }
 

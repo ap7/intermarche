@@ -24,8 +24,8 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/delivery_shipping_addresses_recycler"
-            contentModels="@{viewModel.addresses}"
-            contentViewLayout="@{@layout/delivery_shipping_address_cell}"
+            autobind="@{viewModel.addresses}"
+            itemDecoration="@{viewModel.getItemDecoration(context)}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"

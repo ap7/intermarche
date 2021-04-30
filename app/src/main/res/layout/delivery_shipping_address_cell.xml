@@ -13,10 +13,12 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/value_16dp"
+        android:paddingLeft="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_16dp"
         android:background="?selectableItemBackground"
         android:clickable="@{model.available}"
-        android:onClick="@{() -> model.onClick()}"
+        android:onClick="@{model::onClick}"
         >
 
         <ImageView
@@ -32,6 +34,19 @@
             whenNotVisible='@{"invisible"}'
             />
 
+        <ImageView
+            android:id="@+id/delivery_shipping_address_edit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/value_16dp"
+            android:src="@drawable/ic_modify"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:onClick="@{model::onClickEdit}"
+            visible="@{model.isAvailable}"
+            />
+
         <TextView
             android:id="@+id/delivery_shipping_address_title"
             style="@style/AppTheme.TextAppearance.Title.H4"
@@ -42,6 +57,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/delivery_shipping_address_checkMark"
             app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/delivery_shipping_address_edit"
+            app:layout_constraintHorizontal_bias="0"
             tools:text="Adresse X"
             android:text="@{model.address.title}"
             />

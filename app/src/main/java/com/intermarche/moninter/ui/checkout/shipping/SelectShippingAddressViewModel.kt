@@ -1,24 +1,37 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
+import android.content.Context
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider.Factory
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.RecyclerView.ItemDecoration
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressRedirection.AddressSelected
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressRedirection.CreateAddress
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressRedirection.EditAddress
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 
 
-class SelectShippingAddressViewModelFactory(private val userAddressesRepository: UserAddressesRepository, private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor) {
-    fun supply() = SelectShippingAddressViewModel(userAddressesRepository, upsertShippingAddressInteractor)
+class SelectShippingAddressViewModelFactory(
+        private val userAddressesRepository: UserAddressesRepository,
+        private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor): Factory {
+    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+        return SelectShippingAddressViewModel(userAddressesRepository, upsertShippingAddressInteractor) as T
+    }
 }
 
 /**
@@ -30,6 +43,7 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
      * Exposed
      * *********************************************/
 
+    val actionGoTo = LiveEvent<SelectShippingAddressRedirection>()
     val addresses = ObservableArrayList<SelectableShippingAddressViewModel>()
     var isRestrictedToCurrentStore = true
     val isLoading = ObservableBoolean(false)
@@ -42,11 +56,15 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
             field = value
             syncSelectedAddress()
         }
-    var onAddressSelected = MutableLiveData<Boolean?>()
+
     /**
      * Retry fetching addresses.
      */
     fun retry() = fetchUserAddresses()
+
+    fun getItemDecoration(context: Context): List<ItemDecoration> {
+        return listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+    }
 
     /* *********************************************
      * Internal stuff
@@ -77,13 +95,13 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
             SelectableShippingAddressViewModel(
                     rawAddress = it.userAddress,
                     isAvailable = it.isDelivered || !isRestrictedToCurrentStore,
-                    onSelect = ::onSelect
+                    parentViewModel = this
             )
         })
         syncSelectedAddress()
     }
 
-    private fun onSelect(userAddress: UserAddress) {
+    fun onSelect(userAddress: UserAddress) {
         if (selectedAddress?.id == userAddress.id) return
         compositeDisposable += upsertShippingAddressInteractor
                 .execute(userAddress.id, userAddress.label, true, userAddress.addressInfo)
@@ -97,11 +115,25 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                                selectedAddress = userAddress.copy(isMainAddress = true)
-                               onAddressSelected.value = true
+                               actionGoTo.pushEvent(AddressSelected)
                            }, {
                                Timber.e(it)
                                CrashlyticsExceptionReporter.reportNotFatalException(it, "${this::class.java.simpleName}.upsertShippingAddressInteractor.execute()")
                            })
+    }
+
+    fun onEdit(userAddress: UserAddress) {
+        actionGoTo.pushEvent(EditAddress(userAddress, isRestrictedToCurrentStore))
+    }
+
+    fun onOptionsItemSelected(itemId: Int): Boolean {
+        return when (itemId) {
+            R.id.create_address -> {
+                actionGoTo.pushEvent(CreateAddress(isRestrictedToCurrentStore))
+                true
+            }
+            else -> false
+        }
     }
 
     private fun syncSelectedAddress() {
@@ -109,6 +141,8 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
             viewModel.isSelected.set(viewModel.address.rawAddress.id == selectedAddress?.id)
         }
     }
+
+
 
     /* *********************************************
      * Lifecycle
@@ -118,4 +152,12 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
         super.onCleared()
         compositeDisposable.clear()
     }
+}
+
+sealed class SelectShippingAddressRedirection {
+    class EditAddress(
+            val address: UserAddress,
+            val isRestrictedToCurrentStore: Boolean): SelectShippingAddressRedirection()
+    class CreateAddress(val isRestrictedToCurrentStore: Boolean): SelectShippingAddressRedirection()
+    object AddressSelected: SelectShippingAddressRedirection()
 }

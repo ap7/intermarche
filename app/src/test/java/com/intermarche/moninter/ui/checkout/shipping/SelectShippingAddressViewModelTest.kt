@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout.shipping
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
@@ -14,6 +15,10 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import io.reactivex.Completable
 import io.reactivex.Single
+import junit.framework.Assert.assertEquals
+import junit.framework.Assert.assertNotNull
+import junit.framework.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -99,7 +104,7 @@ class SelectShippingAddressViewModelTest {
 
         // When
         viewModel.fetchUserAddresses()
-        viewModel.addresses[1].onClick()
+        viewModel.addresses[1].onClick(null)
 
         // Then
         val addresses = viewModel.addresses
@@ -157,11 +162,46 @@ class SelectShippingAddressViewModelTest {
 
         // When
         viewModel.fetchUserAddresses()
-        viewModel.addresses[0].onClick()
+        viewModel.addresses[0].onClick(null)
 
         // Then
         verify(upsertShippingAddressInteractor).execute(eq(address.id), eq(address.label), eq(true), eq(address.addressInfo))
     }
+
+
+    @Test
+    fun should_redirect_to_edit_address_on_edit_pressed() {
+        // Given
+        val address2 = address.copy(7897897)
+        viewModel.isRestrictedToCurrentStore = false
+
+        // When
+        viewModel.onEdit(address2)
+
+        // Then
+        val redirection = viewModel.actionGoTo.getEventValue() as? SelectShippingAddressRedirection.EditAddress
+
+        assertNotNull(redirection)
+        assertEquals(address2, redirection?.address)
+        assertTrue(redirection?.isRestrictedToCurrentStore == false)
+    }
+
+    @Test
+    fun should_redirect_to_create_address_on_create_pressed() {
+        // Given
+        val address2 = address.copy(7897897)
+        viewModel.isRestrictedToCurrentStore = false
+
+        // When
+        viewModel.onOptionsItemSelected(R.id.create_address)
+
+        // Then
+        val redirection = viewModel.actionGoTo.getEventValue() as? SelectShippingAddressRedirection.CreateAddress
+
+        assertNotNull(redirection)
+        assertTrue(redirection?.isRestrictedToCurrentStore == false)
+    }
+
 }
 
 private fun UserAddress.shippable(shippable: Boolean): CandidateUserAddress = CandidateUserAddress(this, shippable)

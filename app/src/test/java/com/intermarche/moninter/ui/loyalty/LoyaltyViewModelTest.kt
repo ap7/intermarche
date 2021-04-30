@@ -24,9 +24,10 @@ import com.intermarche.moninter.domain.remoteconfig.Banner
 import com.intermarche.moninter.domain.remoteconfig.Banner.Type.FID_STICKERS
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.wording.WordingServiceImp
 import com.intermarche.moninter.ui.LOYALTY_CTA_CREATE_CARD
@@ -40,9 +41,9 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
+import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -52,14 +53,13 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
-import java.util.Locale
+import java.util.*
 
 
 @RunWith(MockitoJUnitRunner.Silent::class)
@@ -77,6 +77,7 @@ class LoyaltyViewModelTest {
     @Mock lateinit var userSession: UserSession
     @Mock lateinit var stickersUseCase: StickersUseCase
     @Mock lateinit var mockPrefs: SharedPreferences
+    @Mock lateinit var storesManager: UserStoresManager
 
 
     lateinit var viewModel: LoyaltyViewModel
@@ -95,7 +96,7 @@ class LoyaltyViewModelTest {
         WordingServiceImp.wordingRepository = mock()
         given(WordingServiceImp.wordingRepository.getStringByName(LOYALTY_CTA_CREATE_CARD)).willReturn("Créer ma carte")
         given(WordingServiceImp.wordingRepository.getStringByName(LOYALTY_SETUP_LINKING_CTA)).willReturn("Activer ma carte")
-        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase)
+        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager)
     }
 
     @Test
@@ -209,6 +210,7 @@ class LoyaltyViewModelTest {
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(isPro = true))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userSession.isSignedIn()).willReturn(true)
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
 
         // When
         viewModel.refresh()
@@ -216,8 +218,8 @@ class LoyaltyViewModelTest {
         // Then
         val emptyState = viewModel.emptyState.get()!!
         assertThat(emptyState).isNotNull()
-        assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pro_not_available)
-        assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_pro_not_available_explanation)
+        assertThat(emptyState.titleRes).isEqualTo(R.string.conso_mieux_savings_pro_title_ecommerce)
+        assertThat(emptyState.infoRes).isEqualTo(R.string.conso_mieux_savings_pro_message_ecommerce)
     }
 
     @Test

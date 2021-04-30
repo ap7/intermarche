@@ -106,6 +106,7 @@
     <color name="green_custom_innit">#16641d</color>
     <color name="red_init_explanation">#ef1033</color>
     <color name="grey_init">#dadada</color>
+    <color name="grey_init_background">#e4e4e4</color>
 
 
 

@@ -14,4 +14,11 @@ interface BilanConsoApi {
             @Query("year") year: Int?
     ): Single<BilanConsoSavingsJson>
 
+
+
+    @GET("{accountId}/reports")
+    fun getReports(
+            @Path("accountId") accountId: String,
+            @Query("previousMonths") previousMonths: Int?,
+            @Query("year") year: Int?): Single<BilanConsoReportsJson>
 }

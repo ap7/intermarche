@@ -18,6 +18,7 @@ class AccountConsoMieuxViewModel(private val userProfile: UserProfile) : ViewMod
     val isPreferencesAllowed = FeatureFlippingConfig.isSmartconsoQestionnaireEnabled()
     val isSavingsAllowed = FeatureFlippingConfig.isConsomieuxSavedMoneyEnabled()
     val isSpendableAllowed = FeatureFlippingConfig.isWipConsomieuxSpendableMoneyEnabled()
+    val isProductsAllowed = FeatureFlippingConfig.isConsomieuxProductsDetailsEnabled()
 
     fun savingsClicked() {
         redirectionLiveData.value = ConsoMieuxRedirection.SAVINGS
@@ -37,6 +38,10 @@ class AccountConsoMieuxViewModel(private val userProfile: UserProfile) : ViewMod
         }
     }
 
+    fun productsDetailsClicked() {
+        redirectionLiveData.value = ConsoMieuxRedirection.PRODUCTS
+    }
+
     fun preferencesClicked() {
         redirectionLiveData.value = ConsoMieuxRedirection.PREFERENCES
     }
@@ -47,5 +52,6 @@ enum class ConsoMieuxRedirection {
     PREFERENCES,
     SAVINGS,
     SPENDABLE,
+    PRODUCTS,
     LOYALTY,
 }

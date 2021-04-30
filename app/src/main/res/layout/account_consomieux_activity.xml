@@ -127,6 +127,30 @@
 				</LinearLayout>
 
 				<LinearLayout
+					visible="@{model.isProductsAllowed}"
+					android:layout_width="match_parent"
+					android:layout_height="@dimen/value_48dp"
+					android:background="?android:attr/selectableItemBackground"
+					android:gravity="center_vertical"
+					android:onClick="@{() -> model.productsDetailsClicked()}"
+					android:orientation="horizontal">
+
+					<ImageView
+						android:layout_width="@dimen/value_56dp"
+						android:layout_height="wrap_content"
+						android:contentDescription="@null"
+						app:srcCompat="@drawable/ic_products_details" />
+
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:ellipsize="end"
+						android:text="@string/conso_mieux_products"
+						android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+
+				</LinearLayout>
+
+				<LinearLayout
 					visible="@{model.preferencesAllowed}"
 					android:layout_width="match_parent"
 					android:layout_height="@dimen/value_48dp"

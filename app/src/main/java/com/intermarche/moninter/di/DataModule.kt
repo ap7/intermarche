@@ -58,6 +58,7 @@ import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
+import com.intermarche.moninter.data.network.bilanconso.BilanConsoReportsRepositoryImp
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.newcart.CartApi
@@ -129,6 +130,7 @@ import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
+import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
@@ -433,6 +435,12 @@ class DataModule {
     @Singleton
     fun provideBilanConsoSavingsRepository(api: BilanConsoApi): BilanConsoSavingsRepository {
         return BilanConsoSavingsRepositoryImp(api)
+    }
+
+    @Provides
+    @Singleton
+    fun provideBilanConsoReportsRepository(api: BilanConsoApi): BilanConsoReportsRepository {
+        return BilanConsoReportsRepositoryImp(api)
     }
 
     @Provides

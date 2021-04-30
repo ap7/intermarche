@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS_NO_CARD
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -18,7 +19,6 @@ import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.utils.PriceFormatter
 import timber.log.Timber
-import java.util.*
 
 class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCase,
                                         private val userProfile: UserProfile,
@@ -44,18 +44,19 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
     val immediateDiscountExpanded = ObservableBoolean(false)
 
     override fun loadInfos() {
-        disposable += getRequestForDate(dateSelected)
-                .doOnSubscribe {
-                    loyaltyExpanded.set(false)
-                    immediateDiscountExpanded.set(false)
-                    detailsLoaded.set(false)
-                }
-                .subscribe({ savings ->
-                    savingsTotal = savings
-                    savings.loyaltyCardSpentAmount?.let {
-                        updateSavedAmount(it)
+        getSavingsRequestForDate(dateSelected)?.let { request ->
+            disposable += request
+                    .doOnSubscribe {
+                        loyaltyExpanded.set(false)
+                        immediateDiscountExpanded.set(false)
+                        detailsLoaded.set(false)
                     }
-                    if (userProfile.getAccount()?.isLoyaltyPending == true) {
+                    .subscribe({ savings ->
+                        savingsTotal = savings
+                        savings.loyaltyCardSpentAmount?.let {
+                            updateSavedAmount(it)
+                        }
+                       if (userProfile.getAccount()?.isLoyaltyPending == true) {
                         updateSavedAmount(0.0)
                     }
                     if (userProfile.getAccount()?.isPro == true) {
@@ -65,19 +66,10 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
                     totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
                     detailsLoaded.set(true)
                     checkTrackingsInfos()
-                }, {
-                    Timber.e(it)
-                })
-        isEcommerce()
-    }
-
-    private fun isEcommerce() {
-        disposable += observeSearchType(storesManager)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    isEcommerce.set(it == SearchType.TEXT_AND_SCAN)
-                }, { error -> Timber.w(error) })
+                    }, {
+                        Timber.e(it)
+                    })
+        }
     }
 
     private fun checkTrackingsInfos() {
@@ -105,13 +97,15 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
 
     fun clickFid() {
         livedataRedirection.value = SavingsRedirection.FID
-        trackingInteraction.value = Pair(R.string.interaction_savings_loyalty, userProfile.getAuthProfile()?.accountId ?: "")
+        trackingInteraction.value = Pair(R.string.interaction_savings_loyalty, userProfile.getAuthProfile()?.accountId
+                ?: "")
     }
 
 }
 
 enum class SavingsRedirection {
     SHOPPING,
-    FID
+    FID,
+    QUESTIONNAIRE
 }
 

@@ -26,7 +26,9 @@ import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
+import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
@@ -381,6 +383,10 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideSavingsUseCase(repository: BilanConsoSavingsRepository, userProfile: UserProfile) = SavingsUseCase(repository, userProfile)
+
+    @Provides
+    @Singleton
+    fun provideReportsUseCase(repository: BilanConsoReportsRepository, userProfile: UserProfile) = ReportsUseCase(repository, userProfile)
 
     @Provides
     @Singleton

@@ -15,6 +15,7 @@ buildscript {
         jcenter()
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url "https://plugins.gradle.org/m2/" }
+        maven { url 'https://jitpack.io' }
     }
 
     dependencies {
@@ -97,6 +98,7 @@ ext {
     queue_it_version = "2.0.19"
     philology_version = "2.1.0"
     viewpump_version = "2.0.3"
+    androidchart_version = "3.1.0"
     appcompat_version = "1.0.2"
     adjust_version = "4.22.0"
     usabilla_version = "7.0.6"

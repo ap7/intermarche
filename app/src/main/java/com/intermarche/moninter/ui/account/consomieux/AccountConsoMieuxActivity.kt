@@ -12,7 +12,6 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
-import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -42,6 +41,7 @@ class AccountConsoMieuxActivity : NavigableActivity(R.layout.account_consomieux_
                     ConsoMieuxRedirection.PREFERENCES -> startActivity(SmartConsoPrefencesRecapActivity.createIntent(this))
                     ConsoMieuxRedirection.SAVINGS -> startActivity(BilanConsoSavingsActivity.createIntent(this))
                     ConsoMieuxRedirection.SPENDABLE -> startActivity(BilanConsoSpendableActivity.createIntent(this))
+                    ConsoMieuxRedirection.PRODUCTS -> startActivity(BilanConsoReportsActivity.createIntent(this))
                     ConsoMieuxRedirection.LOYALTY -> goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
                 }
             }

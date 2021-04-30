@@ -5,7 +5,9 @@ import android.view.View
 import android.widget.AdapterView
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.*
+import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
+import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -13,7 +15,7 @@ import java.util.*
 import kotlin.collections.ArrayList
 
 
-abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCase) : ViewModel(), LifecycleObserver {
+abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCase? = null, private val reportsUseCase: ReportsUseCase? = null) : ViewModel(), LifecycleObserver {
 
     var disposable = CompositeDisposable()
 
@@ -34,12 +36,21 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
         super.onCleared()
     }
 
-    fun getRequestForDate(date: BilanConsoDateSelected): Single<BilanConsoSavings> {
+    fun getSavingsRequestForDate(date: BilanConsoDateSelected): Single<BilanConsoSavings>? {
         return when (date) {
-            BilanConsoDateSelected.CURRENT_MONTH -> savingsUseCase.getSavingsForMonth()
-            BilanConsoDateSelected.LAST_THREE_MONTHS -> savingsUseCase.getSavingsForTrimester()
-            BilanConsoDateSelected.CURRENT_YEAR -> savingsUseCase.getSavingsForYear()
-            BilanConsoDateSelected.LAST_YEAR -> savingsUseCase.getSavingsForLastYear()
+            BilanConsoDateSelected.CURRENT_MONTH -> savingsUseCase?.getSavingsForMonth()
+            BilanConsoDateSelected.LAST_THREE_MONTHS -> savingsUseCase?.getSavingsForTrimester()
+            BilanConsoDateSelected.CURRENT_YEAR -> savingsUseCase?.getSavingsForYear()
+            BilanConsoDateSelected.LAST_YEAR -> savingsUseCase?.getSavingsForLastYear()
+        }
+    }
+
+    fun getReportsRequestForDate(date: BilanConsoDateSelected): Single<BilanConsoReports>? {
+        return when (date) {
+            BilanConsoDateSelected.CURRENT_MONTH -> reportsUseCase?.getReportsForMonth()
+            BilanConsoDateSelected.LAST_THREE_MONTHS -> reportsUseCase?.getReportsForTrimester()
+            BilanConsoDateSelected.CURRENT_YEAR -> reportsUseCase?.getReportsForYear()
+            BilanConsoDateSelected.LAST_YEAR -> reportsUseCase?.getReportsForLastYear()
         }
     }
 

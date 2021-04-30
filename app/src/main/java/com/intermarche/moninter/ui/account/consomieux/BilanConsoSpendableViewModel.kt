@@ -11,6 +11,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_CARD
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_MONEY
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -57,21 +58,23 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
 
     override fun loadInfos() {
         detailsLoaded.set(false)
-        disposable += getRequestForDate(dateSelected)
-                .doOnSubscribe {
-                    someLimitedAmountCircle.set(false)
-                    onlyLimitedAmountCircle.set(false)
-                }
-                .subscribe({ spendable ->
-                    savingsTotal = spendable
-                    updateObservable()
-                    handleCircleStatus()
-                    trackInfos()
-                    detailsLoaded.set(true)
-                }, {
-                    Timber.e(it)
-                })
-        isEcommerce()
+        getSavingsRequestForDate(dateSelected)?.let { request ->
+            disposable += request
+                    .doOnSubscribe {
+                        someLimitedAmountCircle.set(false)
+                        onlyLimitedAmountCircle.set(false)
+                    }
+                    .subscribe({ spendable ->
+                        savingsTotal = spendable
+                        updateObservable()
+                        handleCircleStatus()
+                        trackInfos()
+                        detailsLoaded.set(true)
+                    }, {
+                        Timber.e(it)
+                    })
+            isEcommerce()
+        }
     }
 
     private fun updateObservable() {

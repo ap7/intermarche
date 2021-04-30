@@ -514,10 +514,16 @@
 		<activity android:name=".ui.pdmGenerator.PDMGeneratorActivity"
 			android:screenOrientation="portrait"
 			android:label="@string/generate_pdm_title"/>
-		
+
 		<activity android:name=".ui.account.consomieux.BilanConsoSpendableActivity"
 			android:screenOrientation="portrait"
 			android:label="@string/conso_mieux_spendable"/>
+
+		<activity
+			android:name=".ui.account.consomieux.BilanConsoReportsActivity"
+			android:label="@string/conso_mieux_products"
+			android:screenOrientation="portrait"
+			android:theme="@style/AppTheme.SmartConso" />
 
 		<activity
 			android:name=".ui.favourite.memo.GroceryMemoActivity"

@@ -164,7 +164,7 @@ class ShoppingCartViewModelTest {
     fun before() {
         MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(sharedPreferences)
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(true)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMkpV2Id()), any())).willReturn(true)
         shoppingCart = mock()
         userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(sharedPreferencesStorage),
                                              IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson()))

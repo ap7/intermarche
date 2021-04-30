@@ -5,10 +5,8 @@ import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJs
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson.ProductJson
 import com.intermarche.moninter.data.network.checkout.OrderRequestJson.CustomerInfosJson
 import com.intermarche.moninter.domain.cart.CartSnapshot
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.CheckoutLegacyRepo
 import com.intermarche.moninter.domain.checkout.OrderPlacement
-import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.checkout.OrderResponseLegacy
 import com.intermarche.moninter.domain.checkout.newcheckout.CustomerInfo
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -26,7 +24,7 @@ class CheckoutLegacyRepoImpl(
         val orderRequestJson = order.toJson(
                 cartSnapshot.toJson(),
                 ZonedDateTime.now().toOffsetDateTime().toString(),
-                FeatureFlippingConfig.isPaylineEnabled(),
+                FeatureFlippingConfig.isPelCheckoutEnabled(),
                 CustomerInfosJson(customerInfo.firstName ?: "", customerInfo.lastName ?: ""))
 
         return checkoutApi.placeOrder(orderRequestJson).map {

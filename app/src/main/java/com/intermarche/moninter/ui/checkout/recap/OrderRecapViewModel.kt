@@ -99,7 +99,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
     val hasEarnedStickers: Boolean = orderRecapUseCase.hasEarnedStickers
 
     init {
-        paymentDetailsViewModel = if (FeatureFlippingConfig.isMarketplacev2Enabled()) PaymentDetailsViewModel(
+        paymentDetailsViewModel = if (FeatureFlippingConfig.isMkpV2Enabled()) PaymentDetailsViewModel(
                 cartPrice = orderRecap?.getItmOrder()?.amount ?: 0.0,
                 fees = paymentMethodUseCase.itmFees,
                 couponValue = orderRecap?.getItmOrder()?.voucherAmount ?: 0.0,
@@ -112,7 +112,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
                 itmReductionsUseCase.discountAmount,
                 itmReductionsUseCase.vouchersAmount)
 
-        orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(uiCartBenefits = if (FeatureFlippingConfig.isMarketplacev2Enabled()) orderRecap?.valuations?.toPreOrderStatus()?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()) else shoppingCartSummary.valorization?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()), isGrayBackground = true)
+        orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(uiCartBenefits = if (FeatureFlippingConfig.isMkpV2Enabled()) orderRecap?.valuations?.toPreOrderStatus()?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()) else shoppingCartSummary.valorization?.toUiCartBenefits(Locale.getDefault(), currency, userProfile.hasLoyaltyCard()), isGrayBackground = true)
         addressesViewHolder = OrderRecapAddressesViewHolder(
                 firstName = recapUseCase.account?.firstName,
                 lastName = recapUseCase.account?.lastName,
@@ -120,7 +120,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
                 shippingAddress = if (orderRecap?.isShippingMode() == true) orderRecap?.shippingAddress else null,
                 pickUpAddress = if (orderRecap?.isDriveMode() == true) checkoutAddressesUseCase.getStore() else null)
 
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (FeatureFlippingConfig.isMkpV2Enabled()) {
             disposables.add(
                     getLuckyCartGame()
                             .subscribeOn(ItmSchedulers.io())

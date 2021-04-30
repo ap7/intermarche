@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.remoteconfig
 
 import com.google.gson.GsonBuilder
+import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.remoteconfig.PilotPdv
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
@@ -12,7 +13,15 @@ class RemotePilotPdvRepoImpl(val remoteConfigContract: RemoteConfigContract) : R
     override fun getPilotPdvList(): Single<PilotPdv> {
         return remoteConfigContract.getRemoteConfigString(PILOT_PDV_REMOTE_KEY)
                 .map {
-                    GsonBuilder().create().fromJson(it, PilotPdv::class.java)
+                    GsonBuilder().create().fromJson(it, PilotPdvJson::class.java).toDomain()
                 }.firstOrError()
     }
+}
+
+data class PilotPdvJson(
+    @SerializedName("cacom") val cacomPilotPdvList: List<String>?,
+    @SerializedName("full_investi") val fullInvestiPilotPdvList: List<String>?) {
+    fun toDomain() = PilotPdv(
+            cacomPilotPdvList = cacomPilotPdvList?: emptyList(),
+            fullInvestiPilotPdvList = fullInvestiPilotPdvList?: emptyList())
 }

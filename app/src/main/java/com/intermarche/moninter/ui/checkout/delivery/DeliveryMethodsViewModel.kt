@@ -47,8 +47,8 @@ class DeliveryMethodsMainViewModel(
 
     private val compositeDisposable = CompositeDisposable()
 
-    val isCartFooterVisible = FeatureFlippingConfig.isMarketplacev2Enabled()
-    val isCartHeaderVisible = FeatureFlippingConfig.isMarketplacev2Enabled()
+    val isCartFooterVisible = FeatureFlippingConfig.isMkpV2Enabled()
+    val isCartHeaderVisible = FeatureFlippingConfig.isMkpV2Enabled()
 
     enum class DeliveryMethodsNextActivityType {
         DELIVERY_SERVICE_PROVIDERS,
@@ -190,7 +190,7 @@ class DeliveryMethodsMainViewModel(
                         slot.serviceProviders)
             }
 
-            if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            if (!FeatureFlippingConfig.isMkpV2Enabled()) {
                 goToNextScreen()
             } else {
                 isValid.value = true
@@ -228,7 +228,7 @@ class DeliveryMethodsMainViewModel(
         val next = if (servicesProviders.size > 1 && FeatureFlippingConfig.isLadEnabled()) {
             DeliveryMethodsNextActivityType.DELIVERY_SERVICE_PROVIDERS
 
-        } else if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        } else if (FeatureFlippingConfig.isMkpV2Enabled()) {
             if (chooseDeliveryUseCase.hasMkpDeliveries) {
                 DeliveryMethodsNextActivityType.MKP_PACKAGES_SELLER
             } else {

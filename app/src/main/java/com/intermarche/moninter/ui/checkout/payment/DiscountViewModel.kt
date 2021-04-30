@@ -21,7 +21,7 @@ class DiscountViewModel(
         private val reductionsUseCase: UseItmReductionsUseCase,
         private val resources: AndroidResources
 ): AutobindedViewModel {
-    override val layout: Int = if (FeatureFlippingConfig.isMarketplacev2Enabled())
+    override val layout: Int = if (FeatureFlippingConfig.isMkpV2Enabled())
                                         R.layout.payment_discount_view
                                     else R.layout.payment_discount_view_premkpv2
     override val variable: Int = BR.model
@@ -172,7 +172,7 @@ class DiscountViewModel(
             benefitCodeValue.set(previousBenefitCode.code)
             onChangeDiscountActive(true)
         } else {
-            isDiscountActive.set(!FeatureFlippingConfig.isMarketplacev2Enabled())
+            isDiscountActive.set(!FeatureFlippingConfig.isMkpV2Enabled())
         }
     }
 

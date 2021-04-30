@@ -109,7 +109,7 @@ class ProductDetailsViewModelFactory(private val storesManager: UserStoresManage
                                      private val unavailableRepository: SharedPreferencesUnavailableRepository) {
     fun supply(product: Product, productDetails: ProductDetails?, tagManager: TagManager, tagContext: TagContext, cartInitialQuantityLabel: String = "", stoFormat: StoFormat?): ProductDetailsViewModel {
 
-        if (!FeatureFlippingConfig.isMarketplaceEnabled() && !FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (!FeatureFlippingConfig.isMarketplaceEnabled() && !FeatureFlippingConfig.isMkpV2Enabled()) {
             product.marketPlace = null
             product.isMarketPlace = false
         }

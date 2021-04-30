@@ -128,7 +128,7 @@ class GetDeliveryUseCaseTest {
             isMovingForThePlanet = false)
 
     private fun givenFFMarketplacev2(enabled: Boolean) {
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(enabled)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMkpV2Id()), any())).willReturn(enabled)
     }
 
     @Before

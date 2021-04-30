@@ -20,6 +20,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.PAIMENT
 import com.intermarche.moninter.data.network.checkout.OnlinePaymentNotSupportedException
+import com.intermarche.moninter.data.network.checkout.RefusedPaymentException
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus
@@ -43,6 +44,7 @@ import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.recap.OrderRecapActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
@@ -52,7 +54,7 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class PaymentActivity : CheckoutFlowActivity(
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) R.layout.payment_activity
+        if (FeatureFlippingConfig.isMkpV2Enabled()) R.layout.payment_activity
         else R.layout.payment_activity_premkpv2
 ), DialogInterface.OnDismissListener {
 
@@ -115,7 +117,7 @@ class PaymentActivity : CheckoutFlowActivity(
                         goTo(AccountEditBillingAddressActivity.createIntent(this, it), EDIT_ADDRESS_REQUEST_CODE)
                     }
                 PaymentViewModel.ActivityType.ORDER_RECAP -> {
-                    if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                    if (!FeatureFlippingConfig.isMkpV2Enabled()) {
                         tagManager.sendOrderConfirmation(orderId = paymentViewModel.orderRecapUseCase.getItmOrderId()
                                 ?: "",
                                                          totalPrice = paymentViewModel.totalCommandUseCase.totalPayableValue)
@@ -228,7 +230,8 @@ class PaymentActivity : CheckoutFlowActivity(
                         FAIL_SECURITY,
                         FAIL,
                         TIMEOUT,
-                        ERROR -> displayPaymentErrorDialog(status)
+                        ERROR
+                        -> displayPaymentErrorDialog(status)
                         else -> {
                             displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
                         }
@@ -311,6 +314,17 @@ class PaymentActivity : CheckoutFlowActivity(
             is OnlinePaymentNotSupportedException -> {
                 showErrorDialog(titleRes = string.payment_validation_error_mean_of_payment_title,
                                 bodyRes = string.payment_validation_error_mean_of_payment_desc)
+            }
+
+            is RefusedPaymentException, is OnlinePaymentUnavailableException -> {
+                showErrorDialog(titleRes = string.payment_validation_error_invalid_snapshot_title,
+                                bodyRes = string.payment_validation_error_invalid_snapshot_desc)
+            }
+
+            is UnavailableServiceException -> {
+                goTo(HomeActivity.createIntent(this).apply {
+                    action = HomeActivity.SHOW_CHECK_ORDER_STATUS_POPUP
+                })
             }
 
             is OrderErrorNeedReturnToCart -> {

@@ -64,7 +64,7 @@ import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
-class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMarketplacev2Enabled()) R.layout.order_recap_activity else R.layout.order_recap_activity_legacy, false, sendEcomCheckoutProgress = false) {
+class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMkpV2Enabled()) R.layout.order_recap_activity else R.layout.order_recap_activity_legacy, false, sendEcomCheckoutProgress = false) {
     @Inject override lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var exceptionReporter: ExceptionReporter
 
@@ -111,7 +111,7 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
         (tagContext.userProperties[TagContext.USER_ECUSTOMER_STAT_KEY] as? Int)?.let {
             if (it != 1) tagManager.sendAdjustFirstOrderEvent()
         }
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (FeatureFlippingConfig.isMkpV2Enabled()) {
             binding.model = recapViewModel
             this.lifecycle.addObserver(recapViewModel)
             recapViewModel.luckyCartUrl.observe(this, Observer { url ->
@@ -273,10 +273,10 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
     private fun tagItmOrder() {
         val itmOrderId = recapViewModel.orderRecapUseCase.getItmOrderId() ?: ""
         val itmOrderRecapV2 = recapViewModel.orderRecap?.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }
-        if (FeatureFlippingConfig.isMarketplacev2Enabled() && itmOrderRecapV2 == null) {
+        if (FeatureFlippingConfig.isMkpV2Enabled() && itmOrderRecapV2 == null) {
             return
         }
-        val totalOrderItm = if (FeatureFlippingConfig.isMarketplacev2Enabled()) itmOrderRecapV2?.amount else recapViewModel.orderTotalCommandUseCase.totalPayableValue
+        val totalOrderItm = if (FeatureFlippingConfig.isMkpV2Enabled()) itmOrderRecapV2?.amount else recapViewModel.orderTotalCommandUseCase.totalPayableValue
         recapViewModel.chooseDeliveryUseCase.getSelectedSlot()?.let { timeSlot ->
             recapViewModel.chooseDeliveryUseCase.getChosenAccessMode()?.let { accessMode ->
                 tagManager.logOrderRecap(timeSlot = timeSlot,
@@ -323,7 +323,7 @@ class OrderRecapActivity : CheckoutFlowActivity(if (FeatureFlippingConfig.isMark
     private fun tagMkpOrders() {
         val orderRecap = recapViewModel.orderRecap
         val mkpOrders = orderRecap?.orders?.filter { it.seller.id != ITM_SELLER_ID }
-        if (!FeatureFlippingConfig.isMarketplacev2Enabled() || mkpOrders.isNullOrEmpty()) {
+        if (!FeatureFlippingConfig.isMkpV2Enabled() || mkpOrders.isNullOrEmpty()) {
             return
         }
 

@@ -59,7 +59,7 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
 
     fun updateData() {
         compositeDisposable.clear()
-        compositeDisposable += shoppingCart.observeItems(if (FeatureFlippingConfig.isMarketplacev2Enabled()) ALL else ITM)
+        compositeDisposable += shoppingCart.observeItems(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ onSuccess() }, ::handleError)
@@ -86,8 +86,8 @@ class CheckoutConflictViewModel(shoppingCart: ShoppingCart,
             shouldFinishActivityListener?.onShouldFinishActivity()
         } else {
             unavailableProductsList.value = productsList
-            val totalPrice = if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.getTotalCartsPrice() else shoppingCart.totalPriceItm
-            val totalItemsCount = if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.getTotalItemsCount() else shoppingCart.countUniqueItm
+            val totalPrice = if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.getTotalCartsPrice() else shoppingCart.totalPriceItm
+            val totalItemsCount = if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.getTotalItemsCount() else shoppingCart.countUniqueItm
             val shoppingCartSummary = ShoppingCartSummary(totalPrice, totalItemsCount)
             val uiCartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
             val totalPriceFormatted = PriceFormatter.format(locale, currency, totalPrice, round = true)

@@ -133,7 +133,7 @@ class TotalCommandUseCaseTest {
 
 
     private fun givenFFMarketplacev2(enabled: Boolean) {
-        given(sharedPreferences.getBoolean(BDDMockito.eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(enabled)
+        given(sharedPreferences.getBoolean(BDDMockito.eq(FeatureFlippingConfig.getMkpV2Id()), any())).willReturn(enabled)
     }
 }
 

@@ -130,7 +130,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     var cumbersomeProducts = shoppingCart.getItems(ITM).extractCumbersome()
 
     val cartAmount: Double
-        get() = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        get() = if (FeatureFlippingConfig.isMkpV2Enabled()) {
             shoppingCart.getSnapShotCartTotalPrice()
         } else {
             shoppingCartSummary.price
@@ -159,7 +159,7 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
     val totalPayable: Double get() = totalPayableObservable.value ?: 0.0
     private fun computeTotalPayable() {
         var total = cartAmount
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (FeatureFlippingConfig.isMkpV2Enabled()) {
             total += form.pickedPackages.values.flatten().sumByDouble {
                 it.pickedShippingType?.price ?: 0.0
             }
@@ -201,11 +201,11 @@ class CheckoutViewModel(val checkoutInfosRepository: CheckoutInfosRepository,
 
 
     fun isItmCartPresent(): Boolean {
-        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.isItmSellerPresent() else true
+        return if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.isItmSellerPresent() else true
     }
 
 
-    val totalDiscountCartBenefit: Double = if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble {
+    val totalDiscountCartBenefit: Double = if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble {
         it.totalDiscount ?: 0.0
     } ?: 0.0 else uiCartBenefits?.totalDiscountSource ?: 0.0
 

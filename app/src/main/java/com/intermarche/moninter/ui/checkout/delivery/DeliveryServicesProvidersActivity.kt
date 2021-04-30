@@ -78,7 +78,7 @@ class DeliveryServicesProvidersActivity : CheckoutFlowActivity(R.layout.activity
             DeliveryServicesProvidersViewModel.NextActivityType.MKP_PACKAGES_SELLER ->
                 PackagesSellerActivity.createIntent(this)
             DeliveryServicesProvidersViewModel.NextActivityType.CHECKOUT_RECAP_ACTIVITY ->
-                if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                if (FeatureFlippingConfig.isMkpV2Enabled()) {
                     RecapDeliveryDetailsActivity.createIntent(this)
                 } else {
                     CheckoutRecapActivity.createIntent(this, false)

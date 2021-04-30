@@ -110,7 +110,7 @@ class PaymentViewModel(
             paymentMethodUseCase = paymentMethodUseCase)
 
 
-    val itmCartHeaderViewModel = if (FeatureFlippingConfig.isMarketplacev2Enabled() && hasItmDeliveries) {
+    val itmCartHeaderViewModel = if (FeatureFlippingConfig.isMkpV2Enabled() && hasItmDeliveries) {
         CartHeaderViewModel(
                 sellerId = ITM_SELLER_ID,
                 sellerName = ITM_SELLER_NAME,
@@ -121,7 +121,7 @@ class PaymentViewModel(
                 clearCart = null)
         } else null
 
-    val itmPaymentDeliveryFeesViewModel = if (FeatureFlippingConfig.isMarketplacev2Enabled() && hasItmDeliveries) {
+    val itmPaymentDeliveryFeesViewModel = if (FeatureFlippingConfig.isMkpV2Enabled() && hasItmDeliveries) {
         PaymentDeliveryFeesViewModel(
                 chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
                 chooseDeliveryUseCase.getSelectedMethod()?.let { ShippingExtraCostViewModel(it) },
@@ -138,7 +138,7 @@ class PaymentViewModel(
     val cashbackAmount get() = itmReductionsUseCase.cashbackAmount
 
 
-    val isOldFooter = !FeatureFlippingConfig.isMarketplacev2Enabled()
+    val isOldFooter = !FeatureFlippingConfig.isMkpV2Enabled()
     val isLoading = MutableLiveData<Boolean>(false)
 
     private val isValid = MediatorLiveData<Boolean>()
@@ -282,7 +282,7 @@ class PaymentViewModel(
             return
         }
 
-        val orderRecap = if (FeatureFlippingConfig.isMarketplacev2Enabled())
+        val orderRecap = if (FeatureFlippingConfig.isMkpV2Enabled())
             OrderData(
                     id = orderId,
                     amount = totalCommandUseCase.totalPayableValue,
@@ -373,7 +373,7 @@ class PaymentViewModel(
     }
 
     private fun refreshData() {
-        if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (!FeatureFlippingConfig.isMkpV2Enabled()) {
             compositeDisposable += totalCommandUseCase.totalPayable
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
@@ -392,7 +392,7 @@ class PaymentViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ (billingAddress, shippingAddress, pickupAddress) ->
-                               if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                               if (FeatureFlippingConfig.isMkpV2Enabled()) {
                                    addressesViewModel.set(OrderRecapAddressesViewHolder(
                                            userProfile.getAccount()?.firstName,
                                            userProfile.getAccount()?.lastName,
@@ -440,13 +440,13 @@ class PaymentViewModel(
      *   Tags
      ***************/
     private fun tagOrderFailure(throwable: Throwable) {
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (FeatureFlippingConfig.isMkpV2Enabled()) {
             orderFailed.postValue(throwable)
         }
     }
 
     private fun tagOrderSuccess() {
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (FeatureFlippingConfig.isMkpV2Enabled()) {
             orderSuccess.postValue(orderRecapUseCase.orderRecap)
         }
     }

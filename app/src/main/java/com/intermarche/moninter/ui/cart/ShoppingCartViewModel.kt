@@ -254,13 +254,13 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
     }
 
     private fun buildCheckoutConflicts(): CommonConflictFoundException {
-        val conflict = CheckoutConflicts(invalidAdvantagesProducts = emptyList(), noStockProducts = emptyList(), unavailableProducts = shoppingCart.getItems(if (FeatureFlippingConfig.isMarketplacev2Enabled()) ALL else ITM).filter {
+        val conflict = CheckoutConflicts(invalidAdvantagesProducts = emptyList(), noStockProducts = emptyList(), unavailableProducts = shoppingCart.getItems(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM).filter {
             !it.product.isAvailable
         }.map {
             it.product.getIdProduct()
         })
 
-        return if (FeatureFlippingConfig.isMarketplacev2Enabled())
+        return if (FeatureFlippingConfig.isMkpV2Enabled())
             ShoppingCartConflictFoundException(synchronizedItems = FilledSynchronizedItems(ZonedDateTime.now(), emptyList(), null, null, false, 0.0, null, conflict = conflict), throwable = Throwable("build checkout conflicts"), errorBody = null, message = "build checkout conflicts")
         else ValidationShoppingCartConflictFoundException(DeliveryMethods(conflict = conflict), throwable = Throwable("build checkout conflicts"), errorBody = null, message = "build checkout conflicts")
     }
@@ -370,7 +370,7 @@ abstract class BaseShoppingCartViewModel(override val shoppingCart: ShoppingCart
                                        ITM -> shoppingCart.countUniqueItm
                                        ALL -> shoppingCart.getItems(ALL).count()
                                    },
-                                   if (FeatureFlippingConfig.isMarketplacev2Enabled()) totalCartValorization else shoppingCart.lastValorisationITM.get())
+                                   if (FeatureFlippingConfig.isMkpV2Enabled()) totalCartValorization else shoppingCart.lastValorisationITM.get())
     }
 
 

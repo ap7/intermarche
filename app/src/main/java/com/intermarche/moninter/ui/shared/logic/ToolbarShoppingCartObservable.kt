@@ -25,7 +25,7 @@ fun observeShoppingCartForToolbar(storesManager: UserStoresManager,
                         shoppingCart.observeToolbar()
                                 .map { total ->
                                     if (total == 0) EmptyCart
-                                    else FilledCart(PriceFormatter.format(locale, currency, if (FeatureFlippingConfig.isMarketplacev2Enabled()) shoppingCart.getTotalCartsPrice() else shoppingCart.totalPriceItm + shoppingCart.totalPriceMkp), total)
+                                    else FilledCart(PriceFormatter.format(locale, currency, if (FeatureFlippingConfig.isMkpV2Enabled()) shoppingCart.getTotalCartsPrice() else shoppingCart.totalPriceItm + shoppingCart.totalPriceMkp), total)
                                 }
                     } else {
                         Observable.just(UnavailableCart)

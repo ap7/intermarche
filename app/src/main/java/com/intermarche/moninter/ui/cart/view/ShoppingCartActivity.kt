@@ -45,7 +45,7 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         const val EXTRA_PAYMENT_ERROR = "extra-payment-error"
         const val ERROR_RES_UNAVAILABLE = -1
 
-        fun createIntent(source: Context, paymentErrorMsgRes: Int? = null) = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        fun createIntent(source: Context, paymentErrorMsgRes: Int? = null) = if (FeatureFlippingConfig.isMkpV2Enabled()) {
             source.intentFor<ShoppingCartActivityV2>().apply {
                 putExtra(EXTRA_PAYMENT_ERROR, paymentErrorMsgRes)
             }

@@ -15,7 +15,7 @@ class SectionsPagerAdapter(private val listTitles: Array<String>, fm: FragmentMa
     : BaseFragmentPagerAdapter(fm) {
 
     override fun getItem(position: Int): Fragment {
-        return if (position == 0) InterMarcheOrderListFragment() else if (FeatureFlippingConfig.isMarketplacev2Enabled()) MarketPlaceOrdersListFragment.newInstance() else PlaceholderMarketPlaceOrdersListFragment.newInstance()
+        return if (position == 0) InterMarcheOrderListFragment() else if (FeatureFlippingConfig.isMkpV2Enabled()) MarketPlaceOrdersListFragment.newInstance() else PlaceholderMarketPlaceOrdersListFragment.newInstance()
     }
 
     override fun getPageTitle(position: Int): CharSequence? {

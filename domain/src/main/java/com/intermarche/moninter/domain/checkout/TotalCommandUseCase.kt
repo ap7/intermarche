@@ -18,7 +18,7 @@ class TotalCommandUseCase(
     val totalPayableValue get() = computeTotalPayable(checkoutInfosRepository.checkoutData)
 
     val savings: Double
-        get() = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        get() = if (FeatureFlippingConfig.isMkpV2Enabled()) {
             shoppingCart.lastValorisationForCartsV2.value?.values?.sumByDouble {
                 it.totalDiscount ?: 0.0
             } ?: 0.0
@@ -33,7 +33,7 @@ class TotalCommandUseCase(
 
 
     fun getCartPrice(sellerId: String = ITM_SELLER_ID): Double {
-        return if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        return if (!FeatureFlippingConfig.isMkpV2Enabled()) {
             shoppingCart.totalPriceItm
         } else {
             shoppingCart.getCartPrice(sellerId)
@@ -41,7 +41,7 @@ class TotalCommandUseCase(
     }
 
     fun getProductCount(sellerId: String): Int {
-        return if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        return if (!FeatureFlippingConfig.isMkpV2Enabled()) {
             shoppingCart.countUniqueItm
         } else {
             shoppingCart.getItems(sellerId = sellerId).size
@@ -49,7 +49,7 @@ class TotalCommandUseCase(
     }
 
     private fun computeTotalPayable(data: CheckoutData): Double {
-        var total = if (FeatureFlippingConfig.isMarketplacev2Enabled())
+        var total = if (FeatureFlippingConfig.isMkpV2Enabled())
             shoppingCart.getTotalCartsPrice()
         else shoppingCart.totalPriceItm
 

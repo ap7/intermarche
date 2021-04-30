@@ -32,8 +32,8 @@ class DeliveryServicesProvidersViewModel(
 
     val chosenPartnerLabel: String?
         get() = chooseDeliveryUseCase.getDeliveryServiceMetadatasById(selectedDeliveryProviderId.value)?.label
-    val isCartFooterVisible = FeatureFlippingConfig.isMarketplacev2Enabled()
-    val isCartHeaderVisible = FeatureFlippingConfig.isMarketplacev2Enabled()
+    val isCartFooterVisible = FeatureFlippingConfig.isMkpV2Enabled()
+    val isCartHeaderVisible = FeatureFlippingConfig.isMkpV2Enabled()
 
     var cartHeaderViewModel: CartHeaderViewModel = CartHeaderViewModel(
             sellerId = ITM_SELLER_ID,
@@ -81,7 +81,7 @@ class DeliveryServicesProvidersViewModel(
         selectedDeliveryProviderId.postValue(partnerId)
         chooseDeliveryUseCase.setDeliveryServiceProvider(partnerId)
 
-        if (!FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (!FeatureFlippingConfig.isMkpV2Enabled()) {
             goToNextActivity()
         }
     }
@@ -94,7 +94,7 @@ class DeliveryServicesProvidersViewModel(
     val nextActivityToDisplay = MutableLiveData<NextActivityType>()
     private fun goToNextActivity() {
         val next: NextActivityType
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (FeatureFlippingConfig.isMkpV2Enabled()) {
             if (chooseDeliveryUseCase.hasMkpDeliveries) {
                 next = NextActivityType.MKP_PACKAGES_SELLER
             } else {

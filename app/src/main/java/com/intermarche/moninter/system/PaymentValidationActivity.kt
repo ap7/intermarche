@@ -16,6 +16,7 @@ import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERRO
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_SESSION_EXPIRED
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_TIMEOUT
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ORDER_SUCCESS
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -44,6 +45,7 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
         } catch (e: Exception) {
             // abort if checkout component not ready.
             handleRedirection(ERROR_ACTION_DROP)
+            CrashlyticsExceptionReporter.reportNotFatalException( Exception("injection error, not in scope rcid:${viewModel.getAccountId()}", e) , "${this::class.java.simpleName}.onCreate()")
             return
         }
 

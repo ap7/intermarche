@@ -83,7 +83,7 @@ class CheckoutConflictActivity : BaseActivity(R.layout.checkout_conflict_activit
 
         val deliveries = intent?.getParcelableExtra<Deliveries>(DELIVERIES_PARAM)
 
-        val checkoutConflicts: CheckoutConflicts? = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        val checkoutConflicts: CheckoutConflicts? = if (FeatureFlippingConfig.isMkpV2Enabled()) {
             intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
         } else {
             intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)

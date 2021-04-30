@@ -105,7 +105,7 @@ class LocalShoppingCartDaoTest {
     @Test
     fun should_getEvents_fetch_SNAPSHOT_first_then_other_events_in_order_when_both_exist_in_DB_when_MKP_is_ON() {
         // Given
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMarketplacev2Id()), any())).willReturn(true)
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMkpV2Id()), any())).willReturn(true)
         given(wrappedDao.getAllEventsV2()).willReturn(listOf(
                 cartEvent(5L, QUANTITY, "1"),
                 cartEvent(6L, QUANTITY, "1"),

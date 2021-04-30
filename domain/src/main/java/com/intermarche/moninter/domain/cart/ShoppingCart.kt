@@ -53,7 +53,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val totalPriceItm: Double
         get() {
-            if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            if (FeatureFlippingConfig.isMkpV2Enabled()) {
                 return getCartPrice(ITM_SELLER_ID)
             } else {
                 val allItems = filterItems(includeNoStock = false, cartType = ITM)
@@ -84,7 +84,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
 
     val totalPriceMkp: Double
         get() {
-            if (!FeatureFlippingConfig.isMarketplaceEnabled() && !FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            if (!FeatureFlippingConfig.isMarketplaceEnabled() && !FeatureFlippingConfig.isMkpV2Enabled()) {
                 return 0.0
             }
             val localItem = filterItems(includeNoStock = false, cartType = MKP)
@@ -286,7 +286,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
             .startWith(getTotalItemsCount())
 
     fun getTotalItemsCount(): Int {
-        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        return if (FeatureFlippingConfig.isMkpV2Enabled()) {
             shoppingCartRepository.getTotalItemsV2()
         } else shoppingCartRepository.getTotalItems()
     }
@@ -413,7 +413,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                             lotListProducts?.clear()
                             lotListProducts?.addAll(it)
                         }
-                        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                        if (FeatureFlippingConfig.isMkpV2Enabled()) {
                             updateValorisationValuesV2(syncedItems)
                         } else updateValorisationValue(syncedItems)
                     } else {
@@ -469,7 +469,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
                             lotListProducts?.clear()
                             lotListProducts?.addAll(it)
                         }
-                        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                        if (FeatureFlippingConfig.isMkpV2Enabled()) {
                             updateValorisationValuesV2(syncedItems)
                         } else updateValorisationValue(syncedItems)
                     } else {
@@ -483,7 +483,7 @@ class ShoppingCart(private val shoppingCartRepository: UserShoppingCartRepositor
         return shoppingCartRepository.deleteListOfProductsToCart(products)
                 .toSingleDefault(true)
                 .flatMapObservable {
-                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                    if (FeatureFlippingConfig.isMkpV2Enabled()) {
                         if (products.size == getItems(ALL).size) {
                             Observable.error(EmptyShoppingCartException())
                         } else {

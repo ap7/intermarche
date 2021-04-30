@@ -50,7 +50,7 @@ class TermsOfServiceViewModel(
 
     fun getCgvText(context: Context): String {
         val textRes = when {
-            !FeatureFlippingConfig.isMarketplacev2Enabled() -> R.string.payment_tos
+            !FeatureFlippingConfig.isMkpV2Enabled() -> R.string.payment_tos
 
             isMultipleCartsPresent() -> R.string.payment_tos_mixed
 

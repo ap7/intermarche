@@ -186,7 +186,7 @@ fun Product.getChosenOffer(offerId: String?) = marketPlace?.offers?.firstOrNull 
 }
 
 fun Product.getIdProduct(offerId: String? = null): String =
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (FeatureFlippingConfig.isMkpV2Enabled()) {
             offerId?.let {
                 getChosenOffer(it)?.itemId ?: ""
             } ?: itemId ?: ""

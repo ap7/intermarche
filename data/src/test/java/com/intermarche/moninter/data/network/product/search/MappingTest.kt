@@ -133,7 +133,7 @@ class MappingTest {
         // Given
         val data = Data()
         given(mockPrefs.getBoolean("marketplace", false)).willAnswer { false }
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { false }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { false }
 
         // Then
         Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpOFF)
@@ -144,7 +144,7 @@ class MappingTest {
         // Given
         val data = Data()
         given(mockPrefs.getBoolean("marketplace", false)).willAnswer { true }
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { false }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { false }
 
 
         // Then
@@ -156,7 +156,7 @@ class MappingTest {
         // Given
         val data = Data()
         given(mockPrefs.getBoolean("marketplace", false)).willAnswer { false }
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { true }
 
         // Then
         Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpON)
@@ -167,7 +167,7 @@ class MappingTest {
         // Given
         val data = Data()
         given(mockPrefs.getBoolean("marketplace", false)).willAnswer { true }
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { true }
 
 
         // Then

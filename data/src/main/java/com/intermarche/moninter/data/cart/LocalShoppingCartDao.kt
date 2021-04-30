@@ -22,7 +22,7 @@ import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.round
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isMarketplacev2Enabled
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isMkpV2Enabled
 import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toZonedDateTime
@@ -110,7 +110,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
     }
 
     fun getAllEvents(): Single<List<DaoCartEvent>> = Single.create { emitter ->
-        val sortedEvents = (if (isMarketplacev2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents())
+        val sortedEvents = (if (isMkpV2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents())
                 .sortedWith(Comparator { event1, event2 ->
                     when {
                         event1.type == SNAPSHOT && event2.type == SNAPSHOT -> event1.id.compareTo(event2.id)
@@ -123,7 +123,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
     }
 
     fun isStillEventsToProcess(): Single<Boolean> = Single.create {
-        val events = (if (isMarketplacev2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents()).filter { it.type != SNAPSHOT }
+        val events = (if (isMkpV2Enabled()) wrappedDao.getAllEventsV2() else wrappedDao.getAllEvents()).filter { it.type != SNAPSHOT }
         it.onSuccess(!events.isNullOrEmpty())
     }
 
@@ -416,7 +416,7 @@ fun clearEvent(date: Long, sellerId: String? = null) = DaoCartEvent(
         type = CLEAR,
         comment = "",
         date = date,
-        itemId = if (isMarketplacev2Enabled()) "" else null,
+        itemId = if (isMkpV2Enabled()) "" else null,
         itemParentId = null,
         catalog = null,
         sellerId = sellerId

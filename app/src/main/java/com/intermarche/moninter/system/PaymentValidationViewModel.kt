@@ -71,6 +71,10 @@ class PaymentValidationViewModel(private val getOrderValidationUseCase: GetOrder
         disposable.clear()
         super.onCleared()
     }
+
+    fun getAccountId(): String? {
+        return getOrderValidationUseCase.getAccountId()
+    }
 }
 
 class PaymentValidationViewModelFactory(private val getOrderValidationUseCase: GetOrderValidationUseCase) {

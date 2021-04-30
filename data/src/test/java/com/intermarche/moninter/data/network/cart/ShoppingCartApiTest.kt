@@ -89,7 +89,7 @@ class ShoppingCartApiTest {
 
     @Test
     fun should_parse_409_response_volume_v2() {
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_volume.json"))
 
@@ -110,7 +110,7 @@ class ShoppingCartApiTest {
 
     @Test
     fun should_parse_409_unavailable_v2() {
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_invalids.json"))
 
@@ -133,7 +133,7 @@ class ShoppingCartApiTest {
 
     @Test
     fun should_parse_409_advantages_v2() {
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_invalids.json"))
 
@@ -156,7 +156,7 @@ class ShoppingCartApiTest {
 
     @Test
     fun should_parse_409_no_stocks_v2() {
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_invalids.json"))
 
@@ -179,7 +179,7 @@ class ShoppingCartApiTest {
 
     @Test
     fun should_parse_409_partial_stock_v2() {
-        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMarketplacev2Id(), false)).willAnswer { true }
+        given(mockPrefs.getBoolean(FeatureFlippingConfig.getMkpV2Id(), false)).willAnswer { true }
         mockServer.setDispatcher { request ->
             MockResponse().setResponseCode(409).setBody(readStringContentFile("shopping_cart_synchronize_response_2_409_invalids.json"))
 

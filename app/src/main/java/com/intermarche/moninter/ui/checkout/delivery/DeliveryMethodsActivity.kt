@@ -167,7 +167,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
             DeliveryMethodsNextActivityType.MKP_PACKAGES_SELLER ->
                 PackagesSellerActivity.createIntent(this)
             DeliveryMethodsNextActivityType.CHECKOUT_RECAP_ACTIVITY ->
-                if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                if (FeatureFlippingConfig.isMkpV2Enabled()) {
                     RecapDeliveryDetailsActivity.createIntent(this)
                 } else {
                     CheckoutRecapActivity.createIntent(this, mainViewModel.showMessageDelete)

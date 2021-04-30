@@ -497,7 +497,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_init_total_payable_with_total_cart_amount() {
         //given
-        given(FeatureFlippingConfig.isMarketplacev2Enabled()).willReturn(false)
+        given(FeatureFlippingConfig.isMkpV2Enabled()).willReturn(false)
         val shoppingCartSummary = ShoppingCartSummary(45.0, 2)
         val viewModel = checkoutViewModel(shoppingCartSummary = shoppingCartSummary)
 
@@ -508,7 +508,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_init_total_payable_with_total_cart_amount_mkpV2() {
         //given
-        given(FeatureFlippingConfig.isMarketplacev2Enabled()).willReturn(true)
+        given(FeatureFlippingConfig.isMkpV2Enabled()).willReturn(true)
 
         given(shoppingCart.getSnapShotCartTotalPrice()).willReturn(45.0)
         given(shoppingCart.lastValorisationForCartsV2).willReturn(empty())

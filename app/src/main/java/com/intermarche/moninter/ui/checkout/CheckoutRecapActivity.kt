@@ -10,6 +10,7 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.RECAP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
 import com.intermarche.moninter.ui.showAlertDialog
@@ -58,18 +59,24 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
                            isDisplayingCartSummary = true,
                            footerAction = ::validateDeliveryMethod)
 
-        if (savedInstanceState == null) {
-            val fragment = if (viewModel.form.pickedDeliveryMethod!!.accessMode == SHIPPING)
-                CheckoutRecapShippingFragment.newInstance() else CheckoutRecapFragment.newInstance()
-            callbacks = fragment
-            supportFragmentManager.beginTransaction()
-                    .add(R.id.checkout_recap_container, fragment)
-                    .commit()
+        viewModel.form.pickedDeliveryMethod?.let { deliveryMethod ->
+            if (savedInstanceState == null) {
+                val fragment = if (deliveryMethod.accessMode == SHIPPING)
+                    CheckoutRecapShippingFragment.newInstance() else CheckoutRecapFragment.newInstance()
+                callbacks = fragment
+                supportFragmentManager.beginTransaction()
+                        .add(R.id.checkout_recap_container, fragment)
+                        .commit()
+            }
+
+            viewModel.form.pickedSlot?.let {
+                tagManager.sendCheckoutDeliveryAndSlot(it.method, it.timeSlot)
+            }
+        } ?: run {
+            CrashlyticsExceptionReporter.reportNotFatalException(Exception("picked delivery method null!\nrcid:${viewModel.onlinePreferences.getAuthProfile()?.accountId}"), "${this::class.java.simpleName}.injectAndInit()")
+            finish()
         }
 
-        viewModel.form.pickedSlot?.let {
-            tagManager.sendCheckoutDeliveryAndSlot(it.method, it.timeSlot)
-        }
     }
 
     override fun onPause() {

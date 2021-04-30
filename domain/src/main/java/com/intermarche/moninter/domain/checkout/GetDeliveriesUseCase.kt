@@ -23,7 +23,7 @@ class GetDeliveriesUseCase(
         private val shoppingCart: ShoppingCart
 ) {
     fun getDeliveries(storeId: String): Single<Deliveries> {
-        val observable = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        val observable = if (FeatureFlippingConfig.isMkpV2Enabled()) {
             deliveriesRepository.getDeliveries(storeId).map { filledSynchronizedItems ->
                 Deliveries(itmDeliveryMethods = filledSynchronizedItems.getTimeSlots(),
                            mkpDeliveryMethods = filledSynchronizedItems.getMkpPackages(),

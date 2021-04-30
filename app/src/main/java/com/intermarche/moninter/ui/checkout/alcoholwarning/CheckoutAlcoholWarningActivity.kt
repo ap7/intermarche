@@ -92,7 +92,7 @@ class CheckoutAlcoholWarningActivity: BaseActivity(R.layout.checkout_warning_act
 class CheckoutAlcoholWarningViewModel(totalCommandUseCase: TotalCommandUseCase): ViewModel() {
     val actionNextActivity = MutableLiveData<Boolean>()
 
-    val isOldFooter = !FeatureFlippingConfig.isMarketplacev2Enabled()
+    val isOldFooter = !FeatureFlippingConfig.isMkpV2Enabled()
     var footerViewModel = CartFooterViewModel(
             price = totalCommandUseCase.totalPayable.toLiveData(),
             count = MutableLiveData(totalCommandUseCase.count),

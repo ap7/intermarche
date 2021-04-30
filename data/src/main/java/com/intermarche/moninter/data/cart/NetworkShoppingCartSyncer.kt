@@ -182,7 +182,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
 
         return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
-                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                    if (FeatureFlippingConfig.isMkpV2Enabled()) {
                         synchronizeAndWriteRepositoryV2(cartSnapshot, events, valorisationNeeded, isUserConnected)
                                 .map { it.toSynchronizedItems() }
                     } else {
@@ -218,7 +218,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
         val isUserConnected = onlinePreferences.getAuthProfile() != null
         return getElementsForSync(isUserConnected)
                 .flatMap { (cartSnapshot, events) ->
-                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                    if (FeatureFlippingConfig.isMkpV2Enabled()) {
                         synchronizeAndWriteRepositoryV2(cartSnapshot = cartSnapshot, events = events, valorisationNeeded = valorisationNeeded, isUserConnected = isUserConnected)
                                 .map { it.toSynchronizedItems() }
                     } else {
@@ -317,7 +317,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
     }
 
     private fun getActions(valorisationNeeded: Boolean): List<String> =
-            if (!valorisationNeeded) emptyList() else if (FeatureFlippingConfig.isMarketplacev2Enabled()) listOf("VALUATION", "ANIMATIONS") else listOf("VALORISATION", "ANIMATIONS")
+            if (!valorisationNeeded) emptyList() else if (FeatureFlippingConfig.isMkpV2Enabled()) listOf("VALUATION", "ANIMATIONS") else listOf("VALORISATION", "ANIMATIONS")
 
 
     private fun clearBasketIfNeeded(elementsForSync: ElementsForSync): Completable {
@@ -331,7 +331,7 @@ class NetworkShoppingCartSyncer(private val cartRepository: SyncingCartRepositor
             authProfile == null -> Completable.complete()
 
             // User is logged AND a clear event is in the pipe => process an API call to "clearItm shopping cart"
-            else -> if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+            else -> if (FeatureFlippingConfig.isMkpV2Enabled()) {
                 val cartSellers = elementsForSync.events.filter { it.type == CLEAR }.mapNotNull { it.sellerId }.toList()
                 Completable.concatArray(*cartSellers.map {
                     cartApi.clearSellerCart(authProfile.accountId, it)

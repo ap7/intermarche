@@ -115,7 +115,7 @@ class AccountConnectedFragment : BaseFragment() {
         val safeActivity = activity
         if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
             val intent =
-                    if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                    if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled()) {
                         AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
                     } else {
                         AccountOrdersActivity.createIntent(safeActivity)
@@ -225,7 +225,7 @@ class AccountConnectedFragment : BaseFragment() {
         profileView.setOnClickListener { startActivity(AccountInfoActivity.createIntent(it.context)) }
         ordersView.setOnClickListener {
             val intent =
-                    if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                    if (FeatureFlippingConfig.isMarketplaceEnabled() || FeatureFlippingConfig.isMkpV2Enabled()) {
                         AccountOrdersListWithMarketPlaceActivity.createIntent(it.context)
                     } else {
                         AccountOrdersActivity.createIntent(it.context)
@@ -233,7 +233,7 @@ class AccountConnectedFragment : BaseFragment() {
             startActivity(intent)
         }
         meansOfPaymentGroup.apply {
-            if (FeatureFlippingConfig.isPelMeansOfPaymentEnabled()) {
+            if (FeatureFlippingConfig.isPelWalletEnabled()) {
                 show()
                 meansOfPayment.setOnClickListener {
                     disposable += viewModel.observeMeansOfPayments()

@@ -72,7 +72,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                             }
                                     ?: throw t
                         } catch (e: Exception) {
-                            if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                            if (FeatureFlippingConfig.isMkpV2Enabled()) {
                                 try {
                                     //New Cart 409 management
                                     val error = buildGson().fromJson(errorBody, ShoppingCartJsonV2::class.java)

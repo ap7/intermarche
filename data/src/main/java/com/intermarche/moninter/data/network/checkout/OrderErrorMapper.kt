@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.ShoppingCartConflictFoundException
+import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.order.BillingAddressNotFoundException
 import com.intermarche.moninter.domain.order.EmptyCartException
@@ -16,6 +17,7 @@ import com.intermarche.moninter.domain.order.MinAmountNotReachedException
 import com.intermarche.moninter.domain.order.MinAmountNotReachedException.Companion.MIN_AMOUNT_NOT_REACHED_KEY
 import com.intermarche.moninter.domain.order.MissingRequestParameterException
 import com.intermarche.moninter.domain.order.MkpSellerNotFoundException
+import com.intermarche.moninter.domain.order.OnlinePaymentUnavailableException
 import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
 import com.intermarche.moninter.domain.order.OrderException
 import com.intermarche.moninter.domain.order.StockChangedProductsCheckout
@@ -56,6 +58,10 @@ class OrderErrorMapper : ErrorMapper {
                 val errorObject = Gson().fromJson(throwable.errorBody, ErrorJson::class.java).errors?.firstOrNull()
 
                 return getBadRequestException(errorObject?.code, errorObject?.message, throwable)
+            }
+
+            is UnavailableServiceException -> {
+                throwable
             }
 
             else -> {
@@ -104,6 +110,8 @@ class OrderErrorMapper : ErrorMapper {
             "MKP_SELLER_NOT_FOUND" -> MkpSellerNotFoundException(throwable)
             "UNSUPPORTED_CARTS_TYPE" -> UnsupportedCartsTypeException(throwable)
             "ONLINE_PAYMENT_NOT_SUPPORTED" -> OnlinePaymentNotSupportedException(throwable)
+            "REFUSED_PAYMENT" -> RefusedPaymentException(throwable)
+            "ONLINE_PAYMENT_UNAVAILABLE" -> OnlinePaymentUnavailableException(throwable)
             else -> {
                 OrderErrorNeedReturnToCart(throwable)
             }

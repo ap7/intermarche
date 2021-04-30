@@ -40,7 +40,7 @@ class PaymentMethodUseCase(
             ?: emptyList()
 
     fun getPaymentCards(): List<DeliveryMethod.PaymentOption.PaymentCard> {
-        return if (FeatureFlippingConfig.isPaylineEnabled()) {
+        return if (FeatureFlippingConfig.isPelCheckoutEnabled()) {
             emptyList()
         } else {
             checkoutInfosRepository.checkoutData.getMethod()?.paymentsList

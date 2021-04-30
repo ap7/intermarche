@@ -446,12 +446,12 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
     }
 
     private fun resolveNextStep(deliveries: Deliveries) {
-        val cartSummary = viewModel.getCartSummary(if (FeatureFlippingConfig.isMarketplacev2Enabled()) ALL else ITM)
+        val cartSummary = viewModel.getCartSummary(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM)
 
         injector.initializeCheckoutComponent(deliveries, cartSummary)
         val itmDeliveries = deliveries.itmDeliveryMethods
         val mkpDeliveries = deliveries.mkpDeliveryMethods
-        if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (FeatureFlippingConfig.isMkpV2Enabled()) {
             if (itmDeliveries != null && viewModel.shoppingCart.countUniqueItm > 0) {
                 DeliveryMethodsActivity.createIntent(this)
             } else {
@@ -474,7 +474,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             }
 
             tagManager.sendEnterCheckout(
-                    if (FeatureFlippingConfig.isMarketplacev2Enabled()) viewModel.shoppingCart.getSnapShotCartTotalPrice() else viewModel.shoppingCart.totalPriceItm + viewModel.shoppingCart.totalPriceMkp,
+                    if (FeatureFlippingConfig.isMkpV2Enabled()) viewModel.shoppingCart.getSnapShotCartTotalPrice() else viewModel.shoppingCart.totalPriceItm + viewModel.shoppingCart.totalPriceMkp,
                     viewModel.shoppingCart.count(),
                     viewModel.shoppingCart.cartId,
                     viewModel.shoppingCart.getItems().flatMap { it.toList() })
@@ -559,7 +559,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             }
 
             is ShoppingCartConflictFoundException -> {
-                if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+                if (FeatureFlippingConfig.isMkpV2Enabled()) {
                     manageConflicts(throwable)
                 } else goTo(CheckoutConflictActivity.createIntent(this, throwable.synchronizedItems.conflict))
             }

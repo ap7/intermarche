@@ -81,7 +81,7 @@ fun DeliveryMethod.getFees(timeSlot: TimeSlot, serviceProvider: ServiceProvider?
     var feesList = mutableListOf<Fee>()
     feesList = serviceProvider?.let {
         // With FF mpkV2 we want to display FREE delivery costs.
-        if (it.deliveryCost.cost > 0 || FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        if (it.deliveryCost.cost > 0 || FeatureFlippingConfig.isMkpV2Enabled()) {
             feesList.add(Fee(accessMode.toFeeType(), Amount(it.deliveryCost.cost)))
         }
         if (it.deliveryCost.volumeFees > 0) {
@@ -97,7 +97,7 @@ fun DeliveryMethod.getFees(timeSlot: TimeSlot, serviceProvider: ServiceProvider?
 
 private fun DeliveryMethod.getFees(timeSlot: TimeSlot) = mutableListOf<Fee>().apply {
     // With FF mpkV2 we want to display FREE delivery costs.
-    if (timeSlot.fees > 0.0 || timeSlot.freeShipping||FeatureFlippingConfig.isMarketplacev2Enabled()) this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
+    if (timeSlot.fees > 0.0 || timeSlot.freeShipping||FeatureFlippingConfig.isMkpV2Enabled()) this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
     volumeFees.let { if (it > 0.0) this += Fee(VOLUME, Amount(it)) }
     locationFees.let { if (it > 0.0) this += Fee(LOCATION, Amount(it)) }
 }

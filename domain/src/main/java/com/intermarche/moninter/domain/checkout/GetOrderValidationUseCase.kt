@@ -20,7 +20,7 @@ class GetOrderValidationUseCase(
         private val errorMapper: ErrorMapper) {
 
     fun validateOrder(token: String): Completable {
-        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        return if (FeatureFlippingConfig.isMkpV2Enabled()) {
             val rcId = onlinePreferences.getAuthProfile()?.accountId
             rcId?.let {
                 orderValidationRepository.validateOrder(token, it)
@@ -50,12 +50,16 @@ class GetOrderValidationUseCase(
     }
 
     private fun orderWasPaid(): Completable {
-        val sellerIds = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        val sellerIds = if (FeatureFlippingConfig.isMkpV2Enabled()) {
             checkoutInfosRepository.checkoutData.orderRecap?.getSuccessfulOrdersSellerIds()
         } else {
             listOf(ITM_SELLER_ID)
         }
         return shoppingCartRepository.clearSellersCarts(sellerIds ?: emptyList())
+    }
+
+    fun getAccountId(): String? {
+        return onlinePreferences.getAuthProfile()?.accountId
     }
 
 }

@@ -93,7 +93,7 @@ class PaymentMethodViewModel(
         updateIsValid()
 
         // Scroll to the next step
-        if (selectedPaymentType == ONLINE && !FeatureFlippingConfig.isPaylineEnabled()) {
+        if (selectedPaymentType == ONLINE && !FeatureFlippingConfig.isPelCheckoutEnabled()) {
             // scroll to the card type selection.
             parentViewModel.scrollToPaymentMethod()
         } else if (selectedPaymentType != null) {
@@ -116,7 +116,7 @@ class PaymentMethodViewModel(
         cardSecurityVisible.set(selectedPaymentType == ONLINE)
         isSeeMoreSecurityVisible.set(false)
         cardListVisible.set(selectedPaymentType == ONLINE
-                && !FeatureFlippingConfig.isPaylineEnabled())
+                && !FeatureFlippingConfig.isPelCheckoutEnabled())
 
         if (selectedPaymentType != ONLINE) {
             selectPaymentCard(null)
@@ -146,7 +146,7 @@ class PaymentMethodViewModel(
     private fun isCardSelectionError(): Boolean {
         return selectedPaymentType == null ||
             selectedPaymentType == ONLINE
-            && !FeatureFlippingConfig.isPaylineEnabled()
+            && !FeatureFlippingConfig.isPelCheckoutEnabled()
             && selectedPaymentCardId.get() < 0
     }
 

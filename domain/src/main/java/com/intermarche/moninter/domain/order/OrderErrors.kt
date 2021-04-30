@@ -47,6 +47,7 @@ class UnsupportedCartsTypeException(throwable: Throwable) : OrderErrorNeedReturn
 class MkpSellerNotFoundException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable, true)
 class UnsupportedPaymentProviderException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable, true)
 class UnsupportedPaymentTypeException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable, true)
+class OnlinePaymentUnavailableException(throwable: Throwable) : OrderErrorNeedReturnToCart(throwable, true)
 class MinAmountNotReachedException(throwable: Throwable, val minAmount: Double) : NetworkBaseException(throwable) {
     companion object {
         const val MIN_AMOUNT_NOT_REACHED_KEY = "requestedAmount"

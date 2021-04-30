@@ -21,7 +21,7 @@ internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(ke
                                                                               page = pageIndex,
                                                                               pageSize = pageSize,
                                                                               category = if (isList) null else categoryId,
-                                                                              catalog = if (isList) null else if (FeatureFlippingConfig.isMarketplacev2Enabled() || FeatureFlippingConfig.isMarketplaceEnabled()) listOf(PDV.value, MKP.value) else listOf(PDV.value))
+                                                                              catalog = if (isList) null else if (FeatureFlippingConfig.isMkpV2Enabled() || FeatureFlippingConfig.isMarketplaceEnabled()) listOf(PDV.value, MKP.value) else listOf(PDV.value))
 
 internal fun Query.SortOrder.toJson(): String = when (this) {
     Query.SortOrder.ASCENDING -> "CROISSANT"

@@ -30,7 +30,7 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
 
     //Paiement en ligne
     fun placeOrderOnline(serviceProvider: ServiceProvider? = null): Single<out OrderContractOnline> {
-        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        return if (FeatureFlippingConfig.isMkpV2Enabled()) {
             orderOnline()
         } else {
             orderOnlineLegacy(serviceProvider)
@@ -39,7 +39,7 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
 
     //Paiement à la réception
     fun placeOrderOffline(serviceProvider: ServiceProvider? = null): Single<out OrderContractOffline> {
-        return if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        return if (FeatureFlippingConfig.isMkpV2Enabled()) {
             orderOffline()
         } else {
             orderOfflineLegacy(serviceProvider)
@@ -130,7 +130,7 @@ class PaymentUseCase(private val userStoresManager: UserStoresManager,
     }
 
     private fun deleteLocalSellerCarts(): Completable {
-        val sellerIds = if (FeatureFlippingConfig.isMarketplacev2Enabled()) {
+        val sellerIds = if (FeatureFlippingConfig.isMkpV2Enabled()) {
             checkoutInfosRepository.checkoutData.orderRecap?.getSuccessfulOrdersSellerIds()
         } else {
             listOf(ITM_SELLER_ID)

@@ -31,7 +31,7 @@
     </style>
 
     <style name="AppTheme.TextAppearance.scoreMax">
-        <item name="textColor">@color/score_max_text</item>
+        <item name="android:textColor">@color/score_max_text</item>
     </style>
 
 

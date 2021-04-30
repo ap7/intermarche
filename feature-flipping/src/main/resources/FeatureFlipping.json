@@ -56,11 +56,6 @@
       "isEnabled": true
     },
     {
-      "id": "home_header_remote",
-      "name": "Home header remote",
-      "isEnabled": true
-    },
-    {
       "id": "marketplace",
       "name": "Marketplace",
       "isEnabled": true

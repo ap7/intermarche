@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.SnapHelper
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.criteo.storetailsdk.extras.StoFormatsListener
 import com.criteo.storetailsdk.view.StoFormatOptionType
 import com.criteo.storetailsdk.view.managing.StoPageType.StoHomePage
@@ -104,6 +105,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlinx.android.synthetic.main.home_activity.*
 import kotlinx.android.synthetic.main.home_pending_order.*
+import kotlinx.android.synthetic.main.optional_spinner_view.view.*
 import timber.log.Timber
 import java.util.*
 import javax.inject.Inject
@@ -503,21 +505,20 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
     }
 
     private fun loadHeaderRemoteImage() {
-        if (FeatureFlippingConfig.isHomeHeaderRemoteEnabled()) {
-            disposables += viewModel.loadHomeHeaderImage()
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                                   if (FeatureFlippingConfig.isHomeHeaderRemoteEnabled()) {
-                                       Glide.with(this@HomeActivity).load(it).into(placeholderParallax)
-                                   }
-                               }, {
-                                   if (FeatureFlippingConfig.isHomeHeaderRemoteEnabled()) {
-                                       Timber.e(it)
-                                   }
-                               })
-        } else {
-            placeholderParallax.setImageResource(R.drawable.ic_home_background_image)
-        }
+        disposables += viewModel.loadHomeHeaderImage()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                               Glide.with(this@HomeActivity)
+                                       .load(it).apply {
+                                           RequestOptions()
+                                                   .centerCrop()
+                                                   .error(R.drawable.ic_home_background_image)
+                                       }.into(placeholderParallax)
+
+                           }, {
+                               Timber.e(it)
+                               placeholderParallax.setImageResource(R.drawable.ic_home_background_image)
+                           })
     }
 
     private fun loadEditoRemoteConfig() {

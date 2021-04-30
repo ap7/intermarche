@@ -19,7 +19,7 @@
             toggleView="@{sellerOrderRecapContainer}"
             android:paddingStart="@dimen/zero"
             android:paddingEnd="@dimen/zero"
-            android:drawableStart="@drawable/semi_circle_red"
+            drawableLeftRes="@{model.drawableLeftRes}"
             android:fontFamily="@font/intermarche"
             android:id="@+id/toggle_button"
             android:layout_height="wrap_content"

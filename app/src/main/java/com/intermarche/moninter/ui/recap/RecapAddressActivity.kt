@@ -131,6 +131,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
         } else {
             data?.getParcelableExtra<UserAddress>(EXTRA_CURRENT_CHOSEN_ADDRESS)?.let {
                 recapAddressViewModel.setupShippingAddress(it)
+                recapAddressViewModel.manageDeliveryInstructions(it)
             }
         }
     }

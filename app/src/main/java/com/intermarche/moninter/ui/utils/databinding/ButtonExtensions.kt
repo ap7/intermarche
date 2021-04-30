@@ -13,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.collapse
 import com.intermarche.moninter.utils.drawableLeft
 import com.intermarche.moninter.utils.expand
+import com.intermarche.moninter.utils.setDrawableLeft
 import com.intermarche.moninter.utils.setDrawableRight
 
 interface OnToggleChangeListener {
@@ -28,10 +29,11 @@ interface OnToggleChangeListener {
  * ...where `refOfMyView` is the R.id name of the referenced view in camelCase. In case of doubt, use AndroidStudio
  * completion.
  */
-@BindingAdapter("toggleView", "buttonToggleDrawableLeftUrl", "onToggle", requireAll = false)
-fun addToggleFeature(button: Button, targetView: View, leftDrawableUrl: String?, toggleListener: OnToggleChangeListener?) {
+@BindingAdapter("toggleView", "drawableLeftRes", "buttonToggleDrawableLeftUrl", "onToggle", requireAll = false)
+fun addToggleFeature(button: Button, targetView: View, drawableLeftRes: Int?, leftDrawableUrl: String?, toggleListener: OnToggleChangeListener?) {
     button.apply {
         setDrawableRight(if (targetView.visibility == View.VISIBLE) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down)
+        setDrawableLeft(drawableLeftRes)
 
         leftDrawableUrl?.let {
             loadLeftDrawable(button, it)

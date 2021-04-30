@@ -546,7 +546,7 @@
     <string name="order_recap_remaining_cart_validation_title">Terminez vos courses en validant votre deuxième panier.</string>
     <string name="order_recap_see_remaining_cart">Voir mon panier</string>
     <string name="order_recap_remaining_cart_details">%s produits : <b>%s</b></string>
-    <string name="order_recap_delivery_comment">Commentaire pour la livraison Intermarché</string>
+    <string name="order_recap_delivery_comment">Commentaire pour la livraison</string>
     <string name="order_recap_delivery_phone_bloc_title">Numéro de téléphone​</string>
     <string name="order_recap_delivery_phone_bloc_desc">Ce numéro pourra être utilisé pour vous envoyer des informations sur votre commande.</string>
     <!-- Order recap V2 -->

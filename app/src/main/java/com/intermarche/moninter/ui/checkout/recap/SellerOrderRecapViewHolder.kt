@@ -28,6 +28,7 @@ class SellerOrderRecapViewHolder(val cartSeller: CartSeller,
                                  override val layout: Int = R.layout.seller_order_recap_item_layout,
                                  override val variable: Int = BR.model) : AutobindedViewModel {
 
+    val drawableLeftRes = R.drawable.semi_circle_red
     val recapItems = ObservableArrayList<AutobindedViewModel>()
     val productCountTextRes: Int = R.plurals.op_cart_header_product_number
     val productCountArgs = arrayOf(productsNumber)

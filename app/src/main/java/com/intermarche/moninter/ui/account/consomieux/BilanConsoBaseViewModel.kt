@@ -50,21 +50,9 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     fun getDateSpinnerEntries(context: Context): ArrayList<String> {
         return arrayListOf<String>().apply {
             BilanConsoDateSelected.values().forEach {
-                val suffix = if (it == BilanConsoDateSelected.LAST_YEAR) {
-                    it.dateAssociated.get(Calendar.YEAR).toString()
-                } else {
-                    formatReadableDate(it.dateAssociated)
-                }
-                add(context.getString(it.readablePrefix, suffix))
+                add(context.getString(it.wording))
             }
         }
-    }
-
-    private fun formatReadableDate(calendar: Calendar): String {
-        val day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH))
-        val month = String.format("%02d", calendar.get(Calendar.MONTH) + 1)
-        val year = String.format("%02d", calendar.get(Calendar.YEAR))
-        return "$day/$month/$year"
     }
 
     val clicksListener = object : AdapterView.OnItemSelectedListener {

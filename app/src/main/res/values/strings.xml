@@ -2193,8 +2193,10 @@
 	<string name="conso_mieux_spendable_cta_no_money">Faire le plein d’avantages</string>
 	<string name="conso_mieux_spendable_amount_reset">dont %1$s à dépenser avant le %2$s</string>
 	<string name="conso_mieux_spendable_amount_calcul_date">(solde calculé le %1$s)</string>
-	<string name="conso_mieux_date_since">Depuis le %1$s</string>
-	<string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
+	<string name="conso_mieux_date_month">Sur le mois en cours</string>
+	<string name="conso_mieux_date_trimester">Sur les 3 derniers mois</string>
+	<string name="conso_mieux_date_year">Sur l’année en cours</string>
+	<string name="conso_mieux_date_last_year">Sur l’année précédente</string>
 
 	<!--memo-->
 	<string name="favourite_activity_memo_title">Mes memos de courses</string>

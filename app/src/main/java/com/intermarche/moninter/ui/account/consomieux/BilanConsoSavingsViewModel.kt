@@ -10,19 +10,25 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS_NO_CARD
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.ObservableString
+import com.intermarche.moninter.ui.shared.logic.SearchType
+import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.utils.PriceFormatter
 import timber.log.Timber
 import java.util.*
 
-class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCase, private val userProfile: UserProfile) : ViewModelProvider.Factory {
+class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCase,
+                                        private val userProfile: UserProfile,
+                                        private val storesManager: UserStoresManager) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>): T {
-        return BilanConsoSavingsViewModel(savingsUseCase, userProfile) as T
+        return BilanConsoSavingsViewModel(savingsUseCase, userProfile, storesManager) as T
     }
 }
 
-class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val userProfile: UserProfile) : BilanConsoBaseViewModel(savingsUseCase) {
+class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val userProfile: UserProfile, private val storesManager: UserStoresManager) : BilanConsoBaseViewModel(savingsUseCase) {
 
     val trackingScreen = MutableLiveData<String>()
     val trackingInteraction = MutableLiveData<Pair<Int, String>>()
@@ -31,6 +37,8 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
     val loyaltySaved = ObservableString("-")
     val loyaltyAmount = ObservableDouble(0.0)
     val loyaltyExpanded = ObservableBoolean(false)
+    val isPro = ObservableBoolean(false)
+    val isEcommerce = ObservableBoolean(false)
 
     val immediateDiscountSaved = ObservableString("")
     val immediateDiscountExpanded = ObservableBoolean(false)
@@ -50,6 +58,9 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
                     if (userProfile.getAccount()?.isLoyaltyPending == true) {
                         updateSavedAmount(0.0)
                     }
+                    if (userProfile.getAccount()?.isPro == true) {
+                        isPro.set(true)
+                    }
                     immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
                     totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
                     detailsLoaded.set(true)
@@ -57,6 +68,16 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
                 }, {
                     Timber.e(it)
                 })
+        isEcommerce()
+    }
+
+    private fun isEcommerce() {
+        disposable += observeSearchType(storesManager)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    isEcommerce.set(it == SearchType.TEXT_AND_SCAN)
+                }, { error -> Timber.w(error) })
     }
 
     private fun checkTrackingsInfos() {

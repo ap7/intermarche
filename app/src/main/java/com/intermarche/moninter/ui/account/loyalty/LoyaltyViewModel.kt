@@ -32,20 +32,27 @@ import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EmptyLiveEvent
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.shared.logic.SearchType
+import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import com.intermarche.moninter.utils.goTo
 import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -61,8 +68,9 @@ class LoyaltyViewModelFactory(private val loyaltyRepository: LoyaltyRepository,
                               private val getUserVouchersInteractor: GetUserVouchersInteractor,
                               private val localPreferences: LocalPreferences,
                               private val userSession: UserSession,
-                              private val stickersUseCase: StickersUseCase) {
-    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase)
+                              private val stickersUseCase: StickersUseCase,
+                              private val storesManager: UserStoresManager) {
+    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager)
 }
 
 
@@ -73,13 +81,15 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                        getUserVouchersInteractor: GetUserVouchersInteractor,
                        private val localPreferences: LocalPreferences,
                        private val userSession: UserSession,
-                       private val stickersUseCase: StickersUseCase) : ViewModel(), LifecycleObserver {
+                       private val stickersUseCase: StickersUseCase,
+                       private val storesManager: UserStoresManager) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
      * *********************************************/
     val actionGoToStickersActivity = LiveEvent<String>()
     val actionShowAdvantages = EmptyLiveEvent()
+    val actionGoPromotions = EmptyLiveEvent()
     val actionGoToLinkLoyalty = EmptyLiveEvent()
     val actionGoToCreateLoyalty = EmptyLiveEvent()
     val actionGotoStoreSummary = LiveEvent<Store>()
@@ -484,13 +494,36 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     }
 
     private fun managePro() {
-        emptyState.set(EmptyStateViewModel(
-                titleRes = R.string.loyalty_pro_not_available,
-                infoRes = R.string.loyalty_pro_not_available_explanation,
-                imageRes = R.drawable.img_loyalty
-        ))
-        isLoading.set(false)
-        hasData.set(false)
+        compositeDisposable += observeSearchType(storesManager)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    if (it == SearchType.TEXT_AND_SCAN) {
+                        emptyState.set(EmptyStateViewModel(
+                                titleRes = R.string.conso_mieux_savings_pro_title_ecommerce,
+                                infoRes = R.string.conso_mieux_savings_pro_message_ecommerce,
+                                actions = listOf(ActionViewModel(
+                                        actionRes = R.string.conso_mieux_spendable_cta_money,
+                                        onClick = {
+                                            actionGoPromotions.pushEvent()
+                                        },
+                                        isPrimary = true
+                                )),
+                                imageRes = R.drawable.img_loyalty
+                        ))
+                    } else {
+                        emptyState.set(EmptyStateViewModel(
+                                titleRes = R.string.conso_mieux_savings_pro_title_not_ecommerce,
+                                infoRes = R.string.conso_mieux_savings_pro_message_not_ecommerce,
+                                imageRes = R.drawable.img_loyalty
+                        ))
+                    }
+
+                    isLoading.set(false)
+                    hasData.set(false)
+
+                }, { error -> Timber.w(error) })
+
     }
 
     /* *********************************************

@@ -14,6 +14,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.order.OrderPlacedPageResult
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -25,6 +26,7 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -123,6 +125,13 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         }
         viewModel.actionShowAdvantages.observe(this) {
             openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
+        }
+        viewModel.actionGoPromotions.observe(this) {
+            (intent.extras?.getSerializable(CUSTOM_CONTEXT) as? Type)?.let {
+                goTo(ShopActivity.createIntent(this, PROMOTION_SHOP_ID, contextType = it))
+            } ?: kotlin.run {
+                goTo(ShopActivity.createIntent(this, PROMOTION_SHOP_ID))
+            }
         }
         viewModel.actionGoToLinkLoyalty.observe(this) {
             onLinkLoyalty(false, null)

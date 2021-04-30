@@ -718,8 +718,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession, stickersUseCase: StickersUseCase): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase)
+    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository, getUserVouchersInteractor: GetUserVouchersInteractor, localPreferences: LocalPreferences, userSession: UserSession, stickersUseCase: StickersUseCase, storesManager: UserStoresManager): LoyaltyViewModelFactory {
+        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository, getUserVouchersInteractor, localPreferences, userSession, stickersUseCase, storesManager)
     }
 
 
@@ -1046,8 +1046,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideBilanConsoSavingsFactory(savingsUseCase: SavingsUseCase, userProfile: UserProfile): BilanConsoSavingsViewModelFactory {
-        return BilanConsoSavingsViewModelFactory(savingsUseCase, userProfile)
+    fun provideBilanConsoSavingsFactory(savingsUseCase: SavingsUseCase, userProfile: UserProfile, storesManager: UserStoresManager): BilanConsoSavingsViewModelFactory {
+        return BilanConsoSavingsViewModelFactory(savingsUseCase, userProfile, storesManager)
     }
 
     @Provides

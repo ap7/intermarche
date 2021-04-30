@@ -2184,6 +2184,10 @@
 	<string name="conso_mieux_savings_cta_no_card">Créer / activer ma carte​</string>
 	<string name="conso_mieux_savings_cta_explanation">Faites le plein d’avantages avec\nla carte de fidélité Intermarché !​​</string>
 	<string name="conso_mieux_savings_cta_explanation_subtext">Cumulez des euros grâce à vos achats du quotidien et utilisez votre solde sur vos prochaines courses.​</string>
+	<string name="conso_mieux_savings_pro_title_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
+	<string name="conso_mieux_savings_pro_message_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment !</string>
+	<string name="conso_mieux_savings_pro_title_not_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
+	<string name="conso_mieux_savings_pro_message_not_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment en magasin !</string>
 	<string name="conso_mieux_saved">Mes € économisés</string>
 	<string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
 	<string name="conso_mieux_savings_part_ri">Remises immédiates</string>

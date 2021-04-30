@@ -24,10 +24,16 @@ class AccountConsoMieuxViewModel(private val userProfile: UserProfile) : ViewMod
     }
 
     fun spendableClicked() {
-        redirectionLiveData.value = if (userProfile.hasLoyaltyCard()) {
-            ConsoMieuxRedirection.SPENDABLE
-        } else {
-            ConsoMieuxRedirection.LOYALTY
+        redirectionLiveData.value = when {
+            userProfile.getAccount()?.isPro ?: false -> {
+                ConsoMieuxRedirection.LOYALTY
+            }
+            userProfile.hasLoyaltyCard() -> {
+                ConsoMieuxRedirection.SPENDABLE
+            }
+            else -> {
+                ConsoMieuxRedirection.LOYALTY
+            }
         }
     }
 

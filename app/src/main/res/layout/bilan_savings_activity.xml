@@ -292,7 +292,7 @@
 
 			<Button
 				android:id="@+id/cta_promos"
-				visible="@{model.hasCard}"
+				visible="@{model.hasCard &amp;&amp; !model.isPro()}"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
 				android:layout_marginHorizontal="@dimen/value_16dp"
@@ -309,7 +309,7 @@
 
 			<LinearLayout
 				android:id="@+id/container_no_card"
-				visible="@{!model.hasCard}"
+				visible="@{!model.hasCard &amp;&amp; !model.isPro()}"
 				android:layout_width="@dimen/value_0dp"
 				android:layout_height="260dp"
 				android:layout_marginBottom="@dimen/value_16dp"
@@ -347,6 +347,54 @@
 					android:fontFamily="@font/opensans_semibold"
 					android:onClick="@{() -> model.clickFid()}"
 					android:text="@string/conso_mieux_savings_cta_no_card"
+					android:textSize="@dimen/value_15sp"
+					app:layout_constraintEnd_toEndOf="parent"
+					app:layout_constraintStart_toStartOf="parent"
+					app:layout_constraintTop_toBottomOf="@id/separator_immediate_desc"
+					tools:text="@string/conso_mieux_savings_cta_no_card" />
+
+			</LinearLayout>
+
+			<LinearLayout
+				android:id="@+id/container_pro"
+				visible="@{model.isPro()}"
+				android:layout_width="@dimen/value_0dp"
+				android:layout_height="260dp"
+				android:layout_marginBottom="@dimen/value_16dp"
+				android:background="@color/light_background_grey"
+				android:orientation="vertical"
+				android:paddingHorizontal="@dimen/value_16dp"
+				app:layout_constraintBottom_toBottomOf="parent"
+				app:layout_constraintEnd_toEndOf="parent"
+				app:layout_constraintStart_toStartOf="parent"
+				tools:visibility="visible">
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginHorizontal="@dimen/value_4dp"
+					android:layout_marginTop="@dimen/value_40dp"
+					android:fontFamily="@font/opensans_bold"
+					android:text="@{model.isEcommerce() ? @string/conso_mieux_savings_pro_title_ecommerce : @string/conso_mieux_savings_pro_title_not_ecommerce}"
+					android:textSize="@dimen/value_15sp" />
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginHorizontal="@dimen/value_4dp"
+					android:layout_marginTop="@dimen/value_24dp"
+					android:fontFamily="@font/opensans_regular"
+					android:text="@{model.isEcommerce() ? @string/conso_mieux_savings_pro_message_ecommerce : @string/conso_mieux_savings_pro_message_not_ecommerce}"
+					android:textSize="@dimen/value_12sp" />
+
+				<Button
+					visible="@{model.isEcommerce()}"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="@dimen/value_32dp"
+					android:fontFamily="@font/opensans_semibold"
+					android:onClick="@{() -> model.clickShopping()}"
+					android:text="@string/conso_mieux_savings_cta_card"
 					android:textSize="@dimen/value_15sp"
 					app:layout_constraintEnd_toEndOf="parent"
 					app:layout_constraintStart_toStartOf="parent"

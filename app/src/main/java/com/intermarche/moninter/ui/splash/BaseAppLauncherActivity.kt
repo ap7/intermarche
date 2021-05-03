@@ -1,12 +1,13 @@
 package com.intermarche.moninter.ui.splash
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
 import com.batch.android.Batch
-import com.intermarche.moninter.data.util.UniqueIdGenerator
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.batch.android.Batch.Messaging
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -17,6 +18,7 @@ import com.intermarche.moninter.domain.product.details.GetProductDetailsInteract
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.system.ShortcutToIntentMapper
 import com.intermarche.moninter.system.UriToIntentMapper
@@ -25,6 +27,7 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.monInterApplication
 import timber.log.Timber
 import javax.inject.Inject
@@ -41,6 +44,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
     @Inject lateinit var syncer: ShoppingCartSyncer
     @Inject lateinit var userProfile: UserProfile
     @Inject lateinit var notificationsManager: MobileNotificationsManager
+    @Inject lateinit var uniqueIdGenerator: UniqueIdGenerator
 
     companion object {
         private const val batchAlreadyResetPrefKey = "batch_already_reset"
@@ -49,10 +53,19 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
     private lateinit var batchSharedPefs: SharedPreferences
     var couldLaunchNextActivity: Boolean = true
 
+
+    @SuppressLint("CheckResult")
     override fun onCreate(savedInstanceState: Bundle?) {
         Messaging.setDoNotDisturbEnabled(true)
+        injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
-        UniqueIdGenerator.determineAdvertisingInfo(this)
+        uniqueIdGenerator.observeAdvertisingInfo()
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe({
+                           },
+                           {
+                               Timber.e(it)
+                           })
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
     }
 

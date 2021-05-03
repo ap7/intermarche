@@ -1,6 +1,8 @@
 package com.intermarche.moninter.di
 
+import android.content.Context
 import com.google.gson.Gson
+import com.intermarche.moninter.data.UniqueIdGeneratorImp
 import com.intermarche.moninter.data.network.DynamicPositionsRepositoryImp
 import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
@@ -11,6 +13,7 @@ import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ResetAppDataManager
 import com.intermarche.moninter.domain.ResetAppDataUseCase
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.AccountService
@@ -42,6 +45,8 @@ import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
+import com.intermarche.moninter.domain.dmp.DmpRepository
+import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
@@ -423,5 +428,15 @@ class DomainModule {
             storeLocalRepository: UserLocalStoreRepository
     )
         = GasStationUseCase(gasStationRepository, storeLocalRepository)
+
+    @Provides
+    @Singleton
+    fun provideUniqueIdGenerator(context: Context): UniqueIdGenerator {
+        return UniqueIdGeneratorImp(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDmpUseCase(uniqueIdGenerator: UniqueIdGenerator, dmpRepository: DmpRepository): DmpTagUseCase = DmpTagUseCase(dmpRepository, uniqueIdGenerator)
 }
 

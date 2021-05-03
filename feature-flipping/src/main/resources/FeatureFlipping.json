@@ -299,6 +299,10 @@
       "id": "fiche_carburant",
       "name": "Fiche carburant",
       "isEnabled": true
+    },{
+      "id": "WIP_Weborama",
+      "name": "dmp",
+      "isEnabled": true
     }
   ]
 }

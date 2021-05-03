@@ -80,6 +80,7 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.GaCheckbox
+import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
 import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.splash.view.SplashFidHelperActivity
@@ -112,6 +113,7 @@ interface AppComponent {
     fun checkoutComponentBuilder(): CheckoutComponent.Builder
 
     fun inject(activity: BuildTypeActivity)
+    fun inject(activity: BaseAppLauncherActivity)
     fun inject(activity: SplashFidHelperActivity)
     fun inject(activity: StoreDetailActivity)
     fun inject(activity: StoreLocatorActivity)

@@ -140,6 +140,7 @@ import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.newcheckout.DeliveriesRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
@@ -208,7 +209,6 @@ import dagger.Module
 import dagger.Provides
 import org.threeten.bp.Duration
 import org.threeten.bp.temporal.ChronoUnit
-import org.threeten.bp.temporal.TemporalAmount
 import java.io.File
 import javax.inject.Singleton
 
@@ -692,8 +692,8 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideFireBaseTagManager(firebaseAnalytics: FirebaseAnalytics): FireBaseTagManager {
-        return FireBaseTagManager(firebaseAnalytics)
+    fun provideFireBaseTagManager(firebaseAnalytics: FirebaseAnalytics, dmpTagUseCase: DmpTagUseCase, context: Context): FireBaseTagManager {
+        return FireBaseTagManager(firebaseAnalytics, dmpTagUseCase, context)
     }
 
     @Provides

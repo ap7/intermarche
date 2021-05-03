@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network
 
-import com.intermarche.moninter.data.util.UniqueIdGenerator
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import okhttp3.Interceptor
@@ -16,7 +16,8 @@ import timber.log.Timber
 class ItmInterceptor(private val tokenProvider: TokenProvider,
                      private val config: Config,
                      private val reporter: ExceptionReporter,
-                     private val onlinePreferences: OnlinePreferences) : Interceptor {
+                     private val onlinePreferences: OnlinePreferences,
+                     private val uniqueIdGenerator: UniqueIdGenerator) : Interceptor {
 
     companion object {
         const val PLATFORM_HEADER = "X-Red-Device"
@@ -112,10 +113,10 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
                     .apply {
                         if (request.header(PLATFORM_HEADER) == null) addHeader(PLATFORM_HEADER, config.platformId)
                         addHeader(VERSION_HEADER, config.appVersion)
-                        UniqueIdGenerator.getSessionId()?.let {
+                        uniqueIdGenerator.getSessionId()?.let {
                             addHeader(SESSION_ID_HEADER, it)
                         }
-                        UniqueIdGenerator.deviceIdentifier?.let {
+                        uniqueIdGenerator.deviceIdentifier?.let {
                             addHeader(DEVICE_ID_HEADER, it)
                         }
                         accessToken?.let {

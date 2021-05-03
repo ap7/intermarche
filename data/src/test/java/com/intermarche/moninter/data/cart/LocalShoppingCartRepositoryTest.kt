@@ -9,7 +9,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventType.QUANTITY_MKP
 import com.intermarche.moninter.data.cart.DaoCartEventType.SNAPSHOT
 import com.intermarche.moninter.data.cart.DaoCartEventType.SUBSTITUTION
 import com.intermarche.moninter.data.network.product.Data
-import com.intermarche.moninter.data.util.UniqueIdGenerator
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CartType.ITM

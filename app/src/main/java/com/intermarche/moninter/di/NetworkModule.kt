@@ -32,6 +32,8 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.newcheckout.CheckoutTunnelApi
 import com.intermarche.moninter.data.network.datalayer.DataLayerApi
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
+import com.intermarche.moninter.data.network.dmp.DmpApi
+import com.intermarche.moninter.data.network.dmp.DmpRepositoryImp
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.gasstation.GasStationApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
@@ -52,6 +54,8 @@ import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UniqueIdGenerator
+import com.intermarche.moninter.domain.dmp.DmpRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
@@ -103,8 +107,8 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideItmInterceptor(tokenProvider: TokenProvider,reporter: ExceptionReporter,onlinePreferences: OnlinePreferences) =
-            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION),reporter,onlinePreferences)
+    fun provideItmInterceptor(tokenProvider: TokenProvider, reporter: ExceptionReporter, onlinePreferences: OnlinePreferences, uniqueIdGenerator: UniqueIdGenerator) =
+            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION), reporter, onlinePreferences, uniqueIdGenerator)
 
     @Provides
     @Singleton
@@ -456,4 +460,21 @@ class NetworkModule {
         return buildRetrofit(okHttpClient, urlEnvConfig.gasStationBaseUrl, gsonConverterFactory)
                 .create(GasStationApi::class.java)
     }
+
+    @Provides
+    @Singleton
+    fun provideDmpApi(urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): DmpApi {
+        val okHttpClient = OkHttpClient.Builder()
+                .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
+                .readTimeout(READ_TIMEOUT, SECONDS)
+                .addInterceptor(HttpLoggingInterceptor().apply {
+                    level = if (BuildConfig.DEBUG) BODY else NONE
+                }).build()
+        return buildRetrofit(okHttpClient, urlEnvConfig.dmpBaseUrl, gsonConverterFactory)
+                .create(DmpApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDmpRepository(dmpApi: DmpApi): DmpRepository = DmpRepositoryImp(dmpApi)
 }

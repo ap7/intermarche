@@ -38,7 +38,8 @@ class UrlEnvConfig private constructor(
         val paymentBaseUrl: String,
         val smartConsoPrefrencesUrl: String,
         val appVersionBaseUrl: String,
-        val gasStationBaseUrl: String
+        val gasStationBaseUrl: String,
+        val dmpBaseUrl:String="https://wamfactory.solution.weborama.fr"
 ) {
 
 

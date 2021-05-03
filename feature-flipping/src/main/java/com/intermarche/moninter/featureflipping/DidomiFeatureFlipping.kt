@@ -1,4 +1,5 @@
 package com.intermarche.moninter.featureflipping
+
 import kotlin.properties.Delegates
 
 object DidomiFeatureFlipping {
@@ -12,8 +13,13 @@ object DidomiFeatureFlipping {
         if (oldValue != newValue) adjustEnabledListener?.invoke(newValue)
     })
 
+    var dmpEnabled by Delegates.observable(!(FeatureFlippingConfig.isDidomiEnabled()), { _, oldValue, newValue ->
+        if (oldValue != newValue) dmpEnabledListener?.invoke(newValue)
+    })
+
     var contentSquareEnableListener: ((Boolean) -> Unit)? = null
     var googleAnalyticsEnableListener: ((Boolean) -> Unit)? = null
     var adjustEnabledListener: ((Boolean) -> Unit)? = null
+    var dmpEnabledListener: ((Boolean) -> Unit)? = null
 
 }

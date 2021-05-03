@@ -10,6 +10,7 @@ import android.os.Build.VERSION
 import android.os.Build.VERSION_CODES
 import android.os.Bundle
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.preference.PreferenceManager
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustConfig
 import com.batch.android.Batch
@@ -33,6 +34,7 @@ import com.intermarche.moninter.app.Vendors.AB_Tasty
 import com.intermarche.moninter.app.Vendors.Capital_Data
 import com.intermarche.moninter.app.Vendors.Content_Square
 import com.intermarche.moninter.app.Vendors.Criteo
+import com.intermarche.moninter.app.Vendors.DMP
 import com.intermarche.moninter.app.Vendors.FaceBook
 import com.intermarche.moninter.app.Vendors.Google
 import com.intermarche.moninter.app.Vendors.GoogleAnalytics
@@ -77,6 +79,7 @@ class MonInterApplication : BuildTypeApplication() {
     companion object {
         const val SHOW_RATING_POPUP = "show_rating_popup"
         const val RATING_POPUP_TITLE = "notation"
+        const val CONSENT_KEY = "IABTCF_TCString"
     }
 
     val injector by unsafeLazy { DaggerComponentInjector(this) }
@@ -85,7 +88,7 @@ class MonInterApplication : BuildTypeApplication() {
     private lateinit var appInitializer: AppInitializer
     private val lifecycleInterceptor = LifeCycleInterceptor()
 
-    var isUsabillaInitialized : Boolean = false
+    var isUsabillaInitialized: Boolean = false
 
     val vendors = enumValues<Vendors>()
 
@@ -140,7 +143,7 @@ class MonInterApplication : BuildTypeApplication() {
                 val idField = R.string::class.java.getDeclaredField(key);
                 idField.getInt(idField);
             } catch (e: java.lang.Exception) {
-                 -1
+                -1
             }
         }
     }
@@ -219,6 +222,7 @@ class MonInterApplication : BuildTypeApplication() {
     }
 
     private fun loadVendors() {
+        PreferenceManager.getDefaultSharedPreferences(this).getString("IABTCF_TCString", null);
         vendors.forEach {
             when (it) {
                 Criteo -> {
@@ -270,6 +274,14 @@ class MonInterApplication : BuildTypeApplication() {
                         DidomiFeatureFlipping.adjustEnabled = true
                     }
 
+                }
+                Google -> {
+
+                }
+                DMP -> {
+                    checkVendorAndInit(it.idDidomi) {
+                        DidomiFeatureFlipping.dmpEnabled = true
+                    }
                 }
             }
         }
@@ -415,7 +427,7 @@ class MonInterApplication : BuildTypeApplication() {
         }
     }
 
-    fun isAppOnForeground() : Boolean {
+    fun isAppOnForeground(): Boolean {
         return lifecycleInterceptor.visibleActivities.size > 0
     }
 
@@ -489,7 +501,8 @@ enum class Vendors(val idDidomi: String) {
     Content_Square("c:contentsquare"),
     Capital_Data("c:capitalda-pHwaTZQJ"),
     AB_Tasty("c:abtasty-iGwQfEXM"),
-    Adjust("c:adjustad4-B7mnaLDj")
+    Adjust("c:adjustad4-B7mnaLDj"),
+    DMP("284")
 }
 
 class ITMTokenReceiver : BroadcastReceiver() {

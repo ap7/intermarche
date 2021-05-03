@@ -16,7 +16,7 @@ import com.intermarche.moninter.data.cart.snapshotEvent
 import com.intermarche.moninter.data.cart.substitutionEvent
 import com.intermarche.moninter.data.network.cart.newcart.CartApi
 import com.intermarche.moninter.data.network.product.Data
-import com.intermarche.moninter.data.util.UniqueIdGenerator
+import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CartType.ITM

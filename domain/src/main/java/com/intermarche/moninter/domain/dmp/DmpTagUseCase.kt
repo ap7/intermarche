@@ -1,0 +1,43 @@
+package com.intermarche.moninter.domain.dmp
+
+import android.os.Bundle
+import com.intermarche.moninter.domain.UniqueIdGenerator
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import io.reactivex.Completable
+import org.json.JSONObject
+
+class DmpTagUseCase(private val dmpRepository: DmpRepository, private val uniqueIdGenerator: UniqueIdGenerator) {
+
+    fun sendTag(conset: String?, grpd: Boolean, bundle: Bundle, userIdSha256: String?, userIdRcuSha256: String?, eventType: String): Completable {
+        if (userIdRcuSha256 != null) {
+            bundle.putString("user_id_rcu_sha256", userIdRcuSha256)
+        }
+        if (userIdSha256 != null) {
+            bundle.putString("user_id_sha256", userIdSha256)
+        }
+        bundle.putString("event", eventType)
+        return uniqueIdGenerator.observeAdvertisingInfo()
+                .flatMapCompletable {
+                    dmpRepository.sendTag(it, bundle.toJson().toString(), conset, grpd)
+                }
+                .subscribeOn(ItmSchedulers.io())
+
+    }
+}
+
+fun Bundle.toJson(): JSONObject {
+    val jsonObject = JSONObject()
+    this.keySet().forEach { key ->
+        val value = this.get(key)
+        if (key != null && value != null) {
+            val warpedValue = JSONObject.wrap(when (value) {
+                                                  is Bundle -> value.toJson()
+                                                  is Array<*> -> value.mapNotNull { if (it is Bundle) it.toJson() else it }
+                                                  is ArrayList<*> -> value.mapNotNull { if (it is Bundle) it.toJson() else it }
+                                                  else -> value
+                                              })
+            jsonObject.put(key, warpedValue)
+        }
+    }
+    return jsonObject
+}

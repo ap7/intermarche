@@ -156,7 +156,7 @@
       "isEnabled": true
     },
     {
-      "id": "PEL_means_of_payment",
+      "id": "PEL_Wallet",
       "name": "PEL moyen de payment",
       "isEnabled": false
     },

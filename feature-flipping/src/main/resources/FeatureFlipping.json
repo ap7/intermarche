@@ -76,11 +76,6 @@
       "isEnabled": true
     },
     {
-      "id": "max_payment_reached",
-      "name": "max payement atteint",
-      "isEnabled": false
-    },
-    {
       "id": "en_ce_moment",
       "name": "Avantage En ce moment",
       "isEnabled": true

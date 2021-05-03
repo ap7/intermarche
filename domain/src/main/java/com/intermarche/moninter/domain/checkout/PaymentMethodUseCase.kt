@@ -70,14 +70,12 @@ class PaymentMethodUseCase(
 
     @Throws(OnlineMaxOrderAmountReachedException::class)
     fun validateAmount(totalCommand: Double): Boolean {
-        if (FeatureFlippingConfig.isMaxPaymentReachedEnabled()) {
-            val paymentOption = checkoutInfosRepository.checkoutData.getMethod()?.paymentsList
-                    ?.first { it.type == checkoutInfosRepository.checkoutData.paymentType }
+        val paymentOption = checkoutInfosRepository.checkoutData.getMethod()?.paymentsList
+                ?.first { it.type == checkoutInfosRepository.checkoutData.paymentType }
 
-            if (paymentOption != null && paymentOption.isBlockingOrderAmount
-                    && totalCommand < paymentOption.maxOrderAmount) {
-                throw OnlineMaxOrderAmountReachedException(paymentOption.maxOrderAmount)
-            }
+        if (paymentOption != null && paymentOption.isBlockingOrderAmount
+                && totalCommand < paymentOption.maxOrderAmount) {
+            throw OnlineMaxOrderAmountReachedException(paymentOption.maxOrderAmount)
         }
         return true
     }

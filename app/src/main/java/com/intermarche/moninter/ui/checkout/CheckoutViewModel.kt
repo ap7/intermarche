@@ -30,8 +30,8 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.ErrorMapper
+import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -70,8 +70,6 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.BaseShoppingCartViewModel
-import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
-import com.intermarche.moninter.ui.cart.view.generateGlobalBenefitsList
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -685,7 +683,7 @@ class OnlineMaximumOrderAmountReached(val maxOrderAmount: String?) : DeliveryMet
 fun PaymentBenefit.reductionAmount() = if (isImmediate) (this as BenefitCode.DiscountBenefit).discountAmount else .0
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): DeliveryMethodAvailabilityStatus {
-    return if (paymentsList.size == 1 && FeatureFlippingConfig.isMaxPaymentReachedEnabled()) {
+    return if (paymentsList.size == 1) {
         val paymentOption = paymentsList[0]
         if (paymentOption.type == ONLINE && paymentOption.isBlockingOrderAmount && paymentOption.maxOrderAmount < amountCart) {
             OnlineMaximumOrderAmountReached(maxOrderAmount = PriceFormatter.format(Locale.FRANCE, currency, paymentOption.maxOrderAmount))

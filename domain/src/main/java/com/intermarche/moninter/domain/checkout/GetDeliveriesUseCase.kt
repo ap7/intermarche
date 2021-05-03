@@ -71,7 +71,7 @@ class GetDeliveriesUseCase(
             paymentsOptions.maxBy {
                 it.maxOrderAmount
             }?.maxOrderAmount?.let {
-                if (shoppingCart.totalPriceItm > it && FeatureFlippingConfig.isMaxPaymentReachedEnabled()) throw StorePaimentOnlineOnlyMaxReachedException(it)
+                if (shoppingCart.totalPriceItm > it) throw StorePaimentOnlineOnlyMaxReachedException(it)
             }
         }
     }

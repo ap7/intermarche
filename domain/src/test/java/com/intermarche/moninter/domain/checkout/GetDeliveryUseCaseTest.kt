@@ -332,7 +332,6 @@ class GetDeliveryUseCaseTest {
         val productPrice = 4000.0
 
         givenFFMarketplacev2(true)
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMaxPaymentReachedId()), any())).willReturn(true)
         given(deliveriesRepository.getDeliveries(any())).willReturn(Single.just(buildDeliveriesResponse(maxOrderAmount = maxOrderAmount)))
         given(shoppingCart.totalPriceItm).willReturn(productPrice)
 
@@ -350,7 +349,6 @@ class GetDeliveryUseCaseTest {
         val productPrice = 4000.0
 
         givenFFMarketplacev2(false)
-        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getMaxPaymentReachedId()), any())).willReturn(true)
         given(deliveryMethodsRepository.getDeliveryMethods(any())).willReturn(Single.just(buildDeliveryMethodsResponse(maxOrderAmount = maxOrderAmount)))
         given(shoppingCart.totalPriceItm).willReturn(productPrice)
 

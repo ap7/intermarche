@@ -410,8 +410,6 @@ class CheckoutViewModelTest {
     @Test
     fun should_delivery_method_be_available_legacy() {
         //given
-        given(FeatureFlippingConfig.isMaxPaymentReachedEnabled()).willAnswer { false }
-
         val deliveryMethod = mock<DeliveryMethod>()
 
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
@@ -424,7 +422,6 @@ class CheckoutViewModelTest {
     @Test
     fun should_delivery_method_not_be_available_legacy() {
         //given
-        given(FeatureFlippingConfig.isMaxPaymentReachedEnabled()).willAnswer { false }
         val deliveryMethod = mock<DeliveryMethod>()
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
         //when
@@ -437,7 +434,6 @@ class CheckoutViewModelTest {
     fun should_delivery_method_not_be_available() {
         //given
         val deliveryMethod = mock<DeliveryMethod>()
-        given(FeatureFlippingConfig.isMaxPaymentReachedEnabled()).willAnswer { true }
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
         given(deliveryMethod.paymentsList).willAnswer { listOf(deliveryMethodsData.payment) }
         val deliveryMethod2 = deliveryMethodsData.shippingOption.copy(paymentsList = listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(10.0)))
@@ -452,7 +448,6 @@ class CheckoutViewModelTest {
     @Test
     fun should_compute_min_amount_label() {
         //given
-        given(FeatureFlippingConfig.isMaxPaymentReachedEnabled()).willAnswer { true }
         val deliveryMethod = mock<DeliveryMethod>()
         given(deliveryMethod.minAmount).willAnswer { 30.0 }
         //when
@@ -679,7 +674,7 @@ class CheckoutViewModelTest {
                                            orderTypeId = "COMMANDE",
                                            paymentType = PaymentOption.Type.TERMINAL)
 
-        given(paymentUseCase.placeOrderOffline()).will{
+        given(paymentUseCase.placeOrderOffline()).will {
             Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
         //when
@@ -719,7 +714,7 @@ class CheckoutViewModelTest {
                                            orderTypeId = "COMMANDE",
                                            paymentType = PaymentOption.Type.TERMINAL)
 
-        given(paymentUseCase.placeOrderOffline()).will{
+        given(paymentUseCase.placeOrderOffline()).will {
             Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
 
@@ -738,7 +733,7 @@ class CheckoutViewModelTest {
         viewModel.form.pickedSlot = fullMock()
         viewModel.form.pickedDeliveryMethod = fullMock()
 
-        given(paymentUseCase.placeOrderOffline()).will{
+        given(paymentUseCase.placeOrderOffline()).will {
             Single.create<OrderRecap> { emitter -> emitter.onError(Exception()) }
         }
 
@@ -795,7 +790,7 @@ class CheckoutViewModelTest {
                                            paymentType = PaymentOption.Type.ONLINE,
                                            paymentCard = PaymentCard.CB)
 
-        given(paymentUseCase.placeOrderOnline()).will{
+        given(paymentUseCase.placeOrderOnline()).will {
             Single.create<OrderPaymentRedirection> { emitter -> emitter.onSuccess(orderPaymentRedirection) }
         }
         //when
@@ -1019,8 +1014,10 @@ class CheckoutViewModelTest {
         verify(placeOrderService).orderWasPaid()
     }
 
-    private fun checkoutViewModel(checkoutMethods: DeliveryMethods = checkoutMethod,
-                                  shoppingCartSummary: ShoppingCartSummary = this.shoppingCartSummary): CheckoutViewModel {
+    private fun checkoutViewModel(
+            checkoutMethods: DeliveryMethods = checkoutMethod,
+            shoppingCartSummary: ShoppingCartSummary = this.shoppingCartSummary
+    ): CheckoutViewModel {
         return CheckoutViewModel(checkoutInfosRepository = mock(),
                                  checkoutMethods = checkoutMethods,
                                  couponRepository = couponRepository,

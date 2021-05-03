@@ -12,10 +12,12 @@ import com.github.mikephil.charting.data.PieEntry
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.BilanReportsActivityBinding
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -46,6 +48,9 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
                     SavingsRedirection.QUESTIONNAIRE -> {
                         goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
                     }
+                    SavingsRedirection.SHOPPING -> {
+                        goTo(ShopActivity.createIntent(this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT))
+                    }
                 }
             }
         })
@@ -69,6 +74,7 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
             description.isEnabled = false
             legend.isEnabled = false
             isRotationEnabled = false
+            rotationAngle = 0f
             holeRadius = 65f
         }
     }
@@ -77,7 +83,9 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
         val entries: ArrayList<PieEntry> = ArrayList()
         val colorsSet: ArrayList<Int> = ArrayList()
 
-        count.forEach {
+        count.entries.sortedBy {
+            it.value
+        }.reversed().forEach {
             val pieEntry = PieEntry(it.value.toFloat(), it.key.labelHeader)
             entries.add(pieEntry)
             colorsSet.add(Color.parseColor(it.key.color))

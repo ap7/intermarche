@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.consomieux
 
 import android.content.Context
 import androidx.databinding.ObservableArrayList
+import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -35,11 +36,17 @@ class BilanConsoReportsViewModel(reportsUseCase: ReportsUseCase,
     val scoreSelectedList = ObservableArrayList<BilanConsoProductsScoreViewHolder>()
     var currentReports: BilanConsoReports? = null
 
+    val emptyStateVisibility = ObservableBoolean(false)
+
     private val mapOrderQuantity: HashMap<ScoreLevel, Int> = HashMap()
     private val scoreLevels = arrayListOf<ScoreLevel>()
 
     fun onClickQuestionnaire() {
         livedataRedirection.value = SavingsRedirection.QUESTIONNAIRE
+    }
+
+    fun onClickShopping() {
+        livedataRedirection.value = SavingsRedirection.SHOPPING
     }
 
     fun onClickCenterPie() {
@@ -58,7 +65,7 @@ class BilanConsoReportsViewModel(reportsUseCase: ReportsUseCase,
                     .subscribe({ report ->
                         currentReports = report
                         getScoreByType()
-                        detailsLoaded.set(true)
+
                     }, {
                         Timber.e(it)
                     }))
@@ -72,15 +79,21 @@ class BilanConsoReportsViewModel(reportsUseCase: ReportsUseCase,
                     Observable.fromIterable(it.reversed())
                 }
                 .filter {
-                    it.max != null && it.color != null && ((it.min != null && it.labelHeader != null))
+                    it.max != null && it.color != null && ((it.labelHeader != null))
                 }
                 .subscribe({
                     sortOrdersByScore(it)
                 }, {
                     Timber.e("Error while fetching scores", it)
                 }, {
-                    ordersSorted.postValue(mapOrderQuantity)
-                    prepareDetailList()
+                    if (mapOrderQuantity.isEmpty()) {
+                        emptyStateVisibility.set(true)
+                    } else {
+                        emptyStateVisibility.set(false)
+                        ordersSorted.postValue(mapOrderQuantity)
+                        prepareDetailList()
+                    }
+                    detailsLoaded.set(true)
                 }))
     }
 

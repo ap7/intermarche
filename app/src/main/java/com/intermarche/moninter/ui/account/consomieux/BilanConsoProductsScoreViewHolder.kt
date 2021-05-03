@@ -15,7 +15,13 @@ class BilanConsoProductsScoreViewHolder(val quantity: Int,
 
 
     val productScoreInnit = ProductScoreInnit(scoreLevel.min?.toFloat() ?: 0f, scoreLevel.key
-            ?: "", scoreLevel)
+            ?: "", scoreLevel).apply {
+        scoreLevel?.let {
+           if (it.key == "avoid") {
+               it.color = "#a30000"
+           }
+        }
+    }
 
     val productQuantity = "$quantity produits"
 

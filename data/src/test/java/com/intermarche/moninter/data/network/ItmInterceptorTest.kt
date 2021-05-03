@@ -35,7 +35,7 @@ class ItmInterceptorTest {
         mockServer = MockServer().apply { start() }
         appVersion = "v1"
         platformId = "platformId"
-        itmInterceptor = ItmInterceptor(tokenProvider, Config(platformId, appVersion),mock(),mock())
+        itmInterceptor = ItmInterceptor(tokenProvider, Config(platformId, appVersion),mock(),mock(), mock())
         given(tokenProvider.isUserConnected()).willAnswer { true }
         okHttpClient = OkHttpClient()
                 .newBuilder()
@@ -76,7 +76,7 @@ class ItmInterceptorTest {
          okHttpClient.newCall(baseRequest).execute()
 
         val request = mockServer.takeRequest()
-        
+
         assertEquals("Bearer ${mockAuthProfile.accessToken}", request.getHeader("Authorization"))
     }
 

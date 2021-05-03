@@ -56,20 +56,30 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
                         savings.loyaltyCardSpentAmount?.let {
                             updateSavedAmount(it)
                         }
-                       if (userProfile.getAccount()?.isLoyaltyPending == true) {
-                        updateSavedAmount(0.0)
-                    }
-                    if (userProfile.getAccount()?.isPro == true) {
-                        isPro.set(true)
-                    }
-                    immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
-                    totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
-                    detailsLoaded.set(true)
-                    checkTrackingsInfos()
+                        if (userProfile.getAccount()?.isLoyaltyPending == true) {
+                            updateSavedAmount(0.0)
+                        }
+                        if (userProfile.getAccount()?.isPro == true) {
+                            isPro.set(true)
+                        }
+                        immediateDiscountSaved.set(PriceFormatter.format(price = savings.immediateDiscountAmount))
+                        totalSaved.set(PriceFormatter.format(price = savings.totalSavedAmount))
+                        detailsLoaded.set(true)
+                        checkTrackingsInfos()
+                        isEcommerce()
                     }, {
                         Timber.e(it)
                     })
         }
+    }
+
+    private fun isEcommerce() {
+        disposable += observeSearchType(storesManager)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    isEcommerce.set(it == SearchType.TEXT_AND_SCAN)
+                }, { error -> Timber.w(error) })
     }
 
     private fun checkTrackingsInfos() {

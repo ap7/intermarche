@@ -2188,6 +2188,9 @@
 	<string name="conso_mieux_savings_pro_message_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment !</string>
 	<string name="conso_mieux_savings_pro_title_not_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
 	<string name="conso_mieux_savings_pro_message_not_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment en magasin !</string>
+	<string name="conso_mieux_reports_empty_title">Vous n’avez pas encore acheté de produits Intermarché !</string>
+	<string name="conso_mieux_reports_empty_message">Si vous avez effectué des achats, sélectionnez une période antérieure afin de retrouver les informations détaillées de votre consommation.</string>
+	<string name="conso_mieux_reports_shopping">Accéder aux rayons</string>
 	<string name="conso_mieux_saved">Mes € économisés</string>
 	<string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
 	<string name="conso_mieux_savings_part_ri">Remises immédiates</string>
@@ -2203,7 +2206,8 @@
 	<string name="conso_mieux_date_year">Sur l’année en cours</string>
 	<string name="conso_mieux_date_last_year">Sur l’année précédente</string>
 	<string name="conso_mieux_reports_questionnaire_fill">Vous souhaitez personnaliser vos resultats ? Dites-nous en plus sur vos préférences alimentaires pour nous aider à affiner les résultats.</string>
-	<string name="conso_mieux_reports_questionnaire_fill_cta">Compléter mes préférences.</string>
+	<string name="conso_mieux_reports_questionnaire_fill_cta_standard">Renseigner mes préférences.</string>
+	<string name="conso_mieux_reports_questionnaire_fill_cta_perso">Compléter mes préférences.</string>
 	<string name="conso_mieux_date_since">Depuis le %1$s</string>
 	<string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
 

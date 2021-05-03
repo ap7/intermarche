@@ -154,7 +154,7 @@
 				android:textSize="10sp"
 				app:layout_constraintStart_toStartOf="@id/text_card_title"
 				app:layout_constraintTop_toBottomOf="@id/text_card_title"
-				tools:text="dont 11,76 € à depenser avant le 28/02/2021"
+				tools:text="dont 11,76 € à dépenser avant le 28/02/2021"
 				tools:visibility="visible" />
 
 			<TextView

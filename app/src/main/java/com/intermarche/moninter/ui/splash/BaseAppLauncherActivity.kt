@@ -125,7 +125,14 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
         OnboardingActivity.SHOW_ON_BOARDING_REQUEST -> {
             viewModel.dontShowOnBoardingNextTime()
             data?.getStringExtra(OnboardingActivity.ONBOARDING_REDIRECTION_KEY)?.let {
-                redirect(Uri.parse(it))
+                if (viewModel.isFreshVisitor) {
+                    // User is without any store or account.
+                    // We store in the companion objet of the home screen the deeplink to trigger it ASAP once there
+                    HomeActivity.redirectionNeeded = it
+                    goTo(WelcomeActivity.createIntent(this))
+                } else {
+                    redirect(Uri.parse(it))
+                }
                 finish()
             } ?: kotlin.run {
                 manageRedirectionWhenNoOnboarding()

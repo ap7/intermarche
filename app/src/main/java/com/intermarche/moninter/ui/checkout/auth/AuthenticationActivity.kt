@@ -3,10 +3,12 @@ package com.intermarche.moninter.ui.checkout.auth
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.MenuItem
 import android.widget.Button
 import android.widget.TextView
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -14,6 +16,8 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -140,6 +144,23 @@ class AuthenticationActivity : BaseActivity(R.layout.account_not_connected_fragm
 
     override fun onSignInFailure() {
         displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+    }
+
+    override fun onBackPressed() {
+        //Since handleBack() checks for isTaskRoot(), we go back to Home screen instead of killing the app
+        handleBack(intent = HomeActivity.createIntent(this))
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return when (item?.itemId) {
+            android.R.id.home -> {
+                onBackPressed()
+                true
+            }
+            else -> {
+                super.onOptionsItemSelected(item)
+            }
+        }
     }
 }
 

@@ -86,10 +86,14 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
 
 
             if (resetAmount != null && resetDate != null) {
-                if (resetAmount > 0 && resetAmount != spendable.loyaltyCardTotalAmount) {
+                if (resetAmount > 0) {
                     resetVisibleObservable.set(true)
                 }
-                resetAmountObservable.set(PriceFormatter.format(price = resetAmount))
+                if (resetAmount == spendable.loyaltyCardTotalAmount) {
+                    resetAmountObservable.set("")
+                } else {
+                    resetAmountObservable.set("dont ${PriceFormatter.format(price = resetAmount)}")
+                }
                 resetDateObservable.set(getReadableDateFromTimestamp(resetDate))
                 limitedGauge.set(resetAmount.toFloat())
             }

@@ -288,17 +288,15 @@ class MonInterApplication : BuildTypeApplication() {
     }
 
     private fun checkVendorAndInit(idDidomi: String, initVendorBlock: () -> Unit) {
-        val status = Didomi.getInstance().getUserConsentStatusForVendorAndRequiredPurposes(idDidomi)
-        if (status) {
+        val status: Boolean? = Didomi.getInstance().getUserConsentStatusForVendorAndRequiredPurposes(idDidomi)
+        if (status == true) {
             initVendorBlock.invoke()
         } else {
             Didomi.getInstance().addEventListener(object : EventListener() {
                 override fun consentChanged(event: ConsentChangedEvent?) {
                     super.consentChanged(event)
                     loadVendors()
-
                 }
-
             })
         }
     }

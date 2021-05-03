@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home.v2
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -98,6 +99,7 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
+import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
@@ -138,6 +140,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
         private const val REQUEST_CODE_LOCATOR = 3
         private const val SHOW_POP_UP_LOGOUT_EXTRA = "show_pop_up_extra"
         const val SHOW_CHECK_ORDER_STATUS_POPUP = "SHOW_CHECK_ORDER_STATUS_POPUP"
+        var redirectionNeeded: String? = null
         fun createIntent(source: Context, showLogoutPopup: Boolean = false) = source.intentFor<HomeActivity>().apply {
             if (showLogoutPopup) {
                 putExtra(SHOW_POP_UP_LOGOUT_EXTRA, showLogoutPopup)
@@ -203,6 +206,10 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        redirectionNeeded?.let {
+            redirect(Uri.parse(it))
+            redirectionNeeded = null
+        }
         injector.appComponent().inject(this)
         ShortcutFactory().createShortcuts(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))

@@ -233,7 +233,7 @@ class AccountConnectedFragment : BaseFragment() {
             startActivity(intent)
         }
         meansOfPaymentGroup.apply {
-            if (FeatureFlippingConfig.isPelWalletEnabled()) {
+            if (FeatureFlippingConfig.isPelMeansOfPaymentEnabled()) {
                 show()
                 meansOfPayment.setOnClickListener {
                     disposable += viewModel.observeMeansOfPayments()

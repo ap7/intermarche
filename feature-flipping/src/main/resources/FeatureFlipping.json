@@ -151,6 +151,11 @@
       "isEnabled": true
     },
     {
+      "id": "score_innit_perso",
+      "name": "score innit personnalisee",
+      "isEnabled": true
+    },
+    {
       "id": "PEL_means_of_payment",
       "name": "PEL moyen de payment",
       "isEnabled": false

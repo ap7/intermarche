@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.SearchSuggestions
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -92,11 +91,7 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
     }
 
     private fun getUsualProductsFromNetwork(accountId: String, store: Optional<Store>): Single<List<Product>> {
-        return if (FeatureFlippingConfig.isScoreInnitEnabled()) {
-            scoreLevelsRepository.getScoreLevels()
-        } else {
-            Single.just(emptyList())
-        }
+        return scoreLevelsRepository.getScoreLevels()
                 .flatMap { scoreLevels ->
                     productSearchApi.usualProducts(accountId)
                             .map { list ->
@@ -116,13 +111,10 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
             getUsualProductsFromNetwork(accountId, store)
         } else {
             cacheUsualProducts.get(buildKeyForUsualProducts(accountId, store))?.let {
-                if (FeatureFlippingConfig.isScoreInnitEnabled()) {
-                    scoreLevelsRepository.getScoreLevels()
-                } else {
-                    Single.just(emptyList())
-                }.flatMap { scoreLevels ->
-                    Single.just(it.toList().toProducts(scoreLevels = scoreLevels))
-                }
+                scoreLevelsRepository.getScoreLevels()
+                        .flatMap { scoreLevels ->
+                            Single.just(it.toList().toProducts(scoreLevels = scoreLevels))
+                        }
 
             } ?: kotlin.run {
                 getUsualProductsFromNetwork(accountId, store)

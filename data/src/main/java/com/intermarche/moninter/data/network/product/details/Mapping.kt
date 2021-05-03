@@ -36,8 +36,8 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>) =
                         ?: emptyList(),
                 alternativesProducts = alternativeProductsJson?.map { it.toDomain(scoreLevels) }
                         ?: emptyList(),
-                standardProductScoreInnit = productScoreInnitDefaultJson.toDomain(scoreLevels, featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
-                customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels, featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
+                standardProductScoreInnit = productScoreInnitDefaultJson.toDomain(scoreLevels),
+                customProductScoreInnit = customProductScoreInnitJson.toDomain(scoreLevels),
                 isPresentAlcoholProduct = isPresentAlcoholProduct ?: false && FeatureFlippingConfig.isMlAlcoolEnabled()
         )
 
@@ -130,7 +130,7 @@ fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue
                                                                                  InnitRating = rating?.toInnitNutritionRating())
 
 private fun String.toInnitNutritionRating(): INNIT_NUTRITION_RATING? {
-    return if (FeatureFlippingConfig.isScoreInnitEnabled()) INNIT_NUTRITION_RATING.values().firstOrNull { it.key == this } else null
+    return INNIT_NUTRITION_RATING.values().firstOrNull { it.key == this }
 }
 
 private fun String.toAllergens(): List<String> = split(";")
@@ -153,11 +153,9 @@ private fun String.toIdType() = when (this) {
     else -> throw IllegalArgumentException("Product type code not known $this")
 }
 
-fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList(), featureFlipping: Boolean): ProductScoreInnit? {
+fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()): ProductScoreInnit? {
 
-    return if (!featureFlipping) null
-    else
-        this?.default?.let { score ->
+    return this?.default?.let { score ->
             val qualificationList: MutableList<ProductInnitQualification> = mutableListOf()
             qualificationList.addAll(labelsJson?.qualification?.mapNotNull { it.toProductInnitQualification() }
                                              ?: emptyList())

@@ -95,8 +95,8 @@ internal fun ProductJson.toProduct(scoreLevel: List<ScoreLevel> = emptyList(), p
                    lotId = idLot,
                    productsLotList = lotListProductsJson?.toProducts(scoreLevels = emptyList())
                            ?: emptyList(),
-                   standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel, featureFlipping = FeatureFlippingConfig.isScoreInnitEnabled()),
-                   customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel, featureFlipping = FeatureFlippingConfig.isScoreInnitPersoEnabled()),
+                   standardProductScoreInnit = standardProductScoreInnitJson?.toDomain(scoreLevel),
+                   customProductScoreInnit = customProductScoreInnitJson?.toDomain(scoreLevel),
                    weightUnit = weightUnit,
                    libelleGrammage = libelleGrammage,
                    isRecommended = isRecommended,

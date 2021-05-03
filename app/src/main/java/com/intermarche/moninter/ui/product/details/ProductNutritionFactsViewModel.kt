@@ -99,7 +99,7 @@ class ProductNutritionFactsViewModel(private val productNutrition: ProductNutrit
 
     @LayoutRes
     private fun getLayoutLine():Int{
-        return if (!FeatureFlippingConfig.isScoreInnitEnabled()) R.layout.product_detail_nutrition_fact_line_legacy else if (innit)R.layout.product_detail_nutrition_fact_innit_line else R.layout.product_detail_nutrition_fact_line
+        return if (innit)R.layout.product_detail_nutrition_fact_innit_line else R.layout.product_detail_nutrition_fact_line
     }
     private fun ProductNutritionSectionValue.getColorInit(scoreNutritionLevels: List<ScoreNutritionLevel>?): Int? {
         return scoreNutritionLevels?.filter { it.key != null }?.find {
@@ -124,7 +124,7 @@ class NutritionFact(@ColorRes val backgroundColor: Int,
 
 class NutritionGroup(val title: String,
                      val list: List<AutobindedViewModel>,
-                     override val layout: Int = if (!FeatureFlippingConfig.isScoreInnitEnabled()) R.layout.product_details_nutrition_legacy else R.layout.product_details_nutrition,
+                     override val layout: Int = R.layout.product_details_nutrition,
                      override val variable: Int = BR.model) : AutobindedViewModel
 
 class InnitNutritionExplanationViewModel(override val layout: Int = R.layout.innit_nutrition_explanation_view,

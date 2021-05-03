@@ -573,34 +573,32 @@ fun Product.toBundle(quantity: Int, index: Int? = null, context: Context? = null
     //        ?: TagManager.UNDEFINED)
     bundle.putDouble(FirebaseAnalytics.Param.PRICE, price.round())
     bundle.putInt(FirebaseAnalytics.Param.QUANTITY, quantity)
-    if (FeatureFlippingConfig.isScoreInnitEnabled()) {
-        this.getScoreInnit()?.let { scoreInnit ->
-            bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, getScoreInnitType().typeTag)
-            bundle.putInt(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score.roundToInt())
-            if (getScoreInnitType() == STANDARD) {
-                if (scoreInnit.isBio) {
-                    bundle.putString(PRODUCT_QUALIFICATION_INNIT, "1::0")
-                }
-            } else {
-                val qualificationsCount = (scoreInnit.productInnitQualifications
-                        ?: emptyList()).distinct().map { it.key }.count()
-                val avoidablesCount = (scoreInnit.avoidables ?: emptyList()).distinct().count()
-                if (qualificationsCount > 0) {
-                    bundle.putString(PRODUCT_QUALIFICATION_INNIT, "${qualificationsCount}::${avoidablesCount}")
-                }
-
+    this.getScoreInnit()?.let { scoreInnit ->
+        bundle.putString(PRODUCT_SCORE_INNIT_TYPE_DIMENSION, getScoreInnitType().typeTag)
+        bundle.putInt(PRODUCT_SOCRE_INNIT_VALUE_DIMENSION, scoreInnit.score.roundToInt())
+        if (getScoreInnitType() == STANDARD) {
+            if (scoreInnit.isBio) {
+                bundle.putString(PRODUCT_QUALIFICATION_INNIT, "1::0")
             }
-            val countAvoidAdditives = scoreInnit.additives.count { it.rating == HIGH }
-            val badLevelNutritionSectionCount = productNutrition?.sections?.flatMap { productNutritionSection ->
-                productNutritionSection.groups?.map { it } ?: emptyList()
-            }?.flatten()?.filter { it.InnitRating == BAD }?.count()
-            if (isInDetails) {
-                bundle.putString(PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION, "${scoreInnit.additives.size}::$countAvoidAdditives")
-                if (badLevelNutritionSectionCount != null) {
-                    bundle.putString(PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION, "mauvais=${badLevelNutritionSectionCount}")
-                }
-
+        } else {
+            val qualificationsCount = (scoreInnit.productInnitQualifications
+                    ?: emptyList()).distinct().map { it.key }.count()
+            val avoidablesCount = (scoreInnit.avoidables ?: emptyList()).distinct().count()
+            if (qualificationsCount > 0) {
+                bundle.putString(PRODUCT_QUALIFICATION_INNIT, "${qualificationsCount}::${avoidablesCount}")
             }
+
+        }
+        val countAvoidAdditives = scoreInnit.additives.count { it.rating == HIGH }
+        val badLevelNutritionSectionCount = productNutrition?.sections?.flatMap { productNutritionSection ->
+            productNutritionSection.groups?.map { it } ?: emptyList()
+        }?.flatten()?.filter { it.InnitRating == BAD }?.count()
+        if (isInDetails) {
+            bundle.putString(PRODUCT_SCORE_INNIT_ADDITIVES_DIMENSION, "${scoreInnit.additives.size}::$countAvoidAdditives")
+            if (badLevelNutritionSectionCount != null) {
+                bundle.putString(PRODUCT_SCORE_INNIT_BAD_LEVEL_NUTRITION_DIMENSION, "mauvais=${badLevelNutritionSectionCount}")
+            }
+
         }
     }
 

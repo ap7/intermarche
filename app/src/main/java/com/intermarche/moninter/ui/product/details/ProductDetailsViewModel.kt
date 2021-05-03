@@ -42,7 +42,11 @@ import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.Vendeur
 import com.intermarche.moninter.domain.product.benefitList
-import com.intermarche.moninter.domain.product.details.*
+import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.ProductNutrition
+import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.getBenefitList
@@ -53,7 +57,9 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.system.*
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.system.USABILLA_FORM_CLICK_PRODUCT_NO_STOCK
+import com.intermarche.moninter.system.USABILLA_FORM_CLICK_PRODUCT_UNAVAILABLE
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
@@ -691,7 +697,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
         productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin, productDetails.isPresentAlcoholProduct) })
         nutritionFacts.set(productDetails.nutrition?.let {
-            ProductNutritionFactsViewModel(it, scoreLevelsRepository, innit = FeatureFlippingConfig.isScoreInnitEnabled() && hasScoreInnitNutrition.get()) {
+            ProductNutritionFactsViewModel(it, scoreLevelsRepository, innit = hasScoreInnitNutrition.get()) {
                 scoreInnitNutritionExplanationClickedObservable.value = true
             }
         })

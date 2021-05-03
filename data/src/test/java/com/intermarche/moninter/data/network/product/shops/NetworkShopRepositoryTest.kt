@@ -41,6 +41,7 @@ class NetworkShopRepositoryTest {
     fun before() {
         FeatureFlippingLocal.init(mock())
         repository = NetworkShopRepository(api, homeShopsCache, shopCache, galleryCache, scoreLevelsRepository)
+        given(scoreLevelsRepository.getScoreLevels()).willReturn(Single.just(emptyList()))
     }
 
     @Test

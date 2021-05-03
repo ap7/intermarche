@@ -28,6 +28,7 @@ class NetworkProductSearchRepositoryTest {
         repository = NetworkProductSearchRepository(api, mock(), mock(), scoreLevelsRepository)
         data = Data()
         FeatureFlippingLocal.init(mock())
+        given(scoreLevelsRepository.getScoreLevels()).willReturn(Single.just(emptyList()))
     }
 
     @Test

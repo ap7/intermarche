@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 
 
@@ -47,12 +46,7 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
                 return Single.just(it)
             }
         }
-        return if (FeatureFlippingConfig.isScoreInnitEnabled()) {
-            scoreLevelsRepository.getScoreLevels()
-
-        } else {
-            Single.just(emptyList())
-        }.flatMap { scoreLevels ->
+        return scoreLevelsRepository.getScoreLevels().flatMap { scoreLevels ->
             productApi.shop(storeId = storeId,
                             shopId = shopId,
                             body = Query().toJson())
@@ -62,30 +56,26 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
 
     }
 
-    override fun getProductByQuery(storeId: String, query: Query,withCache: Boolean): Single<ProductList> {
-        return if (FeatureFlippingConfig.isScoreInnitEnabled()) {
-            scoreLevelsRepository.getScoreLevels()
-
-        } else {
-            Single.just(emptyList())
-        }.flatMap { scoreLevels ->
-            productApi.shopProductsByCategory(storeId = storeId,
-                                              shopId = query.shopCategory!!.shopId,
-                                              categoryId = query.shopCategory!!.categoryId,
-                                              body = query.toJson())
-                    .map { category ->
-                        // Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s
-                        if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND })
-                            category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND && query.filters.map { it.toJson() }.any { it.isEqualsTo(filter) } }?.sumBy { filter -> filter.productCount }
-                                    ?: 0,
-                                                   currentPage = query.pageIndex, scoreLevels = scoreLevels)
-                        else
-                        // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
-                            category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND }?.sumBy { filter -> filter.productCount }
-                                    ?: 0,
-                                                   currentPage = query.pageIndex, scoreLevels = scoreLevels)
-                    }
-        }
+    override fun getProductByQuery(storeId: String, query: Query, withCache: Boolean): Single<ProductList> {
+        return scoreLevelsRepository.getScoreLevels()
+                .flatMap { scoreLevels ->
+                    productApi.shopProductsByCategory(storeId = storeId,
+                                                      shopId = query.shopCategory!!.shopId,
+                                                      categoryId = query.shopCategory!!.categoryId,
+                                                      body = query.toJson())
+                            .map { category ->
+                                // Si un/des filtre/s brand est/sont selectionné/s on ne prend pour total que la somme des productcounts du/des filtre/s selectionné/s
+                                if (query.filters.isNotEmpty() && query.filters.any { filter -> filter.type.toJson() == FILTER_TYPE_BRAND })
+                                    category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND && query.filters.map { it.toJson() }.any { it.isEqualsTo(filter) } }?.sumBy { filter -> filter.productCount }
+                                            ?: 0,
+                                                           currentPage = query.pageIndex, scoreLevels = scoreLevels)
+                                else
+                                // Compute total count of product based on total of each filter product count in type "BRAND" (type ==1)
+                                    category.toProductList(newTotalCountProduct = category.filters?.filter { filter -> filter.type == FILTER_TYPE_BRAND }?.sumBy { filter -> filter.productCount }
+                                            ?: 0,
+                                                           currentPage = query.pageIndex, scoreLevels = scoreLevels)
+                            }
+                }
 
     }
 

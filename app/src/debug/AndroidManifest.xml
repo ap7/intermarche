@@ -4,7 +4,7 @@
     <application>
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="fr.stime.mcommerce.debug.provider"
+            android:authorities="${applicationId}.provider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

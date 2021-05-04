@@ -74,7 +74,8 @@ class PDMGeneratorViewModel(private val tagManager: TagManager) : ViewModel(), L
                         eventAttributeslist.add(event.second.first)
                     }
                     else -> {
-                        eventAttributeslist.add(event.second.second.get(id)?.toString()
+                        eventAttributeslist.add(event.second.second.get(id.toUpperCase(Locale.getDefault()))?.toString()
+                                                        ?: event.second.second.get(id.toLowerCase(Locale.getDefault()))?.toString()
                                                         ?: getInsideBundleValue(id, event.second.second)
                                                         ?: "No Value")
                     }

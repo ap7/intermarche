@@ -116,11 +116,6 @@
       "isEnabled": false
     },
     {
-      "id": "message_pdv",
-      "name": "Message pdv",
-      "isEnabled": true
-    },
-    {
       "id": "feature_discovery_smart_conso",
       "name": "feature discovery smart conso",
       "isEnabled": true

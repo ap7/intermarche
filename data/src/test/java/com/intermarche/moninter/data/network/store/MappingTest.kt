@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -36,13 +35,10 @@ import com.intermarche.moninter.data.network.checkout.Data as DeliveryMethodsDat
 
 class MappingTest {
     private lateinit var data: Data
-    private  var mockPreferences = mock<SharedPreferences>()
 
     @Before
     fun before() {
         data = Data()
-        FeatureFlippingLocal.init(mockPreferences)
-        given(mockPreferences.getBoolean(FeatureFlippingConfig.getMessagePdvId(), false)).willAnswer { true }
     }
 
     @Test

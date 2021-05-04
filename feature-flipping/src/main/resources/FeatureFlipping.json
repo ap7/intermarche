@@ -136,11 +136,6 @@
       "isEnabled": false
     },
     {
-      "id": "smartconso_50percent",
-      "name": "Smart Conso 50",
-      "isEnabled": false
-    },
-    {
       "id": "smartconso_fourth_question",
       "name": "Feedback 4ème question",
       "isEnabled": true

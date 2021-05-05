@@ -23,6 +23,7 @@ import android.view.ViewGroup.LayoutParams
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
@@ -30,8 +31,6 @@ import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.color
-import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
@@ -356,6 +355,11 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
         }
         LocalBroadcastManager.getInstance(this).registerReceiver(usabillaReceiverClosePassive, closerFilter)
         LocalBroadcastManager.getInstance(this).registerReceiver(usabillaReceiverCloseCampaign, closerCampaignFilter)
+
+        // Now that toolbar is configured, add id on back button for automated UI tests,
+        toolbar?.let {
+            addIdToToolbarBackButton()
+        }
     }
 
     open fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
@@ -491,12 +495,12 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
         usabillaButton = TextView(this).apply {
             layoutParams = FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
-            setBackgroundResource(drawable.bg_floating_button)
+            setBackgroundResource(R.drawable.bg_floating_button)
             val paddingWidth = dpToPx(15F).toInt()
             val paddingHeight = dpToPx(10F).toInt()
             setPadding(paddingWidth, paddingHeight, paddingWidth, paddingHeight)
             textSize = spToPx(6F)
-            setTextColor(ContextCompat.getColor(this@BaseActivity, color.white))
+            setTextColor(ContextCompat.getColor(this@BaseActivity, R.color.white))
             go()
         }
 
@@ -659,6 +663,10 @@ abstract class BaseActivity(private val layoutId: Int = 0, val needReWording: Bo
 
     fun showTitle(isEnabled: Boolean) {
         supportActionBar?.setDisplayShowTitleEnabled(isEnabled)
+    }
+
+    private fun addIdToToolbarBackButton() {
+        toolbar?.children?.firstOrNull { it is AppCompatImageButton }?.id = R.id.toolbar_back_button
     }
 
     protected fun prepareApplicationData(appAvailableAction: () -> Unit, failureAction: () -> Unit = appAvailableAction): Disposable {

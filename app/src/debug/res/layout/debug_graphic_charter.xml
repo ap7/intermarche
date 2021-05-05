@@ -35,18 +35,46 @@
         style="@style/AppTheme.TextAppearance.Title.H2"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:gravity="left|center_vertical"
-        toggleView="@{charterColors}"
+        toggleView="@{colors}"
         />
-    <LinearLayout
-        android:id="@+id/charter_colors"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        autobind="@{model.charterColorItems}"
-        android:layout_marginBottom="@dimen/value_16dp"
-        android:orientation="vertical"
-        android:visibility="gone"
-        />
+        <LinearLayout
+            android:id="@+id/colors"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            >
+            <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/value_8dp"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:text="Charter colors"
+                style="@style/AppTheme.TextAppearance.Title.H3"
+                />
+            <LinearLayout
+                android:id="@+id/charter_colors"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                autobind="@{model.charterColorItems}"
+                android:orientation="vertical"
+                />
 
+            <TextView android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/value_8dp"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:text="other colors"
+                style="@style/AppTheme.TextAppearance.Title.H3"
+                />
+            <LinearLayout
+                android:id="@+id/other_colors"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                autobind="@{model.otherColorItems}"
+                android:orientation="vertical"
+                />
+
+        </LinearLayout>
     <!-- Colors -->
 
 
@@ -61,55 +89,48 @@
     <TextView android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/AppTheme.TextAppearance.Title.H1"
-        android:text="Title.H1"
+        android:text="Title.H1 intermarché, 24, bold, black"
         android:layout_marginBottom="@dimen/value_16dp"
         />
 
     <TextView android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/AppTheme.TextAppearance.Title.H2"
-        android:text="Title.H2"
+        android:text="Title.H2 intermarché, 20, bold, black"
         android:layout_marginBottom="@dimen/value_16dp"
         />
 
     <TextView android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/AppTheme.TextAppearance.Title.H3"
-        android:text="Title.H3"
-        android:layout_marginBottom="@dimen/value_16dp"
-        />
-
-    <TextView android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        style="@style/AppTheme.TextAppearance.Title.H3.Bold"
-        android:text="Title.H3.Bold"
+        android:text="Title.H3 intermarché, 16, bold, black"
         android:layout_marginBottom="@dimen/value_16dp"
         />
 
     <TextView android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/AppTheme.TextAppearance.Title.H4"
-        android:text="Title.H4"
+        android:text="Title.H4 opensans, 13, bold"
         android:layout_marginBottom="@dimen/value_16dp"
         />
 
     <TextView android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/AppTheme.TextAppearance.Title.H5"
-        android:text="Title.H5"
+        android:text="Title.H5 opensans, 11, bold, caps"
         android:layout_marginBottom="@dimen/value_16dp"
         />
 
     <TextView android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Default"
+        android:text="Default opensans, 13"
         android:layout_marginBottom="@dimen/value_16dp"
         />
 
     <TextView android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/AppTheme.TextAppearance.Legend"
-        android:text="Legend"
+        android:text="Legend opensans, 11"
         android:layout_marginBottom="@dimen/value_16dp"
         />
 
@@ -123,7 +144,7 @@
     <TextView android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/AppTheme.TextAppearance.Bold"
-        android:text="Bold"
+        android:text="Bold opensans, 13, bold"
         android:layout_marginBottom="@dimen/value_16dp"
         />
 
@@ -148,6 +169,25 @@
             android:text="Button"
             android:layout_marginBottom="@dimen/value_16dp"
             />
+
+        <LinearLayout android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:orientation="horizontal"
+            >
+        <com.intermarche.moninter.ui.widget.LoadingButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Loading button"
+            loading="@{model.isButtonLoading}"
+            />
+            <androidx.appcompat.widget.SwitchCompat
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:checked="@={model.isButtonLoading}"
+                />
+        </LinearLayout>
         <LinearLayout android:layout_height="wrap_content"
             android:layout_width="match_parent"
             android:orientation="horizontal"
@@ -194,9 +234,29 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_24dp"
-            android:text="Formulaires"
+            android:text="Edit text"
             style="@style/AppTheme.TextAppearance.Title.H2"
             />
+
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            android:id="@+id/account_profil_textinput_firstname"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
+            android:paddingEnd="@dimen/form_horizontal_margin"
+            android:paddingStart="@dimen/form_horizontal_margin"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="true">
+
+            <com.google.android.material.textfield.TextInputEditText
+                style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/account_profile_firstname"
+                android:inputType="textPersonName"
+                android:lineSpacingMultiplier="1.31"
+                android:maxLines="1"/>
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
 
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -204,8 +264,6 @@
             style="@style/ItmInputLayoutStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@+id/share_intro"
-            app:layout_constraintBottom_toTopOf="@+id/stickers_quantity"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             android:layout_marginBottom="@dimen/value_16dp"
@@ -220,7 +278,7 @@
             android:layout_height="wrap_content"
             android:drawableEnd="@drawable/ic_barcode"
             android:hint="@string/stickers_share_fid_hint"
-            android:inputType="number"
+            android:inputType="text"
             android:lineSpacingMultiplier="1.31"
             android:maxLines="1"
             android:maxLength="19"
@@ -252,7 +310,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/value_16dp"
                 android:layout_marginTop="@dimen/value_24dp"
-                android:text="Smartconso"
+                android:text="Questionnaire smartconso"
                 style="@style/AppTheme.TextAppearance.Title.H2"
                 />
 

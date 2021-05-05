@@ -25,7 +25,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
 
 
     val centerPieClicked = MutableLiveData<Boolean>()
-    val ordersSorted = MutableLiveData<HashMap<ScoreLevel, Int>>()
+    val ordersSorted = MutableLiveData<List<Pair<ScoreLevel, Int>>>()
     val scoreSelectedList = ObservableArrayList<BilanConsoProductsScoreViewHolder>()
     var currentReports: BilanConsoReports? = null
 
@@ -88,9 +88,9 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
         }
     }
 
-    private fun prepareDetailList(mapOrdersScore: HashMap<ScoreLevel, Int>) {
-        mapOrdersScore.entries.forEach {
-            scoreSelectedList.add(BilanConsoProductsScoreViewHolder(it.value, it.key, false))
+    private fun prepareDetailList(mapOrdersScore: List<Pair<ScoreLevel, Int>>) {
+        mapOrdersScore.forEach {
+            scoreSelectedList.add(BilanConsoProductsScoreViewHolder(it.second, it.first, false))
         }
     }
 

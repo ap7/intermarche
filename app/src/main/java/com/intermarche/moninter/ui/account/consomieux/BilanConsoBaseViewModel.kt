@@ -49,7 +49,6 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
             BilanConsoDateSelected.CURRENT_MONTH -> savingsUseCase?.getSavingsForMonth()
             BilanConsoDateSelected.LAST_THREE_MONTHS -> savingsUseCase?.getSavingsForTrimester()
             BilanConsoDateSelected.CURRENT_YEAR -> savingsUseCase?.getSavingsForYear()
-            BilanConsoDateSelected.LAST_YEAR -> savingsUseCase?.getSavingsForLastYear()
         }
     }
 
@@ -58,7 +57,6 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
             BilanConsoDateSelected.CURRENT_MONTH -> reportsUseCase?.getReportsForMonth()
             BilanConsoDateSelected.LAST_THREE_MONTHS -> reportsUseCase?.getReportsForTrimester()
             BilanConsoDateSelected.CURRENT_YEAR -> reportsUseCase?.getReportsForYear()
-            BilanConsoDateSelected.LAST_YEAR -> reportsUseCase?.getReportsForLastYear()
         }
     }
 

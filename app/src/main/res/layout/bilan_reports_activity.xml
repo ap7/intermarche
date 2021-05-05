@@ -59,7 +59,7 @@
 						android:entries="@{model.getDateSpinnerEntries(context)}"
 						android:gravity="end"
 						android:spinnerMode="dropdown"
-						android:layout_marginTop="@dimen/value_16dp"
+						android:layout_marginTop="@dimen/value_20dp"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintTop_toTopOf="parent"
 						tools:setOnItemSelectedListener="@{model.clicksListener}" />
@@ -109,6 +109,15 @@
 						app:layout_constraintBottom_toBottomOf="@id/text_type_selected"
 						app:layout_constraintStart_toEndOf="@id/text_type_selected"
 						app:layout_constraintTop_toTopOf="@id/text_type_selected" />
+
+					<View
+						android:layout_width="150dp"
+						android:layout_height="150dp"
+						android:onClick="@{()->model.onClickCenterPie()}"
+						app:layout_constraintBottom_toBottomOf="@id/pie_chart"
+						app:layout_constraintEnd_toEndOf="@id/pie_chart"
+						app:layout_constraintStart_toStartOf="@id/pie_chart"
+						app:layout_constraintTop_toTopOf="@id/pie_chart" />
 
 					<View
 						android:id="@+id/divider"
@@ -171,7 +180,7 @@
 						android:id="@+id/anchor_bottom"
 						android:layout_width="@dimen/value_1dp"
 						android:layout_height="@dimen/value_1dp"
-						android:layout_marginTop="@dimen/value_16dp"
+						android:layout_marginTop="@dimen/value_32dp"
 						app:layout_constraintStart_toStartOf="parent"
 						app:layout_constraintTop_toBottomOf="@id/cta_redirection" />
 

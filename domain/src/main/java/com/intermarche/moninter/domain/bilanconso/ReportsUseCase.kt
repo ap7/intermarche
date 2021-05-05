@@ -31,10 +31,6 @@ class ReportsUseCase(val repository: BilanConsoReportsRepository, val userProfil
         return repository.getReportsByYear(getAccountId(), Calendar.getInstance().get(Calendar.YEAR)).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
-    fun getReportsForLastYear(): Single<BilanConsoReports> {
-        return repository.getReportsByYear(getAccountId(), Calendar.getInstance().apply { add(Calendar.YEAR, -1) }.get(Calendar.YEAR)).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
-    }
-
     fun getScoreStatus(): Single<Boolean> {
         var numberOfMandatoryQuestion = 0
         return userProfile.getAuthProfile()?.accountId?.let { accountId ->
@@ -54,8 +50,9 @@ class ReportsUseCase(val repository: BilanConsoReportsRepository, val userProfil
         } ?: Single.just(false)
     }
 
-    fun getMapByScoreAndProducts(currentReports: BilanConsoReports): Single<HashMap<ScoreLevel, Int>> {
-        val mapScoreQuantity: HashMap<ScoreLevel, Int> = HashMap()
+    fun getMapByScoreAndProducts(currentReports: BilanConsoReports): Single<List<Pair<ScoreLevel, Int>>> {
+        val quantityComparator = compareByDescending<Pair<ScoreLevel, Int>> { it.second }
+        val qualityComparator = quantityComparator.thenByDescending { it.first.max }
         return scoreLevelsRepository.getScoreLevels()
                 .flatMapObservable {
                     Observable.fromIterable(it.reversed())
@@ -66,13 +63,8 @@ class ReportsUseCase(val repository: BilanConsoReportsRepository, val userProfil
                     Pair(score, currentReports.score.first { it.id == score.key }.totalQuantity)
                 }.toList()
                 .map { list ->
-                    list.sortByDescending {
-                        it.second
-                    }
-                    list.forEach {
-                        mapScoreQuantity[it.first] = it.second
-                    }
-                    mapScoreQuantity
+                    list.sortWith(qualityComparator)
+                    list
                 }
     }
 }

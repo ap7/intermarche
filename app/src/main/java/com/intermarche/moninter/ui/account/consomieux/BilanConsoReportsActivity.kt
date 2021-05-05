@@ -82,16 +82,14 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
         }
     }
 
-    private fun setData(count: HashMap<ScoreLevel, Int>) {
+    private fun setData(count: List<Pair<ScoreLevel, Int>>) {
         val entries: ArrayList<PieEntry> = ArrayList()
         val colorsSet: ArrayList<Int> = ArrayList()
 
-        count.entries.sortedBy {
-            it.value
-        }.reversed().forEach {
-            val pieEntry = PieEntry(it.value.toFloat(), it.key.labelHeader)
+        count.forEach {
+            val pieEntry = PieEntry(it.second.toFloat(), it.first.labelHeader)
             entries.add(pieEntry)
-            colorsSet.add(Color.parseColor(it.key.color))
+            colorsSet.add(Color.parseColor(it.first.color))
         }
 
         val dataSet = PieDataSet(entries, "").apply {

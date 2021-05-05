@@ -21,9 +21,4 @@ class SavingsUseCase(val repository: BilanConsoSavingsRepository, val userProfil
         return repository.getSavingsByYears(getAccountId(), Calendar.getInstance().get(Calendar.YEAR)).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
-    fun getSavingsForLastYear(): Single<BilanConsoSavings> {
-        return repository.getSavingsByYears(getAccountId(), Calendar.getInstance().apply { add(Calendar.YEAR, -1) }.get(Calendar.YEAR)).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
-    }
-
-
 }

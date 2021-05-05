@@ -3,12 +3,9 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.DatePickerDialog
 import android.content.Context
 import android.os.Bundle
-import android.text.method.LinkMovementMethod
 import android.view.MenuItem
-import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatCheckBox
@@ -34,7 +31,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.children
@@ -70,7 +66,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_postcode)
     private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
-    private val optinSms by bindView<BooleanRadioGroup>(R.id.full_form_optin_sms)
 
 
     private val optinEmailItm by bindView<BooleanRadioGroup>(R.id.full_form_optin_email_itm)
@@ -80,12 +75,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val optinDecline by bindView<AppCompatCheckBox>(R.id.optin_decline_checkbox)
     private val optinTitlePartners by bindView<TextView>(R.id.optin_message_partners)
 
-
-
-    private val seeMore by bindView<LinearLayout>(R.id.see_more)
-    private val tosTextViewForeground by bindView<View>(R.id.signup_terms_of_service_foreground)
     private val tosAgeTextView by bindView<TextView>(R.id.full_form_part_terms_of_service)
-    private val tosTextView by bindView<TextView>(R.id.signup_terms_of_service)
 
 
     private val button by bindView<Button>(R.id.full_form_next_button)
@@ -138,7 +128,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
                 viewModel.form.country = country
                 country?.let { postCodeInput.configureForPostalCode(it) }
             }
-            optinSms.validate(checkIfEmpty = false)
             postCodeInput.validate(checkIfEmpty = false)
         }
 
@@ -181,7 +170,6 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             wording = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it
-                optinSms.validate()
             }
             validator = { value, required -> PhoneField(ANY, { viewModel.form.country }).validate(value, required) }
         }
@@ -210,19 +198,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         formValidator.getNextEmptyField()?.requestFocus()
-
         tosAgeTextView.go()
-        tosTextView.apply {
-            wording = getString(R.string.full_form_submit_long_terms_of_service).toHtmlSpanned()
-            movementMethod = LinkMovementMethod.getInstance()
-        }
-
-        seeMore.setOnClickListener {
-            tosTextViewForeground.go(true)
-            tosTextView.maxLines = Int.MAX_VALUE
-            seeMore.go(true)
-        }
-
         button.setOnClickListener { attemptNext() }
     }
 

@@ -7,7 +7,6 @@ import android.graphics.Paint
 import android.graphics.Paint.Style
 import android.util.AttributeSet
 import android.widget.ImageView
-import com.google.zxing.oned.CodaBarWriter
 import com.google.zxing.oned.Code128Writer
 import com.google.zxing.oned.EAN13Writer
 import com.google.zxing.oned.EAN8Writer
@@ -47,9 +46,29 @@ class BarcodeView @JvmOverloads constructor(context: Context, attrs: AttributeSe
 
     private var booleanArrayRepresentation: BooleanArray? = null
 
-    private fun String.loadBarcode() = Code128Writer().encode(this)
-    private fun String.loadEan13() = EAN13Writer().encode(this)
-    private fun String.loadEan8() = EAN8Writer().encode(this)
+    private fun String.loadBarcode(): BooleanArray? {
+        return try {
+            Code128Writer().encode(this)
+        } catch (e: IllegalArgumentException) {
+            null
+        }
+    }
+
+    private fun String.loadEan13(): BooleanArray? {
+        return try {
+            EAN13Writer().encode(this)
+        } catch (e: IllegalArgumentException) {
+            null
+        }
+    }
+
+    private fun String.loadEan8(): BooleanArray? {
+        return try {
+            EAN8Writer().encode(this)
+        } catch (e: IllegalArgumentException) {
+            null
+        }
+    }
 
     private val paint = Paint().apply {
         color = Color.BLACK

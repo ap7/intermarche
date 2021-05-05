@@ -11,8 +11,10 @@ import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import java.util.*
 
-const val YEAR_SUB_MINI = 110
-const val YEAR_SUB_DEFAULT = 40
+const val YEAR_SUB_MINI = 130
+const val YEAR_DEFAULT = 1990
+
+const val MIN_AGE  = 18
 
 class SmartConsoAnswerDateEntryViewModel(private val question: SmartConsoPreferencesQuestion,
                                          val tintColor: Int,
@@ -32,11 +34,11 @@ class SmartConsoAnswerDateEntryViewModel(private val question: SmartConsoPrefere
         // Number picker related
         val numberPicker = view.findViewById<NumberPicker>(R.id.number_picker_year)
         numberPicker.minValue = currentYear - YEAR_SUB_MINI
-        numberPicker.maxValue = currentYear
+        numberPicker.maxValue = currentYear - MIN_AGE
         numberPicker.value = if (question.answeredValue.isNotEmpty() && question.answeredValue.toIntOrNull() != null) {
             question.answeredValue.toInt()
         } else {
-            currentYear - YEAR_SUB_DEFAULT
+            YEAR_DEFAULT
         }
 
         // Dialog Related

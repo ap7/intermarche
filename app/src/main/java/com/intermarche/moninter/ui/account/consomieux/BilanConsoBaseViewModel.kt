@@ -9,17 +9,25 @@ import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavings
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.shared.logic.SearchType
+import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import java.util.*
 import kotlin.collections.ArrayList
 
 
-abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCase? = null, private val reportsUseCase: ReportsUseCase? = null) : ViewModel(), LifecycleObserver {
+abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCase? = null, private val reportsUseCase: ReportsUseCase? = null,
+                                       private val storesManager: UserStoresManager? = null) : ViewModel(), LifecycleObserver {
 
     var disposable = CompositeDisposable()
 
     val detailsLoaded = ObservableBoolean(false)
+    val isEcommerce = ObservableBoolean(false)
 
     val livedataRedirection = MutableLiveData<SavingsRedirection>()
 
@@ -51,6 +59,17 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
             BilanConsoDateSelected.LAST_THREE_MONTHS -> reportsUseCase?.getReportsForTrimester()
             BilanConsoDateSelected.CURRENT_YEAR -> reportsUseCase?.getReportsForYear()
             BilanConsoDateSelected.LAST_YEAR -> reportsUseCase?.getReportsForLastYear()
+        }
+    }
+
+    protected fun isEcommerce() {
+        storesManager?.let { store ->
+            disposable += observeSearchType(store)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe({
+                        isEcommerce.set(it == SearchType.TEXT_AND_SCAN)
+                    }, { error -> Timber.w(error) })
         }
     }
 

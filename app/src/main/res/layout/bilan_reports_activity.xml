@@ -40,8 +40,7 @@
 				<androidx.constraintlayout.widget.ConstraintLayout
 					android:id="@+id/container_piechart"
 					android:layout_width="match_parent"
-					android:layout_height="wrap_content"
-					android:paddingBottom="32dp">
+					android:layout_height="wrap_content">
 
 					<View
 						android:id="@+id/divider_pie"
@@ -60,6 +59,7 @@
 						android:entries="@{model.getDateSpinnerEntries(context)}"
 						android:gravity="end"
 						android:spinnerMode="dropdown"
+						android:layout_marginTop="@dimen/value_16dp"
 						app:layout_constraintEnd_toEndOf="parent"
 						app:layout_constraintTop_toTopOf="parent"
 						tools:setOnItemSelectedListener="@{model.clicksListener}" />
@@ -78,7 +78,8 @@
 						android:layout_height="wrap_content"
 						android:layout_marginBottom="@dimen/value_8dp"
 						android:fontFamily="@font/opensans_regular"
-						android:text="Consommation"
+						android:text="Mes produits"
+						android:textSize="@dimen/value_13sp"
 						app:layout_constraintBottom_toTopOf="@id/text_type_selected"
 						app:layout_constraintEnd_toEndOf="@id/pie_chart"
 						app:layout_constraintStart_toStartOf="@id/pie_chart" />
@@ -88,10 +89,11 @@
 						android:layout_width="wrap_content"
 						android:layout_height="wrap_content"
 						android:layout_marginTop="@dimen/value_12dp"
+						android:gravity="center"
 						android:drawablePadding="@dimen/value_8dp"
 						android:fontFamily="@font/opensans_bold"
 						android:onClick="@{()->model.onClickCenterPie()}"
-						android:text="Score Innit"
+						android:text="par score Innit"
 						android:textSize="@dimen/value_16sp"
 						app:layout_constraintBottom_toBottomOf="@id/pie_chart"
 						app:layout_constraintEnd_toEndOf="@id/pie_chart"
@@ -144,7 +146,7 @@
 						android:layout_marginHorizontal="@dimen/value_20dp"
 						android:layout_marginTop="@dimen/value_32dp"
 						android:fontFamily="@font/opensans_regular"
-						android:text="@string/conso_mieux_reports_questionnaire_fill"
+						android:text="@{model.scorePerso ? @string/conso_mieux_reports_questionnaire_fill_perso : @string/conso_mieux_reports_questionnaire_fill_standard}"
 						android:textSize="@dimen/value_13sp"
 						app:layout_constraintLeft_toLeftOf="parent"
 						app:layout_constraintRight_toRightOf="parent"
@@ -160,10 +162,18 @@
 						android:layout_marginTop="@dimen/value_32dp"
 						android:onClick="@{()->model.onClickQuestionnaire()}"
 						android:paddingHorizontal="@dimen/value_24dp"
-						android:text="@string/conso_mieux_reports_questionnaire_fill_cta_standard"
+						android:text="@{model.scorePerso ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
 						app:layout_constraintLeft_toLeftOf="parent"
 						app:layout_constraintRight_toRightOf="parent"
 						app:layout_constraintTop_toBottomOf="@id/text_prefs" />
+
+					<View
+						android:id="@+id/anchor_bottom"
+						android:layout_width="@dimen/value_1dp"
+						android:layout_height="@dimen/value_1dp"
+						android:layout_marginTop="@dimen/value_16dp"
+						app:layout_constraintStart_toStartOf="parent"
+						app:layout_constraintTop_toBottomOf="@id/cta_redirection" />
 
 					<LinearLayout
 						android:id="@+id/container_empty"
@@ -173,14 +183,14 @@
 						tools:visibility="gone"
 						android:background="@color/white"
 						android:orientation="vertical"
-						app:layout_constraintBottom_toBottomOf="@id/cta_redirection"
+						app:layout_constraintBottom_toBottomOf="@id/anchor_bottom"
 						app:layout_constraintTop_toTopOf="@id/pie_chart">
 
 						<ImageView
 							android:layout_width="match_parent"
-							android:layout_height="250dp"
+							android:layout_height="190dp"
 							android:layout_marginTop="@dimen/value_20dp"
-							android:src="@drawable/ic_img_onboarding_update_step1" />
+							android:src="@drawable/ic_empty_piechart" />
 
 						<TextView
 							android:layout_width="match_parent"
@@ -207,6 +217,7 @@
 							android:layout_height="wrap_content"
 							android:layout_marginHorizontal="@dimen/value_64dp"
 							android:layout_marginTop="@dimen/value_32dp"
+							visible="@{model.isEcommerce()}"
 							android:onClick="@{()->model.onClickShopping()}"
 							android:paddingHorizontal="@dimen/value_24dp"
 							android:text="@string/conso_mieux_reports_shopping" />

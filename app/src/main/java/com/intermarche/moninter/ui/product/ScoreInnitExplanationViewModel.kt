@@ -13,7 +13,7 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 
 class InnitExplanationViewModelFactory(private val scoreLevelsRepository: ScoreLevelsRepository) {
-    fun supply(nutrition: Boolean, customScore: Boolean) = if (!nutrition) ScoreInnitExplanationViewModel(scoreLevelsRepository, customScore) else NutritionInnitExplanationViewModel(scoreLevelsRepository)
+    fun supply(nutrition: Boolean, customScore: Boolean, bilanConso: Boolean) = if (!nutrition) ScoreInnitExplanationViewModel(scoreLevelsRepository, customScore, bilanConso) else NutritionInnitExplanationViewModel(scoreLevelsRepository)
 }
 
 abstract class InnitExplanationViewModel(private val scoreLevelsRepository: ScoreLevelsRepository) : ViewModel() {
@@ -31,7 +31,7 @@ abstract class InnitExplanationViewModel(private val scoreLevelsRepository: Scor
 
 
 
-class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLevelsRepository, val customScore: Boolean) : InnitExplanationViewModel(scoreLevelsRepository) {
+class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLevelsRepository, val customScore: Boolean, val bilanConso: Boolean = false) : InnitExplanationViewModel(scoreLevelsRepository) {
     val levels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
 
 
@@ -62,6 +62,8 @@ class ScoreInnitExplanationViewModel(private val scoreLevelsRepository: ScoreLev
 
                                                    }))
     }
+
+    fun getTitleDialog() = if (bilanConso) R.string.score_innit_explanation_bilan_header else R.string.score_innit_know_more_title
 
     fun getWhatIsScoreText() = if (customScore) R.string.score_innit_custom_know_more_desc_1 else R.string.score_innit_standard_know_more_desc_1
 

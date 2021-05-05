@@ -1892,6 +1892,10 @@
 	<string name="score_innit_know_more_title_2">Et, comment se repérer ?</string>
 	<string name="score_innit_know_more_title_3">Ok, mais ça marche comment ?</string>
 
+	<string name="score_innit_explanation_bilan_header">Mes produits par score Innit</string>
+	<string name="score_innit_explanation_bilan_title">Quels produits sont affichés ici ?</string>
+	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires scorés par Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité. Tous les produits sont classés par tranche de score Innit.\n\nToutefois, certains produits n’ont pas de score Innit : il s’agit des produits de quelques rayons (vrac, poids variable, alcool, épices, …), ou des produits pour lesquels il manque des informations indispensables au calcul du score.​</string>
+
 	<string name="score_innit_standard_know_more_desc_1">C’est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger.​</string>
 	<string name="score_innit_standard_know_more_desc_2">Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits les mieux notés.​</string>
 	<string name="score_innit_standard_know_more_desc_3">La note, calculée sur 100, prend en compte les valeurs nutritionnelles du produit (sur 60 points) mais aussi la présence d’additifs (30 points) et la certification bio (10 points). Vous l’aurez compris, plus la note est haute, plus le produit est recommandé.​</string>
@@ -2188,8 +2192,8 @@
 	<string name="conso_mieux_savings_pro_message_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment !</string>
 	<string name="conso_mieux_savings_pro_title_not_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
 	<string name="conso_mieux_savings_pro_message_not_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment en magasin !</string>
-	<string name="conso_mieux_reports_empty_title">Vous n’avez pas encore acheté de produits Intermarché !</string>
-	<string name="conso_mieux_reports_empty_message">Si vous avez effectué des achats, sélectionnez une période antérieure afin de retrouver les informations détaillées de votre consommation.</string>
+	<string name="conso_mieux_reports_empty_title">Ça fait longtemps que l’on ne vous a pas vu !</string>
+	<string name="conso_mieux_reports_empty_message">Dès vos prochaines couses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>
 	<string name="conso_mieux_reports_shopping">Accéder aux rayons</string>
 	<string name="conso_mieux_saved">Mes € économisés</string>
 	<string name="conso_mieux_savings_part_card">Avantages carte cumulés</string>
@@ -2205,9 +2209,10 @@
 	<string name="conso_mieux_date_trimester">Sur les 3 derniers mois</string>
 	<string name="conso_mieux_date_year">Sur l’année en cours</string>
 	<string name="conso_mieux_date_last_year">Sur l’année précédente</string>
-	<string name="conso_mieux_reports_questionnaire_fill">Vous souhaitez personnaliser vos resultats ? Dites-nous en plus sur vos préférences alimentaires pour nous aider à affiner les résultats.</string>
-	<string name="conso_mieux_reports_questionnaire_fill_cta_standard">Renseigner mes préférences.</string>
-	<string name="conso_mieux_reports_questionnaire_fill_cta_perso">Compléter mes préférences.</string>
+	<string name="conso_mieux_reports_questionnaire_fill_standard">Répondez à quelques questions et découvrez vos scores personnalisés grâce à Innit, spécialiste indépendant de la nutrition.</string>
+	<string name="conso_mieux_reports_questionnaire_fill_perso">Comme vos attentes évoluent, vous pouvez à tout moment modifier ou compléter vos préférences.</string>
+	<string name="conso_mieux_reports_questionnaire_fill_cta_standard">Compléter mes préférences.</string>
+	<string name="conso_mieux_reports_questionnaire_fill_cta_perso">Modifier mes préférences.</string>
 	<string name="conso_mieux_date_since">Depuis le %1$s</string>
 	<string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
 

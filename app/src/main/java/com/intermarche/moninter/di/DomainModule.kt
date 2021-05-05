@@ -81,6 +81,8 @@ import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.GetRemoteO
 import com.intermarche.moninter.domain.remoteconfig.remoteOrderStatus.RemoteOrderStatusRepository
 import com.intermarche.moninter.domain.shopAnimations.GetOrderRecapAnimationsInteractor
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
+import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -391,7 +393,10 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideReportsUseCase(repository: BilanConsoReportsRepository, userProfile: UserProfile) = ReportsUseCase(repository, userProfile)
+    fun provideReportsUseCase(repository: BilanConsoReportsRepository, userProfile: UserProfile,
+                              smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
+                              scoreLevelsRepository: ScoreLevelsRepository,
+                              questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository) = ReportsUseCase(repository, userProfile, scoreLevelsRepository, smartConsoPreferencesRepository, questionnairePreferencesRepository)
 
     @Provides
     @Singleton

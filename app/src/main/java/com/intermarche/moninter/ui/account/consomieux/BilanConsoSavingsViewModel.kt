@@ -9,14 +9,10 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SAVINGS_NO_CARD
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.ui.shared.logic.SearchType
-import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.utils.PriceFormatter
 import timber.log.Timber
 
@@ -28,7 +24,7 @@ class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCa
     }
 }
 
-class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val userProfile: UserProfile, private val storesManager: UserStoresManager) : BilanConsoBaseViewModel(savingsUseCase) {
+class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val userProfile: UserProfile, storesManager: UserStoresManager) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
     val trackingScreen = MutableLiveData<String>()
     val trackingInteraction = MutableLiveData<Pair<Int, String>>()
@@ -38,7 +34,6 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
     val loyaltyAmount = ObservableDouble(0.0)
     val loyaltyExpanded = ObservableBoolean(false)
     val isPro = ObservableBoolean(false)
-    val isEcommerce = ObservableBoolean(false)
 
     val immediateDiscountSaved = ObservableString("")
     val immediateDiscountExpanded = ObservableBoolean(false)
@@ -73,14 +68,7 @@ class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val use
         }
     }
 
-    private fun isEcommerce() {
-        disposable += observeSearchType(storesManager)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    isEcommerce.set(it == SearchType.TEXT_AND_SCAN)
-                }, { error -> Timber.w(error) })
-    }
+
 
     private fun checkTrackingsInfos() {
         trackingScreen.value = if (hasCard.get()) SCREEN_SAVINGS else SCREEN_SAVINGS_NO_CARD

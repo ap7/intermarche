@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
+import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
@@ -56,7 +57,9 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
         })
 
         viewModel.centerPieClicked.observe(this, Observer {
-            //Future US
+            ScoreInnitExplanationDialogFragment.newInstance(customScore = it, bilanConso = true).apply {
+                this.show(supportFragmentManager, "InnitExplanationDialogFragment")
+            }
         })
 
         viewModel.ordersSorted.observe(this, Observer {

@@ -52,6 +52,17 @@
 			app:layout_constraintTop_toTopOf="parent"
 			tools:tint="@color/green_dark_innit" />
 
+		<ImageView
+			visible="@{model.avoidablePictoVisibility}"
+			android:layout_width="0dp"
+			android:layout_height="0dp"
+			android:padding="@dimen/value_4dp"
+			android:src="@drawable/ic_avoid"
+			app:layout_constraintBottom_toBottomOf="@id/image_circle"
+			app:layout_constraintLeft_toLeftOf="@id/image_circle"
+			app:layout_constraintRight_toRightOf="@id/image_circle"
+			app:layout_constraintTop_toTopOf="@id/image_circle" />
+
 		<TextView
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"

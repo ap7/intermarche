@@ -13,8 +13,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.InnitExplanationsDialogBinding
 import com.intermarche.moninter.databinding.InnitExplanationsNutritionDialogBinding
-import com.intermarche.moninter.databinding.InnitNutritionExplanationViewBinding
-import com.intermarche.moninter.databinding.InnitNutritionExplanationViewBindingImpl
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -22,6 +20,7 @@ import javax.inject.Inject
 class ScoreInnitExplanationDialogFragment : DialogFragment() {
     private var nutritionMode: Boolean = false
     private var customScore: Boolean = false
+    private var bilanConso: Boolean = false
     @Inject lateinit var viewModelFactory: InnitExplanationViewModelFactory
     lateinit var viewModel: InnitExplanationViewModel
     @Inject lateinit var tagManager: TagManager
@@ -30,11 +29,13 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
     companion object {
         const val NUTRITION_MODE_KEY = "nutrition_mode_key"
         const val CUSTOM_SCORE_MODE_KEY = "custom_score_mode_key"
-        fun newInstance(nutritionMode: Boolean = false, customScore: Boolean = false): ScoreInnitExplanationDialogFragment {
+        const val BILAN_CONSO_MODE_KEY = "bilan_conso_mode_key"
+        fun newInstance(nutritionMode: Boolean = false, customScore: Boolean = false, bilanConso: Boolean = false): ScoreInnitExplanationDialogFragment {
             return ScoreInnitExplanationDialogFragment().apply {
                 arguments = Bundle().apply {
                     this.putBoolean(NUTRITION_MODE_KEY, nutritionMode)
                     this.putBoolean(CUSTOM_SCORE_MODE_KEY, customScore)
+                    this.putBoolean(BILAN_CONSO_MODE_KEY, bilanConso)
                 }
             }
 
@@ -56,8 +57,9 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
         super.onCreate(savedInstanceState)
         nutritionMode = arguments?.getBoolean(NUTRITION_MODE_KEY, false) ?: true
         customScore = arguments?.getBoolean(CUSTOM_SCORE_MODE_KEY, false) ?: true
+        bilanConso = arguments?.getBoolean(BILAN_CONSO_MODE_KEY, false) ?: true
         viewModel = getViewModel {
-            viewModelFactory.supply(nutritionMode, customScore)
+            viewModelFactory.supply(nutritionMode, customScore, bilanConso)
         }
     }
 

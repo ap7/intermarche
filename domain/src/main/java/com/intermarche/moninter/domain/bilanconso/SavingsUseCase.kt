@@ -7,22 +7,23 @@ import java.util.*
 
 class SavingsUseCase(val repository: BilanConsoSavingsRepository, val userProfile: UserProfile) {
 
-    val accountId = userProfile.getAuthProfile()?.accountId ?: ""
+    fun getAccountId() = userProfile.getAuthProfile()?.accountId ?: ""
 
     fun getSavingsForMonth(): Single<BilanConsoSavings> {
-        return repository.getSavingsByMonths(accountId, 1).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+        return repository.getSavingsByMonths(getAccountId(), 1).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
     fun getSavingsForTrimester(): Single<BilanConsoSavings> {
-        return repository.getSavingsByMonths(accountId, 3).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+        return repository.getSavingsByMonths(getAccountId(), 3).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
     fun getSavingsForYear(): Single<BilanConsoSavings> {
-        return repository.getSavingsByYears(accountId, Calendar.getInstance().get(Calendar.YEAR)).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+        return repository.getSavingsByYears(getAccountId(), Calendar.getInstance().get(Calendar.YEAR)).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
 
     fun getSavingsForLastYear(): Single<BilanConsoSavings> {
-        return repository.getSavingsByYears(accountId, Calendar.getInstance().apply { add(Calendar.YEAR, -1) }.get(Calendar.YEAR)).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
+        return repository.getSavingsByYears(getAccountId(), Calendar.getInstance().apply { add(Calendar.YEAR, -1) }.get(Calendar.YEAR)).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
     }
+
 
 }

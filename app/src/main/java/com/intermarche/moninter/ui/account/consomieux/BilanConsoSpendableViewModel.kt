@@ -11,14 +11,10 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_CARD
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_MONEY
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.databinding.ObservableString
-import com.intermarche.moninter.ui.shared.logic.SearchType
-import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.utils.PriceFormatter
 import timber.log.Timber
 import java.util.*
@@ -32,8 +28,8 @@ class BilanConsoSpendableViewModelFactory(private val savingsUseCase: SavingsUse
 }
 
 class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
-                                   private val storesManager: UserStoresManager,
-                                   private val userProfile: UserProfile) : BilanConsoBaseViewModel(savingsUseCase) {
+                                   storesManager: UserStoresManager,
+                                   private val userProfile: UserProfile) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
     val trackingScreen = MutableLiveData<String>()
     val trackingInteraction = MutableLiveData<Pair<Int, String>>()
@@ -47,7 +43,6 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
     val cardAmountCalcul = ObservableString("")
 
     val ctaWording = ObservableInt(R.string.conso_mieux_spendable_cta_no_money)
-    val ctaVisible = ObservableBoolean(false)
 
     val resetVisibleObservable = ObservableBoolean(false)
     val resetAmountObservable = ObservableString("")
@@ -131,15 +126,6 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
                 SCREEN_SPENDABLE
             }
         }
-    }
-
-    private fun isEcommerce() {
-        disposable += observeSearchType(storesManager)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({
-                    ctaVisible.set(it == SearchType.TEXT_AND_SCAN)
-                }, { error -> Timber.w(error) })
     }
 
     fun clickShopping() {

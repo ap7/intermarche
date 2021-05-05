@@ -1057,8 +1057,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideBilanConsoProductsFactory(reportsUseCase: ReportsUseCase, storesManager: UserStoresManager, userProfile: UserProfile, scoreLevelsRepository: ScoreLevelsRepository): BilanConsoReportsViewModelFactory {
-        return BilanConsoReportsViewModelFactory(reportsUseCase, storesManager, userProfile, scoreLevelsRepository)
+    fun provideBilanConsoProductsFactory(reportsUseCase: ReportsUseCase, storesManager: UserStoresManager): BilanConsoReportsViewModelFactory {
+        return BilanConsoReportsViewModelFactory(reportsUseCase, storesManager)
     }
 
     @Provides

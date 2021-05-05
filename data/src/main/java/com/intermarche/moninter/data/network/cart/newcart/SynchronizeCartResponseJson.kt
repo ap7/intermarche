@@ -58,7 +58,7 @@ class SynchronizeCartResponseJson {
 
         data class ItemLotJson(
                 @SerializedName("quantity") val quantity: Int,
-                @SerializedName("produitEan13") val productId: String,
+                @SerializedName(value = "produitEan13", alternate = ["ean"]) val productId: String,
                 @SerializedName("typeLot") val typeLot: LotType
         )
 

@@ -4,18 +4,19 @@ import android.content.Context
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.UiCart
 import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.UiCartItem
-import com.intermarche.moninter.ui.cart.view.BaseFilledCartView.Companion
 import com.intermarche.moninter.ui.cart.view.BaseFilledCartView.Header
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
@@ -23,26 +24,29 @@ import com.intermarche.moninter.ui.shared.widget.DatabindingMixedDelegateItem
 import com.intermarche.moninter.ui.shared.widget.DatabindingViewHolderDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
+import com.intermarche.moninter.ui.widget.AlcoholBannerViewModel
 import com.intermarche.moninter.utils.unsafeLazy
 
-class FilledCartView(private val view: RecyclerView,
-                     modifyItemQuantity: (ShoppingCart.Item) -> Unit,
-                     deleteItem: (ShoppingCart.Item) -> Unit,
-                     showProductCategory: (ProductCategory) -> Unit,
-                     replaceItem: (ShoppingCart.Item) -> Unit,
-                     onSubstitutionClicked: () -> Unit,
-                     addCommentClicked: (ShoppingCart.Item) -> Unit,
-                     deleteUnavailableItems: () -> Unit,
-                     onProductClicked: (Product) -> Unit,
-                     val typeCart: CartType) : BaseFilledCartView(view,
-                                                                  modifyItemQuantity,
-                                                                  deleteItem,
-                                                                  showProductCategory,
-                                                                  replaceItem,
-                                                                  onSubstitutionClicked,
-                                                                  addCommentClicked,
-                                                                  deleteUnavailableItems,
-                                                                  onProductClicked) {
+class FilledCartView(
+        private val view: RecyclerView,
+        modifyItemQuantity: (ShoppingCart.Item) -> Unit,
+        deleteItem: (ShoppingCart.Item) -> Unit,
+        showProductCategory: (ProductCategory) -> Unit,
+        replaceItem: (ShoppingCart.Item) -> Unit,
+        onSubstitutionClicked: () -> Unit,
+        addCommentClicked: (ShoppingCart.Item) -> Unit,
+        deleteUnavailableItems: () -> Unit,
+        onProductClicked: (Product) -> Unit,
+        val typeCart: CartType
+) : BaseFilledCartView(view,
+                       modifyItemQuantity,
+                       deleteItem,
+                       showProductCategory,
+                       replaceItem,
+                       onSubstitutionClicked,
+                       addCommentClicked,
+                       deleteUnavailableItems,
+                       onProductClicked) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
@@ -80,6 +84,10 @@ class FilledCartView(private val view: RecyclerView,
                 Binder<Item, DatabindingMixedDelegateItem>(
                         R.layout.shopping_cart_animations,
                         R.layout.shopping_cart_animations
+                ) { view -> DatabindingViewHolderDelegate(view) },
+                Binder<Item, DatabindingMixedDelegateItem>(
+                        R.layout.alcohol_banner_layout,
+                        R.layout.alcohol_banner_layout
                 ) { view -> DatabindingViewHolderDelegate(view) }
         )).also { view.adapter = it }
     }
@@ -96,11 +104,14 @@ class FilledCartView(private val view: RecyclerView,
         cartAdapter.removeItemAt(position)
     }
 
-    fun setData(shoppingCart: UiCart,
-                universes: List<ProductCategory>,
-                uiBenefit: UiCartBenefits?,
-                animations: ShoppingCartAnimationsViewModel?) {
-        processList(shoppingCart, universes, view.context, uiBenefit, animations, typeCart).let { list ->
+    fun setData(
+            shoppingCart: UiCart,
+            universes: List<ProductCategory>,
+            uiBenefit: UiCartBenefits?,
+            animations: ShoppingCartAnimationsViewModel?,
+            isAlcoholPresent : Boolean = false
+    ) {
+        processList(shoppingCart, universes, view.context, uiBenefit, animations, typeCart, isAlcoholPresent).let { list ->
             val needScrollTop = animations?.hasAnimations ?: false && firstScrolled
             cartAdapter.apply {
                 val diff = DiffUtil.calculateDiff(DiffUtilCallback(getItems(), list))
@@ -117,12 +128,15 @@ class FilledCartView(private val view: RecyclerView,
 }
 
 
-internal fun processList(shoppingCart: UiCart,
-                         universes: List<ProductCategory>,
-                         context: Context,
-                         uiBenefit: UiCartBenefits?,
-                         animations: ShoppingCartAnimationsViewModel?,
-                         typeCart: CartType): List<Item> {
+internal fun processList(
+        shoppingCart: UiCart,
+        universes: List<ProductCategory>,
+        context: Context,
+        uiBenefit: UiCartBenefits?,
+        animations: ShoppingCartAnimationsViewModel?,
+        typeCart: CartType,
+        isAlcoholPresent: Boolean = false
+): List<Item> {
 
     shoppingCart.items.partition { it.isAvailable }.let { (available, notAvailable) ->
 
@@ -185,6 +199,11 @@ internal fun processList(shoppingCart: UiCart,
                 result.addAll(notAvailable)
             }
         }
+
+        if (isAlcoholPresent && FeatureFlippingConfig.isMlAlcoolEnabled()) {
+            result.add(DatabindingMixedDelegateItem(AlcoholBannerViewModel(layout.alcohol_banner_layout)))
+        }
+
         return result
     }
 }

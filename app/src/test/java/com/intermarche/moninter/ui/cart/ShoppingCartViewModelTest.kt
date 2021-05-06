@@ -7,7 +7,6 @@ import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
@@ -37,10 +36,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.MinimumOrderAmountNotReachedException
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.product.Data
-import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.check
 import com.intermarche.moninter.utils.empty
@@ -52,7 +48,6 @@ import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -307,6 +302,7 @@ class ShoppingCartViewModelTest {
         given(shoppingCart.countUniqueItm).willReturn(3)
         given(shoppingCart.lastValorisationITM).willReturn(empty())
         given(shoppingCart.detailsPaniers).willReturn(null)
+        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
 
         val expectedUiCart = UiCart(price = "22,29 €",
                                     itemCount = "3 produits",
@@ -317,11 +313,12 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .check(0) { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers) ->
+                .check(0) { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers, isAlcoholPresent) ->
                     assertThat(uiCart.price).isEqualTo(expectedUiCart.price)
                     assertThat(uiCart.itemCount).isEqualTo(expectedUiCart.itemCount)
                     assertThat(universes).isEqualTo(emptyList<ProductCategory>())
                     assertThat(acceptsSubstitution).isEqualTo(true)
+                    assertThat(isAlcoholPresent).isEqualTo(true)
                 }
     }
 
@@ -341,11 +338,12 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisationITM).willReturn(empty())
         given(shoppingCart.detailsPaniers).willReturn(null)
+        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
 
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue { (uiCart, universes, _, benefits, detailsPaniers) ->
+                .assertValue { (uiCart, universes, _, benefits, detailsPaniers, _) ->
                     uiCart.uiSubstitution == null
                 }
     }
@@ -367,11 +365,12 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisationITM).willReturn(empty())
         given(shoppingCart.detailsPaniers).willReturn(null)
+        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
 
         // When
         viewModel.observeShoppingCart().test()
                 // Then
-                .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers) ->
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers, _) ->
                     uiCart.uiSubstitution != null
                 }
     }
@@ -393,6 +392,7 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisationITM).willReturn(empty())
         given(shoppingCart.detailsPaniers).willReturn(null)
+        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
 
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
@@ -405,7 +405,7 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers) ->
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers, _) ->
                     uiCart.uiSubstitution == expected.first.uiSubstitution
                 }
     }
@@ -428,6 +428,7 @@ class ShoppingCartViewModelTest {
         shoppingCart.setupWith(product1, product2, product3)
         given(shoppingCart.lastValorisationITM).willReturn(empty())
         given(shoppingCart.detailsPaniers).willReturn(null)
+        given(shoppingCart.alcoholPresentObservable()).willReturn(Observable.just(true))
 
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 produits",
@@ -440,7 +441,7 @@ class ShoppingCartViewModelTest {
         viewModel.observeShoppingCart().test()
 
                 // Then
-                .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers) ->
+                .assertValue { (uiCart, universes, acceptsSubstitution, benefits, detailsPaniers, _) ->
                     uiCart.uiSubstitution == expected.first.uiSubstitution
                 }
     }
@@ -478,11 +479,11 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_not_fire_sync_when_store_no_ecommerce(){
+    fun should_not_fire_sync_when_store_no_ecommerce() {
         //Given
-        given(storesManager.getStoreOrError()).willAnswer {Single.just(store.copy(services = emptyList()))}
+        given(storesManager.getStoreOrError()).willAnswer { Single.just(store.copy(services = emptyList())) }
         //When
-        val test =  viewModel.syncCart().test()
+        val test = viewModel.syncCart().test()
         //Then
         verify(shoppingCart, never()).syncCart()
         test.assertError(NotECommerceStoreException)

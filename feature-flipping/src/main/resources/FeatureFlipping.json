@@ -228,7 +228,7 @@
     {
       "id": "ML_alcool",
       "name": "ML Alcool",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "full_investi",

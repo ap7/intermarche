@@ -38,9 +38,9 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
-import com.intermarche.moninter.utils.FiveUple
 import com.intermarche.moninter.utils.FourUple
 import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.SixUple
 import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.Completable
 import io.reactivex.CompletableObserver
@@ -52,16 +52,18 @@ import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
 
-class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
-                            private val userProfile: UserProfile,
-                            userSession: UserSession,
-                            userStoresManager: UserStoresManager,
-                            locale: Locale,
-                            getDeliveriesUseCase: GetDeliveriesUseCase,
-                            private val productCategoryRepository: ProductCategoryRepository,
-                            private val onlinePreferences: OnlinePreferences,
-                            private val androidResources: AndroidResources,
-                            tagContext: TagContext) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveriesUseCase = getDeliveriesUseCase, locale = locale, userSession = userSession, tagContext = tagContext) {
+class ShoppingCartViewModel(
+        override val shoppingCart: ShoppingCart,
+        private val userProfile: UserProfile,
+        userSession: UserSession,
+        userStoresManager: UserStoresManager,
+        locale: Locale,
+        getDeliveriesUseCase: GetDeliveriesUseCase,
+        private val productCategoryRepository: ProductCategoryRepository,
+        private val onlinePreferences: OnlinePreferences,
+        private val androidResources: AndroidResources,
+        tagContext: TagContext
+) : BaseShoppingCartViewModel(shoppingCart = shoppingCart, userStoresManager = userStoresManager, deliveriesUseCase = getDeliveriesUseCase, locale = locale, userSession = userSession, tagContext = tagContext) {
 
 
     var listener: Listener? = null
@@ -78,17 +80,18 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
         }
     }
 
-    fun observeShoppingCart(carType: CartType = ITM): Observable<FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?>> {
+    fun observeShoppingCart(carType: CartType = ITM): Observable<SixUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?, Boolean>> {
         return Observables.combineLatest(
                 shoppingCart.observeItems(cartType = carType).distinctUntilChanged(),
                 productCategoryRepository.observeUniverses(),
-                observeStoreEcommerceStatus()) { items, universes, eCommerceStatus ->
-            mapToCartUi(items, universes, eCommerceStatus, if (carType == ITM) shoppingCart.lastValorisationITM else shoppingCart.lastValorisationMKP, carType)
+                observeStoreEcommerceStatus(),
+                shoppingCart.alcoholPresentObservable().distinctUntilChanged()) { items, universes, eCommerceStatus, isAlcoholPresent ->
+            mapToCartUi(items, universes, eCommerceStatus, if (carType == ITM) shoppingCart.lastValorisationITM else shoppingCart.lastValorisationMKP, carType, isAlcoholPresent)
         }
     }
 
-    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CartType):
-            FiveUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?> {
+    private fun mapToCartUi(items: Collection<Item>, universes: List<ProductCategory>, eCommerceStatus: Boolean, preOrderStatus: Optional<PreOrderStatus>, carType: CartType, isAlcoholPresent: Boolean):
+            SixUple<UiCart, List<ProductCategory>, Boolean, UiCartBenefits?, ShoppingCartAnimationsViewModel?, Boolean> {
         uiCartBenefits = getBenefitsFromStatus(preOrderStatus)
         val animationsList: MutableList<ShopAnimation> = mutableListOf()
         val preOrderStatusAnimations = preOrderStatus.value?.animations
@@ -127,15 +130,16 @@ class ShoppingCartViewModel(override val shoppingCart: ShoppingCart,
             }
         })
 
-        return FiveUple(items.toUiCart(locale,
-                                       currency,
-                                       androidResources,
-                                       totalPrice = if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
-                                       isUserSignedIn = isUserSignedIn),
-                        universes,
-                        eCommerceStatus,
-                        uiCartBenefits,
-                        animations)
+        return SixUple(items.toUiCart(locale,
+                                      currency,
+                                      androidResources,
+                                      totalPrice = if (carType == ITM) shoppingCart.totalPriceItm else shoppingCart.totalPriceMkp,
+                                      isUserSignedIn = isUserSignedIn),
+                       universes,
+                       eCommerceStatus,
+                       uiCartBenefits,
+                       animations,
+                       isAlcoholPresent)
     }
 
     fun observeShoppingCartV2(): Observable<FourUple<Boolean, Boolean, Map<String, FourUple<UiCartV2, List<ProductCategory>, UiCartBenefits?, ShoppingCartAnimationsViewModel?>>, Boolean>> {

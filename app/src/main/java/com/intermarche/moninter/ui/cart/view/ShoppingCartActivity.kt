@@ -140,13 +140,14 @@ class ShoppingCartActivity : ShoppingCartBaseActivity(R.layout.shopping_cart_act
         disposables += viewModel.observeShoppingCart(cartType)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations) ->
+                .subscribe({ (shoppingCart, universes, eCommerceAvailable, benefits, animations, isAlcoholPresent) ->
                                (shoppingCartView as ShoppingCartView).setData(shoppingCart,
                                                                               universes,
                                                                               eCommerceAvailable,
                                                                               benefits,
                                                                               animations,
-                                                                              shoppingCart.price)
+                                                                              shoppingCart.price,
+                                                                              isAlcoholPresent)
 
                                if (shoppingCart.items.isEmpty())
                                    tagManager.sendEmptyCartViewTag()

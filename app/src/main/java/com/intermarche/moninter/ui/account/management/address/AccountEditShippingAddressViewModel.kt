@@ -209,7 +209,7 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
      * delete Adress if it's not a principal adress.
      */
     fun deleteAdress() {
-
+        if (!validator.validateForm()) return
         disposables += upsertShippingAddressInteractor.deleteAddress(
                 id = initialAddress?.id,
                 label = label.get(),

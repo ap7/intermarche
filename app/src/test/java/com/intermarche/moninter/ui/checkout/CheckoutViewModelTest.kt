@@ -430,20 +430,6 @@ class CheckoutViewModelTest {
         Truth.assertThat(isAvailable).isInstanceOf(MinAmountNotReached::class.java)
     }
 
-    @Test
-    fun should_delivery_method_not_be_available() {
-        //given
-        val deliveryMethod = mock<DeliveryMethod>()
-        given(deliveryMethod.minAmount).willAnswer { 30.0 }
-        given(deliveryMethod.paymentsList).willAnswer { listOf(deliveryMethodsData.payment) }
-        val deliveryMethod2 = deliveryMethodsData.shippingOption.copy(paymentsList = listOf(deliveryMethodsData.onlinePaymentWithMaxOrder(10.0)))
-
-        //when
-        val isAvailable = deliveryMethod.isAvailable(25.0)
-        //then
-        Truth.assertThat(isAvailable).isInstanceOf(MinAmountNotReached::class.java)
-        Truth.assertThat(deliveryMethod2.isAvailable(25.0)).isInstanceOf(OnlineMaximumOrderAmountReached::class.java)
-    }
 
     @Test
     fun should_compute_min_amount_label() {

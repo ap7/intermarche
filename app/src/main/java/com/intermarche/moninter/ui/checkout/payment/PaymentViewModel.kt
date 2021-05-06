@@ -51,7 +51,6 @@ import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.CartFooterViewModel
 import com.intermarche.moninter.ui.widget.CartHeaderViewModel
-import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.toLiveData
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -186,20 +185,12 @@ class PaymentViewModel(
     fun isCashbackUsed(): Boolean = cashbackAmount > 0.0
 
     //TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
-    fun validate(): Boolean {
-        if (!(termsOfService.validateTos()
-                        && formValidator.validateForm()
-                        && paymentMethodViewModel.validate()
-                        && paymentDetails.get().let { it == null || it.isValid }
-                        && (cashback == null || cashback.isValid())
-                        )) {
-            return false
-        }
+    fun validate() = termsOfService.validateTos()
+            && formValidator.validateForm()
+            && paymentMethodViewModel.validate()
+            && paymentDetails.get().let { it == null || it.isValid }
+            && (cashback == null || cashback.isValid())
 
-        paymentMethodUseCase.validateAmount(totalCommandUseCase.totalPayableValue)
-
-        return true
-    }
 
     fun resetCashback() {
         cashback?.reset()
@@ -221,20 +212,12 @@ class PaymentViewModel(
         if (isLoading.value == true) {
             return
         }
+
         isLoading.value = true
-        try {
-            if (!validate()) {
-                isLoading.value = false
-                return
-            }
-        } catch (e: PaymentMethodUseCase.OnlineMaxOrderAmountReachedException) {
-            actionShowExceptionDialog.value = resources.getString(
-                    R.string.shopping_cart_validation_warning_max_dialog_msg,
-                    PriceFormatter.format(price = e.maxOrderAmount))
+        if (!validate()) {
             isLoading.value = false
             return
         }
-
         eventPlaceOrder.value = true
         doOrderRequest()
     }

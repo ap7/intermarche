@@ -324,41 +324,6 @@ class GetDeliveryUseCaseTest {
         observer.assertError(GetDeliveriesUseCase.NoDeliveryOptionsException::class.java)
     }
 
-
-    @Test
-    fun should_throw_max_online_payment_reached_mkpv2on() {
-        // Given
-        val maxOrderAmount = 3000.0
-        val productPrice = 4000.0
-
-        givenFFMarketplacev2(true)
-        given(deliveriesRepository.getDeliveries(any())).willReturn(Single.just(buildDeliveriesResponse(maxOrderAmount = maxOrderAmount)))
-        given(shoppingCart.totalPriceItm).willReturn(productPrice)
-
-        // When
-        val observer = useCase.getDeliveries("a").test()
-
-        // Then
-        observer.assertError(GetDeliveriesUseCase.StorePaimentOnlineOnlyMaxReachedException::class.java)
-    }
-
-    @Test
-    fun should_throw_max_online_payment_reached_mkpv2off() {
-        // Given
-        val maxOrderAmount = 3000.0
-        val productPrice = 4000.0
-
-        givenFFMarketplacev2(false)
-        given(deliveryMethodsRepository.getDeliveryMethods(any())).willReturn(Single.just(buildDeliveryMethodsResponse(maxOrderAmount = maxOrderAmount)))
-        given(shoppingCart.totalPriceItm).willReturn(productPrice)
-
-        // When
-        val observer = useCase.getDeliveries("a").test()
-
-        // Then
-        observer.assertError(GetDeliveriesUseCase.StorePaimentOnlineOnlyMaxReachedException::class.java)
-    }
-
     @Test
     fun should_throw_min_delivery_mode_amount() {
         // Given

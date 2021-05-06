@@ -44,17 +44,16 @@ class GetDeliveriesUseCase(
 
     private fun validateCart(deliveries: Deliveries, accessMode: Store.AccessMode?): Deliveries {
         val deliveryMethods = deliveries.itmDeliveryMethods
-        deliveryMethods?.let { deliveryMethods ->
-            checkPaymentOptions(deliveryMethods)
-            val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
+        deliveryMethods?.let { itmDeliveryMethods ->
+            val minAmount = itmDeliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
                     ?: throw NoDeliveryOptionsException()
             if (minAmount > shoppingCart.totalPriceItm) {
                 throw MinimumOrderAmountNotReachedException(minAmount)
             }
 
             if (accessMode != null) {
-                if (deliveryMethods.deliveryMethods.containsKey(accessMode)) {
-                    deliveryMethods.deliveryMethods[accessMode]?.minAmount?.let {
+                if (itmDeliveryMethods.deliveryMethods.containsKey(accessMode)) {
+                    itmDeliveryMethods.deliveryMethods[accessMode]?.minAmount?.let {
                         if (it > shoppingCart.totalPriceItm) {
                             throw MinModeOrderAmountException(it)
                         }
@@ -65,17 +64,6 @@ class GetDeliveriesUseCase(
         return deliveries
     }
 
-    private fun checkPaymentOptions(deliveryMethods: DeliveryMethods) {
-        val paymentsOptions = deliveryMethods.deliveryMethods.values.flatMap { it.paymentsList }
-        if (paymentsOptions.all { it.type == DeliveryMethod.PaymentOption.Type.ONLINE && it.isBlockingOrderAmount }) {
-            paymentsOptions.maxBy {
-                it.maxOrderAmount
-            }?.maxOrderAmount?.let {
-                if (shoppingCart.totalPriceItm > it) throw StorePaimentOnlineOnlyMaxReachedException(it)
-            }
-        }
-    }
-
     @Parcelize
     data class Deliveries(val itmDeliveryMethods: DeliveryMethods? = null,
                           val mkpDeliveryMethods: Map<CartSeller, List<Package>>? = null,
@@ -84,7 +72,6 @@ class GetDeliveriesUseCase(
 
     class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()
     class NoDeliveryOptionsException : BusinessException()
-    class StorePaimentOnlineOnlyMaxReachedException(val maxOrderAllow: Double) : BusinessException()
     class MinModeOrderAmountException(minDeliveryAmount: Double) : BusinessException()
 }
 

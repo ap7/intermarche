@@ -53,7 +53,6 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProviderMetaData
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -669,30 +668,11 @@ class MinAmountNotReached(val minAmount: String?) : DeliveryMethodAvailabilitySt
     }
 }
 
-class OnlineMaximumOrderAmountReached(val maxOrderAmount: String?) : DeliveryMethodAvailabilityStatus {
-    override fun isEmptyView() = true
-
-    override fun getMessage(context: Context?): String? {
-        return context?.getString(R.string.shopping_cart_validation_warning_max_dialog_msg, maxOrderAmount)
-
-    }
-
-}
-
 
 fun PaymentBenefit.reductionAmount() = if (isImmediate) (this as BenefitCode.DiscountBenefit).discountAmount else .0
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): DeliveryMethodAvailabilityStatus {
-    return if (paymentsList.size == 1) {
-        val paymentOption = paymentsList[0]
-        if (paymentOption.type == ONLINE && paymentOption.isBlockingOrderAmount && paymentOption.maxOrderAmount < amountCart) {
-            OnlineMaximumOrderAmountReached(maxOrderAmount = PriceFormatter.format(Locale.FRANCE, currency, paymentOption.maxOrderAmount))
-        } else {
-            if (isAboveMinimumOrder(amountCart)) DeliveryMethodAvailable() else MinAmountNotReached(minAmount = PriceFormatter.format(Locale.FRANCE, currency, this.minAmount))
-        }
-    } else {
-        if (isAboveMinimumOrder(amountCart)) DeliveryMethodAvailable() else MinAmountNotReached(minAmount = PriceFormatter.format(Locale.FRANCE, currency, this.minAmount))
-    }
+    return if (isAboveMinimumOrder(amountCart)) DeliveryMethodAvailable() else MinAmountNotReached(minAmount = PriceFormatter.format(Locale.FRANCE, currency, this.minAmount))
 }
 
 internal fun DeliveryMethod.isAboveMinimumOrder(amountCart: Double): Boolean = minAmount <= amountCart

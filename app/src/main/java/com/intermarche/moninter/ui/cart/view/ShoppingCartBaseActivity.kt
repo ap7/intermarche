@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.view.View
 import androidx.lifecycle.Observer
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import com.criteo.storetailsdk.view.models.StoFormat
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError.ERROR_CHECKOUT_MIN_CART
@@ -26,7 +25,6 @@ import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.Deliveries
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.MinimumOrderAmountNotReachedException
-import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase.StorePaimentOnlineOnlyMaxReachedException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -45,8 +43,6 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.Listener
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity.Companion.ERROR_RES_UNAVAILABLE
-import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
-import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity.Companion
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
@@ -75,7 +71,6 @@ import com.intermarche.moninter.utils.toast
 import io.reactivex.CompletableObserver
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
-import kotlinx.android.synthetic.main.shopping_cart_footer.*
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -524,10 +519,6 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
         when (throwable) {
             is BusinessException -> {
                 val message: String = when (throwable) {
-                    is StorePaimentOnlineOnlyMaxReachedException -> {
-                        getString(R.string.shopping_cart_validation_warning_max_dialog_msg,
-                                  PriceFormatter.format(price = throwable.maxOrderAllow))
-                    }
                     is MinimumOrderAmountNotReachedException -> {
                         tagManager.sendErrorLaunchCheckout(ERROR_CHECKOUT_MIN_CART, throwable)
                         tagManager.tagScreenView(this, MINIMUM_CART_DIALOG_SCREEN_TAG)

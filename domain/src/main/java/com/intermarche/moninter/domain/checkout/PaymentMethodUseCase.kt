@@ -67,18 +67,4 @@ class PaymentMethodUseCase(
             it.type == DELIVERY || it.type == PREPARATION
         }.sumByDouble { it.amount.value }
     }
-
-    @Throws(OnlineMaxOrderAmountReachedException::class)
-    fun validateAmount(totalCommand: Double): Boolean {
-        val paymentOption = checkoutInfosRepository.checkoutData.getMethod()?.paymentsList
-                ?.first { it.type == checkoutInfosRepository.checkoutData.paymentType }
-
-        if (paymentOption != null && paymentOption.isBlockingOrderAmount
-                && totalCommand < paymentOption.maxOrderAmount) {
-            throw OnlineMaxOrderAmountReachedException(paymentOption.maxOrderAmount)
-        }
-        return true
-    }
-
-    class OnlineMaxOrderAmountReachedException(val maxOrderAmount: Double) : BusinessException()
 }

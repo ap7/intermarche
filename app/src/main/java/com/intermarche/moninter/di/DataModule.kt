@@ -132,6 +132,7 @@ import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.auth.AuthRepository
+import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
@@ -909,11 +910,19 @@ class DataModule {
 
     @Provides
     @Singleton
+    fun provideAuthServiceConfigurationCache(gson: Gson, diskLruCache: DiskLruCache): Cache<AuthServiceConfiguration> {
+        return LRUPersistentCache(gson, AuthServiceConfiguration::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
+
+    @Provides
+    @Singleton
     fun provideAuthRepository(
-            urlEnvConfig: UrlEnvConfig): AuthRepository {
+            urlEnvConfig: UrlEnvConfig,
+            cache: Cache<AuthServiceConfiguration>): AuthRepository {
         return AuthRepositoryImpl(
                 urlEnvConfig.itmConnectDiscoveryUrl,
-                urlEnvConfig.itmConnectDiscoveryUrlLegacy)
+                urlEnvConfig.itmConnectDiscoveryUrlLegacy,
+                cache)
     }
 
     @Singleton

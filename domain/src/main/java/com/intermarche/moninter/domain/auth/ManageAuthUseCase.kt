@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.auth
 
+
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -24,6 +25,12 @@ class ManageAuthUseCase(
         return authRepository.fetchServiceConfiguration().map {
             it.also { authStateManager.updateServiceConfig(it) }
         }
+    }
+
+    fun updateAuthConfig(): Completable {
+        return authRepository.fetchServiceConfiguration()
+                .map { authStateManager.updateServiceConfig(it) }
+                .toCompletable()
     }
 
     fun loadDataOnConnect(): Completable {

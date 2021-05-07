@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.local
 
-import android.util.Log
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
 import com.intermarche.moninter.domain.auth.AuthStateRepository
@@ -9,7 +8,6 @@ import io.reactivex.subjects.BehaviorSubject
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationResponse
-import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.RegistrationResponse
 import net.openid.appauth.TokenResponse
 import org.json.JSONObject
@@ -27,13 +25,29 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage): Auth
 
     private var stateObservable = BehaviorSubject.create<AuthState>()
 
-
     override fun isAuthorized(): Observable<Boolean> = stateObservable.map { it.isAuthorized() }
 
 
     override fun updateServiceConfig(authServiceConfiguration: AuthServiceConfiguration) {
         authServiceConfiguration.endSessionEndPoint?.let { saveEndSessionUrl(it) }
-        replace(AuthState(AuthorizationServiceConfiguration.fromJson(authServiceConfiguration.jsonValue)))
+        // We change the config in the current state, to hide this change for the user.
+        // Config may be present in different places in the stored data.
+        val currentStateJSON = currentState.jsonSerialize()
+        val configJSON = JSONObject(authServiceConfiguration.jsonValue)
+
+        if (currentStateJSON.has("config")) {
+            currentStateJSON.put("config", configJSON)
+        }
+
+        currentStateJSON.optJSONObject("lastAuthorizationResponse")
+                ?.optJSONObject("request")
+                ?.put("configuration", configJSON)
+
+        currentStateJSON.optJSONObject("mLastTokenResponse")
+                ?.optJSONObject("request")
+                ?.put("configuration", configJSON)
+
+        replace(AuthState.jsonDeserialize(currentStateJSON))
     }
 
     fun saveCurrent() {

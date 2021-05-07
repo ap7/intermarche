@@ -11,6 +11,8 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import kotlinx.android.synthetic.main.splash_fid_layout.*
 import kotlinx.android.synthetic.main.splash_screen_layout.*
 import kotlinx.android.synthetic.main.splash_screen_layout.view.*
@@ -27,10 +29,13 @@ abstract class SplashFidHelperActivity(layoutId: Int = 0) : BaseAppLauncherActiv
 
     @Inject lateinit var manageAuthUseCase: ManageAuthUseCase
 
+    private val disposable = CompositeDisposable()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         manageLoyaltyCard()
+        disposable += manageAuthUseCase.updateAuthConfig().subscribe()
     }
 
     fun onAppVersionChecked() {

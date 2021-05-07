@@ -1,13 +1,15 @@
 package com.intermarche.moninter.domain.auth
 
+
 import com.intermarche.moninter.domain.OnlinePreferences
+
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Completable
 import io.reactivex.Observable
-import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
+import io.reactivex.Single
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -25,7 +27,6 @@ class ManageAuthUseCaseTest {
     @Mock lateinit var syncAccountService: SyncAccountService
     @Mock lateinit var cartSyncer: ShoppingCartSyncer
     @Mock lateinit var onlinePreferences: OnlinePreferences
-
 
     lateinit var useCase: ManageAuthUseCase
 
@@ -72,7 +73,21 @@ class ManageAuthUseCaseTest {
 
         // Then
         assertEquals(endSessionUrl, res)
+    }
 
+    @Test
+    fun should_update_config_fetch_and_save() {
+        // Given
+        val config = AuthServiceConfiguration(null, "")
+        given(authRepository.fetchServiceConfiguration()).willReturn(Single.just(config))
+
+        // When
+        val res = useCase.updateAuthConfig().test()
+
+
+        // Then
+        verify(authStateManager).updateServiceConfig(eq(config))
+        res.assertComplete()
     }
 
     @Test
@@ -112,6 +127,5 @@ class ManageAuthUseCaseTest {
         // Then
         res.assertValueCount(1)
         res.assertValue(Unit)
-
     }
 }

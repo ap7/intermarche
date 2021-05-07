@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.auth
 
-import io.reactivex.Observable
 import io.reactivex.Single
 
 interface AuthRepository {

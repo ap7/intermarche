@@ -456,6 +456,6 @@ class DomainModule {
             cartSyncer: ShoppingCartSyncer,
             onlinePreferences: OnlinePreferences
     ): ManageAuthUseCase {
-        return ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer,onlinePreferences)
+        return ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer, onlinePreferences)
     }
 }

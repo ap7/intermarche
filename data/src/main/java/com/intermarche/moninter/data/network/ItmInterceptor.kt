@@ -44,6 +44,9 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
     var isRefreshing = false
 
+
+
+
     override fun intercept(chain: Chain): Response {
         val baseRequest = chain.request()
         // Get a first token from token provider
@@ -53,7 +56,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
         var firstToken = tokenProvider.getAccessToken()
 
-        if (tokenProvider.needRefresh || firstToken == null) {
+        if (firstToken == null) {
             firstToken = blockRefresh(false)
             if (firstToken == null) {
                 reporter.reportError("Token is null\nrcId:${onlinePreferences.getAuthProfile()?.accountId}\napi:${chain.request().url()}")
@@ -90,15 +93,15 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
         val currentToken = tokenProvider.getAccessToken()
         return if (currentToken != null && firstToken == currentToken) {
             //refresh Token
-            blockRefresh(true, traceId)
+            blockRefresh(true, traceId, onlinePreferences.getAuthProfile()?.accountId)
         } else currentToken
     }
 
     @Synchronized
-    private fun blockRefresh(forceRefresh: Boolean, traceId: String? = null): String? {
+    private fun blockRefresh(forceRefresh: Boolean, traceId: String? = null, rcId: String? = null): String? {
         if (!isRefreshing) {
             isRefreshing = true
-            tokenProvider.refreshToken(forceRefresh = forceRefresh, traceId = traceId)
+            tokenProvider.refreshToken(forceRefresh = forceRefresh, traceId = traceId, rcId = rcId)
         }
         val startTime = System.currentTimeMillis()
         var diffTime = System.currentTimeMillis() - startTime
@@ -126,11 +129,11 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
 
     data class Config(val platformId: String, val appVersion: String)
 
-    abstract class TokenProvider(val needReLoggingListener: ((String?, Exception?) -> Unit)?) {
+    abstract class TokenProvider() {
         val numberRetryFail = 2
         var needRefresh: Boolean = false
         var onEndRefresh: (() -> Unit)? = null
-        abstract fun refreshToken(forceRefresh: Boolean, traceId: String? = null)
+        abstract fun refreshToken(forceRefresh: Boolean, traceId: String? = null, rcId: String? = null)
         abstract fun getAccessToken(): String?
         abstract fun isUserConnected(): Boolean
         abstract fun isTokenExpired(): Boolean

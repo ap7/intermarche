@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.advertisement.AdsFactory
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -25,7 +26,7 @@ class AccountViewModelTest {
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var syncAccountInteractor: SyncAccountInteractor
-    @Mock private lateinit var itmConnectProvider: ItmConnectProvider
+    @Mock private lateinit var manageAuthUseCase: ManageAuthUseCase
     @Mock private lateinit var storesManager: UserStoresManager
 
     lateinit var viewModel: AccountViewModel
@@ -37,7 +38,7 @@ class AccountViewModelTest {
 
     @Before
     fun before() {
-        viewModel = AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, mock(), mock(), adsFactory, mock(), mock(), mock())
+        viewModel = AccountViewModel(userSession, userProfile, storesManager, manageAuthUseCase, syncAccountInteractor, mock(), mock(), adsFactory, mock(), mock(), mock())
     }
 
     @Test

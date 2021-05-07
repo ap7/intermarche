@@ -3,16 +3,14 @@ package com.intermarche.moninter.ui.account.management
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.log.ExceptionReporter
+import androidx.activity.viewModels
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.Finish
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.SignOut
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import io.reactivex.disposables.CompositeDisposable
-import net.openid.appauth.AuthorizationException
-import net.openid.appauth.AuthorizationResponse
-import net.openid.appauth.browser.BrowserSelector
 import javax.inject.Inject
 
 
@@ -33,9 +31,8 @@ class ItmConnectActivity : BaseActivity() {
     // Fields
     //===============================================
 
-    @Inject lateinit var itmConnectProvider: ItmConnectProvider
-    @Inject lateinit var crashlyticsExceptionReporter: ExceptionReporter
-    private val disposable = CompositeDisposable()
+    @Inject lateinit var factory: ItmConnectViewModelFactory
+    private val viewModel by viewModels<ItmConnectViewModel> { factory }
 
     //===============================================
     // Lifecycle
@@ -43,84 +40,48 @@ class ItmConnectActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         injector.appComponent().inject(this)
 
-        disposable += itmConnectProvider.observeItmConnectIntentRequest()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ intent -> startActivityForResult(intent, AUTH_REQUEST_CODE) },
-                           {
-                               crashlyticsExceptionReporter.reportException(ItmConnectNotFatalException())
-                               finishWithResult(FAIL_RESULT_CODE)
-                           })
+        viewModel.redirectionAction.observe(this, ::onRedirection)
 
+        viewModel.startDance()
         tagManager.sendAuthenticationViewTag()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            handleItmConnectResponse(data!!)
+            viewModel.handleItmConnectResponse(data!!)
         } else {
             finishWithResult(Activity.RESULT_CANCELED)
         }
+
+        super.onActivityResult(requestCode, resultCode, data)
     }
 
-    override fun onDestroy() {
-        disposable.clear()
-        super.onDestroy()
+    //on case of error when loading user info
+    override fun onSignOut() {
+        finishWithResult(FAIL_RESULT_CODE)
+    }
+
+    override fun shouldLockOrientation(): Boolean {
+        return false
     }
 
     //================================================
     // Private
     //================================================
 
-    private fun handleItmConnectResponse(data: Intent) {
-        val authorizationResponse = AuthorizationResponse.fromIntent(data)
-        val authorizationException = AuthorizationException.fromIntent(data)
-
-        itmConnectProvider.authStateManager.updateAfterAuthorization(authorizationResponse, authorizationException)
-
-        if (authorizationResponse != null) {
-            itmConnectProvider.authorizationService.performTokenRequest(
-                    authorizationResponse.createTokenExchangeRequest()) { tokenResponse, tokenAuthorizationException ->
-
-                itmConnectProvider.authStateManager.updateAfterTokenResponse(tokenResponse, tokenAuthorizationException)
-                if (tokenResponse != null) {
-                    itmConnectProvider.authStateManager.replace(itmConnectProvider.authStateManager.currentState)
-                    loadUserInfo()
-                } else {
-                    finishWithResult(Activity.RESULT_CANCELED)
-                }
-            }
-        } else {
-            finishWithResult(Activity.RESULT_CANCELED)
+    private fun onRedirection(redirection: ItmConnectRedirections) {
+        when (redirection) {
+            is RequestCode -> goTo(redirection.intent, AUTH_REQUEST_CODE)
+            is Finish -> finishWithResult(redirection.resultCode)
+            is SignOut -> showCustomTabSignOut()
         }
-    }
-
-    private fun loadUserInfo() {
-        disposable += itmConnectProvider.loadUserInfo()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ finishWithResult(Activity.RESULT_OK) },
-                           {
-                               showCustomTabSignOut()
-                           })
-    }
-
-    //on case of error when loading user info
-    override fun onSignOut() {
-        super.onSignOut()
-        finishWithResult(FAIL_RESULT_CODE)
     }
 
     private fun finishWithResult(resultCode: Int) {
         setResult(resultCode)
         finish()
-    }
-
-    override fun shouldLockOrientation(): Boolean {
-        return false
     }
 }
 

@@ -3,6 +3,7 @@ package com.intermarche.moninter.di
 import android.content.Context
 import com.google.gson.Gson
 import com.intermarche.moninter.data.UniqueIdGeneratorImp
+import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.DynamicPositionsRepositoryImp
 import com.intermarche.moninter.data.network.account.activation.EmailActivationService
 import com.intermarche.moninter.data.network.account.activation.NetworkEmailActivationService
@@ -29,6 +30,8 @@ import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.auth.AuthRepository
+import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
@@ -443,5 +446,16 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideDmpUseCase(uniqueIdGenerator: UniqueIdGenerator, dmpRepository: DmpRepository): DmpTagUseCase = DmpTagUseCase(dmpRepository, uniqueIdGenerator)
-}
 
+    @Provides
+    @Singleton
+    fun provideManageAuthUseCase(
+            authRepository: AuthRepository,
+            authStateManager: AuthStateManager,
+            syncAccountService: SyncAccountService,
+            cartSyncer: ShoppingCartSyncer,
+            onlinePreferences: OnlinePreferences
+    ): ManageAuthUseCase {
+        return ManageAuthUseCase(authRepository, authStateManager, syncAccountService, cartSyncer,onlinePreferences)
+    }
+}

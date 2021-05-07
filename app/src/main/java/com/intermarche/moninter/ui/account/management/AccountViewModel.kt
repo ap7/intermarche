@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -28,14 +29,14 @@ import timber.log.Timber
 class AccountViewModel(val userSession: UserSession,
                        private val userProfile: UserProfile,
                        private val storesManager: UserStoresManager,
-                       itmConnectProvider: ItmConnectProvider,
+                       manageAuthUseCase: ManageAuthUseCase,
                        private val syncAccountInteractor: SyncAccountInteractor,
                        appAuthConfiguration: AppAuthConfiguration,
                        favouriteListsRepository: FavouriteListsRepository,
                        adsFactory: AdsFactory,
                        onlinePreferences: OnlinePreferences,
                        localPreferences: LocalPreferences,
-                       private val accountService: AccountService) : SignOutViewModel(itmConnectProvider, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences) {
+                       private val accountService: AccountService) : SignOutViewModel(manageAuthUseCase, userSession, authConfig = appAuthConfiguration, syncAccountInteractor = syncAccountInteractor, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences) {
 
     companion object {
         const val PEL_NOT_CONFIGURED_ERROR_CODE = "PAYLINE_NOT_CONFIGURED"

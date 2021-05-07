@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.MandatoryUpdateDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -41,6 +40,7 @@ class SplashScreenActivity : SplashFidHelperActivity(R.layout.splash_screen_layo
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
+
         splash_app_version_text.wording = if (BuildConfig.DEBUG) {
             resources.getString(R.string.app_version_debug, BuildConfig.BUILD_TYPE, BuildConfig.HEADER_VERSION)
         } else resources.getString(R.string.app_version, BuildConfig.HEADER_VERSION)

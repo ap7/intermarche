@@ -59,6 +59,7 @@ import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
+import com.intermarche.moninter.domain.auth.ManageAuthUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -139,7 +140,7 @@ import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewMod
 import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
-import com.intermarche.moninter.ui.account.management.ItmConnectProvider
+import com.intermarche.moninter.ui.account.management.ItmConnectViewModelFactory
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
@@ -391,8 +392,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences, accountService: AccountService): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, storesManager, itmConnectProvider, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences, accountService = accountService)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, manageAuthUseCase: ManageAuthUseCase, syncAccountInteractor: SyncAccountInteractor, appAuthConfiguration: AppAuthConfiguration, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences, accountService: AccountService): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, manageAuthUseCase, syncAccountInteractor, appAuthConfiguration = appAuthConfiguration, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences, accountService = accountService)
     }
 
     @Provides
@@ -481,12 +482,6 @@ class AppModule(private val application: Application) {
 
     @Singleton
     @Provides
-    fun provideAuthStateManager(preferencesStorage: PreferencesStorage): AuthStateManager {
-        return AuthStateManager(preferencesStorage)
-    }
-
-    @Singleton
-    @Provides
     fun provideAuthAppConfiguration(): AppAuthConfiguration {
         return AppAuthConfiguration.DEFAULT
     }
@@ -503,13 +498,19 @@ class AppModule(private val application: Application) {
         return CriteoSdkManager(userStoresManager = userStoresManager, applicationContext = application, tagContext = tagContext, stoRetrieverInterface = stoRetrieverInterface)
     }
 
+    @Singleton
     @Provides
-    fun provideItmConnectProvider(authStateManager: AuthStateManager,
-                                  authorizationService: AuthorizationService,
-                                  syncAccountService: SyncAccountService,
-                                  cartSyncer: ShoppingCartSyncer,
-                                  urlEnvConfig: UrlEnvConfig): ItmConnectProvider {
-        return ItmConnectProvider(authStateManager, authorizationService, syncAccountService, cartSyncer, urlEnvConfig)
+    fun provideItmConnectViewModelFactory(
+            manageAuthUseCase: ManageAuthUseCase,
+            authStateManager: AuthStateManager,
+            authorizationService: AuthorizationService,
+            exceptionReporter: ExceptionReporter
+        ): ItmConnectViewModelFactory {
+        return ItmConnectViewModelFactory(
+                manageAuthUseCase,
+                authStateManager,
+                authorizationService,
+                exceptionReporter)
     }
 
     @Provides
@@ -935,8 +936,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignOutViewModelFactory(itmConnectProvider: ItmConnectProvider, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences): SignOutViewModelFactory {
-        return SignOutViewModelFactory(itmConnectProvider, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences)
+    fun provideSignOutViewModelFactory(manageAuthUseCase: ManageAuthUseCase, appAuthConfiguration: AppAuthConfiguration, syncAccountInteractor: SyncAccountInteractor, userSession: UserSession, favouriteListsRepository: FavouriteListsRepository, adsFactory: AdsFactory, onlinePreferences: OnlinePreferences, localPreferences: LocalPreferences): SignOutViewModelFactory {
+        return SignOutViewModelFactory(manageAuthUseCase, syncAccountInteractor = syncAccountInteractor, authConfig = appAuthConfiguration, userSession = userSession, favouriteListsRepository = favouriteListsRepository, adsFactory = adsFactory, onlinePreferences = onlinePreferences, localPreferences = localPreferences)
     }
 
     @Provides
@@ -1095,4 +1096,3 @@ class AppModule(private val application: Application) {
     @Singleton
     fun providePDMGeneratorViewModelFactory(tagManager: TagManager) = PDMGeneratorViewModelFactory(tagManager)
 }
-

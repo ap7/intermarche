@@ -57,6 +57,7 @@ import com.intermarche.moninter.data.network.account.sav.NetworkSavService
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
+import com.intermarche.moninter.data.network.auth.AuthRepositoryImpl
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoReportsRepositoryImp
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
@@ -130,6 +131,7 @@ import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
+import com.intermarche.moninter.domain.auth.AuthRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoSavingsRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
@@ -144,9 +146,9 @@ import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
+import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
 import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
-import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -905,5 +907,18 @@ class DataModule {
         return RemoteOrderStatusRepositoryImpl(remoteConfigContract)
     }
 
-}
+    @Provides
+    @Singleton
+    fun provideAuthRepository(
+            urlEnvConfig: UrlEnvConfig): AuthRepository {
+        return AuthRepositoryImpl(
+                urlEnvConfig.itmConnectDiscoveryUrl,
+                urlEnvConfig.itmConnectDiscoveryUrlLegacy)
+    }
 
+    @Singleton
+    @Provides
+    fun provideAuthStateManager(preferencesStorage: PreferencesStorage): AuthStateManager {
+        return AuthStateManager(preferencesStorage)
+    }
+}

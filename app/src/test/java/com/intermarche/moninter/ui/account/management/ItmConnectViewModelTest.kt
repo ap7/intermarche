@@ -1,0 +1,341 @@
+package com.intermarche.moninter.ui.account.management
+
+import android.content.Intent
+import android.content.SharedPreferences
+import android.os.Build
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import androidx.browser.customtabs.CustomTabsIntent
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.data.local.AuthStateManager
+import com.intermarche.moninter.domain.account.SyncAccountService
+import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
+import com.intermarche.moninter.domain.auth.ManageAuthUseCase
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.account.management.ItmConnectRedirections.RequestCode
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
+import io.reactivex.Completable
+import io.reactivex.Single
+import net.openid.appauth.AuthorizationResponse.EXTRA_RESPONSE
+import net.openid.appauth.AuthorizationService
+import net.openid.appauth.AuthorizationService.TokenResponseCallback
+import net.openid.appauth.TokenResponse
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assume
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mockito.verify
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
+class ItmConnectViewModelTest {
+    @Rule
+    @JvmField
+    var instantTaskExecutorRule = InstantTaskExecutorRule()
+
+
+    private lateinit var manageAuthUseCase: ManageAuthUseCase
+    private lateinit var authStateManager: AuthStateManager
+    private lateinit var authorizationService: AuthorizationService
+    private lateinit var exceptionReporter: ExceptionReporter
+
+
+    private lateinit var viewModel: ItmConnectViewModel
+
+    @Before
+    fun before() {
+        ItmSchedulers.initForTests()
+        try {
+            mock<AuthorizationService>()
+        } catch (e: Exception) {
+            Assume.assumeNoException("AuthorizationService is not mockable with this JDK version", e)
+        }
+
+        manageAuthUseCase = mock()
+        authStateManager = mock()
+        authorizationService = mock()
+        exceptionReporter = mock()
+
+        viewModel = ItmConnectViewModel(manageAuthUseCase,
+                                        authStateManager,
+                                        authorizationService,
+                                        exceptionReporter)
+    }
+
+    @Test
+    fun should_fetch_config_and_build_intent_when_start_dance() {
+        // Given
+        val config = AuthServiceConfiguration(null, authServiceConfigJSONString)
+        given(manageAuthUseCase.updateServiceConfiguration()).willReturn(Single.just(config))
+
+        val intent = Intent()
+        val builder = CustomTabsIntent.Builder()
+        given(authorizationService.createCustomTabsIntentBuilder()).willReturn(builder)
+        given(authorizationService.getAuthorizationRequestIntent(any(), any())).willReturn(intent)
+
+        // When
+        viewModel.startDance()
+
+        // Then
+        assertTrue(viewModel.redirectionAction.getEventValue() is RequestCode)
+        assertEquals(intent, (viewModel.redirectionAction.getEventValue() as RequestCode).intent)
+    }
+
+
+    @Test
+    fun should_update_token_on_response() {
+        // Given
+        val intent = Intent().also {
+            it.putExtra(EXTRA_RESPONSE,
+        """{
+                    "request": {
+                        "configuration": {
+                            "authorizationEndpoint": "test",
+                            "tokenEndpoint": "test"
+                        },
+                        "clientId": "test",
+                        "responseType": "test",
+                        "redirectUri": "https://test.com"
+                    },
+                    "code": "test",
+                    "scope": "test"
+                }""")
+        }
+
+
+        given(authorizationService.performTokenRequest(any(), any())).willAnswer { invocation ->  invocation.callRealMethod() }
+
+
+        // When
+        viewModel.handleItmConnectResponse(intent)
+
+        // Then
+        verify(authStateManager).updateAfterAuthorization(any(), any())
+    }
+
+    @Test
+    fun should_load_user_data_connect_success() {
+        // Given
+        val intent = Intent().also {
+            it.putExtra(EXTRA_RESPONSE,
+                        """{
+                    "request": {
+                        "configuration": {
+                            "authorizationEndpoint": "test",
+                            "tokenEndpoint": "test"
+                        },
+                        "clientId": "test",
+                        "responseType": "test",
+                        "redirectUri": "https://test.com"
+                    },
+                    "code": "test",
+                    "scope": "test"
+                }""")
+        }
+
+        val tokenResponse: TokenResponse = mock()
+
+        given(authorizationService.performTokenRequest(any(), any())).willAnswer {
+            invocation ->
+            (invocation.getArgument(1) as TokenResponseCallback)
+                    .onTokenRequestCompleted(tokenResponse, null)
+
+        }
+
+        given(manageAuthUseCase.loadDataOnConnect()).willReturn(Completable.complete())
+
+        // When
+        viewModel.handleItmConnectResponse(intent)
+
+        // Then
+    }
+
+/*
+
+    @Test
+    fun should_load_user_info_trigger_a_sign_in_event() {
+        //given
+        given(syncAccountService.syncUserInfo()).willAnswer { Completable.complete() }
+        //when
+        itmConnectProvider.loadUserInfo().test()
+        //then
+        verify(cartSyncer, once()).notifyChange()
+    }
+
+    @Test
+    fun should_a_failed_load_user_info_not_trigger_a_sign_in_event() {
+        //given
+        given(syncAccountService.syncUserInfo()).willAnswer { Completable.error(Throwable()) }
+        //when
+        itmConnectProvider.loadUserInfo().test()
+        //then
+        verify(cartSyncer, never()).notifyChange()
+    }
+
+ */
+    private val authServiceConfigJSONString = """{
+    "authorizationEndpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/auth",
+    "discoveryDoc": {
+        "authorization_endpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/auth",
+        "check_session_iframe": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/login-status-iframe.html",
+        "claim_types_supported": [
+            "normal"
+        ],
+        "claims_parameter_supported": false,
+        "claims_supported": [
+            "aud",
+            "sub",
+            "iss",
+            "auth_time",
+            "name",
+            "given_name",
+            "family_name",
+            "preferred_username",
+            "email",
+            "acr"
+        ],
+        "code_challenge_methods_supported": [
+            "plain",
+            "S256"
+        ],
+        "end_session_endpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/logout",
+        "grant_types_supported": [
+            "authorization_code",
+            "implicit",
+            "refresh_token",
+            "password",
+            "client_credentials"
+        ],
+        "id_token_encryption_alg_values_supported": [
+            "RSA-OAEP",
+            "RSA1_5"
+        ],
+        "id_token_encryption_enc_values_supported": [
+            "A128GCM",
+            "A128CBC-HS256"
+        ],
+        "id_token_signing_alg_values_supported": [
+            "PS384",
+            "ES384",
+            "RS384",
+            "HS256",
+            "HS512",
+            "ES256",
+            "RS256",
+            "HS384",
+            "ES512",
+            "PS256",
+            "PS512",
+            "RS512"
+        ],
+        "introspection_endpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/token/introspect",
+        "issuer": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation",
+        "jwks_uri": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/certs",
+        "registration_endpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/clients-registrations/openid-connect",
+        "request_object_signing_alg_values_supported": [
+            "PS384",
+            "ES384",
+            "RS384",
+            "HS256",
+            "HS512",
+            "ES256",
+            "RS256",
+            "HS384",
+            "ES512",
+            "PS256",
+            "PS512",
+            "RS512",
+            "none"
+        ],
+        "request_parameter_supported": true,
+        "request_uri_parameter_supported": true,
+        "response_modes_supported": [
+            "query",
+            "fragment",
+            "form_post"
+        ],
+        "response_types_supported": [
+            "code",
+            "none",
+            "id_token",
+            "token",
+            "id_token token",
+            "code id_token",
+            "code token",
+            "code id_token token"
+        ],
+        "scopes_supported": [
+            "openid",
+            "profile",
+            "email",
+            "address",
+            "phone",
+            "offline_access",
+            "roles",
+            "web-origins",
+            "microprofile-jwt"
+        ],
+        "subject_types_supported": [
+            "public",
+            "pairwise"
+        ],
+        "tls_client_certificate_bound_access_tokens": true,
+        "token_endpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/token",
+        "token_endpoint_auth_methods_supported": [
+            "private_key_jwt",
+            "client_secret_basic",
+            "client_secret_post",
+            "tls_client_auth",
+            "client_secret_jwt"
+        ],
+        "token_endpoint_auth_signing_alg_values_supported": [
+            "PS384",
+            "ES384",
+            "RS384",
+            "HS256",
+            "HS512",
+            "ES256",
+            "RS256",
+            "HS384",
+            "ES512",
+            "PS256",
+            "PS512",
+            "RS512"
+        ],
+        "token_introspection_endpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/token/introspect",
+        "userinfo_endpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/userinfo",
+        "userinfo_signing_alg_values_supported": [
+            "PS384",
+            "ES384",
+            "RS384",
+            "HS256",
+            "HS512",
+            "ES256",
+            "RS256",
+            "HS384",
+            "ES512",
+            "PS256",
+            "PS512",
+            "RS512",
+            "none"
+        ]
+    },
+    "endSessionEndpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/logout",
+    "registrationEndpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/clients-registrations/openid-connect",
+    "tokenEndpoint": "https://homologation-itmconnect.intermarche.com/auth/realms/red-mobile-homologation/protocol/openid-connect/token"
+}"""
+}

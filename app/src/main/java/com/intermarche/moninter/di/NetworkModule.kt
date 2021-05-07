@@ -7,7 +7,6 @@ import co.datadome.sdk.DataDomeSDK
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.NeedReLoggingManager
 import com.intermarche.moninter.data.advertisement.LuckyCartApi
 import com.intermarche.moninter.data.advertisement.LuckyCartGameApi
 import com.intermarche.moninter.data.local.AuthStateManager
@@ -101,8 +100,8 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideTokenProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
-        return ItmConnectTokenProvider(authStateManager, authorizationService, NeedReLoggingManager.needReLoggingExceptionListener)
+    fun provideTokenProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService, exceptionReporter: ExceptionReporter): TokenProvider {
+        return ItmConnectTokenProvider(authStateManager, authorizationService, exceptionReporter)
     }
 
     @Provides

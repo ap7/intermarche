@@ -2,13 +2,17 @@ package com.intermarche.moninter.data.local.account
 
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException.TYPE_GENERAL_ERROR
 import net.openid.appauth.AuthorizationService
 import timber.log.Timber
 
 
-class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService, needReLoggingListener: (String?, Exception?) -> Unit) : TokenProvider(needReLoggingListener) {
+class ItmConnectTokenProvider(
+        private val authStateManager: AuthStateManager,
+        private val authorizationService: AuthorizationService,
+        private val reporter: ExceptionReporter) : TokenProvider() {
     override fun isUserConnected(): Boolean {
         return authStateManager.containsState()
     }
@@ -21,19 +25,20 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
         return false
     }
 
-    override fun refreshToken(forceRefresh: Boolean, traceId: String?) {
+    override fun refreshToken(forceRefresh: Boolean, traceId: String?, rcId: String?) {
         if (forceRefresh) {
             authStateManager.currentState.needsTokenRefresh = true
         }
-        refreshTokenIfNeeded(traceId)
+        refreshTokenIfNeeded(traceId, rcId)
     }
 
     override fun getAccessToken(): String? {
         if (authStateManager.currentState.needsTokenRefresh || isTokenExpired()) {
             needRefresh = true
+            return null
+        } else {
+            return authStateManager.currentState.accessToken
         }
-        return authStateManager.currentState.accessToken
-
     }
 
     var numberOfFail = 0
@@ -47,11 +52,10 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
         numberOfFail = 0
         authStateManager.currentState.needsTokenRefresh = false
         authStateManager.removeAuthState()
-        needReLoggingListener?.invoke(traceId, e)
     }
 
     @Synchronized
-    private fun refreshTokenIfNeeded(traceId: String?) {
+    private fun refreshTokenIfNeeded(traceId: String?, rcId: String?) {
         if (numberOfFail >= numberRetryFail) {
             signOut(traceId)
             return
@@ -70,12 +74,14 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private va
                             Timber.e("numberOfFail $numberOfFail")
                             Timber.e("error Refresh Token $authException")
                             if (numberOfFail >= numberRetryFail) {
-                                signOut(traceId, authException)
+                                reporter.reportError("Session expirée rcId : $rcId traceId : TODO")
+                                signOut(traceId)
                                 return@performActionWithFreshTokens
                             } else {
-                                refreshTokenIfNeeded(traceId)
+                                refreshTokenIfNeeded(traceId, rcId)
                             }
                         }
+
                         return@performActionWithFreshTokens
                     } else {
                         numberOfFail = 0

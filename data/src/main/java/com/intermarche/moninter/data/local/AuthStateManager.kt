@@ -1,19 +1,23 @@
 package com.intermarche.moninter.data.local
 
+import android.util.Log
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.auth.AuthServiceConfiguration
+import com.intermarche.moninter.domain.auth.AuthStateRepository
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationResponse
+import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.RegistrationResponse
 import net.openid.appauth.TokenResponse
+import org.json.JSONObject
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicReference
-import javax.inject.Inject
 
 
-class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
+class AuthStateManager(private val preferencesStorage: PreferencesStorage): AuthStateRepository {
 
     private var currentAuthState: AtomicReference<AuthState> = AtomicReference()
     val currentState: AuthState
@@ -22,6 +26,15 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
         }
 
     private var stateObservable = BehaviorSubject.create<AuthState>()
+
+
+    override fun isAuthorized(): Observable<Boolean> = stateObservable.map { it.isAuthorized() }
+
+
+    override fun updateServiceConfig(authServiceConfiguration: AuthServiceConfiguration) {
+        authServiceConfiguration.endSessionEndPoint?.let { saveEndSessionUrl(it) }
+        replace(AuthState(AuthorizationServiceConfiguration.fromJson(authServiceConfiguration.jsonValue)))
+    }
 
     fun saveCurrent() {
         writeState(currentState)
@@ -40,8 +53,7 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
     }
 
     fun removeAuthState() {
-        currentAuthState.set(null)
-        stateObservable = BehaviorSubject.create<AuthState>()
+        replace(AuthState())
         removeState()
     }
 
@@ -103,7 +115,7 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
         }
     }
 
-    fun getEndSessionUrl(): String? {
+    override fun getEndSessionUrl(): String? {
         synchronized(this) {
             return preferencesStorage.get(END_SESSION_URL)
         }

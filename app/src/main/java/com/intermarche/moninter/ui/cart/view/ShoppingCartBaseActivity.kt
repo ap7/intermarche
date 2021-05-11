@@ -460,7 +460,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
             DeliveryMethodsActivity.createIntent(source = this)
         }?.let {
             var nextStepIntent = it
-            if (viewModel.isPresentAlcoholProduct()) {
+            if (viewModel.isPresentAlcoholProduct() && FeatureFlippingConfig.isMlAlcoolEnabled()) {
                 nextStepIntent = CheckoutAlcoholWarningActivity.createIntent(
                         source = this,
                         nextStep = it,

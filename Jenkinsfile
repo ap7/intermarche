@@ -38,8 +38,13 @@ pipeline {
         stage('Check Conditions') {
             steps {
                 script {
-                    withCredentials([usernamePassword(credentialsId: 'bitbucket-api-credentials', passwordVariable: 'password', usernameVariable: 'username')]) {
-                        sh """git remote set-url origin https://$username:$password@bitbucket.org/Stime_EDC/app-android-moninter.git/"""
+                    withCredentials([[
+                        $class: 'UsernamePasswordMultiBinding',
+                        credentialsId: 'gitlab-red-auth',
+                        usernameVariable: 'GITLAB_USERNAME',
+                        passwordVariable: 'GITLAB_PASSWORD'
+                    ]]){
+                        sh """git remote set-url origin https://$username:$password@gitlab-ecommerce.intermarche.com/red/mobile/app-android-moninter.git/"""
                     }
                     sh 'git config --add remote.origin.fetch +refs/heads/release/*:refs/remotes/origin/release/*'
                     LATEST_RELEASE_BRANCH = sh (

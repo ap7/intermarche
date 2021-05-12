@@ -44,7 +44,7 @@ pipeline {
                         usernameVariable: 'GITLAB_USERNAME',
                         passwordVariable: 'GITLAB_PASSWORD'
                     ]]){
-                        sh """git remote set-url origin https://$usernameVariable:$passwordVariable@gitlab-ecommerce.intermarche.com/red/mobile/app-android-moninter.git/"""
+                        sh """git remote set-url origin https://usernameVariable:passwordVariable@gitlab-ecommerce.intermarche.com/red/mobile/app-android-moninter.git/"""
                     }
                     sh 'git config --add remote.origin.fetch +refs/heads/release/*:refs/remotes/origin/release/*'
                     LATEST_RELEASE_BRANCH = sh (

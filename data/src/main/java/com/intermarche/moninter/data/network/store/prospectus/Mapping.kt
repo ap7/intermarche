@@ -5,9 +5,13 @@ import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_GOOD_DEAL
 import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_IMMEDIATE_REDUCTION
 import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_LOYALTY
 import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_PROSPECTUS
+import com.intermarche.moninter.data.network.product.toBenefit
 import com.intermarche.moninter.data.network.product.toBenefitType
 import com.intermarche.moninter.data.network.product.toBundleDiscountType
+import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson
+import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson.ProspectusZoomJson
+import com.intermarche.moninter.data.network.toDomain
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
@@ -18,6 +22,7 @@ import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
+import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage.Zoom
 import com.intermarche.moninter.domain.store.prospectus.ProspectusFilters
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
@@ -28,81 +33,68 @@ import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
-import java.lang.Exception
 
-internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus() = HomeProspectus(name = name,
-                                                                                               thumbnailUrl = thumbnailUrl,
-                                                                                               validityStartDate = validityStartDate.toDate(),
-                                                                                               validityEndDate = validityEndDate.toDate(),
-                                                                                               catalogUrl = catalogUrl,
-                                                                                               catalogId = catalogId)
+internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus(isNewApiEnabled: Boolean) = HomeProspectus(name = name,
+                                                                                                                       thumbnailUrl = thumbnailUrl,
+                                                                                                                       validityStartDate = validityStartDate.toDate(isNewApiEnabled),
+                                                                                                                       validityEndDate = validityEndDate.toDate(isNewApiEnabled),
+                                                                                                                       catalogUrl = catalogUrl,
+                                                                                                                       catalogId = catalogId)
 
-private fun String.toDate() = toZonedDateTime(DATE_FORMATTER)
+private fun String.toDate(isNewApiEnabled: Boolean) = if (isNewApiEnabled) toZonedDateTime() else toZonedDateTime(DATE_FORMATTER)
 private val DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ")
 
 
-internal fun ProspectusResponseJson.toProspectus() = Prospectus(catalog.pages.flatMap { it.doublepage }
-                                                                        .distinctBy { it.prospectusPageUrl }
-                                                                        .mapIndexed { index: Int, prospectusPageJson: ProspectusPageJson -> ProspectusPage(prospectusPageJson.prospectusPageUrl, index) })
+internal fun ProspectusJson.toProspectus() = Prospectus(pages.flatMap { it.doublepage }
+                                                                .distinctBy { it.prospectusPageUrl }
+                                                                .mapIndexed { index: Int, prospectusPageJson: ProspectusPageJson -> ProspectusPage(prospectusPageJson.prospectusPageUrl, index, prospectusPageJson.zooms.map { it.toZoom() }) })
+
+internal fun ProspectusZoomJson.toZoom() = Zoom(x, y, height, width, mainImageUrl, srcMiddleUrl, id, info, mecaResult, productEAN = productEan, weightIncrement = weightIncrement, maxCartQuantity = maxCartQuantity, stock = stock, minimumWeight = minimumWeight, order = order, addToCartRules = addToCartRulesJson?.toDomain(), price = if (price != "-1") price?.toDoubleOrNull() else null)
+
 
 internal fun ProspectusProductListResponseJson.toProspectusProducts(): ProspectusProducts {
     val products = this.products.map { it.toProspectusProduct() }
-    val filters = ProspectusFilters(this.marks, this.universes.map { ProspectusUniverse(it.id ?: 0, it.name ?:"") })
+    val filters = ProspectusFilters(this.marks, this.universes.map {
+        ProspectusUniverse(it.id ?: 0, it.name ?: "")
+    })
     return ProspectusProducts(products, filters)
 }
 
 private fun ProspectusProductJson.toProspectusProduct() = ProspectusProduct(
         id = productId ?: 0,
         ean13 = ean13,
-        price = price?.toDoubleSafe(),
+        price = price ?: priceLegacy?.toDoubleSafe(),
         mentions = mentions.nullIfEmpty(),
-        advantage = advantage?.toBenefit(advantageDetails),
-        conditioning = conditioning.nullIfEmpty(),
+        advantage = benefits?.first()?.toBenefit(benefitDateFormatter),
+        conditioning = packaging.nullIfEmpty(),
         origin = origin.nullIfEmpty(),
         universeId = universeId,
-        universe = universeName,
-        oldPrice = oldPrice?.toDoubleSafe(),
+        universe = universe,
+        oldPrice = strikethroughPrice ?: strikethroughPriceLegacy?.toDoubleSafe(),
         brand = brand,
         label = label,
-        description = makeDescription(desc1, desc2, desc3),
+        description = makeDescription(description, description2, description3),
         thumbnailUrl = images?.firstOrNull { it.thumb?.isNotBlank() ?: false }?.thumb,
-        zoomImageUrl = images?.firstOrNull { it.zoom?.isNotBlank() ?: false }?.zoom
+        zoomImageUrl = images?.firstOrNull { it.zoom?.isNotBlank() ?: false }?.zoom,
+        addToCartRules = addToCartRules.toDomain(),
+        stock = stock,
+        legalMention = legalNotice,
+        pictograms = pictograms?.mapNotNull { it.thumb }
+
 )
 
-private fun Double?.nullIfZero(): Double? = this?.let { if (it == 0.0) null else it }
 
 private fun makeDescription(desc1: String?, desc2: String?, desc3: String?): String = listOf(desc1, desc2, desc3).filter { !it.isNullOrBlank() }.joinToString("\n")
 
 private val benefitDateFormatter = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ")
 
-private fun ProspectusBenefitJson.toBenefit(details: ProspectusBenefitDetailsJson?): Benefit? = when (this.category) {
-    BENEFIT_CATEGORY_PROSPECTUS -> if (FeatureFlippingConfig.isEnCeMomentEnabled()) CurrentlyBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now()) else ProspectusBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now())
-    BENEFIT_CATEGORY_BUNDLE -> details?.type?.let {
-        BundleDiscount(it.toBundleDiscountType(), details.value?.toDouble() ?: details.amount?.toDoubleSafe() ?: 0.0, details.amount?.toDoubleSafe()
-                ?: 0.0, details.bundleQuantity
-                               ?: 1, null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now())
-    }
-    BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> details?.type?.toBenefitType()?.let {
-        ImmediateReduction(it, details.value?.toDouble() ?: details.amount?.toDoubleSafe() ?: 0.0, details.amount?.toDoubleSafe()
-                ?: 0.0, null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now())
-    }
-    BENEFIT_CATEGORY_LOYALTY -> details?.type?.toBenefitType()?.let {
-        LoyaltyCardBenefit(it, details.value?.toDouble() ?: details.amount?.toDoubleSafe() ?: 0.0, details.amount?.toDoubleSafe()
-                ?: 0.0, null, expirationDate?.toZonedDateTime(benefitDateFormatter)?: ZonedDateTime.now())
-    }
-    BENEFIT_CATEGORY_GOOD_DEAL -> if(FeatureFlippingConfig.isBonPlanEnabled()) GoodDealBenefit(null, expirationDate?.toZonedDateTime(benefitDateFormatter) ?: ZonedDateTime.now()) else null
-    else -> {
-        Timber.w("Unknown benefit of type : <$category> was ignored for prospectus")
-        null
-    }
-}
-fun String?.toDoubleSafe():Double{
-    return if (this.isNullOrEmpty()){
+fun String?.toDoubleSafe(): Double {
+    return if (this.isNullOrEmpty()) {
         0.0
-    }else{
+    } else {
         return try {
-            this?.toDouble()?:0.0
-        }catch (e: Exception){
+            this?.toDouble() ?: 0.0
+        } catch (e: Exception) {
             0.0
         }
 

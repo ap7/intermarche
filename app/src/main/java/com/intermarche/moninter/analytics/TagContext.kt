@@ -381,6 +381,10 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         updateUserPropertiesListener?.onUpdateUserProperties()
     }
 
+    fun updateScreenVariables(key:String,value:Any?) {
+        screensVariables[key] = value
+    }
+
 
     fun onLoyaltyStoreSaved(store: Store) {
         userProperties[USER_FID_STORE_ID_ITM_KEY] = store.id

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.prospectus
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -10,6 +11,7 @@ import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.prospectus.Data.Domain
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
@@ -36,7 +38,7 @@ class ProspectusViewModelTest {
         ItmSchedulers.initForTests()
         given(productsViewModel.filtersViewModel).willReturn(filtersViewModel)
         given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(Data.store)))
-        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusProviderUseCase = prospectusProviderUseCase, userStoresManager = userStoresManager, productsViewModel = productsViewModel)
+        viewModel = ProspectusViewModel(title = "Prospectus de ouf", id = 12345, prospectusProviderUseCase = prospectusProviderUseCase, userStoresManager = userStoresManager, productsViewModel = productsViewModel, tagContext = mock(), userSession = mock(), shoppingCart = mock(), getProductDetailsInteractor = mock())
     }
 
     @Test
@@ -58,6 +60,7 @@ class ProspectusViewModelTest {
     fun should_get_prospectus_pages_and_thumbnails_when_fetch_data_succeeded() {
         // Given
         given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(),any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
 
         // When
         viewModel.refreshData()
@@ -75,6 +78,7 @@ class ProspectusViewModelTest {
         // Given
         val countPages = domain.prospectus.pages.count()
         given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(),any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
 
         // When
         viewModel.refreshData()
@@ -91,7 +95,7 @@ class ProspectusViewModelTest {
         // Given
         val countPages = domain.prospectus.pages.count()
         given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
-
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(),any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
         // When
         viewModel.refreshData()
         viewModel.firstPageShown = 10

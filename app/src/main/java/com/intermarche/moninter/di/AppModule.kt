@@ -815,8 +815,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProspectusViewModelFactory(prospectusProviderUseCase: ProspectusProviderUseCase, userStoresManager: UserStoresManager): ProspectusViewModelFactory {
-        return ProspectusViewModelFactory(prospectusProviderUseCase, userStoresManager)
+    fun provideProspectusViewModelFactory(prospectusProviderUseCase: ProspectusProviderUseCase, userStoresManager: UserStoresManager, getProductDetailsInteractor: GetProductDetailsInteractor, shoppingCart: ShoppingCart, userSession: UserSession, tagContext: TagContext): ProspectusViewModelFactory {
+        return ProspectusViewModelFactory(prospectusProviderUseCase, userStoresManager, getProductDetailsInteractor, shoppingCart, userSession, tagContext)
     }
 
     @Provides
@@ -894,25 +894,26 @@ class AppModule(private val application: Application) {
                              gasStationUseCase: GasStationUseCase,
                              getDynamicUiUseCase: GetDynamicUiUseCase): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
-                userProfile = userProfile,
-                storesManager = storesManager,
-                prospectusProviderUseCase = prospectusProviderUseCase,
-                shopAnimationsRepository = shopAnimations,
-                orderPlacedRepository = ordersPlacedRepository,
-                loyaltyRepository = loyaltyRepository,
-                storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
-                getHomeGalleriesInteractor = getHomeGalleriesInteractor,
-                userSession = userSession,
-                getUserVoucherInteractor = getUserVouchersInteractor,
-                syncAccountInteractor = syncAccountInteractor,
-                androidResources = androidResources,
-                userLocalStoreRepository = userLocalStoreRepo,
-                tgtgRepository = TGTGRepository,
-                adsFactory = adsFactory,
-                tagContext = tagContext,
-                remoteHomeRowRepo = remoteHomeRowRepo,
-                remoteAssetsRepo = remoteAssetsRepo,
-                onlinePreferences = onlinePreferences,
+                             userProfile = userProfile,
+                             storesManager = storesManager,
+
+                             prospectusProviderUseCase = prospectusProviderUseCase,
+                             shopAnimationsRepository = shopAnimations,
+                             orderPlacedRepository = ordersPlacedRepository,
+                             loyaltyRepository = loyaltyRepository,
+                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
+                             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
+                             userSession = userSession,
+                             getUserVoucherInteractor = getUserVouchersInteractor,
+                             syncAccountInteractor = syncAccountInteractor,
+                             androidResources = androidResources,
+                             userLocalStoreRepository = userLocalStoreRepo,
+                             tgtgRepository = TGTGRepository,
+                             adsFactory = adsFactory,
+                             tagContext = tagContext,
+                             remoteHomeRowRepo = remoteHomeRowRepo,
+                             remoteAssetsRepo = remoteAssetsRepo,
+                             onlinePreferences = onlinePreferences,
                 remoteActionUseCase = remoteActionUseCase,
                 remoteOrderStatusConfigUseCase = remoteOrderStatusConfigUseCase,
                 gasStationUseCase = gasStationUseCase,

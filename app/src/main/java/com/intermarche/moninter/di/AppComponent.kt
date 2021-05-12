@@ -259,4 +259,6 @@ interface AppComponent {
     fun inject(activity: MemoSearchActivity)
     fun inject(memoSearchFragment: MemoSearchFragment)
     fun inject(pdmGeneratorActivity: PDMGeneratorActivity)
+
+    fun inject(activity: FlutterProspectusActivity)
 }

@@ -19,10 +19,9 @@ import org.mockito.junit.MockitoJUnitRunner
 class ProspectusProductsInteractorTest {
 
     @Mock private lateinit var repository: ProspectusRepository
-    @Mock private lateinit var pdvPilotRepo: RemotePilotPdvRepo
 
     private val useCase by lazy {
-        ProspectusProviderUseCase(repository, pdvPilotRepo)
+        ProspectusProviderUseCase(repository)
     }
 
     @Before
@@ -37,7 +36,6 @@ class ProspectusProductsInteractorTest {
                 prosp(1),
                 prosp(2)
         ).toProducts()
-        given(pdvPilotRepo.getPilotPdvList()).willReturn(Single.just(PilotPdv(emptyList(), emptyList())))
         given(repository.getProspectusProductsAndFilters(eq(1), any(), eq("query"), eq(listOf(1)), eq(listOf("brand")), any())).willReturn(Single.just(prospectusProducts))
 
         // When

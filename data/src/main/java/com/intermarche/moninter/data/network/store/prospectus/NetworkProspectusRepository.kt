@@ -6,17 +6,18 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.Single
 
 class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
-                                  private val prospectusApiLegacy: ProspectusApiLegacy,
+                                  private val prospectusWsApi: ProspectusITMApi,
                                   private val cacheHomeProspectus: Cache<Array<HomeProspectus>>,
                                   private val cacheProspectus: Cache<Prospectus>,
                                   private val cacheProductList: Cache<ProspectusProductListResponseJson>) : ProspectusRepository {
 
 
-    override fun getHomeProspectuses(storeId: String, forceLoad: Boolean, isCacom: Boolean): Single<List<HomeProspectus>> {
+    override fun getHomeProspectuses(storeId: String, forceLoad: Boolean): Single<List<HomeProspectus>> {
 
         if (!forceLoad) {
             cacheHomeProspectus.get(storeId)?.let {
@@ -24,24 +25,33 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
             }
         }
 
-        return (if (isCacom) prospectusApi.getProspectuses(storeId) else prospectusApiLegacy.getProspectusesLegacy(storeId))
-                .flatMap { response ->
-                    if (response.code == 200) Single.create<List<HomeProspectus>> { emitter -> emitter.onSuccess(response.homeProspectuses.map { it.toHomeProspectus() }) }
-                    else Single.error(BusinessException())
-                }
+        return if (FeatureFlippingConfig.isProspectusItmEnabled()) {
+            prospectusWsApi.getProspectuses(storeId)
+        } else {
+            prospectusApi.getProspectuses(storeId).map {
+                it.homeProspectuses
+            }
+        }
+                .map { list -> list.map { it.toHomeProspectus(FeatureFlippingConfig.isProspectusItmEnabled()) } }
                 .doOnSuccess { cacheHomeProspectus.put(storeId, it.toTypedArray()) }
-                .onErrorReturn { cacheHomeProspectus.get(storeId)?.toList() ?: emptyList() }
+                .onErrorReturn {
+                    val cachedValue = cacheHomeProspectus.get(storeId)?.toList()
+                    if (cachedValue != null)
+                        return@onErrorReturn cachedValue else throw BusinessException(it)
+                }
     }
 
-    override fun getProspectus(prospectusId: Int, forceLoad: Boolean, isCacom: Boolean): Single<Prospectus> {
+    override fun getProspectus(prospectusId: Int, forceLoad: Boolean, storeId: String): Single<Prospectus> {
         if (!forceLoad) {
             cacheProspectus.get(prospectusId.toString())?.let {
                 return Single.just(it)
             }
         }
-
-        return (if (isCacom) prospectusApi.getProspectus(prospectusId) else prospectusApiLegacy.getProspectusLegacy(prospectusId))
-                .map { it.toProspectus() }
+        return if (FeatureFlippingConfig.isProspectusItmEnabled()) {
+            prospectusWsApi.getProspectus(prospectusId, storeId)
+        } else {
+            prospectusApi.getProspectus(prospectusId).map { it.catalog }
+        }.map { it.toProspectus() }
                 .doOnSuccess { cacheProspectus.put(prospectusId.toString(), it) }
                 .onErrorResumeNext {
                     cacheProspectus.get(prospectusId.toString())?.let { Single.just(it) }
@@ -49,8 +59,8 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
                 }
     }
 
-    override fun getProspectusProductsAndFilters(prospectusId: Int, forceLoad: Boolean, query: String?, universes: List<Int>, brands: List<String>, isCacom: Boolean): Single<ProspectusProducts> {
-        val key = "$prospectusId:${query.orEmpty()}:${universes.joinToString("+")}:${brands.joinToString("+")}"
+    override fun getProspectusProductsAndFilters(prospectusId: Int, forceLoad: Boolean, query: String?, universes: List<Int>, brands: List<String>, storeId: String): Single<ProspectusProducts> {
+        val key = "$prospectusId:${query.orEmpty()}:${universes.joinToString("+")}:${brands.joinToString("+")}:${storeId}"
 
         val fromCache = if (!forceLoad) {
             cacheProductList.get(key)?.let {
@@ -61,8 +71,15 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
         val queryBrands = brands.joinToString(",").nullIfEmpty()
         val queryUniverses = universes.joinToString(",").nullIfEmpty()
         val finalCall = fromCache
-                ?: (if (isCacom) prospectusApi.getCatalog(prospectusId, query, queryBrands, queryUniverses) else prospectusApiLegacy.getCatalogLegacy(prospectusId, query, queryBrands, queryUniverses))
-                        .doOnSuccess { cacheProductList.put(key, it) }
+                ?: kotlin.run {
+                    if (FeatureFlippingConfig.isProspectusItmEnabled()) {
+                        prospectusWsApi.getProspectusProducts(prospectusCode = prospectusId, storeId = storeId, brands = queryBrands, searchTerm = query, universes = queryUniverses)
+                    } else {
+                        prospectusApi.getCatalog(prospectusId, query, queryBrands, queryUniverses)
+                    }
+                            .doOnSuccess { cacheProductList.put(key, it) }
+                }
+
 
         return finalCall.map { it.toProspectusProducts() }
     }

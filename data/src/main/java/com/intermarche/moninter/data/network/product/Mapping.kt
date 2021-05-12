@@ -32,6 +32,7 @@ import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
 
@@ -116,7 +117,6 @@ fun List<ProductJson>.toProducts(withFilter: Boolean = false, scoreLevels: List<
 }
 
 
-
 private fun Double?.nullIfZero(): Double? = when (this) {
     null, 0.0 -> null
     else -> this
@@ -179,54 +179,54 @@ internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(id = id
                                                                          idZone = idZone,
                                                                          tooltip = tooltip ?: "")
 
-internal fun ProductJson.BenefitJson.toBenefit() = when (category) {
-    BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction()
-    BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit()
-    BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount()
-    BENEFIT_CATEGORY_PROSPECTUS -> if (FeatureFlippingConfig.isEnCeMomentEnabled()) toCurrentlyBenefit() else toProspectusBenefit()
+internal fun ProductJson.BenefitJson.toBenefit(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = when (category) {
+    BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(dataFormatter)
+    BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit(dataFormatter)
+    BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount(dataFormatter)
+    BENEFIT_CATEGORY_PROSPECTUS -> if (FeatureFlippingConfig.isEnCeMomentEnabled()) toCurrentlyBenefit(dataFormatter) else toProspectusBenefit(dataFormatter)
     BENEFIT_CATEGORY_GOOD_DEAL -> if (FeatureFlippingConfig.isBonPlanEnabled()) toGOODDEALBenefit() else throw IllegalArgumentException("Benefit type not known $this")
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
-private fun ProductJson.BenefitJson.toImmediateReduction() = ImmediateReduction(type = type.toBenefitType(),
+private fun ProductJson.BenefitJson.toImmediateReduction(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = ImmediateReduction(type = type.toBenefitType(),
                                                                                 value = value,
                                                                                 amount = discount,
                                                                                 maxAllowedCount = maxAllowedCount,
-                                                                                expirationDate = endDate?.toZonedDateTime(),
+                                                                                expirationDate = endDate?.toZonedDateTime(dataFormatter),
                                                                                 flashSale = flashSaleJson?.toDomain(),
-                                                                                startDate = startDate?.toZonedDateTime(),
+                                                                                startDate = startDate?.toZonedDateTime(dataFormatter),
                                                                                 notOutOfDate = notOutOfDate)
 
-private fun ProductJson.BenefitJson.toLoyaltyCardBenefit() = LoyaltyCardBenefit(type = type.toBenefitType(),
+private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = LoyaltyCardBenefit(type = type.toBenefitType(),
                                                                                 value = value,
                                                                                 amount = discount,
                                                                                 maxAllowedCount = maxAllowedCount,
-                                                                                expirationDate = endDate?.toZonedDateTime(),
+                                                                                expirationDate = endDate?.toZonedDateTime(dataFormatter),
                                                                                 flashSale = flashSaleJson?.toDomain(),
-                                                                                startDate = startDate?.toZonedDateTime(),
+                                                                                startDate = startDate?.toZonedDateTime(dataFormatter),
                                                                                 notOutOfDate = notOutOfDate)
 
-private fun ProductJson.BenefitJson.toBundleDiscount() = BundleDiscount(type = type.toBundleDiscountType(),
+private fun ProductJson.BenefitJson.toBundleDiscount(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = BundleDiscount(type = type.toBundleDiscountType(),
                                                                         value = value,
                                                                         amount = discount,
                                                                         bundleSize = bundleSize!!,
                                                                         maxAllowedCount = maxAllowedCount?.div(bundleSize),
-                                                                        expirationDate = endDate?.toZonedDateTime(),
+                                                                        expirationDate = endDate?.toZonedDateTime(dataFormatter),
                                                                         flashSale = flashSaleJson?.toDomain(),
-                                                                        startDate = startDate?.toZonedDateTime(),
+                                                                        startDate = startDate?.toZonedDateTime(dataFormatter),
                                                                         notOutOfDate = notOutOfDate)
 
-private fun ProductJson.BenefitJson.toProspectusBenefit() = ProspectusBenefit(maxAllowedCount = maxAllowedCount,
-                                                                              expirationDate = endDate?.toZonedDateTime(),
-                                                                              startDate = startDate?.toZonedDateTime(),
+private fun ProductJson.BenefitJson.toProspectusBenefit(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = ProspectusBenefit(maxAllowedCount = maxAllowedCount,
+                                                                              expirationDate = endDate?.toZonedDateTime(dataFormatter),
+                                                                              startDate = startDate?.toZonedDateTime(dataFormatter),
                                                                               notOutOfDate = notOutOfDate)
 
-private fun ProductJson.BenefitJson.toCurrentlyBenefit() = CurrentlyBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime(),
-                                                                            startDate = startDate?.toZonedDateTime(),
+private fun ProductJson.BenefitJson.toCurrentlyBenefit(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = CurrentlyBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime(dataFormatter),
+                                                                            startDate = startDate?.toZonedDateTime(dataFormatter),
                                                                             notOutOfDate = notOutOfDate)
 
-private fun ProductJson.BenefitJson.toGOODDEALBenefit() = GoodDealBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime(),
-                                                                          startDate = startDate?.toZonedDateTime(),
+private fun ProductJson.BenefitJson.toGOODDEALBenefit(dataFormatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME) = GoodDealBenefit(maxAllowedCount, expirationDate = endDate?.toZonedDateTime(dataFormatter),
+                                                                          startDate = startDate?.toZonedDateTime(dataFormatter),
                                                                           notOutOfDate = notOutOfDate)
 
 

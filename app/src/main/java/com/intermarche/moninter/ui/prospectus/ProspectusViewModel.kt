@@ -6,11 +6,18 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.OnLifecycleEvent
-import androidx.lifecycle.ViewModel
 import androidx.recyclerview.widget.GridLayoutManager
+import com.google.gson.Gson
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
@@ -22,19 +29,27 @@ import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.GRID
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.LIST
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel.Mode.SINGLE
+import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.Optional
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 
 
 class ProspectusViewModel(val title: String,
                           val id: Int,
                           private val prospectusProviderUseCase: ProspectusProviderUseCase,
                           private val userStoresManager: UserStoresManager,
-                          val productsViewModel: ProspectusProductListViewModel) : ViewModel(), LifecycleObserver {
+                          val getProductDetailsInteractor: GetProductDetailsInteractor,
+                          val productsViewModel: ProspectusProductListViewModel,
+                          shoppingCart: ShoppingCart,
+                          userSession: UserSession,
+                          tagContext: TagContext) : QuantityUpdateViewModel(shoppingCart, userSession, tagContext), LifecycleObserver {
 
     /* *********************************************
      * Exposed pagination
@@ -69,6 +84,8 @@ class ProspectusViewModel(val title: String,
             updatePagePositionDisplay()
         }
 
+    private val _onProspectus: MutableLiveData<Prospectus> = MutableLiveData()
+    val onProspectus: LiveData<Prospectus> = _onProspectus
     /* *********************************************
      * Listener
      * *********************************************/
@@ -112,12 +129,27 @@ class ProspectusViewModel(val title: String,
                 .flatMapSingle { storeStatus ->
                     when (storeStatus) {
                         is StorePresent -> prospectusProviderUseCase.getProspectus(storeStatus.store.id, id)
+                                .flatMap { prospectus ->
+                                    prospectusProviderUseCase.getProspectusProductsAndFilters(storeStatus.store.id, id)
+                                            .map { prospectusProducts ->
+                                                prospectus.prospectusProducts = prospectusProducts
+                                                prospectus
+                                            }.onErrorReturn {
+                                                Timber.e("${it}")
+                                                prospectus.prospectusProducts = null
+                                                prospectus
+                                            }
+                                }
                         else -> throw StoreNotSelectedException()
                     }
                 }
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::showProspectus, ::onError)
+                .subscribe({
+                               showProspectus(it)
+                           }, {
+                               onError(it)
+                           })
         productsViewModel.refreshData()
     }
 
@@ -141,6 +173,13 @@ class ProspectusViewModel(val title: String,
         }
 
     private fun showProspectus(prospectus: Prospectus) {
+        Timber.d("FLUTTER showProspectus")
+        prospectus.prospectusProducts?.let {
+            Timber.d("ProspectusProducts $it")
+            Timber.d(Gson().toJson(it))
+
+        }
+        _onProspectus.value = prospectus
         isLoading.set(false)
         emptyState.set(null)
 
@@ -243,6 +282,11 @@ class ProspectusViewModel(val title: String,
             isFiltersOpened.set(false)
         }
     }
+
+    fun getProductByEan(ean: String): Single<Optional<ProductDetails>> {
+        return getProductDetailsInteractor.getProductById(ean)
+                .subscribeOn(ItmSchedulers.io())
+    }
 }
 
 
@@ -265,12 +309,20 @@ class ProspectusThumbnailViewModel(private val item: ProspectusPage,
  * *********************************************/
 
 class ProspectusViewModelFactory(private val prospectusProviderUseCase: ProspectusProviderUseCase,
-                                 private val userStoresManager: UserStoresManager) {
+                                 private val userStoresManager: UserStoresManager,
+                                 val getProductDetailsInteractor: GetProductDetailsInteractor,
+                                 private val shoppingCart: ShoppingCart,
+                                 private val userSession: UserSession,
+                                 private val tagContext: TagContext) {
     fun supply(prospectusTitle: String, prospectusId: Int) = ProspectusViewModel(id = prospectusId,
                                                                                  title = prospectusTitle,
                                                                                  prospectusProviderUseCase = prospectusProviderUseCase,
                                                                                  userStoresManager = userStoresManager,
-                                                                                 productsViewModel = ProspectusProductListViewModel(prospectusId, prospectusProviderUseCase, ProspectusProductFiltersViewModel(), userStoresManager))
+                                                                                 getProductDetailsInteractor = getProductDetailsInteractor,
+                                                                                 productsViewModel = ProspectusProductListViewModel(prospectusId, prospectusProviderUseCase, ProspectusProductFiltersViewModel(), userStoresManager),
+                                                                                 shoppingCart = shoppingCart,
+                                                                                 userSession = userSession,
+                                                                                 tagContext = tagContext)
 }
 
 

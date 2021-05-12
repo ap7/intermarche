@@ -1,7 +1,11 @@
 package com.intermarche.moninter.domain.store.prospectus
 
+import android.os.Parcelable
+import com.intermarche.moninter.domain.AddToCartRules
 import com.intermarche.moninter.domain.product.Benefit
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class ProspectusProduct(val id: Long,
                              val ean13: String?,
                              val label: String?,
@@ -15,11 +19,15 @@ data class ProspectusProduct(val id: Long,
                              val conditioning: String?,
                              val thumbnailUrl: String?,
                              val zoomImageUrl: String?,
-                             val mentions: String?,
-                             val advantage: Benefit?)
-
-data class ProspectusFilters(val brands: List<String>, val universes: List<ProspectusUniverse>)
-
-data class ProspectusUniverse(val id: Int, val name: String)
-
-data class ProspectusProducts(val products: List<ProspectusProduct>, val filters: ProspectusFilters)
+                             val mentions: String?=null,
+                             val advantage: Benefit?=null,
+                             val stock: Int? = null,
+                             val addToCartRules: AddToCartRules?=null,
+                             val legalMention: String? = null,
+                             val pictograms: List<String>? = emptyList()):Parcelable
+@Parcelize
+data class ProspectusFilters(val brands: List<String>, val universes: List<ProspectusUniverse>):Parcelable
+@Parcelize
+data class ProspectusUniverse(val id: Int, val name: String):Parcelable
+@Parcelize
+data class ProspectusProducts(val products: List<ProspectusProduct>, val filters: ProspectusFilters):Parcelable

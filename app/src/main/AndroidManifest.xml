@@ -542,6 +542,20 @@
 			android:screenOrientation="portrait"
 			android:label="@string/memo_search_label"
 			android:theme="@style/AppTheme"/>
+
+        <activity
+            android:name="io.flutter.embedding.android.FlutterFragmentActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"
+            />
+
+        <activity
+            android:name=".ui.prospectus.view.FlutterProspectusActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"
+            />
     </application>
 
 </manifest>

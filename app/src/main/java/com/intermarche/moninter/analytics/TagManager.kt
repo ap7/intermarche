@@ -1004,7 +1004,7 @@ class TagManager(private val tagLooper: TagLooper,
 
     private fun getScreenTAG(name: String): ScreenTAG? {
         val screenTAG = screenList.firstOrNull {
-            it.technicalName.trim() == name.trim()
+            it.technicalName.trim() == name.trim() || it.name.trim()==name.trim()
         }
         screenTAG?.let { tag ->
             val newParams: ArrayList<FieldJson> = ArrayList()

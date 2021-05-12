@@ -7,15 +7,14 @@ data class HomeProspectusResponseJson(@SerializedName("response") val code: Int,
                                       @SerializedName("catalogs") val homeProspectuses: List<HomeProspectusJson>) {
 
     data class HomeProspectusJson(@SerializedName("name") val name: String,
-                                  @SerializedName("catalogid") val catalogId: Int,
-                                  @SerializedName("cataloglink") val catalogUrl: String,
-                                  @SerializedName("typeid") val type: Int,
-                                  @SerializedName("start_date") val startDate: String,
-                                  @SerializedName("end_date") val endDate: String,
-                                  @SerializedName("validity_start_date") val validityStartDate: String,
-                                  @SerializedName("validity_end_date") val validityEndDate: String,
-                                  @SerializedName("zero_couv") val thumbnailUrl: String,
-                                  @SerializedName("total_pages") val pageCount: Int,
-                                  @SerializedName("last_modified") val lastModified: String)
+                                  @SerializedName("catalogid", alternate = arrayOf("prospectusCode")) val catalogId: Int,
+                                  @SerializedName("cataloglink", alternate = arrayOf("prospectusLink")) val catalogUrl: String,
+                                  @SerializedName("start_date", alternate = arrayOf("startDate")) val startDate: String,
+                                  @SerializedName("end_date", alternate = arrayOf("endDate")) val endDate: String,
+                                  @SerializedName("validity_start_date", alternate = arrayOf("validityStartDate")) val validityStartDate: String,
+                                  @SerializedName("validity_end_date", alternate = arrayOf("validityEndDate")) val validityEndDate: String,
+                                  @SerializedName("zero_couv", alternate = arrayOf("frontCover")) val thumbnailUrl: String,
+                                  @SerializedName("total_pages", alternate = arrayOf("totalPages")) val pageCount: Int,
+                                  @SerializedName("last_modified", alternate = arrayOf("lastModificationDate")) val lastModified: String)
 }
 

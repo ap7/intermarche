@@ -16,7 +16,7 @@ class Data {
 
     class Domain {
         val prospectus by lazy {
-            Prospectus((1..100).map { ProspectusPage(pageImageUrl = "page$it.jpg", position = it) })
+            Prospectus((1..100).map { ProspectusPage(pageImageUrl = "page$it.jpg", position = it,zooms = emptyList()) })
         }
 
         val prospectusProducts = ProspectusProducts(

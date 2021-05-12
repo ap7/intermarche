@@ -354,7 +354,7 @@ class DomainModule {
     @Provides
     @Singleton
     fun provideProspectusUseCase(prospectusRepository: ProspectusRepository,
-                                 remotePilotPdvRepo: RemotePilotPdvRepo): ProspectusProviderUseCase = ProspectusProviderUseCase(prospectusRepository, remotePilotPdvRepo)
+                                 remotePilotPdvRepo: RemotePilotPdvRepo): ProspectusProviderUseCase = ProspectusProviderUseCase(prospectusRepository)
 
     @Provides
     @Singleton

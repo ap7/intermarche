@@ -283,6 +283,12 @@
       "id": "WIP_Weborama",
       "name": "dmp",
       "isEnabled": true
+    },
+    {
+      "id": "prospectus_itm",
+      "name": "prospectus lot2",
+      "description": "Utilise l'API services ITM pour récupérer les infos prospectus",
+      "isEnabled": false
     }
   ]
 }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
+import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
@@ -22,7 +23,6 @@ class Data {
             HomeProspectusResponseJson.HomeProspectusJson(name = "Les 4 semaines les moins chères de France",
                                                           catalogId = 3255,
                                                           catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-                                                          type = 1,
                                                           startDate = "20180112T000006+0100",
                                                           endDate = "20180121T235506+0100",
                                                           validityStartDate = "20180116T000006+0100",
@@ -31,12 +31,23 @@ class Data {
                                                           pageCount = 86,
                                                           lastModified = "20180115T103603+0100")
         }
+        val prospectus1FFOn by lazy {
+            HomeProspectusResponseJson.HomeProspectusJson(name = "Les 4 semaines les moins chères de France",
+                                                          catalogId = 3255,
+                                                          catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
+                                                          startDate = "2018-11-02T00:00:06+01:00",
+                                                          endDate = "2018-01-21T23:55:06+01:00",
+                                                          validityStartDate = "2018-01-16T00:00:06+01:00",
+                                                          validityEndDate = "2018-01-21T23:55:06+01:00",
+                                                          thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
+                                                          pageCount = 86,
+                                                          lastModified = "2018-01-15T10:36:03+01:00")
+        }
 
         val prospectus2 by lazy {
             HomeProspectusResponseJson.HomeProspectusJson(name = "En gros, c'est moins cher.",
                                                           catalogId = 3257,
                                                           catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGGros_Volume?v=v01",
-                                                          type = 1,
                                                           startDate = "20180105T000044+0100",
                                                           endDate = "20180121T235523+0100",
                                                           validityStartDate = "20180109T000023+0100",
@@ -45,12 +56,23 @@ class Data {
                                                           pageCount = 20,
                                                           lastModified = "20180104T090645+0100")
         }
+        val prospectus2FFOn by lazy {
+            HomeProspectusResponseJson.HomeProspectusJson(name = "En gros, c'est moins cher.",
+                                                          catalogId = 3257,
+                                                          catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGGros_Volume?v=v01",
+                                                          startDate = "2018-01-05T00:00:44+01:00",
+                                                          endDate = "2018-01-21T23:55:23+01:00",
+                                                          validityStartDate = "2018-01-09T00:00:23+01:00",
+                                                          validityEndDate = "2018-01-21T23:55:23+01:00",
+                                                          thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3257/images/3/0.jpg",
+                                                          pageCount = 20,
+                                                          lastModified = "2018-01-04T09:06:45+01:00")
+        }
 
         val prospectus3 by lazy {
             HomeProspectusResponseJson.HomeProspectusJson(name = "Qui a dit que le petit déj devait être petit ?",
                                                           catalogId = 3290,
                                                           catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGPetit_Dejeuner?v=v01",
-                                                          type = 1,
                                                           startDate = "20180112T000014+0100",
                                                           endDate = "20180128T235514+0100",
                                                           validityStartDate = "20180116T000014+0100",
@@ -58,6 +80,18 @@ class Data {
                                                           thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3290/images/3/0.jpg",
                                                           pageCount = 24,
                                                           lastModified = "20180111T165622+0100")
+        }
+        val prospectus3FFON by lazy {
+            HomeProspectusResponseJson.HomeProspectusJson(name = "Qui a dit que le petit déj devait être petit ?",
+                                                          catalogId = 3290,
+                                                          catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGPetit_Dejeuner?v=v01",
+                                                          startDate = "2018-01-12T00:00:14+01:00",
+                                                          endDate = "2018-01-28T23:55:14+01:00",
+                                                          validityStartDate = "2018-01-16T00:00:14+01:00",
+                                                          validityEndDate = "2018-01-28T23:55:14+01:00",
+                                                          thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3290/images/3/0.jpg",
+                                                          pageCount = 24,
+                                                          lastModified = "2018-01-11T16:56:22+01:00")
         }
 
         val prospectusDetailResponse by lazy {
@@ -93,34 +127,62 @@ class Data {
                     marks = listOf("Labeyrie")
             )
         }
+        val prospectusProductListResponseFFOn by lazy {
+            ProspectusProductListResponseJson(
+                    products = listOf(prospectusProduct1FFON),
+                    universes = listOf(ProspectusUniverseJson(53, "Saumon fumé")),
+                    marks = listOf("Labeyrie")
+            )
+        }
 
         val prospectusProduct1 by lazy {
             ProspectusProductJson(
                     productId = 1,
                     label = "Saumon Labeyrie",
                     brand = "Labeyrie",
-                    price = "12.5",
-                    oldPrice = null,
+                    price = null,
+                    priceLegacy = "12.5",
+                    strikethroughPrice = null,
+                    strikethroughPriceLegacy = "13.5",
                     universeId = 53,
-                    universeName = "Saumon fumé",
-                    desc1 = "C'est du bon saumon fumé",
-                    desc2 = "Fumé, je veux dire avec de la fumée",
-                    desc3 = "Pas avec du chicha",
+                    universe = "Saumon fumé",
+                    description = "C'est du bon saumon fumé",
+                    description2 = "Fumé, je veux dire avec de la fumée",
+                    description3 = "Pas avec du chicha",
                     origin = "Suède - Norvège, enfin les pays froids toussa...",
                     ean13 = "516574987321876",
-                    conditioning = "Avec plein de déchets plastique",
+                    packaging = "Avec plein de déchets plastique",
                     images = listOf(ProspectusImageJson("http://zoom.url", "http://middle.url", "http://thumb.url")),
-                    advantage = ProspectusBenefitJson("PROSPECTUS", "20181216T235517+0100"),
+                    benefits = listOf(BenefitJson("PROSPECTUS", "", 0.0, 0.0, "20201203T101530+0100", null, 4)),
                     mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
-                    pageId = 200,
+                    prosperctusPageId = 200,
                     publicId = 39,
-                    slug = "39-saumon-frais-bio-sous-emballage-plastique",
-                    advantageDetails = ProspectusBenefitDetailsJson(
-                            type = "PCT",
-                            amount = "30.0",
-                            value = null,
-                            bundleQuantity = null
-                    )
+                    slug = "39-saumon-frais-bio-sous-emballage-plastique"
+            )
+        }
+        val prospectusProduct1FFON by lazy {
+            ProspectusProductJson(
+                    productId = 1,
+                    label = "Saumon Labeyrie",
+                    brand = "Labeyrie",
+                    price = 12.5,
+                    priceLegacy = null,
+                    strikethroughPrice = 13.5,
+                    strikethroughPriceLegacy = null,
+                    universeId = 53,
+                    universe = "Saumon fumé",
+                    description = "C'est du bon saumon fumé",
+                    description2 = "Fumé, je veux dire avec de la fumée",
+                    description3 = "Pas avec du chicha",
+                    origin = "Suède - Norvège, enfin les pays froids toussa...",
+                    ean13 = "516574987321876",
+                    packaging = "Avec plein de déchets plastique",
+                    images = listOf(ProspectusImageJson("http://zoom.url", "http://middle.url", "http://thumb.url")),
+                    benefits = listOf(BenefitJson("PROSPECTUS", "", 0.0, 0.0, "20201203T101530+0100", null, 4)),
+                    mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
+                    prosperctusPageId = 200,
+                    publicId = 39,
+                    slug = "39-saumon-frais-bio-sous-emballage-plastique"
             )
         }
     }
@@ -166,7 +228,7 @@ class Data {
                 label = "Saumon Labeyrie",
                 brand = "Labeyrie",
                 price = 12.5,
-                oldPrice = null,
+                oldPrice = 13.5,
                 universeId = 53,
                 universe = "Saumon fumé",
                 description = "C'est du bon saumon fumé\nFumé, je veux dire avec de la fumée\nPas avec du chicha",
@@ -175,9 +237,10 @@ class Data {
                 conditioning = "Avec plein de déchets plastique",
                 thumbnailUrl = "http://thumb.url",
                 zoomImageUrl = "http://zoom.url",
-                advantage = CurrentlyBenefit(null, "2018-12-16T23:55:17+01:00".toZonedDateTime()),
+                advantage = CurrentlyBenefit(4, startDate = null, expirationDate = "2020-12-03T10:15:30+01:00".toZonedDateTime()),
                 mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni)."
         )
+
 
     }
 }

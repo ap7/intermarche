@@ -85,6 +85,7 @@ import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.prospectus.view.ProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -111,7 +112,6 @@ import kotlinx.android.synthetic.main.optional_spinner_view.view.*
 import timber.log.Timber
 import java.util.*
 import javax.inject.Inject
-
 
 class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity, Type.STORE, true, remoteConfigFetchEnabled = true), Listener, HomeShopAnimationsListener, HomeGalleryViewModel.Listener, StoFormatsListener, QuantityPickerDialog.OnDialogInteractionListener, FlagShipBannerClickListener {
     override fun onFlagShipBannerClick(optionValue: String, stoFormatOptionType: StoFormatOptionType) {
@@ -654,12 +654,12 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
                                           })
 
                 lifeTimeDisposables += productUniversesViewModel.setHomeUniverse(
-                    onSuccessHomeGalleries = {
-                    viewModel.homeGalleries.onSuccess(it)
-                    it.homeGallery?.shops?.let { homeShopsList ->
-                        tagManager.sendGalleriesECom(this, homeShop = homeShopsList, from = HOME)
-                    }
-                }, onFailureHomeGalleries = {
+                        onSuccessHomeGalleries = {
+                            viewModel.homeGalleries.onSuccess(it)
+                            it.homeGallery?.shops?.let { homeShopsList ->
+                                tagManager.sendGalleriesECom(this, homeShop = homeShopsList, from = HOME)
+                            }
+                        }, onFailureHomeGalleries = {
                     viewModel.homeGalleries.onError(it)
                 })
 
@@ -831,7 +831,7 @@ class HomeActivity : NavigableShoppingCartToolbarActivity(R.layout.home_activity
 
 
     private fun showProspectus(uiHomeProspectus: UiHomeProspectus, position: Int) {
-        goTo(ProspectusActivity.createIntent(this, uiHomeProspectus.name, uiHomeProspectus.catalogId, uiHomeProspectus.homeProspectus))
+        if (FeatureFlippingConfig.isProspectusItmEnabled()) goTo(FlutterProspectusActivity.createIntent(this, uiHomeProspectus.name, uiHomeProspectus.catalogId, uiHomeProspectus.homeProspectus)) else goTo(ProspectusActivity.createIntent(this, uiHomeProspectus.name, uiHomeProspectus.catalogId, uiHomeProspectus.homeProspectus))
         tagManager.sendShowProspectus(uiHomeProspectus.homeProspectus, position)
     }
 

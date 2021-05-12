@@ -255,6 +255,10 @@ android {
                 serviceCredentialsFile = "$projectDir/intermarche-production-b34b724821e8.json"
                 groups = "team-mobile"
             }
+
+            ndk {
+                abiFilters 'armeabi-v7a'
+            }
         }
     }
 
@@ -298,6 +302,7 @@ dependencies {
     implementation(project(':commons'))
     implementation project(':feature-flipping')
     implementation project(':i-annotation')
+    implementation(project(':flutter'))
 
     implementation(name: 'critizr', ext: 'aar')
 

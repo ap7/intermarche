@@ -67,15 +67,15 @@ data class ProductJson(
     data class UnitSalesPriceTypeJson(val code: String? = null, val value: String) : Parcelable
 
     @Parcelize
-    data class BenefitJson(@SerializedName("categorie") val category: String,
+    data class BenefitJson(@SerializedName("categorie", alternate = ["category"]) val category: String,
                            @SerializedName("type") val type: String,
                            @SerializedName("valeur") val value: Double?,
-                           @SerializedName("remise") val discount: Double,
-                           @SerializedName("dateFin") val endDate: String?,
-                           @SerializedName("quantiteLot") val bundleSize: Int?,
-                           @SerializedName("maxDeclenchement") val maxAllowedCount: Int?,
+                           @SerializedName("remise", alternate = ["discount"]) val discount: Double,
+                           @SerializedName("dateFin", alternate = ["endDate"]) val endDate: String?,
+                           @SerializedName("quantiteLot", alternate = ["bundleQuantity"]) val bundleSize: Int?,
+                           @SerializedName("maxDeclenchement", alternate = ["discountTrigger"]) val maxAllowedCount: Int?,
                            @SerializedName("venteFlash") val flashSaleJson: FlashSaleJson? = null,
-                           @SerializedName("dateDebut") val startDate: String? = null,
+                           @SerializedName("dateDebut", alternate = ["startDate"]) val startDate: String? = null,
                            @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null) : Parcelable
 
     @Parcelize

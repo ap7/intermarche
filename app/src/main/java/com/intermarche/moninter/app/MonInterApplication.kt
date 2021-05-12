@@ -67,6 +67,9 @@ import com.jcminarro.philology.PhilologyRepositoryFactory
 import io.didomi.sdk.Didomi
 import io.didomi.sdk.events.ConsentChangedEvent
 import io.didomi.sdk.events.EventListener
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.FlutterEngineCache
+import io.flutter.embedding.engine.dart.DartExecutor
 import io.github.inflationx.viewpump.ViewPump
 import io.reactivex.android.schedulers.AndroidSchedulers
 import org.json.JSONObject
@@ -80,6 +83,7 @@ class MonInterApplication : BuildTypeApplication() {
         const val SHOW_RATING_POPUP = "show_rating_popup"
         const val RATING_POPUP_TITLE = "notation"
         const val CONSENT_KEY = "IABTCF_TCString"
+        const val PROSPECTUS_ENGINE = "prospectus_engine"
     }
 
     val injector by unsafeLazy { DaggerComponentInjector(this) }
@@ -93,6 +97,8 @@ class MonInterApplication : BuildTypeApplication() {
     val vendors = enumValues<Vendors>()
 
     private val tokenReceiver = ITMTokenReceiver()
+
+    lateinit var flutterEngine: FlutterEngine
 
     override fun onCreate() {
         super.onCreate()
@@ -127,6 +133,10 @@ class MonInterApplication : BuildTypeApplication() {
                          IntentFilter(Batch.ACTION_REGISTRATION_IDENTIFIER_OBTAINED),
                          Batch.getBroadcastPermissionName(this), null)
 
+        // Flutter
+        flutterEngine = FlutterEngine(this) // Instantiate a FlutterEngine.
+        flutterEngine.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault()) // Start executing Dart code to pre-warm the FlutterEngine.
+        FlutterEngineCache.getInstance().put(PROSPECTUS_ENGINE, flutterEngine) // Cache the FlutterEngine to be used by FlutterActivity.
     }
 
 

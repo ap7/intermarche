@@ -1,0 +1,3 @@
+[submodule "flutter"]
+	path = flutter
+	url = https://gitlab-ecommerce.intermarche.com/red/mobile/app-flutter-moninter.git

@@ -52,7 +52,7 @@ mirror/
 local.gradle
 
 .asciidoctor
-.gitmodules
+
 
 # Hide Database Migration files
 data/src/test/resources/schemas/com.intermarche.moninter.data.local.MonInterDatabase/

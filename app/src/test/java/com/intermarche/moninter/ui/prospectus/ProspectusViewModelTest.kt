@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.prospectus
 
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
@@ -15,6 +16,7 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -32,6 +34,7 @@ class ProspectusViewModelTest {
     private lateinit var viewModel: ProspectusViewModel
     private val domain = Domain()
 
+    @JvmField @Rule val instantTaskExecutorRule = InstantTaskExecutorRule()
 
     @Before
     fun before() {

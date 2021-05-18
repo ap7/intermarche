@@ -166,12 +166,11 @@
                 </LinearLayout>
 
 
-                <LinearLayout visible="@{model.productInfo != null || model.nutritionFacts != null}"
+                <LinearLayout visible="@{model.infoNutritionVisibility}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:divider="@drawable/divider_grey"
                     android:orientation="vertical"
-
                     android:showDividers="middle">
 
                     <View android:layout_width="match_parent"
@@ -183,7 +182,7 @@
                         visible="@{model.productInfoSectionVisibility}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:drawableStart="@drawable/ic_help"
+                        drawableLeft="@{@drawable/ic_help}"
                         android:paddingStart="@dimen/value_16dp"
                         android:paddingTop="@dimen/value_8dp"
                         android:id="@+id/section_infos"
@@ -207,7 +206,7 @@
                         visible="@{model.productNutritionSectionVisibility}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:drawableStart="@drawable/ic_nutrition"
+                        drawableLeft="@{@drawable/ic_nutrition}"
                         android:paddingStart="@dimen/value_16dp"
                         android:paddingTop="@dimen/value_8dp"
                         android:id="@+id/section_nutritions"

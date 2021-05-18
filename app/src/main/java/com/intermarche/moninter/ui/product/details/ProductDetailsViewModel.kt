@@ -428,6 +428,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val nutritionFacts = ObservableField<ProductNutritionFactsViewModel>()
     val productInfoSectionVisibility = ObservableBoolean(false)
     val productNutritionSectionVisibility = ObservableBoolean(false)
+    val infoNutritionVisibility = ObservableBoolean(false)
     val productAlternativesSectionVisibility = ObservableBoolean(false)
     val productAlternativesContentVisibility = ObservableBoolean(false)
     val productNutriscore = ObservableField<ProductNutriscoreViewModel>()
@@ -681,7 +682,7 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         }
         updateSimilarOfferViewModels()
         productNutritionSectionVisibility.set(productDetails.nutritionFacts != null)
-        productInfoSectionVisibility.set(productDetails.informations?.sections?.isNullOrEmpty() == false)
+        productInfoSectionVisibility.set(productDetails.informations?.sections?.isNullOrEmpty() == false || productDetails.origin?.infos?.isEmpty() == false)
         if (isMarketPlace) {
             productDetails.product.marketPlace?.offers?.firstOrNull() {
                 it.bestOffer
@@ -695,12 +696,13 @@ open class ProductDetailsViewModel(private val storesManager: UserStoresManager,
         productDetailsInfoVisibility.set(productInfoSectionVisibility.get() || productNutritionSectionVisibility.get() || productDetails.nutriscore != null)
         nutritionGroupLabel.set(productDetails.nutrition?.label)
         productNutriscore.set(ProductNutriscoreViewModel(productDetails.nutriscore, productDetails.nutrition))
-        productInfo.set(productDetails.informations?.let { ProductInfoViewModel(it, productDetails.origin, productDetails.isPresentAlcoholProduct) })
+        productInfo.set(ProductInfoViewModel(productDetails.informations, productDetails.origin, productDetails.isPresentAlcoholProduct))
         nutritionFacts.set(productDetails.nutrition?.let {
             ProductNutritionFactsViewModel(it, scoreLevelsRepository, innit = hasScoreInnitNutrition.get()) {
                 scoreInnitNutritionExplanationClickedObservable.value = true
             }
         })
+        infoNutritionVisibility.set(productDetails.informations != null || productDetails.origin != null || productDetails.nutrition != null)
         productDetails.productBrandImage?.let {
             brandImageVisibility.set(true)
             brandImageUrl.set(it)

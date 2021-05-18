@@ -18,9 +18,9 @@ import com.intermarche.moninter.utils.android.toHtmlSpanned
 import java.util.Locale
 
 
-class ProductInfoViewModel(private val productInfo: ProductInformations, val origin: OriginInfosProductType?, private val isPresentAlcoholProduct: Boolean? = false) {
+class ProductInfoViewModel(private val productInfo: ProductInformations?, val origin: OriginInfosProductType?, private val isPresentAlcoholProduct: Boolean? = false) {
     val hasOrigin = origin != null
-    val sectionLabel = productInfo.label
+    val sectionLabel = productInfo?.label
 
     fun getOrigin(context: Context): String {
         return origin?.infos?.joinToString("\n") { it.format(context) } ?: ""
@@ -41,7 +41,7 @@ class ProductInfoViewModel(private val productInfo: ProductInformations, val ori
             sections.add(ProductInfoItemView(label = context.getString(R.string.product_details_origin), value = getOrigin(context).toHtmlSpanned()))
         }
 
-        productInfo.sections?.forEach {
+        productInfo?.sections?.forEach {
             var value = it.value
             if (it.id == ALLERGENES) {
                 value = it.value.replace(";", ", ").toUpperCase(Locale.FRANCE)

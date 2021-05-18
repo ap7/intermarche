@@ -13,6 +13,6 @@ data class Prospectus(val pages: List<ProspectusPage>, var prospectusProducts: P
             val position: Int,
             val zooms: List<Zoom> = emptyList()) : Parcelable {
         @Parcelize
-        data class Zoom(val x: Int, val y: Int, val height: Int, val width: Int, val mainImageUrl: String, val srcMiddleUrl: String, val id: Int, val info: String, val mecaResult: String?, val productEAN: String?, val weightIncrement: Int?, val minimumWeight: Int?, val maxCartQuantity: Int?, val stock: Int?, val order: Int?, val addToCartRules: AddToCartRules?,val price:Double?) : Parcelable
+        data class Zoom(val x: Int, val y: Int, val height: Int, val width: Int, val mainImageUrl: String, val srcMiddleUrl: String, val id: Int, val info: String, val mecaResult: String?, val productEAN: String?, val weightIncrement: Int?, val minimumWeight: Int?, val maxCartQuantity: Int?, val stock: Int?, val order: Int?, val addToCartRules: AddToCartRules?, val price: Double?, val unitPrice: Double?, val itemId: String?) : Parcelable
     }
 }

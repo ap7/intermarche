@@ -178,7 +178,7 @@ class Data {
                     ean13 = "516574987321876",
                     packaging = "Avec plein de déchets plastique",
                     images = listOf(ProspectusImageJson("http://zoom.url", "http://middle.url", "http://thumb.url")),
-                    benefits = listOf(BenefitJson("PROSPECTUS", "", 0.0, 0.0, "20201203T101530+0100", null, 4)),
+                    benefits = listOf(BenefitJson("PROSPECTUS", "", 0.0, 0.0, "2020-12-03T10:15:30+01:00", null, 4)),
                     mentions = "*Dans les magasins équipés d’un rayon traiteur traditionnel. (3)Espèces et origines des Saint- Jacques : Zygochlamys (Argentine, USA), Chlamys opercularis (Royaume-Uni).",
                     prosperctusPageId = 200,
                     publicId = 39,

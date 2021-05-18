@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.prospectus
 
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
@@ -15,6 +16,7 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -28,6 +30,7 @@ class ProspectusViewModelTest {
     @Mock private lateinit var userStoresManager: UserStoresManager
     @Mock private lateinit var productsViewModel: ProspectusProductListViewModel
     @Mock private lateinit var filtersViewModel: ProspectusProductFiltersViewModel
+    @JvmField @Rule val instantTaskExecutorRule = InstantTaskExecutorRule()
 
     private lateinit var viewModel: ProspectusViewModel
     private val domain = Domain()
@@ -60,7 +63,7 @@ class ProspectusViewModelTest {
     fun should_get_prospectus_pages_and_thumbnails_when_fetch_data_succeeded() {
         // Given
         given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
-        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(),any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(), any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
 
         // When
         viewModel.refreshData()
@@ -78,7 +81,7 @@ class ProspectusViewModelTest {
         // Given
         val countPages = domain.prospectus.pages.count()
         given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
-        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(),any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(), any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
 
         // When
         viewModel.refreshData()
@@ -95,7 +98,7 @@ class ProspectusViewModelTest {
         // Given
         val countPages = domain.prospectus.pages.count()
         given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
-        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(),any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(), any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
         // When
         viewModel.refreshData()
         viewModel.firstPageShown = 10

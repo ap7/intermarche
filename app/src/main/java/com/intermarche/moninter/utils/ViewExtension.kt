@@ -311,7 +311,7 @@ fun Toolbar.removeNavigationOnClickListener() = setNavigationOnClickListener(nul
 
 // TextView
 
-fun TextView.setDrawableLeft(@DrawableRes drawableRes: Int?) {
+fun TextView.setDrawableLeftRes(@DrawableRes drawableRes: Int?) {
     drawableLeft = drawableRes?.let { context.getDrawable(it) }
 }
 

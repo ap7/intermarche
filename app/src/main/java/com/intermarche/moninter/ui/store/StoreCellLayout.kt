@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.cardview.widget.CardView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.core.toImageRes
@@ -24,7 +23,7 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.setDrawableBottom
-import com.intermarche.moninter.utils.setDrawableLeft
+import com.intermarche.moninter.utils.setDrawableLeftRes
 import com.intermarche.moninter.utils.setDrawableTop
 import com.intermarche.moninter.utils.setDrawableTopAlpha
 import com.intermarche.moninter.utils.show
@@ -89,11 +88,11 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : GATagCard
 
         if (model.store.isEcommerceOnly) {
             online_course.wording = resources.getString(R.string.store_locator_ecommerce_only)
-            online_course.setDrawableLeft(R.drawable.ic_course_enligne)
+            online_course.setDrawableLeftRes(R.drawable.ic_course_enligne)
             online_course.show()
         } else if (model.store.isPhysical() && !model.store.eCommerceIsAvailable()) {
             online_course.wording = resources.getString(R.string.store_locator_ecommerce_not_available)
-            online_course.setDrawableLeft(R.drawable.ic_course_magasin)
+            online_course.setDrawableLeftRes(R.drawable.ic_course_magasin)
             online_course.show()
         }
 

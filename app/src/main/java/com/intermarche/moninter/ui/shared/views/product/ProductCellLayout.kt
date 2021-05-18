@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.shared.views.product
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.os.Handler
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
@@ -21,7 +20,6 @@ import androidx.lifecycle.OnLifecycleEvent
 import com.criteo.storetailsdk.view.models.StoButterfly
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.data.advertisement.Banner
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -331,7 +329,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             unavailableProductContainer.visibility = VISIBLE
             unavailableProductTextView.wording =
                     model.product.productInfoUnavailableType?.let {
-                        unavailableProductTextView.setDrawableLeft(it.picto)
+                        unavailableProductTextView.setDrawableLeftRes(it.picto)
                         context.getString(it.specialLabel)
                     }
             this@ProductCellLayout.isEnabled = false

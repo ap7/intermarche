@@ -30,8 +30,6 @@ class ProspectusViewModelTest {
     @Mock private lateinit var userStoresManager: UserStoresManager
     @Mock private lateinit var productsViewModel: ProspectusProductListViewModel
     @Mock private lateinit var filtersViewModel: ProspectusProductFiltersViewModel
-    @JvmField @Rule val instantTaskExecutorRule = InstantTaskExecutorRule()
-
     private lateinit var viewModel: ProspectusViewModel
     private val domain = Domain()
 

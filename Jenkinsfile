@@ -47,6 +47,16 @@ pipeline {
                         sh """git remote set-url origin https://usernameVariable:passwordVariable@gitlab-ecommerce.intermarche.com/red/mobile/app-android-moninter.git/"""
                     }
                     sh 'git config --add remote.origin.fetch +refs/heads/release/*:refs/remotes/origin/release/*'
+                    sh"""git submodule update --remote"""
+                    dir("flutter"){
+                        git(
+                                url:'https://gitlab-ecommerce.intermarche.com/red/mobile/app-flutter-moninter.git',
+                                credentialsId: 'gitlab-red-auth',
+                                branch: "develop"
+                        )
+
+                        sh """flutter pub get"""
+                    }
                     LATEST_RELEASE_BRANCH = sh (
                             script: "(git fetch 2>&1; echo $env.BRANCH_NAME) | sed -E s:.+origin/:: | sort -u | grep 'release/[0-9]' | tail -1",
                             returnStdout: true).trim()

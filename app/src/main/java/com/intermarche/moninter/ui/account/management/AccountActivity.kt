@@ -106,21 +106,16 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     }
 
     private fun updateNotificationBell() {
-        if (FeatureFlippingConfig.isNotificationCenterEnabled()) {
-            toolbar_notification.show()
-            val unreadNotificationCount = notificationRepository.getAvailableNotifications()
-                    .count { it.isUnread }
-            if (unreadNotificationCount == 0) {
-                toolbar_notification_count.go()
-            } else {
-                toolbar_notification_count.show()
-                toolbar_notification_count.wording = unreadNotificationCount.toString()
-            }
-            toolbar_notification.setOnClickListener {
-                goTo(NotificationCenterActivity.createIntent(this))
-            }
+        val unreadNotificationCount = notificationRepository.getAvailableNotifications()
+                .count { it.isUnread }
+        if (unreadNotificationCount == 0) {
+            toolbar_notification_count.go()
         } else {
-            toolbar_notification.go()
+            toolbar_notification_count.show()
+            toolbar_notification_count.wording = unreadNotificationCount.toString()
+        }
+        toolbar_notification.setOnClickListener {
+            goTo(NotificationCenterActivity.createIntent(this))
         }
     }
 

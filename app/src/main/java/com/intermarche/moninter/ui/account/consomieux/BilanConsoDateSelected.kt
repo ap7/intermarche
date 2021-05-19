@@ -15,7 +15,12 @@ enum class BilanConsoDateSelected(val dateAssociated: Calendar, val wording: Int
     CURRENT_YEAR(Calendar.getInstance().apply {
         set(Calendar.DAY_OF_MONTH, 1)
         set(Calendar.MONTH, 1)
-    }, R.string.conso_mieux_date_year)
+    }, R.string.conso_mieux_date_year),
+    LAST_YEAR(Calendar.getInstance().apply {
+        set(Calendar.DAY_OF_MONTH, 1)
+        set(Calendar.MONTH, 1)
+        add(Calendar.YEAR, -1)
+    }, R.string.conso_mieux_date_last_year)
 
 
 }

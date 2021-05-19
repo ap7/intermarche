@@ -289,6 +289,11 @@
       "name": "prospectus lot2",
       "description": "Utilise l'API services ITM pour récupérer les infos prospectus",
       "isEnabled": false
+    },
+    {
+      "id": "savings_last_year",
+      "name": "Economies Année - 1",
+      "isEnabled": false
     }
   ]
 }

@@ -1375,7 +1375,7 @@
 	<string name="onboarding_update_new">Nouveau</string>
 
 	<string name="onboarding_update_step1_title">Tout savoir sur ma consommation !</string>
-	<string name="onboarding_update_step1_text">Avec le service ConsoMieux, Intermarché vous aide à mieux manger tout en respectant votre budget ! Rendez-vous dans l’espace « Mon compte ».</string>
+	<string name="onboarding_update_step1_text">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
 	<string name="onboarding_update_step1_cta">Accéder à la page</string>
 	<string name="onboarding_update_step1_cta_deeplink">monintermarche://intermarche.com/moncompte/bilanconso</string>
 
@@ -2205,10 +2205,10 @@
 	<string name="conso_mieux_spendable_cta_no_money">Faire le plein d’avantages</string>
 	<string name="conso_mieux_spendable_amount_reset">%1$s à dépenser avant le %2$s</string>
 	<string name="conso_mieux_spendable_amount_calcul_date">(solde calculé le %1$s)</string>
-	<string name="conso_mieux_date_month">Sur le mois en cours</string>
-	<string name="conso_mieux_date_trimester">Sur les 3 derniers mois</string>
-	<string name="conso_mieux_date_year">Sur l’année en cours</string>
-	<string name="conso_mieux_date_last_year">Sur l’année précédente</string>
+	<string name="conso_mieux_date_month">Mois en cours</string>
+	<string name="conso_mieux_date_trimester">3 derniers mois</string>
+	<string name="conso_mieux_date_year">Année en cours</string>
+	<string name="conso_mieux_date_last_year">Année %1$s</string>
 	<string name="conso_mieux_reports_questionnaire_fill_standard">Répondez à quelques questions et découvrez vos scores personnalisés grâce à Innit, spécialiste indépendant de la nutrition.</string>
 	<string name="conso_mieux_reports_questionnaire_fill_perso">Comme vos attentes évoluent, vous pouvez à tout moment modifier ou compléter vos préférences.</string>
 	<string name="conso_mieux_reports_questionnaire_fill_cta_standard">Compléter mes préférences.</string>

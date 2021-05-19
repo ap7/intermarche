@@ -14,6 +14,9 @@ class DmpTagUseCase(private val dmpRepository: DmpRepository, private val unique
         }
         if (userIdSha256 != null) {
             bundle.putString("user_id_sha256", userIdSha256)
+            bundle.putString("ID_RC",userIdSha256)
+            bundle.putString("ID_RC_T",userIdSha256)
+            bundle.putString("ID_RC_C",userIdSha256)
         }
         bundle.putString("event", eventType)
         return uniqueIdGenerator.observeAdvertisingInfo()

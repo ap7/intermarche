@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import io.reactivex.Single
@@ -49,6 +50,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
             BilanConsoDateSelected.CURRENT_MONTH -> savingsUseCase?.getSavingsForMonth()
             BilanConsoDateSelected.LAST_THREE_MONTHS -> savingsUseCase?.getSavingsForTrimester()
             BilanConsoDateSelected.CURRENT_YEAR -> savingsUseCase?.getSavingsForYear()
+            BilanConsoDateSelected.LAST_YEAR -> savingsUseCase?.getSavingsForLastYear()
         }
     }
 
@@ -57,6 +59,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
             BilanConsoDateSelected.CURRENT_MONTH -> reportsUseCase?.getReportsForMonth()
             BilanConsoDateSelected.LAST_THREE_MONTHS -> reportsUseCase?.getReportsForTrimester()
             BilanConsoDateSelected.CURRENT_YEAR -> reportsUseCase?.getReportsForYear()
+            BilanConsoDateSelected.LAST_YEAR -> null
         }
     }
 
@@ -75,11 +78,22 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     /**
      * Construct spinner adapter entries based off the Enum BilanConsoDateSelected
      */
-    fun getDateSpinnerEntries(context: Context): ArrayList<String> {
+    fun getDateSpinnerEntries(context: Context, previousYearEnabled: Boolean): ArrayList<String> {
         return arrayListOf<String>().apply {
-            BilanConsoDateSelected.values().forEach {
-                add(context.getString(it.wording))
-            }
+            BilanConsoDateSelected.values()
+                    .filter {
+                        if (it == BilanConsoDateSelected.LAST_YEAR) {
+                            FeatureFlippingConfig.isSavingsLastYearEnabled() && previousYearEnabled
+                        } else {
+                            true
+                        }
+                    }.forEach {
+                        if (it == BilanConsoDateSelected.LAST_YEAR) {
+                            add(context.getString(it.wording, it.dateAssociated.get(Calendar.YEAR)))
+                        } else {
+                            add(context.getString(it.wording))
+                        }
+                    }
         }
     }
 

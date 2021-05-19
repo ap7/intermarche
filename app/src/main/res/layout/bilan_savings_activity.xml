@@ -73,7 +73,7 @@
 						style="@style/bilanConsoSpinner"
 						android:layout_width="wrap_content"
 						android:layout_height="0dp"
-						android:entries="@{model.getDateSpinnerEntries(context)}"
+						android:entries="@{model.getDateSpinnerEntries(context, true)}"
 						android:gravity="end"
 						android:spinnerMode="dropdown"
 						app:layout_constraintBottom_toBottomOf="@id/image_savings_total"

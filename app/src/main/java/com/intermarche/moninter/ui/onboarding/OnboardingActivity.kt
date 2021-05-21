@@ -17,6 +17,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_F
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_ONE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_THREE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_STEP_TWO
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_UPDATE_STEP_ONE
 import com.intermarche.moninter.databinding.BilanSpendableActivityBinding
 import com.intermarche.moninter.databinding.OnboardingActivityBinding
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -58,6 +59,9 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
         bindings.model = viewModel
         pagerView?.apply {
             val update = (intent.extras?.getBoolean(ONBOARDING_UPDATE, false) ?: false) && FeatureFlippingConfig.isOnboardingUpdateEnabled()
+            if (update) {
+                screenNamesList = listOf(SCREEN_EVENT_UPDATE_STEP_ONE)
+            }
 
             val dataset = getDatasetFromState(update)
             viewModel.dataset.addAll(dataset)

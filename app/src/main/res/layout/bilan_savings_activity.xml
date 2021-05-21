@@ -157,7 +157,7 @@
 						android:layout_height="wrap_content"
 						android:layout_marginTop="@dimen/value_16dp"
 						android:fontFamily="@font/opensans_regular"
-						android:text="@{model.loyaltyAmount > 0.0 ? @string/conso_mieux_savings_card_money : @string/conso_mieux_savings_card_no_money}"
+						android:text="@{!model.hasCard ? @string/conso_mieux_savings_card_no_card : model.loyaltyAmount > 0.0 ? @string/conso_mieux_savings_card_money : @string/conso_mieux_savings_card_no_money}"
 						android:textSize="@dimen/value_12sp"
 						app:layout_constraintEnd_toEndOf="@id/ic_arrow_card"
 						app:layout_constraintStart_toStartOf="@id/image_savings_card"

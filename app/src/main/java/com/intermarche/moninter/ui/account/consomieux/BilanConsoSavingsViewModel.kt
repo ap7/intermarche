@@ -26,9 +26,6 @@ class BilanConsoSavingsViewModelFactory(private val savingsUseCase: SavingsUseCa
 
 class BilanConsoSavingsViewModel(savingsUseCase: SavingsUseCase, private val userProfile: UserProfile, storesManager: UserStoresManager) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
-    val trackingScreen = MutableLiveData<String>()
-    val trackingInteraction = MutableLiveData<Pair<Int, String>>()
-
     val totalSaved = ObservableString("")
     val loyaltySaved = ObservableString("-")
     val loyaltyAmount = ObservableDouble(0.0)

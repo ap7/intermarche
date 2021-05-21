@@ -1321,6 +1321,7 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_EVENT_STEP_TWO = "onboarding_prospectus"
         const val SCREEN_EVENT_STEP_THREE = "onboarding_fid"
         const val SCREEN_EVENT_STEP_FOUR = "onboarding_smart_conso"
+        const val SCREEN_EVENT_UPDATE_STEP_ONE = "onboarding_update_smart_conso"
         const val ALERT_CARD_CANCELED = "card_canceled" // not on tag.json (new and old)
         const val INTERACTION_ALERT = "interaction_alert"
         const val EVENT_LABEL_KEY = "event_label"
@@ -1335,6 +1336,10 @@ class TagManager(private val tagLooper: TagLooper,
         const val SCREEN_SPENDABLE_NO_CARD = "screen_my_spendable_money_no_card"
         const val SCREEN_SPENDABLE_NO_MONEY = "screen_my_spendable_money_no_money"
         const val SCREEN_SPENDABLE = "screen_my_spendable_money"
+        const val SCREEN_REPORTS_EMPTY = "screen_details_conso_empty"
+        const val SCREEN_REPORTS_STANDART = "screen_details_conso_pref"
+        const val SCREEN_REPORTS_CUSTOM = "screen_details_conso_pref_custom"
+        const val SCREEN_REPORTS_INNIT = "innit"
         const val SCREEN_TUTO_BETA_SMART_CONSO = "mon_score_innit_beta"
         const val SCREEN_TUTO_SCROLL_SMART_CONSO = "mon_score_innit_tuto_scroll"
         const val SCREEN_TUTO_THEMES_SMART_CONSO = "mon_score_innit_tuto_themes"

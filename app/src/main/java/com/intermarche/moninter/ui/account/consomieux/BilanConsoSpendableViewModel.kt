@@ -31,9 +31,6 @@ class BilanConsoSpendableViewModel(savingsUseCase: SavingsUseCase,
                                    storesManager: UserStoresManager,
                                    private val userProfile: UserProfile) : BilanConsoBaseViewModel(savingsUseCase, storesManager = storesManager) {
 
-    val trackingScreen = MutableLiveData<String>()
-    val trackingInteraction = MutableLiveData<Pair<Int, String>>()
-
     val totalSpendable = ObservableString("")
     val loyaltySpendable = ObservableString(PriceFormatter.format(price = 0.0))
 

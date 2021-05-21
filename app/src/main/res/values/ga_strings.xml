@@ -139,5 +139,8 @@
 	<string name="interaction_savings_shop">interaction_savings_shop</string>
 	<string name="interaction_remaining_empty_shop">interaction_remaining_empty_shop</string>
 	<string name="interaction_savings_loyalty">interaction_savings_loyalty</string>
+	<string name="interaction_details_conso_pref_fill">interaction_details_conso_pref_fill</string>
+	<string name="interaction_details_conso_pref_modify">interaction_details_conso_pref_modify</string>
+	<string name="interaction_details_conso_shop">interaction_details_conso_shop</string>
 
 </resources>

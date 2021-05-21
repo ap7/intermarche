@@ -9,19 +9,20 @@ import org.json.JSONObject
 class DmpTagUseCase(private val dmpRepository: DmpRepository, private val uniqueIdGenerator: UniqueIdGenerator) {
 
     fun sendTag(conset: String?, grpd: Boolean, bundle: Bundle, userIdSha256: String?, userIdRcuSha256: String?, eventType: String): Completable {
+        val bundleToSend: Bundle = bundle
         if (userIdRcuSha256 != null) {
-            bundle.putString("user_id_rcu_sha256", userIdRcuSha256)
+            bundleToSend.putString("user_id_rcu_sha256", userIdRcuSha256)
         }
         if (userIdSha256 != null) {
-            bundle.putString("user_id_sha256", userIdSha256)
-            bundle.putString("ID_RC",userIdSha256)
-            bundle.putString("ID_RC_T",userIdSha256)
-            bundle.putString("ID_RC_C",userIdSha256)
+            bundleToSend.putString("user_id_sha256", userIdSha256)
+            bundleToSend.putString("ID_RC",userIdSha256)
+            bundleToSend.putString("ID_RC_T",userIdSha256)
+            bundleToSend.putString("ID_RC_C",userIdSha256)
         }
-        bundle.putString("event", eventType)
+        bundleToSend.putString("event", eventType)
         return uniqueIdGenerator.observeAdvertisingInfo()
                 .flatMapCompletable {
-                    dmpRepository.sendTag(it, bundle.toJson().toString(), conset, grpd)
+                    dmpRepository.sendTag(it, bundleToSend.toJson().toString(), conset, grpd)
                 }
                 .subscribeOn(ItmSchedulers.io())
 

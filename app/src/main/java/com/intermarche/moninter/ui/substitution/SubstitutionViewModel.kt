@@ -266,7 +266,7 @@ class SubstitutableProductViewModel(private val cartItem: Item,
     // Exposed data
     //================================================
 
-    val isSubstitutable = if (product.benefits.isEmpty()) product.isSubstitutable else false
+    val isSubstitutable = product.isSubstitutable
     val description: CharSequence = product.decorateLabel
     val price: CharSequence = product.decoratePrice(resources, locale)
     val priceOrigin: CharSequence? = if (product.hasUnitDiscount) product.decoratePriceBeforeDiscount(locale,

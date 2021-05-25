@@ -577,7 +577,7 @@ fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
 
 //FIXME
 val Collection<Item>.substitutables: List<Item>
-    get() = filter { it.product.isSubstitutable && it.product.isAvailable && it.product.benefits.isEmpty() }
+    get() = filter { it.product.isSubstitutable && it.product.isAvailable }
 
 //FIXME
 val Collection<Item>.isSubstituteAll: Boolean

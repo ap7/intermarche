@@ -30,7 +30,6 @@ import com.intermarche.moninter.domain.order.UnsupportedCartsTypeException
 import com.intermarche.moninter.domain.order.UnsupportedPaymentProviderException
 import com.intermarche.moninter.domain.order.UnsupportedPaymentTypeException
 import com.intermarche.moninter.domain.order.UnsynchronizedCustomerException
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import java.util.regex.Pattern
 
 class OrderErrorMapper : ErrorMapper {
@@ -73,11 +72,7 @@ class OrderErrorMapper : ErrorMapper {
     fun getBadRequestException(errorCode: String?, errorMessage: String?, throwable: Throwable): Throwable {
         return when (errorCode) {
             "UNAVAILABLE_SLOT", "FULL_SLOT", "SLOT_NOT_FOUND", "UNAVAILABLE_DELIVERY_SLOT" -> {
-                if (FeatureFlippingConfig.isUnavailableSlotsEnabled()) {
-                    UnavailableTimeSlotException(errorCode, throwable)
-                } else {
-                    OrderErrorNeedReturnToCart(throwable)
-                }
+                UnavailableTimeSlotException(errorCode, throwable)
             }
             "LOYALTY_BALANCE_EXCEEDED" -> LoyaltyBalanceExceededException(throwable)
             "MAX_VOLUME_EXCEEDED" -> {

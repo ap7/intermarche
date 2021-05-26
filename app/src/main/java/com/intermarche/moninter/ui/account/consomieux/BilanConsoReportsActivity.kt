@@ -10,12 +10,14 @@ import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_INNIT
 import com.intermarche.moninter.databinding.BilanReportsActivityBinding
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
+import com.intermarche.moninter.ui.mobileLanding.LANDING_KEY
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
@@ -67,6 +69,13 @@ class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activ
         })
 
         lifecycle.addObserver(viewModel)
+        viewModel.trackingScreen.observe(this, Observer {
+            tagContext.updateConsumptionTypeKey(SCREEN_REPORTS_INNIT)
+            tagManager.tagScreenView(this, it)
+        })
+        viewModel.trackingInteraction.observe(this, Observer {
+            tagManager.tagEvent(this, getString(it.first), null)
+        })
         initChart()
     }
 

@@ -152,6 +152,10 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         screensVariables[MOBILE_LANDING_KEY] = mobileLandingKey.toSlugify()
     }
 
+    fun updateConsumptionTypeKey(consumptionTypeKey: String) {
+        screensVariables[CONSUMPTION_TYPE_KEY] = consumptionTypeKey.toSlugify()
+    }
+
     fun updateProductProperties(product: Product, position: Int) {
         screensVariables[PRODUCT_AVAIBILITY_KEY] = if (product.isAvailable) 1 else 0
         screensVariables[PRODUCT_PRICE_KEY] = product.price.round()
@@ -214,6 +218,11 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
                 stringBuilder.append(pageName.subSequence(0, indexFirst))
                 val key = pageName.subSequence(indexFirst + 1, indexLast)
                 stringBuilder.append(screensVariables[key] ?: "")
+                // If our page name contains more data after the %___%,
+                // we need to keep it and add it back at the end of the string (example%value%suffix for example)
+                if (indexLast + 1 < pageName.length) {
+                    stringBuilder.append(pageName.subSequence(indexLast + 1, pageName.length))
+                }
                 screensVariables[PAGE_NAME_KEY] = stringBuilder.toString()
             } else {
                 screensVariables[PAGE_NAME_KEY] = pageName
@@ -536,6 +545,7 @@ class TagContext(private val productCategoryRepository: ProductCategoryRepositor
         const val USER_SES_OPTIN = "user_ses_optin"
         const val THEMATIQUE_NAME_KEY = "thematique_name"
         const val MOBILE_LANDING_KEY = "mobile_landing_key"
+        const val CONSUMPTION_TYPE_KEY = "consumption_type"
 
         //Dimension Variables
         const val PRODUCT_DIMENSION_57 = "dimension57"

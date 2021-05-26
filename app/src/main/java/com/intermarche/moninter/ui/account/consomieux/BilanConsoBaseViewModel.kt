@@ -31,6 +31,8 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
     val isEcommerce = ObservableBoolean(false)
 
     val livedataRedirection = MutableLiveData<SavingsRedirection>()
+    val trackingScreen = MutableLiveData<String>()
+    val trackingInteraction = MutableLiveData<Pair<Int, String>>()
 
     var savingsTotal: BilanConsoSavings? = null
     var hasCard = ObservableBoolean(false)

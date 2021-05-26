@@ -7,6 +7,10 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_CUSTOM
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_EMPTY
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_STANDART
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.product.ScoreLevel
@@ -33,10 +37,12 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
     val emptyStateVisibility = ObservableBoolean(false)
 
     fun onClickQuestionnaire() {
+        trackingInteraction.value = Pair(if (scorePerso.get()) R.string.interaction_details_conso_pref_modify else R.string.interaction_details_conso_pref_fill, "")
         livedataRedirection.value = SavingsRedirection.QUESTIONNAIRE
     }
 
     fun onClickShopping() {
+        trackingInteraction.value = Pair(R.string.interaction_details_conso_shop, "")
         livedataRedirection.value = SavingsRedirection.SHOPPING
     }
 
@@ -46,6 +52,7 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
 
     override fun loadInfos() {
         detailsLoaded.set(false)
+        computeScoreStatus()
         getReportsRequestForDate(dateSelected)?.let { request ->
             disposable.add(request
                     .doOnSubscribe {
@@ -59,7 +66,6 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
                         Timber.e(it)
                     }))
         }
-        computeScoreStatus()
         isEcommerce()
     }
 
@@ -76,10 +82,16 @@ class BilanConsoReportsViewModel(private val reportsUseCase: ReportsUseCase,
             disposable.add(reportsUseCase.getMapByScoreAndProducts(safeReport).subscribe({ mapOrdersScore ->
                 if (mapOrdersScore.isEmpty()) {
                     emptyStateVisibility.set(true)
+                    trackingScreen.value = SCREEN_REPORTS_EMPTY
                 } else {
                     emptyStateVisibility.set(false)
                     ordersSorted.postValue(mapOrdersScore)
                     prepareDetailList(mapOrdersScore)
+                    if (scorePerso.get()) {
+                        trackingScreen.value = SCREEN_REPORTS_CUSTOM
+                    } else {
+                        trackingScreen.value = SCREEN_REPORTS_STANDART
+                    }
                 }
                 detailsLoaded.set(true)
             }, {

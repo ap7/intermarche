@@ -1892,9 +1892,11 @@
 	<string name="score_innit_know_more_title_2">Et, comment se repérer ?</string>
 	<string name="score_innit_know_more_title_3">Ok, mais ça marche comment ?</string>
 
-	<string name="score_innit_explanation_bilan_header">Mes produits par score Innit</string>
+	<string name="score_innit_explanation_bilan_header">Mes produits avec score Innit</string>
 	<string name="score_innit_explanation_bilan_title">Quels produits sont affichés ici ?</string>
-	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires scorés par Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité. Tous les produits sont classés par tranche de score Innit.\n\nToutefois, certains produits n’ont pas de score Innit : il s’agit des produits de quelques rayons (vrac, poids variable, alcool, épices, …), ou des produits pour lesquels il manque des informations indispensables au calcul du score.​</string>
+	<string name="score_innit_explanation_bilan_message">Il s’agit de tous les produits alimentaires avec un score Innit que vous avez achetés en ligne, ou en magasin en scannant votre carte de fidélité Intermarché. ​</string>
+	<string name="score_innit_explanation_bilan_2_title">Bon à savoir :</string>
+	<string name="score_innit_explanation_bilan_2_message">Les produits alimentaires issus de certains rayons (produits en vrac comme les fruits et légumes, produits à la coupe, alcools, épices, etc.) n’ont pas de score Innit et n’apparaissent donc pas ici.</string>
 
 	<string name="score_innit_standard_know_more_desc_1">C’est une évaluation de la qualité nutritionnelle des produits alimentaires. Intermarché, avec Innit, spécialiste indépendant de la nutrition, propose ce nouveau service pour vous aider à choisir vos produits pour mieux manger.​</string>
 	<string name="score_innit_standard_know_more_desc_2">Grâce aux codes couleur du score, vous pouvez, en un clin d’œil, identifier les produits les mieux notés.​</string>
@@ -2180,10 +2182,11 @@
 	<!--ConsoMieux Account Entries -->
 	<string name="conso_mieux_description">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
 	<string name="conso_mieux_prefs">Mes préférences alimentaires</string>
-	<string name="conso_mieux_savings_card_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité depuis le début du mois lors de vos courses en ligne et en magasin (hors régularisations).​</string>
-	<string name="conso_mieux_savings_card_no_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité depuis le début du mois lors de vos courses en ligne et en magasin.​​</string>
-	<string name="conso_mieux_savings_immediate">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits depuis le début du mois lors de vos courses en ligne et en magasin avec votre carte de fidélité. ​</string>
-	<string name="conso_mieux_savings_immediate_no_card">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits depuis le début du mois avec vos courses en ligne.</string>
+	<string name="conso_mieux_savings_card_no_card">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité depuis le début du mois lors de vos courses en ligne (hors régularisations).</string>
+	<string name="conso_mieux_savings_card_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
+	<string name="conso_mieux_savings_card_no_money">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne et en magasin (hors régularisations).</string>
+	<string name="conso_mieux_savings_immediate">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits lors de vos courses en ligne, ou en magasin avec votre carte de fidélité.</string>
+	<string name="conso_mieux_savings_immediate_no_card">C’est le total des euros que vous avez économisés grâce à des remises immédiates et des lots de produits lors de vos courses en ligne.</string>
 	<string name="conso_mieux_savings_cta_card">Faire le plein d’économies​</string>
 	<string name="conso_mieux_savings_cta_no_card">Créer / activer ma carte​</string>
 	<string name="conso_mieux_savings_cta_explanation">Faites le plein d’avantages avec\nla carte de fidélité Intermarché !​​</string>
@@ -2213,6 +2216,8 @@
 	<string name="conso_mieux_reports_questionnaire_fill_perso">Comme vos attentes évoluent, vous pouvez à tout moment modifier ou compléter vos préférences.</string>
 	<string name="conso_mieux_reports_questionnaire_fill_cta_standard">Compléter mes préférences.</string>
 	<string name="conso_mieux_reports_questionnaire_fill_cta_perso">Modifier mes préférences.</string>
+	<string name="conso_mieux_reports_section_title">Mes produits</string>
+	<string name="conso_mieux_reports_section_score">avec score Innit</string>
 	<string name="conso_mieux_date_since">Depuis le %1$s</string>
 	<string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
 

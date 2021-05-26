@@ -162,6 +162,18 @@
                                 android:layout_width="match_parent"
                                 android:text="@{model.form.optinFidTitle}"
                                 tools:text="@string/full_form_optin_email_voucher" />
+
+                            <!-- Newsletter : store -->
+                            <androidx.appcompat.widget.SwitchCompat
+                                style="@style/AppTheme.BooleanRadioGroup.Subgroup"
+                                enabled="@{model.form.optinEmail == true}"
+                                visible='@{model.form.optinStoreNewsTitle != ""}'
+                                android:checked="@={model.form.optinStoreNews}"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/value_16dp"
+                                android:layout_width="match_parent"
+                                android:text="@{model.form.optinStoreNewsTitle}"
+                                tools:text="@string/full_form_optin_store_news" />
                         </LinearLayout>
 
                         </LinearLayout>

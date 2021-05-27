@@ -109,7 +109,7 @@ internal class UriToIntentMapperTest {
         FeatureFlippingLocal.init(mockPreferences)
         FeatureFlippingLocal.appFeatures = listOf(Feature(id = FeatureFlippingConfig.getMarketplaceId(), name = "", isEnabled = true))
         DidomiFeatureFlipping.adjustEnabled = false
-        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusProviderUseCase, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock())
+        intentMapper = UriToIntentMapper(activity, userStoreManager, shopRepository, prospectusProviderUseCase, userSession, getProductDetailsInteractor, syncer, productCateRepository, favouriteListsRepository, userProfile, mock(), mock(), mock())
     }
 
     @Test

@@ -1,8 +1,11 @@
 package com.intermarche.moninter.domain.discount
 
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.ZonedDateTime
 
 sealed class BenefitCode : PaymentBenefit {
+    @Parcelize
     data class DiscountBenefit(override val code: String,
                                override val startDate: ZonedDateTime?,
                                override val endDate: ZonedDateTime?,
@@ -14,6 +17,7 @@ sealed class BenefitCode : PaymentBenefit {
                                val discountAmount: Double,
                                val type: Type) : BenefitCode()
 
+    @Parcelize
     data class GiftBenefit(override val code: String,
                            override val startDate: ZonedDateTime?,
                            override val endDate: ZonedDateTime?,
@@ -24,7 +28,7 @@ sealed class BenefitCode : PaymentBenefit {
                            val description: String) : BenefitCode()
 }
 
-interface PaymentBenefit {
+interface PaymentBenefit : Parcelable {
     val code: String
     val startDate: ZonedDateTime?
     val endDate: ZonedDateTime?
@@ -34,10 +38,11 @@ interface PaymentBenefit {
     val isImmediate: Boolean
 }
 
+@Parcelize
 data class TermsOfUse(
         val minAmount: Double? = null,
         val products: String? = null,
-        val accessMode: AccessMode) {
+        val accessMode: AccessMode) : Parcelable {
 
     enum class AccessMode { ALL, SHIPPING, PICKUP, DRIVE, DRIVELIGHT, DRIVESOLO, DRIVE24 }
 }

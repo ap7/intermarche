@@ -89,7 +89,6 @@ abstract class CheckoutFlowActivity(layoutId: Int, val checkUserInActivity: Bool
         tagContext.updateUserDeliveryPartnerProperties(null)
         tagContext.updateStoreDeliveryPartners()
         tagContext.updateStoreSelectedSlotDeliveryPartners()
-
         viewModel.tearDown()
         injector.releaseCheckoutComponent()
         setResult(resultCode)

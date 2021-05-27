@@ -6,6 +6,7 @@ import android.net.Uri
 import com.adjust.sdk.Adjust
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.MKP
@@ -77,6 +78,7 @@ class UriToIntentMapperFactory(private val userStoresManager: UserStoresManager,
                                private val favouriteListsRepository: FavouriteListsRepository,
                                private val userProfile: UserProfile,
                                private val notificationsManager: MobileNotificationsManager,
+                               private val onlinePreferences: OnlinePreferences,
                                private val tagManager: TagManager) {
     fun supply(activity: BaseActivity, ignoreError: Boolean = false): UriToIntentMapper {
         return UriToIntentMapper(activity,
@@ -91,6 +93,7 @@ class UriToIntentMapperFactory(private val userStoresManager: UserStoresManager,
                                  userProfile,
                                  notificationsManager,
                                  tagManager,
+                                 onlinePreferences,
                                  ignoreError)
     }
 }
@@ -107,6 +110,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
                         private val userProfile: UserProfile,
                         private val notificationsManager: MobileNotificationsManager,
                         private val tagManager: TagManager,
+                        private val onlinePreferences: OnlinePreferences,
                         private val isInternalLink: Boolean = false) {
 
     companion object {
@@ -233,7 +237,7 @@ class UriToIntentMapper(private val activity: BaseActivity,
     }
 
     private fun paymentValidation(uri: Uri, emitter: SingleEmitter<Intent>) {
-        emitter.onSuccess(PaymentValidationActivity.createIntent(activity, uri.getQueryParameter("token")))
+        emitter.onSuccess(PaymentValidationActivity.createIntent(activity, uri.getQueryParameter("token"),storedCheckoutData = onlinePreferences.getCheckoutData()))
     }
 
     private fun manageNotificationCenter(emitter: SingleEmitter<Intent>) {

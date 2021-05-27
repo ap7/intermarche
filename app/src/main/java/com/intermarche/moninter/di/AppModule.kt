@@ -982,6 +982,7 @@ class AppModule(private val application: Application) {
                                         favouriteListsRepository: FavouriteListsRepository,
                                         userProfile: UserProfile,
                                         notificationsManager: MobileNotificationsManager,
+                                        onlinePreferences: OnlinePreferences,
                                         tagManager: TagManager): UriToIntentMapperFactory {
         return UriToIntentMapperFactory(userStoresManager,
                                         shopRepository,
@@ -993,6 +994,7 @@ class AppModule(private val application: Application) {
                                         favouriteListsRepository,
                                         userProfile,
                                         notificationsManager,
+                                        onlinePreferences,
                                         tagManager)
     }
 

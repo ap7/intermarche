@@ -36,7 +36,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.utils.FourUple
 import com.intermarche.moninter.utils.Optional

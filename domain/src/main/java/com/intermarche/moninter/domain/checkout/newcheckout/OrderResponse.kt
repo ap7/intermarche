@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout.newcheckout
 
+import android.os.Parcelable
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.CatalogType
@@ -8,6 +9,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Valorization
 import com.intermarche.moninter.domain.checkout.OrderPlacement.SmsInfos
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import kotlinx.android.parcel.Parcelize
 
 data class OrderResponse(
         //--------> payment offline
@@ -31,6 +33,7 @@ data class OrderResponse(
         return url == null && id != null
     }
 
+    @Parcelize
     data class Order(
             val amount: Double?,
             val backOfficeOrderId: String?,
@@ -46,7 +49,7 @@ data class OrderResponse(
             val usedLoyaltyAmount: Double?,
             val valuations: Valorization?,
             val voucherAmount: Double?
-    )
+    ) : Parcelable
 
     enum class OrderStatus {
         INITIALIZED,

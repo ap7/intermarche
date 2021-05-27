@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import android.os.Parcelable
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
@@ -15,9 +16,12 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class CheckoutData(
         var deliveries: Deliveries,
+        var shoppingCartSummary: ShoppingCartSummary,
         var chosenAccessMode: AccessMode? = null,
         var chosenSlotId: Int? = null,
         var chosenDeliveryProviderId: String? = null,
@@ -44,7 +48,7 @@ data class CheckoutData(
         @Deprecated("Only for pre-MKPV2, user orderRecap instead")
         var orderId: String? = null,
         var cartItems: List<Item>? = emptyList(),
-        val isItmOnly: Boolean = deliveries.mkpDeliveryMethods?.keys?.isEmpty() ?: false) {
+        val isItmOnly: Boolean = deliveries.mkpDeliveryMethods?.keys?.isEmpty() ?: false):Parcelable {
 
     fun getMethod(am: Store.AccessMode? = this.chosenAccessMode): DeliveryMethod? {
         return deliveries.itmDeliveryMethods?.deliveryMethods?.get(am)
@@ -68,3 +72,4 @@ data class CheckoutData(
         return pickedPackages.asSequence().firstOrNull { it.key.id == sellerId }?.value
     }
 }
+

@@ -2,8 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
-import com.intermarche.moninter.domain.checkout.CheckoutData
-import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 
 class DaggerComponentInjector(private val application: MonInterApplication) {
 

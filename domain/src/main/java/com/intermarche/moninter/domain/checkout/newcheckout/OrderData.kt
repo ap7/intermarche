@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout.newcheckout
 
+import android.os.Parcelable
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
@@ -10,7 +11,9 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderS
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class OrderData(
         val amount: Double?,
         val billingAddress: BillingAddress?,
@@ -20,7 +23,7 @@ data class OrderData(
         val smsInfos: SmsInfos?,
         val valuations: Valorization?,
         val paymentType: String
-) : OrderContractOffline
+) : OrderContractOffline,Parcelable
 
 fun OrderData.getItmOrder() = this.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }
 

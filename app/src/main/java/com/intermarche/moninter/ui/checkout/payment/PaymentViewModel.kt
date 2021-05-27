@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.checkout.OrderRecapUseCase
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
+import com.intermarche.moninter.domain.checkout.SaveCheckoutDataUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.checkout.newcheckout.OnlineOrderResponse
@@ -43,7 +44,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
-import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
 import com.intermarche.moninter.ui.checkout.recap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
@@ -71,7 +72,8 @@ class PaymentViewModel(
         private val shoppingCartSummary: ShoppingCartSummary,
         private val recapUseCase: RecapUseCase,
         val orderRecapUseCase: OrderRecapUseCase,
-        private val shoppingCart: ShoppingCart) : ViewModel(), LifecycleObserver {
+        private val shoppingCart: ShoppingCart,
+        private val saveCheckoutDataUseCase: SaveCheckoutDataUseCase) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed values
@@ -118,14 +120,14 @@ class PaymentViewModel(
                 productCount = totalCommandUseCase.getProductCount(ITM_SELLER_ID),
                 price = totalCommandUseCase.getCartPrice(ITM_SELLER_ID),
                 clearCart = null)
-        } else null
+    } else null
 
     val itmPaymentDeliveryFeesViewModel = if (FeatureFlippingConfig.isMkpV2Enabled() && hasItmDeliveries) {
         PaymentDeliveryFeesViewModel(
                 chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
                 chooseDeliveryUseCase.getSelectedMethod()?.let { ShippingExtraCostViewModel(it) },
                 paymentMethodUseCase.itmFees)
-        } else null
+    } else null
 
 
     val scrollToChild = ObservableInt(-1)
@@ -203,6 +205,7 @@ class PaymentViewModel(
     fun scrollToCashback() {
         scrollToChild.set(R.id.payment_cashback)
     }
+
     fun scrollToBottom() {
         // Alcohol is the element at the bottom of the view.
         scrollToChild.set(R.id.payment_alcohol_banner)
@@ -406,6 +409,10 @@ class PaymentViewModel(
         }
     }
 
+    fun saveLastCheckoutData() {
+        saveCheckoutDataUseCase.saveLastCheckoutData()
+    }
+
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
@@ -448,7 +455,8 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
                               private val recapUseCase: RecapUseCase,
                               private val orderRecapUseCase: OrderRecapUseCase,
                               private val resources: AndroidResources,
-                              private val shoppingCart: ShoppingCart
+                              private val shoppingCart: ShoppingCart,
+                              private val saveCheckoutDataUseCase: SaveCheckoutDataUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel?> create(modelClass: Class<T>) = PaymentViewModel(userProfile,
                                                                                   itmReductionsUseCase,
@@ -463,5 +471,6 @@ class PaymentViewModelFactory(private val userProfile: UserProfile,
                                                                                   shoppingCartSummary = shoppingCartSummary,
                                                                                   recapUseCase = recapUseCase,
                                                                                   orderRecapUseCase = orderRecapUseCase,
-                                                                                  shoppingCart = shoppingCart) as T
+                                                                                  shoppingCart = shoppingCart,
+                                                                                  saveCheckoutDataUseCase = saveCheckoutDataUseCase) as T
 }

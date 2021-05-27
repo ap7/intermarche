@@ -442,8 +442,8 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     private fun resolveNextStep(deliveries: Deliveries) {
         val cartSummary = viewModel.getCartSummary(if (FeatureFlippingConfig.isMkpV2Enabled()) ALL else ITM)
-
         injector.initializeCheckoutComponent(deliveries, cartSummary)
+        onlinePreferences.clearCheckoutData()
         val itmDeliveries = deliveries.itmDeliveryMethods
         val mkpDeliveries = deliveries.mkpDeliveryMethods
         if (FeatureFlippingConfig.isMkpV2Enabled()) {
@@ -497,7 +497,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
 
     internal fun onDeleteUnavailableItems() {
         shoppingCartView.startLoading()
-        viewModel.deleteUnavailableItems(onDeleted = {undoRemove ->
+        viewModel.deleteUnavailableItems(onDeleted = { undoRemove ->
             shoppingCartView.stopLoading()
             displaySnackbar(view = getSnackBarContainer(),
                             messageResId = if (undoRemove.size > 1) R.string.shopping_cart_cancel_deletion_message_list else R.string.shopping_cart_cancel_deletion_message,
@@ -505,7 +505,7 @@ abstract class ShoppingCartBaseActivity(resourceId: Int) : BaseActivity(resource
                             duration = Snackbar.LENGTH_LONG) {
                 viewModel.addListOfProductToCart(undoRemove)
             }
-        },onDeletedFail = {
+        }, onDeletedFail = {
             shoppingCartView.stopLoading()
 
         })

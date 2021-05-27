@@ -3,12 +3,15 @@ package com.intermarche.moninter.system
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_ACTION_DROP
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_ACTION_PAYMENT_REFUSED
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_INVALID_SNAPSHOT
@@ -17,6 +20,7 @@ import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERRO
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ERROR_TIMEOUT
 import com.intermarche.moninter.system.PaymentValidationViewModel.Companion.ORDER_SUCCESS
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -25,16 +29,33 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layout) {
+class PaymentValidationActivity : BaseActivity(R.layout.splash_screen_layout) {
     @Inject lateinit var viewModelFactory: PaymentValidationViewModelFactory
-    @Inject lateinit var tagManager: TagManager
-
-    lateinit var viewModel: PaymentValidationViewModel
+    val viewModel: PaymentValidationViewModel by viewModels { viewModelFactory }
 
     companion object {
         const val EXTRA_TOKEN = "extra-token"
-        fun createIntent(context: Context, token: String?) = Intent(context, PaymentValidationActivity::class.java).apply {
+        const val STORED_CHECK_OUTDATA_KEY = "extra-checkout-data"
+        fun createIntent(context: Context, token: String?, storedCheckoutData: CheckoutData?) = Intent(context, PaymentValidationActivity::class.java).apply {
             putExtra(EXTRA_TOKEN, token)
+            putExtra(STORED_CHECK_OUTDATA_KEY, storedCheckoutData)
+        }
+    }
+
+    private fun reCreateCheckoutScope(): Boolean {
+        intent.getParcelableExtra<CheckoutData>(STORED_CHECK_OUTDATA_KEY)?.let {
+            try {
+                injector.initializeCheckoutComponent(it.deliveries, it.shoppingCartSummary)
+                injector.checkoutComponent().inject(this)
+                viewModel.resetCheckoutData(it)
+                return true
+            } catch (e: Exception) {
+                CrashlyticsExceptionReporter.reportNotFatalException(Exception("reInjection error", e), "${this::class.java.simpleName}.onCreate()")
+                return false
+            }
+
+        } ?: kotlin.run {
+            return false
         }
     }
 
@@ -43,17 +64,14 @@ class PaymentValidationActivity : AppCompatActivity(R.layout.splash_screen_layou
         try {
             injector.checkoutComponent().inject(this)
         } catch (e: Exception) {
-            // abort if checkout component not ready.
-            handleRedirection(ERROR_ACTION_DROP)
-            CrashlyticsExceptionReporter.reportNotFatalException( Exception("injection error, not in scope rcid:${viewModel.getAccountId()}", e) , "${this::class.java.simpleName}.onCreate()")
-            return
+            val token = intent.getStringExtra(EXTRA_TOKEN)
+            CrashlyticsExceptionReporter.reportNotFatalException(Exception("injection error, not in scope validation token: $token", e), "${this::class.java.simpleName}.onCreate()")
+            if (!reCreateCheckoutScope()) {
+                handleRedirection(ERROR_ACTION_DROP)
+                return
+            }
         }
-
         super.onCreate(savedInstanceState)
-
-        viewModel = getViewModel {
-            viewModelFactory.supply()
-        }
 
         if (!(application as MonInterApplication).isActivityOpen(PaymentActivity::class.java.name)) {
             handleRedirection(ERROR_ACTION_DROP)

@@ -37,6 +37,7 @@ import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.checkout.PaymentUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
+import com.intermarche.moninter.domain.checkout.SaveCheckoutDataUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.domain.checkout.UseItmReductionsUseCase
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderRepository
@@ -53,7 +54,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.PaymentValidationViewModelFactory
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
@@ -228,14 +229,15 @@ class CheckoutModule {
             recapUseCase: RecapUseCase,
             orderRecapUseCase: OrderRecapUseCase,
             resources: AndroidResources,
-            shoppingCart: ShoppingCart
+            shoppingCart: ShoppingCart,
+            saveCheckoutDataUseCase: SaveCheckoutDataUseCase
     ) = PaymentViewModelFactory(userProfile, itmReductionsUseCase, paymentMethodUseCase,
-                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, chooseDeliveryUseCase, shoppingCartSummary, recapUseCase, orderRecapUseCase, resources, shoppingCart)
+                                totalCommandUseCase, checkoutAddressesUseCase, paymentUseCase, getOrderValidationUseCase, getCheckoutStockChangedUseCase, chooseDeliveryUseCase, shoppingCartSummary, recapUseCase, orderRecapUseCase, resources, shoppingCart, saveCheckoutDataUseCase)
 
     @Provides
     @CheckoutScope
-    fun providePaymentValidationViewModelFactory(getOrderValidationUseCase: GetOrderValidationUseCase): PaymentValidationViewModelFactory {
-        return PaymentValidationViewModelFactory(getOrderValidationUseCase)
+    fun providePaymentValidationViewModelFactory(getOrderValidationUseCase: GetOrderValidationUseCase, saveCheckoutDataUseCase: SaveCheckoutDataUseCase): PaymentValidationViewModelFactory {
+        return PaymentValidationViewModelFactory(getOrderValidationUseCase, saveCheckoutDataUseCase)
     }
 
     @Provides
@@ -271,8 +273,8 @@ class CheckoutModule {
 
     @Provides
     @CheckoutScope
-    fun provideCheckoutInfosRepository(deliveries: Deliveries): CheckoutInfosRepository {
-        return CheckoutInfosLocalRepository(deliveries)
+    fun provideCheckoutInfosRepository(deliveries: Deliveries, shoppingCartSummary: ShoppingCartSummary, onlinePreferences: OnlinePreferences): CheckoutInfosRepository {
+        return CheckoutInfosLocalRepository(deliveries, shoppingCartSummary = shoppingCartSummary, onlinePreferences = onlinePreferences)
     }
 
 
@@ -360,5 +362,11 @@ class CheckoutModule {
             shoppingCart: ShoppingCart
     ): GetCheckoutStockChangedUseCase {
         return GetCheckoutStockChangedUseCase(shoppingCart)
+    }
+
+    @Provides
+    @CheckoutScope
+    fun provideSaveCheckoutDataUseCase(checkoutInfosRepository: CheckoutInfosRepository): SaveCheckoutDataUseCase {
+        return SaveCheckoutDataUseCase(checkoutInfosRepository)
     }
 }

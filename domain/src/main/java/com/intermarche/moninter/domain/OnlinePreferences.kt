@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain
 
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.utils.Optional
@@ -46,7 +47,11 @@ interface OnlinePreferences {
 
     fun clearSmartConsoPrefences()
 
+    fun saveCheckoutData(checkoutData: CheckoutData)
+    fun clearCheckoutData()
+    fun getCheckoutData():CheckoutData?
     fun reset()
+
 
 
 }

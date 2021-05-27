@@ -1,11 +1,13 @@
 package com.intermarche.moninter.domain.checkout
 
+import android.os.Parcelable
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOffline
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderContractOnline
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
+import kotlinx.android.parcel.Parcelize
 
 data class OrderPlacement(val storeId: String,
                           val useCoupons: Boolean = false,
@@ -23,8 +25,8 @@ data class OrderPlacement(val storeId: String,
                           var paymentCard: PaymentCard? = null,
                           var serviceProvider: ServiceProvider? = null,
                           var needBag: Boolean? = null) {
-
-    data class SmsInfos(val optin: Boolean, val phoneNumber: String?)
+    @Parcelize
+    data class SmsInfos(val optin: Boolean, val phoneNumber: String?):Parcelable
 }
 
 data class OrderRecap(val orderId: String, val cartItemsSnap: List<Item>, val cartId: String?) : OrderContractOffline

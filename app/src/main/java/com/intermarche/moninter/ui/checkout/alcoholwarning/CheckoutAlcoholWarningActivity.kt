@@ -16,7 +16,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.toUiShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.widget.CartFooterViewModel

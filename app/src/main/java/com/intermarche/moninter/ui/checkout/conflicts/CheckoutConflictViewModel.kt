@@ -25,7 +25,7 @@ import com.intermarche.moninter.ui.cart.ConflictItemType.UNAVAILABLE
 import com.intermarche.moninter.ui.cart.UiConflictCartHeaderItem
 import com.intermarche.moninter.ui.cart.UiConflictCartItem
 import com.intermarche.moninter.ui.cart.toUiConflictCartItem
-import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.UiCartFooter
 import com.intermarche.moninter.ui.checkout.toUiShoppingCartSummary
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel

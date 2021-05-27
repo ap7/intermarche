@@ -87,7 +87,8 @@ abstract class BaseAppLauncherActivity(layoutId: Int, remoteConfigFetchEnabled: 
                                               favouriteListsRepository,
                                               userProfile,
                                               notificationsManager,
-                                              tagManager)
+                                              tagManager,
+                                              onlinePreferences)
             try {
                 uriMapper.dispatchIntent(Intent(Intent.ACTION_VIEW, it))
             } catch (e: IllegalArgumentException) {

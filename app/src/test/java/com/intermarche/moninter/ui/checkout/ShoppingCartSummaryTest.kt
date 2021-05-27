@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import android.os.Build
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.checkout.ShoppingCartSummary
 import com.intermarche.moninter.system.AndroidResources
 import org.junit.Before
 import org.junit.Test

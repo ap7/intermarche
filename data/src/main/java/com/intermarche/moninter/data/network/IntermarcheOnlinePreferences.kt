@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -31,6 +32,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         private const val SMART_CONSO_ON_BOARDING_KEY = "smart_conso_on_boarding_key"
         private const val SMART_CONSO_CONSET_SHOWED_KEY = "smart_conso_conset_showed_key"
         private const val HOME_REMOTE_ROW_KEY = "home_remote_row_key"
+        private const val CHECKOUT_DATA_KEY = "checkout_data_key"
 
     }
 
@@ -243,27 +245,41 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         preferencesStorage.save(SMART_CONSO_CONSET_SHOWED_KEY, true)
     }
 
-    override fun isHomeRemoteRowHide(id: Int):Boolean {
-        val storedValues  = preferencesStorage.get(HOME_REMOTE_ROW_KEY)?:""
-        return if (storedValues.isBlank())  false else id in storedValues.split("::").map { Integer.parseInt(it) }
+    override fun isHomeRemoteRowHide(id: Int): Boolean {
+        val storedValues = preferencesStorage.get(HOME_REMOTE_ROW_KEY) ?: ""
+        return if (storedValues.isBlank()) false else id in storedValues.split("::").map { Integer.parseInt(it) }
     }
 
     override fun hideHomeRemoteRow(id: Int) {
-        val storedValues  = preferencesStorage.get(HOME_REMOTE_ROW_KEY)?:""
-        val idsHidden  :MutableList<Int> = mutableListOf()
-        if (storedValues.isNotBlank()){
+        val storedValues = preferencesStorage.get(HOME_REMOTE_ROW_KEY) ?: ""
+        val idsHidden: MutableList<Int> = mutableListOf()
+        if (storedValues.isNotBlank()) {
             idsHidden.addAll(storedValues.split("::").map { Integer.parseInt(it) })
         }
-        if (id !in  idsHidden){
+        if (id !in idsHidden) {
             idsHidden.add(id)
         }
 
-        preferencesStorage.save(HOME_REMOTE_ROW_KEY,idsHidden.joinToString("::"))
+        preferencesStorage.save(HOME_REMOTE_ROW_KEY, idsHidden.joinToString("::"))
     }
 
     override fun clearSmartConsoPrefences() {
         preferencesStorage.remove(SMART_CONSO_ON_BOARDING_KEY)
         preferencesStorage.remove(SMART_CONSO_CONSET_SHOWED_KEY)
+    }
+
+    override fun saveCheckoutData(checkoutData: CheckoutData) {
+        preferencesStorage.save(CHECKOUT_DATA_KEY, gson.toJson(checkoutData))
+    }
+
+    override fun clearCheckoutData() {
+        preferencesStorage.remove(CHECKOUT_DATA_KEY)
+    }
+
+    override fun getCheckoutData(): CheckoutData? {
+        return preferencesStorage.get(CHECKOUT_DATA_KEY)?.let {
+            gson.fromJson(it, CheckoutData::class.java)
+        }
     }
 
     override fun reset() {

@@ -82,7 +82,8 @@ class PaymentViewModelTest {
                                      shoppingCartSummary = mock(),
                                      recapUseCase = mock(),
                                      orderRecapUseCase = mock(),
-                                     shoppingCart = mock())
+                                     shoppingCart = mock(),
+                                     saveCheckoutDataUseCase = mock())
     }
 
     @Test
@@ -100,7 +101,8 @@ class PaymentViewModelTest {
                                      shoppingCartSummary = mock(),
                                      recapUseCase = mock(),
                                      orderRecapUseCase = mock(),
-                                     shoppingCart = mock())
+                                     shoppingCart = mock(),
+                                     saveCheckoutDataUseCase = mock())
 
         // When
         totalPayable.onNext(19.0)

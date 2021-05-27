@@ -124,8 +124,10 @@ class PaymentActivity : CheckoutFlowActivity(
                     }
                     goTo(OrderRecapActivity.createIntent(this))
                 }
-                PaymentViewModel.ActivityType.PAYLINE_WEBVIEW ->
+                PaymentViewModel.ActivityType.PAYLINE_WEBVIEW -> {
+                    paymentViewModel.saveLastCheckoutData()
                     openCustomTab(Uri.parse(paymentViewModel.paymentRedirectionUrl))
+                }
 
                 PaymentViewModel.ActivityType.PAYMENT_WEBVIEW -> paymentViewModel.paymentRedirectionUrl?.let {
                     goTo(PaymentWebViewActivity.createIntent(this,
@@ -461,7 +463,7 @@ class PaymentActivity : CheckoutFlowActivity(
     private fun manageTags() {
 
         paymentViewModel.orderSuccess.observe(this, Observer {
-            it.orders?.filter { it.seller.id != ITM_SELLER_ID }?.map { order ->
+            it?.orders?.filter { it.seller.id != ITM_SELLER_ID }?.map { order ->
                 val isSuccess = order.status == SENT_BO
                 tagManager.tagEvent(this, getString(string.interaction_mkp_payment_state), (if (isSuccess) getString(string.interaction_success) else getString(string.interaction_error)) + "::${order.seller.name?.toSlugify()}")
             }

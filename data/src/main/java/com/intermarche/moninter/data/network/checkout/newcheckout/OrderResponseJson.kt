@@ -50,6 +50,8 @@ data class OrderResponseJson(
         SENT_BO,
         @SerializedName("SENT_BO_FAILED")
         SENT_BO_FAILED,
+        @SerializedName("SENT_BO_TIMEOUT")
+        SENT_BO_TIMEOUT,
         @SerializedName("PENDING")
         PENDING,
         @SerializedName("VALIDATED")

@@ -15,6 +15,7 @@ import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.advertisement.AdClickAction
 import com.intermarche.moninter.data.advertisement.AdPartner.LUCKY_CART_GAME
@@ -39,6 +40,7 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderData
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO
 import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO_FAILED
+import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderStatus.SENT_BO_TIMEOUT
 import com.intermarche.moninter.domain.checkout.newcheckout.getItmOrder
 import com.intermarche.moninter.domain.checkout.newcheckout.isDriveMode
 import com.intermarche.moninter.domain.checkout.newcheckout.isShippingMode
@@ -58,6 +60,7 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.FAIL
 import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.PARTIAL
 import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.SUCCESS
+import com.intermarche.moninter.ui.checkout.recap.CartOrdersStatus.TIMEOUT
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.PriceFormatter
@@ -210,6 +213,7 @@ class OrderRecapViewModel(private val invalidateCacheAfterOrderUseCase: Invalida
             ordersBySeller.all { (_, order) ->
                 order.status == SENT_BO_FAILED
             } -> FAIL
+            ordersBySeller.all { (_, order) -> order.status == SENT_BO_TIMEOUT } -> TIMEOUT
             else -> PARTIAL
         }
     }
@@ -302,17 +306,19 @@ class OrderRecapStatusViewHolder(private val cartOrdersStatus: CartOrdersStatus,
 
     fun getTitle(context: Context): String {
         return when (cartOrdersStatus) {
-            SUCCESS -> context.resources.getString(R.string.order_recap_status_title_all_success)
-            PARTIAL -> context.resources.getString(R.string.order_recap_status_title_partial_fail)
-            FAIL -> context.resources.getString(R.string.order_recap_status_title_all_ko)
+            SUCCESS -> context.resources.getString(string.order_recap_status_title_all_success)
+            PARTIAL -> context.resources.getString(string.order_recap_status_title_partial_fail)
+            FAIL -> context.resources.getString(string.order_recap_status_title_all_ko)
+            TIMEOUT -> context.resources.getString(string.order_recap_status_title_time_out)
         }
     }
 
     fun getDescription(context: Context): String {
         return when (cartOrdersStatus) {
-            SUCCESS -> context.resources.getString(R.string.order_recap_status_desc_all_success)
-            PARTIAL -> context.resources.getString(R.string.order_recap_status_desc_partial_fail)
-            FAIL -> context.resources.getString(R.string.order_recap_status_desc_all_ko)
+            SUCCESS -> context.resources.getString(string.order_recap_status_desc_all_success)
+            PARTIAL -> context.resources.getString(string.order_recap_status_desc_partial_fail)
+            FAIL -> context.resources.getString(string.order_recap_status_desc_all_ko)
+            TIMEOUT -> context.resources.getString(string.order_recap_status_desc_time_out)
         }
     }
 
@@ -377,5 +383,5 @@ private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: Strin
 }
 
 enum class CartOrdersStatus {
-    SUCCESS, PARTIAL, FAIL
+    SUCCESS, TIMEOUT, PARTIAL, FAIL
 }

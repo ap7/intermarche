@@ -19,6 +19,7 @@ import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJ
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.REFUSED
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.SENT_BO
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.SENT_BO_FAILED
+import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.SENT_BO_TIMEOUT
 import com.intermarche.moninter.data.network.checkout.newcheckout.OrderResponseJson.OrderStatusJson.VALIDATED
 import com.intermarche.moninter.data.network.order.toAccessMode
 import com.intermarche.moninter.domain.account.Account.Country
@@ -88,6 +89,7 @@ private fun OrderStatusJson.toOrderStatus(): OrderResponse.OrderStatus? {
         INITIALIZED -> OrderStatus.INITIALIZED
         SENT_BO -> OrderStatus.SENT_BO
         SENT_BO_FAILED -> OrderStatus.SENT_BO_FAILED
+        SENT_BO_TIMEOUT ->OrderStatus.SENT_BO_TIMEOUT
         PENDING -> OrderStatus.PENDING
         VALIDATED -> OrderStatus.VALIDATED
         PREPARATION_IN_PROGRESS -> OrderStatus.PREPARATION_IN_PROGRESS

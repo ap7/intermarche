@@ -55,6 +55,7 @@ data class OrderResponse(
         INITIALIZED,
         SENT_BO,
         SENT_BO_FAILED,
+        SENT_BO_TIMEOUT,
         PENDING,
         VALIDATED,
         PREPARATION_IN_PROGRESS,

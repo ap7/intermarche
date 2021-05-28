@@ -56,15 +56,7 @@ fun getBenefitList(offerId: String?, product: Product): List<Benefit> {
         }
     } else product.benefits
 
-    return if (FeatureFlippingConfig.isTwoBenefitsEnabled()) {
-        when (benefits.size) {
-            0 -> benefits
-            1 -> benefits.subList(0, 1)
-            else -> benefits.subList(0, 2)
-        }
-    } else {
-        if (benefits.isEmpty()) benefits else benefits.subList(0, 1)
-    }
+    return if (benefits.size <= 2) benefits else benefits.subList(0, 2)
 }
 
 fun getBenefit(offerId: String?, product: Product): Benefit? {

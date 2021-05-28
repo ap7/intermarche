@@ -76,11 +76,6 @@
       "isEnabled": true
     },
     {
-      "id": "two_benefits",
-      "name": "Deux avantages",
-      "isEnabled": true
-    },
-    {
       "id": "universes_images",
       "name": "Images des rayon",
       "isEnabled": true

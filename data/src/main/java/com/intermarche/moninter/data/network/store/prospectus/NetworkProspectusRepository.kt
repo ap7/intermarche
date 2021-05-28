@@ -60,7 +60,7 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi,
     }
 
     override fun getProspectusProductsAndFilters(prospectusId: Int, forceLoad: Boolean, query: String?, universes: List<Int>, brands: List<String>, storeId: String): Single<ProspectusProducts> {
-        val key = "$prospectusId:${query.orEmpty()}:${universes.joinToString("+")}:${brands.joinToString("+")}:${storeId}"
+        val key = "$prospectusId:${query.orEmpty()}:${universes.joinToString("+")}:${brands.joinToString("+")}:${storeId}:${if (FeatureFlippingConfig.isProspectusItmEnabled())2 else 1}"
 
         val fromCache = if (!forceLoad) {
             cacheProductList.get(key)?.let {

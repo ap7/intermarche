@@ -2,15 +2,12 @@ package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.ZoneId
-import org.threeten.bp.ZoneOffset
 import org.threeten.bp.ZonedDateTime
 
 class Data {
@@ -231,7 +228,7 @@ class Data {
                 oldPrice = 13.5,
                 universeId = 53,
                 universe = "Saumon fumé",
-                description = "C'est du bon saumon fumé\nFumé, je veux dire avec de la fumée\nPas avec du chicha",
+                fullDescription = "C'est du bon saumon fumé\nFumé, je veux dire avec de la fumée\nPas avec du chicha",
                 origin = "Suède - Norvège, enfin les pays froids toussa...",
                 ean13 = "516574987321876",
                 conditioning = "Avec plein de déchets plastique",

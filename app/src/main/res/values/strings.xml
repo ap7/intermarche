@@ -1320,6 +1320,7 @@
     <string name="benefit_prospectus_text_left"><![CDATA[<font color="#ef1033">VU</font>]]></string>
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_currently_text_right"><![CDATA[<font color="#d0021b"><b>En ce moment ! </b></font>]]></string>
+    <string name="benefit_currently_text_right_no_html">En ce moment !</string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
     <string name="home_shop_title_legacy">Offres du moment</string>
     <string name="home_shop_title">Nos offres du moment</string>

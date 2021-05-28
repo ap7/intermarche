@@ -1,8 +1,6 @@
 package com.intermarche.moninter.domain.store.prospectus
 
 import com.intermarche.moninter.domain.product.Benefit
-import com.intermarche.moninter.domain.remoteconfig.PilotPdv
-import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -62,7 +60,7 @@ private fun prosp(id: Long, ean13: String = "product_$id", label: String = "labe
         price = price,
         universeId = universeId,
         universe = universe,
-        description = description,
+        fullDescription = description,
         zoomImageUrl = zoomImageUrl,
         thumbnailUrl = thumbnailUrl,
         origin = origin,

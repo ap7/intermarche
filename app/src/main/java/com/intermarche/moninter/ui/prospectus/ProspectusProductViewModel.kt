@@ -14,7 +14,7 @@ class ProspectusProductViewModel(product: ProspectusProduct, override val layout
     val imageUrl: String? = product.thumbnailUrl
 
     val title = product.label
-    val description = product.description
+    val description = product.fullDescription
 
     val oldPrice = product.oldPrice?.let { PriceFormatter.format(Locale.getDefault(), currency, it, false) }
     val price = product.price?.let { PriceFormatter.format(Locale.getDefault(), currency, it, false) }

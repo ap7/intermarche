@@ -150,7 +150,6 @@ class ProspectusViewModel(val title: String,
                            }, {
                                onError(it)
                            })
-        productsViewModel.refreshData()
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
@@ -180,6 +179,8 @@ class ProspectusViewModel(val title: String,
 
         }
         _onProspectus.value = prospectus
+        productsViewModel.refreshData(prospectus.prospectusProducts)
+
         isLoading.set(false)
         emptyState.set(null)
 

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.prospectus
 
+import android.content.SharedPreferences
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
@@ -8,6 +9,8 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.prospectus.Data.Domain
 import com.intermarche.moninter.utils.any
@@ -32,9 +35,7 @@ class ProspectusViewModelTest {
     @Mock private lateinit var filtersViewModel: ProspectusProductFiltersViewModel
     private lateinit var viewModel: ProspectusViewModel
     private val domain = Domain()
-
     @JvmField @Rule val instantTaskExecutorRule = InstantTaskExecutorRule()
-
     @Before
     fun before() {
         ItmSchedulers.initForTests()
@@ -113,13 +114,16 @@ class ProspectusViewModelTest {
     @Test
     fun should_call_refresh_subModel_lifecycle_when_viewModel_refreshed() {
         // Given
-        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.error(RuntimeException("Test error")))
+        given(userStoresManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(com.intermarche.moninter.ui.store.Data().domain.store)))
+        given(prospectusProviderUseCase.getProspectus(any(), any(), any())).willReturn(Single.just(domain.prospectus))
+        given(prospectusProviderUseCase.getProspectusProductsAndFilters(any(), any(), any(), any(), any(), any())).willReturn(Single.just(domain.prospectusProducts))
+
 
         // When
         viewModel.refreshData()
 
         // Then
-        verify(productsViewModel).refreshData()
+        verify(productsViewModel).refreshData(any())
     }
 
     @Test

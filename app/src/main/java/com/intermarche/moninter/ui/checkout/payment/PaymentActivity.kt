@@ -33,7 +33,6 @@ import com.intermarche.moninter.domain.checkout.newcheckout.OrderResponse.OrderS
 import com.intermarche.moninter.domain.order.*
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingServiceImp
@@ -349,17 +348,7 @@ class PaymentActivity : CheckoutFlowActivity(
     }
 
     private fun handleCommonError(throwable: Throwable) {
-        if (isNetworkErrorCodeDisplayEnabled()) {
-            displaySnackbar(message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
-                            duration = Snackbar.LENGTH_SHORT)
-        } else {
-            legacyMessage(throwable)
-        }
-    }
-
-    private fun legacyMessage(throwable: Throwable) {
-        val message = throwable.toCommonErrorStringRes(true)
-        displaySnackbar(messageResId = message,
+        displaySnackbar(message = throwable.toCommonErrorString(resources = resources, isWriteOperation = true),
                         duration = Snackbar.LENGTH_SHORT)
     }
 

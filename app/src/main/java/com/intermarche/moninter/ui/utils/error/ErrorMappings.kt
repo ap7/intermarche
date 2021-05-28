@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.data.network.account.activation.ErrorBody
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isNetworkErrorCodeDisplayEnabled
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.order.OrderErrorNeedReturnToCart
 import com.intermarche.moninter.ui.account.loyalty.toMessageRes
@@ -32,13 +31,9 @@ fun Throwable.toCommonErrorStringRes(isWriteOperation: Boolean = false, specific
 }
 
 fun Throwable.toCommonErrorString(resources: Resources, isWriteOperation: Boolean = false, specificMessageRes: Int? = null, showServiceMessage: Boolean = false): String {
-    if (isNetworkErrorCodeDisplayEnabled()) {
-        return when (this) {
-            is NetworkBaseException -> generateMessage(this, resources, isWriteOperation, specificMessageRes, showServiceMessage)
-            else -> resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
-        }
-    } else {
-        return resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
+    return when (this) {
+        is NetworkBaseException -> generateMessage(this, resources, isWriteOperation, specificMessageRes, showServiceMessage)
+        else -> resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
     }
 }
 

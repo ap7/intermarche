@@ -91,11 +91,6 @@
       "isEnabled": true
     },
     {
-      "id": "network_error_code_display",
-      "name": "Gestion codes retour",
-      "isEnabled": true
-    },
-    {
       "id": "lad",
       "name": "lad",
       "isEnabled": false

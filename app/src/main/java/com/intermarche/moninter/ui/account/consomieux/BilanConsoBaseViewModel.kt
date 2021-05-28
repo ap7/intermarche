@@ -85,7 +85,7 @@ abstract class BilanConsoBaseViewModel(private val savingsUseCase: SavingsUseCas
             BilanConsoDateSelected.values()
                     .filter {
                         if (it == BilanConsoDateSelected.LAST_YEAR) {
-                            FeatureFlippingConfig.isSavingsLastYearEnabled() && previousYearEnabled
+                            previousYearEnabled
                         } else {
                             true
                         }

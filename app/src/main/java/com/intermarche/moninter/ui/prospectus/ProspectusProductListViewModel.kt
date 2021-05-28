@@ -49,8 +49,12 @@ class ProspectusProductListViewModel(private val prospectusId: Int,
 
     private val compositeDisposable = CompositeDisposable()
 
-    fun refreshData() {
-        loadProductsAndFilters()
+    fun refreshData(prospectusProducts: ProspectusProducts? = null) {
+        if (prospectusProducts != null) {
+            onResult(prospectusProducts)
+        } else {
+            loadProductsAndFilters()
+        }
     }
 
     private fun onFiltersChange(brands: Set<String>, universes: Set<ProspectusUniverse>) {
@@ -110,7 +114,7 @@ class ProspectusProductListViewModel(private val prospectusId: Int,
         emptyState.set(EmptyStateViewModel(
                 titleRes = throwable.toCommonErrorStringRes(false),
                 actions = listOf(
-                        ActionViewModel(actionRes = R.string.retry, isPrimary = false, onClick = ::refreshData)
+                        ActionViewModel(actionRes = R.string.retry, isPrimary = false, onClick = { refreshData() })
                 )))
     }
 

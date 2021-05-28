@@ -1,24 +1,10 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_BUNDLE
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_GOOD_DEAL
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_IMMEDIATE_REDUCTION
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_LOYALTY
-import com.intermarche.moninter.data.network.product.BENEFIT_CATEGORY_PROSPECTUS
 import com.intermarche.moninter.data.network.product.toBenefit
-import com.intermarche.moninter.data.network.product.toBenefitType
-import com.intermarche.moninter.data.network.product.toBundleDiscountType
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusResponseJson.ProspectusJson.ProspectusDoublePageJson.ProspectusPageJson.ProspectusZoomJson
 import com.intermarche.moninter.data.network.toDomain
-import com.intermarche.moninter.domain.product.Benefit
-import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.CurrentlyBenefit
-import com.intermarche.moninter.domain.product.GoodDealBenefit
-import com.intermarche.moninter.domain.product.ImmediateReduction
-import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
@@ -30,9 +16,7 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusUniverse
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
-import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
-import timber.log.Timber
 
 internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus(isNewApiEnabled: Boolean) = HomeProspectus(name = name,
                                                                                                                        thumbnailUrl = thumbnailUrl,
@@ -61,7 +45,7 @@ internal fun ProspectusProductListResponseJson.toProspectusProducts(): Prospectu
 }
 
 private fun ProspectusProductJson.toProspectusProduct() = ProspectusProduct(
-        id = productId ?: 0,
+        id = metadata?.technicalId ?: productId ?: System.currentTimeMillis(),
         ean13 = ean13,
         price = price ?: priceLegacy?.toDoubleSafe(),
         mentions = mentions.nullIfEmpty(),
@@ -73,14 +57,14 @@ private fun ProspectusProductJson.toProspectusProduct() = ProspectusProduct(
         oldPrice = strikethroughPrice ?: strikethroughPriceLegacy?.toDoubleSafe(),
         brand = brand,
         label = label,
-        description = makeDescription(description, description2, description3),
+        fullDescription = makeDescription(description, description2, description3),
+        description = description,
         thumbnailUrl = images?.firstOrNull { it.thumb?.isNotBlank() ?: false }?.thumb,
         zoomImageUrl = images?.firstOrNull { it.zoom?.isNotBlank() ?: false }?.zoom,
         addToCartRules = addToCartRules.toDomain(),
         stock = stock,
         legalMention = legalNotice,
         pictograms = pictograms?.mapNotNull { it.thumb }
-
 )
 
 
@@ -93,7 +77,7 @@ fun String?.toDoubleSafe(): Double {
         0.0
     } else {
         return try {
-            this?.toDouble() ?: 0.0
+            this.toDouble() ?: 0.0
         } catch (e: Exception) {
             0.0
         }

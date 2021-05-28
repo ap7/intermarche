@@ -8,9 +8,12 @@ import androidx.lifecycle.Observer
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.gson.Gson
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.BaseFlutterActivity
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModel
 import com.intermarche.moninter.ui.prospectus.ProspectusViewModelFactory
@@ -18,12 +21,15 @@ import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
 import com.intermarche.moninter.ui.search.scanResult.ScanResultFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.ui.shared.views.benefit.toFlutter
+import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import timber.log.Timber
+import java.util.Locale
 import javax.inject.Inject
 
 
@@ -53,7 +59,12 @@ class FlutterProspectusActivity : BaseFlutterActivity(), OnDialogInteractionList
         viewModel.onProspectus.observe(this, Observer { prospectus ->
             prospectus?.let {
                 val gson = Gson()
-                val prospectusJsonElement = gson.toJsonTree(prospectus)
+                val products = mutableListOf<ProspectusProduct>()
+                it.prospectusProducts?.products?.forEach { product ->
+                    val advantage = product.advantage
+                    products.add(product.copy(advantage = null, benefitUi = advantage?.toFlutter(AndroidResources(this), Locale.getDefault(), currency)))
+                }
+                val prospectusJsonElement = gson.toJsonTree(it.copy(prospectusProducts = it.prospectusProducts?.copy(products = products)))
                 prospectusJsonElement.asJsonObject.addProperty("title", viewModel.title)
                 prospectusChannel.invokeMethod(SET_DATA_METHOD, gson.toJson(prospectusJsonElement))
             }

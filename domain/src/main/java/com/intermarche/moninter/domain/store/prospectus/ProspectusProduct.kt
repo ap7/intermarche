@@ -14,20 +14,29 @@ data class ProspectusProduct(val id: Long,
                              val price: Double?,
                              val universeId: Int?,
                              val universe: String?,
-                             val description: String,
+                             val fullDescription: String,
+                             val description: String?,
                              val origin: String?,
                              val conditioning: String?,
                              val thumbnailUrl: String?,
                              val zoomImageUrl: String?,
-                             val mentions: String?=null,
-                             val advantage: Benefit?=null,
+                             val mentions: String? = null,
+                             val advantage: Benefit? = null,
+                             val benefitUi: BenefitUiFlutter? = null,
                              val stock: Int? = null,
-                             val addToCartRules: AddToCartRules?=null,
+                             val addToCartRules: AddToCartRules? = null,
                              val legalMention: String? = null,
-                             val pictograms: List<String>? = emptyList()):Parcelable
+                             val pictograms: List<String>? = emptyList()) : Parcelable
+
 @Parcelize
-data class ProspectusFilters(val brands: List<String>, val universes: List<ProspectusUniverse>):Parcelable
+data class ProspectusFilters(val brands: List<String>, val universes: List<ProspectusUniverse>) : Parcelable
+
 @Parcelize
-data class ProspectusUniverse(val id: Int, val name: String):Parcelable
+data class ProspectusUniverse(val id: Int, val name: String) : Parcelable
+
 @Parcelize
-data class ProspectusProducts(val products: List<ProspectusProduct>, val filters: ProspectusFilters):Parcelable
+data class ProspectusProducts(val products: List<ProspectusProduct>, val filters: ProspectusFilters) : Parcelable
+
+
+@Parcelize
+data class BenefitUiFlutter(val leftText: String?, val rightText: String, val background: String?) : Parcelable

@@ -12,7 +12,7 @@ data class ProspectusProductListResponseJson(@SerializedName("products") val pro
 
 
 data class ProspectusProductJson(
-        @SerializedName("id", alternate = ["idProduit"]) val productId: Long? = null,
+        @SerializedName( "idProduit") val productId: Long? = null,
         @SerializedName("itemId") val itemId: String? = null,
         @SerializedName("itemParentId") val itemParentId: String? = null,
         @SerializedName("productEAN", alternate = ["produitEan13"]) val ean13: String?,
@@ -50,8 +50,9 @@ data class ProspectusProductJson(
         @SerializedName("onlineInfoLink") val onlineInfoLink: String? = null,
         @SerializedName("youtubeVideoLink") val youtubeVideoLink: String? = null,
         @SerializedName("legalNotice") val legalNotice: String? = null,
-        @SerializedName("addToCartRules") val addToCartRules: AddToCartRulesJson? = null
-)
+        @SerializedName("addToCartRules") val addToCartRules: AddToCartRulesJson? = null,
+        @SerializedName("metadata") val metadata: MetaDataProductJson? = null)
+
 
 data class ProspectusUniverseJson(@SerializedName("id") val id: Int?,
                                   @SerializedName("name") val name: String?)
@@ -61,3 +62,5 @@ data class ProspectusImageJson(
         @SerializedName("middle") val middle: String?,
         @SerializedName("thumb") val thumb: String?
 )
+
+data class MetaDataProductJson(@SerializedName("technicalId") val technicalId: Long?)

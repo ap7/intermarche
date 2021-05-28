@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.AddToCartRules
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-data class Prospectus(val pages: List<ProspectusPage>, var prospectusProducts: ProspectusProducts? = null) : Parcelable {
+data class Prospectus(val pages: List<ProspectusPage>, @SerializedName("products_filters") var prospectusProducts: ProspectusProducts? = null) : Parcelable {
     @Parcelize
     data class ProspectusPage(
             val pageImageUrl: String,

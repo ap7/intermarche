@@ -229,6 +229,7 @@ class Data {
                 universeId = 53,
                 universe = "Saumon fumé",
                 fullDescription = "C'est du bon saumon fumé\nFumé, je veux dire avec de la fumée\nPas avec du chicha",
+                description = "C'est du bon saumon fumé",
                 origin = "Suède - Norvège, enfin les pays froids toussa...",
                 ean13 = "516574987321876",
                 conditioning = "Avec plein de déchets plastique",
